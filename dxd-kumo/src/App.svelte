@@ -87,8 +87,11 @@
     border-radius: 6px; padding: 6px 10px; font-size: 16px; cursor: pointer;
   }
   .scrim { display: none; }
+  .sidebar-wrap { display: contents; }
   @media (max-width: 768px) {
     .drawer-btn { display: block; }
+    .topbar { padding-left: 52px; }
+    .sidebar-wrap { display: block; }
     .sidebar-wrap { position: fixed; inset: 0; z-index: 50; pointer-events: none; }
     .sidebar-wrap :global(.sidenav) { transform: translateX(-100%); transition: transform 0.2s; height: 100vh; }
     .sidebar-wrap.open { pointer-events: auto; }
