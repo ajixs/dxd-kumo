@@ -1,12 +1,13 @@
 <script>
   import LoaderDoc from './lib/docs/LoaderDoc.svelte';
   import TooltipDoc from './lib/docs/TooltipDoc.svelte';
+  import ButtonDoc from './lib/docs/ButtonDoc.svelte';
   import StubDoc from './lib/docs/StubDoc.svelte';
   import SidebarNav from './lib/docs/SidebarNav.svelte';
   import SearchDialog from './lib/docs/SearchDialog.svelte';
   import ThemeToggle from './lib/docs/ThemeToggle.svelte';
 
-  const PAGES = { loader: LoaderDoc, tooltip: TooltipDoc };
+  const PAGES = { loader: LoaderDoc, tooltip: TooltipDoc, button: ButtonDoc };
 
   let current = $state('loader');
   let mode = $state(
