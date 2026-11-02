@@ -1,0 +1,4 @@
+/* Kumo Svelte port — app shell styles (tokens menyusul M0 tahap 3) */
+:root { color-scheme: light dark; }
+body { margin: 0; font-family: system-ui, sans-serif; }
+main { padding: 24px; max-width: 960px; margin: 0 auto; }
