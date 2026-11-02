@@ -13,3 +13,7 @@ Semua perubahan user-facing dicatat di sini, ditulis bareng kode di ronde yang s
 
 ### Fixed 2026-11-02
 - `[audit]` `cn()`: ganti dedupe handmade (prefix sebelum `-` pertama, salah bunuh `text-sm` + `text-kumo-default`) dengan `tailwind-merge` langsung — setara source `cn.ts` (`export { cn } from "cn"`). Terverifikasi: `text-sm`+`text-kumo-default` keduanya survive, `rounded-lg`+`rounded-full` → `rounded-full`, `px-2`+`py-1` keduanya survive.
+- `[audit]` `tokens.css`: tambah 3 token badge-subtle yang hilang (`orange/teal/neutral-subtle`, light+dark) + 4 line-height (`xs/sm/base/lg`, dari `@theme` source). Koreksi: skala `neutral-*` ternyata bukan token definisi (cuma `var()` reference + fallback oklch di source), jadi tidak perlu di-port.
+- `[audit]` `tooltip-variants.js`: kembalikan 4 baris transition/animation yang dibuang (`transition-[transform,scale,opacity]`, `data-[starting-style]`, `data-[ending-style]`, `data-[instant]`) — 1:1 dengan source `tooltip.tsx`.
+- `[audit]` `resolve-variant.js`: tambah `console.warn` dev-mode untuk unknown variant (format sama kayak source `[kumo] Unknown variant ...`).
+- `[audit]` `app.css`: selector clickable lengkap 1:1 source (input types, label[for], select, summary, semua role + `:not([aria-disabled])` + `:not([data-disabled])`) + `@keyframes refresh` / `.animate-refresh` untuk RefreshButton.
