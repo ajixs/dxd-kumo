@@ -12,6 +12,8 @@
     ...NAV_BLOCKS
   ];
 
+  const AVAILABLE = new Set(['loader', 'tooltip']);
+
   const results = $derived.by(() => {
     const q = query.trim().toLowerCase();
     if (!q) return ALL.slice(0, 12);
@@ -48,8 +50,9 @@
     <ul>
       {#each results as item}
         <li>
-          <button type="button" onclick={() => go(item.slug)}>
+          <button type="button" disabled={!AVAILABLE.has(item.slug)} onclick={() => go(item.slug)}>
             <span class="label">{item.label}</span>
+            {#if !AVAILABLE.has(item.slug)}<span class="soon">soon</span>{/if}
             <span class="slug">{item.slug}</span>
           </button>
         </li>
@@ -88,6 +91,13 @@
     color: var(--text-color-kumo-default); font-size: var(--text-base);
   }
   .dialog button:hover { background: var(--color-kumo-fill); }
+  .dialog button:disabled { opacity: 0.4; cursor: not-allowed; }
+  .dialog button:disabled:hover { background: none; }
+  .soon {
+    font-size: 10px; text-transform: uppercase; letter-spacing: 0.04em;
+    background: var(--color-kumo-fill); border-radius: 4px; padding: 1px 5px;
+    color: var(--text-color-kumo-subtle);
+  }
   .slug { margin-left: auto; font-size: var(--text-xs); color: var(--text-color-kumo-subtle); }
   .empty { padding: 16px; color: var(--text-color-kumo-subtle); font-size: var(--text-sm); }
 </style>

@@ -20,3 +20,6 @@ Semua perubahan user-facing dicatat di sini, ditulis bareng kode di ronde yang s
 
 ### Added 2026-11-02
 - `[docs]` Nav penuh 1:1 struktur source: 10 static flat + divider + 3 grup collapsible (Components 46, Charts 5, Blocks 3) + tombol Search (⌘K/Ctrl+K, dialog filter) + filter input + scroll persist sessionStorage + mobile drawer + theme persist localStorage + anti-FOUC. Semua slug yang belum di-port render StubDoc (tidak blank).
+
+### Changed 2026-11-02
+- `[docs]` Link nav yang halamannya belum di-port di-disable (opacity 40%, cursor not-allowed, tooltip "belum di-port") — hanya Loader + Tooltip yang bisa diklik. Search dialog tandai yang belum ada dengan badge "soon". Daftar enabled terpusat di `AVAILABLE` set (SidebarNav + SearchDialog).

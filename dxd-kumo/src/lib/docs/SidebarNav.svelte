@@ -15,6 +15,12 @@
     { key: 'blocks', title: 'Blocks', items: NAV_BLOCKS }
   ];
 
+  // Slug yang halamannya sudah ada (sisanya disabled sampai di-port).
+  const AVAILABLE = new Set(['loader', 'tooltip']);
+  function isAvailable(slug) {
+    return AVAILABLE.has(slug);
+  }
+
   function matches(item) {
     const q = query.trim().toLowerCase();
     if (!q) return true;
@@ -57,6 +63,8 @@
             type="button"
             class="nav-link"
             class:active={current === item.slug}
+            disabled={!isAvailable(item.slug)}
+            title={isAvailable(item.slug) ? item.label : item.label + ' (belum di-port)'}
             onclick={() => go(item.slug)}
           >
             {item.label}
@@ -88,6 +96,8 @@
                 type="button"
                 class="nav-link"
                 class:active={current === item.slug}
+                disabled={!isAvailable(item.slug)}
+                title={isAvailable(item.slug) ? item.label : item.label + ' (belum di-port)'}
                 onclick={() => go(item.slug)}
               >
                 {item.label}
@@ -134,6 +144,8 @@
   }
   .nav-link:hover { background: var(--color-kumo-fill); }
   .nav-link.active { background: var(--color-kumo-tint); font-weight: 600; }
+  .nav-link:disabled { opacity: 0.4; cursor: not-allowed; }
+  .nav-link:disabled:hover { background: none; }
   .search-btn {
     display: flex; align-items: center; gap: 8px; width: 100%;
     padding: 6px 8px; margin-bottom: 12px; border-radius: 6px;
