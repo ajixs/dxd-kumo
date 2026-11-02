@@ -1,5 +1,6 @@
 /* Kumo Svelte port — app shell + tokens + base */
 @import 'tailwindcss';
+@plugin '@tailwindcss/typography';
 @import './tokens.css';
 
 :root { color-scheme: light dark; }
@@ -90,3 +91,113 @@ h2 { font-size: var(--text-lg); font-weight: 600; margin-top: 24px; }
 .animate-refresh {
   animation: refresh 1s linear infinite;
 }
+
+/* ==========================================================================
+   Kumo Prose — port global.css (Tailwind Typography + kumo tokens).
+   Dipakai di <main> tiap halaman docs.
+   ========================================================================== */
+.kumo-prose {
+  --tw-prose-body: var(--text-color-kumo-default);
+  --tw-prose-headings: var(--text-color-kumo-default);
+  --tw-prose-lead: var(--text-color-kumo-default);
+  --tw-prose-links: var(--text-color-kumo-link);
+  --tw-prose-bold: var(--text-color-kumo-strong);
+  --tw-prose-counters: var(--text-color-kumo-subtle);
+  --tw-prose-bullets: var(--text-color-kumo-default);
+  --tw-prose-hr: var(--color-kumo-hairline);
+  --tw-prose-quotes: var(--text-color-kumo-default);
+  --tw-prose-quote-borders: var(--color-kumo-hairline);
+  --tw-prose-captions: var(--text-color-kumo-subtle);
+  --tw-prose-kbd: var(--text-color-kumo-default);
+  --tw-prose-kbd-shadows: transparent;
+  --tw-prose-code: var(--text-color-kumo-default);
+  --tw-prose-pre-code: var(--text-color-kumo-default);
+  --tw-prose-pre-bg: var(--color-kumo-canvas);
+  --tw-prose-th-borders: var(--color-kumo-hairline);
+  --tw-prose-td-borders: var(--color-kumo-hairline);
+  --tw-prose-invert-body: var(--text-color-kumo-default);
+  --tw-prose-invert-headings: var(--text-color-kumo-default);
+  --tw-prose-invert-lead: var(--text-color-kumo-default);
+  --tw-prose-invert-links: var(--text-color-kumo-link);
+  --tw-prose-invert-bold: var(--text-color-kumo-strong);
+  --tw-prose-invert-counters: var(--text-color-kumo-subtle);
+  --tw-prose-invert-bullets: var(--text-color-kumo-default);
+  --tw-prose-invert-hr: var(--color-kumo-hairline);
+  --tw-prose-invert-quotes: var(--text-color-kumo-default);
+  --tw-prose-invert-quote-borders: var(--color-kumo-hairline);
+  --tw-prose-invert-captions: var(--text-color-kumo-subtle);
+  --tw-prose-invert-kbd: var(--text-color-kumo-default);
+  --tw-prose-invert-kbd-shadows: transparent;
+  --tw-prose-invert-code: var(--text-color-kumo-default);
+  --tw-prose-invert-pre-code: var(--text-color-kumo-default);
+  --tw-prose-invert-pre-bg: var(--color-kumo-canvas);
+  --tw-prose-invert-th-borders: var(--color-kumo-hairline);
+  --tw-prose-invert-td-borders: var(--color-kumo-hairline);
+  font-size: var(--text-base);
+  line-height: var(--text-base--line-height);
+  color: var(--text-color-kumo-default);
+  max-width: none;
+}
+.kumo-prose .not-prose { letter-spacing: normal; line-height: normal; }
+.kumo-prose :where(code):not(:where(pre code)) {
+  font-weight: 500; font-size: 0.875em;
+  background-color: var(--color-kumo-base);
+  border: 1px solid var(--color-kumo-hairline);
+  border-radius: 0.25rem; padding: 0.125rem 0.375rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+  letter-spacing: normal;
+}
+.kumo-prose :where(code):not(:where(pre code))::before,
+.kumo-prose :where(code):not(:where(pre code))::after { content: none; }
+.kumo-prose :where(a):not(:where(.not-prose, .not-prose *)) { text-decoration: none; }
+.kumo-prose :where(a):not(:where(.not-prose, .not-prose *)):hover { text-decoration: underline; }
+.kumo-prose :where(h2, h3, h4):not(:where(.not-prose, .not-prose *)) a {
+  color: inherit; font-weight: inherit; text-decoration: none;
+}
+.kumo-prose :where(h1, h2, h3, h4):not(:where(.not-prose, .not-prose *)) {
+  color: var(--text-color-kumo-default);
+  letter-spacing: -0.025em; scroll-margin-top: 6rem;
+  margin-top: 1.5em; margin-bottom: 0.5em; font-weight: 600; line-height: 1.25;
+}
+.kumo-prose :where(h1):not(:where(.not-prose, .not-prose *)) { font-size: 1.875em; margin-top: 0; }
+.kumo-prose :where(h2):not(:where(.not-prose, .not-prose *)) { font-size: 1.5em; }
+.kumo-prose :where(h3):not(:where(.not-prose, .not-prose *)) { font-size: 1.25em; }
+.kumo-prose :where(h2, h3, h4):not(:where(.not-prose, .not-prose *)) + * { margin-top: 0; }
+.kumo-prose :where(p):not(:where(.not-prose, .not-prose *)) {
+  font-size: var(--text-base); line-height: 1.625; margin-top: 0.75em; margin-bottom: 0.75em;
+}
+.kumo-prose :where(p + p):not(:where(.not-prose, .not-prose *)) { margin-top: 0.75rem; }
+.kumo-prose :where(ul, ol):not(:where(.not-prose, .not-prose *)) {
+  font-size: var(--text-base); margin: 0; margin-bottom: 1rem; padding-left: 1.625em;
+}
+.kumo-prose :where(li):not(:where(.not-prose, .not-prose *)) {
+  font-size: var(--text-base); line-height: 1.625; margin-top: 0.25em; margin-bottom: 0.25em;
+}
+.kumo-prose :where(hr):not(:where(.not-prose, .not-prose *)) { margin: 1.5rem 0; }
+.kumo-prose :where(kbd) {
+  background-color: var(--color-kumo-control);
+  border: 1px solid var(--color-kumo-hairline);
+  border-radius: 0.25rem; padding: 0.125rem 0.375rem;
+  font-size: 0.875em; box-shadow: none;
+}
+.kumo-prose :where(pre):not(:where(.not-prose, .not-prose *)) {
+  font-size: var(--text-base);
+  background-color: var(--tw-prose-pre-bg);
+  border: 1px solid var(--color-kumo-hairline);
+  border-radius: 0.5rem; letter-spacing: normal;
+  padding: 0.75rem 1rem; margin: 0.75rem 0;
+}
+.kumo-prose :where(table):not(:where(.not-prose, .not-prose *)) { width: 100%; font-size: var(--text-base); }
+.kumo-prose :where(thead):not(:where(.not-prose, .not-prose *)) { border-bottom: 1px solid var(--color-kumo-hairline); }
+.kumo-prose :where(thead th):not(:where(.not-prose, .not-prose *)) {
+  color: var(--text-color-kumo-strong); font-weight: 600; padding: 0.5rem 0.75rem; text-align: left;
+}
+.kumo-prose :where(tbody td):not(:where(.not-prose, .not-prose *)) {
+  padding: 0.5rem 0.75rem; border-top: 1px solid var(--color-kumo-hairline);
+}
+.kumo-prose :where(blockquote) {
+  border-left: 2px solid var(--color-kumo-brand);
+  color: var(--text-color-kumo-default); font-style: normal;
+  padding-left: 1rem; margin: 1rem 0;
+}
+.kumo-prose :where(.not-prose) { font-size: inherit; line-height: inherit; }

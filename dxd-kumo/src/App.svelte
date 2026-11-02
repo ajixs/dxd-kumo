@@ -52,7 +52,7 @@
       <span class="crumb">{current}</span>
       <ThemeToggle {mode} onToggle={() => (mode = mode === 'light' ? 'dark' : 'light')} />
     </header>
-    <main>
+    <main class="kumo-prose">
       <Page {...pageProps} />
     </main>
   </div>

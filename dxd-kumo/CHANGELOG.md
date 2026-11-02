@@ -24,3 +24,6 @@ Semua perubahan user-facing dicatat di sini, ditulis bareng kode di ronde yang s
 ### Changed 2026-11-02
 - `[docs]` Link nav yang halamannya belum di-port di-disable (opacity 40%, cursor not-allowed, tooltip "belum di-port") — hanya Loader + Tooltip yang bisa diklik. Search dialog tandai yang belum ada dengan badge "soon". Daftar enabled terpusat di `AVAILABLE` set (SidebarNav + SearchDialog).
 - `[docs]` Theme konsisten habis reload: state awal `mode` baca localStorage + terapkan di `main.js` sebelum mount (anti-FOUC pindah dari `<svelte:head>` ke main.js biar pasti jalan). Toggle → persist → reload tetap dark.
+
+### Added 2026-11-02
+- `[docs]` Aturan text/spacing 1:1 source (`global.css`): install `@tailwindcss/typography` + port blok `.kumo-prose` penuh (prose tokens light+dark, h1-h4 sizing/spacing/tracking, p/li/ul/ol, inline code, pre, table, blockquote brand border, kbd, hr) + `<main class="kumo-prose">`. Hapus style h1/h2 ad-hoc yang konflik.
