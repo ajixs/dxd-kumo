@@ -2,3 +2,11 @@ original/
 node_modules/
 dist/
 .DS_Store
+.agents/
+.changeset/
+.github/
+.opencode/
+.vite-hooks/
+.review.json
+.node-version
+.nvmrc
