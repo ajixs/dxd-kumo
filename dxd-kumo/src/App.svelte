@@ -9,7 +9,9 @@
   const PAGES = { loader: LoaderDoc, tooltip: TooltipDoc };
 
   let current = $state('loader');
-  let mode = $state('light');
+  let mode = $state(
+    typeof localStorage !== 'undefined' ? localStorage.getItem('kumo-mode') || 'light' : 'light'
+  );
   let searchOpen = $state(false);
   let drawerOpen = $state(false);
 
@@ -38,15 +40,6 @@
   const Page = $derived(PAGES[current] ?? StubDoc);
   const pageProps = $derived(PAGES[current] ? {} : { slug: current });
 </script>
-
-<svelte:head>
-  <script>
-    try {
-      var m = localStorage.getItem('kumo-mode');
-      if (m) document.documentElement.dataset.mode = m;
-    } catch (e) {}
-  </script>
-</svelte:head>
 
 <div class="shell">
   <button type="button" class="drawer-btn" onclick={() => (drawerOpen = true)} aria-label="Open navigation">☰</button>
