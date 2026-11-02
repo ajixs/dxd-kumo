@@ -1,7 +1,7 @@
 <script>
-  import LoaderDoc from './lib/docs/LoaderDoc.svelte';
+  import TooltipDoc from './lib/docs/TooltipDoc.svelte';
 </script>
 
 <main>
-  <LoaderDoc />
+  <TooltipDoc />
 </main>
