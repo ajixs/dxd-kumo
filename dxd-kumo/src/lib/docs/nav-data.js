@@ -1,24 +1,88 @@
+export const NAV_STATIC = [
+  { slug: 'installation', label: 'Installation' },
+  { slug: 'contributing', label: 'Contributing' },
+  { slug: 'colors', label: 'Colors' },
+  { slug: 'accessibility', label: 'Accessibility' },
+  { slug: 'figma', label: 'Figma' },
+  { slug: 'cli', label: 'CLI' },
+  { slug: 'skill', label: 'Design Skill' },
+  { slug: 'registry', label: 'Registry' },
+  { slug: 'changelog', label: 'Changelog' },
+  { slug: 'components-vs-blocks', label: 'Components vs Blocks' }
+];
+
+export const NAV_COMPONENTS = [
+  'autocomplete',
+  'badge',
+  'banner',
+  'breadcrumbs',
+  'button',
+  'button-group',
+  'checkbox',
+  'clipboard-text',
+  'cloudflare-logo',
+  'code-highlighted',
+  'collapsible',
+  'combobox',
+  'command-palette',
+  'date-picker',
+  'dialog',
+  'dropdown',
+  'empty',
+  'flow',
+  'grid',
+  'inline-copy-text',
+  'input',
+  'input-area',
+  'input-group',
+  'label',
+  'layer-card',
+  'layer-dialog',
+  'link',
+  'loader',
+  'meter',
+  'pagination',
+  'popover',
+  'radio',
+  'select',
+  'sensitive-input',
+  'skeleton-line',
+  'slider',
+  'switch',
+  'table',
+  'table-of-contents',
+  'tabs',
+  'tag-input',
+  'text',
+  'toast',
+  'toolbar',
+  'tooltip',
+  'field'
+].map((slug) => ({ slug, label: labelOf(slug) }));
+
+export const NAV_CHARTS = [
+  'timeseries',
+  'custom',
+  'maps',
+  'sankey',
+  'colors'
+].map((slug) => ({ slug: 'charts/' + slug, label: labelOf(slug) }));
+
+export const NAV_BLOCKS = [
+  'page-header',
+  'resource-list',
+  'delete-resource'
+].map((slug) => ({ slug: 'blocks/' + slug, label: labelOf(slug) }));
+
+function labelOf(slug) {
+  return slug
+    .split('-')
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(' ');
+}
+
+// Bentuk lama (kompat): grup Get Started + Components.
 export const NAV = [
-  {
-    title: 'Get Started',
-    items: [
-      { slug: 'installation', label: 'Installation' },
-      { slug: 'colors', label: 'Colors' },
-      { slug: 'accessibility', label: 'Accessibility' }
-    ]
-  },
-  {
-    title: 'Components',
-    items: [
-      { slug: 'loader', label: 'Loader' },
-      { slug: 'tooltip', label: 'Tooltip' },
-      { slug: 'button', label: 'Button' },
-      { slug: 'label', label: 'Label' },
-      { slug: 'field', label: 'Field' },
-      { slug: 'input', label: 'Input' },
-      { slug: 'input-group', label: 'Input Group' },
-      { slug: 'text', label: 'Text' },
-      { slug: 'layer-card', label: 'Layer Card' }
-    ]
-  }
+  { title: 'Get Started', items: NAV_STATIC.slice(0, 4) },
+  { title: 'Components', items: NAV_COMPONENTS }
 ];

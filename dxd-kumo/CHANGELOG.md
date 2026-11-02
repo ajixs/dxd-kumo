@@ -17,3 +17,6 @@ Semua perubahan user-facing dicatat di sini, ditulis bareng kode di ronde yang s
 - `[audit]` `tooltip-variants.js`: kembalikan 4 baris transition/animation yang dibuang (`transition-[transform,scale,opacity]`, `data-[starting-style]`, `data-[ending-style]`, `data-[instant]`) — 1:1 dengan source `tooltip.tsx`.
 - `[audit]` `resolve-variant.js`: tambah `console.warn` dev-mode untuk unknown variant (format sama kayak source `[kumo] Unknown variant ...`).
 - `[audit]` `app.css`: selector clickable lengkap 1:1 source (input types, label[for], select, summary, semua role + `:not([aria-disabled])` + `:not([data-disabled])`) + `@keyframes refresh` / `.animate-refresh` untuk RefreshButton.
+
+### Added 2026-11-02
+- `[docs]` Nav penuh 1:1 struktur source: 10 static flat + divider + 3 grup collapsible (Components 46, Charts 5, Blocks 3) + tombol Search (⌘K/Ctrl+K, dialog filter) + filter input + scroll persist sessionStorage + mobile drawer + theme persist localStorage + anti-FOUC. Semua slug yang belum di-port render StubDoc (tidak blank).
