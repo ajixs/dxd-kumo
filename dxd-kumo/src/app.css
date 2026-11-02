@@ -1,4 +1,55 @@
-/* Kumo Svelte port — app shell styles (tokens menyusul M0 tahap 3) */
+/* Kumo Svelte port — app shell + tokens + base */
+@import 'tailwindcss';
+@import './tokens.css';
+
 :root { color-scheme: light dark; }
-body { margin: 0; font-family: system-ui, sans-serif; }
+body {
+  margin: 0;
+  background: var(--color-kumo-canvas);
+  color: var(--text-color-kumo-default);
+  font-size: var(--text-base);
+  line-height: 1.5;
+  font-family: system-ui, -apple-system, sans-serif;
+}
 main { padding: 24px; max-width: 960px; margin: 0 auto; }
+
+h1 { font-size: 20px; font-weight: 600; }
+h2 { font-size: var(--text-lg); font-weight: 600; margin-top: 24px; }
+
+/* Utility mapping: bg-kumo-*, text-kumo-* → var() */
+.bg-kumo-base { background-color: var(--color-kumo-base); }
+.bg-kumo-canvas { background-color: var(--color-kumo-canvas); }
+.bg-kumo-tint { background-color: var(--color-kumo-tint); }
+.text-kumo-default { color: var(--text-color-kumo-default); }
+.text-kumo-subtle { color: var(--text-color-kumo-subtle); }
+.text-kumo-brand { color: var(--text-color-kumo-brand); }
+.text-kumo-link { color: var(--text-color-kumo-link); }
+.text-kumo-success { color: var(--text-color-kumo-success); }
+.text-kumo-danger { color: var(--text-color-kumo-danger); }
+.text-kumo-warning { color: var(--text-color-kumo-warning); }
+.text-kumo-info { color: var(--text-color-kumo-info); }
+.outline-kumo-line { outline-color: var(--color-kumo-line); }
+.border-kumo-line { border-color: var(--color-kumo-line); }
+.text-sm { font-size: var(--text-sm); }
+.text-base { font-size: var(--text-base); }
+.text-lg { font-size: var(--text-lg); }
+.text-xs { font-size: var(--text-xs); }
+
+/* Skeleton animation (port kumo.css) */
+@keyframes skeleton {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.05) 50%, transparent 100%);
+  background-size: 200% 100%;
+  animation: skeleton 1.5s ease-in-out infinite;
+}
+[data-mode='dark'] .skeleton {
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.05) 50%, transparent 100%);
+}
+
+/* Clickable affordance (port kumo.css) */
+:where(a[href], button, [role='button']):where([data-kumo-component], [data-kumo-part]):where(:not(:disabled)):where(:not([disabled])) {
+  cursor: pointer;
+}
