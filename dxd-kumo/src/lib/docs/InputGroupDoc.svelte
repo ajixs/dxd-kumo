@@ -11,6 +11,41 @@
   const barrelCode = `import { InputGroup } from "@dxd/kumo";`;
   const granularCode = `import { InputGroup } from "@dxd/kumo/components/input-group";`;
 
+  let heroValue = $state("kumo");
+  let heroStatus = $state("success");
+  let heroTimer = null;
+  function heroOnInput(e) {
+    heroValue = e.target.value;
+    clearTimeout(heroTimer);
+    if (heroValue.length > 0) {
+      heroStatus = "loading";
+      heroTimer = setTimeout(() => (heroStatus = "success"), 1500);
+    } else {
+      heroStatus = "idle";
+    }
+  }
+
+  const heroCode = `import { useRef, useState } from "react";
+import { InputGroup, Loader } from "@cloudflare/kumo";
+import { CheckCircleIcon } from "@phosphor-icons/react";
+
+export function InputGroupDemo() {
+  const [status, setStatus] = useState("success");
+  const [value, setValue] = useState("kumo");
+  // typing -> loading (1.5s) -> success check
+  return (
+    <InputGroup>
+      <InputGroup.Input maxLength={20} onChange={handleChange} value={value} />
+      <InputGroup.Suffix>.workers.dev</InputGroup.Suffix>
+      {status !== "idle" && (
+        <InputGroup.Addon align="end">
+          {status === "loading" ? <Loader /> : <CheckCircleIcon weight="duotone" />}
+        </InputGroup.Addon>
+      )}
+    </InputGroup>
+  );
+}`;
+
   const fieldCode = `import { InputGroup } from "@cloudflare/kumo";
 import { MagnifyingGlassIcon } from "@phosphor-icons/react";
 
@@ -108,14 +143,21 @@ export default function Example() {
 </script>
 
 <h1>InputGroup</h1>
-<p>Compound input component for building inputs with icons, addons, inline suffixes, and action buttons. Accepts Field props and wraps content in Field when label is provided.</p>
+<p>Compose inputs with addons, icons, buttons, and text for rich form fields.</p>
 
-<ComponentExample code={fieldCode}>
-  <InputGroup label="Search" description="Find pages, components, and more">
-    <InputGroupAddon>
-      <svg width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg>
-    </InputGroupAddon>
-    <InputGroupInput placeholder="Search..." />
+<ComponentExample code={heroCode}>
+  <InputGroup>
+    <InputGroupInput maxlength={20} value={heroValue} oninput={heroOnInput} aria-label="Subdomain" />
+    <InputGroupSuffix>.workers.dev</InputGroupSuffix>
+    {#if heroStatus !== "idle"}
+      <InputGroupAddon align="end">
+        {#if heroStatus === "loading"}
+          <span class="kumo-loader" aria-label="Loading"></span>
+        {:else}
+          <svg width="18" height="18" viewBox="0 0 256 256" fill="currentColor" class="text-kumo-success" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm45.66,85.66-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z"/></svg>
+        {/if}
+      </InputGroupAddon>
+    {/if}
   </InputGroup>
 </ComponentExample>
 
@@ -260,3 +302,6 @@ export default function Example() {
 <h3><code>InputGroup.Suffix</code></h3>
 <p>Inline text that flows seamlessly next to the typed value (e.g., <code>.workers.dev</code>).</p>
 <PropsTable component="InputGroupSuffix" />
+<h3>Validation Error Types</h3>
+<p>When using <code>error</code> as an object, the <code>match</code> property corresponds to HTML5 ValidityState values.</p>
+<PropsTable component="InputValidationMatch" />
