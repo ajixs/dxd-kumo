@@ -42,3 +42,4 @@ Semua perubahan user-facing dicatat di sini, ditulis bareng kode di ronde yang s
 - `[topbar] hapus hamburger floating dobel di mobile` — sisa 1 hamburger inline di topbar.
 - `[topbar] hamburger desktop toggle sidebar` (collapse/show, drawer mobile tetap). Dikerjakan lucif-coder, disupervisi + verifikasi toggle.
 - `[topbar] hamburger mobile floating + desktop inline` (media query 768px, masing-masing buka drawer / toggle collapse). Dikerjakan lucif-coder, disupervisi + verifikasi dua viewport.
+- `[topbar] hamburger floating hide saat drawer mobile terbuka` (`class:hidden`, tampil lagi saat tertutup). Dikerjakan lucif-coder, disupervisi + verifikasi.

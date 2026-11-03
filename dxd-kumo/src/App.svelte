@@ -47,7 +47,7 @@
 </script>
 
 <div class="shell">
-  <button type="button" class="drawer-btn" onclick={() => (drawerOpen = true)} aria-label="Open navigation">☰</button>
+  <button type="button" class="drawer-btn" class:hidden={drawerOpen} onclick={() => (drawerOpen = true)} aria-label="Open navigation">☰</button>
   <div class="sidebar-wrap" class:open={drawerOpen} class:collapsed={sidebarCollapsed}>
     <div class="scrim" onclick={() => (drawerOpen = false)}></div>
     <SidebarNav {current} onNavigate={navigate} onSearch={() => (searchOpen = true)} />
@@ -99,6 +99,7 @@
       border: 1px solid var(--color-kumo-hairline); cursor: pointer;
     }
     .drawer-btn-inline { display: none; }
+    .drawer-btn.hidden { display: none; }
   }
   @media (min-width: 768px) {
     .drawer-btn { display: none; }
