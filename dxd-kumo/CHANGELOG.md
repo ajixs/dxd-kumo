@@ -3,6 +3,11 @@
 Semua perubahan user-facing dicatat di sini, ditulis bareng kode di ronde yang sama.
 
 ## [Unreleased]
+## [layer-card-doc] small table 1:1 web (0.1.9.31)
+- Search pakai komponen Input size=sm (26px 1:1 web, dulu input mentah 25.3px).
+- Badge padding px-2 (8px 1:1 web, dulu px-1.5).
+- Header/row/footer tabel sudah 1:1 (class, border, size, padding sama persis).
+
 ## [fix] class prop Svelte vs className (0.1.9.30)
 - Root cause Next Steps beda: caller pakai class= tapi komponen declare className -> custom class override base via rest spread.
 - Semua custom component terima class: klass (+ className tetap didukung), gabung di cn().

@@ -5,6 +5,7 @@ import LayerCard from "../custom/LayerCard.svelte";
 import LayerCardPrimary from "../custom/LayerCardPrimary.svelte";
 import LayerCardSecondary from "../custom/LayerCardSecondary.svelte";
 import Button from "../custom/Button.svelte";
+import Input from "../custom/Input.svelte";
 
 const arrowRightPath = "M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z";
 
@@ -171,12 +172,13 @@ let filtered = $derived(
     <LayerCardSecondary>Subrequests</LayerCardSecondary>
     <LayerCardPrimary>
       <div class="mb-2 flex items-center gap-3">
-        <input
-          class="min-w-0 flex-1 rounded-md border border-kumo-line bg-kumo-base px-2 py-1 text-sm"
+        <Input
+          size="sm"
           placeholder="Filter origins…"
           aria-label="Filter origins"
           value={search}
           oninput={(e) => (search = e.target.value)}
+          class="min-w-0 flex-1"
         />
         <div class="flex shrink-0 gap-1" role="tablist" aria-label="Status filter">
           {#each ["all", "2xx", "4xx"] as t}
@@ -200,8 +202,8 @@ let filtered = $derived(
           <div class="grid grid-cols-[1fr_auto_auto] items-center gap-x-4 px-1 py-2.5 {i < filtered.length - 1 ? 'border-b border-kumo-hairline' : ''}">
             <span class="truncate font-medium text-kumo-default">{row.origin}</span>
             <div class="flex w-28 items-center justify-end gap-1.5">
-              {#if row.s2xx > 0}<span class="rounded bg-green-100 px-1.5 py-0.5 text-xs text-green-700">2xx {row.s2xx}</span>{/if}
-              {#if row.s4xx > 0}<span class="rounded bg-red-100 px-1.5 py-0.5 text-xs text-red-700">4xx {row.s4xx}</span>{/if}
+              {#if row.s2xx > 0}<span class="rounded bg-green-100 px-2 py-0.5 text-xs text-green-700">2xx {row.s2xx}</span>{/if}
+              {#if row.s4xx > 0}<span class="rounded bg-red-100 px-2 py-0.5 text-xs text-red-700">4xx {row.s4xx}</span>{/if}
             </div>
             <span class="w-20 text-right text-kumo-subtle">{row.duration}</span>
           </div>
