@@ -172,8 +172,9 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    position: static;
+    width: 1.625rem;
     height: 1.625rem;
+    min-width: 1.625rem;
     cursor: pointer;
     align-items: center;
     justify-content: center;
