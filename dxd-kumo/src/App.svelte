@@ -12,9 +12,10 @@
   import InputGroupDoc from './lib/docs/InputGroupDoc.svelte';
   import TextDoc from './lib/docs/TextDoc.svelte';
   import LayerCardDoc from './lib/docs/LayerCardDoc.svelte';
+  import IconDoc from './lib/docs/IconDoc.svelte';
   import { BUILD_VERSION } from './lib/build-version.js';
 
-  const PAGES = { loader: LoaderDoc, tooltip: TooltipDoc, button: ButtonDoc, label: LabelDoc, field: FieldDoc, input: InputDoc, 'input-group': InputGroupDoc, text: TextDoc, 'layer-card': LayerCardDoc };
+  const PAGES = { loader: LoaderDoc, tooltip: TooltipDoc, button: ButtonDoc, label: LabelDoc, field: FieldDoc, input: InputDoc, 'input-group': InputGroupDoc, text: TextDoc, 'layer-card': LayerCardDoc, icon: IconDoc };
 
   let current = $state(
     typeof location !== 'undefined' && location.hash ? location.hash.slice(1) : 'loader'

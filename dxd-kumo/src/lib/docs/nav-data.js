@@ -31,6 +31,7 @@ export const NAV_COMPONENTS = [
   'empty',
   'flow',
   'grid',
+  'icon',
   'inline-copy-text',
   'input',
   'input-area',

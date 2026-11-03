@@ -211,6 +211,14 @@ export const COMPONENT_REGISTRY = {
       { name: 'className', type: 'string', default: "''", description: 'Additional CSS classes.' },
     ],
   },
+  Icon: {
+    description: 'Ikon Phosphor regular — 52 ikon lokal tanpa dependensi.',
+    props: [
+      { name: 'name', type: 'string', default: '—', description: 'Nama ikon (mis. "bell", "check", "arrow-right"). Lihat grid di halaman ini.' },
+      { name: 'size', type: 'number', default: '16', description: 'Ukuran ikon dalam px (width & height).' },
+      { name: 'class', type: 'string', default: "''", description: 'Kelas CSS tambahan (juga didukung `className`).' },
+    ],
+  },
 };
 
 export function getComponentData(name) {
