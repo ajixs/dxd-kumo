@@ -1,15 +1,24 @@
 <script>
   import Snippet from './Snippet.svelte';
+  import { parseSnippetComponents } from './parse-snippet.js';
 
-  let { code = '', lang = 'svelte', editable = true, children } = $props();
+  let { code = '', lang = 'svelte', editable = true, controlled = false, children } = $props();
+  let draft = $state(code);
+  let parsed = $derived(parseSnippetComponents(draft));
+
+  function updateDraft(value) {
+    draft = value;
+  }
 </script>
 
 <div class="not-prose component-example">
   <div class="component-preview">
-    {#if children}{@render children()}{/if}
+    {#if children}
+      {@render children({ parsed, source: draft, controlled })}
+    {/if}
   </div>
   <div class="component-example-code">
-    <Snippet {code} {lang} {editable} />
+    <Snippet code={draft} {lang} {editable} onDraftChange={updateDraft} />
   </div>
 </div>
 

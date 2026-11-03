@@ -3,7 +3,7 @@
   import { createHighlighterCore } from 'shiki/core';
   import { createJavaScriptRegexEngine } from 'shiki/engine/javascript';
 
-  let { code = '', lang = 'svelte', editable = false } = $props();
+  let { code = '', lang = 'svelte', editable = false, onDraftChange = null } = $props();
 
   let copied = $state(false);
   let html = $state('');
@@ -11,8 +11,7 @@
   // Teks yang bisa diedit user; copy ambil dari sini.
   let draft = $state(code);
   let editing = $state(false);
-  // Sinkron bila code berubah dari luar.
-  $effect(() => { if (!editing) draft = code; });
+  // Draft dikendalikan lokal selama sesi edit; jangan menimpa hasil edit saat Done.
 
   let highlighterPromise;
   async function getHighlighter() {
@@ -77,7 +76,7 @@
 
 <div class="not-prose snippet-block">
   {#if editable && editing}
-    <textarea class="snippet-edit" bind:value={draft} rows={Math.min(24, Math.max(4, draft.split('\n').length + 1))} spellcheck="false"></textarea>
+    <textarea class="snippet-edit" bind:value={draft} oninput={() => onDraftChange?.(draft)} rows={Math.min(24, Math.max(4, draft.split('\n').length + 1))} spellcheck="false"></textarea>
   {:else if html}{@html html}{:else}<pre class="snippet-pre"><code>{code}</code></pre>{/if}
   <div class="snippet-actions">
     {#if editable}

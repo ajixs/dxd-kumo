@@ -42,9 +42,16 @@
 <h1>Button</h1>
 <p>Displays a button or a component that looks like a button.</p>
 
-<ComponentExample code={basicCode}>
-  <Button variant="secondary">Button</Button>
-  <Button variant="secondary" shape="square" icon="+" aria-label="Add" />
+<ComponentExample code={basicCode} controlled>
+  {#snippet children({ parsed })}
+    <Button variant={parsed[0]?.props.variant ?? 'secondary'}>{parsed[0]?.text ?? 'Button'}</Button>
+    <Button
+      variant={parsed[1]?.props.variant ?? 'secondary'}
+      shape={parsed[1]?.props.shape ?? 'square'}
+      icon={parsed[1]?.props.icon ?? '+'}
+      aria-label={parsed[1]?.props['aria-label'] ?? 'Add'}
+    />
+  {/snippet}
 </ComponentExample>
 
 <h2>Installation</h2>
