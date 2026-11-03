@@ -11,9 +11,10 @@ const ALLOWED = new Set([
 
 export function parseSnippetComponents(source = '') {
   if (typeof source !== 'string') return [];
+  const componentRe = /<([A-Z][A-Za-z0-9]*)\b([^>]*?)(?:\/>|>([^]*?)<\/\1>)/g;
   const result = [];
   let match;
-  while ((match = COMPONENT_RE.exec(source))) {
+  while ((match = componentRe.exec(source))) {
     const [, component, rawAttrs, rawText = ''] = match;
     const props = {};
     let attr;
