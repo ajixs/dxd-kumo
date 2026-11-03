@@ -5,6 +5,7 @@
   let {
     content,
     children,
+    render = null,
     className = '',
     side = KUMO_TOOLTIP_DEFAULT_VARIANTS.side,
     align = 'center',
@@ -33,7 +34,7 @@
   {@render children?.()}
 {:else}
   <span class="relative inline-block" onmouseenter={show} onmouseleave={hide} onfocusin={show} onfocusout={hide}>
-    {@render children?.()}
+    {#if render}{@render render()}{/if}{@render children?.()}
     {#if open}
       <span role="tooltip" class={cn(tooltipVariants({ side }), 'absolute z-50 whitespace-nowrap', sideClass, className)}>
         {content}

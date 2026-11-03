@@ -35,6 +35,19 @@ export const COMPONENT_REGISTRY = {
       { name: 'disabled', type: 'boolean', default: '—', description: 'Render children without tooltip.' },
     ],
   },
+  Label: {
+    description: 'Label for form fields.',
+    props: [
+      { name: 'children', type: 'ReactNode', default: '—', description: 'The label content.' },
+      { name: 'showOptional', type: 'boolean', default: 'false', description: 'Shows gray "(optional)" text after the label.' },
+      { name: 'optionalLabel', type: 'ReactNode', default: '"(optional)"', description: 'Content shown when showOptional is true.' },
+      { name: 'tooltip', type: 'ReactNode', default: '—', description: 'Tooltip content displayed next to the label via an info icon.' },
+      { name: 'tooltipAriaLabel', type: 'string', default: '"More information"', description: 'Accessible label for the tooltip button.' },
+      { name: 'className', type: 'string', default: '—', description: 'Additional CSS classes merged via `cn()`.' },
+      { name: 'htmlFor', type: 'string', default: '—', description: 'The id of the form element this label is associated with.' },
+      { name: 'asContent', type: 'boolean', default: 'false', description: 'When true, renders the inline content without the outer label element.' },
+    ],
+  },
   LinkButton: {
     description: 'Anchor element styled as a button.',
     props: [

@@ -6,3 +6,5 @@ export { default as Button } from './Button.svelte';
 export { buttonVariants, KUMO_BUTTON_VARIANTS, KUMO_BUTTON_DEFAULT_VARIANTS } from './button-variants.js';
 export { default as LinkButton } from './LinkButton.svelte';
 export { default as RefreshButton } from './RefreshButton.svelte';
+export { default as Label } from './Label.svelte';
+export { labelVariants, KUMO_LABEL_VARIANTS, KUMO_LABEL_DEFAULT_VARIANTS } from './label-variants.js';

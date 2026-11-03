@@ -6,8 +6,9 @@
   import SidebarNav from './lib/docs/SidebarNav.svelte';
   import SearchDialog from './lib/docs/SearchDialog.svelte';
   import ThemeToggle from './lib/docs/ThemeToggle.svelte';
+  import LabelDoc from './lib/docs/LabelDoc.svelte';
 
-  const PAGES = { loader: LoaderDoc, tooltip: TooltipDoc, button: ButtonDoc };
+  const PAGES = { loader: LoaderDoc, tooltip: TooltipDoc, button: ButtonDoc, label: LabelDoc };
 
   let current = $state(
     typeof location !== 'undefined' && location.hash ? location.hash.slice(1) : 'loader'

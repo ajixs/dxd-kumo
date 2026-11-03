@@ -12,7 +12,7 @@
     ...NAV_BLOCKS
   ];
 
-  const AVAILABLE = new Set(['loader', 'tooltip', 'button']);
+  const AVAILABLE = new Set(['loader', 'tooltip', 'button', 'label']);
 
   const results = $derived.by(() => {
     const q = query.trim().toLowerCase();
