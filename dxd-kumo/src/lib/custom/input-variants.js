@@ -39,7 +39,7 @@ export const KUMO_INPUT_DEFAULT_VARIANTS = {
 };
 
 /** Input classnames: base styles + size + variant + focus indicator. */
-export function inputVariants({ variant = 'default', size = 'base', focusIndicator = false } = {}) {
+export function inputVariants({ variant = 'default', size = 'base', focusIndicator = false, parentFocusIndicator = false } = {}) {
   return cn(
     // Base styles
     'border-0 bg-kumo-control text-kumo-default ring ring-kumo-line outline-none focus:outline-none',
@@ -49,7 +49,11 @@ export function inputVariants({ variant = 'default', size = 'base', focusIndicat
     resolveVariant(KUMO_INPUT_VARIANTS.size, size, KUMO_INPUT_DEFAULT_VARIANTS.size).classes,
     // Apply variant styles from KUMO_INPUT_VARIANTS
     resolveVariant(KUMO_INPUT_VARIANTS.variant, variant, KUMO_INPUT_DEFAULT_VARIANTS.variant).classes,
-    // Focus state handling
+    // Focus state handling (parent = wrapper seperti InputGroup, paritas input.tsx)
+    parentFocusIndicator &&
+      (variant === 'error'
+        ? 'focus-within:ring-[1.5px] focus-within:ring-kumo-danger/50'
+        : 'focus-within:ring-[1.5px] focus-within:ring-kumo-focus/50'),
     focusIndicator &&
       (variant === 'error'
         ? 'focus:ring-[1.5px] focus:ring-kumo-danger/50'

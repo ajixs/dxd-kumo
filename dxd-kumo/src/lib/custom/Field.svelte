@@ -33,12 +33,16 @@
   const normError = $derived(normalizeFieldError(error));
   // match: true/string tampil; false sembunyi (paritas FieldBase.Error match).
   const showError = $derived(normError && normError.match !== false);
+  const errId = `${id}-error`;
+  const descId = `${id}-desc`;
+  const describedBy = $derived(showError ? errId : description ? descId : undefined);
+  setContext("field", { id, focusControl, describedBy });
 </script>
 
 {#if showError || hasLabelContent}
   <div class={cn(fieldVariants({ controlFirst }), klass, className)}>
     {#if hasLabelContent && !hideLabel}
-      <Label htmlFor={id} showOptional={showOptional} tooltip={labelTooltip} asContent onclick={focusControl} onkeydown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); focusControl(); } }} tabindex="0" role="none">
+      <Label htmlFor={id} showOptional={showOptional} tooltip={labelTooltip}>
         {#if typeof label === 'function'}
           {@render label()}
         {:else}
@@ -48,12 +52,12 @@
     {/if}
     {@render children?.()}
     {#if showError}
-      <p class="text-sm leading-snug text-kumo-danger col-span-full select-none" role="alert">
+      <p id={errId} class="text-sm leading-snug text-kumo-danger col-span-full select-none" role="alert">
         {normError.message}
       </p>
     {/if}
     {#if !showError && description}
-      <p class="text-sm leading-snug text-kumo-subtle col-span-full">
+      <p id={descId} class="text-sm leading-snug text-kumo-subtle col-span-full">
         {description}
       </p>
     {/if}

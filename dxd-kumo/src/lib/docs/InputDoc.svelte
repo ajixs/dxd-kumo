@@ -28,7 +28,7 @@
   type="password"
   value="short"
   error={ { message: "Password must be at least 8 characters", match: "tooShort" }}
-  minLength={8}
+  minlength={8}
 />`;
   const sizesCode = `<Input size="xs" label="Extra Small" placeholder="Extra small input" />
 <Input size="sm" label="Small" placeholder="Small input" />
@@ -148,7 +148,7 @@
 <h3>With Error (Validation Object)</h3>
 <p>Pass <code>error</code> as an object with <code>message</code> and <code>match</code> for HTML5 validation. Error shows when field validity matches.</p>
 <ComponentExample code={errorObjectCode}>
-  <Input label="Password" type="password" value="short" error={ { message: "Password must be at least 8 characters", match: "tooShort" } } minLength={8} placeholder="••••••••" />
+  <Input label="Password" type="password" value="short" error={ { message: "Password must be at least 8 characters", match: "tooShort" } } minlength={8} placeholder="••••••••" />
 </ComponentExample>
 
 <h3>Input Sizes</h3>

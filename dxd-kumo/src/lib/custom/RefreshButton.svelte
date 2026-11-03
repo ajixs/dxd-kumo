@@ -13,7 +13,7 @@
   const iconSize = $derived(size === 'sm' ? 'size-4' : size === 'lg' ? 'size-5' : 'size-4.5');
 </script>
 
-<Button shape="square" aria-label={ariaLabel} {size} class={className} {...rest}>
+<Button shape="square" aria-label={ariaLabel} {size} loading={loading} class={className} {...rest}>
   <svg
     xmlns="http://www.w3.org/2000/svg"
     width="16"

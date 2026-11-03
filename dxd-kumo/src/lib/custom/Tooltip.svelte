@@ -19,8 +19,14 @@
   } = $props();
 </script>
 
+{#snippet disabledTrigger()}
+  <span tabindex="-1" style="display: contents;">
+    {@render children?.()}
+  </span>
+{/snippet}
+
 {#if disabled}
-  {@render children?.()}
+  {@render disabledTrigger()}
 {:else}
   <Tooltip.Provider {closeDelay} delayDuration={delay}>
     <Tooltip.Root {...rest}>

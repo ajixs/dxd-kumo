@@ -8,6 +8,7 @@ import { cn } from "../../utils/cn.js";
 let {
   children,
   layered = undefined,
+  render = undefined,
   class: klass = "",
   ...rest
 } = $props();
@@ -24,6 +25,9 @@ function detectSections(node) {
 let isLayered = $derived(layered ?? hasSections);
 </script>
 
+{#if render}
+  {@render render({ layered: isLayered, className: cn(isLayered ? LAYER_CARD_LAYERED_ROOT_CLASSES : layerCardVariants(), klass) })}
+{:else}
 <div
   use:detectSections
   class={cn(isLayered ? LAYER_CARD_LAYERED_ROOT_CLASSES : layerCardVariants(), klass)}
@@ -32,3 +36,4 @@ let isLayered = $derived(layered ?? hasSections);
 >
   {@render children?.()}
 </div>
+{/if}

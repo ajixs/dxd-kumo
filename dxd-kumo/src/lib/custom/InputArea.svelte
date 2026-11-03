@@ -28,6 +28,7 @@
 
   const autoId = uniqueId('field');
   const outerFieldId = getContext("field-id");
+  const outerField = getContext("field");
   const effId = $derived(id ?? outerFieldId ?? autoId);
 
   if (variantProp === 'error') {
@@ -103,6 +104,7 @@
     <textarea
       id={effId}
       class={areaClasses}
+      aria-describedby={outerField?.describedBy}
       rows={autoResize ? minRows : rows}
       {value}
       oninput={handleInput}

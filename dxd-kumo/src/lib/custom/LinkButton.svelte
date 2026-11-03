@@ -37,7 +37,7 @@
     toStyleString(emphasisStyle ? { ...emphasisStyle, ...(typeof style === 'object' ? style : {}) } : style)
   );
   const hasIcon = $derived(icon != null);
-  const textClasses = $derived(getTextClasses(shape, size, hasIcon, children != null));
+  const textClasses = $derived(getTextClasses(shape, size, hasIcon, children != null && children !== ""));
   const linkClass = $derived(
     cn(
       buttonVariants({ variant, size, shape }),
@@ -59,6 +59,9 @@
 
 {#snippet linkEl(disabledState)}
   {#if disabledState}
+    {@const safeRest = Object.fromEntries(
+      Object.entries(rest).filter(([k]) => !k.startsWith('on') && !k.startsWith('href') && k !== 'target' && k !== 'rel')
+    )}
     <Button
       {shape}
       {size}
@@ -67,6 +70,7 @@
       class={cn('select-text', className)}
       data-kumo-component="LinkButton"
       disabled
+      {...safeRest}
     >
       {@render iconNode()}{#if children}{@render children?.()}{/if}
     </Button>

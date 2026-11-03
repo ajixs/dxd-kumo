@@ -56,7 +56,7 @@
   );
   const isDisabled = $derived(loading || disabled);
   const hasIcon = $derived(icon != null || loading);
-  const textClasses = $derived(getTextClasses(shape, size, hasIcon, children != null));
+  const textClasses = $derived(getTextClasses(shape, size, hasIcon, children != null && children !== ""));
   const loaderSize = $derived(size === 'lg' ? 16 : 14);
 
   const buttonClass = $derived(
