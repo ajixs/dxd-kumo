@@ -38,7 +38,11 @@
   <div class={cn(fieldVariants({ controlFirst }), klass, className)}>
     {#if hasLabelContent && !hideLabel}
       <Label for={id} showOptional={showOptional} tooltip={labelTooltip} asContent onclick={focusControl} onkeydown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); focusControl(); } }} tabindex="0" role="none">
-        {label}
+        {#if typeof label === 'function'}
+          {@render label()}
+        {:else}
+          {label}
+        {/if}
       </Label>
     {/if}
     {@render children?.()}

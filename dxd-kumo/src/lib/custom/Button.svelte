@@ -26,6 +26,9 @@
   } = $props();
 
   const isEmphasis = $derived(variant === 'primary' || variant === 'destructive');
+  // Paritas getTitleLabel asli: string/number jadi tooltip + fallback aria-label icon-only.
+  const titleLabel = $derived(typeof title === 'string' ? title : typeof title === 'number' ? String(title) : undefined);
+  const effAriaLabel = $derived(rest['aria-label'] ?? rest['aria-labelledby'] ?? ((shape === 'square' || shape === 'circle') && !children ? titleLabel : undefined));
   const emphasisStyle = $derived(getEmphasisStyle(variant));
   // Serialize ke string CSS: runtime meneruskan style object sebagai atribut
   // biasa (String(obj) = "[object Object]"), sehingga vars tidak terpasang
@@ -72,6 +75,7 @@
     class={buttonClass}
     disabled={isDisabled}
     style={mergedStyle}
+    aria-label={effAriaLabel}
     {type}
     {onclick}
     {...rest}
@@ -109,8 +113,8 @@
   </button>
 {/snippet}
 
-{#if typeof title === 'string' && title}
-  <Tooltip content={title} disabled={false}>
+{#if titleLabel}
+  <Tooltip content={titleLabel} disabled={false}>
     {@render buttonEl()}
   </Tooltip>
 {:else}

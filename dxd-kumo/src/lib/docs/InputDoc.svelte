@@ -27,10 +27,7 @@
   label="Password"
   type="password"
   value="short"
-  error={{
-    message: "Password must be at least 8 characters",
-    match: "tooShort",
-  }}
+  error={ { message: "Password must be at least 8 characters", match: "tooShort" }}
   minLength={8}
 />`;
   const sizesCode = `<Input size="xs" label="Extra Small" placeholder="Extra small input" />
@@ -44,18 +41,26 @@
   labelTooltip="Find this in your dashboard under Settings > API Keys"
   placeholder="sk_live_..."
 />`;
-  const reactNodeLabelCode = `<Input
-  label={<span>Email for <strong>billing</strong></span>}
-  required
-  placeholder="billing@company.com"
-  type="email"
-/>`;
-  const onChangeCode = `<Input
-  label="With onChange"
+  const reactNodeLabelCode = `<script>
+  import { Input } from "@dxd/kumo";
+<\/script>
+
+<Input placeholder="billing@company.com" type="email" required>
+  {#snippet label()}
+    <span>Email for <strong>billing</strong></span>
+  {/snippet}
+</Input>`;
+  const onChangeCode = `<script>
+  import { Input } from "@dxd/kumo";
+  let value = $state("");
+<\/script>
+
+<Input
+  label="With oninput"
   placeholder="Type something..."
-  description="Uses e.target.value"
-  value={value}
-  onChange={(e) => setValue(e.target.value)}
+  description={value ? \`Value: \${value}\` : "Uses e.target.value"}
+  {value}
+  oninput={(e) => (value = e.target.value)}
 />`;
   const onValueChangeCode = `<Input
   label="With onValueChange"
@@ -75,7 +80,7 @@
   aria-label="Path"
   placeholder="/api/v1/users"
   value="missing-slash"
-  error={{ message: "Path must start with /", match: true }}
+  error={ { message: "Path must start with /", match: true }}
 />`;
   const typesCode = `<Input type="email" label="Email" placeholder="you@example.com" />
 <Input type="password" label="Password" placeholder="••••••••" />
@@ -173,10 +178,10 @@
   <Input label="Email for billing" required placeholder="billing@company.com" type="email" />
 </ComponentExample>
 
-<h3>Controlled with onChange</h3>
-<p>The standard React <code>onChange</code> handler receives the full event object. Use <code>e.target.value</code> to get the value.</p>
+<h3>Controlled with oninput</h3>
+<p>The standard Svelte <code>oninput</code> handler receives the full event object. Use <code>e.target.value</code> to get the value.</p>
 <ComponentExample code={onChangeCode}>
-  <Input label="With onChange" placeholder="Type something..." description={controlledValue ? `Value: ${controlledValue}` : 'Uses e.target.value'} value={controlledValue} oninput={(e) => (controlledValue = e.target.value)} />
+  <Input label="With oninput" placeholder="Type something..." description={controlledValue ? `Value: ${controlledValue}` : 'Uses e.target.value'} value={controlledValue} oninput={(e) => (controlledValue = e.target.value)} />
 </ComponentExample>
 
 <h3>Controlled with onValueChange</h3>
