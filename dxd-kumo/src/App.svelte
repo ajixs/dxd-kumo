@@ -10,6 +10,7 @@
   import FieldDoc from './lib/docs/FieldDoc.svelte';
   import InputDoc from './lib/docs/InputDoc.svelte';
   import InputGroupDoc from './lib/docs/InputGroupDoc.svelte';
+  import { BUILD_VERSION } from './lib/build-version.js';
 
   const PAGES = { loader: LoaderDoc, tooltip: TooltipDoc, button: ButtonDoc, label: LabelDoc, field: FieldDoc, input: InputDoc, 'input-group': InputGroupDoc };
 
@@ -65,7 +66,7 @@
         <span class="app-mark">⬢</span>
       </button>
       <div class="topbar-right">
-        <span class="build-badge" title="Build version">v0.1.0</span>
+        <span class="build-badge" title="major.minor.components.build">{BUILD_VERSION}</span>
         <ThemeToggle {mode} onToggle={() => (mode = mode === 'light' ? 'dark' : 'light')} />
       </div>
     </header>
@@ -94,10 +95,10 @@
   .app-mark { color: var(--text-color-kumo-brand); font-size: 22px; line-height: 1; }
   .topbar-right { display: flex; align-items: center; gap: 8px; }
   .build-badge {
-    font-size: 11px; font-weight: 600; font-family: ui-monospace, monospace;
+    font-size: 9px; font-weight: 600; font-family: ui-monospace, monospace;
     color: var(--text-color-kumo-muted, #666);
     border: 1px solid var(--color-kumo-hairline);
-    border-radius: 999px; padding: 2px 8px; white-space: nowrap;
+    border-radius: 999px; padding: 1px 6px; white-space: nowrap;
   }
   .drawer-btn-inline { display: inline-flex; align-items: center; justify-content: center; background: none; border: none; cursor: pointer; color: var(--text-color-kumo-default); padding: 6px; border-radius: 6px; }
   .drawer-btn-inline:hover { background: var(--color-kumo-fill); }
