@@ -3,6 +3,13 @@
 Semua perubahan user-facing dicatat di sini, ditulis bareng kode di ronde yang sama.
 
 ## [Unreleased]
+## [layer-card] port LayerCard + LayerCardDoc 1:1 web (0.1.9.25)
+- Cek web kumo-ui.com/layer-card + original layer-card.tsx + LayerCardDemo + FilterMockupDemo + mdx.
+- LayerCard.svelte (layered prop auto surface/layered) + Primary + Secondary + variants JS.
+- LayerCardDoc 1:1 web: hero Next Steps + Installation Barrel/Granular + Usage + Surface + Basic/Multiple/Filter/TestIDs + 3 API tables.
+- Filter demo interaktif: search + tab filter, footer Showing x of 3 (verified 1 of 3).
+- Snippet Svelte @dxd/kumo; ArrowRight phosphor lokal.
+
 ## [docs] nav collapse animasi + indent (0.1.8.24)
 - Animasi expand/collapse smooth via grid-template-rows 0fr->1fr 0.25s + opacity (ganti {#if} instan).
 - Indent parent 8px + guide line hairline kiri + child padding 8px; chev rotate 90deg.

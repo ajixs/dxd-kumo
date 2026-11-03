@@ -185,6 +185,28 @@ export const COMPONENT_REGISTRY = {
       { name: 'children', type: 'Snippet', default: '—', description: 'Text content.' },
     ],
   },
+  LayerCard: {
+    description: 'Card container for both simple surfaces and layered layouts.',
+    props: [
+      { name: 'layered', type: 'boolean', default: 'true', description: 'Layered mode (Secondary + Primary). Set false for single-surface card.' },
+      { name: 'children', type: 'Snippet', default: '—', description: 'Card content, or LayerCardSecondary + LayerCardPrimary.' },
+      { name: 'className', type: 'string', default: "''", description: 'Additional CSS classes.' },
+    ],
+  },
+  LayerCardPrimary: {
+    description: 'Main content area of a layered card.',
+    props: [
+      { name: 'children', type: 'Snippet', default: '—', description: 'Primary content.' },
+      { name: 'className', type: 'string', default: "''", description: 'Additional CSS classes.' },
+    ],
+  },
+  LayerCardSecondary: {
+    description: 'Header row of a layered card.',
+    props: [
+      { name: 'children', type: 'Snippet', default: '—', description: 'Header content.' },
+      { name: 'className', type: 'string', default: "''", description: 'Additional CSS classes.' },
+    ],
+  },
 };
 
 export function getComponentData(name) {
