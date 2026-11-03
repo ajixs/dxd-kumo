@@ -55,8 +55,12 @@
   });
 
   function handleInput(event) {
-    const value = event.currentTarget.value;
-    onDraftChange?.(value);
+    onDraftChange?.(event.currentTarget.value);
+  }
+
+  function commitDraft() {
+    onDraftChange?.(code);
+    editing = !editing;
   }
 
   async function copy() {
@@ -82,7 +86,7 @@
   {:else if html}{@html html}{:else}<pre class="snippet-pre"><code>{code}</code></pre>{/if}
   <div class="snippet-actions">
     {#if editable}
-      <button type="button" class="snippet-edit-btn" aria-label={editing ? 'Done editing' : 'Edit code'} title={editing ? 'Done editing' : 'Edit code'} onclick={() => (editing = !editing)}>
+      <button type="button" class="snippet-edit-btn" aria-label={editing ? 'Done editing' : 'Edit code'} title={editing ? 'Done editing' : 'Edit code'} onclick={commitDraft}>
         <Icon name={editing ? 'check' : 'pencil'} size={16} />
       </button>
     {/if}
