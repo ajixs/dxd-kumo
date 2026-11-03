@@ -1,5 +1,7 @@
 <script>
   import Label from '../custom/Label.svelte';
+  import Field from '../custom/Field.svelte';
+  import Input from '../custom/Input.svelte';
   import Snippet from './Snippet.svelte';
   import PropsTable from './PropsTable.svelte';
   import ComponentExample from './ComponentExample.svelte';
@@ -11,6 +13,17 @@
   const optionalCode = `<Label showOptional>Middle Name</Label>`;
   const tooltipCode = `<Label tooltip="We'll use this to send you updates">Email</Label>`;
   const reactNodeCode = `<Label><span>Custom label with <strong>bold</strong> text</span></Label>`;
+  const mixedCode = `<script>
+  import { Field, Input } from "@dxd/kumo";
+<\/script>
+
+<Field label="Email" required>
+  <Input placeholder="you@example.com" aria-label="Email" />
+</Field>
+<Field label="Nickname" required={false}>
+  <Input placeholder="What should we call you?" aria-label="Nickname" />
+</Field>`;
+  const standaloneCode = `<Label tooltip="This field is mandatory">Username</Label>`;
 </script>
 
 <h1>Label</h1>
@@ -46,6 +59,23 @@
 <h3>Rich Content</h3>
 <ComponentExample code={reactNodeCode}>
   <Label><span>Custom label with <strong>bold</strong> text</span></Label>
+</ComponentExample>
+
+<h3>Form with Mixed Fields</h3>
+<p>Real-world example showing required and optional fields together.</p>
+<ComponentExample code={mixedCode}>
+  <Field label="Email" required>
+    <Input placeholder="you@example.com" aria-label="Email" />
+  </Field>
+  <Field label="Nickname" required={false}>
+    <Input placeholder="What should we call you?" aria-label="Nickname" />
+  </Field>
+</ComponentExample>
+
+<h3>Standalone Label</h3>
+<p>Use Label directly for custom layouts or non-form contexts.</p>
+<ComponentExample code={standaloneCode}>
+  <Label tooltip="This field is mandatory">Username</Label>
 </ComponentExample>
 
 <h2>API Reference</h2>

@@ -74,14 +74,16 @@ const filterCode = `<script>
   let filter = $state("all");
   let search = $state("");
   const origins = [
-    { origin: "challenges.cloudflare.com", s2xx: 1, s4xx: 0, duration: "95.4ms" },
-    { origin: "Unknown", s2xx: 19, s4xx: 7, duration: "463.7ms" },
-    { origin: "api.example.com", s2xx: 42, s4xx: 3, duration: "128.1ms" }
+    { origin: "challenges.cloudflare.com", s2xx: 1, s3xx: 0, s4xx: 0, s5xx: 0, duration: "95.4ms" },
+    { origin: "Unknown", s2xx: 19, s3xx: 2, s4xx: 7, s5xx: 1, duration: "463.7ms" },
+    { origin: "api.example.com", s2xx: 42, s3xx: 5, s4xx: 3, s5xx: 0, duration: "128.1ms" }
   ];
   let filtered = $derived(
     origins.filter((o) => {
       if (filter === "2xx" && o.s2xx === 0) return false;
       if (filter === "4xx" && o.s4xx === 0) return false;
+      if (filter === "3xx" && o.s3xx === 0) return false;
+      if (filter === "5xx" && o.s5xx === 0) return false;
       if (search && !o.origin.toLowerCase().includes(search.toLowerCase())) return false;
       return true;
     })
@@ -94,7 +96,7 @@ const filterCode = `<script>
     <div class="mb-2 flex items-center gap-3">
       <Input size="sm" placeholder="Filter origins…" aria-label="Filter origins" value={search} oninput={(e) => (search = e.target.value)} class="min-w-0 flex-1" />
       <div class="flex shrink-0 gap-1" role="tablist" aria-label="Status filter">
-        {#each ["all", "2xx", "4xx"] as t}
+        {#each ["all", "2xx", "3xx", "4xx", "5xx"] as t}
           <button type="button" role="tab" aria-selected={filter === t} onclick={() => (filter = t)}>{t === "all" ? "All" : t}</button>
         {/each}
       </div>
@@ -118,14 +120,16 @@ const testIdCode = `<LayerCard class="w-[250px]">
 let filter = $state("all");
 let search = $state("");
 const origins = [
-  { origin: "challenges.cloudflare.com", s2xx: 1, s4xx: 0, duration: "95.4ms" },
-  { origin: "Unknown", s2xx: 19, s4xx: 7, duration: "463.7ms" },
-  { origin: "api.example.com", s2xx: 42, s4xx: 3, duration: "128.1ms" }
+  { origin: "challenges.cloudflare.com", s2xx: 1, s3xx: 0, s4xx: 0, s5xx: 0, duration: "95.4ms" },
+  { origin: "Unknown", s2xx: 19, s3xx: 2, s4xx: 7, s5xx: 1, duration: "463.7ms" },
+  { origin: "api.example.com", s2xx: 42, s3xx: 5, s4xx: 3, s5xx: 0, duration: "128.1ms" }
 ];
 let filtered = $derived(
   origins.filter((o) => {
     if (filter === "2xx" && o.s2xx === 0) return false;
     if (filter === "4xx" && o.s4xx === 0) return false;
+      if (filter === "3xx" && o.s3xx === 0) return false;
+      if (filter === "5xx" && o.s5xx === 0) return false;
     if (search && !o.origin.toLowerCase().includes(search.toLowerCase())) return false;
     return true;
   })
@@ -218,7 +222,7 @@ let filtered = $derived(
           class="min-w-0 flex-1"
         />
         <div class="flex shrink-0 gap-1" role="tablist" aria-label="Status filter">
-          {#each ["all", "2xx", "4xx"] as t}
+          {#each ["all", "2xx", "3xx", "4xx", "5xx"] as t}
             <button
               type="button"
               role="tab"
