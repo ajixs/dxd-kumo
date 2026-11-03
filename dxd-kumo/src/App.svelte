@@ -62,9 +62,12 @@
         <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2 4h12v1.5H2zm0 3.5h12V9H2zm0 3.5h12v1.5H2z"/></svg>
       </button>
       <button type="button" class="app-icon" onclick={() => navigate('loader')} aria-label="Kumo home">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 18a4.5 4.5 0 1 1 .8-8.92A5.5 5.5 0 0 1 18.6 10.5 3.75 3.75 0 0 1 17.5 18H7Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <span class="app-mark">⬢</span>
       </button>
-      <ThemeToggle {mode} onToggle={() => (mode = mode === 'light' ? 'dark' : 'light')} />
+      <div class="topbar-right">
+        <span class="build-badge" title="Build version">v0.1.0</span>
+        <ThemeToggle {mode} onToggle={() => (mode = mode === 'light' ? 'dark' : 'light')} />
+      </div>
     </header>
     <main class="kumo-prose">
       <Page {...pageProps} />
@@ -88,6 +91,14 @@
   }
   .app-icon { display: inline-flex; align-items: center; justify-content: center; background: none; border: none; cursor: pointer; color: var(--text-color-kumo-default); padding: 4px; border-radius: 6px; }
   .app-icon:hover { background: var(--color-kumo-fill); }
+  .app-mark { color: var(--text-color-kumo-brand); font-size: 22px; line-height: 1; }
+  .topbar-right { display: flex; align-items: center; gap: 8px; }
+  .build-badge {
+    font-size: 11px; font-weight: 600; font-family: ui-monospace, monospace;
+    color: var(--text-color-kumo-muted, #666);
+    border: 1px solid var(--color-kumo-hairline);
+    border-radius: 999px; padding: 2px 8px; white-space: nowrap;
+  }
   .drawer-btn-inline { display: inline-flex; align-items: center; justify-content: center; background: none; border: none; cursor: pointer; color: var(--text-color-kumo-default); padding: 6px; border-radius: 6px; }
   .drawer-btn-inline:hover { background: var(--color-kumo-fill); }
   main { padding: 24px; max-width: 960px; margin: 0 auto; }
