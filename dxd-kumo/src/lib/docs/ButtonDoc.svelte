@@ -1,5 +1,11 @@
 <script>
   import Button from '../custom/Button.svelte';
+  import Snippet from './Snippet.svelte';
+
+  const installCode = `import { Button } from '@dxd/kumo';`;
+  const usageCode = `<Button variant="primary" onclick={handleSave}>Save</Button>
+<Button variant="destructive" loading>Deleting...</Button>
+<Button shape="square" icon="+" aria-label="Add" />`;
 </script>
 
 <h1>Button</h1>
@@ -39,12 +45,10 @@
 <Button title="Tooltip info" variant="secondary">Hover saya</Button>
 
 <h2>Installation</h2>
-<pre><code>import &#123; Button &#125; from '@dxd/kumo';</code></pre>
+<Snippet code={installCode} lang="js" />
 
 <h2>Usage</h2>
-<pre><code>&lt;Button variant="primary" onclick=&#123;handleSave&#125;&gt;Save&lt;/Button&gt;
-&lt;Button variant="destructive" loading&gt;Deleting...&lt;/Button&gt;
-&lt;Button shape="square" icon="+" aria-label="Add" /&gt;</code></pre>
+<Snippet code={usageCode} lang="svelte" />
 
 <h2>API Reference</h2>
 <ul>
