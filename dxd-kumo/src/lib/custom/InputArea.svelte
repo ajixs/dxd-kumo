@@ -52,7 +52,7 @@
     let height = isBorderBox ? node.scrollHeight + borders : node.scrollHeight - padding;
     const fontSize = parsePx(style.fontSize);
     let lineHeight = parsePx(style.lineHeight);
-    if (!lineHeight && fontSize) lineHeight = fontSize * 1.5;
+    if (!lineHeight && fontSize) lineHeight = fontSize * 1.2;
     if (minRows > 0 && lineHeight) {
       const minH = isBorderBox ? minRows * lineHeight + padding + borders : minRows * lineHeight;
       height = Math.max(height, minH);

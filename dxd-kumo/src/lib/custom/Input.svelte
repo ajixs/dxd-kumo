@@ -66,10 +66,10 @@
   );
 
   const pmAttrs = $derived(passwordManagerIgnore ? {
-    "data-1p-ignore": "",
-    "data-bwignore": "",
+    "data-1p-ignore": "true",
+    "data-bwignore": "true",
     "data-form-type": "other",
-    "data-lpignore": "",
+    "data-lpignore": "true",
   } : {});
   // Snippet label via children: <Input>{#snippet label()}...{/snippet}</Input>
   const labelSnippet = $derived(children?.label);

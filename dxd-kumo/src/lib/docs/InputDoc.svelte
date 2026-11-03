@@ -194,7 +194,7 @@
 </ComponentExample>
 
 <h3>Controlled with onValueChange</h3>
-<p><code>onValueChange</code> is a convenience handler that gives you the string value directly — no event unwrapping needed.</p>
+<p><code>onValueChange</code> is a convenience handler that gives you the string value directly — no event unwrapping needed. The same pattern is used by Select, Combobox, and Radio.Group.</p>
 <ComponentExample code={onValueChangeCode}>
   <Input label="With onValueChange" placeholder="Type something..." description={controlledValue ? `Value: ${controlledValue}` : 'Receives the value directly'} value={controlledValue} onValueChange={(v) => (controlledValue = v)} />
 </ComponentExample>
