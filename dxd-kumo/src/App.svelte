@@ -53,7 +53,12 @@
   </div>
   <div class="content">
     <header class="topbar">
-      <span class="crumb">{current}</span>
+      <button type="button" class="drawer-btn-inline" onclick={() => (drawerOpen = true)} aria-label="Open navigation">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2 4h12v1.5H2zm0 3.5h12V9H2zm0 3.5h12v1.5H2z"/></svg>
+      </button>
+      <button type="button" class="app-icon" onclick={() => navigate('loader')} aria-label="Kumo home">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 18a4.5 4.5 0 1 1 .8-8.92A5.5 5.5 0 0 1 18.6 10.5 3.75 3.75 0 0 1 17.5 18H7Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      </button>
       <ThemeToggle {mode} onToggle={() => (mode = mode === 'light' ? 'dark' : 'light')} />
     </header>
     <main class="kumo-prose">
@@ -76,7 +81,10 @@
     background: var(--color-kumo-base);
     position: sticky; top: 0; z-index: 10;
   }
-  .crumb { font-size: var(--text-sm); color: var(--text-color-kumo-subtle); text-transform: capitalize; }
+  .app-icon { display: inline-flex; align-items: center; justify-content: center; background: none; border: none; cursor: pointer; color: var(--text-color-kumo-default); padding: 4px; border-radius: 6px; }
+  .app-icon:hover { background: var(--color-kumo-fill); }
+  .drawer-btn-inline { display: inline-flex; align-items: center; justify-content: center; background: none; border: none; cursor: pointer; color: var(--text-color-kumo-default); padding: 6px; border-radius: 6px; }
+  .drawer-btn-inline:hover { background: var(--color-kumo-fill); }
   main { padding: 24px; max-width: 960px; margin: 0 auto; }
   .drawer-btn {
     display: none; position: fixed; top: 12px; left: 12px; z-index: 40;
@@ -85,7 +93,7 @@
   }
   .scrim { display: none; }
   .sidebar-wrap { display: contents; }
-  @media (max-width: 768px) {
+  @media (max-width: 767px) {
     .drawer-btn { display: block; }
     .topbar { padding-left: 52px; }
     .sidebar-wrap { display: block; }

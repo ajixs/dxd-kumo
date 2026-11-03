@@ -7,7 +7,6 @@
 
   // Grup collapsible — Components terbuka default, sisanya tertutup.
   let open = $state({ components: true, charts: false, blocks: false });
-  let query = $state('');
 
   const GROUPS = [
     { key: 'components', title: 'Components', items: NAV_COMPONENTS },
@@ -19,12 +18,6 @@
   const AVAILABLE = new Set(['loader', 'tooltip', 'button']);
   function isAvailable(slug) {
     return AVAILABLE.has(slug);
-  }
-
-  function matches(item) {
-    const q = query.trim().toLowerCase();
-    if (!q) return true;
-    return item.label.toLowerCase().includes(q) || item.slug.includes(q);
   }
 
   function go(slug) {
@@ -57,7 +50,7 @@
 
   <div class="nav-group">
     <ul>
-      {#each NAV_STATIC.filter(matches) as item}
+      {#each NAV_STATIC as item}
         <li>
           <button
             type="button"
@@ -88,9 +81,9 @@
         {group.title}
         <span class="nav-count">{group.items.length}</span>
       </button>
-      {#if open[group.key] || query.trim()}
+      {#if open[group.key]}
         <ul>
-          {#each group.items.filter(matches) as item}
+          {#each group.items as item}
             <li>
               <button
                 type="button"
@@ -109,14 +102,6 @@
     </div>
   {/each}
 
-  <div class="nav-filter">
-    <input
-      type="search"
-      placeholder="Filter…"
-      bind:value={query}
-      aria-label="Filter navigation"
-    />
-  </div>
 </nav>
 
 <style>
@@ -169,11 +154,5 @@
   .nav-count {
     margin-left: auto; font-size: 11px; font-weight: 400;
     background: var(--color-kumo-fill); border-radius: 8px; padding: 0 6px;
-  }
-  .nav-filter { padding: 12px 0 4px; position: sticky; bottom: 0; background: var(--color-kumo-base); }
-  .nav-filter input {
-    width: 100%; box-sizing: border-box; padding: 6px 8px; border-radius: 6px;
-    border: 1px solid var(--color-kumo-hairline); background: var(--color-kumo-base);
-    color: var(--text-color-kumo-default); font-size: var(--text-sm);
   }
 </style>
