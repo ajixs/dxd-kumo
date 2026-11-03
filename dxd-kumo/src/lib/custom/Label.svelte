@@ -26,7 +26,7 @@
 
 {#if asContent}
   <span class={cn(labelContentVariants(), className)}>
-    {children}
+    {@render children?.()}
     {#if showOptional}
       <span class="font-normal text-kumo-subtle">{optionalLabel}</span>
     {/if}
@@ -36,7 +36,7 @@
   </span>
 {:else}
   <label for={htmlFor} class={cn(labelVariants(), labelContentVariants(), className)}>
-    {children}
+    {@render children?.()}
     {#if showOptional}
       <span class="font-normal text-kumo-subtle">{optionalLabel}</span>
     {/if}
