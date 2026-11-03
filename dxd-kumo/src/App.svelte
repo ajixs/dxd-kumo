@@ -106,19 +106,21 @@
     .drawer-btn-inline { display: inline-flex; }
   }
   .scrim { display: none; }
-  .sidebar-wrap { display: contents; }
-  .sidebar-wrap.collapsed { display: none; }
+  .sidebar-wrap {
+    width: 240px; flex-shrink: 0; overflow: hidden;
+    transition: width 0.25s ease, opacity 0.25s ease, margin 0.25s ease;
+  }
+  .sidebar-wrap :global(.sidenav) { width: 240px; }
+  .sidebar-wrap.collapsed { width: 0; opacity: 0; margin: 0; }
   @media (max-width: 767px) {
     .topbar { padding-left: 52px; }
-    .sidebar-wrap { display: block; }
-    .sidebar-wrap.collapsed { display: block; }
+    .sidebar-wrap { width: auto; overflow: visible; opacity: 1; }
+    .sidebar-wrap.collapsed { width: auto; opacity: 1; }
     .sidebar-wrap { position: fixed; inset: 0; z-index: 50; pointer-events: none; }
-    .sidebar-wrap :global(.sidenav) { transform: translateX(-100%); transition: transform 0.2s; height: 100vh; }
+    .sidebar-wrap :global(.sidenav) { transform: translateX(-100%); transition: transform 0.25s ease; height: 100vh; }
     .sidebar-wrap.open { pointer-events: auto; }
     .sidebar-wrap.open :global(.sidenav) { transform: translateX(0); }
-    .sidebar-wrap.open .scrim {
-      display: block; position: fixed; inset: 0;
-      background: rgba(0, 0, 0, 0.4);
-    }
+    .sidebar-wrap .scrim { display: block; position: fixed; inset: 0; background: rgba(0,0,0,0.4); opacity: 0; pointer-events: none; transition: opacity 0.25s ease; }
+    .sidebar-wrap.open .scrim { opacity: 1; pointer-events: auto; }
   }
 </style>

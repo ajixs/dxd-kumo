@@ -43,3 +43,4 @@ Semua perubahan user-facing dicatat di sini, ditulis bareng kode di ronde yang s
 - `[topbar] hamburger desktop toggle sidebar` (collapse/show, drawer mobile tetap). Dikerjakan lucif-coder, disupervisi + verifikasi toggle.
 - `[topbar] hamburger mobile floating + desktop inline` (media query 768px, masing-masing buka drawer / toggle collapse). Dikerjakan lucif-coder, disupervisi + verifikasi dua viewport.
 - `[topbar] hamburger floating hide saat drawer mobile terbuka` (`class:hidden`, tampil lagi saat tertutup). Dikerjakan lucif-coder, disupervisi + verifikasi.
+- `[topbar] animasi sidebar smooth 0.25s` (width/opacity/margin transition, bukan display:none; mobile slide+fade). Dikerjakan lucif-coder, disupervisi + verifikasi.
