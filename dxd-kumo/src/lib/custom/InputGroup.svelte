@@ -6,6 +6,7 @@ import { INPUT_GROUP_HAS_CLASSES } from "./input-group-variants.js";
 import Field from "./Field.svelte";
 
 let {
+  focusMode = "auto",
   size = "base",
   children,
   class: klass = "",
@@ -19,12 +20,16 @@ let {
 
 const inputId = `ig-${Math.random().toString(36).slice(2, 9)}`;
 
+let nonGhostButtons = $state(0);
 setContext("input-group", {
   get size() { return size; },
   get disabled() { return disabled; },
   get error() { return error; },
   get inputId() { return inputId; },
+  registerButton: (variant) => { if (variant !== undefined && variant !== "ghost") nonGhostButtons++; },
 });
+// auto: container bila semua ghost (satu ring bersama); individual bila ada non-ghost.
+const effMode = $derived(focusMode !== "auto" ? focusMode : (nonGhostButtons > 0 ? "individual" : "container"));
 
 const containerClass = $derived(
   cn(
@@ -32,7 +37,7 @@ const containerClass = $derived(
     inputVariants({ size }),
     "data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
     "overflow-hidden",
-    "focus-within:ring-[1.5px] focus-within:ring-kumo-focus/50",
+    effMode === "container" ? "focus-within:ring-[1.5px] focus-within:ring-kumo-focus/50" : "",
     "has-[input[aria-invalid=true]]:ring-kumo-danger",
     "px-0",
     "flex items-center gap-0",
@@ -49,13 +54,13 @@ const containerClass = $derived(
 
 {#if label}
   <Field {label} {description} {error} {required} {labelTooltip}>
-    <div data-slot="input-group" data-disabled={disabled ? "" : undefined} class={containerClass} role="group">
+    <div data-slot="input-group" data-focus-mode={effMode} data-disabled={disabled ? "" : undefined} class={containerClass} role="group">
       <label for={inputId} class="absolute inset-0 z-0 mb-0! cursor-text" aria-hidden="true"></label>
       {@render children?.()}
     </div>
   </Field>
 {:else}
-  <label data-slot="input-group" data-disabled={disabled ? "" : undefined} class={containerClass + " mb-0!"} role="group">
+  <label data-slot="input-group" data-focus-mode={effMode} data-disabled={disabled ? "" : undefined} class={containerClass + " mb-0!"} role="group">
     {@render children?.()}
   </label>
 {/if}

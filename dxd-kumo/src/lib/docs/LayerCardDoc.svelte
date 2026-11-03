@@ -25,9 +25,7 @@ const heroCode = `<script>
 
 const barrelCode = `import { LayerCard, Button } from "@dxd/kumo";`;
 
-const granularCode = `import LayerCard from "@dxd/kumo/LayerCard";
-import LayerCardPrimary from "@dxd/kumo/LayerCardPrimary";
-import LayerCardSecondary from "@dxd/kumo/LayerCardSecondary";`;
+const granularCode = `import { LayerCard, LayerCardPrimary, LayerCardSecondary } from "@dxd/kumo/components/layer-card";`;
 
 const usageCode = `<LayerCard class="w-[250px]">
   <LayerCardSecondary>Documentation</LayerCardSecondary>

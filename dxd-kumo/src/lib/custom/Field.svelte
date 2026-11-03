@@ -1,10 +1,12 @@
 <script>
+  import { setContext } from "svelte";
   import { cn } from '../../utils/cn.js';
   import Label from './Label.svelte';
   import { normalizeFieldError, uniqueId } from './field-variants.js';
   import { fieldVariants } from './field-variants.js';
 
   let {
+    fieldId = undefined,
     children,
     label,
     required,
@@ -14,33 +16,38 @@
     controlFirst = false,
     hideLabel = false,
     class: klass = '',
+    className = '',
   } = $props();
 
-  let id = $state('');
-  $effect(() => {
-    id = uniqueId('field');
-  });
+  // ID stabil: dari prop (Input) atau buat sendiri.
+  const id = fieldId ?? uniqueId('field');
+  function focusControl() {
+    try { document.getElementById(id)?.focus(); } catch {}
+  }
+  setContext("field", { id, focusControl });
 
   const showOptional = required === false;
   const rendersNothing = (node) => node == null || typeof node === 'boolean' || node === '';
   const hasLabelContent = !rendersNothing(label) || showOptional || !rendersNothing(labelTooltip);
-  const hasError = !!normalizeFieldError(error);
+  const normError = $derived(normalizeFieldError(error));
+  // match: true/string tampil; false sembunyi (paritas FieldBase.Error match).
+  const showError = $derived(normError && normError.match !== false);
 </script>
 
-{#if hasError || hasLabelContent}
+{#if showError || hasLabelContent}
   <div class={cn(fieldVariants({ controlFirst }), klass, className)}>
     {#if hasLabelContent && !hideLabel}
-      <Label for={id} showOptional={showOptional} tooltip={labelTooltip} asContent>
+      <Label for={id} showOptional={showOptional} tooltip={labelTooltip} asContent onclick={focusControl} onkeydown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); focusControl(); } }} tabindex="0" role="none">
         {label}
       </Label>
     {/if}
     {@render children?.()}
-    {#if hasError}
-      <p class="text-sm leading-snug text-kumo-danger col-span-full" role="alert">
-        {normalizeFieldError(error).message}
+    {#if showError}
+      <p class="text-sm leading-snug text-kumo-danger col-span-full select-none" role="alert">
+        {normError.message}
       </p>
     {/if}
-    {#if !hasError && description}
+    {#if !showError && description}
       <p class="text-sm leading-snug text-kumo-subtle col-span-full">
         {description}
       </p>

@@ -8,7 +8,7 @@
   import Snippet from "./Snippet.svelte";
   import PropsTable from "./PropsTable.svelte";
 
-  const barrelCode = `import { InputGroup } from "@dxd/kumo";`;
+  const barrelCode = `import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput, InputGroupSuffix } from "@dxd/kumo";`;
   const granularCode = `import { InputGroup } from "@dxd/kumo/components/input-group";`;
 
   let heroValue = $state("kumo");
@@ -26,88 +26,88 @@
   }
 
   const heroCode = `<script>
-  import { InputGroup, Loader } from "@dxd/kumo";
+  import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupSuffix, Loader } from "@dxd/kumo";
   let status = $state("success");
   let value = $state("kumo");
   // typing -> loading (1.5s) -> success check
 <\/script>
 
 <InputGroup>
-  <InputGroup.Input maxlength={20} value={value} />
-  <InputGroup.Suffix>.workers.dev</InputGroup.Suffix>
+  <InputGroupInput maxlength={20} value={value} />
+  <InputGroupSuffix>.workers.dev</InputGroupSuffix>
   {#if status !== "idle"}
-    <InputGroup.Addon align="end">
+    <InputGroupAddon align="end">
       {#if status === "loading"}
         <Loader />
       {:else}
         <!-- CheckCircle icon -->
       {/if}
-    </InputGroup.Addon>
+    </InputGroupAddon>
   {/if}
 </InputGroup>`;
 
   const fieldCode = `<script>
-  import { InputGroup } from "@dxd/kumo";
+  import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput, InputGroupSuffix } from "@dxd/kumo";
 <\/script>
 
 <InputGroup label="Search" description="Find pages, components, and more">
-  <InputGroup.Addon>
+  <InputGroupAddon>
     <svg><!-- magnifier icon --></svg>
-  </InputGroup.Addon>
-  <InputGroup.Input placeholder="Search..." />
+  </InputGroupAddon>
+  <InputGroupInput placeholder="Search..." />
 </InputGroup>`;
 
   const bareCode = `<script>
-  import { InputGroup } from "@dxd/kumo";
+  import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput, InputGroupSuffix } from "@dxd/kumo";
 <\/script>
 
 <InputGroup>
-  <InputGroup.Addon>
+  <InputGroupAddon>
     <svg><!-- magnifier icon --></svg>
-  </InputGroup.Addon>
-  <InputGroup.Input placeholder="Search..." aria-label="Search" />
+  </InputGroupAddon>
+  <InputGroupInput placeholder="Search..." aria-label="Search" />
 </InputGroup>`;
 
   const iconCode = `<InputGroup>
-  <InputGroup.Addon>
+  <InputGroupAddon>
     <svg width="18" height="18" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg>
-  </InputGroup.Addon>
-  <InputGroup.Input placeholder="Search..." aria-label="Search" />
+  </InputGroupAddon>
+  <InputGroupInput placeholder="Search..." aria-label="Search" />
 </InputGroup>`;
 
   const textCode = `<InputGroup>
-  <InputGroup.Addon>https://</InputGroup.Addon>
-  <InputGroup.Input placeholder="example.com" aria-label="Website" />
+  <InputGroupAddon>https://</InputGroupAddon>
+  <InputGroupInput placeholder="example.com" aria-label="Website" />
 </InputGroup>
 <InputGroup>
-  <InputGroup.Input placeholder="100" aria-label="Amount" />
-  <InputGroup.Addon align="end">USD</InputGroup.Addon>
+  <InputGroupInput placeholder="100" aria-label="Amount" />
+  <InputGroupAddon align="end">USD</InputGroupAddon>
 </InputGroup>`;
 
   const buttonCode = `<script>
-  import { InputGroup } from "@dxd/kumo";
+  import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput, InputGroupSuffix } from "@dxd/kumo";
   let show = $state(false);
   let searchValue = $state("search");
 <\/script>
 
 <div class="flex flex-col gap-4">
   <InputGroup>
-    <InputGroup.Input type={show ? "text" : "password"} value="password" aria-label="Password" />
-    <InputGroup.Addon align="end">
-      <InputGroup.Button shape="square" aria-label={show ? "Hide password" : "Show password"} onclick={() => (show = !show)}>
+    <InputGroupInput type={show ? "text" : "password"} value="password" aria-label="Password" />
+    <InputGroupAddon align="end">
+      <InputGroupButton shape="square" aria-label={show ? "Hide password" : "Show password"} onclick={() => (show = !show)}>
         <!-- Eye / EyeSlash icon -->
-      </InputGroup.Button>
-    </InputGroup.Addon>
+      </InputGroupButton>
+    </InputGroupAddon>
   </InputGroup>
   <InputGroup>
-    <InputGroup.Addon><!-- magnifier icon --></InputGroup.Addon>
-    <InputGroup.Input value={searchValue} placeholder="Search" aria-label="Search" />
+    <InputGroupAddon><!-- magnifier icon --></InputGroupAddon>
+    <InputGroupInput value={searchValue} placeholder="Search" aria-label="Search" />
     {#if searchValue}
-      <InputGroup.Addon align="end">
-        <InputGroup.Button shape="square" aria-label="Clear search" />
-      </InputGroup.Addon>
+      <InputGroupAddon align="end">
+        <InputGroupButton shape="square" aria-label="Clear search" />
+      </InputGroupAddon>
     {/if}
-    <InputGroup.Button variant="secondary">Search</InputGroup.Button>
+    <InputGroupButton variant="secondary">Search</InputGroupButton>
   </InputGroup>
 </div>`;
 
@@ -115,47 +115,47 @@
   let btnSearch = $state("search");
 
   const tooltipBtnCode = `<InputGroup>
-  <InputGroup.Input placeholder="my-worker" aria-label="Worker name" />
-  <InputGroup.Addon align="end">
-    <InputGroup.Button tooltip="Query language help" aria-label="Query language help">?</InputGroup.Button>
-  </InputGroup.Addon>
+  <InputGroupInput placeholder="my-worker" aria-label="Worker name" />
+  <InputGroupAddon align="end">
+    <InputGroupButton tooltip="Query language help" aria-label="Query language help">?</InputGroupButton>
+  </InputGroupAddon>
 </InputGroup>`;
 
   const kbdCode = `<InputGroup>
-  <InputGroup.Input placeholder="Search..." aria-label="Search" />
-  <InputGroup.Addon align="end"><kbd>⌘K</kbd></InputGroup.Addon>
+  <InputGroupInput placeholder="Search..." aria-label="Search" />
+  <InputGroupAddon align="end"><kbd>⌘K</kbd></InputGroupAddon>
 </InputGroup>`;
 
   const loadingCode = `<InputGroup>
-  <InputGroup.Input value="checking..." aria-label="Username" />
-  <InputGroup.Addon align="end">
+  <InputGroupInput value="checking..." aria-label="Username" />
+  <InputGroupAddon align="end">
     <span class="kumo-loader" aria-label="Loading"></span>
-  </InputGroup.Addon>
+  </InputGroupAddon>
 </InputGroup>`;
 
   const suffixCode = `<InputGroup label="Subdomain">
-  <InputGroup.Input aria-label="Subdomain" placeholder="my-site" />
-  <InputGroup.Suffix>.workers.dev</InputGroup.Suffix>
+  <InputGroupInput aria-label="Subdomain" placeholder="my-site" />
+  <InputGroupSuffix>.workers.dev</InputGroupSuffix>
 </InputGroup>`;
 
   const sizesCode = `<InputGroup size="xs">
-  <InputGroup.Input placeholder="Extra small" aria-label="Extra small" />
+  <InputGroupInput placeholder="Extra small" aria-label="Extra small" />
 </InputGroup>
 <InputGroup size="sm">
-  <InputGroup.Input placeholder="Small" aria-label="Small" />
+  <InputGroupInput placeholder="Small" aria-label="Small" />
 </InputGroup>
 <InputGroup>
-  <InputGroup.Input placeholder="Base (default)" aria-label="Base" />
+  <InputGroupInput placeholder="Base (default)" aria-label="Base" />
 </InputGroup>
 <InputGroup size="lg">
-  <InputGroup.Input placeholder="Large" aria-label="Large" />
+  <InputGroupInput placeholder="Large" aria-label="Large" />
 </InputGroup>`;
 
   const statesCode = `<InputGroup label="Email" error="Please enter a valid email address">
-  <InputGroup.Input placeholder="you@example.com" aria-label="Email" value="invalid-email" />
+  <InputGroupInput placeholder="you@example.com" aria-label="Email" value="invalid-email" />
 </InputGroup>
 <InputGroup label="Username" description="3-20 characters, alphanumeric only" disabled>
-  <InputGroup.Input placeholder="Choose a username" aria-label="Username" />
+  <InputGroupInput placeholder="Choose a username" aria-label="Username" />
 </InputGroup>`;
 </script>
 

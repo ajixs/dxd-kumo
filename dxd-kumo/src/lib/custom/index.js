@@ -11,6 +11,8 @@ export { labelVariants, KUMO_LABEL_VARIANTS, KUMO_LABEL_DEFAULT_VARIANTS } from 
 export { default as Field } from './Field.svelte';
 export { fieldVariants, KUMO_FIELD_VARIANTS, KUMO_FIELD_DEFAULT_VARIANTS, normalizeFieldError, uniqueId } from './field-variants.js';
 export { default as Input } from './Input.svelte';
+export { default as InputArea } from './InputArea.svelte';
+export { default as Textarea } from './InputArea.svelte';
 export { inputVariants, KUMO_INPUT_VARIANTS, KUMO_INPUT_DEFAULT_VARIANTS } from './input-variants.js';
 export { default as InputGroup } from './InputGroup.svelte';
 export { default as InputGroupAddon } from './InputGroupAddon.svelte';

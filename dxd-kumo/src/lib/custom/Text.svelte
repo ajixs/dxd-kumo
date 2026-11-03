@@ -21,6 +21,13 @@
   } = $props();
 
   const isCopy = $derived(isCopyVariant(variant));
+  // Paritas TS-level enforcement asli (bold?: never utk mono/heading,
+  // as wajib utk heading deprecated): runtime warn ala Svelte.
+  $effect.pre(() => {
+    if (bold && !isCopy) console.warn('[kumo:text] prop bold hanya berlaku untuk varian copy; diabaikan.');
+    if (variant?.startsWith?.('heading') && variant !== 'heading' && as === undefined)
+      console.warn('[kumo:text] variant heading lama wajib prop as (h1-h6/span); default span dipakai.');
+  });
   const Tag = $derived(resolveTextElement(variant, as));
   const textClass = $derived(
     cn(
