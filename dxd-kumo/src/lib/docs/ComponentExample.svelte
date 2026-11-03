@@ -1,7 +1,7 @@
 <script>
   import Snippet from './Snippet.svelte';
 
-  let { code = '', lang = 'svelte', children } = $props();
+  let { code = '', lang = 'svelte', editable = true, children } = $props();
 </script>
 
 <div class="not-prose component-example">
@@ -9,7 +9,7 @@
     {#if children}{@render children()}{/if}
   </div>
   <div class="component-example-code">
-    <Snippet {code} {lang} />
+    <Snippet {code} {lang} {editable} />
   </div>
 </div>
 

@@ -2,11 +2,16 @@
   import { createHighlighterCore } from 'shiki/core';
   import { createJavaScriptRegexEngine } from 'shiki/engine/javascript';
 
-  let { code = '', lang = 'svelte' } = $props();
+  let { code = '', lang = 'svelte', editable = false } = $props();
 
   let copied = $state(false);
   let html = $state('');
   let timer;
+  // Teks yang bisa diedit user; copy ambil dari sini.
+  let draft = $state(code);
+  let editing = $state(false);
+  // Sinkron bila code berubah dari luar.
+  $effect(() => { if (!editing) draft = code; });
 
   let highlighterPromise;
   async function getHighlighter() {
@@ -42,7 +47,8 @@
       try {
         const hl = await getHighlighter();
         if (cancelled) return;
-        html = hl.codeToHtml(code, {
+        // Highlight dari draft bila sedang diedit, biar sinkron dengan textarea.
+        html = hl.codeToHtml(editing ? draft : code, {
           lang: LANG_MAP[lang] ?? 'svelte',
           themes: { light: 'github-light', dark: 'vesper' },
         });
@@ -53,10 +59,10 @@
 
   async function copy() {
     try {
-      await navigator.clipboard.writeText(code);
+      await navigator.clipboard.writeText(editing ? draft : code);
     } catch {
       const ta = document.createElement('textarea');
-      ta.value = code;
+      ta.value = editing ? draft : code;
       document.body.appendChild(ta);
       ta.select();
       document.execCommand('copy');
@@ -69,7 +75,15 @@
 </script>
 
 <div class="not-prose snippet-block">
-  {#if html}{@html html}{:else}<pre class="snippet-pre"><code>{code}</code></pre>{/if}
+  {#if editable && editing}
+    <textarea class="snippet-edit" bind:value={draft} rows={Math.min(24, Math.max(4, draft.split('\n').length + 1))} spellcheck="false"></textarea>
+  {:else if html}{@html html}{:else}<pre class="snippet-pre"><code>{code}</code></pre>{/if}
+  <div class="snippet-actions">
+    {#if editable}
+      <button type="button" class="snippet-edit-btn" aria-label={editing ? 'Done editing' : 'Edit code'} onclick={() => (editing = !editing)}>
+        {editing ? 'Done' : 'Edit'}
+      </button>
+    {/if}
   <button type="button" class="snippet-copy-btn" aria-label="Copy code to clipboard" onclick={copy}>
     <span class="snippet-copy-btn__icons">
       <span class="snippet-copy-btn__icon snippet-copy-btn__icon--check" class:show={copied} aria-hidden="true">
@@ -80,6 +94,7 @@
       </span>
     </span>
   </button>
+  </div>
 </div>
 
 <style>
@@ -116,11 +131,43 @@
   :global([data-mode="dark"]) .snippet-block :global(pre.shiki span) {
     color: var(--shiki-dark) !important;
   }
-  .snippet-copy-btn {
+  .snippet-actions {
     position: absolute;
     top: 0.75rem;
     right: 0.75rem;
     display: flex;
+    gap: 0.375rem;
+    align-items: center;
+  }
+  .snippet-edit-btn {
+    cursor: pointer;
+    border-radius: 0.375rem;
+    border: none;
+    background: var(--color-kumo-base);
+    color: var(--text-color-kumo-subtle);
+    font-size: 0.75rem;
+    line-height: 1;
+    padding: 0.4375rem 0.625rem;
+  }
+  .snippet-edit-btn:hover {
+    background: var(--color-kumo-tint);
+  }
+  .snippet-edit {
+    width: 100%;
+    border-radius: 0 0 0.5rem 0.5rem;
+    border: 1px solid var(--color-kumo-hairline);
+    border-top: 0;
+    margin: 0;
+    padding: 0.875rem 1rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    background: var(--color-kumo-recessed);
+    color: var(--text-color-kumo-default);
+    resize: vertical;
+  }
+  .snippet-copy-btn {
+    position: static;
     width: 1.625rem;
     height: 1.625rem;
     cursor: pointer;
