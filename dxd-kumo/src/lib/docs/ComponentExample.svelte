@@ -14,7 +14,9 @@
 <div class="not-prose component-example">
   <div class="component-preview">
     {#if children}
-      {@render children({ parsed, source: draft, controlled })}
+      {#key controlled ? draft : 'static'}
+        {@render children({ parsed, source: draft, controlled })}
+      {/key}
     {/if}
   </div>
   <div class="component-example-code">
