@@ -34,6 +34,7 @@ TIDAK di-port: figma plugin, screenshot worker, ci, changeset/release.
 - **Snippet**: Shiki (`github-light`/`vesper`), copy button, fallback pre bila Shiki gagal.
 - **Changelog**: tiap ronde tulis 1 baris `[nama]` di CHANGELOG.md. 1 komponen = 1 commit `[nama]`.
 - **Eksekusi**: selalu via lucif-coder (sub-agent), saya supervisi: verifikasi build + tampilan + commit. Langsung coding sendiri hanya bila lucif-coder buntu.
+- **Flow kerja**: BLUEPRINT (rencana/standar) + MAPPING.md (prioritas) → eksekusi lucif-coder → verifikasi struktur & tampilan ke kumo-ui.com; detail kode/style ke `original/` (pristine). 1 komponen = 1 ronde: port → build → verifikasi browser → commit `[nama]` + 1 baris CHANGELOG.
 
 ## 2. Library `packages/kumo` — 49 komponen
 
