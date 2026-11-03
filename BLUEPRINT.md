@@ -25,6 +25,15 @@ kumo2/original/
 Scope port: `packages/kumo` (komponen) + `packages/kumo-docs-astro` (pola docs) + `skills/kumo-design` (aturan).
 TIDAK di-port: figma plugin, screenshot worker, ci, changeset/release.
 
+## 1b. Standar Doc 1:1 (ditetapkan dari port Button, berlaku untuk semua komponen berikutnya)
+
+- **Topbar**: hanya crumb + theme toggle. TANPA CopyPageButton / ViewSource / ToC di nav atas.
+- **Struktur halaman**: H1 + deskripsi 1 baris → demo utama (ComponentExample) → H2 Installation (H3 Barrel + H3 Granular) → H2 Usage → H2 Examples (H3 per-demo, H4 bila sub-varian) → H2 API Reference (H3 per sub-komponen).
+- **ComponentExample**: tiap demo = preview box (`min-h-120px bg-kumo-canvas border-hairline rounded-t p-6 flex center gap`) + Snippet bawah (rounded-b, border-top-0). Kode di Snippet HARUS sama persis dengan demo yang dirender.
+- **PropsTable**: tabel Prop/Type/Default/Description dari `component-registry.js` (manual dari TSDoc source, sementara sampai ada generator otomatis).
+- **Snippet**: Shiki (`github-light`/`vesper`), copy button, fallback pre bila Shiki gagal.
+- **Changelog**: tiap ronde tulis 1 baris `[nama]` di CHANGELOG.md. 1 komponen = 1 commit `[nama]`.
+
 ## 2. Library `packages/kumo` — 49 komponen
 
 Pola file standar: `{nama}/{nama}.tsx` + `{nama}.test.tsx` + `index.ts`. Tanpa `.css` (styling 100% Tailwind inline). Tanpa `.stories.*` (demo di paket docs). Compound pakai `Object.assign` (13 komponen). Wajib: `KUMO_{NAMA}_VARIANTS` + `KUMO_{NAMA}_DEFAULT_VARIANTS` + `displayName` (lint `enforce-variant-standard`).
