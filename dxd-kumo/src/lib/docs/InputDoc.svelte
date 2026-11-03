@@ -51,7 +51,9 @@
   const typesCode = `<Input type="text" placeholder="Text" />
 <Input type="email" placeholder="Email" />
 <Input type="password" placeholder="Password" />
-<Input type="number" placeholder="Number" />`;
+<Input type="number" placeholder="Number" />
+<Input type="tel" placeholder="Phone" />
+<Input type="url" placeholder="URL" />`;
   const passwordManagerCode = `<Input label="Company" passwordManagerIgnore placeholder="Acme Inc." />`;
 
   let controlledValue = $state('hello@example.com');
@@ -167,6 +169,8 @@
   <Input type="email" placeholder="Email" />
   <Input type="password" placeholder="Password" />
   <Input type="number" placeholder="Number" />
+  <Input type="tel" placeholder="Phone" />
+  <Input type="url" placeholder="URL" />
 </ComponentExample>
 
 <h3>Password Manager Overlays</h3>
