@@ -5,6 +5,7 @@
   import InputGroupButton from "../custom/InputGroupButton.svelte";
   import InputGroupInput from "../custom/InputGroupInput.svelte";
   import InputGroupSuffix from "../custom/InputGroupSuffix.svelte";
+  import Icon from "../custom/Icon.svelte";
   import ComponentExample from "./ComponentExample.svelte";
   import Snippet from "./Snippet.svelte";
   import PropsTable from "./PropsTable.svelte";
@@ -27,7 +28,7 @@
   }
 
   const heroCode = `<script>
-  import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupSuffix, Loader } from "@dxd/kumo";
+  import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupSuffix, Loader, Icon } from "@dxd/kumo";
   let status = $state("success");
   let value = $state("kumo");
   // typing -> loading (1.5s) -> success check
@@ -41,37 +42,41 @@
       {#if status === "loading"}
         <Loader />
       {:else}
-        <!-- CheckCircle icon -->
+        <Icon name="check-circle" size={18} />
       {/if}
     </InputGroupAddon>
   {/if}
 </InputGroup>`;
 
   const fieldCode = `<script>
-  import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput, InputGroupSuffix, Loader } from "@dxd/kumo";
+  import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput, InputGroupSuffix, Loader, Icon } from "@dxd/kumo";
 <\/script>
 
 <InputGroup label="Search" description="Find pages, components, and more">
   <InputGroupAddon>
-    <svg><!-- magnifier icon --></svg>
+    <Icon name="magnifying-glass" size={18} />
   </InputGroupAddon>
   <InputGroupInput placeholder="Search..." />
 </InputGroup>`;
 
   const bareCode = `<script>
-  import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput, InputGroupSuffix, Loader } from "@dxd/kumo";
+  import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput, InputGroupSuffix, Loader, Icon } from "@dxd/kumo";
 <\/script>
 
 <InputGroup>
   <InputGroupAddon>
-    <svg><!-- magnifier icon --></svg>
+    <Icon name="magnifying-glass" size={18} />
   </InputGroupAddon>
   <InputGroupInput placeholder="Search..." aria-label="Search" />
 </InputGroup>`;
 
-  const iconCode = `<InputGroup>
+  const iconCode = `<script>
+  import { InputGroup, InputGroupAddon, InputGroupInput, Icon } from "@dxd/kumo";
+<\/script>
+
+<InputGroup>
   <InputGroupAddon>
-    <svg width="18" height="18" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg>
+    <Icon name="magnifying-glass" size={18} />
   </InputGroupAddon>
   <InputGroupInput placeholder="Search..." aria-label="Search" />
 </InputGroup>`;
@@ -176,7 +181,7 @@
         {#if heroStatus === "loading"}
           <Loader size="sm" />
         {:else}
-          <svg width="18" height="18" viewBox="0 0 256 256" fill="currentColor" class="text-kumo-success" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm45.66,85.66-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z"/></svg>
+          <Icon name="check-circle" size={18} class="text-kumo-success" />
         {/if}
       </InputGroupAddon>
     {/if}
@@ -204,7 +209,7 @@
 <ComponentExample code={iconCode}>
   <InputGroup>
     <InputGroupAddon>
-      <svg width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg>
+      <Icon name="magnifying-glass" size={18} />
     </InputGroupAddon>
     <InputGroupInput placeholder="Search..." aria-label="Search" />
   </InputGroup>
@@ -232,21 +237,21 @@
       <InputGroupAddon align="end">
         <InputGroupButton shape="square" aria-label={btnShow ? "Hide password" : "Show password"} onclick={() => (btnShow = !btnShow)}>
           {#if btnShow}
-            <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M247.31,124.76c-.35-.79-8.82-19.58-27.65-38.41C194.57,61.26,162.88,48,128,48S61.43,61.26,36.34,86.35C17.51,105.18,9,124,8.69,124.76a8,8,0,0,0,0,6.5c.35.79,8.82,19.57,27.65,38.4C61.43,194.74,93.12,208,128,208s66.57-13.26,91.66-38.35c18.83-18.83,27.3-37.62,27.65-38.4A8,8,0,0,0,247.31,124.76ZM128,192c-30.78,0-57.67-11.19-79.93-33.26A133.47,133.47,0,0,1,25,128a133.33,133.33,0,0,1,23.07-30.75C70.27,75.19,97.16,64,128,64s57.73,11.19,79.93,33.25A133.46,133.46,0,0,1,231,128C223.78,141.29,192.78,192,128,192Zm0-112a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Z"/></svg>
+            <Icon name="eye" size={16} />
           {:else}
-            <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M53.92,34.62A8,8,0,1,0,42.08,45.38L61.32,66.55C25,88.84,9.38,123.2,8.69,124.76a8,8,0,0,0,0,6.5c.35.79,8.82,19.57,27.65,38.4C61.43,194.74,93.12,208,128,208a127.11,127.11,0,0,0,52.07-10.83l22,24.21a8,8,0,1,0,11.84-10.76Zm47.33,75.84,41.67,45.85a32,32,0,0,1-41.67-45.85ZM128,192c-30.78,0-57.67-11.19-79.93-33.25A133.16,133.16,0,0,1,25,128c4.69-8.79,19.66-33.39,47.35-49.38l18,19.75a48,48,0,0,0,63.66,70l14.73,16.2A112,112,0,0,1,128,192Zm6-95.43a8,8,0,0,1,3-15.72,48.16,48.16,0,0,1,38.77,42.64,8,8,0,0,1-7.22,8.71,6.39,6.39,0,0,1-.75,0,8,8,0,0,1-8-7.26A32.09,32.09,0,0,0,134,96.57Zm113.28,34.69c-.42.94-10.55,23.37-33.36,43.8a8,8,0,1,1-10.67-11.92A132.77,132.77,0,0,0,231.05,128a133.15,133.15,0,0,0-23.12-30.77C185.67,75.19,158.78,64,128,64a118.37,118.37,0,0,0-19.36,1.57A8,8,0,1,1,106,49.79,134,134,0,0,1,128,48c34.88,0,66.57,13.26,91.66,38.35,18.83,18.83,27.3,37.62,27.65,38.41A8,8,0,0,1,247.31,131.26Z"/></svg>
+            <Icon name="eye-slash" size={16} />
           {/if}
         </InputGroupButton>
       </InputGroupAddon>
     </InputGroup>
     <InputGroup class="w-full max-w-3xs">
       <InputGroupAddon>
-        <svg width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg>
+        <Icon name="magnifying-glass" size={18} />
       </InputGroupAddon>
       <InputGroupInput value={btnSearch} oninput={(e) => (btnSearch = e.target.value)} placeholder="Search" aria-label="Search" />
       <InputGroupAddon align="end" class="pr-1" style={btnSearch ? "" : "visibility: hidden;"}>
         <InputGroupButton shape="square" aria-label="Clear search" onclick={() => (btnSearch = "")}>
-            <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg>
+            <Icon name="x" size={16} />
           </InputGroupButton>
         </InputGroupAddon>
       <InputGroupButton variant="secondary">Search</InputGroupButton>

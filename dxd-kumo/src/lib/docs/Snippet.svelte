@@ -1,4 +1,5 @@
 <script>
+  import Icon from '../custom/Icon.svelte';
   import { createHighlighterCore } from 'shiki/core';
   import { createJavaScriptRegexEngine } from 'shiki/engine/javascript';
 
@@ -87,10 +88,10 @@
   <button type="button" class="snippet-copy-btn" aria-label="Copy code to clipboard" onclick={copy}>
     <span class="snippet-copy-btn__icons">
       <span class="snippet-copy-btn__icon snippet-copy-btn__icon--check" class:show={copied} aria-hidden="true">
-        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 256 256"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"></path></svg>
+        <Icon name="check" size={16} />
       </span>
       <span class="snippet-copy-btn__icon snippet-copy-btn__icon--copy" class:hide={copied} aria-hidden="true">
-        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 256 256"><path d="M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z"></path></svg>
+        <Icon name="copy" size={16} />
       </span>
     </span>
   </button>

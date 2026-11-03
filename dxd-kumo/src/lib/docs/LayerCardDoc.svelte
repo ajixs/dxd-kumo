@@ -5,19 +5,18 @@ import LayerCard from "../custom/LayerCard.svelte";
 import LayerCardPrimary from "../custom/LayerCardPrimary.svelte";
 import LayerCardSecondary from "../custom/LayerCardSecondary.svelte";
 import Button from "../custom/Button.svelte";
+import Icon from "../custom/Icon.svelte";
 import Input from "../custom/Input.svelte";
 
-const arrowRightPath = "M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z";
-
 const heroCode = `<script>
-  import { LayerCard, Button } from "@dxd/kumo";
+  import { LayerCard, Button, Icon } from "@dxd/kumo";
 <\/script>
 
 <LayerCard>
   <LayerCardSecondary class="flex items-center justify-between">
     <div>Next Steps</div>
     <Button variant="ghost" size="sm" shape="square" aria-label="Go to next steps">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" width="16" height="16" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z" /></svg>
+      <Icon name="arrow-right" size={16} />
     </Button>
   </LayerCardSecondary>
   <LayerCardPrimary>Get started with Kumo</LayerCardPrimary>
@@ -144,7 +143,7 @@ let filtered = $derived(
     <LayerCardSecondary class="flex items-center justify-between">
       <div>Next Steps</div>
       <Button variant="ghost" size="sm" shape="square" aria-label="Go to next steps">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" width="16" height="16" aria-hidden="true"><path d={arrowRightPath} /></svg>
+        <Icon name="arrow-right" size={16} />
       </Button>
     </LayerCardSecondary>
     <LayerCardPrimary>Get started with Kumo</LayerCardPrimary>

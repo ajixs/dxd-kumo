@@ -1,3 +1,5 @@
+export { default as Icon } from './Icon.svelte';
+export { ICON_PATHS } from './icon-paths.js';
 export { default as Loader } from './Loader.svelte';
 export { loaderVariants, KUMO_LOADER_VARIANTS, KUMO_LOADER_DEFAULT_VARIANTS } from './loader-variants.js';
 export { default as Tooltip } from './Tooltip.svelte';
