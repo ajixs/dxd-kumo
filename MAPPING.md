@@ -1,0 +1,119 @@
+# MAPPING — Komponen & Docs Kumo → Status Port Svelte (dxd-kumo)
+
+Sumber: `original/` (cloudflare/kumo @40eaa25), `dxd-kumo/`, https://kumo-ui.com, BLUEPRINT.md §7.
+Status: **✅ port** = ada di `dxd-kumo/src/lib/custom/` + `*Doc.svelte` + registry · **⬜ belum** · **🟨 stub** = halaman docs render StubDoc.
+
+## 1. Library components (original/packages/kumo/src/components — 49 folder)
+
+| # | Komponen | Status | Milestone (BLUEPRINT §7) | Catatan |
+|---|----------|--------|--------------------------|---------|
+| 1 | autocomplete | ⬜ belum | M2 | butuh combobox-like popup; dep field+input |
+| 2 | badge | ⬜ belum | M1 | 8 warna; zero-dep |
+| 3 | banner | ⬜ belum | M3 | compound; dep link |
+| 4 | breadcrumbs | ⬜ belum | M3 | dep button+loader (✓) |
+| 5 | button | ✅ port | M1 | Button + LinkButton + RefreshButton + button-variants; registry ada |
+| 6 | button-group | ⬜ belum | M1* | zero-dep, dipakai layer-dialog M3 |
+| 7 | chart | ⬜ belum | M5 | TERBERAT (echarts, 17 file) |
+| 8 | checkbox | ⬜ belum | M2 | dep label |
+| 9 | clipboard-text | ⬜ belum | M4 | dep button+input |
+| 10 | cloudflare-logo | ⬜ belum | M1 | SVG statis |
+| 11 | code | ⬜ belum | M1 | deprecated → alias CodeHighlighted |
+| 12 | collapsible | ⬜ belum | M1 | zero-dep |
+| 13 | combobox | ⬜ belum | M2 | compound; dep field |
+| 14 | command-palette | ⬜ belum | M2 | ~865 baris, kompleks |
+| 15 | date-picker | ⬜ belum | M2 | butuh pengganti react-day-picker |
+| 16 | date-range-picker | ⬜ belum | M2 | deprecated → alias DatePicker range |
+| 17 | dialog | ⬜ belum | M3 | dep layer-card; controlled via `open` |
+| 18 | dropdown | ⬜ belum | M1* | zero-dep, dipakai layer-dialog M3 |
+| 19 | empty | ⬜ belum | M4 | dep button+text |
+| 20 | field | ⬜ belum | M1 | dep label; dipakai semua input |
+| 21 | flow | ⬜ belum | M5 | TERBERAT, 8 file |
+| 22 | grid | ⬜ belum | M1 | zero-dep |
+| 23 | inline-copy-text | ⬜ belum | M4 | dep copy-feedback+tooltip |
+| 24 | input | ⬜ belum | M1 | input + input-area; 8 konsumen |
+| 25 | input-group | ⬜ belum | M1 | compound; dep button+field+input+tooltip |
+| 26 | label | ⬜ belum | M1 | dep button+tooltip |
+| 27 | layer-card | ⬜ belum | M1 | zero-dep; jangan nest |
+| 28 | layer-dialog | ⬜ belum | M3 | dep dropdown+button-group+text |
+| 29 | link | ⬜ belum | M1 | LinkProvider → native `<a>` |
+| 30 | loader | ✅ port | M1 | Loader + loader-variants + skeleton-line menyusul |
+| 31 | menubar | ⬜ belum | M2 | dep tooltip |
+| 32 | meter | ⬜ belum | M1 | zero-dep |
+| 33 | pagination | ⬜ belum | M3 | butuh select+input-group (M2) |
+| 34 | popover | ⬜ belum | M1 | floating, portal |
+| 35 | radio | ⬜ belum | M1 | compound |
+| 36 | select | ⬜ belum | M2 | compound; dep button+field+input+label+loader |
+| 37 | sensitive-input | ⬜ belum | M2 | dep field+input+button+loader+label |
+| 38 | sidebar | ⬜ belum | M4 | dep button+loader+tooltip; **HILANG dari dxd nav-data** |
+| 39 | slider | ⬜ belum | M2 | SATU-SATUNYA dibangun manual (Bits Slider) |
+| 40 | surface | ⬜ belum | M1 | dep layer-card; deprecated alias |
+| 41 | switch | ⬜ belum | M1 | dep field |
+| 42 | table | ⬜ belum | M4 | dep checkbox; separate files, bukan Object.assign |
+| 43 | table-of-contents | ⬜ belum | M1 | scroll spy (TableOfContents.svelte docs-shell ada, komponen library belum) |
+| 44 | tabs | ⬜ belum | M1 | compound |
+| 45 | tag-input | ⬜ belum | M2 | dep button+input |
+| 46 | text | ⬜ belum | M1 | zero-dep; wajib sebelum demo docs pertama |
+| 47 | toast | ⬜ belum | M3 | dep button |
+| 48 | toolbar | ⬜ belum | M3 | dep input+input-group |
+| 49 | tooltip | ✅ port | M1 | Tooltip.svelte + tooltip-variants (+ .bits.bak) |
+
+**Total: 49 → 3 port (button, loader, tooltip) · 46 belum.**
+
+## 2. Docs pages (original/packages/kumo-docs-astro/src/pages/components — 46 file)
+
+| Halaman docs | Status | Doc.svelte |
+|---|---|---|
+| button | ✅ port | ButtonDoc.svelte |
+| loader | ✅ port | LoaderDoc.svelte |
+| tooltip | ✅ port | TooltipDoc.svelte |
+| 43 lainnya (autocomplete…text, termasuk input-area, code-highlighted, skeleton-line, field, sidebar.astro) | 🟨 stub | StubDoc.svelte (fallback via App.svelte) |
+
+**Total: 46 → 3 port · 43 stub.** (nav-data.js: 46 slug components — cocok dgn kumo-ui.com, tapi **slug `sidebar` hilang** dari NAV_COMPONENTS meski ada di kumo-ui.com.)
+
+## 3. Charts (pages/charts — 6 file: index, colors, custom, maps, sankey, timeseries)
+
+| Halaman | Status |
+|---|---|
+| charts/index, colors, custom, maps, sankey, timeseries | 🟨 stub (StubDoc) |
+
+**Total: 6 → 0 port · 6 stub.** (nav-data: 5 slug + index; kumo-ui.com: Charts + 5 = 6 ✓)
+
+## 4. Blocks (pages/blocks — 3)
+
+| Halaman | Status |
+|---|---|
+| page-header, resource-list, delete-resource | 🟨 stub (StubDoc) |
+
+**Total: 3 → 0 port · 3 stub.**
+
+## 5. Static pages (10)
+
+installation, contributing, colors, accessibility, figma, cli, skill, registry, changelog, components-vs-blocks — NAV_STATIC ada 10 ✓ (status konten tidak diaudit di sini; kumo-ui.com cocok 10).
+
+## 6. Rekonsiliasi dengan kumo-ui.com
+
+- Nav live: 10 static + 46 components + 5 charts (+index) + 3 blocks → cocok dengan nav-data.js KECUALI `Sidebar` (ada di live, hilang di NAV_COMPONENTS dxd).
+- `date-range-picker` & `code` tidak punya halaman docs (deprecated, alias) — konsisten.
+
+## 7. Total count
+
+| Kategori | Total | Port | Stub | Belum |
+|---|---|---|---|---|
+| Library components | 49 | 3 | — | 46 |
+| Docs components | 46 | 3 | 43 | — |
+| Charts | 6 | 0 | 6 | — |
+| Blocks | 3 | 0 | 3 | — |
+| Static | 10 | — | — | (n/a audit ini) |
+
+## 8. Urutan prioritas port berikutnya (M1a dst, per BLUEPRINT §7 — respect dependency graph)
+
+- **M1a (sekarang):** `text` → `label` → `layer-card` — zero-dep, prasyarat field/input/button demo docs.
+- **M1b:** `field` (dep label) → `input` + `input-area` (8 konsumen) → `input-group`.
+- **M1c:** `badge`, `grid`, `meter`, `collapsible`, `code`(alias), `cloudflare-logo`, `surface` — zero-dep kecil, batch ringan.
+- **M1d:** `link`, `popover`, `tabs`, `table-of-contents`, `radio`, `switch` (dep field).
+- **M2:** checkbox → select → combobox → autocomplete → tag-input → sensitive-input → date-picker (+alias date-range-picker) → slider (manual) → menubar → command-palette.
+- **M3:** dialog → layer-dialog → banner → toast → pagination → toolbar → breadcrumbs.
+- **M4:** clipboard-text, inline-copy-text, empty, table, sidebar (+ tambahkan `sidebar` ke NAV_COMPONENTS).
+- **M5:** chart, flow, blocks (page-header, resource-list, delete-resource).
+
+Aturan eksekusi: 1 komponen per ronde (port → build → verifikasi browser → commit `[nama]` + 1 baris CHANGELOG).
