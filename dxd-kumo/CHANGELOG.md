@@ -40,3 +40,4 @@ Semua perubahan user-facing dicatat di sini, ditulis bareng kode di ronde yang s
 - `[topbar] hapus CopyPageButton + ToC dari nav atas` (file tetap ada, tidak dipakai).
 - `[topbar] judul → ikon app (SVG cloud, klik → loader) + hamburger inline selalu tampil (desktop+mobile) + hapus filter search di SidebarNav` (Cmd+K global tetap). Dikerjakan lucif-coder, disupervisi.
 - `[topbar] hapus hamburger floating dobel di mobile` — sisa 1 hamburger inline di topbar.
+- `[topbar] hamburger desktop toggle sidebar` (collapse/show, drawer mobile tetap). Dikerjakan lucif-coder, disupervisi + verifikasi toggle.

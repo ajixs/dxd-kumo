@@ -17,6 +17,7 @@
   );
   let searchOpen = $state(false);
   let drawerOpen = $state(false);
+  let sidebarCollapsed = $state(false);
 
   $effect(() => {
     document.documentElement.dataset.mode = mode;
@@ -47,13 +48,13 @@
 
 <div class="shell">
   <button type="button" class="drawer-btn" onclick={() => (drawerOpen = true)} aria-label="Open navigation">☰</button>
-  <div class="sidebar-wrap" class:open={drawerOpen}>
+  <div class="sidebar-wrap" class:open={drawerOpen} class:collapsed={sidebarCollapsed}>
     <div class="scrim" onclick={() => (drawerOpen = false)}></div>
     <SidebarNav {current} onNavigate={navigate} onSearch={() => (searchOpen = true)} />
   </div>
   <div class="content">
     <header class="topbar">
-      <button type="button" class="drawer-btn-inline" onclick={() => (drawerOpen = true)} aria-label="Open navigation">
+      <button type="button" class="drawer-btn-inline" onclick={() => (sidebarCollapsed = !sidebarCollapsed)} aria-label="Toggle navigation">
         <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2 4h12v1.5H2zm0 3.5h12V9H2zm0 3.5h12v1.5H2z"/></svg>
       </button>
       <button type="button" class="app-icon" onclick={() => navigate('loader')} aria-label="Kumo home">
@@ -91,9 +92,11 @@
   }
   .scrim { display: none; }
   .sidebar-wrap { display: contents; }
+  .sidebar-wrap.collapsed { display: none; }
   @media (max-width: 767px) {
     .topbar { padding-left: 52px; }
     .sidebar-wrap { display: block; }
+    .sidebar-wrap.collapsed { display: block; }
     .sidebar-wrap { position: fixed; inset: 0; z-index: 50; pointer-events: none; }
     .sidebar-wrap :global(.sidenav) { transform: translateX(-100%); transition: transform 0.2s; height: 100vh; }
     .sidebar-wrap.open { pointer-events: auto; }
