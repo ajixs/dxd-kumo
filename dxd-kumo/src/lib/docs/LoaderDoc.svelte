@@ -1,25 +1,54 @@
 <script>
   import Loader from '../custom/Loader.svelte';
+  import Snippet from './Snippet.svelte';
+  import PropsTable from './PropsTable.svelte';
+  import ComponentExample from './ComponentExample.svelte';
+
+  const barrelCode = `import { Loader } from '@dxd/kumo';`;
+  const granularCode = `import { Loader } from '@dxd/kumo/components/loader';`;
+  const usageCode = `<Loader />`;
+  const defaultCode = `<Loader />`;
+  const sizesCode = `<Loader size="sm" />
+<Loader size="base" />
+<Loader size="lg" />
+<Loader size={45} />`;
+  const customCode = `<Loader size={20} />
+<Loader size={60} />`;
 </script>
 
 <h1>Loader</h1>
 <p>Animated circular spinner for indicating loading states.</p>
 
-<h2>Default</h2>
-<Loader />
-
-<h2>Sizes</h2>
-<Loader size="sm" />
-<Loader size="base" />
-<Loader size="lg" />
-<Loader size={45} />
+<ComponentExample code={defaultCode}>
+  <Loader />
+</ComponentExample>
 
 <h2>Installation</h2>
-<pre><code>import &#123; Loader &#125; from '@dxd/kumo';</code></pre>
+
+<h3>Barrel</h3>
+<Snippet code={barrelCode} lang="js" />
+
+<h3>Granular</h3>
+<Snippet code={granularCode} lang="js" />
+
+<h2>Usage</h2>
+<Snippet code={usageCode} lang="svelte" />
+
+<h2>Examples</h2>
+
+<h3>Sizes</h3>
+<ComponentExample code={sizesCode}>
+  <Loader size="sm" />
+  <Loader size="base" />
+  <Loader size="lg" />
+  <Loader size={45} />
+</ComponentExample>
+
+<h3>Custom</h3>
+<ComponentExample code={customCode}>
+  <Loader size={20} />
+  <Loader size={60} />
+</ComponentExample>
 
 <h2>API Reference</h2>
-<ul>
-  <li><code>size</code> — "sm" (16px) | "base" (24px, default) | "lg" (32px) | number (custom px)</li>
-  <li><code>aria-label</code> — default "Loading"</li>
-  <li><code>className</code> — additional CSS classes</li>
-</ul>
+<PropsTable component="Loader" />

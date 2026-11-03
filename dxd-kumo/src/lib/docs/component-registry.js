@@ -16,6 +16,25 @@ export const COMPONENT_REGISTRY = {
       { name: 'type', type: '"submit" | "reset" | "button"', default: '"button"', description: 'Native button type.' },
     ],
   },
+  Loader: {
+    description: 'Animated circular spinner for indicating loading states.',
+    props: [
+      { name: 'size', type: '"sm" | "base" | "lg" | number', default: '"base" (24px)', description: 'Size of the spinner in px. `sm` 16px, `base` 24px, `lg` 32px, or custom number.' },
+      { name: 'aria-label', type: 'string', default: '"Loading"', description: 'Accessible label for the spinner.' },
+      { name: 'className', type: 'string', default: '—', description: 'Additional CSS classes merged via `cn()`.' },
+    ],
+  },
+  Tooltip: {
+    description: 'Popup info saat hover/focus.',
+    props: [
+      { name: 'content*', type: 'ReactNode', default: '—', description: 'Content of the tooltip (required).' },
+      { name: 'side', type: '"top" | "bottom" | "left" | "right"', default: '"top"', description: 'Side the tooltip appears on.' },
+      { name: 'align', type: '"start" | "center" | "end"', default: '"center"', description: 'Alignment of tooltip relative to the anchor.' },
+      { name: 'delay', type: 'number', default: '600', description: 'Delay in ms before showing the tooltip.' },
+      { name: 'closeDelay', type: 'number', default: '0', description: 'Delay in ms before hiding the tooltip.' },
+      { name: 'disabled', type: 'boolean', default: '—', description: 'Render children without tooltip.' },
+    ],
+  },
   LinkButton: {
     description: 'Anchor element styled as a button.',
     props: [
@@ -29,6 +48,27 @@ export const COMPONENT_REGISTRY = {
       { name: 'size', type: '"xs" | "sm" | "base" | "lg"', default: '"base"', description: 'Button size.' },
       { name: 'variant', type: '"primary" | "secondary" | "ghost" | "destructive" | "secondary-destructive" | "outline"', default: '"ghost"', description: 'Visual style of the button.' },
       { name: 'title', type: 'ReactNode', default: '—', description: 'When set, wraps the link in a Tooltip with this content.' },
+    ],
+  },
+  Loader: {
+    description: 'Animated circular spinner for indicating loading states.',
+    props: [
+      { name: 'className', type: 'string', default: '—', description: 'Additional CSS classes merged via `cn()`.' },
+      { name: 'size', type: '"sm" | "base" | "lg" | number', default: '"base"', description: 'Size of the spinner. `sm` — 16px for inline use, `base` — 24px default, `lg` — 32px for prominent loading states, or a custom pixel number.' },
+      { name: 'aria-label', type: 'string', default: '"Loading"', description: 'Accessible label announced by screen readers. Pass a translated string for internationalization.' },
+    ],
+  },
+  Tooltip: {
+    description: 'Accessible popup that shows additional information on hover/focus.',
+    props: [
+      { name: 'content', type: 'ReactNode', default: '—', description: 'Content to display inside the tooltip popup.' },
+      { name: 'children', type: 'ReactNode', default: '—', description: 'Trigger element the tooltip attaches to.' },
+      { name: 'className', type: 'string', default: '—', description: 'Additional CSS classes merged via `cn()`.' },
+      { name: 'side', type: '"top" | "bottom" | "left" | "right"', default: '"top"', description: 'Preferred side of the trigger to render the tooltip.' },
+      { name: 'align', type: '"start" | "center" | "end"', default: '"center"', description: 'Alignment on the axis perpendicular to `side`.' },
+      { name: 'delay', type: 'number', default: '600', description: 'How long to wait before opening the tooltip, in milliseconds.' },
+      { name: 'closeDelay', type: 'number', default: '0', description: 'How long to wait before closing the tooltip, in milliseconds.' },
+      { name: 'disabled', type: 'boolean', default: '—', description: 'When `true`, renders children without the tooltip.' },
     ],
   },
   RefreshButton: {

@@ -1,46 +1,81 @@
 <script>
   import Tooltip from '../custom/Tooltip.svelte';
-  import Loader from '../custom/Loader.svelte';
+  import Button from '../custom/Button.svelte';
+  import Snippet from './Snippet.svelte';
+  import PropsTable from './PropsTable.svelte';
+  import ComponentExample from './ComponentExample.svelte';
+
+  const barrelCode = `import { Tooltip } from '@dxd/kumo';`;
+  const granularCode = `import { Tooltip } from '@dxd/kumo/components/tooltip';`;
+  const usageCode = `<Tooltip content="Add new item">
+  <Button variant="secondary">Hover me</Button>
+</Tooltip>`;
+  const basicCode = `<Tooltip content="Add new item">
+  <Button variant="secondary">Hover me</Button>
+</Tooltip>`;
+  const sidesCode = `<Tooltip content="Top" side="top"><Button variant="secondary">Top</Button></Tooltip>
+<Tooltip content="Bottom" side="bottom"><Button variant="secondary">Bottom</Button></Tooltip>
+<Tooltip content="Left" side="left"><Button variant="secondary">Left</Button></Tooltip>
+<Tooltip content="Right" side="right"><Button variant="secondary">Right</Button></Tooltip>`;
+  const multipleCode = `<Tooltip content="First"><Button variant="secondary">One</Button></Tooltip>
+<Tooltip content="Second"><Button variant="secondary">Two</Button></Tooltip>`;
+  const longContentCode = `<Tooltip content="This tooltip has enough content to demonstrate wrapping across multiple lines.">
+  <Button variant="secondary">Long content</Button>
+</Tooltip>`;
+  const delayCode = `<Tooltip content="Appears quickly" delay={100}>
+  <Button variant="secondary">Delay 100ms</Button>
+</Tooltip>`;
 </script>
 
 <h1>Tooltip</h1>
-<p>Popup info saat hover/focus. Pakai <code>render</code> pattern di React, di Svelte pakai snippet children.</p>
+<p>A popup that displays information related to an element when it receives keyboard focus or hover.</p>
 
-<h2>Basic</h2>
-<Tooltip content="Add new item">
-  <button type="button">Hover saya</button>
-</Tooltip>
-
-<h2>Sides</h2>
-<Tooltip content="Di atas" side="top"><button type="button">Top</button></Tooltip>
-<Tooltip content="Di bawah" side="bottom"><button type="button">Bottom</button></Tooltip>
-<Tooltip content="Kiri" side="left"><button type="button">Left</button></Tooltip>
-<Tooltip content="Kanan" side="right"><button type="button">Right</button></Tooltip>
-
-<h2>Multiple</h2>
-<Tooltip content="Pertama"><button type="button">Satu</button></Tooltip>
-<Tooltip content="Kedua"><button type="button">Dua</button></Tooltip>
-
-<h2>Long Content</h2>
-<Tooltip content="Ini tooltip dengan konten yang cukup panjang untuk melihat wrapping dan tampilan multi-baris.">
-  <button type="button">Hover untuk teks panjang</button>
-</Tooltip>
-
-<h2>Delay Control</h2>
-<Tooltip content="Muncul cepat" delay={100}><button type="button">Delay 100ms</button></Tooltip>
+<ComponentExample code={basicCode}>
+  <Tooltip content="Add new item">
+    <Button variant="secondary">Hover me</Button>
+  </Tooltip>
+</ComponentExample>
 
 <h2>Installation</h2>
-<pre><code>import &#123; Tooltip &#125; from '@dxd/kumo';</code></pre>
+
+<h3>Barrel</h3>
+<Snippet code={barrelCode} lang="js" />
+
+<h3>Granular</h3>
+<Snippet code={granularCode} lang="js" />
+
+<h2>Usage</h2>
+<Snippet code={usageCode} lang="svelte" />
+
+<h2>Examples</h2>
+
+<h3>Sides</h3>
+<ComponentExample code={sidesCode}>
+  <Tooltip content="Top" side="top"><Button variant="secondary">Top</Button></Tooltip>
+  <Tooltip content="Bottom" side="bottom"><Button variant="secondary">Bottom</Button></Tooltip>
+  <Tooltip content="Left" side="left"><Button variant="secondary">Left</Button></Tooltip>
+  <Tooltip content="Right" side="right"><Button variant="secondary">Right</Button></Tooltip>
+</ComponentExample>
+
+<h3>Multiple</h3>
+<ComponentExample code={multipleCode}>
+  <Tooltip content="First"><Button variant="secondary">One</Button></Tooltip>
+  <Tooltip content="Second"><Button variant="secondary">Two</Button></Tooltip>
+</ComponentExample>
+
+<h3>Long Content</h3>
+<ComponentExample code={longContentCode}>
+  <Tooltip content="This tooltip has enough content to demonstrate wrapping across multiple lines.">
+    <Button variant="secondary">Long content</Button>
+  </Tooltip>
+</ComponentExample>
+
+<h3>Delay Control</h3>
+<ComponentExample code={delayCode}>
+  <Tooltip content="Appears quickly" delay={100}>
+    <Button variant="secondary">Delay 100ms</Button>
+  </Tooltip>
+</ComponentExample>
 
 <h2>API Reference</h2>
-<ul>
-  <li><code>content*</code> — isi popup (required)</li>
-  <li><code>side</code> — top (default) | bottom | left | right</li>
-  <li><code>align</code> — start | center (default) | end</li>
-  <li><code>delay</code> — default 600ms</li>
-  <li><code>closeDelay</code> — default 0ms</li>
-  <li><code>disabled</code> — render children tanpa tooltip</li>
-</ul>
-
-<h2>Loader (sebelumnya)</h2>
-<Loader size="sm" />
+<PropsTable component="Tooltip" />
