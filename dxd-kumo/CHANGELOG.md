@@ -3,6 +3,12 @@
 Semua perubahan user-facing dicatat di sini, ditulis bareng kode di ronde yang sama.
 
 ## [Unreleased]
+## [docs] nav collapse animasi + indent (0.1.8.24)
+- Animasi expand/collapse smooth via grid-template-rows 0fr->1fr 0.25s + opacity (ganti {#if} instan).
+- Indent parent 8px + guide line hairline kiri + child padding 8px; chev rotate 90deg.
+- State boolean per-key + $derived groupsState; hapus bind:this navEl (break reaktivitas toggle).
+- Scroll persist via querySelector.
+
 
 ### Added 2026-11-02
 - `[loader]` port Loader (sm 16 / base 24 / lg 32 / custom number, role=status, aria-label) + LoaderDoc (Default, Sizes, Installation, API Reference)

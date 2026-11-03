@@ -3,16 +3,35 @@
   import { NAV_STATIC, NAV_COMPONENTS, NAV_CHARTS, NAV_BLOCKS } from './nav-data.js';
   let { current = 'loader', onNavigate, onSearch } = $props();
 
-  let navEl = $state(null);
+
 
   // Grup collapsible — Components terbuka default, sisanya tertutup.
-  let open = $state({ components: true, charts: false, blocks: false });
+  let expandedComponents = $state(true);
+  let expandedCharts = $state(false);
+  let expandedBlocks = $state(false);
+
+  function isExpanded(key) {
+    return key === 'components' ? expandedComponents : key === 'charts' ? expandedCharts : expandedBlocks;
+  }
+  function toggle(key) {
+    if (key === 'components') expandedComponents = !expandedComponents;
+    else if (key === 'charts') expandedCharts = !expandedCharts;
+    else expandedBlocks = !expandedBlocks;
+  }
 
   const GROUPS = [
     { key: 'components', title: 'Components', items: NAV_COMPONENTS },
     { key: 'charts', title: 'Charts', items: NAV_CHARTS },
     { key: 'blocks', title: 'Blocks', items: NAV_BLOCKS }
   ];
+
+  // Derived per-group agar template subscribe ke signal expanded.
+  const groupsState = $derived(
+    GROUPS.map((g) => ({
+      ...g,
+      isOpen: g.key === 'components' ? expandedComponents : g.key === 'charts' ? expandedCharts : expandedBlocks
+    }))
+  );
 
   // Slug yang halamannya sudah ada (sisanya disabled sampai di-port).
   const AVAILABLE = new Set(['loader', 'tooltip', 'button', 'label', 'field', 'input', 'input-group', 'text']);
@@ -31,12 +50,12 @@
   onMount(() => {
     try {
       const v = sessionStorage.getItem('kumo-nav-scroll');
-      if (v && navEl) navEl.scrollTop = Number(v);
+      if (v) document.querySelector('.sidenav').scrollTop = Number(v);
     } catch {}
   });
 </script>
 
-<nav class="sidenav" bind:this={navEl} onscroll={saveScroll}>
+<nav class="sidenav" onscroll={saveScroll}>
   <div class="brand">
     <span class="brand-mark">⬢</span>
     <span class="brand-name">Kumo Svelte</span>
@@ -69,25 +88,25 @@
 
   <hr class="nav-divider" />
 
-  {#each GROUPS as group}
+  {#each groupsState as group}
     <div class="nav-group">
       <button
         type="button"
         class="nav-collapse"
-        aria-expanded={open[group.key]}
-        onclick={() => (open[group.key] = !open[group.key])}
+        aria-expanded={group.isOpen}
+        onclick={() => { if (group.key === 'components') expandedComponents = !expandedComponents; else if (group.key === 'charts') expandedCharts = !expandedCharts; else expandedBlocks = !expandedBlocks; }}
       >
-        <span class="chev" class:open={open[group.key]}>▸</span>
+        <span class="chev" class:open={group.isOpen}>▸</span>
         {group.title}
         <span class="nav-count">{group.items.length}</span>
       </button>
-      {#if open[group.key]}
+      <div class="nav-collapse-body" class:is-open={group.isOpen}>
         <ul>
           {#each group.items as item}
             <li>
               <button
                 type="button"
-                class="nav-link"
+                class="nav-link nav-child"
                 class:active={current === item.slug}
                 disabled={!isAvailable(item.slug)}
                 title={isAvailable(item.slug) ? item.label : item.label + ' (belum di-port)'}
@@ -98,7 +117,7 @@
             </li>
           {/each}
         </ul>
-      {/if}
+      </div>
     </div>
   {/each}
 
@@ -149,8 +168,19 @@
     font-size: var(--text-xs); color: var(--text-color-kumo-subtle);
     text-transform: uppercase; letter-spacing: 0.04em; padding: 4px 8px; font-weight: 600;
   }
-  .chev { display: inline-block; transition: transform 0.15s; font-size: 10px; }
+  .chev { display: inline-block; transition: transform 0.2s ease; font-size: 10px; }
   .chev.open { transform: rotate(90deg); }
+  .nav-collapse-body {
+    display: grid; grid-template-rows: 0fr;
+    transition: grid-template-rows 0.25s ease, opacity 0.25s ease;
+    opacity: 0;
+  }
+  .nav-collapse-body > ul { overflow: hidden; margin: 0; }
+  .nav-collapse-body.open, .nav-collapse-body.is-open { grid-template-rows: 1fr; opacity: 1; }
+  /* Indent: parent di 8px, child masuk 20px + garis panduan kiri */
+  .nav-collapse { padding-left: 8px; }
+  .nav-collapse-body > ul { border-left: 1px solid var(--color-kumo-hairline); margin-left: 14px; padding-left: 6px; }
+  .nav-child { padding-left: 8px; }
   .nav-count {
     margin-left: auto; font-size: 11px; font-weight: 400;
     background: var(--color-kumo-fill); border-radius: 8px; padding: 0 6px;
