@@ -34,12 +34,12 @@
         {label}
       </Label>
     {/if}
+    {@render children?.()}
     {#if hasError}
       <p class="text-sm leading-snug text-kumo-danger col-span-full" role="alert">
         {normalizeFieldError(error).message}
       </p>
     {/if}
-    {@render children?.()}
     {#if !hasError && description}
       <p class="text-sm leading-snug text-kumo-subtle col-span-full">
         {description}
