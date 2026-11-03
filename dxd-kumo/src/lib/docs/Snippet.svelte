@@ -11,7 +11,10 @@
   // Teks yang bisa diedit user; copy ambil dari sini.
   let draft = $state(code);
   let editing = $state(false);
-  // Draft adalah source of truth lokal selama sesi contoh ini.
+  // Sinkronkan draft dari parent saat contoh menerima perubahan baru.
+  $effect(() => {
+    if (!editing && draft !== code) draft = code;
+  });
 
   let highlighterPromise;
   async function getHighlighter() {
@@ -80,8 +83,8 @@
   {:else if html}{@html html}{:else}<pre class="snippet-pre"><code>{draft}</code></pre>{/if}
   <div class="snippet-actions">
     {#if editable}
-      <button type="button" class="snippet-edit-btn" aria-label={editing ? 'Done editing' : 'Edit code'} onclick={() => (editing = !editing)}>
-        {editing ? 'Done' : 'Edit'}
+      <button type="button" class="snippet-edit-btn" aria-label={editing ? 'Done editing' : 'Edit code'} title={editing ? 'Done editing' : 'Edit code'} onclick={() => (editing = !editing)}>
+        <Icon name={editing ? 'check' : 'pencil'} size={16} />
       </button>
     {/if}
   <button type="button" class="snippet-copy-btn" aria-label="Copy code to clipboard" onclick={copy}>
