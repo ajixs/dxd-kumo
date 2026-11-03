@@ -90,12 +90,44 @@ export default function Example() {
   <InputGroup.Addon align="end">USD</InputGroup.Addon>
 </InputGroup>`;
 
-  const buttonCode = `<InputGroup>
-  <InputGroup.Input type="password" value="secret123" aria-label="Password" />
-  <InputGroup.Addon align="end">
-    <InputGroup.Button aria-label="Show password">Show</InputGroup.Button>
-  </InputGroup.Addon>
-</InputGroup>`;
+  const buttonCode = `export function InputGroupButtonsDemo() {
+  const [show, setShow] = useState(false);
+  const [searchValue, setSearchValue] = useState("search");
+  return (
+    <div className="flex flex-col gap-4">
+      <InputGroup className="w-full max-w-3xs">
+        <InputGroup.Input
+          type={show ? "text" : "password"}
+          defaultValue="password"
+          aria-label="Password"
+        />
+        <InputGroup.Addon align="end">
+          <InputGroup.Button
+            shape="square"
+            icon={show ? EyeSlashIcon : EyeIcon}
+            aria-label={show ? "Hide password" : "Show password"}
+            onClick={() => setShow(!show)}
+          />
+        </InputGroup.Addon>
+      </InputGroup>
+      <InputGroup className="w-full max-w-3xs">
+        <InputGroup.Addon>
+          <MagnifyingGlassIcon />
+        </InputGroup.Addon>
+        <InputGroup.Input value={searchValue} placeholder="Search" aria-label="Search" />
+        {searchValue && (
+          <InputGroup.Addon align="end">
+            <InputGroup.Button shape="square" icon={XIcon} aria-label="Clear search" />
+          </InputGroup.Addon>
+        )}
+        <InputGroup.Button variant="secondary">Search</InputGroup.Button>
+      </InputGroup>
+    </div>
+  );
+}`;
+
+  let btnShow = $state(false);
+  let btnSearch = $state("search");
 
   const tooltipBtnCode = `<InputGroup>
   <InputGroup.Input placeholder="my-worker" aria-label="Worker name" />
@@ -204,12 +236,34 @@ export default function Example() {
 <h3>Button</h3>
 <p>Place <code>InputGroup.Button</code> inside an Addon for actions that operate directly on the input value, such as reveal/hide or clear.</p>
 <ComponentExample code={buttonCode}>
-  <InputGroup>
-    <InputGroupInput type="password" value="secret123" aria-label="Password" />
-    <InputGroupAddon align="end">
-      <InputGroupButton aria-label="Show password">Show</InputGroupButton>
-    </InputGroupAddon>
-  </InputGroup>
+  <div class="flex flex-col gap-4">
+    <InputGroup>
+      <InputGroupInput type={btnShow ? "text" : "password"} value="password" aria-label="Password" />
+      <InputGroupAddon align="end">
+        <InputGroupButton shape="square" aria-label={btnShow ? "Hide password" : "Show password"} onclick={() => (btnShow = !btnShow)}>
+          {#if btnShow}
+            <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M247.31,124.76c-.35-.79-8.82-19.58-27.65-38.41C194.57,61.26,162.88,48,128,48S61.43,61.26,36.34,86.35C17.51,105.18,9,124,8.69,124.76a8,8,0,0,0,0,6.5c.35.79,8.82,19.57,27.65,38.4C61.43,194.74,93.12,208,128,208s66.57-13.26,91.66-38.35c18.83-18.83,27.3-37.62,27.65-38.4A8,8,0,0,0,247.31,124.76ZM128,192c-30.78,0-57.67-11.19-79.93-33.26A133.47,133.47,0,0,1,25,128a133.33,133.33,0,0,1,23.07-30.75C70.27,75.19,97.16,64,128,64s57.73,11.19,79.93,33.25A133.46,133.46,0,0,1,231,128C223.78,141.29,192.78,192,128,192Zm0-112a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Z"/></svg>
+          {:else}
+            <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,56C52.56,56,13.55,112.73,111.6a8,8,0,0,0,0,6.4c.54,1.06,9.06,16.94,27.19,32.45L64,200.69A8,8,0,0,0,75.31,212L80,207.31l160-160A8,8,0,0,0,228.69,36ZM128,192c-23.31,0-44.7-6.44-62.72-16.72L119.3,121.26a48.13,48.13,0,0,0,54.44,54.44l10.82-10.82C182.18,179.14,156.7,192,128,192ZM148.69,121.31a32,32,0,0,1-42.38,42.38L93.69,151.07a48,48,0,0,0,67.38-67.38Z"/></svg>
+          {/if}
+        </InputGroupButton>
+      </InputGroupAddon>
+    </InputGroup>
+    <InputGroup>
+      <InputGroupAddon>
+        <svg width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg>
+      </InputGroupAddon>
+      <InputGroupInput value={btnSearch} oninput={(e) => (btnSearch = e.target.value)} placeholder="Search" aria-label="Search" />
+      {#if btnSearch}
+        <InputGroupAddon align="end">
+          <InputGroupButton shape="square" aria-label="Clear search" onclick={() => (btnSearch = "")}>
+            <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg>
+          </InputGroupButton>
+        </InputGroupAddon>
+      {/if}
+      <InputGroupButton variant="secondary">Search</InputGroupButton>
+    </InputGroup>
+  </div>
 </ComponentExample>
 
 <h3>Button with Tooltip</h3>
