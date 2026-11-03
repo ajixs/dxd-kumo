@@ -66,9 +66,9 @@
         <span class="app-mark">⬢</span>
       </button>
       <div class="topbar-right">
-        <span class="build-badge" title="major.minor.components.build">{BUILD_VERSION}</span>
         <ThemeToggle {mode} onToggle={() => (mode = mode === 'light' ? 'dark' : 'light')} />
       </div>
+      <span class="build-badge" title="major.minor.components.build">{BUILD_VERSION}</span>
     </header>
     <main class="kumo-prose">
       <Page {...pageProps} />
@@ -95,10 +95,12 @@
   .app-mark { color: var(--text-color-kumo-brand); font-size: 22px; line-height: 1; }
   .topbar-right { display: flex; align-items: center; gap: 8px; }
   .build-badge {
+    position: absolute; bottom: 3px; right: 24px;
     font-size: 9px; font-weight: 600; font-family: ui-monospace, monospace;
     color: var(--text-color-kumo-muted, #666);
     border: 1px solid var(--color-kumo-hairline);
-    border-radius: 999px; padding: 1px 6px; white-space: nowrap;
+    border-radius: 4px; padding: 1px 6px; white-space: nowrap;
+    background: var(--color-kumo-base);
   }
   .drawer-btn-inline { display: inline-flex; align-items: center; justify-content: center; background: none; border: none; cursor: pointer; color: var(--text-color-kumo-default); padding: 6px; border-radius: 6px; }
   .drawer-btn-inline:hover { background: var(--color-kumo-fill); }

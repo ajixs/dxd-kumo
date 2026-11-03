@@ -51,5 +51,5 @@ Semua perubahan user-facing dicatat di sini, ditulis bareng kode di ronde yang s
 - `[input-doc]` tambah section Password Manager Overlays (h3 ke-21 web, antara Input Types dan API Reference) — 15 examples total.
 - `[input-doc]` demo Controlled onChange/onValueChange dibuat interaktif (`$state` + `oninput`, tampil "Current value") — di web interaktif, di kita sebelumnya statis.
 - `[input-group]` port InputGroup compound (Root + Addon + Input + Button + Suffix + variants + context) + InputGroupDoc 1:1 web (Field/Bare usage, 9 examples: Icon/Text/Button/Tooltip/Kbd/Loading/Suffix/Sizes/States + Accessibility + 5 API tables) + registry 5 entries.
-- `[topbar]` badge versi otomatis `a.b.c.d` (major.minor dari package.json, c = jumlah komponen terport, d = counter build di `.build-number`, increment tiap `npm run build` via `prebuild` → `scripts/bump-build.js` → `build-version.js`); ukuran diperkecil 9px.
+- `[topbar]` badge versi: rounded 4px (square agak rounded) + posisi absolute bawah-kanan topbar (4px dari bawah).
 - `[field]` urutan error/description di bawah input (label → input → error/description), sebelumnya error di atas input.
