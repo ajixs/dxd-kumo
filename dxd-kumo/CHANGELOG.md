@@ -32,3 +32,4 @@ Semua perubahan user-facing dicatat di sini, ditulis bareng kode di ronde yang s
 ### Fixed 2026-11-02
 - `[theme]` daftarkan semua token Kumo ke Tailwind v4 via `@theme` (dikerjakan opencode, disupervisi): `bg-kumo-*`/`text-kumo-*`/`ring-kumo-*` ter-generate otomatis, mapping manual di app.css dihapus. Koreksi: `--text-color-kumo-placeholder` light = `oklch(70.8%)` sesuai source.
 - `[button]` primary/destructive transparan → span emphasis pakai inline `background-color` + `background-image` gradient (sintaks `bg-(--var)` Tailwind tidak resolve CSS var). Terverifikasi: Primary = biru brand, Secondary = abu, Ghost = transparan (benar).
+- `[docs]` refresh balik ke Loader → halaman sekarang persist via URL hash (`#button`): navigate tulis hash, init baca hash. Refresh tetap di halaman yang sama.

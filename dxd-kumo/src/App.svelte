@@ -9,7 +9,9 @@
 
   const PAGES = { loader: LoaderDoc, tooltip: TooltipDoc, button: ButtonDoc };
 
-  let current = $state('loader');
+  let current = $state(
+    typeof location !== 'undefined' && location.hash ? location.hash.slice(1) : 'loader'
+  );
   let mode = $state(
     typeof localStorage !== 'undefined' ? localStorage.getItem('kumo-mode') || 'light' : 'light'
   );
@@ -36,6 +38,7 @@
   function navigate(slug) {
     current = slug;
     drawerOpen = false;
+    try { location.hash = slug; } catch {}
   }
 
   const Page = $derived(PAGES[current] ?? StubDoc);
