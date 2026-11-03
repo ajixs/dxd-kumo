@@ -132,6 +132,48 @@ export const COMPONENT_REGISTRY = {
       { name: 'true', type: 'match key', default: '—', description: 'Always show error (for server-side validation).' },
     ],
   },
+  InputGroup: {
+    description: 'Compound input component for building inputs with icons, addons, inline suffixes, and action buttons.',
+    props: [
+      { name: 'label', type: 'ReactNode', default: '—', description: 'The label content — can be a string or any React node.' },
+      { name: 'description', type: 'ReactNode', default: '—', description: 'Helper text displayed below the control (hidden when `error` is present).' },
+      { name: 'error', type: 'object', default: '—', description: 'Validation error with a message and a browser `ValidityState` match key.' },
+      { name: 'required', type: 'boolean', default: '—', description: 'When explicitly `false`, shows gray "(optional)" text after the label.' },
+      { name: 'labelTooltip', type: 'ReactNode', default: '—', description: 'Tooltip content displayed next to the label via an info icon.' },
+      { name: 'children', type: 'ReactNode', default: '—', description: '—' },
+      { name: 'className', type: 'string', default: '—', description: '—' },
+      { name: 'size', type: '"xs" | "sm" | "base" | "lg"', default: '"base"', description: '—' },
+      { name: 'disabled', type: 'boolean', default: '—', description: '—' },
+    ],
+  },
+  InputGroupInput: {
+    description: 'The text input element. Inherits `size`, `disabled`, and `error` from InputGroup context.',
+    props: [
+      { name: '—', type: '—', default: '—', description: 'No component-specific props. Accepts standard HTML attributes.' },
+    ],
+  },
+  InputGroupAddon: {
+    description: 'Container for icons, text, or compact buttons positioned at the start or end of the input.',
+    props: [
+      { name: 'align', type: '"start" | "end"', default: '"start"', description: 'Position relative to the input.' },
+      { name: 'className', type: 'string', default: '—', description: 'Additional CSS classes.' },
+    ],
+  },
+  InputGroupButton: {
+    description: 'Button for secondary actions like toggle, copy, or help. Renders inside an Addon.',
+    props: [
+      { name: 'tooltip', type: 'ReactNode', default: '—', description: 'When provided, wraps the button in a Tooltip. Automatically sets aria-label from a string value.' },
+      { name: 'tooltipSide', type: '"top" | "right" | "bottom" | "left"', default: '"bottom"', description: 'Preferred side for the tooltip popup.' },
+      { name: 'variant', type: '"primary" | "secondary" | "ghost" | "destructive" | "secondary-destructive" | "outline"', default: '"ghost"', description: 'Button visual style. Defaults to ghost.' },
+      { name: 'size', type: '"xs" | "sm" | "base" | "lg"', default: '"sm"', description: 'Button size.' },
+    ],
+  },
+  InputGroupSuffix: {
+    description: 'Inline text that flows seamlessly next to the typed value (e.g., `.workers.dev`).',
+    props: [
+      { name: 'className', type: 'string', default: '—', description: 'Additional CSS classes.' },
+    ],
+  },
 };
 
 export function getComponentData(name) {
