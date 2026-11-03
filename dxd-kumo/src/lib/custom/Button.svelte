@@ -27,7 +27,30 @@
 
   const isEmphasis = $derived(variant === 'primary' || variant === 'destructive');
   const emphasisStyle = $derived(getEmphasisStyle(variant));
-  const mergedStyle = $derived(emphasisStyle ? { ...emphasisStyle, ...style } : style);
+  // Serialize ke string CSS: runtime meneruskan style object sebagai atribut
+  // biasa (String(obj) = "[object Object]"), sehingga vars tidak terpasang
+  // dan tombol jadi transparan.
+  const toStyleObject = (s) => {
+    if (s == null || typeof s === 'object') return s;
+    return Object.fromEntries(
+      String(s)
+        .split(';')
+        .map((d) => d.split(':').map((p) => p.trim()))
+        .filter(([k, v]) => k && v != null)
+        .map(([k, ...rest]) => [k, rest.join(':')])
+    );
+  };
+  const toStyleString = (s) => {
+    if (s == null) return undefined;
+    if (typeof s === 'string') return s;
+    return Object.entries(s)
+      .filter(([, v]) => v != null && v !== '')
+      .map(([k, v]) => `${k.replace(/[A-Z]/g, (m) => `-${m.toLowerCase()}`)}: ${v}`)
+      .join('; ');
+  };
+  const mergedStyle = $derived(
+    toStyleString(emphasisStyle ? { ...emphasisStyle, ...toStyleObject(style) } : style)
+  );
   const isDisabled = $derived(loading || disabled);
   const hasIcon = $derived(icon != null || loading);
   const textClasses = $derived(getTextClasses(shape, size, hasIcon, children != null));
@@ -57,6 +80,7 @@
       <span
         aria-hidden="true"
         class="absolute inset-0 rounded-[inherit] bg-linear-to-b from-(--kumo-button-emphasis-gradient-start) to-(--kumo-button-emphasis-gradient-end) shadow-[inset_0_1px_0_0_var(--kumo-button-emphasis-bg)] group-hover:from-(--kumo-button-emphasis-bg)"
+        style="background-color: var(--kumo-button-emphasis-bg); background-image: linear-gradient(to bottom, var(--kumo-button-emphasis-gradient-start), var(--kumo-button-emphasis-gradient-end))"
       ></span>
       <span class="relative flex items-center gap-1.5">
         {#if loading}

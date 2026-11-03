@@ -28,3 +28,7 @@ Semua perubahan user-facing dicatat di sini, ditulis bareng kode di ronde yang s
 ### Added 2026-11-02
 - `[docs]` Aturan text/spacing 1:1 source (`global.css`): install `@tailwindcss/typography` + port blok `.kumo-prose` penuh (prose tokens light+dark, h1-h4 sizing/spacing/tracking, p/li/ul/ol, inline code, pre, table, blockquote brand border, kbd, hr) + `<main class="kumo-prose">`. Hapus style h1/h2 ad-hoc yang konflik.
 - `[button]` port Button (M1a-3): `button-variants.js` (shape/size/compactSize/variant 1:1, `buttonVariants()` + `cn()`, text-lift, icon-leading, emphasis style) + `Button.svelte` (loading→Loader, primary/destructive gradient, title→Tooltip, `data-kumo-component`) + `ButtonDoc.svelte` (6 varian, 4 size, shapes, loading, disabled, icon, title + Installation/Usage/API). Disederhanakan: LinkButton/RefreshButton tidak ikut (ronde sendiri), icon = string HTML/snippet, title = string saja.
+
+### Fixed 2026-11-02
+- `[theme]` daftarkan semua token Kumo ke Tailwind v4 via `@theme` (dikerjakan opencode, disupervisi): `bg-kumo-*`/`text-kumo-*`/`ring-kumo-*` ter-generate otomatis, mapping manual di app.css dihapus. Koreksi: `--text-color-kumo-placeholder` light = `oklch(70.8%)` sesuai source.
+- `[button]` primary/destructive transparan → span emphasis pakai inline `background-color` + `background-image` gradient (sintaks `bg-(--var)` Tailwind tidak resolve CSS var). Terverifikasi: Primary = biru brand, Secondary = abu, Ghost = transparan (benar).

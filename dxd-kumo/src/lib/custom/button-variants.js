@@ -146,10 +146,21 @@ export function getEmphasisStyle(variant) {
   const token = getEmphasisToken(variant);
   if (!token) return undefined;
 
+  const ring = `color-mix(in oklch, ${token}, black 10%)`;
+  const bg = `color-mix(in oklch, ${token}, white 30%)`;
+  const gradientStart = `color-mix(in oklch, ${token}, white 15%)`;
+  const gradientEnd = token;
+
   return {
-    '--kumo-button-emphasis-ring': `color-mix(in oklch, ${token}, black 10%)`,
-    '--kumo-button-emphasis-bg': `color-mix(in oklch, ${token}, white 30%)`,
-    '--kumo-button-emphasis-gradient-start': `color-mix(in oklch, ${token}, white 15%)`,
-    '--kumo-button-emphasis-gradient-end': token
+    // Inline background langsung (bukan via var): style object Svelte
+    // dilewatkan sebagai atribut string, jadi properti standar ini yang
+    // menjamin tombol tidak transparan.
+    backgroundColor: bg,
+    backgroundImage: `linear-gradient(to bottom, ${gradientStart}, ${gradientEnd})`,
+    // Vars tetap dipertahankan untuk ring + span overlay gradient + hover.
+    '--kumo-button-emphasis-ring': ring,
+    '--kumo-button-emphasis-bg': bg,
+    '--kumo-button-emphasis-gradient-start': gradientStart,
+    '--kumo-button-emphasis-gradient-end': gradientEnd
   };
 }

@@ -17,24 +17,9 @@ main { padding: 24px; max-width: 960px; margin: 0 auto; }
 h1 { font-size: 20px; font-weight: 600; }
 h2 { font-size: var(--text-lg); font-weight: 600; margin-top: 24px; }
 
-/* Utility mapping: bg-kumo-*, text-kumo-* → var() */
-.bg-kumo-base { background-color: var(--color-kumo-base); }
-.bg-kumo-canvas { background-color: var(--color-kumo-canvas); }
-.bg-kumo-tint { background-color: var(--color-kumo-tint); }
-.text-kumo-default { color: var(--text-color-kumo-default); }
-.text-kumo-subtle { color: var(--text-color-kumo-subtle); }
-.text-kumo-brand { color: var(--text-color-kumo-brand); }
-.text-kumo-link { color: var(--text-color-kumo-link); }
-.text-kumo-success { color: var(--text-color-kumo-success); }
-.text-kumo-danger { color: var(--text-color-kumo-danger); }
-.text-kumo-warning { color: var(--text-color-kumo-warning); }
-.text-kumo-info { color: var(--text-color-kumo-info); }
-.outline-kumo-line { outline-color: var(--color-kumo-line); }
-.border-kumo-line { border-color: var(--color-kumo-line); }
-.text-sm { font-size: var(--text-sm); }
-.text-base { font-size: var(--text-base); }
-.text-lg { font-size: var(--text-lg); }
-.text-xs { font-size: var(--text-xs); }
+/* NOTE: bg-kumo-*, text-kumo-*, ring-kumo-*, outline-kumo-*, border-kumo-*
+   utilities are auto-generated from @theme tokens in tokens.css — no manual
+   mapping here. */
 
 /* Skeleton animation (port kumo.css) */
 @keyframes skeleton {
