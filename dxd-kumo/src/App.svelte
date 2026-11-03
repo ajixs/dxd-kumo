@@ -39,8 +39,17 @@
         searchOpen = true;
       }
     }
+    // Back/forward + paste link hash: sinkronkan halaman.
+    function onHash() {
+      const slug = location.hash ? location.hash.slice(1) : 'loader';
+      if (slug !== current) current = slug;
+    }
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    window.addEventListener('hashchange', onHash);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('hashchange', onHash);
+    };
   });
 
   function navigate(slug) {
