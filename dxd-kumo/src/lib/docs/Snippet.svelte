@@ -45,7 +45,6 @@
         html = hl.codeToHtml(code, {
           lang: LANG_MAP[lang] ?? 'svelte',
           themes: { light: 'github-light', dark: 'vesper' },
-          defaultColor: false,
         });
       } catch (e) { if (!cancelled) console.error('[Snippet] shiki failed:', e); }
     })();
@@ -106,16 +105,16 @@
     padding: 0;
     color: var(--text-color-kumo-default);
   }
-  /* Shiki dual-theme: light default, dark via data-mode */
-  .snippet-block :global(.shiki),
-  .snippet-block :global(.shiki span) {
-    color: var(--shiki-light) !important;
-    background-color: var(--shiki-light-bg) !important;
+  /* Shiki: light pakai inline style bawaan Shiki; dark override via data-mode (1:1 global.css source) */
+  .snippet-block :global(pre.shiki) {
+    border: 1px solid var(--color-kumo-hairline);
   }
-  [data-mode="dark"] .snippet-block :global(.shiki),
-  [data-mode="dark"] .snippet-block :global(.shiki span) {
-    color: var(--shiki-dark) !important;
+  :global([data-mode="dark"]) .snippet-block :global(pre.shiki) {
     background-color: var(--shiki-dark-bg) !important;
+    color: var(--shiki-dark) !important;
+  }
+  :global([data-mode="dark"]) .snippet-block :global(pre.shiki span) {
+    color: var(--shiki-dark) !important;
   }
   .snippet-copy-btn {
     position: absolute;
