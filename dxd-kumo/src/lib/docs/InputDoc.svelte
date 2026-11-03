@@ -52,6 +52,7 @@
 <Input type="email" placeholder="Email" />
 <Input type="password" placeholder="Password" />
 <Input type="number" placeholder="Number" />`;
+  const passwordManagerCode = `<Input label="Company" passwordManagerIgnore placeholder="Acme Inc." />`;
 </script>
 
 <h1>Input</h1>
@@ -162,6 +163,12 @@
   <Input type="email" placeholder="Email" />
   <Input type="password" placeholder="Password" />
   <Input type="number" placeholder="Number" />
+</ComponentExample>
+
+<h3>Password Manager Overlays</h3>
+<p>Set <code>passwordManagerIgnore</code> on non-credential inputs that password managers might incorrectly classify as login fields.</p>
+<ComponentExample code={passwordManagerCode}>
+  <Input label="Company" passwordManagerIgnore placeholder="Acme Inc." />
 </ComponentExample>
 
 <h2>API Reference</h2>
