@@ -1,11 +1,18 @@
 <script>
   import Button from '../custom/Button.svelte';
+  import LinkButton from '../custom/LinkButton.svelte';
+  import RefreshButton from '../custom/RefreshButton.svelte';
   import Snippet from './Snippet.svelte';
 
   const installCode = `import { Button } from '@dxd/kumo';`;
   const usageCode = `<Button variant="primary" onclick={handleSave}>Save</Button>
 <Button variant="destructive" loading>Deleting...</Button>
 <Button shape="square" icon="+" aria-label="Add" />`;
+  const linkCode = `<LinkButton href="/components/link" variant="secondary">Docs</LinkButton>
+<LinkButton href="https://example.com" external>Visit Site</LinkButton>`;
+  const disabledLinkCode = `<LinkButton href="/components/link" variant="secondary" disabled>Disabled link</LinkButton>
+<LinkButton href="/components/link" variant="secondary" disabled title="You need edit access to continue">Disabled with tooltip</LinkButton>`;
+  const refreshCode = `<RefreshButton loading={isRefreshing} onclick={refresh} />`;
 </script>
 
 <h1>Button</h1>
@@ -43,6 +50,21 @@
 
 <h2>Title (Tooltip)</h2>
 <Button title="Tooltip info" variant="secondary">Hover saya</Button>
+
+<h2>Link as Button</h2>
+<LinkButton href="/components/link" variant="secondary">Docs</LinkButton>
+<LinkButton href="https://example.com" external>Visit Site</LinkButton>
+<Snippet code={linkCode} lang="svelte" />
+
+<h2>Disabled Link</h2>
+<LinkButton href="/components/link" variant="secondary" disabled>Disabled link</LinkButton>
+<LinkButton href="/components/link" variant="secondary" disabled title="You need edit access to continue">Disabled with tooltip</LinkButton>
+<Snippet code={disabledLinkCode} lang="svelte" />
+
+<h2>Refresh Button</h2>
+<RefreshButton />
+<RefreshButton loading />
+<Snippet code={refreshCode} lang="svelte" />
 
 <h2>Installation</h2>
 <Snippet code={installCode} lang="js" />
