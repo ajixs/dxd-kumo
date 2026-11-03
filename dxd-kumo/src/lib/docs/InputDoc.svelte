@@ -52,22 +52,27 @@
 </Input>`;
   const onChangeCode = `<script>
   import { Input } from "@dxd/kumo";
-  let value = $state("");
+  let controlledValue = $state("");
 <\/script>
 
 <Input
   label="With oninput"
   placeholder="Type something..."
-  description={value ? \`Value: \${value}\` : "Uses e.target.value"}
-  {value}
-  oninput={(e) => (value = e.target.value)}
+  description={controlledValue ? \`Value: \${controlledValue}\` : "Uses e.target.value"}
+  value={controlledValue}
+  oninput={(e) => (controlledValue = e.target.value)}
 />`;
-  const onValueChangeCode = `<Input
+  const onValueChangeCode = `<script>
+  import { Input } from "@dxd/kumo";
+  let controlledValue = $state("");
+<\/script>
+
+<Input
   label="With onValueChange"
   placeholder="Type something..."
-  description="Receives the value directly"
-  value={value}
-  onValueChange={(v) => setValue(v)}
+  description={controlledValue ? \`Value: \${controlledValue}\` : "Receives the value directly"}
+  value={controlledValue}
+  onValueChange={(v) => (controlledValue = v)}
 />`;
   const bareNoLabelCode = `<Input placeholder="Search..." aria-label="Search products" />`;
   const errorNoLabelCode = `<Input
@@ -143,7 +148,7 @@
 <h3>With Error (Validation Object)</h3>
 <p>Pass <code>error</code> as an object with <code>message</code> and <code>match</code> for HTML5 validation. Error shows when field validity matches.</p>
 <ComponentExample code={errorObjectCode}>
-  <Input label="Password" type="password" value="short" error="Password must be at least 8 characters" placeholder="••••••••" />
+  <Input label="Password" type="password" value="short" error={ { message: "Password must be at least 8 characters", match: "tooShort" } } minLength={8} placeholder="••••••••" />
 </ComponentExample>
 
 <h3>Input Sizes</h3>
@@ -172,10 +177,14 @@
   <Input label="API Key" labelTooltip="Find this in your dashboard under Settings > API Keys" placeholder="sk_live_..." />
 </ComponentExample>
 
-<h3>ReactNode Label</h3>
-<p>The <code>label</code> prop accepts ReactNode for rich formatting.</p>
+<h3>Rich Content Label</h3>
+<p>The <code>label</code> prop accepts a text string or a snippet for rich formatting.</p>
 <ComponentExample code={reactNodeLabelCode}>
-  <Input label="Email for billing" required placeholder="billing@company.com" type="email" />
+  <Input placeholder="billing@company.com" type="email" required>
+    {#snippet label()}
+      <span>Email for <strong>billing</strong></span>
+    {/snippet}
+  </Input>
 </ComponentExample>
 
 <h3>Controlled with oninput</h3>
@@ -185,9 +194,9 @@
 </ComponentExample>
 
 <h3>Controlled with onValueChange</h3>
-<p><code>onValueChange</code> is a convenience handler from Base UI that gives you the string value directly — no event unwrapping needed. This is the same pattern used by <code>Select</code>, <code>Combobox</code>, and <code>Radio.Group</code>.</p>
+<p><code>onValueChange</code> is a convenience handler that gives you the string value directly — no event unwrapping needed.</p>
 <ComponentExample code={onValueChangeCode}>
-  <Input label="With onValueChange" placeholder="Type something..." description={controlledValue ? `Value: ${controlledValue}` : 'Receives the value directly'} value={controlledValue} oninput={(e) => (controlledValue = e.target.value)} />
+  <Input label="With onValueChange" placeholder="Type something..." description={controlledValue ? `Value: ${controlledValue}` : 'Receives the value directly'} value={controlledValue} onValueChange={(v) => (controlledValue = v)} />
 </ComponentExample>
 
 <h3>Bare Input (No Label)</h3>
@@ -199,7 +208,7 @@
 <h3>Error Without Label</h3>
 <ComponentExample code={errorNoLabelCode}>
   <Input aria-label="Hostname" placeholder="example.com" value="not a host" error="Please enter a valid hostname" />
-  <Input aria-label="Path" placeholder="/api/v1/users" value="missing-slash" error="Path must start with /" />
+  <Input aria-label="Path" placeholder="/api/v1/users" value="missing-slash" error={ { message: "Path must start with /", match: true } } />
 </ComponentExample>
 
 <h3>Input Types</h3>

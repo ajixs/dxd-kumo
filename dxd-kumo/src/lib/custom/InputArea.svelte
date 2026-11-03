@@ -1,5 +1,6 @@
 <script>
   import { cn } from '../../utils/cn.js';
+  import { getContext } from "svelte";
   import { normalizeFieldError, uniqueId } from './field-variants.js';
   import { inputVariants } from './input-variants.js';
   import Field from './Field.svelte';
@@ -26,7 +27,8 @@
   } = $props();
 
   const autoId = uniqueId('field');
-  const effId = $derived(id ?? autoId);
+  const outerFieldId = getContext("field-id");
+  const effId = $derived(id ?? outerFieldId ?? autoId);
 
   if (variantProp === 'error') {
     console.warn('[Kumo InputArea]: variant="error" is deprecated. Error styling is now automatically applied when the `error` prop is truthy.');

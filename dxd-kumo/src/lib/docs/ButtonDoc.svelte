@@ -35,7 +35,8 @@
   const linkTooltipCode = `<LinkButton href="/components/link" variant="secondary" title="Go to docs">Docs with tooltip</LinkButton>`;
   const disabledLinkCode = `<LinkButton href="/components/link" variant="secondary" disabled>Disabled link</LinkButton>
 <LinkButton href="/components/link" variant="secondary" disabled title="You need edit access to continue">Disabled with tooltip</LinkButton>`;
-  const refreshCode = `<RefreshButton loading={isRefreshing} onclick={refresh} />`;
+  const refreshCode = `<RefreshButton />
+<RefreshButton loading />`;
 </script>
 
 <h1>Button</h1>

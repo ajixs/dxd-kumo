@@ -17,7 +17,7 @@ const heroCode = `<script>
   <LayerCardSecondary class="flex items-center justify-between">
     <div>Next Steps</div>
     <Button variant="ghost" size="sm" shape="square" aria-label="Go to next steps">
-      <!-- ArrowRight icon -->
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" width="16" height="16" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z" /></svg>
     </Button>
   </LayerCardSecondary>
   <LayerCardPrimary>Get started with Kumo</LayerCardPrimary>
@@ -34,6 +34,10 @@ const usageCode = `<LayerCard class="w-[250px]">
 
 const surfaceCode = `<LayerCard class="w-[250px] p-4">
   Learn how to use Kumo components
+</LayerCard>`;
+
+const surfaceRichCode = `<LayerCard class="w-[250px] p-4">
+  <p class="text-sm text-kumo-subtle">Quick start guide for new users</p>
 </LayerCard>`;
 
 const basicCode = `<LayerCard class="w-[250px]">
@@ -58,12 +62,40 @@ const multipleCode = `<div class="flex gap-4">
   </LayerCard>
 </div>`;
 
-const filterCode = `<LayerCard class="w-full max-w-[540px]">
+const filterCode = `<script>
+  import { LayerCard, LayerCardPrimary, LayerCardSecondary, Input } from "@dxd/kumo";
+  let filter = $state("all");
+  let search = $state("");
+  const origins = [
+    { origin: "challenges.cloudflare.com", s2xx: 1, s4xx: 0, duration: "95.4ms" },
+    { origin: "Unknown", s2xx: 19, s4xx: 7, duration: "463.7ms" },
+    { origin: "api.example.com", s2xx: 42, s4xx: 3, duration: "128.1ms" }
+  ];
+  let filtered = $derived(
+    origins.filter((o) => {
+      if (filter === "2xx" && o.s2xx === 0) return false;
+      if (filter === "4xx" && o.s4xx === 0) return false;
+      if (search && !o.origin.toLowerCase().includes(search.toLowerCase())) return false;
+      return true;
+    })
+  );
+<\/script>
+
+<LayerCard class="w-full max-w-[540px]">
   <LayerCardSecondary>Subrequests</LayerCardSecondary>
   <LayerCardPrimary>
-    <!-- Toolbar: search input + segmented tabs -->
-    <!-- Table: Origin / Requests / Duration -->
-    <!-- Footer: Showing 3 of 3 -->
+    <div class="mb-2 flex items-center gap-3">
+      <Input size="sm" placeholder="Filter origins…" aria-label="Filter origins" value={search} oninput={(e) => (search = e.target.value)} class="min-w-0 flex-1" />
+      <div class="flex shrink-0 gap-1" role="tablist" aria-label="Status filter">
+        {#each ["all", "2xx", "4xx"] as t}
+          <button type="button" role="tab" aria-selected={filter === t} onclick={() => (filter = t)}>{t === "all" ? "All" : t}</button>
+        {/each}
+      </div>
+    </div>
+    {#each filtered as row}
+      <div>{row.origin} — 2xx {row.s2xx} — {row.duration}</div>
+    {/each}
+    <div>Showing {filtered.length} of {origins.length}</div>
   </LayerCardPrimary>
 </LayerCard>`;
 
@@ -140,7 +172,7 @@ let filtered = $derived(
 </ComponentExample>
 
 <h3>Surface-style Card</h3>
-<ComponentExample code={surfaceCode} lang="svelte">
+<ComponentExample code={surfaceRichCode} lang="svelte">
   <LayerCard class="w-[250px] p-4">
     <p class="text-sm text-kumo-subtle">Quick start guide for new users</p>
   </LayerCard>

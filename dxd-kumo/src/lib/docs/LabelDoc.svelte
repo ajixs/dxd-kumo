@@ -43,7 +43,7 @@
   <Label tooltip="We'll use this to send you updates">Email</Label>
 </ComponentExample>
 
-<h3>ReactNode</h3>
+<h3>Rich Content</h3>
 <ComponentExample code={reactNodeCode}>
   <Label><span>Custom label with <strong>bold</strong> text</span></Label>
 </ComponentExample>

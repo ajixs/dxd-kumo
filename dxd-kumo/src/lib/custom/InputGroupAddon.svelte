@@ -3,7 +3,7 @@
   import { cn } from "../../utils/cn.js";
   import { INPUT_GROUP_SIZE } from "./input-group-variants.js";
 
-  let { align = "start", class: klass = "", children } = $props();
+  let { align = "start", class: klass = "", className = "", children, ...rest } = $props();
 
   const ctx = getContext("input-group");
   const size = $derived(ctx?.size ?? "base");
@@ -19,7 +19,9 @@
     "*:pointer-events-auto",
     align === "start" ? cn("-order-1", tokens.addonOuterStart, "pr-0") : cn("order-1", "pl-0", tokens.addonOuterEnd),
     klass,
+    className,
   )}
+  {...rest}
 >
   {@render children?.()}
 </div>

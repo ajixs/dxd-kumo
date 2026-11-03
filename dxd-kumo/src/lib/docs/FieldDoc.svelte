@@ -1,27 +1,52 @@
 <script>
   import Field from '../custom/Field.svelte';
+  import Input from '../custom/Input.svelte';
   import Snippet from './Snippet.svelte';
   import PropsTable from './PropsTable.svelte';
   import ComponentExample from './ComponentExample.svelte';
 
   const barrelCode = `import { Field } from '@dxd/kumo';`;
   const granularCode = `import { Field } from '@dxd/kumo/components/field';`;
-  const usageCode = `<Field label="Email">
+  const usageCode = `<script>
+  import { Field, Input } from "@dxd/kumo";
+<\/script>
+
+<Field label="Email">
   <Input placeholder="you@example.com" />
 </Field>`;
-  const basicCode = `<Field label="Email">
+  const basicCode = `<script>
+  import { Field, Input } from "@dxd/kumo";
+<\/script>
+
+<Field label="Email">
   <Input placeholder="you@example.com" />
 </Field>`;
-  const optionalCode = `<Field label="Phone" required={false}>
+  const optionalCode = `<script>
+  import { Field, Input } from "@dxd/kumo";
+<\/script>
+
+<Field label="Phone" required={false}>
   <Input placeholder="+1 555-0000" />
 </Field>`;
-  const descriptionCode = `<Field label="Phone" required={false} description="We'll only use this for account recovery.">
+  const descriptionCode = `<script>
+  import { Field, Input } from "@dxd/kumo";
+<\/script>
+
+<Field label="Phone" required={false} description="We'll only use this for account recovery.">
   <Input placeholder="+1 555-0000" />
 </Field>`;
-  const errorCode = `<Field label="Password" error="Password is too short">
+  const errorCode = `<script>
+  import { Field, Input } from "@dxd/kumo";
+<\/script>
+
+<Field label="Password" error="Password is too short">
   <Input type="password" placeholder="••••••••" />
 </Field>`;
-  const tooltipCode = `<Field label="Email" labelTooltip="We'll use this to send you updates">
+  const tooltipCode = `<script>
+  import { Field, Input } from "@dxd/kumo";
+<\/script>
+
+<Field label="Email" labelTooltip="We'll use this to send you updates">
   <Input placeholder="you@example.com" />
 </Field>`;
 </script>
@@ -31,7 +56,7 @@
 
 <ComponentExample code={basicCode}>
   <Field label="Email">
-    <input placeholder="you@example.com" />
+    <Input placeholder="you@example.com" />
   </Field>
 </ComponentExample>
 
@@ -51,28 +76,28 @@
 <h3>Optional</h3>
 <ComponentExample code={optionalCode}>
   <Field label="Phone" required={false}>
-    <input placeholder="+1 555-0000" />
+    <Input placeholder="+1 555-0000" />
   </Field>
 </ComponentExample>
 
 <h3>Description</h3>
 <ComponentExample code={descriptionCode}>
   <Field label="Phone" required={false} description="We'll only use this for account recovery.">
-    <input placeholder="+1 555-0000" />
+    <Input placeholder="+1 555-0000" />
   </Field>
 </ComponentExample>
 
 <h3>Error</h3>
 <ComponentExample code={errorCode}>
   <Field label="Password" error="Password is too short">
-    <input type="password" placeholder="••••••••" />
+    <Input type="password" placeholder="••••••••" />
   </Field>
 </ComponentExample>
 
 <h3>Label Tooltip</h3>
 <ComponentExample code={tooltipCode}>
   <Field label="Email" labelTooltip="We'll use this to send you updates">
-    <input placeholder="you@example.com" />
+    <Input placeholder="you@example.com" />
   </Field>
 </ComponentExample>
 

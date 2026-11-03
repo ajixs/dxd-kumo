@@ -1,5 +1,6 @@
 <script>
   import InputGroup from "../custom/InputGroup.svelte";
+  import Loader from "../custom/Loader.svelte";
   import InputGroupAddon from "../custom/InputGroupAddon.svelte";
   import InputGroupButton from "../custom/InputGroupButton.svelte";
   import InputGroupInput from "../custom/InputGroupInput.svelte";
@@ -8,7 +9,7 @@
   import Snippet from "./Snippet.svelte";
   import PropsTable from "./PropsTable.svelte";
 
-  const barrelCode = `import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput, InputGroupSuffix } from "@dxd/kumo";`;
+  const barrelCode = `import { InputGroup } from "@dxd/kumo";`;
   const granularCode = `import { InputGroup } from "@dxd/kumo/components/input-group";`;
 
   let heroValue = $state("kumo");
@@ -47,7 +48,7 @@
 </InputGroup>`;
 
   const fieldCode = `<script>
-  import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput, InputGroupSuffix } from "@dxd/kumo";
+  import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput, InputGroupSuffix, Loader } from "@dxd/kumo";
 <\/script>
 
 <InputGroup label="Search" description="Find pages, components, and more">
@@ -58,7 +59,7 @@
 </InputGroup>`;
 
   const bareCode = `<script>
-  import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput, InputGroupSuffix } from "@dxd/kumo";
+  import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput, InputGroupSuffix, Loader } from "@dxd/kumo";
 <\/script>
 
 <InputGroup>
@@ -85,7 +86,7 @@
 </InputGroup>`;
 
   const buttonCode = `<script>
-  import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput, InputGroupSuffix } from "@dxd/kumo";
+  import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@dxd/kumo";
   let show = $state(false);
   let searchValue = $state("search");
 <\/script>
@@ -94,17 +95,15 @@
   <InputGroup>
     <InputGroupInput type={show ? "text" : "password"} value="password" aria-label="Password" />
     <InputGroupAddon align="end">
-      <InputGroupButton shape="square" aria-label={show ? "Hide password" : "Show password"} onclick={() => (show = !show)}>
-        <!-- Eye / EyeSlash icon -->
-      </InputGroupButton>
+      <InputGroupButton shape="square" aria-label={show ? "Hide password" : "Show password"} onclick={() => (show = !show)}>…</InputGroupButton>
     </InputGroupAddon>
   </InputGroup>
   <InputGroup>
-    <InputGroupAddon><!-- magnifier icon --></InputGroupAddon>
-    <InputGroupInput value={searchValue} placeholder="Search" aria-label="Search" />
+    <InputGroupAddon>…</InputGroupAddon>
+    <InputGroupInput value={searchValue} oninput={(e) => (searchValue = e.target.value)} placeholder="Search" aria-label="Search" />
     {#if searchValue}
       <InputGroupAddon align="end">
-        <InputGroupButton shape="square" aria-label="Clear search" />
+        <InputGroupButton shape="square" aria-label="Clear search" onclick={() => (searchValue = "")}>…</InputGroupButton>
       </InputGroupAddon>
     {/if}
     <InputGroupButton variant="secondary">Search</InputGroupButton>
@@ -129,7 +128,7 @@
   const loadingCode = `<InputGroup>
   <InputGroupInput value="checking..." aria-label="Username" />
   <InputGroupAddon align="end">
-    <span class="kumo-loader" aria-label="Loading"></span>
+    <Loader size="sm" />
   </InputGroupAddon>
 </InputGroup>`;
 
@@ -169,7 +168,7 @@
     {#if heroStatus !== "idle"}
       <InputGroupAddon align="end">
         {#if heroStatus === "loading"}
-          <span class="kumo-loader" aria-label="Loading"></span>
+          <Loader size="sm" />
         {:else}
           <svg width="18" height="18" viewBox="0 0 256 256" fill="currentColor" class="text-kumo-success" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm45.66,85.66-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z"/></svg>
         {/if}
@@ -187,10 +186,10 @@
 <h2>Usage</h2>
 <h3>With Built-in Field (Recommended)</h3>
 <p>Pass the <code>label</code> prop to InputGroup to enable the built-in Field wrapper with label, description, and error support.</p>
-<Snippet code={fieldCode} lang="tsx" />
+<Snippet code={fieldCode} lang="svelte" />
 <h3>Bare InputGroup (Custom Layouts)</h3>
 <p>For custom form layouts, use InputGroup without <code>label</code>. Must provide <code>aria-label</code> on <code>InputGroup.Input</code> for accessibility.</p>
-<Snippet code={bareCode} lang="tsx" />
+<Snippet code={bareCode} lang="svelte" />
 
 <h2>Examples</h2>
 
@@ -275,7 +274,7 @@
   <InputGroup>
     <InputGroupInput value="checking..." aria-label="Username" />
     <InputGroupAddon align="end">
-      <span class="kumo-loader" aria-label="Loading"></span>
+      <Loader size="sm" />
     </InputGroupAddon>
   </InputGroup>
 </ComponentExample>

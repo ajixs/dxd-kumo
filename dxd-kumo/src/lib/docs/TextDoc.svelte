@@ -74,7 +74,7 @@
 <\/script>
 
 <Text>Your content here</Text>`;
-  const semanticCode = `<!-- Heading variants REQUIRE as — missing it won't compile in TS -->
+  const semanticCode = `<!-- Heading variants REQUIRE as — missing it triggers a warning + span fallback -->
 <Text variant="heading1">Page Title</Text>
 
 <!-- Real section headings (contribute to the document outline) -->

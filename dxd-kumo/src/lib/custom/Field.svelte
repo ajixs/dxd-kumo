@@ -25,6 +25,7 @@
     try { document.getElementById(id)?.focus(); } catch {}
   }
   setContext("field", { id, focusControl });
+  setContext("field-id", id);
 
   const showOptional = required === false;
   const rendersNothing = (node) => node == null || typeof node === 'boolean' || node === '';
@@ -37,7 +38,7 @@
 {#if showError || hasLabelContent}
   <div class={cn(fieldVariants({ controlFirst }), klass, className)}>
     {#if hasLabelContent && !hideLabel}
-      <Label for={id} showOptional={showOptional} tooltip={labelTooltip} asContent onclick={focusControl} onkeydown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); focusControl(); } }} tabindex="0" role="none">
+      <Label htmlFor={id} showOptional={showOptional} tooltip={labelTooltip} asContent onclick={focusControl} onkeydown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); focusControl(); } }} tabindex="0" role="none">
         {#if typeof label === 'function'}
           {@render label()}
         {:else}
