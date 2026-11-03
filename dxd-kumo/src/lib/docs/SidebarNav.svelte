@@ -15,7 +15,7 @@
   ];
 
   // Slug yang halamannya sudah ada (sisanya disabled sampai di-port).
-  const AVAILABLE = new Set(['loader', 'tooltip', 'button', 'label', 'field', 'input', 'input-group']);
+  const AVAILABLE = new Set(['loader', 'tooltip', 'button', 'label', 'field', 'input', 'input-group', 'text']);
   function isAvailable(slug) {
     return AVAILABLE.has(slug);
   }

@@ -10,9 +10,10 @@
   import FieldDoc from './lib/docs/FieldDoc.svelte';
   import InputDoc from './lib/docs/InputDoc.svelte';
   import InputGroupDoc from './lib/docs/InputGroupDoc.svelte';
+  import TextDoc from './lib/docs/TextDoc.svelte';
   import { BUILD_VERSION } from './lib/build-version.js';
 
-  const PAGES = { loader: LoaderDoc, tooltip: TooltipDoc, button: ButtonDoc, label: LabelDoc, field: FieldDoc, input: InputDoc, 'input-group': InputGroupDoc };
+  const PAGES = { loader: LoaderDoc, tooltip: TooltipDoc, button: ButtonDoc, label: LabelDoc, field: FieldDoc, input: InputDoc, 'input-group': InputGroupDoc, text: TextDoc };
 
   let current = $state(
     typeof location !== 'undefined' && location.hash ? location.hash.slice(1) : 'loader'
