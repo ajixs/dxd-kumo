@@ -33,6 +33,7 @@ TIDAK di-port: figma plugin, screenshot worker, ci, changeset/release.
 - **PropsTable**: tabel Prop/Type/Default/Description dari `component-registry.js` (manual dari TSDoc source, sementara sampai ada generator otomatis).
 - **Snippet**: Shiki (`github-light`/`vesper`), copy button, fallback pre bila Shiki gagal.
 - **Changelog**: tiap ronde tulis 1 baris `[nama]` di CHANGELOG.md. 1 komponen = 1 commit `[nama]`.
+- **Eksekusi**: selalu via lucif-coder (sub-agent), saya supervisi: verifikasi build + tampilan + commit. Langsung coding sendiri hanya bila lucif-coder buntu.
 
 ## 2. Library `packages/kumo` — 49 komponen
 
