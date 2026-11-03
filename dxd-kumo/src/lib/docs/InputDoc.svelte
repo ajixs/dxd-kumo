@@ -53,6 +53,8 @@
 <Input type="password" placeholder="Password" />
 <Input type="number" placeholder="Number" />`;
   const passwordManagerCode = `<Input label="Company" passwordManagerIgnore placeholder="Acme Inc." />`;
+
+  let controlledValue = $state('hello@example.com');
 </script>
 
 <h1>Input</h1>
@@ -135,13 +137,15 @@
 <h3>Controlled with onChange</h3>
 <p>The standard React <code>onChange</code> handler receives the full event object. Use <code>e.target.value</code> to get the value.</p>
 <ComponentExample code={onChangeCode}>
-  <Input label="Email" placeholder="you@example.com" />
+  <Input label="Email" placeholder="you@example.com" value={controlledValue} oninput={(e) => (controlledValue = e.target.value)} />
+  <p class="text-sm text-kumo-subtle">Current value: {controlledValue}</p>
 </ComponentExample>
 
 <h3>Controlled with onValueChange</h3>
 <p><code>onValueChange</code> is a convenience handler from Base UI that gives you the string value directly — no event unwrapping needed. This is the same pattern used by <code>Select</code>, <code>Combobox</code>, and <code>Radio.Group</code>.</p>
 <ComponentExample code={onValueChangeCode}>
-  <Input label="Email" placeholder="you@example.com" />
+  <Input label="Email" placeholder="you@example.com" value={controlledValue} oninput={(e) => (controlledValue = e.target.value)} />
+  <p class="text-sm text-kumo-subtle">Current value: {controlledValue}</p>
 </ComponentExample>
 
 <h3>Bare Input (No Label)</h3>
