@@ -17,8 +17,9 @@ export function parseSnippetComponents(source = '') {
   while ((match = componentRe.exec(source))) {
     const [, component, rawAttrs, rawText = ''] = match;
     const props = {};
+    const attrRe = /([:\w-]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|\{\s*(true|false)\s*\}))?/g;
     let attr;
-    while ((attr = ATTR_RE.exec(rawAttrs))) {
+    while ((attr = attrRe.exec(rawAttrs))) {
       const [, key, doubleValue, singleValue, booleanValue] = attr;
       if (!ALLOWED.has(key)) continue;
       props[key] = booleanValue !== undefined
