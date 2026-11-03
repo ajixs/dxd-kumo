@@ -7,14 +7,26 @@ import { cn } from "../../utils/cn.js";
 
 let {
   children,
-  layered = true,
+  layered = undefined,
   class: klass = "",
   ...rest
 } = $props();
+
+let hasSections = $state(false);
+
+// Auto-detect: tandai root saat mount, cek ada Primary/Secondary.
+// Hindari bind:this (pernah break reaktivitas di SidebarNav).
+function detectSections(node) {
+  hasSections = node.querySelector("[data-kumo-layer-section]") !== null;
+}
+
+// Auto-detect: ada Primary/Secondary -> layered. Prop layered override manual.
+let isLayered = $derived(layered ?? hasSections);
 </script>
 
 <div
-  class={cn(layered ? LAYER_CARD_LAYERED_ROOT_CLASSES : layerCardVariants(), klass)}
+  use:detectSections
+  class={cn(isLayered ? LAYER_CARD_LAYERED_ROOT_CLASSES : layerCardVariants(), klass)}
   data-kumo-component="LayerCard"
   {...rest}
 >

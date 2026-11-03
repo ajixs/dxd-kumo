@@ -3,6 +3,12 @@
 Semua perubahan user-facing dicatat di sini, ditulis bareng kode di ronde yang sama.
 
 ## [Unreleased]
+## [layer-card] fungsi auto-detect layered ala Svelte (0.1.9.33)
+- Samakan fungsi dgn asli: layered vs surface auto-detect dari children (ada Primary/Secondary atau tidak).
+- Svelte-idiomatik via use:detectSections + data-kumo-layer-section (tanpa bind:this).
+- Prop layered jadi override manual (default auto). Doc hapus layered={false} manual.
+- Registry update: layered default auto-detect.
+
 ## [layer-card-doc] small table 1:1 web (0.1.9.31)
 - Search pakai komponen Input size=sm (26px 1:1 web, dulu input mentah 25.3px).
 - Badge padding px-2 (8px 1:1 web, dulu px-1.5).

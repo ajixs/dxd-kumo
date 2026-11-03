@@ -125,7 +125,7 @@ let filtered = $derived(
 </ComponentExample>
 <p><code>LayerCard</code> also supports a simple surface-style mode for cases where you do not need a secondary header row. In those cases, render content directly inside <code>LayerCard</code> instead of wrapping it in <code>LayerCard.Primary</code>.</p>
 <ComponentExample code={surfaceCode} lang="svelte">
-  <LayerCard layered={false} class="w-[250px] p-4">
+  <LayerCard class="w-[250px] p-4">
     Learn how to use Kumo components
   </LayerCard>
 </ComponentExample>
@@ -143,7 +143,7 @@ let filtered = $derived(
 
 <h3>Surface-style Card</h3>
 <ComponentExample code={surfaceCode} lang="svelte">
-  <LayerCard layered={false} class="w-[250px] p-4">
+  <LayerCard class="w-[250px] p-4">
     <p class="text-sm text-kumo-subtle">Quick start guide for new users</p>
   </LayerCard>
 </ComponentExample>
