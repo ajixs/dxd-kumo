@@ -90,6 +90,20 @@
   .drawer-btn {
     display: none;
   }
+  @media (max-width: 767px) {
+    .drawer-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      position: fixed; top: 10px; left: 10px; z-index: 60;
+      width: 36px; height: 36px; border-radius: 8px;
+      background: var(--color-kumo-base); color: var(--text-color-kumo-default);
+      border: 1px solid var(--color-kumo-hairline); cursor: pointer;
+    }
+    .drawer-btn-inline { display: none; }
+  }
+  @media (min-width: 768px) {
+    .drawer-btn { display: none; }
+    .drawer-btn-inline { display: inline-flex; }
+  }
   .scrim { display: none; }
   .sidebar-wrap { display: contents; }
   .sidebar-wrap.collapsed { display: none; }

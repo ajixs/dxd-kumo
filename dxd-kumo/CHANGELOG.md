@@ -41,3 +41,4 @@ Semua perubahan user-facing dicatat di sini, ditulis bareng kode di ronde yang s
 - `[topbar] judul → ikon app (SVG cloud, klik → loader) + hamburger inline selalu tampil (desktop+mobile) + hapus filter search di SidebarNav` (Cmd+K global tetap). Dikerjakan lucif-coder, disupervisi.
 - `[topbar] hapus hamburger floating dobel di mobile` — sisa 1 hamburger inline di topbar.
 - `[topbar] hamburger desktop toggle sidebar` (collapse/show, drawer mobile tetap). Dikerjakan lucif-coder, disupervisi + verifikasi toggle.
+- `[topbar] hamburger mobile floating + desktop inline` (media query 768px, masing-masing buka drawer / toggle collapse). Dikerjakan lucif-coder, disupervisi + verifikasi dua viewport.
