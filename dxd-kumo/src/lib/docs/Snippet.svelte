@@ -9,6 +9,7 @@
   let html = $state('');
   let timer;
   let editing = $state(false);
+  let editDraft = $state('');
   let highlighterPromise;
 
   async function getHighlighter() {
@@ -54,21 +55,26 @@
     return () => { cancelled = true; };
   });
 
-  function handleInput(event) {
-    onDraftChange?.(event.currentTarget.value);
+  function toggleEditing() {
+    if (!editing) {
+      editDraft = code;
+      editing = true;
+      return;
+    }
+    onDraftChange?.(editDraft);
+    editing = false;
   }
 
-  function commitDraft() {
-    onDraftChange?.(code);
-    editing = !editing;
+  function handleInput(event) {
+    editDraft = event.currentTarget.value;
   }
 
   async function copy() {
     try {
-      await navigator.clipboard.writeText(code);
+      await navigator.clipboard.writeText(editing ? editDraft : code);
     } catch {
       const ta = document.createElement('textarea');
-      ta.value = code;
+      ta.value = editing ? editDraft : code;
       document.body.appendChild(ta);
       ta.select();
       document.execCommand('copy');
@@ -82,11 +88,11 @@
 
 <div class="not-prose snippet-block">
   {#if editable && editing}
-    <textarea class="snippet-edit" value={code} oninput={handleInput} rows={Math.min(24, Math.max(4, code.split('\n').length + 1))} spellcheck="false"></textarea>
+    <textarea class="snippet-edit" value={editDraft} oninput={handleInput} rows={Math.min(24, Math.max(4, editDraft.split('\n').length + 1))} spellcheck="false"></textarea>
   {:else if html}{@html html}{:else}<pre class="snippet-pre"><code>{code}</code></pre>{/if}
   <div class="snippet-actions">
     {#if editable}
-      <button type="button" class="snippet-edit-btn" aria-label={editing ? 'Done editing' : 'Edit code'} title={editing ? 'Done editing' : 'Edit code'} onclick={commitDraft}>
+      <button type="button" class="snippet-edit-btn" aria-label={editing ? 'Done editing' : 'Edit code'} title={editing ? 'Done editing' : 'Edit code'} onclick={toggleEditing}>
         <Icon name={editing ? 'check' : 'pencil'} size={16} />
       </button>
     {/if}
