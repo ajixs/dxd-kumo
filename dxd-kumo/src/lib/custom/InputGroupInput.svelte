@@ -3,7 +3,7 @@
   import { cn } from "../../utils/cn.js";
   import { INPUT_GROUP_SIZE } from "./input-group-variants.js";
 
-  let { className = "", children, ...rest } = $props();
+  let { class: klass = "", children, ...rest } = $props();
 
   const ctx = getContext("input-group");
   const size = $derived(ctx?.size ?? "base");
@@ -23,6 +23,6 @@
     tokens.inputOuter,
     "text-ellipsis",
     "relative z-1 shadow-none ring-0! outline-none focus:ring-0! focus:outline-none",
-    className,
+    klass,
   )}
 />

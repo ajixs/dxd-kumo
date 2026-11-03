@@ -7,7 +7,7 @@
 
   let {
     children,
-    className = "",
+    class: klass = "",
     variant = "ghost",
     size = undefined,
     disabled = undefined,
@@ -25,7 +25,7 @@
 
 {#if tooltip}
   <Tooltip content={tooltip} side={tooltipSide}>
-    <Button type="button" disabled={isDisabled} aria-label={ariaLabel} {...rest} {icon} {variant} size={effSize} class={cn("pointer-events-auto shadow-none focus:ring-0 focus-visible:ring-[1.5px] focus-visible:ring-kumo-focus/50", className)}>
+    <Button type="button" disabled={isDisabled} aria-label={ariaLabel} {...rest} {icon} {variant} size={effSize} class={cn("pointer-events-auto shadow-none focus:ring-0 focus-visible:ring-[1.5px] focus-visible:ring-kumo-focus/50", klass)}>
       {@render children?.()}
     </Button>
   </Tooltip>

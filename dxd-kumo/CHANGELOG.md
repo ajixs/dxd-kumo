@@ -3,6 +3,11 @@
 Semua perubahan user-facing dicatat di sini, ditulis bareng kode di ronde yang sama.
 
 ## [Unreleased]
+## [fix] class prop Svelte vs className (0.1.9.30)
+- Root cause Next Steps beda: caller pakai class= tapi komponen declare className -> custom class override base via rest spread.
+- Semua custom component terima class: klass (+ className tetap didukung), gabung di cn().
+- Hero secondary sekarang p-4 + bg-kumo-elevated 1:1 web.
+
 ## [css] font Inter + h1 36px 1:1 web (0.1.9.29)
 - Inter via Google Fonts (preconnect + css2 Inter 100..900) di index.html, --font-sans di @theme tokens.css.
 - body font-family var(--font-sans), font-size 1rem (16px); html letter-spacing -0.01em + font-feature cv02/03/04/calt.

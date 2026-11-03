@@ -6,7 +6,7 @@
     content,
     children,
     render = null,
-    className = '',
+    class: klass = '',
     side = KUMO_TOOLTIP_DEFAULT_VARIANTS.side,
     align = 'center',
     delay = 600,
@@ -36,7 +36,7 @@
   <span class="relative inline-block" onmouseenter={show} onmouseleave={hide} onfocusin={show} onfocusout={hide}>
     {#if render}{@render render()}{/if}{@render children?.()}
     {#if open}
-      <span role="tooltip" class={cn(tooltipVariants({ side }), 'absolute z-50 whitespace-nowrap', sideClass, className)}>
+      <span role="tooltip" class={cn(tooltipVariants({ side }), 'absolute z-50 whitespace-nowrap', sideClass, klass, className)}>
         {content}
       </span>
     {/if}

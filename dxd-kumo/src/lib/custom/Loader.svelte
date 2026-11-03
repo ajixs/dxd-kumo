@@ -2,7 +2,7 @@
   import { cn } from '../../utils/cn.js';
   import { loaderVariants, KUMO_LOADER_DEFAULT_VARIANTS } from './loader-variants.js';
 
-  let { className = '', size = KUMO_LOADER_DEFAULT_VARIANTS.size, 'aria-label': ariaLabel = 'Loading' } = $props();
+  let { class: klass = '', className = '', size = KUMO_LOADER_DEFAULT_VARIANTS.size, 'aria-label': ariaLabel = 'Loading' } = $props();
   const sizeValue = $derived(loaderVariants({ size }));
 </script>
 
@@ -12,7 +12,7 @@
   viewBox="0 0 24 24"
   xmlns="http://www.w3.org/2000/svg"
   stroke="currentColor"
-  class={cn(className)}
+  class={cn(klass, className)}
   role="status"
   aria-label={ariaLabel}
 >

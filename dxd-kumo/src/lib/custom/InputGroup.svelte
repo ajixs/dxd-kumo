@@ -8,7 +8,7 @@ import Field from "./Field.svelte";
 let {
   size = "base",
   children,
-  className = "",
+  class: klass = "",
   disabled = false,
   label = null,
   description = null,
@@ -42,7 +42,7 @@ const containerClass = $derived(
     "has-[[data-slot=input-group-suffix]]:[&_input]:pr-0",
     INPUT_GROUP_HAS_CLASSES[size] ?? "",
     "!mb-0",
-    className,
+    klass,
   ),
 );
 </script>

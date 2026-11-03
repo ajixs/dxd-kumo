@@ -5,7 +5,7 @@
   import Field from './Field.svelte';
 
   let {
-    className,
+    class: klass = '',
     size = 'base',
     variant: variantProp,
     label,
@@ -25,7 +25,7 @@
   const inputClasses = cn(
     inputVariants({ size, variant, focusIndicator: true }),
     passwordManagerIgnore && 'keeper-ignore',
-    className,
+    klass,
   );
 </script>
 

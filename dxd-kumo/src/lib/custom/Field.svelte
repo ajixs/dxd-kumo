@@ -13,7 +13,7 @@
     description,
     controlFirst = false,
     hideLabel = false,
-    className,
+    class: klass = '',
   } = $props();
 
   let id = $state('');
@@ -28,7 +28,7 @@
 </script>
 
 {#if hasError || hasLabelContent}
-  <div class={cn(fieldVariants({ controlFirst }), className)}>
+  <div class={cn(fieldVariants({ controlFirst }), klass, className)}>
     {#if hasLabelContent && !hideLabel}
       <Label for={id} showOptional={showOptional} tooltip={labelTooltip} asContent>
         {label}

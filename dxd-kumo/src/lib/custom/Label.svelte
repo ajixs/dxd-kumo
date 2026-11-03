@@ -9,7 +9,7 @@
     optionalLabel = '(optional)',
     tooltip,
     tooltipAriaLabel = 'More information',
-    className,
+    class: klass = '',
     htmlFor,
     asContent = false,
   } = $props();
@@ -25,7 +25,7 @@
 {/snippet}
 
 {#if asContent}
-  <span class={cn(labelContentVariants(), className)}>
+  <span class={cn(labelContentVariants(), klass, className)}>
     {@render children?.()}
     {#if showOptional}
       <span class="font-normal text-kumo-subtle">{optionalLabel}</span>
@@ -35,7 +35,7 @@
     {/if}
   </span>
 {:else}
-  <label for={htmlFor} class={cn(labelVariants(), labelContentVariants(), className)}>
+  <label for={htmlFor} class={cn(labelVariants(), labelContentVariants(), klass)}>
     {@render children?.()}
     {#if showOptional}
       <span class="font-normal text-kumo-subtle">{optionalLabel}</span>
