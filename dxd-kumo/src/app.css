@@ -4,17 +4,23 @@
 @import './tokens.css';
 
 :root { color-scheme: light dark; }
+html {
+  scroll-behavior: smooth;
+  letter-spacing: -0.01em;
+  line-height: 1.5;
+  font-feature-settings: "cv02", "cv03", "cv04", "calt";
+}
 body {
   margin: 0;
   background: var(--color-kumo-canvas);
   color: var(--text-color-kumo-default);
-  font-size: var(--text-base);
+  font-size: 1rem;
   line-height: 1.5;
-  font-family: system-ui, -apple-system, sans-serif;
+  font-family: var(--font-sans);
 }
 main { padding: 24px; max-width: 960px; margin: 0 auto; }
 
-h1 { font-size: 20px; font-weight: 600; }
+h1 { font-size: var(--text-4xl); font-weight: 600; }
 h2 { font-size: var(--text-lg); font-weight: 600; margin-top: 24px; }
 
 /* NOTE: bg-kumo-*, text-kumo-*, ring-kumo-*, outline-kumo-*, border-kumo-*
@@ -144,7 +150,7 @@ h2 { font-size: var(--text-lg); font-weight: 600; margin-top: 24px; }
   letter-spacing: -0.025em; scroll-margin-top: 6rem;
   margin-top: 1.5em; margin-bottom: 0.5em; font-weight: 600; line-height: 1.25;
 }
-.kumo-prose :where(h1):not(:where(.not-prose, .not-prose *)) { font-size: 1.875em; margin-top: 0; }
+.kumo-prose :where(h1):not(:where(.not-prose, .not-prose *)) { font-size: var(--text-4xl); line-height: var(--text-4xl--line-height); margin-top: 0; }
 .kumo-prose :where(h2):not(:where(.not-prose, .not-prose *)) { font-size: 1.5em; }
 .kumo-prose :where(h3):not(:where(.not-prose, .not-prose *)) { font-size: 1.25em; }
 .kumo-prose :where(h2, h3, h4):not(:where(.not-prose, .not-prose *)) + * { margin-top: 0; }

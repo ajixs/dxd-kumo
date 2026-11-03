@@ -3,6 +3,11 @@
 Semua perubahan user-facing dicatat di sini, ditulis bareng kode di ronde yang sama.
 
 ## [Unreleased]
+## [css] font Inter + h1 36px 1:1 web (0.1.9.29)
+- Inter via Google Fonts (preconnect + css2 Inter 100..900) di index.html, --font-sans di @theme tokens.css.
+- body font-family var(--font-sans), font-size 1rem (16px); html letter-spacing -0.01em + font-feature cv02/03/04/calt.
+- h1 doc text-4xl 36px/600 fixed (bukan em) 1:1 web.
+
 ## [layer-card] port LayerCard + LayerCardDoc 1:1 web (0.1.9.25)
 - Cek web kumo-ui.com/layer-card + original layer-card.tsx + LayerCardDemo + FilterMockupDemo + mdx.
 - LayerCard.svelte (layered prop auto surface/layered) + Primary + Secondary + variants JS.
