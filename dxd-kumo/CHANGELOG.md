@@ -39,3 +39,4 @@ Semua perubahan user-facing dicatat di sini, ditulis bareng kode di ronde yang s
 - `[layout] ComponentExample.svelte` 1:1 dari `ComponentExample.astro` (Preview box `min-h-120px bg-kumo-canvas border-hairline rounded-t + p-6` + Snippet bawah rounded-b border-top-0). ButtonDoc disusun ulang 1:1 web: H1+deskripsi → Installation (Barrel/Granular) → Usage → Examples (H3 per-demo: Variants/Sizes/With Icon/Icon Only/Loading/Disabled/Title/Link/Refresh) → API Reference. 17 container terverifikasi.
 - `[topbar] hapus CopyPageButton + ToC dari nav atas` (file tetap ada, tidak dipakai).
 - `[topbar] judul → ikon app (SVG cloud, klik → loader) + hamburger inline selalu tampil (desktop+mobile) + hapus filter search di SidebarNav` (Cmd+K global tetap). Dikerjakan lucif-coder, disupervisi.
+- `[topbar] hapus hamburger floating dobel di mobile` — sisa 1 hamburger inline di topbar.

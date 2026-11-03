@@ -87,14 +87,11 @@
   .drawer-btn-inline:hover { background: var(--color-kumo-fill); }
   main { padding: 24px; max-width: 960px; margin: 0 auto; }
   .drawer-btn {
-    display: none; position: fixed; top: 12px; left: 12px; z-index: 40;
-    background: var(--color-kumo-base); border: 1px solid var(--color-kumo-hairline);
-    border-radius: 6px; padding: 6px 10px; font-size: 16px; cursor: pointer;
+    display: none;
   }
   .scrim { display: none; }
   .sidebar-wrap { display: contents; }
   @media (max-width: 767px) {
-    .drawer-btn { display: block; }
     .topbar { padding-left: 52px; }
     .sidebar-wrap { display: block; }
     .sidebar-wrap { position: fixed; inset: 0; z-index: 50; pointer-events: none; }
