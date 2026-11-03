@@ -6,8 +6,6 @@
   import SidebarNav from './lib/docs/SidebarNav.svelte';
   import SearchDialog from './lib/docs/SearchDialog.svelte';
   import ThemeToggle from './lib/docs/ThemeToggle.svelte';
-  import CopyPageButton from './lib/docs/CopyPageButton.svelte';
-  import TableOfContents from './lib/docs/TableOfContents.svelte';
 
   const PAGES = { loader: LoaderDoc, tooltip: TooltipDoc, button: ButtonDoc };
 
@@ -45,15 +43,6 @@
 
   const Page = $derived(PAGES[current] ?? StubDoc);
   const pageProps = $derived(PAGES[current] ? {} : { slug: current });
-  // ToC: kumpulkan heading h2/h3 dari halaman yang aktif.
-  const headings = $derived(
-    PAGES[current]
-      ? [
-          ...document.querySelectorAll('main h2'),
-          ...document.querySelectorAll('main h3'),
-        ].map((h) => h.id || h.textContent.trim().toLowerCase().replace(/\s+/g, '-'))
-      : []
-  );
 </script>
 
 <div class="shell">
@@ -65,19 +54,11 @@
   <div class="content">
     <header class="topbar">
       <span class="crumb">{current}</span>
-      <div class="topbar-right">
-        <CopyPageButton align="end" />
-        <ThemeToggle {mode} onToggle={() => (mode = mode === 'light' ? 'dark' : 'light')} />
-      </div>
+      <ThemeToggle {mode} onToggle={() => (mode = mode === 'light' ? 'dark' : 'light')} />
     </header>
     <main class="kumo-prose">
       <Page {...pageProps} />
     </main>
-    {#if headings.length}
-      <aside class="toc-sidebar">
-        <TableOfContents {headings} />
-      </aside>
-    {/if}
   </div>
 </div>
 
