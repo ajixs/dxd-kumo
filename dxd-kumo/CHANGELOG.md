@@ -51,5 +51,5 @@ Semua perubahan user-facing dicatat di sini, ditulis bareng kode di ronde yang s
 - `[input-doc]` tambah section Password Manager Overlays (h3 ke-21 web, antara Input Types dan API Reference) — 15 examples total.
 - `[input-doc]` demo Controlled onChange/onValueChange dibuat interaktif (`$state` + `oninput`, tampil "Current value") — di web interaktif, di kita sebelumnya statis.
 - `[input-group]` port InputGroup compound (Root + Addon + Input + Button + Suffix + variants + context) + InputGroupDoc 1:1 web (Field/Bare usage, 9 examples: Icon/Text/Button/Tooltip/Kbd/Loading/Suffix/Sizes/States + Accessibility + 5 API tables) + registry 5 entries.
-- `[text]` port Text (10 varian: heading/heading1-3/body/secondary/success/error/mono/mono-secondary + 4 size + bold/truncate/as via `svelte:element`) + TextDoc 1:1 web (13 kartu varian, Installation Barrel/Granular, Usage + Semantic HTML + Restrictions, Truncate, API 6 props) + registry; badge otomatis `0.1.8.x` (c=8).
+- `[docs]` sidebar desktop sticky full-height (`position:sticky + 100vh + align-self:flex-start` di `.sidebar-wrap`) — sebelumnya nav keangkat pas page panjang (kepotong di tengah).
 - `[field]` urutan error/description di bawah input (label → input → error/description), sebelumnya error di atas input.

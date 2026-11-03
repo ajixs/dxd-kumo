@@ -128,6 +128,7 @@
   .sidebar-wrap {
     width: 240px; flex-shrink: 0; overflow: hidden;
     transition: width 0.25s ease, opacity 0.25s ease, margin 0.25s ease;
+    position: sticky; top: 0; height: 100vh; align-self: flex-start;
   }
   .sidebar-wrap :global(.sidenav) { width: 240px; }
   .sidebar-wrap.collapsed { width: 0; opacity: 0; margin: 0; }
