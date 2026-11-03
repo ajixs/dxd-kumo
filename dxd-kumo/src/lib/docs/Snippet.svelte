@@ -11,7 +11,7 @@
   // Teks yang bisa diedit user; copy ambil dari sini.
   let draft = $state(code);
   let editing = $state(false);
-  // Draft dikendalikan lokal selama sesi edit; jangan menimpa hasil edit saat Done.
+  // Draft adalah source of truth lokal selama sesi contoh ini.
 
   let highlighterPromise;
   async function getHighlighter() {
@@ -48,7 +48,7 @@
         const hl = await getHighlighter();
         if (cancelled) return;
         // Highlight dari draft bila sedang diedit, biar sinkron dengan textarea.
-        html = hl.codeToHtml(editing ? draft : code, {
+        html = hl.codeToHtml(editing ? draft : draft, {
           lang: LANG_MAP[lang] ?? 'svelte',
           themes: { light: 'github-light', dark: 'vesper' },
         });
@@ -76,8 +76,8 @@
 
 <div class="not-prose snippet-block">
   {#if editable && editing}
-    <textarea class="snippet-edit" bind:value={draft} oninput={() => onDraftChange?.(draft)} rows={Math.min(24, Math.max(4, draft.split('\n').length + 1))} spellcheck="false"></textarea>
-  {:else if html}{@html html}{:else}<pre class="snippet-pre"><code>{code}</code></pre>{/if}
+    <textarea class="snippet-edit" bind:value={draft} oninput={(event) => { draft = event.currentTarget.value; onDraftChange?.(event.currentTarget.value); }} rows={Math.min(24, Math.max(4, draft.split('\n').length + 1))} spellcheck="false"></textarea>
+  {:else if html}{@html html}{:else}<pre class="snippet-pre"><code>{draft}</code></pre>{/if}
   <div class="snippet-actions">
     {#if editable}
       <button type="button" class="snippet-edit-btn" aria-label={editing ? 'Done editing' : 'Edit code'} onclick={() => (editing = !editing)}>
