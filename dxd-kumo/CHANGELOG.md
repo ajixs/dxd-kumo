@@ -50,4 +50,5 @@ Semua perubahan user-facing dicatat di sini, ditulis bareng kode di ronde yang s
 - `[input-doc]` InputDoc disesuaikan 1:1 web (14 examples: Label+Description, Error String, Error Object, Sizes, Disabled, Optional, Label Tooltip, ReactNode, onChange, onValueChange, Bare, Error No Label, Types + Usage Field/Bare + Validation Error Types + Accessibility). Field tidak ada halaman di web (404, internal wrapper saja).
 - `[input-doc]` tambah section Password Manager Overlays (h3 ke-21 web, antara Input Types dan API Reference) — 15 examples total.
 - `[input-doc]` demo Controlled onChange/onValueChange dibuat interaktif (`$state` + `oninput`, tampil "Current value") — di web interaktif, di kita sebelumnya statis.
+- `[input-doc]` label/placeholder 1:1 web (Username/Choose a username, Error Email/invalid-email, Password/short, Sizes berlabel, API Key/sk_live, billing@company.com, Hostname/Path, Age/18, Phone tel).
 - `[field]` urutan error/description di bawah input (label → input → error/description), sebelumnya error di atas input.

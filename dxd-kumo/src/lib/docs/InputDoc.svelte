@@ -13,48 +13,85 @@
 />`;
   const bareUsageCode = `<Input placeholder="Search..." aria-label="Search products" />`;
   const labelDescCode = `<Input
+  label="Username"
+  placeholder="Choose a username"
+  description="3-20 characters, alphanumeric only"
+/>`;
+  const errorStringCode = `<Input
   label="Email"
   placeholder="you@example.com"
-  description="We'll never share your email"
+  value="invalid-email"
+  error="Please enter a valid email address"
 />`;
-  const errorStringCode = `<Input label="Password" error="Password is too short" placeholder="••••••••" />`;
   const errorObjectCode = `<Input
-  label="Email"
-  error={{ message: 'Please enter a valid email', match: 'typeMismatch' }}
-  type="email"
-  placeholder="you@example.com"
+  label="Password"
+  type="password"
+  value="short"
+  error={{
+    message: "Password must be at least 8 characters",
+    match: "tooShort",
+  }}
+  minLength={8}
 />`;
-  const sizesCode = `<Input size="xs" placeholder="Extra small" />
-<Input size="sm" placeholder="Small" />
-<Input size="base" placeholder="Default" />
-<Input size="lg" placeholder="Large" />`;
+  const sizesCode = `<Input size="xs" label="Extra Small" placeholder="Extra small input" />
+<Input size="sm" label="Small" placeholder="Small input" />
+<Input label="Base" placeholder="Base input (default)" />
+<Input size="lg" label="Large" placeholder="Large input" />`;
   const disabledCode = `<Input label="Email" placeholder="you@example.com" disabled />`;
   const optionalCode = `<Input label="Middle Name" required={false} placeholder="Optional" />`;
-  const labelTooltipCode = `<Input label="Email" labelTooltip="We'll use this to send you updates" placeholder="you@example.com" />`;
-  const reactNodeLabelCode = `<Input label="Custom <strong>label</strong>" placeholder="you@example.com" />`;
+  const labelTooltipCode = `<Input
+  label="API Key"
+  labelTooltip="Find this in your dashboard under Settings > API Keys"
+  placeholder="sk_live_..."
+/>`;
+  const reactNodeLabelCode = `<Input
+  label={<span>Email for <strong>billing</strong></span>}
+  required
+  placeholder="billing@company.com"
+  type="email"
+/>`;
   const onChangeCode = `<Input
-  label="Email"
-  placeholder="you@example.com"
-  onchange={(e) => console.log(e.target.value)}
+  label="With onChange"
+  placeholder="Type something..."
+  description="Uses e.target.value"
+  value={value}
+  onChange={(e) => setValue(e.target.value)}
 />`;
   const onValueChangeCode = `<Input
-  label="Email"
-  placeholder="you@example.com"
-  onValueChange={(value) => console.log(value)}
+  label="With onValueChange"
+  placeholder="Type something..."
+  description="Receives the value directly"
+  value={value}
+  onValueChange={(v) => setValue(v)}
 />`;
   const bareNoLabelCode = `<Input placeholder="Search..." aria-label="Search products" />`;
   const errorNoLabelCode = `<Input
-  aria-label="Username"
-  error="Username is taken"
-  placeholder="username"
+  aria-label="Hostname"
+  placeholder="example.com"
+  value="not a host"
+  error="Please enter a valid hostname"
+/>
+<Input
+  aria-label="Path"
+  placeholder="/api/v1/users"
+  value="missing-slash"
+  error={{ message: "Path must start with /", match: true }}
 />`;
-  const typesCode = `<Input type="text" placeholder="Text" />
-<Input type="email" placeholder="Email" />
-<Input type="password" placeholder="Password" />
-<Input type="number" placeholder="Number" />
-<Input type="tel" placeholder="Phone" />
-<Input type="url" placeholder="URL" />`;
-  const passwordManagerCode = `<Input label="Company" passwordManagerIgnore placeholder="Acme Inc." />`;
+  const typesCode = `<Input type="email" label="Email" placeholder="you@example.com" />
+<Input type="password" label="Password" placeholder="••••••••" />
+<Input type="number" label="Age" placeholder="18" />
+<Input type="tel" label="Phone" placeholder="+1 (555) 000-0000" />`;
+  const passwordManagerCode = `<Input
+  label="API Key (default)"
+  type="password"
+  placeholder="sk_live_..."
+/>
+<Input
+  label="API Key (passwordManagerIgnore)"
+  type="password"
+  placeholder="sk_live_..."
+  passwordManagerIgnore
+/>`;
 
   let controlledValue = $state('hello@example.com');
 </script>
@@ -63,7 +100,7 @@
 <p>Text input with optional Field wrapper (label, description, error).</p>
 
 <ComponentExample code={labelDescCode}>
-  <Input label="Email" placeholder="you@example.com" description="We'll never share your email" />
+  <Input label="Username" placeholder="Choose a username" description="3-20 characters, alphanumeric only" />
 </ComponentExample>
 
 <h2>Installation</h2>
@@ -89,28 +126,28 @@
 <h3>With Label and Description</h3>
 <p>The <code>label</code> prop enables the built-in Field wrapper with automatic vertical layout (label above input).</p>
 <ComponentExample code={labelDescCode}>
-  <Input label="Email" placeholder="you@example.com" description="We'll never share your email" />
+  <Input label="Username" placeholder="Choose a username" description="3-20 characters, alphanumeric only" />
 </ComponentExample>
 
 <h3>With Error (String)</h3>
 <p>Pass <code>error</code> as a string for simple error messages. Error styling is automatically applied when the <code>error</code> prop is truthy.</p>
 <ComponentExample code={errorStringCode}>
-  <Input label="Password" error="Password is too short" placeholder="••••••••" />
+  <Input label="Email" placeholder="you@example.com" value="invalid-email" error="Please enter a valid email address" />
 </ComponentExample>
 
 <h3>With Error (Validation Object)</h3>
 <p>Pass <code>error</code> as an object with <code>message</code> and <code>match</code> for HTML5 validation. Error shows when field validity matches.</p>
 <ComponentExample code={errorObjectCode}>
-  <Input label="Email" error="Please enter a valid email" type="email" placeholder="you@example.com" />
+  <Input label="Password" type="password" value="short" error="Password must be at least 8 characters" placeholder="••••••••" />
 </ComponentExample>
 
 <h3>Input Sizes</h3>
 <p>Four sizes available: <code>xs</code>, <code>sm</code>, <code>base</code> (default), <code>lg</code>.</p>
 <ComponentExample code={sizesCode}>
-  <Input size="xs" placeholder="Extra small" />
-  <Input size="sm" placeholder="Small" />
-  <Input size="base" placeholder="Default" />
-  <Input size="lg" placeholder="Large" />
+  <Input size="xs" label="Extra Small" placeholder="Extra small input" />
+  <Input size="sm" label="Small" placeholder="Small input" />
+  <Input label="Base" placeholder="Base input (default)" />
+  <Input size="lg" label="Large" placeholder="Large input" />
 </ComponentExample>
 
 <h3>Disabled</h3>
@@ -127,27 +164,25 @@
 <h3>With Label Tooltip</h3>
 <p>Use <code>labelTooltip</code> to add an info icon with additional context on hover.</p>
 <ComponentExample code={labelTooltipCode}>
-  <Input label="Email" labelTooltip="We'll use this to send you updates" placeholder="you@example.com" />
+  <Input label="API Key" labelTooltip="Find this in your dashboard under Settings > API Keys" placeholder="sk_live_..." />
 </ComponentExample>
 
 <h3>ReactNode Label</h3>
 <p>The <code>label</code> prop accepts ReactNode for rich formatting.</p>
 <ComponentExample code={reactNodeLabelCode}>
-  <Input label="Custom label" placeholder="you@example.com" />
+  <Input label="Email for billing" required placeholder="billing@company.com" type="email" />
 </ComponentExample>
 
 <h3>Controlled with onChange</h3>
 <p>The standard React <code>onChange</code> handler receives the full event object. Use <code>e.target.value</code> to get the value.</p>
 <ComponentExample code={onChangeCode}>
-  <Input label="Email" placeholder="you@example.com" value={controlledValue} oninput={(e) => (controlledValue = e.target.value)} />
-  <p class="text-sm text-kumo-subtle">Current value: {controlledValue}</p>
+  <Input label="With onChange" placeholder="Type something..." description={controlledValue ? `Value: ${controlledValue}` : 'Uses e.target.value'} value={controlledValue} oninput={(e) => (controlledValue = e.target.value)} />
 </ComponentExample>
 
 <h3>Controlled with onValueChange</h3>
 <p><code>onValueChange</code> is a convenience handler from Base UI that gives you the string value directly — no event unwrapping needed. This is the same pattern used by <code>Select</code>, <code>Combobox</code>, and <code>Radio.Group</code>.</p>
 <ComponentExample code={onValueChangeCode}>
-  <Input label="Email" placeholder="you@example.com" value={controlledValue} oninput={(e) => (controlledValue = e.target.value)} />
-  <p class="text-sm text-kumo-subtle">Current value: {controlledValue}</p>
+  <Input label="With onValueChange" placeholder="Type something..." description={controlledValue ? `Value: ${controlledValue}` : 'Receives the value directly'} value={controlledValue} oninput={(e) => (controlledValue = e.target.value)} />
 </ComponentExample>
 
 <h3>Bare Input (No Label)</h3>
@@ -157,26 +192,25 @@
 </ComponentExample>
 
 <h3>Error Without Label</h3>
-<p>Error messages and descriptions render even without a visible <code>label</code> — use <code>aria-label</code> to keep the input accessible.</p>
 <ComponentExample code={errorNoLabelCode}>
-  <Input aria-label="Username" error="Username is taken" placeholder="username" />
+  <Input aria-label="Hostname" placeholder="example.com" value="not a host" error="Please enter a valid hostname" />
+  <Input aria-label="Path" placeholder="/api/v1/users" value="missing-slash" error="Path must start with /" />
 </ComponentExample>
 
 <h3>Input Types</h3>
 <p>Supports all HTML input types: <code>text</code>, <code>email</code>, <code>password</code>, <code>number</code>, <code>tel</code>, <code>url</code>, etc.</p>
 <ComponentExample code={typesCode}>
-  <Input type="text" placeholder="Text" />
-  <Input type="email" placeholder="Email" />
-  <Input type="password" placeholder="Password" />
-  <Input type="number" placeholder="Number" />
-  <Input type="tel" placeholder="Phone" />
-  <Input type="url" placeholder="URL" />
+  <Input type="email" label="Email" placeholder="you@example.com" />
+  <Input type="password" label="Password" placeholder="••••••••" />
+  <Input type="number" label="Age" placeholder="18" />
+  <Input type="tel" label="Phone" placeholder="+1 (555) 000-0000" />
 </ComponentExample>
 
 <h3>Password Manager Overlays</h3>
 <p>Set <code>passwordManagerIgnore</code> on non-credential inputs that password managers might incorrectly classify as login fields.</p>
 <ComponentExample code={passwordManagerCode}>
-  <Input label="Company" passwordManagerIgnore placeholder="Acme Inc." />
+  <Input label="API Key (default)" type="password" placeholder="sk_live_..." />
+  <Input label="API Key (passwordManagerIgnore)" type="password" placeholder="sk_live_..." passwordManagerIgnore />
 </ComponentExample>
 
 <h2>API Reference</h2>
