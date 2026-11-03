@@ -3,6 +3,7 @@
   import LinkButton from '../custom/LinkButton.svelte';
   import RefreshButton from '../custom/RefreshButton.svelte';
   import Snippet from './Snippet.svelte';
+  import PropsTable from './PropsTable.svelte';
 
   const installCode = `import { Button } from '@dxd/kumo';`;
   const usageCode = `<Button variant="primary" onclick={handleSave}>Save</Button>
@@ -73,17 +74,10 @@
 <Snippet code={usageCode} lang="svelte" />
 
 <h2>API Reference</h2>
-<ul>
-  <li><code>children</code> — konten di dalam tombol (snippet)</li>
-  <li><code>icon</code> — string HTML atau snippet, dirender sebelum children</li>
-  <li><code>class</code> — class tambahan, digabung via <code>cn()</code></li>
-  <li><code>disabled</code> — nonaktifkan interaksi</li>
-  <li><code>loading</code> — tampilkan spinner dan nonaktifkan interaksi</li>
-  <li><code>shape</code> — base (default) | square | circle</li>
-  <li><code>size</code> — xs | sm | base (default) | lg</li>
-  <li><code>variant</code> — primary | secondary (default) | ghost | destructive | secondary-destructive | outline</li>
-  <li><code>title</code> — string; membungkus tombol dalam Tooltip</li>
-  <li><code>type</code> — button (default) | submit | reset</li>
-  <li><code>onclick</code> — handler klik</li>
-  <li><code>...rest</code> — atribut button lain (aria-*, data-*, dll)</li>
-</ul>
+<PropsTable component="Button" />
+
+<h3>LinkButton</h3>
+<PropsTable component="LinkButton" />
+
+<h3>RefreshButton</h3>
+<PropsTable component="RefreshButton" />
