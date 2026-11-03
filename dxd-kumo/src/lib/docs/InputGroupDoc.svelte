@@ -25,54 +25,48 @@
     }
   }
 
-  const heroCode = `import { useRef, useState } from "react";
-import { InputGroup, Loader } from "@cloudflare/kumo";
-import { CheckCircleIcon } from "@phosphor-icons/react";
-
-export function InputGroupDemo() {
-  const [status, setStatus] = useState("success");
-  const [value, setValue] = useState("kumo");
+  const heroCode = `<script>
+  import { InputGroup, Loader } from "@dxd/kumo";
+  let status = $state("success");
+  let value = $state("kumo");
   // typing -> loading (1.5s) -> success check
-  return (
-    <InputGroup>
-      <InputGroup.Input maxLength={20} onChange={handleChange} value={value} />
-      <InputGroup.Suffix>.workers.dev</InputGroup.Suffix>
-      {status !== "idle" && (
-        <InputGroup.Addon align="end">
-          {status === "loading" ? <Loader /> : <CheckCircleIcon weight="duotone" />}
-        </InputGroup.Addon>
-      )}
-    </InputGroup>
-  );
-}`;
+<\/script>
 
-  const fieldCode = `import { InputGroup } from "@cloudflare/kumo";
-import { MagnifyingGlassIcon } from "@phosphor-icons/react";
+<InputGroup>
+  <InputGroup.Input maxlength={20} value={value} />
+  <InputGroup.Suffix>.workers.dev</InputGroup.Suffix>
+  {#if status !== "idle"}
+    <InputGroup.Addon align="end">
+      {#if status === "loading"}
+        <Loader />
+      {:else}
+        <!-- CheckCircle icon -->
+      {/if}
+    </InputGroup.Addon>
+  {/if}
+</InputGroup>`;
 
-export default function Example() {
-  return (
-    <InputGroup label="Search" description="Find pages, components, and more">
-      <InputGroup.Addon>
-        <MagnifyingGlassIcon />
-      </InputGroup.Addon>
-      <InputGroup.Input placeholder="Search..." />
-    </InputGroup>
-  );
-}`;
+  const fieldCode = `<script>
+  import { InputGroup } from "@dxd/kumo";
+<\/script>
 
-  const bareCode = `import { InputGroup } from "@cloudflare/kumo";
-import { MagnifyingGlassIcon } from "@phosphor-icons/react";
+<InputGroup label="Search" description="Find pages, components, and more">
+  <InputGroup.Addon>
+    <svg><!-- magnifier icon --></svg>
+  </InputGroup.Addon>
+  <InputGroup.Input placeholder="Search..." />
+</InputGroup>`;
 
-export default function Example() {
-  return (
-    <InputGroup>
-      <InputGroup.Addon>
-        <MagnifyingGlassIcon />
-      </InputGroup.Addon>
-      <InputGroup.Input placeholder="Search..." aria-label="Search" />
-    </InputGroup>
-  );
-}`;
+  const bareCode = `<script>
+  import { InputGroup } from "@dxd/kumo";
+<\/script>
+
+<InputGroup>
+  <InputGroup.Addon>
+    <svg><!-- magnifier icon --></svg>
+  </InputGroup.Addon>
+  <InputGroup.Input placeholder="Search..." aria-label="Search" />
+</InputGroup>`;
 
   const iconCode = `<InputGroup>
   <InputGroup.Addon>
@@ -90,41 +84,32 @@ export default function Example() {
   <InputGroup.Addon align="end">USD</InputGroup.Addon>
 </InputGroup>`;
 
-  const buttonCode = `export function InputGroupButtonsDemo() {
-  const [show, setShow] = useState(false);
-  const [searchValue, setSearchValue] = useState("search");
-  return (
-    <div className="flex flex-col gap-4">
-      <InputGroup className="w-full max-w-3xs">
-        <InputGroup.Input
-          type={show ? "text" : "password"}
-          defaultValue="password"
-          aria-label="Password"
-        />
-        <InputGroup.Addon align="end">
-          <InputGroup.Button
-            shape="square"
-            icon={show ? EyeSlashIcon : EyeIcon}
-            aria-label={show ? "Hide password" : "Show password"}
-            onClick={() => setShow(!show)}
-          />
-        </InputGroup.Addon>
-      </InputGroup>
-      <InputGroup className="w-full max-w-3xs">
-        <InputGroup.Addon>
-          <MagnifyingGlassIcon />
-        </InputGroup.Addon>
-        <InputGroup.Input value={searchValue} placeholder="Search" aria-label="Search" />
-        {searchValue && (
-          <InputGroup.Addon align="end">
-            <InputGroup.Button shape="square" icon={XIcon} aria-label="Clear search" />
-          </InputGroup.Addon>
-        )}
-        <InputGroup.Button variant="secondary">Search</InputGroup.Button>
-      </InputGroup>
-    </div>
-  );
-}`;
+  const buttonCode = `<script>
+  import { InputGroup } from "@dxd/kumo";
+  let show = $state(false);
+  let searchValue = $state("search");
+<\/script>
+
+<div class="flex flex-col gap-4">
+  <InputGroup>
+    <InputGroup.Input type={show ? "text" : "password"} value="password" aria-label="Password" />
+    <InputGroup.Addon align="end">
+      <InputGroup.Button shape="square" aria-label={show ? "Hide password" : "Show password"} onclick={() => (show = !show)}>
+        <!-- Eye / EyeSlash icon -->
+      </InputGroup.Button>
+    </InputGroup.Addon>
+  </InputGroup>
+  <InputGroup>
+    <InputGroup.Addon><!-- magnifier icon --></InputGroup.Addon>
+    <InputGroup.Input value={searchValue} placeholder="Search" aria-label="Search" />
+    {#if searchValue}
+      <InputGroup.Addon align="end">
+        <InputGroup.Button shape="square" aria-label="Clear search" />
+      </InputGroup.Addon>
+    {/if}
+    <InputGroup.Button variant="secondary">Search</InputGroup.Button>
+  </InputGroup>
+</div>`;
 
   let btnShow = $state(false);
   let btnSearch = $state("search");
@@ -237,7 +222,7 @@ export default function Example() {
 <p>Place <code>InputGroup.Button</code> inside an Addon for actions that operate directly on the input value, such as reveal/hide or clear.</p>
 <ComponentExample code={buttonCode}>
   <div class="flex flex-col gap-4">
-    <InputGroup>
+    <InputGroup class="w-full max-w-3xs">
       <InputGroupInput type={btnShow ? "text" : "password"} value="password" aria-label="Password" />
       <InputGroupAddon align="end">
         <InputGroupButton shape="square" aria-label={btnShow ? "Hide password" : "Show password"} onclick={() => (btnShow = !btnShow)}>
@@ -249,18 +234,16 @@ export default function Example() {
         </InputGroupButton>
       </InputGroupAddon>
     </InputGroup>
-    <InputGroup>
+    <InputGroup class="w-full max-w-3xs">
       <InputGroupAddon>
         <svg width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg>
       </InputGroupAddon>
       <InputGroupInput value={btnSearch} oninput={(e) => (btnSearch = e.target.value)} placeholder="Search" aria-label="Search" />
-      {#if btnSearch}
-        <InputGroupAddon align="end">
-          <InputGroupButton shape="square" aria-label="Clear search" onclick={() => (btnSearch = "")}>
+      <InputGroupAddon align="end" class="pr-1" style={btnSearch ? "" : "visibility: hidden;"}>
+        <InputGroupButton shape="square" aria-label="Clear search" onclick={() => (btnSearch = "")}>
             <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg>
           </InputGroupButton>
         </InputGroupAddon>
-      {/if}
       <InputGroupButton variant="secondary">Search</InputGroupButton>
     </InputGroup>
   </div>

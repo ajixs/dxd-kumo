@@ -51,5 +51,5 @@ Semua perubahan user-facing dicatat di sini, ditulis bareng kode di ronde yang s
 - `[input-doc]` tambah section Password Manager Overlays (h3 ke-21 web, antara Input Types dan API Reference) — 15 examples total.
 - `[input-doc]` demo Controlled onChange/onValueChange dibuat interaktif (`$state` + `oninput`, tampil "Current value") — di web interaktif, di kita sebelumnya statis.
 - `[input-group]` port InputGroup compound (Root + Addon + Input + Button + Suffix + variants + context) + InputGroupDoc 1:1 web (Field/Bare usage, 9 examples: Icon/Text/Button/Tooltip/Kbd/Loading/Suffix/Sizes/States + Accessibility + 5 API tables) + registry 5 entries.
-- `[input-group-doc]` demo Button 1:1 web (show/hide password Eye toggle + search dengan clear X + tombol Search secondary) — klik Show verified: password→text, aria-label Show→Hide.
+- `[input-group-doc]` snippet Svelte 1:1 (`@dxd/kumo`, `$state`, `{#if}`) — hapus semua sisa React (`@cloudflare/kumo`, `useState`, `MagnifyingGlassIcon`); clear X pakai `visibility:hidden` biar width stabil 287px (tidak geser pas diklik).
 - `[field]` urutan error/description di bawah input (label → input → error/description), sebelumnya error di atas input.
