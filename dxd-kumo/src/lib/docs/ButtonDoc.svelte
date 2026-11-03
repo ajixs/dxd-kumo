@@ -4,74 +4,153 @@
   import RefreshButton from '../custom/RefreshButton.svelte';
   import Snippet from './Snippet.svelte';
   import PropsTable from './PropsTable.svelte';
+  import ComponentExample from './ComponentExample.svelte';
 
-  const installCode = `import { Button } from '@dxd/kumo';`;
-  const usageCode = `<Button variant="primary" onclick={handleSave}>Save</Button>
-<Button variant="destructive" loading>Deleting...</Button>
-<Button shape="square" icon="+" aria-label="Add" />`;
+  const barrelCode = `import { Button } from '@dxd/kumo';`;
+  const granularCode = `import { Button } from '@dxd/kumo/components/button';`;
+  const usageCode = `<Button variant="secondary">Click me</Button>`;
+  const basicCode = `<Button variant="secondary">Button</Button>
+<Button variant="secondary" shape="square" icon="+" aria-label="Add" />`;
+  const primaryCode = `<Button variant="primary">Primary</Button>`;
+  const secondaryCode = `<Button variant="secondary">Secondary</Button>`;
+  const ghostCode = `<Button variant="ghost">Ghost</Button>`;
+  const destructiveCode = `<Button variant="destructive">Destructive</Button>`;
+  const outlineCode = `<Button variant="outline">Outline</Button>`;
+  const secondaryDestructiveCode = `<Button variant="secondary-destructive">Secondary Destructive</Button>`;
+  const sizesCode = `<Button size="xs" variant="secondary">Extra Small</Button>
+<Button size="sm" variant="secondary">Small</Button>
+<Button size="base" variant="secondary">Base</Button>
+<Button size="lg" variant="secondary">Large</Button>`;
+  const withIconCode = `<Button variant="secondary" icon="+">Create Worker</Button>`;
+  const iconOnlyCode = `<Button variant="secondary" shape="square" icon="+" aria-label="Add item" />
+<Button variant="secondary" shape="circle" icon="+" aria-label="Add item" />`;
+  const loadingCode = `<Button loading>Loading...</Button>
+<Button variant="primary" loading>Saving...</Button>`;
+  const disabledCode = `<Button disabled>Disabled</Button>
+<Button variant="secondary" title="You need edit access" disabled>Disabled with tooltip</Button>`;
+  const titleCode = `<Button variant="secondary" title="Create a new Worker">Create Worker</Button>
+<Button variant="secondary" shape="square" icon="+" aria-label="Add item" title="Add item" />`;
   const linkCode = `<LinkButton href="/components/link" variant="secondary">Docs</LinkButton>
 <LinkButton href="https://example.com" external>Visit Site</LinkButton>`;
+  const linkTooltipCode = `<LinkButton href="/components/link" variant="secondary" title="Go to docs">Docs with tooltip</LinkButton>`;
   const disabledLinkCode = `<LinkButton href="/components/link" variant="secondary" disabled>Disabled link</LinkButton>
 <LinkButton href="/components/link" variant="secondary" disabled title="You need edit access to continue">Disabled with tooltip</LinkButton>`;
   const refreshCode = `<RefreshButton loading={isRefreshing} onclick={refresh} />`;
 </script>
 
 <h1>Button</h1>
-<p>Tombol aksi utama. Mendukung banyak varian, ukuran, bentuk, ikon, dan state loading.</p>
+<p>Displays a button or a component that looks like a button.</p>
 
-<h2>Variants</h2>
-<Button variant="primary">Primary</Button>
-<Button variant="secondary">Secondary</Button>
-<Button variant="ghost">Ghost</Button>
-<Button variant="destructive">Destructive</Button>
-<Button variant="secondary-destructive">Secondary Destructive</Button>
-<Button variant="outline">Outline</Button>
-
-<h2>Sizes</h2>
-<Button size="xs">Extra Small</Button>
-<Button size="sm">Small</Button>
-<Button size="base">Base</Button>
-<Button size="lg">Large</Button>
-
-<h2>Shapes</h2>
-<Button shape="base">Base</Button>
-<Button shape="square" aria-label="Square">S</Button>
-<Button shape="circle" aria-label="Circle">C</Button>
-
-<h2>Loading</h2>
-<Button loading>Loading...</Button>
-<Button variant="primary" loading>Menyimpan...</Button>
-
-<h2>Disabled</h2>
-<Button disabled>Disabled</Button>
-<Button variant="primary" disabled>Disabled Primary</Button>
-
-<h2>Icon</h2>
-<Button icon="+">Dengan Icon</Button>
-
-<h2>Title (Tooltip)</h2>
-<Button title="Tooltip info" variant="secondary">Hover saya</Button>
-
-<h2>Link as Button</h2>
-<LinkButton href="/components/link" variant="secondary">Docs</LinkButton>
-<LinkButton href="https://example.com" external>Visit Site</LinkButton>
-<Snippet code={linkCode} lang="svelte" />
-
-<h2>Disabled Link</h2>
-<LinkButton href="/components/link" variant="secondary" disabled>Disabled link</LinkButton>
-<LinkButton href="/components/link" variant="secondary" disabled title="You need edit access to continue">Disabled with tooltip</LinkButton>
-<Snippet code={disabledLinkCode} lang="svelte" />
-
-<h2>Refresh Button</h2>
-<RefreshButton />
-<RefreshButton loading />
-<Snippet code={refreshCode} lang="svelte" />
+<ComponentExample code={basicCode}>
+  <Button variant="secondary">Button</Button>
+  <Button variant="secondary" shape="square" icon="+" aria-label="Add" />
+</ComponentExample>
 
 <h2>Installation</h2>
-<Snippet code={installCode} lang="js" />
+
+<h3>Barrel</h3>
+<Snippet code={barrelCode} lang="js" />
+
+<h3>Granular</h3>
+<Snippet code={granularCode} lang="js" />
 
 <h2>Usage</h2>
 <Snippet code={usageCode} lang="svelte" />
+
+<h2>Examples</h2>
+
+<h3>Variants</h3>
+
+<h4>Primary</h4>
+<ComponentExample code={primaryCode}>
+  <Button variant="primary">Primary</Button>
+</ComponentExample>
+
+<h4>Secondary</h4>
+<ComponentExample code={secondaryCode}>
+  <Button variant="secondary">Secondary</Button>
+</ComponentExample>
+
+<h4>Ghost</h4>
+<ComponentExample code={ghostCode}>
+  <Button variant="ghost">Ghost</Button>
+</ComponentExample>
+
+<h4>Destructive</h4>
+<ComponentExample code={destructiveCode}>
+  <Button variant="destructive">Destructive</Button>
+</ComponentExample>
+
+<h4>Outline</h4>
+<ComponentExample code={outlineCode}>
+  <Button variant="outline">Outline</Button>
+</ComponentExample>
+
+<h4>Secondary Destructive</h4>
+<ComponentExample code={secondaryDestructiveCode}>
+  <Button variant="secondary-destructive">Secondary Destructive</Button>
+</ComponentExample>
+
+<h3>Sizes</h3>
+<ComponentExample code={sizesCode}>
+  <Button size="xs" variant="secondary">Extra Small</Button>
+  <Button size="sm" variant="secondary">Small</Button>
+  <Button size="base" variant="secondary">Base</Button>
+  <Button size="lg" variant="secondary">Large</Button>
+</ComponentExample>
+
+<h3>With Icon</h3>
+<ComponentExample code={withIconCode}>
+  <Button variant="secondary" icon="+">Create Worker</Button>
+</ComponentExample>
+
+<h3>Icon Only</h3>
+<p>For icon-only buttons, use <code>shape="square"</code> or <code>shape="circle"</code> with the <code>icon</code> prop. Always include <code>aria-label</code> for accessibility.</p>
+<ComponentExample code={iconOnlyCode}>
+  <Button variant="secondary" shape="square" icon="+" aria-label="Add item" />
+  <Button variant="secondary" shape="circle" icon="+" aria-label="Add item" />
+</ComponentExample>
+
+<h3>Loading State</h3>
+<ComponentExample code={loadingCode}>
+  <Button loading>Loading...</Button>
+  <Button variant="primary" loading>Saving...</Button>
+</ComponentExample>
+
+<h3>Disabled State</h3>
+<ComponentExample code={disabledCode}>
+  <Button disabled>Disabled</Button>
+  <Button variant="secondary" title="You need edit access" disabled>Disabled with tooltip</Button>
+</ComponentExample>
+
+<h3>Title</h3>
+<ComponentExample code={titleCode}>
+  <Button variant="secondary" title="Create a new Worker">Create Worker</Button>
+  <Button variant="secondary" shape="square" icon="+" aria-label="Add item" title="Add item" />
+</ComponentExample>
+
+<h3>Link as Button</h3>
+<ComponentExample code={linkCode}>
+  <LinkButton href="/components/link" variant="secondary">Docs</LinkButton>
+  <LinkButton href="https://example.com" external>Visit Site</LinkButton>
+</ComponentExample>
+
+<h3>Link with Tooltip</h3>
+<ComponentExample code={linkTooltipCode}>
+  <LinkButton href="/components/link" variant="secondary" title="Go to docs">Docs with tooltip</LinkButton>
+</ComponentExample>
+
+<h3>Disabled Link</h3>
+<ComponentExample code={disabledLinkCode}>
+  <LinkButton href="/components/link" variant="secondary" disabled>Disabled link</LinkButton>
+  <LinkButton href="/components/link" variant="secondary" disabled title="You need edit access to continue">Disabled with tooltip</LinkButton>
+</ComponentExample>
+
+<h3>Refresh Button</h3>
+<ComponentExample code={refreshCode}>
+  <RefreshButton />
+  <RefreshButton loading />
+</ComponentExample>
 
 <h2>API Reference</h2>
 <PropsTable component="Button" />
