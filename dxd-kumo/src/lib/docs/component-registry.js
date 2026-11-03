@@ -92,6 +92,33 @@ export const COMPONENT_REGISTRY = {
       { name: 'size', type: '"xs" | "sm" | "base" | "lg"', default: '"base"', description: 'Button size.' },
     ],
   },
+  Field: {
+    description: 'Form field wrapper with label, description, and error display around any control.',
+    props: [
+      { name: 'children', type: 'ReactNode', default: '—', description: 'The form control element(s) to wrap (Input, Select, Checkbox, etc.).' },
+      { name: 'label', type: 'ReactNode', default: '—', description: 'The label content — can be a string or any React node.' },
+      { name: 'required', type: 'boolean', default: '—', description: 'When `true`, no indicator. When explicitly `false`, shows gray "(optional)".' },
+      { name: 'labelTooltip', type: 'ReactNode', default: '—', description: 'Tooltip content displayed next to the label via an info icon.' },
+      { name: 'error', type: '{ message: ReactNode; match: string }', default: '—', description: 'Validation error with a message and a browser ValidityState match key.' },
+      { name: 'description', type: 'ReactNode', default: '—', description: 'Helper text displayed below the control (hidden when error is present).' },
+      { name: 'controlFirst', type: 'boolean', default: 'false', description: 'When `true`, places the control before the label (for checkbox/switch layouts).' },
+      { name: 'hideLabel', type: 'boolean', default: 'false', description: 'When `true`, renders layout/description/error but skips the label element.' },
+      { name: 'className', type: 'string', default: '—', description: 'Additional CSS classes merged via `cn()`.' },
+    ],
+  },
+  Input: {
+    description: 'Text input with optional Field wrapper (label, description, error).',
+    props: [
+      { name: 'className', type: 'string', default: '—', description: 'Additional CSS classes merged via `cn()`.' },
+      { name: 'size', type: '"xs" | "sm" | "base" | "lg"', default: '"base"', description: 'Input size.' },
+      { name: 'variant', type: '"default" | "error"', default: '"default" (auto "error" when error prop is set)', description: 'Visual variant. Deprecated in favour of the `error` prop.' },
+      { name: 'label', type: 'ReactNode', default: '—', description: 'Label for the input (enables Field wrapper with label/description/error).' },
+      { name: 'labelTooltip', type: 'ReactNode', default: '—', description: 'Tooltip content to display next to the label via an info icon.' },
+      { name: 'description', type: 'ReactNode', default: '—', description: 'Helper text displayed below the input.' },
+      { name: 'error', type: 'string | { message: ReactNode; match: string }', default: '—', description: 'Error message or validation error object. Auto-applies error styling.' },
+      { name: 'passwordManagerIgnore', type: 'boolean', default: 'false', description: 'Suppress browser extension password manager overlays on non-credential inputs.' },
+    ],
+  },
 };
 
 export function getComponentData(name) {

@@ -7,8 +7,10 @@
   import SearchDialog from './lib/docs/SearchDialog.svelte';
   import ThemeToggle from './lib/docs/ThemeToggle.svelte';
   import LabelDoc from './lib/docs/LabelDoc.svelte';
+  import FieldDoc from './lib/docs/FieldDoc.svelte';
+  import InputDoc from './lib/docs/InputDoc.svelte';
 
-  const PAGES = { loader: LoaderDoc, tooltip: TooltipDoc, button: ButtonDoc, label: LabelDoc };
+  const PAGES = { loader: LoaderDoc, tooltip: TooltipDoc, button: ButtonDoc, label: LabelDoc, field: FieldDoc, input: InputDoc };
 
   let current = $state(
     typeof location !== 'undefined' && location.hash ? location.hash.slice(1) : 'loader'
