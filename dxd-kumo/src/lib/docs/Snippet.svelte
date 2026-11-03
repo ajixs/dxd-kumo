@@ -8,15 +8,9 @@
   let copied = $state(false);
   let html = $state('');
   let timer;
-  // Teks yang bisa diedit user; copy ambil dari sini.
-  let draft = $state(code);
   let editing = $state(false);
-  // Sinkronkan draft dari parent saat contoh menerima perubahan baru.
-  $effect(() => {
-    if (!editing && draft !== code) draft = code;
-  });
-
   let highlighterPromise;
+
   async function getHighlighter() {
     if (!highlighterPromise) {
       highlighterPromise = (async () => {
@@ -51,7 +45,7 @@
         const hl = await getHighlighter();
         if (cancelled) return;
         // Highlight dari draft bila sedang diedit, biar sinkron dengan textarea.
-        html = hl.codeToHtml(editing ? draft : draft, {
+        html = hl.codeToHtml(code, {
           lang: LANG_MAP[lang] ?? 'svelte',
           themes: { light: 'github-light', dark: 'vesper' },
         });
@@ -60,12 +54,17 @@
     return () => { cancelled = true; };
   });
 
+  function handleInput(event) {
+    const value = event.currentTarget.value;
+    onDraftChange?.(value);
+  }
+
   async function copy() {
     try {
-      await navigator.clipboard.writeText(editing ? draft : code);
+      await navigator.clipboard.writeText(code);
     } catch {
       const ta = document.createElement('textarea');
-      ta.value = editing ? draft : code;
+      ta.value = code;
       document.body.appendChild(ta);
       ta.select();
       document.execCommand('copy');
@@ -79,8 +78,8 @@
 
 <div class="not-prose snippet-block">
   {#if editable && editing}
-    <textarea class="snippet-edit" bind:value={draft} oninput={(event) => { draft = event.currentTarget.value; onDraftChange?.(event.currentTarget.value); }} rows={Math.min(24, Math.max(4, draft.split('\n').length + 1))} spellcheck="false"></textarea>
-  {:else if html}{@html html}{:else}<pre class="snippet-pre"><code>{draft}</code></pre>{/if}
+    <textarea class="snippet-edit" value={code} oninput={handleInput} rows={Math.min(24, Math.max(4, code.split('\n').length + 1))} spellcheck="false"></textarea>
+  {:else if html}{@html html}{:else}<pre class="snippet-pre"><code>{code}</code></pre>{/if}
   <div class="snippet-actions">
     {#if editable}
       <button type="button" class="snippet-edit-btn" aria-label={editing ? 'Done editing' : 'Edit code'} title={editing ? 'Done editing' : 'Edit code'} onclick={() => (editing = !editing)}>
@@ -170,8 +169,10 @@
     resize: vertical;
   }
   .snippet-copy-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     position: static;
-    width: 1.625rem;
     height: 1.625rem;
     cursor: pointer;
     align-items: center;
