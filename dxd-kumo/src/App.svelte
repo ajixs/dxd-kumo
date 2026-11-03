@@ -95,7 +95,7 @@
   .app-mark { color: var(--text-color-kumo-brand); font-size: 22px; line-height: 1; }
   .topbar-right { display: flex; align-items: center; gap: 8px; }
   .build-badge {
-    position: absolute; bottom: 3px; right: 24px;
+    position: absolute; bottom: 3px; right: 64px;
     font-size: 9px; font-weight: 600; font-family: ui-monospace, monospace;
     color: var(--text-color-kumo-muted, #666);
     border: 1px solid var(--color-kumo-hairline);
