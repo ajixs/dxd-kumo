@@ -3,6 +3,7 @@ import { render, screen } from '@testing-library/svelte';
 import { createRawSnippet } from 'svelte';
 import { describe, expect, it, vi } from 'vitest';
 import Meter from '../src/lib/custom/Meter.svelte';
+import { COMPONENT_REGISTRY } from '../src/lib/docs/component-registry.js';
 
 describe('Meter parity and local variants', () => {
   it('keeps an accessible name when label is omitted', () => {
@@ -46,16 +47,27 @@ describe('Meter parity and local variants', () => {
     expect(container.querySelector('.meter-label-icon')).toBeInTheDocument();
   });
 
-  it('allows indicatorClassName to override variant gradient stops', () => {
+  it('allows indicatorClass to override variant gradient stops', () => {
     const { container } = render(Meter, {
       label: 'Upload progress',
       value: 80,
-      indicatorClassName: 'from-kumo-success via-kumo-success to-kumo-success',
+      indicatorClass: 'from-kumo-success via-kumo-success to-kumo-success',
     });
     const indicator = container.querySelector('[style*="width"]');
 
     expect(indicator).toHaveClass('from-kumo-success', 'via-kumo-success', 'to-kumo-success');
     expect(indicator).not.toHaveClass('from-kumo-brand');
+  });
+
+  it('documents Svelte-native class props instead of React className props', () => {
+    const names = COMPONENT_REGISTRY.Meter.props.map((prop) => prop.name);
+
+    expect(names).toContain('class');
+    expect(names).toContain('trackClass');
+    expect(names).toContain('indicatorClass');
+    expect(names).not.toContain('className');
+    expect(names).not.toContain('trackClassName');
+    expect(names).not.toContain('indicatorClassName');
   });
 
   it('ports every section from the web documentation plus local variants', () => {

@@ -33,8 +33,9 @@ export const COMPONENT_REGISTRY = {
       { name: 'max', type: 'number', default: '100', description: 'Maximum value.' },
       { name: 'customValue', type: 'string', default: '—', description: 'Custom formatted value text instead of percentage.' },
       { name: 'showValue', type: 'boolean', default: 'true', description: 'Display the percentage next to the label.' },
-      { name: 'trackClassName', type: 'string', default: '—', description: 'Additional CSS classes for the track.' },
-      { name: 'indicatorClassName', type: 'string', default: '—', description: 'Additional CSS classes for the indicator.' },
+      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes for the meter root.' },
+      { name: 'trackClass', type: 'string', default: '—', description: 'Additional CSS classes for the track.' },
+      { name: 'indicatorClass', type: 'string', default: '—', description: 'Additional CSS classes for the indicator.' },
     ],
   },
   Button: {

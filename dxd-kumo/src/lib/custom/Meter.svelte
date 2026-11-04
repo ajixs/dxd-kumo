@@ -11,9 +11,8 @@
     customValue,
     showValue = true,
     class: klass = '',
-    className = '',
-    trackClassName = '',
-    indicatorClassName = '',
+    trackClass = '',
+    indicatorClass = '',
     ...rest
   } = $props();
 
@@ -40,7 +39,7 @@
 </script>
 
 <div
-  class={cn('flex w-full flex-col gap-2', klass, className)}
+  class={cn('flex w-full flex-col gap-2', klass)}
   role="meter"
   aria-label={effectiveLabel}
   aria-valuemin={min}
@@ -63,12 +62,12 @@
       <span class="text-sm font-medium text-kumo-default tabular-nums">{Math.round(percentage)}%</span>
     {/if}
   </div>
-  <div class={cn('relative h-2 w-full overflow-hidden rounded-full bg-kumo-fill', trackClassName)}>
+  <div class={cn('relative h-2 w-full overflow-hidden rounded-full bg-kumo-fill', trackClass)}>
     <div
       class={cn(
         'absolute inset-y-0 left-0 rounded-full bg-linear-to-r transition-[width] duration-300 ease-out',
         indicatorVariants[variant] ?? indicatorVariants.primary,
-        indicatorClassName,
+        indicatorClass,
       )}
       style={`width:${percentage}%`}
     ></div>
