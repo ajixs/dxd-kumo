@@ -1,7 +1,7 @@
 <script>
   import { Collapsible as BitsCollapsible } from 'bits-ui';
   import { cn } from '../../utils/cn.js';
-  import { mergeProps } from '../../utils/merge-props.js';
+  import { mergeProps } from 'svelte-toolbelt';
 
   let {
     children,

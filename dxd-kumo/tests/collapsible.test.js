@@ -77,6 +77,10 @@ describe("Collapsible disclosure behaviour", () => {
     // Upstream rotates the caret on the panel-open marker.
     const caret = trigger?.querySelector("svg");
     expect(caret?.getAttribute("class")).toContain("rotate-180");
+    // Upstream uses Phosphor's bold CaretDownIcon, not the regular glyph.
+    expect(caret?.querySelector("path")?.getAttribute("d")).toBe(
+      "M216.49,104.49l-80,80a12,12,0,0,1-17,0l-80-80a12,12,0,0,1,17-17L128,159l71.51-71.52a12,12,0,0,1,17,17Z",
+    );
   });
 
   it("gives the default panel a left border accent", async () => {
@@ -188,6 +192,11 @@ describe("Collapsible raw parts", () => {
     expect(
       container.querySelector('[data-kumo-part="panel"]')?.textContent,
     ).toContain("Raw panel content");
+    const panel = container.querySelector('[data-kumo-part="panel"]');
+    // Upstream's raw Panel is intentionally unstyled; animation/overflow
+    // belongs only to DefaultPanel.
+    expect(panel).not.toHaveClass("overflow-hidden");
+    expect(panel?.className).not.toContain("--bits-collapsible-content-height");
   });
 });
 

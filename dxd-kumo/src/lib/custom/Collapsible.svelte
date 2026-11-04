@@ -12,24 +12,35 @@
     ...rest
   } = $props();
 
-  // bits-ui exposes `open` as a bindable with no `defaultOpen`, while the
-  // reference API treats `open` as controlled and `defaultOpen` as the initial
-  // uncontrolled value. Keep both shapes: mirror the uncontrolled branch into
-  // local state so `defaultOpen` behaves like upstream.
-  //
-  // `open` is `$bindable`, so `bind:open={parentState}` composes with the
-  // controlled `open + onOpenChange` usage: the write-through below updates the
-  // parent's bound state on every toggle, and an external parent update still
-  // flows back down through `open`.
+  // `open + onOpenChange` follows the upstream controlled contract: the
+  // callback requests a change, but the rendered state remains owned by the
+  // parent until it sends a new `open` value. Svelte's `bind:open` form omits
+  // the callback and writes through directly, including when the binding
+  // starts as `undefined`.
   let innerOpen = $state(untrack(() => defaultOpen));
 
   const isOpen = $derived(open !== undefined ? open : innerOpen);
+  // Writable derived: normally mirrors the public state, but bits-ui may
+  // optimistically write it during an interaction before the controlled
+  // parent decides whether to accept the change.
+  let primitiveOpen = $derived(isOpen);
 
   function handleOpenChange(next) {
     if (open !== undefined) {
-      open = next;
+      if (onOpenChange === undefined) {
+        open = next;
+      } else {
+        // bits-ui is bindable-first. Revert its local write immediately for
+        // the upstream controlled form; the parent decides whether to accept
+        // the requested state through its next `open` prop.
+        primitiveOpen = open;
+      }
     } else {
       innerOpen = next;
+      // A bound parent may intentionally start at `undefined`; assigning here
+      // propagates the first interaction without changing plain uncontrolled
+      // rendering semantics.
+      open = next;
     }
     onOpenChange?.(next);
   }
@@ -39,7 +50,7 @@
   {...rest}
   data-kumo-component="Collapsible"
   {disabled}
-  open={isOpen}
+  bind:open={primitiveOpen}
   onOpenChange={handleOpenChange}
   class={klass}
 >

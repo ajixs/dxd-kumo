@@ -101,6 +101,24 @@ describe("Collapsible doc interactivity", () => {
     }
   });
 
+  it("matches the upstream full-width demo layout and body typography", () => {
+    const { container } = render(CollapsibleDoc);
+    const roots = Array.from(
+      container.querySelectorAll(
+        '[data-kumo-component="Collapsible"]:not([data-kumo-part])',
+      ),
+    );
+
+    expect(roots.length).toBeGreaterThanOrEqual(8);
+    for (const root of roots) expect(root).toHaveClass("w-full");
+
+    const panels = container.querySelectorAll('[data-kumo-part="default-panel"]');
+    const textBlocks = container.querySelectorAll(
+      '[data-kumo-part="default-panel"] [data-kumo-component="Text"]',
+    );
+    expect(textBlocks.length).toBeGreaterThanOrEqual(panels.length - 1);
+  });
+
   it("ships live examples for multiple items, custom trigger, keep mounted, and forms", () => {
     const { container } = render(CollapsibleDoc);
 

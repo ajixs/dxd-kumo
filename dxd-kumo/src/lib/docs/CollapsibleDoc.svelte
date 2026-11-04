@@ -6,6 +6,7 @@
   import CollapsibleDefaultPanel from '../custom/CollapsibleDefaultPanel.svelte';
   import Button from '../custom/Button.svelte';
   import Input from '../custom/Input.svelte';
+  import Text from '../custom/Text.svelte';
   import ComponentExample from './ComponentExample.svelte';
   import PropsTable from './PropsTable.svelte';
   import Snippet from './Snippet.svelte';
@@ -110,10 +111,10 @@
 <p>A composable disclosure component for showing and hiding content.</p>
 
 <ComponentExample code={defaultCode} controlled>
-  <Collapsible open={heroOpen} onOpenChange={(o) => (heroOpen = o)}>
+  <Collapsible class="w-full" open={heroOpen} onOpenChange={(o) => (heroOpen = o)}>
     <CollapsibleDefaultTrigger>What is Kumo?</CollapsibleDefaultTrigger>
     <CollapsibleDefaultPanel>
-      <p>Kumo is Cloudflare's new design system.</p>
+      <Text>Kumo is Cloudflare's new design system.</Text>
     </CollapsibleDefaultPanel>
   </Collapsible>
 </ComponentExample>
@@ -143,30 +144,32 @@
 
 <h3>Basic</h3>
 <ComponentExample code={basicCode} controlled>
-  <Collapsible open={basicOpen} onOpenChange={(o) => (basicOpen = o)}>
+  <Collapsible class="w-full" open={basicOpen} onOpenChange={(o) => (basicOpen = o)}>
     <CollapsibleDefaultTrigger>What is Kumo?</CollapsibleDefaultTrigger>
     <CollapsibleDefaultPanel>
-      <p>Kumo is Cloudflare's new design system.</p>
+      <Text>Kumo is Cloudflare's new design system.</Text>
     </CollapsibleDefaultPanel>
   </Collapsible>
 </ComponentExample>
 
 <h3>Multiple Items</h3>
 <ComponentExample code={multipleCode} controlled>
-  {#each items as item (item.title)}
-    <Collapsible open={item.open} onOpenChange={(o) => (item.open = o)}>
-      <CollapsibleDefaultTrigger>{item.title}</CollapsibleDefaultTrigger>
-      <CollapsibleDefaultPanel>
-        <p>{item.content}</p>
-      </CollapsibleDefaultPanel>
-    </Collapsible>
-  {/each}
+  <div class="w-full space-y-2">
+    {#each items as item (item.title)}
+      <Collapsible class="w-full" open={item.open} onOpenChange={(o) => (item.open = o)}>
+        <CollapsibleDefaultTrigger>{item.title}</CollapsibleDefaultTrigger>
+        <CollapsibleDefaultPanel>
+          <Text>{item.content}</Text>
+        </CollapsibleDefaultPanel>
+      </Collapsible>
+    {/each}
+  </div>
 </ComponentExample>
 
 <h3>Custom Trigger</h3>
 <p>Use <code>Collapsible.Trigger</code> with the <code>render</code> snippet for full control:</p>
 <ComponentExample code={customTriggerCode} controlled>
-  <Collapsible open={customOpen} onOpenChange={(o) => (customOpen = o)}>
+  <Collapsible class="w-full" open={customOpen} onOpenChange={(o) => (customOpen = o)}>
     <CollapsibleTrigger>
       {#snippet render(props)}
         <Button variant="secondary" size="sm" {...props}>
@@ -175,7 +178,7 @@
       {/snippet}
     </CollapsibleTrigger>
     <CollapsiblePanel class="mt-3 rounded-lg bg-kumo-tint p-4">
-      <p>This panel uses custom styling instead of the default border-left accent.</p>
+      <Text>This panel uses custom styling instead of the default border-left accent.</Text>
     </CollapsiblePanel>
   </Collapsible>
 </ComponentExample>
@@ -186,13 +189,13 @@
   internal state — such as form inputs — when the panel is collapsed:
 </p>
 <ComponentExample code={keepMountedCode} controlled>
-  <Collapsible open={keepOpen} onOpenChange={(o) => (keepOpen = o)}>
+  <Collapsible class="w-full" open={keepOpen} onOpenChange={(o) => (keepOpen = o)}>
     <CollapsibleDefaultTrigger>Edit details</CollapsibleDefaultTrigger>
     <CollapsibleDefaultPanel keepMounted>
-      <p>
+      <Text>
         Type something below, then collapse and re-open — your input is preserved because the panel
         stays mounted.
-      </p>
+      </Text>
       <Input label="Name" placeholder="Type here…" />
     </CollapsibleDefaultPanel>
   </Collapsible>
@@ -204,7 +207,7 @@
   animated panel:
 </p>
 <ComponentExample code={formCode} controlled>
-  <Collapsible open={formOpen} onOpenChange={(o) => (formOpen = o)}>
+  <Collapsible class="w-full" open={formOpen} onOpenChange={(o) => (formOpen = o)}>
     <CollapsibleDefaultTrigger>Contact settings</CollapsibleDefaultTrigger>
     <CollapsibleDefaultPanel>
       <form class="flex max-w-sm flex-col gap-4" onsubmit={(event) => event.preventDefault()}>
@@ -219,14 +222,16 @@
 <h3>Accordion Pattern</h3>
 <p>Control which item is open to create an accordion where only one item can be expanded at a time:</p>
 <ComponentExample code={accordionCode} controlled>
-  {#each accordionItems as item, i (item.title)}
-    <Collapsible open={active === i} onOpenChange={(o) => (active = o ? i : -1)}>
-      <CollapsibleDefaultTrigger>{item.title}</CollapsibleDefaultTrigger>
-      <CollapsibleDefaultPanel>
-        <p>{item.content}</p>
-      </CollapsibleDefaultPanel>
-    </Collapsible>
-  {/each}
+  <div class="w-full space-y-2">
+    {#each accordionItems as item, i (item.title)}
+      <Collapsible class="w-full" open={active === i} onOpenChange={(o) => (active = o ? i : -1)}>
+        <CollapsibleDefaultTrigger>{item.title}</CollapsibleDefaultTrigger>
+        <CollapsibleDefaultPanel>
+          <Text>{item.content}</Text>
+        </CollapsibleDefaultPanel>
+      </Collapsible>
+    {/each}
+  </div>
 </ComponentExample>
 
 <h2>Sub-components</h2>
