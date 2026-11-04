@@ -5,6 +5,7 @@
     value = 0,
     min = 0,
     max = 100,
+    variant = 'primary',
     label,
     customValue,
     showValue = true,
@@ -14,6 +15,15 @@
     indicatorClassName = '',
     ...rest
   } = $props();
+
+  const indicatorVariants = {
+    primary: 'from-kumo-brand via-kumo-brand to-kumo-brand',
+    success: 'from-kumo-success via-kumo-success to-kumo-success',
+    warning: 'from-kumo-warning via-kumo-warning to-kumo-warning',
+    error: 'from-kumo-danger via-kumo-danger to-kumo-danger',
+    info: 'from-kumo-info via-kumo-info to-kumo-info',
+    neutral: 'from-kumo-badge-neutral via-kumo-badge-neutral to-kumo-badge-neutral',
+  };
 
   const effectiveLabel = $derived(label?.trim() || 'Meter');
   const clamped = $derived(Math.min(max, Math.max(min, Number(value) || 0)));
@@ -48,7 +58,8 @@
   <div class={cn('relative h-2 w-full overflow-hidden rounded-full bg-kumo-fill', trackClassName)}>
     <div
       class={cn(
-        'absolute inset-y-0 left-0 rounded-full bg-kumo-brand transition-[width] duration-300 ease-out',
+        'absolute inset-y-0 left-0 rounded-full bg-linear-to-r transition-[width] duration-300 ease-out',
+        indicatorVariants[variant] ?? indicatorVariants.primary,
         indicatorClassName,
       )}
       style={`width:${percentage}%`}

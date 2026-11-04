@@ -10,6 +10,7 @@ const granular = [
   ['input-group', 'InputGroup'],
   ['label', 'Label'],
   ['loader', 'Loader'],
+  ['meter', 'Meter'],
   ['text', 'Text'],
   ['tooltip', 'Tooltip'],
 ];
