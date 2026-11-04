@@ -40,14 +40,16 @@
   const LANG_MAP = { svelte: 'svelte', js: 'javascript', ts: 'typescript', tsx: 'tsx', bash: 'bash', css: 'css', json: 'json' };
 
   $effect(() => {
+    // Capture reactive props before the first await; Svelte only tracks synchronous reads.
+    const source = code;
+    const sourceLang = lang;
     let cancelled = false;
     (async () => {
       try {
         const hl = await getHighlighter();
         if (cancelled) return;
-        // Highlight dari draft bila sedang diedit, biar sinkron dengan textarea.
-        html = hl.codeToHtml(code, {
-          lang: LANG_MAP[lang] ?? 'svelte',
+        html = hl.codeToHtml(source, {
+          lang: LANG_MAP[sourceLang] ?? 'svelte',
           themes: { light: 'github-light', dark: 'vesper' },
         });
       } catch (e) { if (!cancelled) console.error('[Snippet] shiki failed:', e); }
@@ -89,7 +91,10 @@
 <div class="not-prose snippet-block">
   {#if editable && editing}
     <textarea class="snippet-edit" value={editDraft} oninput={handleInput} rows={Math.min(24, Math.max(4, editDraft.split('\n').length + 1))} spellcheck="false"></textarea>
-  {:else if html}{@html html}{:else}<pre class="snippet-pre"><code>{code}</code></pre>{/if}
+  {:else if html}
+    <!-- eslint-disable-next-line svelte/no-at-html-tags -->
+    {@html html}
+  {:else}<pre class="snippet-pre"><code>{code}</code></pre>{/if}
   <div class="snippet-actions">
     {#if editable}
       <button type="button" class="snippet-edit-btn" aria-label={editing ? 'Done editing' : 'Edit code'} title={editing ? 'Done editing' : 'Edit code'} onclick={toggleEditing}>
@@ -152,6 +157,13 @@
     align-items: center;
   }
   .snippet-edit-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.625rem;
+    height: 1.625rem;
+    min-width: 1.625rem;
+    padding: 0;
     cursor: pointer;
     border-radius: 0.375rem;
     border: none;

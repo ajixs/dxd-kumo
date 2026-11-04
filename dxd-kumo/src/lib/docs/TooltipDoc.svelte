@@ -30,7 +30,7 @@
 <h1>Tooltip</h1>
 <p>A popup that displays information related to an element when it receives keyboard focus or hover.</p>
 
-<ComponentExample code={basicCode}>
+<ComponentExample code={basicCode} controlled>
   <Tooltip content="Add new item">
     <Button variant="secondary">Hover me</Button>
   </Tooltip>
@@ -50,7 +50,7 @@
 <h2>Examples</h2>
 
 <h3>Sides</h3>
-<ComponentExample code={sidesCode}>
+<ComponentExample code={sidesCode} controlled>
   <Tooltip content="Top" side="top"><Button variant="secondary">Top</Button></Tooltip>
   <Tooltip content="Bottom" side="bottom"><Button variant="secondary">Bottom</Button></Tooltip>
   <Tooltip content="Left" side="left"><Button variant="secondary">Left</Button></Tooltip>
@@ -58,20 +58,20 @@
 </ComponentExample>
 
 <h3>Multiple</h3>
-<ComponentExample code={multipleCode}>
+<ComponentExample code={multipleCode} controlled>
   <Tooltip content="First"><Button variant="secondary">One</Button></Tooltip>
   <Tooltip content="Second"><Button variant="secondary">Two</Button></Tooltip>
 </ComponentExample>
 
 <h3>Long Content</h3>
-<ComponentExample code={longContentCode}>
+<ComponentExample code={longContentCode} controlled>
   <Tooltip content="This tooltip has enough content to demonstrate wrapping across multiple lines.">
     <Button variant="secondary">Long content</Button>
   </Tooltip>
 </ComponentExample>
 
 <h3>Delay Control</h3>
-<ComponentExample code={delayCode}>
+<ComponentExample code={delayCode} controlled>
   <Tooltip content="Appears quickly" delay={100}>
     <Button variant="secondary">Delay 100ms</Button>
   </Tooltip>

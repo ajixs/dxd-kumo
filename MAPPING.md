@@ -8,7 +8,7 @@ Status: **✅ port** = ada di `dxd-kumo/src/lib/custom/` + `*Doc.svelte` + regis
 | # | Komponen | Status | Milestone (BLUEPRINT §7) | Catatan |
 |---|----------|--------|--------------------------|---------|
 | 1 | autocomplete | ⬜ belum | M2 | butuh combobox-like popup; dep field+input |
-| 2 | badge | ⬜ belum | M1 | 8 warna; zero-dep |
+| 2 | badge | ✅ port | M1 | Badge.svelte + BadgeDoc + registry; filled/dot variants |
 | 3 | banner | ⬜ belum | M3 | compound; dep link |
 | 4 | breadcrumbs | ⬜ belum | M3 | dep button+loader (✓) |
 | 5 | button | ✅ port | M1 | Button + LinkButton + RefreshButton + button-variants; registry ada |
@@ -26,19 +26,19 @@ Status: **✅ port** = ada di `dxd-kumo/src/lib/custom/` + `*Doc.svelte` + regis
 | 17 | dialog | ⬜ belum | M3 | dep layer-card; controlled via `open` |
 | 18 | dropdown | ⬜ belum | M1* | zero-dep, dipakai layer-dialog M3 |
 | 19 | empty | ⬜ belum | M4 | dep button+text |
-| 20 | field | ⬜ belum | M1 | dep label; dipakai semua input |
+| 20 | field | ✅ port | M1 | Field.svelte + FieldDoc + registry |
 | 21 | flow | ⬜ belum | M5 | TERBERAT, 8 file |
-| 22 | grid | ⬜ belum | M1 | zero-dep |
+| 22 | grid | ✅ port | M1 | Grid + GridItem, context inheritance, docs + exports |
 | 23 | inline-copy-text | ⬜ belum | M4 | dep copy-feedback+tooltip |
-| 24 | input | ⬜ belum | M1 | input + input-area; 8 konsumen |
-| 25 | input-group | ⬜ belum | M1 | compound; dep button+field+input+tooltip |
-| 26 | label | ⬜ belum | M1 | dep button+tooltip |
-| 27 | layer-card | ⬜ belum | M1 | zero-dep; jangan nest |
+| 24 | input | ✅ port | M1 | Input + InputArea + Field integration + docs |
+| 25 | input-group | ✅ port | M1 | compound InputGroup + docs + registry |
+| 26 | label | ✅ port | M1 | Label.svelte + docs + registry |
+| 27 | layer-card | ✅ port | M1 | LayerCard primary/secondary + docs + variants |
 | 28 | layer-dialog | ⬜ belum | M3 | dep dropdown+button-group+text |
 | 29 | link | ⬜ belum | M1 | LinkProvider → native `<a>` |
 | 30 | loader | ✅ port | M1 | Loader + loader-variants + skeleton-line menyusul |
 | 31 | menubar | ⬜ belum | M2 | dep tooltip |
-| 32 | meter | ⬜ belum | M1 | zero-dep |
+| 32 | meter | ✅ port | M1 | Meter.svelte + required accessible label + docs |
 | 33 | pagination | ⬜ belum | M3 | butuh select+input-group (M2) |
 | 34 | popover | ⬜ belum | M1 | floating, portal |
 | 35 | radio | ⬜ belum | M1 | compound |
@@ -52,23 +52,22 @@ Status: **✅ port** = ada di `dxd-kumo/src/lib/custom/` + `*Doc.svelte` + regis
 | 43 | table-of-contents | ⬜ belum | M1 | scroll spy (TableOfContents.svelte docs-shell ada, komponen library belum) |
 | 44 | tabs | ⬜ belum | M1 | compound |
 | 45 | tag-input | ⬜ belum | M2 | dep button+input |
-| 46 | text | ⬜ belum | M1 | zero-dep; wajib sebelum demo docs pertama |
+| 46 | text | ✅ port | M1 | Text.svelte + docs + variants |
 | 47 | toast | ⬜ belum | M3 | dep button |
 | 48 | toolbar | ⬜ belum | M3 | dep input+input-group |
 | 49 | tooltip | ✅ port | M1 | Tooltip.svelte + tooltip-variants (+ .bits.bak) |
 
-**Total: 49 → 3 port (button, loader, tooltip) · 46 belum.**
+**Total: 49 → 12 port (badge, button, field, grid, input, input-group, label, layer-card, loader, meter, text, tooltip) · 37 belum.**
 
 ## 2. Docs pages (original/packages/kumo-docs-astro/src/pages/components — 46 file)
 
 | Halaman docs | Status | Doc.svelte |
 |---|---|---|
-| button | ✅ port | ButtonDoc.svelte |
-| loader | ✅ port | LoaderDoc.svelte |
-| tooltip | ✅ port | TooltipDoc.svelte |
-| 43 lainnya (autocomplete…text, termasuk input-area, code-highlighted, skeleton-line, field, sidebar.astro) | 🟨 stub | StubDoc.svelte (fallback via App.svelte) |
+| badge, button, field, grid, input, input-group, label, layer-card, loader, meter, text, tooltip | ✅ port | Masing-masing memiliki `*Doc.svelte` |
+| icon (utility docs) | ✅ port | IconDoc.svelte |
+| halaman lainnya | 🟨 stub | StubDoc.svelte (fallback via App.svelte) |
 
-**Total: 46 → 3 port · 43 stub.** (nav-data.js: 46 slug components — cocok dgn kumo-ui.com, tapi **slug `sidebar` hilang** dari NAV_COMPONENTS meski ada di kumo-ui.com.)
+**Route docs aktif: 13** (12 komponen di atas + Icon) · slug lainnya tetap memakai `StubDoc.svelte` sampai di-port.
 
 ## 3. Charts (pages/charts — 6 file: index, colors, custom, maps, sankey, timeseries)
 

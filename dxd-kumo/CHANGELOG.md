@@ -1,3 +1,6 @@
+
+- [grid-doc-rebuild] Perbaiki halaman GridDoc: tambahkan section Usage (Surface→LayerCard), Grid Variants (2up/3up/4up), Asymmetric Layouts (2-1/1-2), Gap Sizes (none/sm/base/lg), Mobile Dividers, dan tabel All Variants — struktur 1:1 sesuai kumo-ui.com/components/grid.
+- [grid-context] Grid sekarang meneruskan `variant`, `gap`, dan `mobileDivider` ke GridItem via Svelte context (setContext/getContext), sehingga `<Grid variant="4up" mobileDivider><GridItem /></Grid>` otomatis inherit prop tanpa harus ditulis ulang di tiap item.
 # Changelog
 
 Semua perubahan user-facing dicatat di sini, ditulis bareng kode di ronde yang sama.

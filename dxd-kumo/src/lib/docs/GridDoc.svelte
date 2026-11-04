@@ -1,0 +1,204 @@
+<script>
+  import Grid from '../custom/Grid.svelte';
+  import Text from '../custom/Text.svelte';
+  import LayerCard from '../custom/LayerCard.svelte';
+  import ComponentExample from './ComponentExample.svelte';
+  import PropsTable from './PropsTable.svelte';
+</script>
+
+<h1>Grid</h1>
+<p>A responsive grid layout component for organizing content into columns.</p>
+
+<h2>Installation</h2>
+<h3>Barrel</h3>
+<ComponentExample code={`import { Grid } from '@dxd/kumo';`} lang="js" editable={false} />
+<h3>Granular</h3>
+<ComponentExample code={`import { Grid } from '@dxd/kumo/components/grid';`} lang="js" editable={false} />
+
+<h2>Usage</h2>
+<ComponentExample
+  code={`<Grid variant="2up" gap="base">
+  <Grid item variant="2up">
+    <LayerCard className="rounded-lg p-4 overflow-visible">
+      <Text bold>Item 1</Text>
+      <Text variant="secondary">First grid item</Text>
+    </LayerCard>
+  </Grid>
+  <Grid item variant="2up">
+    <LayerCard className="rounded-lg p-4 overflow-visible">
+      <Text bold>Item 2</Text>
+      <Text variant="secondary">Second grid item</Text>
+    </LayerCard>
+  </Grid>
+</Grid>`}
+  controlled={false}>
+  <Grid variant="2up" gap="base">
+    <Grid item variant="2up">
+      <LayerCard className="rounded-lg p-4 overflow-visible">
+        <Text bold>Item 1</Text>
+        <Text variant="secondary">First grid item</Text>
+      </LayerCard>
+    </Grid>
+    <Grid item variant="2up">
+      <LayerCard className="rounded-lg p-4 overflow-visible">
+        <Text bold>Item 2</Text>
+        <Text variant="secondary">Second grid item</Text>
+      </LayerCard>
+    </Grid>
+  </Grid>
+</ComponentExample>
+
+<h2>Grid Variants</h2>
+<p>The Grid component supports multiple column layouts that adapt responsively across breakpoints.</p>
+
+<h3>variant="2up"</h3>
+<ComponentExample
+  code={`<Grid variant="2up" gap="sm">
+  <Grid item variant="2up"><LayerCard className="rounded-lg p-4 text-center overflow-visible"><Text>1</Text></LayerCard></Grid>
+  <Grid item variant="2up"><LayerCard className="rounded-lg p-4 text-center overflow-visible"><Text>2</Text></LayerCard></Grid>
+</Grid>`}
+  controlled={false}>
+  <Grid variant="2up" gap="sm">
+    <Grid item variant="2up"><LayerCard className="rounded-lg p-4 text-center overflow-visible"><Text>1</Text></LayerCard></Grid>
+    <Grid item variant="2up"><LayerCard className="rounded-lg p-4 text-center overflow-visible"><Text>2</Text></LayerCard></Grid>
+  </Grid>
+</ComponentExample>
+
+<h3>variant="3up"</h3>
+<ComponentExample code={`<Grid variant="3up" gap="sm">
+  <Grid item variant="3up"><LayerCard className="rounded-lg p-4 text-center"><Text>1</Text></LayerCard></Grid>
+  <Grid item variant="3up"><LayerCard className="rounded-lg p-4 text-center"><Text>2</Text></LayerCard></Grid>
+  <Grid item variant="3up"><LayerCard className="rounded-lg p-4 text-center"><Text>3</Text></LayerCard></Grid>
+</Grid>`}>
+  <Grid variant="3up" gap="sm">
+    <Grid item variant="3up"><LayerCard className="rounded-lg p-4 text-center"><Text>1</Text></LayerCard></Grid>
+    <Grid item variant="3up"><LayerCard className="rounded-lg p-4 text-center"><Text>2</Text></LayerCard></Grid>
+    <Grid item variant="3up"><LayerCard className="rounded-lg p-4 text-center"><Text>3</Text></LayerCard></Grid>
+  </Grid>
+</ComponentExample>
+
+<h3>variant="4up"</h3>
+<ComponentExample code={`<Grid variant="4up" gap="sm">
+  <Grid item variant="4up"><LayerCard className="rounded-lg p-4 text-center"><Text>1</Text></LayerCard></Grid>
+  <Grid item variant="4up"><LayerCard className="rounded-lg p-4 text-center"><Text>2</Text></LayerCard></Grid>
+  <Grid item variant="4up"><LayerCard className="rounded-lg p-4 text-center"><Text>3</Text></LayerCard></Grid>
+  <Grid item variant="4up"><LayerCard className="rounded-lg p-4 text-center"><Text>4</Text></LayerCard></Grid>
+</Grid>`}>
+  <Grid variant="4up" gap="sm">
+    <Grid item variant="4up"><LayerCard className="rounded-lg p-4 text-center"><Text>1</Text></LayerCard></Grid>
+    <Grid item variant="4up"><LayerCard className="rounded-lg p-4 text-center"><Text>2</Text></LayerCard></Grid>
+    <Grid item variant="4up"><LayerCard className="rounded-lg p-4 text-center"><Text>3</Text></LayerCard></Grid>
+    <Grid item variant="4up"><LayerCard className="rounded-lg p-4 text-center"><Text>4</Text></LayerCard></Grid>
+  </Grid>
+</ComponentExample>
+
+<h2>Asymmetric Layouts</h2>
+
+<h3>variant="2-1"</h3>
+<ComponentExample code={`<Grid variant="2-1" gap="base">
+  <Grid item variant="2-1"><LayerCard className="rounded-lg p-4"><Text bold>Two-thirds</Text><Text variant="secondary">66% width</Text></LayerCard></Grid>
+  <Grid item variant="2-1"><LayerCard className="rounded-lg p-4"><Text bold>One-third</Text><Text variant="secondary">33% width</Text></LayerCard></Grid>
+</Grid>`}>
+  <Grid variant="2-1" gap="base">
+    <Grid item variant="2-1"><LayerCard className="rounded-lg p-4"><Text bold>Two-thirds</Text><Text variant="secondary">66% width</Text></LayerCard></Grid>
+    <Grid item variant="2-1"><LayerCard className="rounded-lg p-4"><Text bold>One-third</Text><Text variant="secondary">33% width</Text></LayerCard></Grid>
+  </Grid>
+</ComponentExample>
+
+<h3>variant="1-2"</h3>
+<ComponentExample code={`<Grid variant="1-2" gap="base">
+  <Grid item variant="1-2"><LayerCard className="rounded-lg p-4"><Text bold>One-third</Text><Text variant="secondary">33% width</Text></LayerCard></Grid>
+  <Grid item variant="1-2"><LayerCard className="rounded-lg p-4"><Text bold>Two-thirds</Text><Text variant="secondary">66% width</Text></LayerCard></Grid>
+</Grid>`}>
+  <Grid variant="1-2" gap="base">
+    <Grid item variant="1-2"><LayerCard className="rounded-lg p-4"><Text bold>One-third</Text><Text variant="secondary">33% width</Text></LayerCard></Grid>
+    <Grid item variant="1-2"><LayerCard className="rounded-lg p-4"><Text bold>Two-thirds</Text><Text variant="secondary">66% width</Text></LayerCard></Grid>
+  </Grid>
+</ComponentExample>
+
+<h2>Gap Sizes</h2>
+
+<h3>gap="none"</h3>
+<ComponentExample code={`<Grid variant="2up" gap="none">
+  <Grid item variant="2up"><LayerCard className="rounded-lg p-4 text-center"><Text>none</Text></LayerCard></Grid>
+  <Grid item variant="2up"><LayerCard className="rounded-lg p-4 text-center"><Text>gap-0</Text></LayerCard></Grid>
+</Grid>`}>
+  <Grid variant="2up" gap="none">
+    <Grid item variant="2up"><LayerCard className="rounded-lg p-4 text-center"><Text>none</Text></LayerCard></Grid>
+    <Grid item variant="2up"><LayerCard className="rounded-lg p-4 text-center"><Text>gap-0</Text></LayerCard></Grid>
+  </Grid>
+</ComponentExample>
+
+<h3>gap="sm"</h3>
+<ComponentExample code={`<Grid variant="2up" gap="sm">
+  <Grid item variant="2up"><LayerCard className="rounded-lg p-4 text-center"><Text>sm</Text></LayerCard></Grid>
+  <Grid item variant="2up"><LayerCard className="rounded-lg p-4 text-center"><Text>gap-3</Text></LayerCard></Grid>
+</Grid>`}>
+  <Grid variant="2up" gap="sm">
+    <Grid item variant="2up"><LayerCard className="rounded-lg p-4 text-center"><Text>sm</Text></LayerCard></Grid>
+    <Grid item variant="2up"><LayerCard className="rounded-lg p-4 text-center"><Text>gap-3</Text></LayerCard></Grid>
+  </Grid>
+</ComponentExample>
+
+<h3>gap="base"</h3>
+<ComponentExample code={`<Grid variant="2up" gap="base">
+  <Grid item variant="2up"><LayerCard className="rounded-lg p-4 text-center"><Text>base</Text></LayerCard></Grid>
+  <Grid item variant="2up"><LayerCard className="rounded-lg p-4 text-center"><Text>default</Text></LayerCard></Grid>
+</Grid>`}>
+  <Grid variant="2up" gap="base">
+    <Grid item variant="2up"><LayerCard className="rounded-lg p-4 text-center"><Text>base</Text></LayerCard></Grid>
+    <Grid item variant="2up"><LayerCard className="rounded-lg p-4 text-center"><Text>default</Text></LayerCard></Grid>
+  </Grid>
+</ComponentExample>
+
+<h3>gap="lg"</h3>
+<ComponentExample code={`<Grid variant="2up" gap="lg">
+  <Grid item variant="2up"><LayerCard className="rounded-lg p-4 text-center"><Text>lg</Text></LayerCard></Grid>
+  <Grid item variant="2up"><LayerCard className="rounded-lg p-4 text-center"><Text>gap-8</Text></LayerCard></Grid>
+</Grid>`}>
+  <Grid variant="2up" gap="lg">
+    <Grid item variant="2up"><LayerCard className="rounded-lg p-4 text-center"><Text>lg</Text></LayerCard></Grid>
+    <Grid item variant="2up"><LayerCard className="rounded-lg p-4 text-center"><Text>gap-8</Text></LayerCard></Grid>
+  </Grid>
+</ComponentExample>
+
+<h2>Mobile Dividers</h2>
+<p>When <code>mobileDivider</code> is set to <code>true</code>, items show a bottom border on mobile for <code>4up</code> layouts.</p>
+<ComponentExample
+  code={`<Grid variant="4up" gap="sm" mobileDivider>
+  <Grid item variant="4up"><LayerCard className="rounded-lg p-4 text-center"><Text>1</Text></LayerCard></Grid>
+  <Grid item variant="4up"><LayerCard className="rounded-lg p-4 text-center"><Text>2</Text></LayerCard></Grid>
+  <Grid item variant="4up"><LayerCard className="rounded-lg p-4 text-center"><Text>3</Text></LayerCard></Grid>
+  <Grid item variant="4up"><LayerCard className="rounded-lg p-4 text-center"><Text>4</Text></LayerCard></Grid>
+</Grid>`}>
+  <Grid variant="4up" gap="sm" mobileDivider>
+    <Grid item variant="4up"><LayerCard className="rounded-lg p-4 text-center"><Text>1</Text></LayerCard></Grid>
+    <Grid item variant="4up"><LayerCard className="rounded-lg p-4 text-center"><Text>2</Text></LayerCard></Grid>
+    <Grid item variant="4up"><LayerCard className="rounded-lg p-4 text-center"><Text>3</Text></LayerCard></Grid>
+    <Grid item variant="4up"><LayerCard className="rounded-lg p-4 text-center"><Text>4</Text></LayerCard></Grid>
+  </Grid>
+</ComponentExample>
+
+<h2>All Variants</h2>
+<table class="w-full text-sm border-collapse">
+  <thead>
+    <tr class="border-b border-kumo-hairline text-kumo-strong text-left">
+      <th class="px-3 py-2 font-semibold">Variant</th>
+      <th class="px-3 py-2 font-semibold">Description</th>
+    </tr>
+  </thead>
+  <tbody class="text-kumo-strong">
+    <tr class="border-b border-kumo-hairline last:border-0"><td class="px-3 py-2 font-mono text-[13px]">2up</td><td class="px-3 py-2">1 → 2 cols at md</td></tr>
+    <tr class="border-b border-kumo-hairline last:border-0"><td class="px-3 py-2 font-mono text-[13px]">side-by-side</td><td class="px-3 py-2">Always 2 cols</td></tr>
+    <tr class="border-b border-kumo-hairline last:border-0"><td class="px-3 py-2 font-mono text-[13px]">2-1</td><td class="px-3 py-2">66%/33% split at md</td></tr>
+    <tr class="border-b border-kumo-hairline last:border-0"><td class="px-3 py-2 font-mono text-[13px]">1-2</td><td class="px-3 py-2">33%/66% split at md</td></tr>
+    <tr class="border-b border-kumo-hairline last:border-0"><td class="px-3 py-2 font-mono text-[13px]">1-3up</td><td class="px-3 py-2">1 → 3 cols at lg</td></tr>
+    <tr class="border-b border-kumo-hairline last:border-0"><td class="px-3 py-2 font-mono text-[13px]">3up</td><td class="px-3 py-2">1 → 2 → 3 cols</td></tr>
+    <tr class="border-b border-kumo-hairline last:border-0"><td class="px-3 py-2 font-mono text-[13px]">4up</td><td class="px-3 py-2">1 → 2 → 3 → 4 cols</td></tr>
+    <tr class="border-b border-kumo-hairline last:border-0"><td class="px-3 py-2 font-mono text-[13px]">6up</td><td class="px-3 py-2">2 → 3 → 4 → 6 cols</td></tr>
+    <tr class="last:border-0"><td class="px-3 py-2 font-mono text-[13px]">1-2-4up</td><td class="px-3 py-2">1 → 2 → 4 cols</td></tr>
+  </tbody>
+</table>
+
+<h2>API Reference</h2>
+<PropsTable component="Grid" />

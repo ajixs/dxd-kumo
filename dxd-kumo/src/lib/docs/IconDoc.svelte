@@ -17,8 +17,11 @@
 
 <Icon name="bell" size={20} />`;
   const sizesCode = `<Icon name="star" size={16} />
-<Icon name="star" size={24} />
-<Icon name="star" size={32} />`;
+  <Icon name="star" size={24} />
+  <Icon name="star" size={32} />`;
+    const variantsCode = `<Icon name="check" variant="success" />
+  <Icon name="info" variant="primary" />
+  <Icon name="warning" variant="danger" />`;
 
   const names = Object.keys(ICON_PATHS).sort();
   let query = $state('');
@@ -51,7 +54,7 @@
 <h1>Icon</h1>
 <p>Ikon Phosphor regular — 52 ikon lokal tanpa dependensi. Klik ikon untuk menyalin namanya.</p>
 
-<ComponentExample code={usageCode}>
+<ComponentExample code={usageCode} controlled>
   <Icon name="bell" size={20} />
 </ComponentExample>
 
@@ -67,11 +70,20 @@
 <Snippet code={usageCode} lang="svelte" />
 
 <h2>Ukuran</h2>
-<ComponentExample code={sizesCode}>
+<ComponentExample code={sizesCode} controlled>
   <div style="display:flex;align-items:center;gap:16px;">
     <Icon name="star" size={16} />
     <Icon name="star" size={24} />
     <Icon name="star" size={32} />
+  </div>
+</ComponentExample>
+
+<h2>Varian warna</h2>
+<ComponentExample code={variantsCode} controlled>
+  <div style="display:flex;align-items:center;gap:16px;">
+    <Icon name="check" variant="success" size={24} />
+    <Icon name="info" variant="primary" size={24} />
+    <Icon name="warning" variant="danger" size={24} />
   </div>
 </ComponentExample>
 

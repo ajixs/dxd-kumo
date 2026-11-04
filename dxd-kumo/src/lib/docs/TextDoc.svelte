@@ -108,7 +108,7 @@
 <h1>Text</h1>
 <p>A typography component for various heading and copy styles.</p>
 
-<ComponentExample code={variantsCode}>
+<ComponentExample code={variantsCode} controlled>
   <div class="grid w-full grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
     <div class="flex flex-col justify-end gap-1 rounded-lg border border-kumo-hairline bg-kumo-base p-4">
       <Text variant="heading">Heading</Text>
@@ -187,7 +187,7 @@
 
 <h2>Truncate</h2>
 <p>Use the <code>truncate</code> prop to clip overflowing text with an ellipsis. This adds <code>truncate min-w-0</code> classes, which is useful when <code>Text</code> is inside a flex or grid container.</p>
-<ComponentExample code={truncateCode}>
+<ComponentExample code={truncateCode} controlled>
   <div class="w-64 rounded-lg border border-kumo-hairline bg-kumo-base p-4">
     <Text truncate>This is a long piece of text that will be truncated with an ellipsis when it overflows its container.</Text>
   </div>

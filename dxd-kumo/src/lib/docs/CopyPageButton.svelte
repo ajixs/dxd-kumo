@@ -59,5 +59,5 @@
     text-decoration: none;
   }
   .copy-page-btn:hover, .view-source-btn:hover { background: var(--color-kumo-tint); color: var(--text-color-kumo-default); }
-  .copy-page-btn__icon, .copy-page-btn__icon svg, .view-source-btn svg { width: 14px; height: 14px; }
+  .copy-page-btn__icon { width: 14px; height: 14px; }
 </style>

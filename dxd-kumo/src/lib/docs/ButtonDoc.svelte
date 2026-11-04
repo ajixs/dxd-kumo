@@ -70,37 +70,37 @@
 <h3>Variants</h3>
 
 <h4>Primary</h4>
-<ComponentExample code={primaryCode}>
+<ComponentExample code={primaryCode} controlled>
   <Button variant="primary">Primary</Button>
 </ComponentExample>
 
 <h4>Secondary</h4>
-<ComponentExample code={secondaryCode}>
+<ComponentExample code={secondaryCode} controlled>
   <Button variant="secondary">Secondary</Button>
 </ComponentExample>
 
 <h4>Ghost</h4>
-<ComponentExample code={ghostCode}>
+<ComponentExample code={ghostCode} controlled>
   <Button variant="ghost">Ghost</Button>
 </ComponentExample>
 
 <h4>Destructive</h4>
-<ComponentExample code={destructiveCode}>
+<ComponentExample code={destructiveCode} controlled>
   <Button variant="destructive">Destructive</Button>
 </ComponentExample>
 
 <h4>Outline</h4>
-<ComponentExample code={outlineCode}>
+<ComponentExample code={outlineCode} controlled>
   <Button variant="outline">Outline</Button>
 </ComponentExample>
 
 <h4>Secondary Destructive</h4>
-<ComponentExample code={secondaryDestructiveCode}>
+<ComponentExample code={secondaryDestructiveCode} controlled>
   <Button variant="secondary-destructive">Secondary Destructive</Button>
 </ComponentExample>
 
 <h3>Sizes</h3>
-<ComponentExample code={sizesCode}>
+<ComponentExample code={sizesCode} controlled>
   <Button size="xs" variant="secondary">Extra Small</Button>
   <Button size="sm" variant="secondary">Small</Button>
   <Button size="base" variant="secondary">Base</Button>
@@ -108,54 +108,54 @@
 </ComponentExample>
 
 <h3>With Icon</h3>
-<ComponentExample code={withIconCode}>
+<ComponentExample code={withIconCode} controlled>
   <Button variant="secondary" icon="+">Create Worker</Button>
 </ComponentExample>
 
 <h3>Icon Only</h3>
 <p>For icon-only buttons, use <code>shape="square"</code> or <code>shape="circle"</code> with the <code>icon</code> prop. Always include <code>aria-label</code> for accessibility.</p>
-<ComponentExample code={iconOnlyCode}>
+<ComponentExample code={iconOnlyCode} controlled>
   <Button variant="secondary" shape="square" icon="+" aria-label="Add item" />
   <Button variant="secondary" shape="circle" icon="+" aria-label="Add item" />
 </ComponentExample>
 
 <h3>Loading State</h3>
-<ComponentExample code={loadingCode}>
+<ComponentExample code={loadingCode} controlled>
   <Button loading>Loading...</Button>
   <Button variant="primary" loading>Saving...</Button>
 </ComponentExample>
 
 <h3>Disabled State</h3>
-<ComponentExample code={disabledCode}>
+<ComponentExample code={disabledCode} controlled>
   <Button disabled>Disabled</Button>
   <Button variant="secondary" title="You need edit access" disabled>Disabled with tooltip</Button>
 </ComponentExample>
 
 <h3>Title</h3>
-<ComponentExample code={titleCode}>
+<ComponentExample code={titleCode} controlled>
   <Button variant="secondary" title="Create a new Worker">Create Worker</Button>
   <Button variant="secondary" shape="square" icon="+" aria-label="Add item" title="Add item" />
 </ComponentExample>
 
 <h3>Link as Button</h3>
-<ComponentExample code={linkCode}>
+<ComponentExample code={linkCode} controlled>
   <LinkButton href="/components/link" variant="secondary">Docs</LinkButton>
   <LinkButton href="https://example.com" external>Visit Site</LinkButton>
 </ComponentExample>
 
 <h3>Link with Tooltip</h3>
-<ComponentExample code={linkTooltipCode}>
+<ComponentExample code={linkTooltipCode} controlled>
   <LinkButton href="/components/link" variant="secondary" title="Go to docs">Docs with tooltip</LinkButton>
 </ComponentExample>
 
 <h3>Disabled Link</h3>
-<ComponentExample code={disabledLinkCode}>
+<ComponentExample code={disabledLinkCode} controlled>
   <LinkButton href="/components/link" variant="secondary" disabled>Disabled link</LinkButton>
   <LinkButton href="/components/link" variant="secondary" disabled title="You need edit access to continue">Disabled with tooltip</LinkButton>
 </ComponentExample>
 
 <h3>Refresh Button</h3>
-<ComponentExample code={refreshCode}>
+<ComponentExample code={refreshCode} controlled>
   <RefreshButton />
   <RefreshButton loading />
 </ComponentExample>

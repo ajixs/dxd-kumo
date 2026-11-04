@@ -19,7 +19,7 @@
 <h1>Loader</h1>
 <p>Animated circular spinner for indicating loading states.</p>
 
-<ComponentExample code={defaultCode}>
+<ComponentExample code={defaultCode} controlled>
   <Loader />
 </ComponentExample>
 
@@ -37,7 +37,7 @@
 <h2>Examples</h2>
 
 <h3>Sizes</h3>
-<ComponentExample code={sizesCode}>
+<ComponentExample code={sizesCode} controlled>
   <Loader size="sm" />
   <Loader size="base" />
   <Loader size="lg" />
@@ -45,7 +45,7 @@
 </ComponentExample>
 
 <h3>Custom</h3>
-<ComponentExample code={customCode}>
+<ComponentExample code={customCode} controlled>
   <Loader size={20} />
   <Loader size={60} />
 </ComponentExample>

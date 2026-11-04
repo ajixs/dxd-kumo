@@ -1,10 +1,6 @@
 <script>
   let { headings = [] } = $props();
-  let active = $state('');
-
-  $effect(() => {
-    active = headings[0] ?? '';
-  });
+  let active = $derived(headings[0] ?? '');
 </script>
 
 <aside class="not-prose toc">

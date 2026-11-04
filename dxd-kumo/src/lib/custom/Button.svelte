@@ -90,6 +90,7 @@
         {#if loading}
           <Loader size={loaderSize} />
         {:else if typeof icon === 'string'}
+          <!-- eslint-disable-next-line svelte/no-at-html-tags -->
           {@html icon}
         {:else if icon}
           {@render icon?.()}
@@ -102,6 +103,7 @@
       {#if loading}
         <Loader size={loaderSize} />
       {:else if typeof icon === 'string'}
+        <!-- eslint-disable-next-line svelte/no-at-html-tags -->
         {@html icon}
       {:else if icon}
         {@render icon?.()}

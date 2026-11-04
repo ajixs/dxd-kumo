@@ -54,7 +54,7 @@
 <h1>Field</h1>
 <p>Form field wrapper with label, description, and error display around any control.</p>
 
-<ComponentExample code={basicCode}>
+<ComponentExample code={basicCode} controlled>
   <Field label="Email">
     <Input placeholder="you@example.com" />
   </Field>
@@ -74,28 +74,28 @@
 <h2>Examples</h2>
 
 <h3>Optional</h3>
-<ComponentExample code={optionalCode}>
+<ComponentExample code={optionalCode} controlled>
   <Field label="Phone" required={false}>
     <Input placeholder="+1 555-0000" />
   </Field>
 </ComponentExample>
 
 <h3>Description</h3>
-<ComponentExample code={descriptionCode}>
+<ComponentExample code={descriptionCode} controlled>
   <Field label="Phone" required={false} description="We'll only use this for account recovery.">
     <Input placeholder="+1 555-0000" />
   </Field>
 </ComponentExample>
 
 <h3>Error</h3>
-<ComponentExample code={errorCode}>
+<ComponentExample code={errorCode} controlled>
   <Field label="Password" error="Password is too short">
     <Input type="password" placeholder="••••••••" />
   </Field>
 </ComponentExample>
 
 <h3>Label Tooltip</h3>
-<ComponentExample code={tooltipCode}>
+<ComponentExample code={tooltipCode} controlled>
   <Field label="Email" labelTooltip="We'll use this to send you updates">
     <Input placeholder="you@example.com" />
   </Field>

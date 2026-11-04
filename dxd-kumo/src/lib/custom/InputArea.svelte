@@ -27,15 +27,16 @@
   } = $props();
 
   const autoId = uniqueId('field');
-  const outerFieldId = getContext("field-id");
   const outerField = getContext("field");
-  const effId = $derived(id ?? outerFieldId ?? autoId);
+  const effId = $derived(id ?? outerField?.id ?? autoId);
 
-  if (variantProp === 'error') {
-    console.warn('[Kumo InputArea]: variant="error" is deprecated. Error styling is now automatically applied when the `error` prop is truthy.');
-  }
-  const variant = variantProp ?? (error ? 'error' : 'default');
-  const { required } = rest;
+  $effect(() => {
+    if (variantProp === 'error') {
+      console.warn('[Kumo InputArea]: variant="error" is deprecated. Error styling is now automatically applied when the `error` prop is truthy.');
+    }
+  });
+  const variant = $derived(variantProp ?? (error ? 'error' : 'default'));
+  const required = $derived(rest.required);
 
   function parsePx(v) {
     const n = Number.parseFloat(v);

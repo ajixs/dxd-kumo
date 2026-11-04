@@ -82,6 +82,24 @@ function labelOf(slug) {
     .join(' ');
 }
 
+export const AVAILABLE_SLUGS = [
+  'loader',
+  'tooltip',
+  'button',
+  'label',
+  'field',
+  'input',
+  'input-group',
+  'text',
+  'layer-card',
+  'icon',
+  'badge',
+  'grid',
+  'meter',
+];
+
+export const AVAILABLE_PAGES = new Set(AVAILABLE_SLUGS);
+
 // Bentuk lama (kompat): grup Get Started + Components.
 export const NAV = [
   { title: 'Get Started', items: NAV_STATIC.slice(0, 4) },

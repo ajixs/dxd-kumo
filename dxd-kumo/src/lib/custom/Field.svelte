@@ -20,23 +20,30 @@
   } = $props();
 
   // ID stabil: dari prop (Input) atau buat sendiri.
-  const id = fieldId ?? uniqueId('field');
+  const autoId = uniqueId('field');
+  const id = $derived(fieldId ?? autoId);
   function focusControl() {
     try { document.getElementById(id)?.focus(); } catch {}
   }
-  setContext("field", { id, focusControl });
-  setContext("field-id", id);
 
-  const showOptional = required === false;
+  const showOptional = $derived(required === false);
   const rendersNothing = (node) => node == null || typeof node === 'boolean' || node === '';
-  const hasLabelContent = !rendersNothing(label) || showOptional || !rendersNothing(labelTooltip);
+  const hasLabelContent = $derived(
+    !rendersNothing(label) || showOptional || !rendersNothing(labelTooltip)
+  );
   const normError = $derived(normalizeFieldError(error));
   // match: true/string tampil; false sembunyi (paritas FieldBase.Error match).
   const showError = $derived(normError && normError.match !== false);
-  const errId = `${id}-error`;
-  const descId = `${id}-desc`;
+  const errId = $derived(`${id}-error`);
+  const descId = $derived(`${id}-desc`);
   const describedBy = $derived(showError ? errId : description ? descId : undefined);
-  setContext("field", { id, focusControl, describedBy });
+
+  const fieldContext = {
+    get id() { return id; },
+    get describedBy() { return describedBy; },
+    focusControl,
+  };
+  setContext("field", fieldContext);
 </script>
 
 {#if showError || hasLabelContent}

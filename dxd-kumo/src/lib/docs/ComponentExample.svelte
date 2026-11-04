@@ -1,10 +1,26 @@
 <script>
   import Snippet from './Snippet.svelte';
-  import { parseSnippetComponents } from './parse-snippet.js';
+  import Button from '../custom/Button.svelte';
+  import Loader from '../custom/Loader.svelte';
+  import Label from '../custom/Label.svelte';
+  import Input from '../custom/Input.svelte';
+  import Text from '../custom/Text.svelte';
+  import Icon from '../custom/Icon.svelte';
+  import Badge from '../custom/Badge.svelte';
+  import Meter from '../custom/Meter.svelte';
+  import {
+    canRenderControlledSnippet,
+    parseSnippetComponents,
+  } from './parse-snippet.js';
 
+  const COMPONENTS = { Button, Loader, Label, Input, Text, Icon, Badge, Meter };
   let { code = '', lang = 'svelte', editable = true, controlled = false, children } = $props();
   let draft = $state(code);
   let parsed = $derived(parseSnippetComponents(draft));
+  let flatEditable = $derived(
+    controlled &&
+      canRenderControlledSnippet(draft, parsed, new Set(Object.keys(COMPONENTS))),
+  );
 
   function updateDraft(value) {
     draft = value;
@@ -13,10 +29,15 @@
 
 <div class="not-prose component-example">
   <div class="component-preview">
-    {#if children}
-      {#key controlled ? draft : 'static'}
-        {@render children({ parsed, source: draft, controlled })}
+    {#if flatEditable}
+      {#key draft}
+        {#each parsed as item (item.component + item.text + JSON.stringify(item.props))}
+          {@const DemoComponent = COMPONENTS[item.component]}
+          <DemoComponent {...item.props}>{item.text}</DemoComponent>
+        {/each}
       {/key}
+    {:else if children}
+      {@render children({ parsed, source: draft, controlled })}
     {/if}
   </div>
   <div class="component-example-code">

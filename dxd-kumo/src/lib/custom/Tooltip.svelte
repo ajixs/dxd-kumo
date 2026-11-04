@@ -3,6 +3,18 @@
   import { cn } from '../../utils/cn.js';
   import { tooltipVariants, KUMO_TOOLTIP_DEFAULT_VARIANTS } from './tooltip-variants.js';
 
+  let open = $state(false);
+
+  function handleTouchStart(event) {
+    // Tooltip is hover-based on desktop; touch devices need an explicit toggle.
+    if (event.cancelable) event.preventDefault();
+    open = !open;
+  }
+
+  function handleOpenChange(value) {
+    open = value;
+  }
+
   let {
     content,
     children,
@@ -29,8 +41,8 @@
   {@render disabledTrigger()}
 {:else}
   <Tooltip.Provider {closeDelay} delayDuration={delay}>
-    <Tooltip.Root {...rest}>
-      <Tooltip.Trigger class="m-0 inline-flex h-auto min-h-0 cursor-default items-center border-none bg-transparent p-0 shadow-none">
+    <Tooltip.Root {...rest} open={open} onOpenChange={handleOpenChange}>
+      <Tooltip.Trigger class="m-0 inline-flex h-auto min-h-0 cursor-default items-center border-none bg-transparent p-0 shadow-none" ontouchstart={handleTouchStart}>
         {#if render}{@render render()}{:else}{@render children?.()}{/if}
       </Tooltip.Trigger>
       <Tooltip.Portal {container}>

@@ -172,7 +172,7 @@
 <h1>InputGroup</h1>
 <p>Compose inputs with addons, icons, buttons, and text for rich form fields.</p>
 
-<ComponentExample code={heroCode}>
+<ComponentExample code={heroCode} controlled>
   <InputGroup>
     <InputGroupInput maxlength={20} value={heroValue} oninput={heroOnInput} aria-label="Subdomain" />
     <InputGroupSuffix>.workers.dev</InputGroupSuffix>
@@ -206,7 +206,7 @@
 
 <h3>Icon</h3>
 <p>Use Addon to place an icon at the start of the input as a visual identifier.</p>
-<ComponentExample code={iconCode}>
+<ComponentExample code={iconCode} controlled>
   <InputGroup>
     <InputGroupAddon>
       <Icon name="magnifying-glass" size={18} />
@@ -217,7 +217,7 @@
 
 <h3>Text</h3>
 <p>Use Addon to place text prefixes or suffixes alongside the input.</p>
-<ComponentExample code={textCode}>
+<ComponentExample code={textCode} controlled>
   <InputGroup>
     <InputGroupAddon>https://</InputGroupAddon>
     <InputGroupInput placeholder="example.com" aria-label="Website" />
@@ -230,7 +230,7 @@
 
 <h3>Button</h3>
 <p>Place <code>InputGroup.Button</code> inside an Addon for actions that operate directly on the input value, such as reveal/hide or clear.</p>
-<ComponentExample code={buttonCode}>
+<ComponentExample code={buttonCode} controlled>
   <div class="flex flex-col gap-4">
     <InputGroup class="w-full max-w-3xs">
       <InputGroupInput type={btnShow ? "text" : "password"} value="password" aria-label="Password" />
@@ -261,7 +261,7 @@
 
 <h3>Button with Tooltip</h3>
 <p>Pass a <code>tooltip</code> prop to <code>InputGroup.Button</code> to show a tooltip on hover. When no explicit <code>aria-label</code> is provided, the button derives it from a string tooltip value.</p>
-<ComponentExample code={tooltipBtnCode}>
+<ComponentExample code={tooltipBtnCode} controlled>
   <InputGroup>
     <InputGroupInput placeholder="my-worker" aria-label="Worker name" />
     <InputGroupAddon align="end">
@@ -272,7 +272,7 @@
 
 <h3>Kbd</h3>
 <p>Place a keyboard shortcut hint inside an end Addon.</p>
-<ComponentExample code={kbdCode}>
+<ComponentExample code={kbdCode} controlled>
   <InputGroup>
     <InputGroupInput placeholder="Search..." aria-label="Search" />
     <InputGroupAddon align="end"><kbd>⌘K</kbd></InputGroupAddon>
@@ -281,7 +281,7 @@
 
 <h3>Loading</h3>
 <p>Place a Loader inside an end Addon as a status indicator while validating the input value.</p>
-<ComponentExample code={loadingCode}>
+<ComponentExample code={loadingCode} controlled>
   <InputGroup>
     <InputGroupInput value="checking..." aria-label="Username" />
     <InputGroupAddon align="end">
@@ -292,7 +292,7 @@
 
 <h3>Inline Suffix</h3>
 <p>Suffix renders text that flows seamlessly next to the typed value — useful for domain inputs like <code>.workers.dev</code>.</p>
-<ComponentExample code={suffixCode}>
+<ComponentExample code={suffixCode} controlled>
   <InputGroup label="Subdomain">
     <InputGroupInput aria-label="Subdomain" placeholder="my-site" />
     <InputGroupSuffix>.workers.dev</InputGroupSuffix>
@@ -301,7 +301,7 @@
 
 <h3>Sizes</h3>
 <p>Four sizes: <code>xs</code>, <code>sm</code>, <code>base</code> (default), and <code>lg</code>. The size applies to the entire group.</p>
-<ComponentExample code={sizesCode}>
+<ComponentExample code={sizesCode} controlled>
   <InputGroup size="xs">
     <InputGroupInput placeholder="Extra small" aria-label="Extra small" />
   </InputGroup>
@@ -318,7 +318,7 @@
 
 <h3>States</h3>
 <p>Various input states including error, disabled, and with description. Pass <code>label</code>, <code>error</code>, and <code>description</code> props directly to <code>InputGroup</code>.</p>
-<ComponentExample code={statesCode}>
+<ComponentExample code={statesCode} controlled>
   <InputGroup label="Email" error="Please enter a valid email address">
     <InputGroupInput placeholder="you@example.com" aria-label="Email" value="invalid-email" />
   </InputGroup>

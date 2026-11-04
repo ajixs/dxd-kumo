@@ -8,5 +8,3 @@ dist/
 .opencode/
 .vite-hooks/
 .review.json
-.node-version
-.nvmrc

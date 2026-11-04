@@ -29,7 +29,7 @@
 <h1>Label</h1>
 <p>Label for form fields.</p>
 
-<ComponentExample code={basicCode}>
+<ComponentExample code={basicCode} controlled>
   <Label>Email</Label>
 </ComponentExample>
 
@@ -47,23 +47,23 @@
 <h2>Examples</h2>
 
 <h3>Optional</h3>
-<ComponentExample code={optionalCode}>
+<ComponentExample code={optionalCode} controlled>
   <Label showOptional>Middle Name</Label>
 </ComponentExample>
 
 <h3>Tooltip</h3>
-<ComponentExample code={tooltipCode}>
+<ComponentExample code={tooltipCode} controlled>
   <Label tooltip="We'll use this to send you updates">Email</Label>
 </ComponentExample>
 
 <h3>Rich Content</h3>
-<ComponentExample code={reactNodeCode}>
+<ComponentExample code={reactNodeCode} controlled>
   <Label><span>Custom label with <strong>bold</strong> text</span></Label>
 </ComponentExample>
 
 <h3>Form with Mixed Fields</h3>
 <p>Real-world example showing required and optional fields together.</p>
-<ComponentExample code={mixedCode}>
+<ComponentExample code={mixedCode} controlled>
   <Field label="Email" required>
     <Input placeholder="you@example.com" aria-label="Email" />
   </Field>
@@ -74,7 +74,7 @@
 
 <h3>Standalone Label</h3>
 <p>Use Label directly for custom layouts or non-form contexts.</p>
-<ComponentExample code={standaloneCode}>
+<ComponentExample code={standaloneCode} controlled>
   <Label tooltip="This field is mandatory">Username</Label>
 </ComponentExample>
 

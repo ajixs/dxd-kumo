@@ -29,3 +29,8 @@ export { default as LayerCard } from './LayerCard.svelte';
 export { default as LayerCardPrimary } from './LayerCardPrimary.svelte';
 export { default as LayerCardSecondary } from './LayerCardSecondary.svelte';
 export { layerCardVariants, KUMO_LAYER_CARD_VARIANTS, KUMO_LAYER_CARD_DEFAULT_VARIANTS } from './layer-card-variants.js';
+
+export { default as Badge } from './Badge.svelte';
+export { default as Grid } from './Grid.svelte';
+export { default as GridItem } from './GridItem.svelte';
+export { default as Meter } from './Meter.svelte';

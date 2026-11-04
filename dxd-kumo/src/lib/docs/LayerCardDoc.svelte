@@ -138,7 +138,7 @@ let filtered = $derived(
 <h1>Layer Card</h1>
 <p>A card component with a layered visual effect, perfect for navigation or feature highlights.</p>
 
-<ComponentExample code={heroCode} lang="svelte">
+<ComponentExample code={heroCode} controlled lang="svelte">
   <LayerCard>
     <LayerCardSecondary class="flex items-center justify-between">
       <div>Next Steps</div>
@@ -152,19 +152,19 @@ let filtered = $derived(
 
 <h2>Installation</h2>
 <h3>Barrel</h3>
-<ComponentExample code={barrelCode} lang="svelte" preview={false} />
+<ComponentExample code={barrelCode} lang="svelte" preview={false} controlled />
 <h3>Granular</h3>
-<ComponentExample code={granularCode} lang="svelte" preview={false} />
+<ComponentExample code={granularCode} lang="svelte" preview={false} controlled />
 
 <h2>Usage</h2>
-<ComponentExample code={usageCode} lang="svelte">
+<ComponentExample code={usageCode} controlled lang="svelte">
   <LayerCard class="w-[250px]">
     <LayerCardSecondary>Documentation</LayerCardSecondary>
     <LayerCardPrimary>Learn how to use Kumo components</LayerCardPrimary>
   </LayerCard>
 </ComponentExample>
 <p><code>LayerCard</code> also supports a simple surface-style mode for cases where you do not need a secondary header row. In those cases, render content directly inside <code>LayerCard</code> instead of wrapping it in <code>LayerCard.Primary</code>.</p>
-<ComponentExample code={surfaceCode} lang="svelte">
+<ComponentExample code={surfaceCode} controlled lang="svelte">
   <LayerCard class="w-[250px] p-4">
     Learn how to use Kumo components
   </LayerCard>
@@ -172,7 +172,7 @@ let filtered = $derived(
 
 <h2>Examples</h2>
 <h3>Basic Card</h3>
-<ComponentExample code={basicCode} lang="svelte">
+<ComponentExample code={basicCode} controlled lang="svelte">
   <LayerCard class="w-[250px]">
     <LayerCardSecondary>Getting Started</LayerCardSecondary>
     <LayerCardPrimary>
@@ -182,14 +182,14 @@ let filtered = $derived(
 </ComponentExample>
 
 <h3>Surface-style Card</h3>
-<ComponentExample code={surfaceRichCode} lang="svelte">
+<ComponentExample code={surfaceRichCode} controlled lang="svelte">
   <LayerCard class="w-[250px] p-4">
     <p class="text-sm text-kumo-subtle">Quick start guide for new users</p>
   </LayerCard>
 </ComponentExample>
 
 <h3>Multiple Cards</h3>
-<ComponentExample code={multipleCode} lang="svelte">
+<ComponentExample code={multipleCode} controlled lang="svelte">
   <div class="flex gap-4">
     <LayerCard class="w-[200px]">
       <LayerCardSecondary>Components</LayerCardSecondary>
@@ -207,7 +207,7 @@ let filtered = $derived(
 </ComponentExample>
 
 <h3>Filter Toolbar with Small Tabs</h3>
-<ComponentExample code={filterCode} lang="svelte">
+<ComponentExample code={filterCode} controlled lang="svelte">
   <LayerCard class="w-full max-w-[540px]">
     <LayerCardSecondary>Subrequests</LayerCardSecondary>
     <LayerCardPrimary>
@@ -221,7 +221,7 @@ let filtered = $derived(
           class="min-w-0 flex-1"
         />
         <div class="flex shrink-0 gap-1" role="tablist" aria-label="Status filter">
-          {#each ["all", "2xx", "3xx", "4xx", "5xx"] as t}
+          {#each ["all", "2xx", "3xx", "4xx", "5xx"] as t (t)}
             <button
               type="button"
               role="tab"
@@ -238,7 +238,7 @@ let filtered = $derived(
           <span class="w-28 text-right">Requests</span>
           <span class="w-20 text-right">Duration</span>
         </div>
-        {#each filtered as row, i}
+        {#each filtered as row, i (i)}
           <div class="grid grid-cols-[1fr_auto_auto] items-center gap-x-4 px-1 py-2.5 {i < filtered.length - 1 ? 'border-b border-kumo-hairline' : ''}">
             <span class="truncate font-medium text-kumo-default">{row.origin}</span>
             <div class="flex w-28 items-center justify-end gap-1.5">
@@ -257,7 +257,7 @@ let filtered = $derived(
 </ComponentExample>
 
 <h3>Test IDs</h3>
-<ComponentExample code={testIdCode} lang="svelte">
+<ComponentExample code={testIdCode} controlled lang="svelte">
   <LayerCard class="w-[250px]">
     <LayerCardSecondary data-testid="card-header">Getting Started</LayerCardSecondary>
     <LayerCardPrimary data-testid="card-body">

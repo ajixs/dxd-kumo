@@ -6,12 +6,20 @@
   let {
     name,
     size = 16,
+    variant = 'default',
     class: klass = '',
     className = '',
     ...rest
   } = $props();
 
   const path = $derived(ICON_PATHS[name]);
+  const variantColor = $derived(
+    {
+      primary: 'var(--text-color-kumo-brand)',
+      success: 'var(--text-color-kumo-success)',
+      danger: 'var(--text-color-kumo-danger)'
+    }[variant] ?? undefined
+  );
   $effect.pre(() => {
     if (!path) console.warn(`[kumo:icon] unknown icon name="${name}"`);
   });
@@ -25,5 +33,6 @@
   viewBox="0 0 256 256"
   aria-hidden="true"
   class={cn(klass, className)}
+  style={variantColor ? `color: ${variantColor};` : undefined}
   {...rest}
 >{#if path}<path d={path} />{/if}</svg>

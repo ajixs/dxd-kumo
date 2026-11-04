@@ -3,7 +3,7 @@
 
   let { component, hideDescription = false, hiddenProps = [] } = $props();
 
-  const HIDDEN = new Set(['ref', 'key', ...hiddenProps]);
+  const HIDDEN = $derived(new Set(['ref', 'key', ...hiddenProps]));
   const data = $derived(getComponentData(component));
   const props = $derived(
     data ? data.props.filter((p) => !HIDDEN.has(p.name)) : []

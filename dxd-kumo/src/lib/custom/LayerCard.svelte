@@ -10,6 +10,7 @@ let {
   layered = undefined,
   render = undefined,
   class: klass = "",
+  className = "",
   ...rest
 } = $props();
 
@@ -30,7 +31,7 @@ let isLayered = $derived(layered ?? hasSections);
 {:else}
 <div
   use:detectSections
-  class={cn(isLayered ? LAYER_CARD_LAYERED_ROOT_CLASSES : layerCardVariants(), klass)}
+  class={cn(isLayered ? LAYER_CARD_LAYERED_ROOT_CLASSES : layerCardVariants(), klass, className)}
   data-kumo-component="LayerCard"
   {...rest}
 >

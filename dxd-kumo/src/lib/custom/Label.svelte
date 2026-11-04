@@ -37,15 +37,27 @@
 {/snippet}
 
 {#if asContent}
-  <span class={cn(labelContentVariants(), klass, className)} {onclick} {onkeydown} {tabindex} {role}>
-    {@render children?.()}
-    {#if showOptional}
-      <span class="font-normal text-kumo-subtle">{effOptional}</span>
-    {/if}
-    {#if tooltip}
-      <Tooltip content={tooltip}>{@render infoButton()}</Tooltip>
-    {/if}
-  </span>
+  {#if onclick || onkeydown || tabindex !== undefined}
+    <button type="button" class={cn(labelContentVariants(), klass, className)} {onclick} {onkeydown} {tabindex} {role}>
+      {@render children?.()}
+      {#if showOptional}
+        <span class="font-normal text-kumo-subtle">{effOptional}</span>
+      {/if}
+      {#if tooltip}
+        <Tooltip content={tooltip}>{@render infoButton()}</Tooltip>
+      {/if}
+    </button>
+  {:else}
+    <span class={cn(labelContentVariants(), klass, className)} {role}>
+      {@render children?.()}
+      {#if showOptional}
+        <span class="font-normal text-kumo-subtle">{effOptional}</span>
+      {/if}
+      {#if tooltip}
+        <Tooltip content={tooltip}>{@render infoButton()}</Tooltip>
+      {/if}
+    </span>
+  {/if}
 {:else}
   <label for={htmlFor} class={cn(labelVariants(), labelContentVariants(), klass, className)}>
     {@render children?.()}

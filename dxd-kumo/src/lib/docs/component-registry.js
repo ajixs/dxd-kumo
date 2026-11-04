@@ -1,6 +1,41 @@
 // Manual component registry — 1:1 dari TSDoc source (button.tsx).
 // Sementara sampai ada generator otomatis dari source.
 export const COMPONENT_REGISTRY = {
+  Badge: {
+    description: 'Small status label for categorizing or highlighting content.',
+    props: [
+      { name: 'variant', type: '"primary" | "secondary" | "error" | "warning" | "success" | "info" | "red" | "green" | "neutral" | "orange" | "purple" | "teal" | "blue" | "outline" | "beta" | "destructive" | "teal-subtle"', default: '"primary"', description: 'Semantic or color variant.' },
+      { name: 'appearance', type: '"filled" | "dot"', default: '"filled"', description: 'Filled badge or outlined status dot.' },
+      { name: 'dotColor', type: '"success" | "warning" | "error" | "neutral"', default: 'derived from variant', description: 'Optional explicit dot color.' },
+      { name: 'icon', type: 'Snippet', default: '—', description: 'Optional icon snippet, omitted for dot appearance.' },
+      { name: 'children', type: 'Snippet', default: '—', description: 'Badge content.' },
+      { name: 'className', type: 'string', default: '—', description: 'Additional CSS classes merged via cn().' },
+    ],
+  },
+  Grid: {
+    description: 'Responsive CSS grid layout container with preset column configurations.',
+    props: [
+      { name: 'variant', type: '"2up" | "side-by-side" | "2-1" | "1-2" | "1-3up" | "3up" | "4up" | "6up" | "1-2-4up"', default: '"2up"', description: 'Responsive column layout.' },
+      { name: 'gap', type: '"none" | "sm" | "base" | "lg"', default: '"base"', description: 'Space between grid items.' },
+      { name: 'mobileDivider', type: 'boolean', default: 'false', description: 'Show dividers between items on mobile for 4up layouts.' },
+      { name: 'item', type: 'boolean', default: 'false', description: 'Render a GridItem cell.' },
+      { name: 'children', type: 'Snippet', default: '—', description: 'Grid items.' },
+      { name: 'className', type: 'string', default: '—', description: 'Additional CSS classes.' },
+    ],
+  },
+  Meter: {
+    description: 'Progress bar showing a measured value within a known range.',
+    props: [
+      { name: 'label*', type: 'string', default: 'required', description: 'Accessible label displayed above the track.' },
+      { name: 'value', type: 'number', default: '0', description: 'Current value clamped between min and max.' },
+      { name: 'min', type: 'number', default: '0', description: 'Minimum value.' },
+      { name: 'max', type: 'number', default: '100', description: 'Maximum value.' },
+      { name: 'customValue', type: 'string', default: '—', description: 'Custom formatted value text instead of percentage.' },
+      { name: 'showValue', type: 'boolean', default: 'true', description: 'Display the percentage next to the label.' },
+      { name: 'trackClassName', type: 'string', default: '—', description: 'Additional CSS classes for the track.' },
+      { name: 'indicatorClassName', type: 'string', default: '—', description: 'Additional CSS classes for the indicator.' },
+    ],
+  },
   Button: {
     description: 'Displays a button or a component that looks like a button.',
     props: [
@@ -14,25 +49,6 @@ export const COMPONENT_REGISTRY = {
       { name: 'variant', type: '"primary" | "secondary" | "ghost" | "destructive" | "secondary-destructive" | "outline"', default: '"secondary"', description: 'Visual style of the button.' },
       { name: 'disabled', type: 'boolean', default: '—', description: 'Disables interaction.' },
       { name: 'type', type: '"submit" | "reset" | "button"', default: '"button"', description: 'Native button type.' },
-    ],
-  },
-  Loader: {
-    description: 'Animated circular spinner for indicating loading states.',
-    props: [
-      { name: 'size', type: '"sm" | "base" | "lg" | number', default: '"base" (24px)', description: 'Size of the spinner in px. `sm` 16px, `base` 24px, `lg` 32px, or custom number.' },
-      { name: 'aria-label', type: 'string', default: '"Loading"', description: 'Accessible label for the spinner.' },
-      { name: 'className', type: 'string', default: '—', description: 'Additional CSS classes merged via `cn()`.' },
-    ],
-  },
-  Tooltip: {
-    description: 'Popup info saat hover/focus.',
-    props: [
-      { name: 'content*', type: 'ReactNode', default: '—', description: 'Content of the tooltip (required).' },
-      { name: 'side', type: '"top" | "bottom" | "left" | "right"', default: '"top"', description: 'Side the tooltip appears on.' },
-      { name: 'align', type: '"start" | "center" | "end"', default: '"center"', description: 'Alignment of tooltip relative to the anchor.' },
-      { name: 'delay', type: 'number', default: '600', description: 'Delay in ms before showing the tooltip.' },
-      { name: 'closeDelay', type: 'number', default: '0', description: 'Delay in ms before hiding the tooltip.' },
-      { name: 'disabled', type: 'boolean', default: '—', description: 'Render children without tooltip.' },
     ],
   },
   Label: {
@@ -216,6 +232,7 @@ export const COMPONENT_REGISTRY = {
     props: [
       { name: 'name', type: 'string', default: '—', description: 'Nama ikon (mis. "bell", "check", "arrow-right"). Lihat grid di halaman ini.' },
       { name: 'size', type: 'number', default: '16', description: 'Ukuran ikon dalam px (width & height).' },
+      { name: 'variant', type: '"default" | "primary" | "success" | "danger"', default: '"default"', description: 'Warna semantik ikon.' },
       { name: 'class', type: 'string', default: "''", description: 'Kelas CSS tambahan (juga didukung `className`).' },
     ],
   },

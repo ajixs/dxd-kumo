@@ -1,5 +1,5 @@
 <script>
-  import { NAV_STATIC, NAV_COMPONENTS, NAV_CHARTS, NAV_BLOCKS } from './nav-data.js';
+  import { NAV_STATIC, NAV_COMPONENTS, NAV_CHARTS, NAV_BLOCKS, AVAILABLE_PAGES } from './nav-data.js';
   let { onClose, onNavigate } = $props();
 
   let query = $state('');
@@ -11,8 +11,6 @@
     ...NAV_CHARTS,
     ...NAV_BLOCKS
   ];
-
-  const AVAILABLE = new Set(['loader', 'tooltip', 'button', 'label', 'field', 'input']);
 
   const results = $derived.by(() => {
     const q = query.trim().toLowerCase();
@@ -38,8 +36,9 @@
 
 <svelte:window onkeydown={onKey} />
 
-<div class="overlay" onclick={() => onClose?.()}>
-  <div class="dialog" onclick={(e) => e.stopPropagation()}>
+<div class="overlay">
+  <button type="button" class="backdrop" aria-label="Close search" onclick={() => onClose?.()}></button>
+  <div class="dialog" role="dialog" aria-modal="true" aria-label="Search documentation">
     <input
       type="search"
       bind:this={inputEl}
@@ -48,11 +47,11 @@
       aria-label="Search documentation"
     />
     <ul>
-      {#each results as item}
+      {#each results as item (item.slug)}
         <li>
-          <button type="button" disabled={!AVAILABLE.has(item.slug)} onclick={() => go(item.slug)}>
+          <button type="button" disabled={!AVAILABLE_PAGES.has(item.slug)} onclick={() => go(item.slug)}>
             <span class="label">{item.label}</span>
-            {#if !AVAILABLE.has(item.slug)}<span class="soon">soon</span>{/if}
+            {#if !AVAILABLE_PAGES.has(item.slug)}<span class="soon">soon</span>{/if}
             <span class="slug">{item.slug}</span>
           </button>
         </li>
@@ -67,11 +66,18 @@
 <style>
   .overlay {
     position: fixed; inset: 0; z-index: 100;
-    background: rgba(0, 0, 0, 0.4);
     display: flex; justify-content: center; align-items: flex-start;
     padding-top: 15vh;
   }
+  .backdrop {
+    position: absolute; inset: 0;
+    border: 0; padding: 0;
+    background: rgba(0, 0, 0, 0.4);
+    cursor: default;
+  }
   .dialog {
+    position: relative;
+    z-index: 1;
     width: min(560px, 90vw); max-height: 60vh; overflow-y: auto;
     background: var(--color-kumo-base);
     border: 1px solid var(--color-kumo-line); border-radius: 12px;

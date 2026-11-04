@@ -26,12 +26,11 @@
   // ID stabil untuk asosiasi label; diteruskan ke Field + input.
   const autoId = uniqueId('field');
   // Bila dibungkus <Field> manual (tanpa label sendiri), pakai ID Field luar.
-  const outerFieldId = getContext("field-id");
   const outerField = getContext("field");
-  const effId = $derived(id ?? outerFieldId ?? autoId);
+  const effId = $derived(id ?? outerField?.id ?? autoId);
 
   // Auto-apply error styling when error prop is truthy
-  const variant = variantProp ?? (error ? 'error' : 'default');
+  const variant = $derived(variantProp ?? (error ? 'error' : 'default'));
 
   // Dev warnings paritas input.tsx: depresiasi variant="error" + accessible name.
   $effect(() => {
@@ -56,14 +55,14 @@
   });
 
   // Extract required from inputProps to pass to Field for label decoration
-  const { required } = inputProps;
+  const required = $derived(inputProps.required);
 
-  const inputClasses = cn(
+  const inputClasses = $derived(cn(
     inputVariants({ size, variant, focusIndicator: true }),
     passwordManagerIgnore && 'keeper-ignore',
     klass,
     className,
-  );
+  ));
 
   const pmAttrs = $derived(passwordManagerIgnore ? {
     "data-1p-ignore": "true",

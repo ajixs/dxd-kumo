@@ -13,9 +13,15 @@
   import TextDoc from './lib/docs/TextDoc.svelte';
   import LayerCardDoc from './lib/docs/LayerCardDoc.svelte';
   import IconDoc from './lib/docs/IconDoc.svelte';
+  import BadgeDoc from './lib/docs/BadgeDoc.svelte';
+  import GridDoc from './lib/docs/GridDoc.svelte';
+  import MeterDoc from './lib/docs/MeterDoc.svelte';
+
+
+
   import { BUILD_VERSION } from './lib/build-version.js';
 
-  const PAGES = { loader: LoaderDoc, tooltip: TooltipDoc, button: ButtonDoc, label: LabelDoc, field: FieldDoc, input: InputDoc, 'input-group': InputGroupDoc, text: TextDoc, 'layer-card': LayerCardDoc, icon: IconDoc };
+  const PAGES = { loader: LoaderDoc, tooltip: TooltipDoc, button: ButtonDoc, label: LabelDoc, field: FieldDoc, input: InputDoc, 'input-group': InputGroupDoc, text: TextDoc, 'layer-card': LayerCardDoc, icon: IconDoc, badge: BadgeDoc, grid: GridDoc, meter: MeterDoc };
 
   let current = $state(
     typeof location !== 'undefined' && location.hash ? location.hash.slice(1) : 'loader'
@@ -59,14 +65,15 @@
     try { location.hash = slug; } catch {}
   }
 
-  const Page = $derived(PAGES[current] ?? StubDoc);
-  const pageProps = $derived(PAGES[current] ? {} : { slug: current });
+  const CurrentPage = $derived(PAGES[current]);
+
+  // {#key current} block below remounts the page on every route change.
 </script>
 
 <div class="shell">
-  <button type="button" class="drawer-btn" class:hidden={drawerOpen} onclick={() => (drawerOpen = true)} aria-label="Open navigation">☰</button>
+  <button type="button" class="drawer-btn" onclick={() => (drawerOpen = true)} aria-label="Open navigation">☰</button>
   <div class="sidebar-wrap" class:open={drawerOpen} class:collapsed={sidebarCollapsed}>
-    <div class="scrim" onclick={() => (drawerOpen = false)}></div>
+    <button type="button" class="scrim" aria-label="Close navigation" onclick={() => (drawerOpen = false)}></button>
     <SidebarNav {current} onNavigate={navigate} onSearch={() => (searchOpen = true)} />
   </div>
   <div class="content">
@@ -83,7 +90,13 @@
       <span class="build-badge" title="major.minor.components.build">{BUILD_VERSION}</span>
     </header>
     <main class="kumo-prose">
-      <Page {...pageProps} />
+      {#key current}
+        {#if CurrentPage}
+          <CurrentPage />
+        {:else}
+          <StubDoc slug={current} />
+        {/if}
+      {/key}
     </main>
   </div>
 </div>
@@ -129,13 +142,12 @@
       border: 1px solid var(--color-kumo-hairline); cursor: pointer;
     }
     .drawer-btn-inline { display: none; }
-    .drawer-btn.hidden { display: none; }
   }
   @media (min-width: 768px) {
     .drawer-btn { display: none; }
     .drawer-btn-inline { display: inline-flex; }
   }
-  .scrim { display: none; }
+  .scrim { display: none; border: 0; padding: 0; }
   .sidebar-wrap {
     width: 240px; flex-shrink: 0; overflow: hidden;
     transition: width 0.25s ease, opacity 0.25s ease, margin 0.25s ease;
@@ -146,10 +158,12 @@
   @media (max-width: 767px) {
     .topbar { padding-left: 52px; }
     .sidebar-wrap { width: auto; overflow: visible; opacity: 1; }
-    .sidebar-wrap.collapsed { width: auto; opacity: 1; }
-    .sidebar-wrap { position: fixed; inset: 0; z-index: 50; pointer-events: none; }
-    .sidebar-wrap :global(.sidenav) { transform: translateX(-100%); transition: transform 0.25s ease; height: 100vh; }
-    .sidebar-wrap.open { pointer-events: auto; }
+    .sidebar-wrap.collapsed { width: 0; opacity: 0; margin: 0; pointer-events: none; }
+    /* Mobile drawer: sidebar-wrap tetap di flow (bukan fixed overlay),
+       hanya .sidenav yang fixed position saat terbuka */
+    .sidebar-wrap:not(.open) { position: relative; inset: auto; z-index: auto; }
+    .sidebar-wrap { position: relative; inset: auto; z-index: auto; pointer-events: auto; }
+    .sidebar-wrap :global(.sidenav) { transform: translateX(-100%); transition: transform 0.25s ease; height: 100vh; width: 280px; position: fixed; top: 0; left: 0; }
     .sidebar-wrap.open :global(.sidenav) { transform: translateX(0); }
     .sidebar-wrap .scrim { display: block; position: fixed; inset: 0; background: rgba(0,0,0,0.4); opacity: 0; pointer-events: none; transition: opacity 0.25s ease; }
     .sidebar-wrap.open .scrim { opacity: 1; pointer-events: auto; }

@@ -1,6 +1,6 @@
 <script>
   import { onMount } from 'svelte';
-  import { NAV_STATIC, NAV_COMPONENTS, NAV_CHARTS, NAV_BLOCKS } from './nav-data.js';
+  import { NAV_STATIC, NAV_COMPONENTS, NAV_CHARTS, NAV_BLOCKS, AVAILABLE_PAGES } from './nav-data.js';
   let { current = 'loader', onNavigate, onSearch } = $props();
 
 
@@ -33,10 +33,8 @@
     }))
   );
 
-  // Slug yang halamannya sudah ada (sisanya disabled sampai di-port).
-  const AVAILABLE = new Set(['loader', 'tooltip', 'button', 'label', 'field', 'input', 'input-group', 'text', 'layer-card', 'icon']);
   function isAvailable(slug) {
-    return AVAILABLE.has(slug);
+    return AVAILABLE_PAGES.has(slug);
   }
 
   function go(slug) {
@@ -69,7 +67,7 @@
 
   <div class="nav-group">
     <ul>
-      {#each NAV_STATIC as item}
+      {#each NAV_STATIC as item (item.slug)}
         <li>
           <button
             type="button"
@@ -88,7 +86,7 @@
 
   <hr class="nav-divider" />
 
-  {#each groupsState as group}
+  {#each groupsState as group (group.key)}
     <div class="nav-group">
       <button
         type="button"
@@ -102,7 +100,7 @@
       </button>
       <div class="nav-collapse-body" class:is-open={group.isOpen}>
         <ul>
-          {#each group.items as item}
+          {#each group.items as item (item.slug)}
             <li>
               <button
                 type="button"
@@ -138,7 +136,6 @@
   .brand { display: flex; align-items: center; gap: 8px; padding: 4px 8px 16px; font-weight: 600; }
   .brand-mark { color: var(--text-color-kumo-brand); font-size: 20px; }
   .nav-group { margin-bottom: 16px; }
-  .nav-title { font-size: var(--text-xs); color: var(--text-color-kumo-subtle); text-transform: uppercase; letter-spacing: 0.04em; padding: 0 8px; margin: 0 0 4px; }
   ul { list-style: none; margin: 0; padding: 0; }
   .nav-link {
     display: block; width: 100%; text-align: left;
@@ -176,7 +173,7 @@
     opacity: 0;
   }
   .nav-collapse-body > ul { overflow: hidden; margin: 0; }
-  .nav-collapse-body.open, .nav-collapse-body.is-open { grid-template-rows: 1fr; opacity: 1; }
+  .nav-collapse-body.is-open { grid-template-rows: 1fr; opacity: 1; }
   /* Indent: parent di 8px, child masuk 20px + garis panduan kiri */
   .nav-collapse { padding-left: 8px; }
   .nav-collapse-body > ul { border-left: 1px solid var(--color-kumo-hairline); margin-left: 14px; padding-left: 6px; }
