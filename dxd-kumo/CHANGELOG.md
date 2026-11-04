@@ -6,6 +6,16 @@
 Semua perubahan user-facing dicatat di sini, ditulis bareng kode di ronde yang sama.
 
 ## [Unreleased]
+
+### Added
+- `[collapsible]` port Collapsible ke Svelte-native (0.1.15.154): komponen disclosure berbasis bits-ui untuk show/hide content dengan animasi. Sub-komponen: Collapsible.Root, Collapsible.Trigger, Collapsible.Panel, Collapsible.DefaultTrigger (tombol dengan caret icon animasi), Collapsible.DefaultPanel (panel dengan left border accent). Dukung controlled (open/onOpenChange) dan uncontrolled (defaultOpen). Pattern accordion via state index.
+- `[code]` port Code + CodeBlock Svelte-native: `Code` menampilkan teks monospace tanpa syntax highlighting (5 lang hint: ts/tsx/jsonc/bash/css), `CodeBlock` membungkusnya dalam container bordered. Keduanya deprecated di upstream — pengganti `CodeHighlighted` belum di-port.
+- `[cloudflare-logo]` port CloudflareLogo + PoweredByCloudflare + `generateCloudflareLogoSvg()`: varian glyph/full, warna color/black/white, wordmark ikut `currentColor` agar menyesuaikan dark mode.
+- `[surface]` port Surface sebagai compatibility wrapper di atas LayerCard: `color` primary/secondary, `render` snippet untuk ganti elemen root (pengganti prop `as` yang deprecated), marker `data-deprecated="surface"` + `data-surface-color`.
+
+### Fixed
+- `[collapsible]` Trigger/Panel sekarang memakai primitive bits-ui, bukan tombol/div polos: `aria-expanded`, `aria-controls`, `data-state`, dan `hidden` benar-benar terpasang, sehingga disclosure-nya terbaca screen reader dan toggle lewat keyboard. `defaultOpen` ditangani dengan state lokal karena bits-ui hanya punya `open` bindable; `disabled` juga mencegah panel terbuka.
+
 ## [layer-card] fungsi auto-detect layered ala Svelte (0.1.9.33)
 - Samakan fungsi dgn asli: layered vs surface auto-detect dari children (ada Primary/Secondary atau tidak).
 - Svelte-idiomatik via use:detectSections + data-kumo-layer-section (tanpa bind:this).

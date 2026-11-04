@@ -9,6 +9,7 @@
   import Snippet from './Snippet.svelte';
 
   let open = $state(false);
+  let active = $state(-1);
 
   const barrelCode = `import { Collapsible } from '@dxd/kumo';`;
   const granularCode = `import Collapsible from '@dxd/kumo/components/collapsible';`;
@@ -99,7 +100,7 @@
     { title: 'Section 2', content: 'Content for section 2.' },
     { title: 'Section 3', content: 'Content for section 3.' },
   ] as item, i}
-    <Collapsible open={open === i} onOpenChange={(o) => open = o ? i : -1}>
+    <Collapsible open={active === i} onOpenChange={(o) => active = o ? i : -1}>
       <CollapsibleDefaultTrigger>{item.title}</CollapsibleDefaultTrigger>
       <CollapsibleDefaultPanel>
         <p>{item.content}</p>

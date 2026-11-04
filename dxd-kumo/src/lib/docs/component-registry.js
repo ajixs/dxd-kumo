@@ -258,6 +258,87 @@ export const COMPONENT_REGISTRY = {
       { name: 'class', type: 'string', default: "''", description: 'Kelas CSS tambahan (juga didukung `className`).' },
     ],
   },
+  Collapsible: {
+    description: 'Disclosure component for showing/hiding content with animated transitions.',
+    props: [
+      { name: 'children', type: 'Snippet', default: '—', description: 'Collapsible content including Trigger and Panel.' },
+      { name: 'class', type: 'string', default: "''", description: 'Additional CSS classes for the root.' },
+      { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables interaction.' },
+      { name: 'open', type: 'boolean', default: 'false', description: 'Controlled open state.' },
+      { name: 'onOpenChange', type: 'function', default: '—', description: 'Callback when open state changes.' },
+      { name: 'defaultOpen', type: 'boolean', default: 'false', description: 'Initial open state when uncontrolled.' },
+    ],
+  },
+  CollapsibleTrigger: {
+    description: 'Button that toggles the collapsible panel visibility.',
+    props: [
+      { name: 'children', type: 'Snippet', default: '—', description: 'Trigger content.' },
+      { name: 'class', type: 'string', default: "''", description: 'Additional CSS classes.' },
+    ],
+  },
+  CollapsibleContent: {
+    description: 'Content panel that shows/hides with animation.',
+    props: [
+      { name: 'children', type: 'Snippet', default: '—', description: 'Panel content.' },
+      { name: 'class', type: 'string', default: "''", description: 'Additional CSS classes.' },
+    ],
+  },
+  CollapsibleDefaultTrigger: {
+    description: 'Pre-styled trigger with text label and animated caret icon.',
+    props: [
+      { name: 'children', type: 'Snippet', default: '—', description: 'Trigger label text.' },
+      { name: 'class', type: 'string', default: "''", description: 'Additional CSS classes.' },
+    ],
+  },
+  CollapsibleDefaultPanel: {
+    description: 'Pre-styled panel with left border accent and standard spacing.',
+    props: [
+      { name: 'children', type: 'Snippet', default: '—', description: 'Panel content.' },
+      { name: 'class', type: 'string', default: "''", description: 'Additional CSS classes.' },
+    ],
+  },
+  Code: {
+    description: 'Simple code display without syntax highlighting. Deprecated — use CodeHighlighted for highlighted code.',
+    props: [
+      { name: 'code', type: 'string', default: '—', description: 'Code string to display.' },
+      { name: 'lang', type: '"ts" | "tsx" | "jsonc" | "bash" | "css"', default: '"ts"', description: 'Language hint for the code content.' },
+      { name: 'class', type: 'string', default: "''", description: 'Additional CSS classes.' },
+      { name: 'style', type: 'CSS properties', default: '—', description: 'Inline styles.' },
+    ],
+  },
+  CodeBlock: {
+    description: 'Code in a bordered container with surface background. Deprecated — use CodeHighlighted for highlighted code.',
+    props: [
+      { name: 'code', type: 'string', default: '—', description: 'Code string to display.' },
+      { name: 'lang', type: '"ts" | "tsx" | "jsonc" | "bash" | "css"', default: '"ts"', description: 'Language hint for the code content.' },
+      { name: 'class', type: 'string', default: "''", description: 'Additional CSS classes.' },
+    ],
+  },
+  CloudflareLogo: {
+    description: 'Cloudflare logo as an inline SVG, in glyph or full wordmark form.',
+    props: [
+      { name: 'variant', type: '"glyph" | "full"', default: '"full"', description: 'Glyph is the cloud mark only; full adds the CLOUDFLARE wordmark.' },
+      { name: 'color', type: '"color" | "black" | "white"', default: '"color"', description: 'Brand colors, solid black, or solid white for dark backgrounds.' },
+      { name: 'class', type: 'string', default: "''", description: 'Additional CSS classes, typically for width. Remaining SVG attributes are forwarded.' },
+    ],
+  },
+  PoweredByCloudflare: {
+    description: '"Powered by Cloudflare" badge linking to cloudflare.com.',
+    props: [
+      { name: 'color', type: '"color" | "black" | "white"', default: '"color"', description: 'Color scheme for the glyph and badge.' },
+      { name: 'href', type: 'string', default: '"https://www.cloudflare.com"', description: 'Link destination. Opens in a new tab with rel="noopener noreferrer".' },
+      { name: 'class', type: 'string', default: "''", description: 'Additional CSS classes.' },
+    ],
+  },
+  Surface: {
+    description: 'Surface container. Deprecated — use LayerCard instead. Compatibility wrapper that keeps the Surface API.',
+    props: [
+      { name: 'color', type: '"primary" | "secondary"', default: '"primary"', description: 'Surface color variant.' },
+      { name: 'render', type: 'Snippet', default: '—', description: 'Custom root element. Replaces the deprecated `as` prop.' },
+      { name: 'children', type: 'Snippet', default: '—', description: 'Surface content.' },
+      { name: 'class', type: 'string', default: "''", description: 'Additional CSS classes.' },
+    ],
+  },
 };
 
 export function getComponentData(name) {
