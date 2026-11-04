@@ -15,7 +15,11 @@
 
   const COMPONENTS = { Button, Loader, Label, Input, Text, Icon, Badge, Meter };
   let { code = '', lang = 'svelte', editable = true, controlled = false, children } = $props();
-  let draft = $state(code);
+  let draft = $state('');
+  $effect(() => {
+    draft = code;
+  });
+  // eslint-svelte-disable-next-line svelte/prefer-writable-derived
   let parsed = $derived(parseSnippetComponents(draft));
   let flatEditable = $derived(
     controlled &&
