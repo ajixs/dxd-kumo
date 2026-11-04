@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { render, screen } from '@testing-library/svelte';
+import { createRawSnippet } from 'svelte';
 import { describe, expect, it, vi } from 'vitest';
 import Meter from '../src/lib/custom/Meter.svelte';
 
@@ -31,6 +32,20 @@ describe('Meter parity and local variants', () => {
     expect(container.querySelector('[style*="width"]')).toHaveClass(expectedClass);
   });
 
+  it('renders an optional icon beside the label', () => {
+    const icon = createRawSnippet(() => ({
+      render: () => '<svg data-testid="meter-icon"></svg>',
+    }));
+    const { container } = render(Meter, {
+      label: 'CPU usage',
+      value: 72,
+      icon,
+    });
+
+    expect(container.querySelector('[data-testid="meter-icon"]')).toBeInTheDocument();
+    expect(container.querySelector('.meter-label-icon')).toBeInTheDocument();
+  });
+
   it('allows indicatorClassName to override variant gradient stops', () => {
     const { container } = render(Meter, {
       label: 'Upload progress',
@@ -50,6 +65,7 @@ describe('Meter parity and local variants', () => {
       'Usage',
       'Basic Meter',
       'Variants',
+      'Iconed Meter',
       'Custom Value Display',
       'Hidden Value',
       'Full Meter',
@@ -58,6 +74,7 @@ describe('Meter parity and local variants', () => {
     ]) {
       expect(source).toContain(`>${heading}<`);
     }
+    expect(source).toContain('icon={meterIcon}');
     expect(source).toContain('variant="success"');
     expect(source).toContain('variant="warning"');
     expect(source).toContain('variant="error"');

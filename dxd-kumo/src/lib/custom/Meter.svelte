@@ -7,6 +7,7 @@
     max = 100,
     variant = 'primary',
     label,
+    icon,
     customValue,
     showValue = true,
     class: klass = '',
@@ -48,7 +49,14 @@
   {...rest}
 >
   <div class="flex items-center justify-between gap-4">
-    <span class="text-xs text-kumo-subtle">{effectiveLabel}</span>
+    <span class="flex items-center gap-1.5 text-xs text-kumo-subtle">
+      {#if icon}
+        <span class="meter-label-icon flex size-3.5 shrink-0 items-center justify-center [&>svg]:size-3.5" aria-hidden="true">
+          {@render icon()}
+        </span>
+      {/if}
+      {effectiveLabel}
+    </span>
     {#if customValue}
       <span class="text-sm font-medium text-kumo-default tabular-nums">{customValue}</span>
     {:else if showValue}

@@ -1,5 +1,6 @@
 <script>
   import Meter from '../custom/Meter.svelte';
+  import Icon from '../custom/Icon.svelte';
   import ComponentExample from './ComponentExample.svelte';
   import PropsTable from './PropsTable.svelte';
   import Snippet from './Snippet.svelte';
@@ -14,11 +15,16 @@
 <Meter label="Error" value={65} variant="error" />
 <Meter label="Info" value={65} variant="info" />
 <Meter label="Neutral" value={65} variant="neutral" />`;
+  const iconedCode = `<Meter label="CPU usage" value={72} variant="info" icon={meterIcon} />`;
   const customValueCode = `<Meter label="API requests" value={75} customValue="750 / 1,000" />`;
   const hiddenValueCode = `<Meter label="Progress" value={40} showValue={false} />`;
   const fullCode = `<Meter label="Quota reached" value={100} />`;
   const lowCode = `<Meter label="Memory usage" value={15} />`;
 </script>
+
+{#snippet meterIcon()}
+  <Icon name="gear" size={14} />
+{/snippet}
 
 <h1>Meter</h1>
 <p>A progress and percentage meter for displaying numeric values within a known range.</p>
@@ -55,6 +61,12 @@
     <Meter label="Info" value={65} variant="info" />
     <Meter label="Neutral" value={65} variant="neutral" />
   </div>
+</ComponentExample>
+
+<h3>Iconed Meter</h3>
+<p>Pass an icon snippet to display contextual information beside the meter label.</p>
+<ComponentExample code={iconedCode}>
+  <div class="meter-demo"><Meter label="CPU usage" value={72} variant="info" icon={meterIcon} /></div>
 </ComponentExample>
 
 <h3>Custom Value Display</h3>

@@ -27,6 +27,7 @@ export const COMPONENT_REGISTRY = {
     props: [
       { name: 'label*', type: 'string', default: 'required', description: 'Accessible label displayed above the track.' },
       { name: 'variant', type: '"primary" | "success" | "warning" | "error" | "info" | "neutral"', default: '"primary"', description: 'Semantic color applied to the indicator.' },
+      { name: 'icon', type: 'Snippet', default: '—', description: 'Optional icon displayed beside the label.' },
       { name: 'value', type: 'number', default: '0', description: 'Current value clamped between min and max.' },
       { name: 'min', type: 'number', default: '0', description: 'Minimum value.' },
       { name: 'max', type: 'number', default: '100', description: 'Maximum value.' },
