@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 const granular = [
+  ['badge', 'Badge'],
   ['button', 'Button'],
   ['field', 'Field'],
   ['grid', 'Grid'],

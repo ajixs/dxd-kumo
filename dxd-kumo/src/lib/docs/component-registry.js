@@ -6,8 +6,7 @@ export const COMPONENT_REGISTRY = {
     props: [
       { name: 'variant', type: '"primary" | "secondary" | "error" | "warning" | "success" | "info" | "red" | "green" | "neutral" | "orange" | "purple" | "teal" | "blue" | "outline" | "beta" | "destructive" | "teal-subtle"', default: '"primary"', description: 'Semantic or color variant.' },
       { name: 'appearance', type: '"filled" | "dot"', default: '"filled"', description: 'Filled badge or outlined status dot.' },
-      { name: 'dotColor', type: '"success" | "warning" | "error" | "neutral"', default: 'derived from variant', description: 'Optional explicit dot color.' },
-      { name: 'icon', type: 'Snippet', default: '—', description: 'Optional icon snippet, omitted for dot appearance.' },
+      { name: 'icon', type: 'Snippet', default: '—', description: 'Optional icon snippet for filled badges; omitted for dot appearance.' },
       { name: 'children', type: 'Snippet', default: '—', description: 'Badge content.' },
       { name: 'className', type: 'string', default: '—', description: 'Additional CSS classes merged via cn().' },
     ],
