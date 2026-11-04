@@ -1,5 +1,5 @@
 <script>
-  import { untrack } from 'svelte';
+  import { tick, untrack } from 'svelte';
   import { Collapsible as BitsCollapsible } from 'bits-ui';
 
   let {
@@ -26,15 +26,19 @@
   let primitiveOpen = $derived(isOpen);
 
   function handleOpenChange(next) {
-    if (open !== undefined) {
-      if (onOpenChange === undefined) {
-        open = next;
-      } else {
-        // bits-ui is bindable-first. Revert its local write immediately for
-        // the upstream controlled form; the parent decides whether to accept
-        // the requested state through its next `open` prop.
+    if (open !== undefined && onOpenChange !== undefined) {
+      // Let an accepting parent update `open` before reconciling bits-ui's
+      // optimistic local state. This avoids the close→open flicker that made
+      // controlled demos feel jerky while still restoring a rejected change.
+      onOpenChange(next);
+      void tick().then(() => {
         primitiveOpen = open;
-      }
+      });
+      return;
+    }
+
+    if (open !== undefined) {
+      open = next;
     } else {
       innerOpen = next;
       // A bound parent may intentionally start at `undefined`; assigning here

@@ -45,7 +45,7 @@
         height="12"
         fill="currentColor"
         aria-hidden="true"
-        class="block size-3 origin-center transition-transform duration-100 ease-out [[data-state=open]_&]:rotate-180"
+        class="block size-3 origin-center transition-transform duration-200 ease-in-out [[data-state=open]_&]:rotate-180"
       >
         <path d="M216.49,104.49l-80,80a12,12,0,0,1-17,0l-80-80a12,12,0,0,1,17-17L128,159l71.51-71.52a12,12,0,0,1,17,17Z" />
       </svg>
