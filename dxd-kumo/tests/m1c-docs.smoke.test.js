@@ -115,8 +115,8 @@ describe("Collapsible doc interactivity", () => {
     const panels = container.querySelectorAll('[data-kumo-part="default-panel"]');
     for (const panel of panels) {
       expect(panel).not.toHaveAttribute("hidden");
-      expect(panel).toHaveClass("duration-200");
-      expect(panel).toHaveClass("ease-in-out");
+      expect(panel?.getAttribute("class")).toContain("duration-[250ms]");
+      expect(panel?.getAttribute("class")).toContain("ease-[ease]");
       if (panel.getAttribute("data-state") === "closed") {
         expect(panel).toHaveAttribute("aria-hidden", "true");
         expect(panel).toHaveAttribute("inert");
@@ -124,7 +124,8 @@ describe("Collapsible doc interactivity", () => {
     }
     const customPanel = container.querySelector('[data-kumo-part="panel"]');
     expect(customPanel).not.toHaveAttribute("hidden");
-    expect(customPanel).toHaveClass("duration-200");
+    expect(customPanel?.getAttribute("class")).toContain("duration-[250ms]");
+    expect(customPanel?.getAttribute("class")).toContain("ease-[ease]");
     if (customPanel.getAttribute("data-state") === "closed") {
       expect(customPanel).toHaveAttribute("aria-hidden", "true");
       expect(customPanel).toHaveAttribute("inert");

@@ -182,7 +182,9 @@
       keepMounted
       class={`${COLLAPSIBLE_PANEL_TRANSITION_CLASS} mt-3 rounded-lg bg-kumo-tint p-4`}
     >
-      <Text>This panel uses custom styling instead of the default border-left accent.</Text>
+      <div class="min-h-0 overflow-hidden">
+        <Text>This panel uses custom styling instead of the default border-left accent.</Text>
+      </div>
     </CollapsiblePanel>
   </Collapsible>
 </ComponentExample>

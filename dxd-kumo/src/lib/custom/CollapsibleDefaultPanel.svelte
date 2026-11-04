@@ -26,7 +26,7 @@
     data-kumo-part="default-panel"
     class={cn(COLLAPSIBLE_PANEL_TRANSITION_CLASS, klass)}
   >
-    <div class="my-2 space-y-4 border-l-2 border-kumo-fill py-1 pr-1 pl-4">
+    <div class="min-h-0 overflow-hidden my-2 space-y-4 border-l-2 border-kumo-fill py-1 pr-1 pl-4">
       {@render children?.()}
     </div>
   </div>
