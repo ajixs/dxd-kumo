@@ -89,6 +89,7 @@ export const AVAILABLE_SLUGS = [
   'label',
   'field',
   'input',
+  'input-area',
   'input-group',
   'text',
   'layer-card',

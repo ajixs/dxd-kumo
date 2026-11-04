@@ -16,7 +16,7 @@
     error,
     passwordManagerIgnore = false,
     id = undefined,
-    value = undefined,
+    value = $bindable(),
     oninput = undefined,
     onValueChange = undefined,
     children,
@@ -77,8 +77,8 @@
 
 {#if effLabel || error || description}
   <Field fieldId={effId} label={effLabel} required={required} labelTooltip={labelTooltip} description={description} error={normalizeFieldError(error)}>
-    <input id={effId} class={inputClasses} aria-describedby={outerField?.describedBy} value={value} oninput={(e) => { oninput?.(e); onValueChange?.(e.target.value); }} {...pmAttrs} {...inputProps} />
+    <input id={effId} class={inputClasses} aria-describedby={outerField?.describedBy ?? (error ? `${effId}-error` : description ? `${effId}-description` : undefined)} value={value} oninput={(e) => { value = e.currentTarget.value; oninput?.(e); onValueChange?.(e.currentTarget.value); }} {...pmAttrs} {...inputProps} />
   </Field>
 {:else}
-  <input id={effId} class={inputClasses} aria-describedby={outerField?.describedBy} value={value} oninput={(e) => { oninput?.(e); onValueChange?.(e.target.value); }} {...pmAttrs} {...inputProps} />
+  <input id={effId} class={inputClasses} aria-describedby={outerField?.describedBy ?? (error ? `${effId}-error` : description ? `${effId}-description` : undefined)} value={value} oninput={(e) => { value = e.currentTarget.value; oninput?.(e); onValueChange?.(e.currentTarget.value); }} {...pmAttrs} {...inputProps} />
 {/if}

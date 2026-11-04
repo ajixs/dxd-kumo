@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { AVAILABLE_SLUGS } from '../src/lib/docs/nav-data.js';
 
 const expected = [
-  'loader', 'tooltip', 'button', 'label', 'field', 'input', 'input-group',
+  'loader', 'tooltip', 'button', 'label', 'field', 'input', 'input-area', 'input-group',
   'text', 'layer-card', 'icon', 'badge', 'grid', 'meter',
 ];
 

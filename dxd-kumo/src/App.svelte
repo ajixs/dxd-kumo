@@ -9,6 +9,7 @@
   import LabelDoc from './lib/docs/LabelDoc.svelte';
   import FieldDoc from './lib/docs/FieldDoc.svelte';
   import InputDoc from './lib/docs/InputDoc.svelte';
+  import InputAreaDoc from './lib/docs/InputAreaDoc.svelte';
   import InputGroupDoc from './lib/docs/InputGroupDoc.svelte';
   import TextDoc from './lib/docs/TextDoc.svelte';
   import LayerCardDoc from './lib/docs/LayerCardDoc.svelte';
@@ -21,7 +22,7 @@
 
   import { BUILD_VERSION } from './lib/build-version.js';
 
-  const PAGES = { loader: LoaderDoc, tooltip: TooltipDoc, button: ButtonDoc, label: LabelDoc, field: FieldDoc, input: InputDoc, 'input-group': InputGroupDoc, text: TextDoc, 'layer-card': LayerCardDoc, icon: IconDoc, badge: BadgeDoc, grid: GridDoc, meter: MeterDoc };
+  const PAGES = { loader: LoaderDoc, tooltip: TooltipDoc, button: ButtonDoc, label: LabelDoc, field: FieldDoc, input: InputDoc, 'input-area': InputAreaDoc, 'input-group': InputGroupDoc, text: TextDoc, 'layer-card': LayerCardDoc, icon: IconDoc, badge: BadgeDoc, grid: GridDoc, meter: MeterDoc };
 
   let current = $state(
     typeof location !== 'undefined' && location.hash ? location.hash.slice(1) : 'loader'

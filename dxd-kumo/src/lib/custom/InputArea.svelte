@@ -19,7 +19,7 @@
     maxRows = undefined,
     rows = undefined,
     id = undefined,
-    value = undefined,
+    value = $bindable(),
     oninput = undefined,
     onValueChange = undefined,
     children,
@@ -31,6 +31,7 @@
   const effId = $derived(id ?? outerField?.id ?? autoId);
 
   $effect(() => {
+    if (!import.meta.env.DEV) return;
     if (variantProp === 'error') {
       console.warn('[Kumo InputArea]: variant="error" is deprecated. Error styling is now automatically applied when the `error` prop is truthy.');
     }
@@ -52,8 +53,10 @@
     node.style.height = 'auto';
     let height = isBorderBox ? node.scrollHeight + borders : node.scrollHeight - padding;
     const fontSize = parsePx(style.fontSize);
-    let lineHeight = parsePx(style.lineHeight);
-    if (!lineHeight && fontSize) lineHeight = fontSize * 1.2;
+    const rawLineHeight = style.lineHeight;
+    const lineHeight = rawLineHeight === 'normal' || rawLineHeight === ''
+      ? fontSize * 1.2
+      : rawLineHeight.endsWith('px') ? parsePx(rawLineHeight) : parsePx(rawLineHeight) * fontSize;
     if (minRows > 0 && lineHeight) {
       const minH = isBorderBox ? minRows * lineHeight + padding + borders : minRows * lineHeight;
       height = Math.max(height, minH);
@@ -69,27 +72,40 @@
   }
 
   // Action: auto-resize + ikuti perubahan container (rewrap).
-  function autoresize(node) {
-    if (!autoResize) return {};
+  function autoresize(node, enabled) {
+    if (!enabled) {
+      node.style.height = '';
+      node.style.overflowY = '';
+      return {};
+    }
     doResize(node);
-    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(() => doResize(node)) : null;
-    ro?.observe(node.parentElement ?? node);
-    return { destroy() { ro?.disconnect(); } };
+    let lastWidth = node.clientWidth;
+    let ro = typeof ResizeObserver !== 'undefined'
+      ? new ResizeObserver(() => {
+          if (node.clientWidth !== lastWidth) {
+            lastWidth = node.clientWidth;
+            doResize(node);
+          }
+        })
+      : null;
+    ro?.observe(node);
+    return {
+      update(nextEnabled) {
+        if (!nextEnabled) { ro?.disconnect(); ro = null; node.style.height = ''; node.style.overflowY = ''; return; }
+        if (!ro) { ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(() => { if (node.clientWidth !== lastWidth) { lastWidth = node.clientWidth; doResize(node); } }) : null; ro?.observe(node); }
+        doResize(node);
+      },
+      destroy() { ro?.disconnect(); node.style.height = ''; node.style.overflowY = ''; }
+    };
   }
 
   function handleInput(e) {
+    const target = e.currentTarget;
     oninput?.(e);
-    onValueChange?.(e.target.value);
-    if (value === undefined) doResize(e.target);
+    value = target.value;
+    onValueChange?.(target.value);
+    if (autoResize) doResize(target);
   }
-
-  // Controlled: ukur ulang tiap value berubah.
-  $effect(() => {
-    if (autoResize && value !== undefined) {
-      const node = typeof document !== 'undefined' ? document.getElementById(effId) : null;
-      if (node) doResize(node);
-    }
-  });
 
   const areaClasses = $derived(cn(
     inputVariants({ size, variant, focusIndicator: true }),
@@ -105,11 +121,11 @@
     <textarea
       id={effId}
       class={areaClasses}
-      aria-describedby={outerField?.describedBy}
+      aria-describedby={outerField?.describedBy ?? (error ? `${effId}-error` : description ? `${effId}-description` : undefined)}
       rows={autoResize ? minRows : rows}
       {value}
       oninput={handleInput}
-      use:autoresize
+      use:autoresize={autoResize}
       {...rest}
     ></textarea>
   </Field>
@@ -117,10 +133,11 @@
   <textarea
     id={effId}
     class={areaClasses}
+    aria-describedby={outerField?.describedBy ?? (error ? `${effId}-error` : description ? `${effId}-description` : undefined)}
     rows={autoResize ? minRows : rows}
     {value}
     oninput={handleInput}
-    use:autoresize
+    use:autoresize={autoResize}
     {...rest}
   ></textarea>
 {/if}

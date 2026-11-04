@@ -26,4 +26,14 @@ describe('documented package exports', () => {
     const module = await import(`@dxd/kumo/components/${slug}`);
     expect(module[name]).toBeDefined();
   });
+
+  it('exports the complete input granular surface', async () => {
+    const input = await import('@dxd/kumo/components/input');
+    expect(input.Input).toBeDefined();
+    expect(input.InputArea).toBeDefined();
+    expect(input.Textarea).toBe(input.InputArea);
+    expect(input.inputVariants).toBeTypeOf('function');
+    expect(input.KUMO_INPUT_VARIANTS).toBeDefined();
+    expect(input.KUMO_INPUT_DEFAULT_VARIANTS).toBeDefined();
+  });
 });
