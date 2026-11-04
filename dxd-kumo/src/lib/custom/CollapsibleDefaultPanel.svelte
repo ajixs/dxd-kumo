@@ -1,6 +1,7 @@
 <script>
   import { Collapsible as BitsCollapsible } from 'bits-ui';
   import { cn } from '../../utils/cn.js';
+  import { mergeProps } from '../../utils/merge-props.js';
 
   let {
     children,
@@ -20,8 +21,7 @@
 
 {#snippet panelChild(iProps)}
   <div
-    {...rest}
-    {...iProps.props}
+    {...mergeProps(rest, iProps.props)}
     data-kumo-component="Collapsible"
     data-kumo-part="default-panel"
     class={cn(PANEL_CLASS, klass)}

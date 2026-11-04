@@ -6,7 +6,7 @@
     children,
     class: klass = '',
     disabled = false,
-    open = undefined,
+    open = $bindable(undefined),
     onOpenChange = undefined,
     defaultOpen = false,
     ...rest
@@ -16,30 +16,32 @@
   // reference API treats `open` as controlled and `defaultOpen` as the initial
   // uncontrolled value. Keep both shapes: mirror the uncontrolled branch into
   // local state so `defaultOpen` behaves like upstream.
+  //
+  // `open` is `$bindable`, so `bind:open={parentState}` composes with the
+  // controlled `open + onOpenChange` usage: the write-through below updates the
+  // parent's bound state on every toggle, and an external parent update still
+  // flows back down through `open`.
   let innerOpen = $state(untrack(() => defaultOpen));
-  const isControlled = $derived(open !== undefined);
+
+  const isOpen = $derived(open !== undefined ? open : innerOpen);
+
+  function handleOpenChange(next) {
+    if (open !== undefined) {
+      open = next;
+    } else {
+      innerOpen = next;
+    }
+    onOpenChange?.(next);
+  }
 </script>
 
-{#if isControlled}
-  <BitsCollapsible.Root
-    {...rest}
-    data-kumo-component="Collapsible"
-    {disabled}
-    {open}
-    {onOpenChange}
-    class={klass}
-  >
-    {@render children?.()}
-  </BitsCollapsible.Root>
-{:else}
-  <BitsCollapsible.Root
-    {...rest}
-    data-kumo-component="Collapsible"
-    {disabled}
-    {onOpenChange}
-    bind:open={innerOpen}
-    class={klass}
-  >
-    {@render children?.()}
-  </BitsCollapsible.Root>
-{/if}
+<BitsCollapsible.Root
+  {...rest}
+  data-kumo-component="Collapsible"
+  {disabled}
+  open={isOpen}
+  onOpenChange={handleOpenChange}
+  class={klass}
+>
+  {@render children?.()}
+</BitsCollapsible.Root>

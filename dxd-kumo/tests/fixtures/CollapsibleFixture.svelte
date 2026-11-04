@@ -13,6 +13,7 @@
     defaultOpen = false,
     disabled = false,
     keepMounted = false,
+    onTriggerClick = undefined,
   } = $props();
 </script>
 
@@ -51,6 +52,30 @@
     <CollapsiblePanel data-state="caller" data-caller="yes" hidden={false}>
       Raw panel content
     </CollapsiblePanel>
+  </Collapsible>
+{:else if mode === 'compose-raw'}
+  <Collapsible {open} {onOpenChange} {defaultOpen} {disabled}>
+    <CollapsibleTrigger onclick={() => onTriggerClick?.('raw')}>Toggle</CollapsibleTrigger>
+    <CollapsiblePanel {keepMounted}>Raw panel content</CollapsiblePanel>
+  </Collapsible>
+{:else if mode === 'compose-default'}
+  <Collapsible {open} {onOpenChange} {defaultOpen} {disabled}>
+    <CollapsibleDefaultTrigger onclick={() => onTriggerClick?.('default')}>
+      Show details
+    </CollapsibleDefaultTrigger>
+    <CollapsibleDefaultPanel {keepMounted}>Panel content</CollapsibleDefaultPanel>
+  </Collapsible>
+{:else if mode === 'compose-render'}
+  <Collapsible {open} {onOpenChange} {defaultOpen} {disabled}>
+    <CollapsibleTrigger
+      onclick={() => onTriggerClick?.('render')}
+      render={composeRenderContent}
+    >
+      {#snippet composeRenderContent(props)}
+        <button data-testid="composed-trigger" {...props}>Custom label</button>
+      {/snippet}
+    </CollapsibleTrigger>
+    <CollapsiblePanel {keepMounted}>Raw panel content</CollapsiblePanel>
   </Collapsible>
 {:else}
   <Collapsible {open} {onOpenChange} {defaultOpen} {disabled}>

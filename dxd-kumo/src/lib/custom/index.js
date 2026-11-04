@@ -33,13 +33,23 @@ export { default as Badge } from './Badge.svelte';
 export { default as Grid } from './Grid.svelte';
 export { default as GridItem } from './GridItem.svelte';
 export { default as Meter } from './Meter.svelte';
-export { default as Collapsible } from './Collapsible.svelte';
-export { default as CollapsibleTrigger } from './CollapsibleTrigger.svelte';
-export { default as CollapsiblePanel } from './CollapsiblePanel.svelte';
+// Compound (namespace) export: `<Collapsible.Root|Trigger|Panel|DefaultTrigger|DefaultPanel>`.
+// The same imports keep the flat named exports below intact.
+import Collapsible from './collapsible-compound.js';
+import CollapsibleTrigger from './CollapsibleTrigger.svelte';
+import CollapsiblePanel from './CollapsiblePanel.svelte';
+import CollapsibleDefaultTrigger from './CollapsibleDefaultTrigger.svelte';
+import CollapsibleDefaultPanel from './CollapsibleDefaultPanel.svelte';
+
+export {
+  Collapsible,
+  CollapsibleTrigger,
+  CollapsiblePanel,
+  CollapsibleDefaultTrigger,
+  CollapsibleDefaultPanel,
+};
 // Backwards-compatible alias for the raw panel part.
 export { default as CollapsibleContent } from './CollapsiblePanel.svelte';
-export { default as CollapsibleDefaultTrigger } from './CollapsibleDefaultTrigger.svelte';
-export { default as CollapsibleDefaultPanel } from './CollapsibleDefaultPanel.svelte';
 export { default as Code } from './Code.svelte';
 export { default as CodeBlock } from './CodeBlock.svelte';
 export { default as CloudflareLogo } from './CloudflareLogo.svelte';

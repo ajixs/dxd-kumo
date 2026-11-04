@@ -1,6 +1,7 @@
 <script>
   import { Collapsible as BitsCollapsible } from 'bits-ui';
   import { cn } from '../../utils/cn.js';
+  import { mergeProps } from '../../utils/merge-props.js';
 
   let {
     children,
@@ -15,20 +16,31 @@
   } = $props();
 
   const triggerClass = $derived(cn('cursor-pointer', klass));
-  // Caller rest props first: primitive ARIA/handlers/data-state always win.
-  const merged = $derived({
-    ...rest,
-    'data-kumo-component': 'Collapsible',
-    'data-kumo-part': 'trigger',
-    class: triggerClass,
-  });
+  // Caller rest props first, Kumo data attrs next: primitive ARIA/handlers/
+  // data-state are merged last so they always win.
+  const merged = $derived(
+    mergeProps(rest, {
+      'data-kumo-component': 'Collapsible',
+      'data-kumo-part': 'trigger',
+    })
+  );
+
+  /**
+   * Caller handlers (rest) and primitive handlers (iProps.props) are composed,
+   * so both run exactly once, while primitive ARIA/data attributes still win.
+   */
+  function resolveProps(iProps) {
+    const props = mergeProps(merged, iProps.props);
+    props.class = cn(triggerClass, iProps.props?.class);
+    return props;
+  }
 </script>
 
 {#snippet triggerChild(iProps)}
   {#if render}
-    {@render render({ ...merged, ...iProps.props, class: cn(triggerClass, iProps.props.class) })}
+    {@render render(resolveProps(iProps))}
   {:else}
-    <button {...merged} {...iProps.props}>
+    <button {...resolveProps(iProps)}>
       {@render children?.()}
     </button>
   {/if}
