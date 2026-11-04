@@ -35,7 +35,9 @@ export { default as GridItem } from './GridItem.svelte';
 export { default as Meter } from './Meter.svelte';
 export { default as Collapsible } from './Collapsible.svelte';
 export { default as CollapsibleTrigger } from './CollapsibleTrigger.svelte';
-export { default as CollapsibleContent } from './CollapsibleContent.svelte';
+export { default as CollapsiblePanel } from './CollapsiblePanel.svelte';
+// Backwards-compatible alias for the raw panel part.
+export { default as CollapsibleContent } from './CollapsiblePanel.svelte';
 export { default as CollapsibleDefaultTrigger } from './CollapsibleDefaultTrigger.svelte';
 export { default as CollapsibleDefaultPanel } from './CollapsibleDefaultPanel.svelte';
 export { default as Code } from './Code.svelte';

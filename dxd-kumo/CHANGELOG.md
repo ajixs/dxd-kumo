@@ -15,6 +15,9 @@ Semua perubahan user-facing dicatat di sini, ditulis bareng kode di ronde yang s
 
 ### Fixed
 - `[collapsible]` Trigger/Panel sekarang memakai primitive bits-ui, bukan tombol/div polos: `aria-expanded`, `aria-controls`, `data-state`, dan `hidden` benar-benar terpasang, sehingga disclosure-nya terbaca screen reader dan toggle lewat keyboard. `defaultOpen` ditangani dengan state lokal karena bits-ui hanya punya `open` bindable; `disabled` juga mencegah panel terbuka.
+- `[collapsible]` Parity nama & prop dengan upstream: part panel kini `CollapsiblePanel` (alias `CollapsibleContent` dipertahankan), prop publik `keepMounted` (alias lokal `forceMount`), dan `CollapsibleTrigger` menerima snippet `render` sebagai pengganti Svelte-native dari prop `render` upstream — snippet menerima props primitive (aria/handler) yang wajib di-spread ke elemen sendiri.
+- `[collapsible]` Urutan spread diperbaiki: atribut caller (`...rest`) tidak lagi bisa menimpa `aria-*`, `data-state`, `type`, atau handler primitive dari bits-ui.
+- `[collapsible]` CollapsibleDoc disamakan dengan struktur web: Hero → Installation → Usage (With Default Styling, Custom Trigger) → Examples (Basic, Multiple Items, Custom Trigger live, Keep Mounted, Form Content, Accordion) → Sub-components → API Reference; section Usage, Multiple Items, Keep Mounted, Form Content, dan Sub-components yang hilang ditambahkan.
 
 ## [layer-card] fungsi auto-detect layered ala Svelte (0.1.9.33)
 - Samakan fungsi dgn asli: layered vs surface auto-detect dari children (ada Primary/Secondary atau tidak).

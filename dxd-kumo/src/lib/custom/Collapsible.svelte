@@ -22,23 +22,23 @@
 
 {#if isControlled}
   <BitsCollapsible.Root
+    {...rest}
     data-kumo-component="Collapsible"
     {disabled}
     {open}
     {onOpenChange}
     class={klass}
-    {...rest}
   >
     {@render children?.()}
   </BitsCollapsible.Root>
 {:else}
   <BitsCollapsible.Root
+    {...rest}
     data-kumo-component="Collapsible"
     {disabled}
     {onOpenChange}
     bind:open={innerOpen}
     class={klass}
-    {...rest}
   >
     {@render children?.()}
   </BitsCollapsible.Root>
