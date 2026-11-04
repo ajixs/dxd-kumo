@@ -16,9 +16,9 @@ Status: **✅ port** = ada di `dxd-kumo/src/lib/custom/` + `*Doc.svelte` + regis
 | 7 | chart | ⬜ belum | M5 | TERBERAT (echarts, 17 file) |
 | 8 | checkbox | ⬜ belum | M2 | dep label |
 | 9 | clipboard-text | ⬜ belum | M4 | dep button+input |
-| 10 | cloudflare-logo | ⬜ belum | M1 | SVG statis |
-| 11 | code | ⬜ belum | M1 | deprecated → alias CodeHighlighted |
-| 12 | collapsible | ⬜ belum | M1 | zero-dep |
+| 10 | cloudflare-logo | ✅ port | M1c | CloudflareLogo + PoweredByCloudflare + generateCloudflareLogoSvg |
+| 11 | code | ✅ port | M1c | Code + CodeBlock; deprecated di upstream, tanpa Shiki |
+| 12 | collapsible | ✅ port | M1c | Root/Trigger/Panel + DefaultTrigger/DefaultPanel |
 | 13 | combobox | ⬜ belum | M2 | compound; dep field |
 | 14 | command-palette | ⬜ belum | M2 | ~865 baris, kompleks |
 | 15 | date-picker | ⬜ belum | M2 | butuh pengganti react-day-picker |
@@ -46,7 +46,7 @@ Status: **✅ port** = ada di `dxd-kumo/src/lib/custom/` + `*Doc.svelte` + regis
 | 37 | sensitive-input | ⬜ belum | M2 | dep field+input+button+loader+label |
 | 38 | sidebar | ⬜ belum | M4 | dep button+loader+tooltip; **HILANG dari dxd nav-data** |
 | 39 | slider | ⬜ belum | M2 | SATU-SATUNYA dibangun manual (Bits Slider) |
-| 40 | surface | ⬜ belum | M1 | dep layer-card; deprecated alias |
+| 40 | surface | ✅ port | M1c | wrapper di atas LayerCard; deprecated alias |
 | 41 | switch | ⬜ belum | M1 | dep field |
 | 42 | table | ⬜ belum | M4 | dep checkbox; separate files, bukan Object.assign |
 | 43 | table-of-contents | ⬜ belum | M1 | scroll spy (TableOfContents.svelte docs-shell ada, komponen library belum) |
@@ -57,17 +57,17 @@ Status: **✅ port** = ada di `dxd-kumo/src/lib/custom/` + `*Doc.svelte` + regis
 | 48 | toolbar | ⬜ belum | M3 | dep input+input-group |
 | 49 | tooltip | ✅ port | M1 | Tooltip.svelte + tooltip-variants (+ .bits.bak) |
 
-**Total: 49 → 12 port (badge, button, field, grid, input, input-group, label, layer-card, loader, meter, text, tooltip) · 37 belum.**
+**Total: 49 → 17 port (badge, button, cloudflare-logo, code, collapsible, field, grid, input, input-group, label, layer-card, loader, meter, surface, text, tooltip, + InputArea di modul input) · 32 belum.**
 
 ## 2. Docs pages (original/packages/kumo-docs-astro/src/pages/components — 46 file)
 
 | Halaman docs | Status | Doc.svelte |
 |---|---|---|
-| badge, button, field, grid, input, input-group, label, layer-card, loader, meter, text, tooltip | ✅ port | Masing-masing memiliki `*Doc.svelte` |
+| badge, button, cloudflare-logo, code-highlighted, collapsible, field, grid, input, input-area, input-group, label, layer-card, loader, meter, surface, text, tooltip | ✅ port | Masing-masing memiliki `*Doc.svelte` |
 | icon (utility docs) | ✅ port | IconDoc.svelte |
 | halaman lainnya | 🟨 stub | StubDoc.svelte (fallback via App.svelte) |
 
-**Route docs aktif: 13** (12 komponen di atas + Icon) · slug lainnya tetap memakai `StubDoc.svelte` sampai di-port.
+**Route docs aktif: 18** (16 komponen di atas — `code` & `code-highlighted` berbagi satu Doc — + Icon + Surface) · slug lainnya tetap memakai `StubDoc.svelte` sampai di-port.
 
 ## 3. Charts (pages/charts — 6 file: index, colors, custom, maps, sankey, timeseries)
 
@@ -108,8 +108,8 @@ installation, contributing, colors, accessibility, figma, cli, skill, registry, 
 
 - **M1a (sekarang):** `text` → `label` → `layer-card` — zero-dep, prasyarat field/input/button demo docs.
 - **M1b:** `field` (dep label) → `input` + `input-area` (8 konsumen) → `input-group`.
-- **M1c:** `badge`, `grid`, `meter`, `collapsible`, `code`(alias), `cloudflare-logo`, `surface` — zero-dep kecil, batch ringan.
-- **M1d:** `link`, `popover`, `tabs`, `table-of-contents`, `radio`, `switch` (dep field).
+- **M1c (selesai):** `badge`, `grid`, `meter` (M1b), lalu `collapsible`, `code`, `cloudflare-logo`, `surface` — zero-dep kecil.
+- **M1d (berikutnya):** `link`, `popover`, `tabs`, `table-of-contents`, `radio`, `switch` (dep field).
 - **M2:** checkbox → select → combobox → autocomplete → tag-input → sensitive-input → date-picker (+alias date-range-picker) → slider (manual) → menubar → command-palette.
 - **M3:** dialog → layer-dialog → banner → toast → pagination → toolbar → breadcrumbs.
 - **M4:** clipboard-text, inline-copy-text, empty, table, sidebar (+ tambahkan `sidebar` ke NAV_COMPONENTS).
