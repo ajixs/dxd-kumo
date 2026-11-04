@@ -2,6 +2,7 @@
   import { Collapsible as BitsCollapsible } from 'bits-ui';
   import { cn } from '../../utils/cn.js';
   import { mergeProps } from 'svelte-toolbelt';
+  import { COLLAPSIBLE_PANEL_TRANSITION_CLASS } from './collapsible-variants.js';
 
   let {
     children,
@@ -14,17 +15,16 @@
   } = $props();
 
   const mounted = $derived(keepMounted || forceMount);
-
-  const PANEL_CLASS =
-    'h-[var(--bits-collapsible-content-height)] overflow-hidden will-change-[height,opacity] transition-[height,opacity] duration-200 ease-in-out data-ending-style:h-0 data-ending-style:opacity-0 data-starting-style:h-0 data-starting-style:opacity-0 [&[hidden]:not([hidden="until-found"])]:hidden';
 </script>
 
 {#snippet panelChild(iProps)}
   <div
     {...mergeProps(rest, iProps.props)}
+    aria-hidden={iProps.open ? undefined : 'true'}
+    inert={iProps.open ? undefined : true}
     data-kumo-component="Collapsible"
     data-kumo-part="default-panel"
-    class={cn(PANEL_CLASS, klass)}
+    class={cn(COLLAPSIBLE_PANEL_TRANSITION_CLASS, klass)}
   >
     <div class="my-2 space-y-4 border-l-2 border-kumo-fill py-1 pr-1 pl-4">
       {@render children?.()}

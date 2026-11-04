@@ -20,6 +20,8 @@
     {...mergeProps(rest, iProps.props, {
       'data-kumo-component': 'Collapsible',
       'data-kumo-part': 'panel',
+      'aria-hidden': iProps.open ? undefined : 'true',
+      inert: iProps.open ? undefined : true,
       class: klass,
     })}
   >

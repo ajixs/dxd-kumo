@@ -138,6 +138,8 @@ describe("Collapsible disclosure behaviour", () => {
     expect(panel).toBeInTheDocument();
     expect(panel).toHaveAttribute("data-state", "closed");
     expect(panel).not.toHaveAttribute("hidden");
+    expect(panel).toHaveAttribute("aria-hidden", "true");
+    expect(panel).toHaveAttribute("inert");
     // Keep-mounted panels collapse through the height variable, not `hidden`.
     expect(panel.className).toContain("--bits-collapsible-content-height");
   });

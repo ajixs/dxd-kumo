@@ -4,6 +4,7 @@
   import CollapsiblePanel from '../custom/CollapsiblePanel.svelte';
   import CollapsibleDefaultTrigger from '../custom/CollapsibleDefaultTrigger.svelte';
   import CollapsibleDefaultPanel from '../custom/CollapsibleDefaultPanel.svelte';
+  import { COLLAPSIBLE_PANEL_TRANSITION_CLASS } from '../custom/collapsible-variants.js';
   import Button from '../custom/Button.svelte';
   import Input from '../custom/Input.svelte';
   import Text from '../custom/Text.svelte';
@@ -113,7 +114,7 @@
 <ComponentExample code={defaultCode} controlled>
   <Collapsible class="w-full" open={heroOpen} onOpenChange={(o) => (heroOpen = o)}>
     <CollapsibleDefaultTrigger>What is Kumo?</CollapsibleDefaultTrigger>
-    <CollapsibleDefaultPanel>
+    <CollapsibleDefaultPanel keepMounted>
       <Text>Kumo is Cloudflare's new design system.</Text>
     </CollapsibleDefaultPanel>
   </Collapsible>
@@ -146,7 +147,7 @@
 <ComponentExample code={basicCode} controlled>
   <Collapsible class="w-full" open={basicOpen} onOpenChange={(o) => (basicOpen = o)}>
     <CollapsibleDefaultTrigger>What is Kumo?</CollapsibleDefaultTrigger>
-    <CollapsibleDefaultPanel>
+    <CollapsibleDefaultPanel keepMounted>
       <Text>Kumo is Cloudflare's new design system.</Text>
     </CollapsibleDefaultPanel>
   </Collapsible>
@@ -158,7 +159,7 @@
     {#each items as item (item.title)}
       <Collapsible class="w-full" open={item.open} onOpenChange={(o) => (item.open = o)}>
         <CollapsibleDefaultTrigger>{item.title}</CollapsibleDefaultTrigger>
-        <CollapsibleDefaultPanel>
+        <CollapsibleDefaultPanel keepMounted>
           <Text>{item.content}</Text>
         </CollapsibleDefaultPanel>
       </Collapsible>
@@ -177,7 +178,10 @@
         </Button>
       {/snippet}
     </CollapsibleTrigger>
-    <CollapsiblePanel class="mt-3 rounded-lg bg-kumo-tint p-4">
+    <CollapsiblePanel
+      keepMounted
+      class={`${COLLAPSIBLE_PANEL_TRANSITION_CLASS} mt-3 rounded-lg bg-kumo-tint p-4`}
+    >
       <Text>This panel uses custom styling instead of the default border-left accent.</Text>
     </CollapsiblePanel>
   </Collapsible>
@@ -209,7 +213,7 @@
 <ComponentExample code={formCode} controlled>
   <Collapsible class="w-full" open={formOpen} onOpenChange={(o) => (formOpen = o)}>
     <CollapsibleDefaultTrigger>Contact settings</CollapsibleDefaultTrigger>
-    <CollapsibleDefaultPanel>
+    <CollapsibleDefaultPanel keepMounted>
       <form class="flex max-w-sm flex-col gap-4" onsubmit={(event) => event.preventDefault()}>
         <Input label="Email" placeholder="user@example.com" type="email" />
         <Input label="Team name" placeholder="Design engineering" />
@@ -226,7 +230,7 @@
     {#each accordionItems as item, i (item.title)}
       <Collapsible class="w-full" open={active === i} onOpenChange={(o) => (active = o ? i : -1)}>
         <CollapsibleDefaultTrigger>{item.title}</CollapsibleDefaultTrigger>
-        <CollapsibleDefaultPanel>
+        <CollapsibleDefaultPanel keepMounted>
           <Text>{item.content}</Text>
         </CollapsibleDefaultPanel>
       </Collapsible>
