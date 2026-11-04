@@ -333,12 +333,6 @@
   </InputGroup>
 </ComponentExample>
 
-<h2>Accessibility</h2>
-<h3>Label Requirement</h3>
-<p>InputGroup requires an accessible name via <code>label</code> prop, <code>aria-label</code>, or <code>aria-labelledby</code> on InputGroup.Input.</p>
-<h3>Group Role</h3>
-<p>InputGroup automatically renders with <code>role="group"</code>, which semantically associates the input with its addons for assistive technologies.</p>
-
 <h2>API Reference</h2>
 <h3><code>InputGroup</code></h3>
 <p>The root container that provides context to all child components. Accepts Field props (<code>label</code>, <code>description</code>, <code>error</code>) and wraps content in a Field when label is provided.</p>
@@ -358,3 +352,23 @@
 <h3>Validation Error Types</h3>
 <p>When using <code>error</code> as an object, the <code>match</code> property corresponds to HTML5 ValidityState values.</p>
 <PropsTable component="InputValidationMatch" />
+
+<h2>Accessibility</h2>
+<h3>Label Requirement</h3>
+<p>Give the group an accessible name with one of:</p>
+<ul>
+  <li><code>label</code> prop on InputGroup (recommended)</li>
+  <li><code>aria-label</code> on InputGroupInput for bare layouts</li>
+  <li><code>aria-labelledby</code> for a custom external label</li>
+</ul>
+<p>When <code>label</code> is set, the visible Field label targets the group input directly, so clicking it focuses the input. Error and description text are linked through matching <code>aria-describedby</code> IDs.</p>
+<h3>Group Role</h3>
+<p>InputGroup renders with <code>role="group"</code>, which associates the input with its addons for assistive technologies.</p>
+<h3>Focus Modes</h3>
+<p>Focus mode is detected from the direct children, matching the reference implementation:</p>
+<ul>
+  <li><code>container</code> — only ghost buttons: the group owns one shared focus ring</li>
+  <li><code>individual</code> — a direct non-ghost button without an addon: each element paints its own border</li>
+  <li><code>hybrid</code> — an addon plus a direct non-ghost button: the input zone keeps a shared border while buttons keep their own</li>
+</ul>
+<p>A standalone container group renders as a native <code>&lt;label&gt;</code> for click-to-focus; with a <code>label</code> prop, or in individual/hybrid mode, it renders as a <code>&lt;div&gt;</code> to avoid nested labels and label <code>:hover</code> propagation.</p>

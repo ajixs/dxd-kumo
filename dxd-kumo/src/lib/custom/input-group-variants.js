@@ -56,3 +56,32 @@ export const COMPACT_BUTTON_SIZE = {
 };
 
 export const INPUT_GROUP_SIZES = ["xs", "sm", "base", "lg"];
+
+export const KUMO_INPUT_GROUP_VARIANTS = {
+  size: {
+    xs: { classes: "h-6 text-xs", description: "Extra small size." },
+    sm: { classes: "h-7 text-xs", description: "Small size." },
+    base: { classes: "h-9 text-base", description: "Default size." },
+    lg: { classes: "h-11 text-base", description: "Large size." },
+  },
+};
+
+export const KUMO_INPUT_GROUP_DEFAULT_VARIANTS = {
+  size: "base",
+};
+
+/** Shared border/radius set for the container zone in hybrid mode. */
+export const INPUT_GROUP_ZONE_CLASSES =
+  "border border-kumo-line rounded-none first:rounded-l-[inherit] last:rounded-r-[inherit] not-first:-ml-px";
+
+/**
+ * Class string for each focus mode on the group root.
+ * `container` clips children and owns one shared focus ring.
+ * `individual` disables the shared ring so every child paints its own border.
+ * `hybrid` keeps a visible group border while child buttons paint their own.
+ */
+export const INPUT_GROUP_MODE_CLASSES = {
+  container: "overflow-hidden focus-within:ring-[1.5px] focus-within:ring-kumo-focus/50",
+  individual: "isolate overflow-visible shadow-none ring-0",
+  hybrid: "isolate overflow-visible shadow-none ring-0 border border-kumo-line",
+};

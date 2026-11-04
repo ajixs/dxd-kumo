@@ -174,43 +174,46 @@ export const COMPONENT_REGISTRY = {
   InputGroup: {
     description: 'Compound input component for building inputs with icons, addons, inline suffixes, and action buttons.',
     props: [
-      { name: 'label', type: 'ReactNode', default: '—', description: 'The label content — can be a string or any React node.' },
-      { name: 'description', type: 'ReactNode', default: '—', description: 'Helper text displayed below the control (hidden when `error` is present).' },
-      { name: 'error', type: 'object', default: '—', description: 'Validation error with a message and a browser `ValidityState` match key.' },
+      { name: 'label', type: 'string | Snippet', default: '—', description: 'Visible Field label. Pass a string or a `label` snippet for rich content.' },
+      { name: 'description', type: 'string | Snippet', default: '—', description: 'Helper text displayed below the control (hidden when `error` is present).' },
+      { name: 'error', type: 'string | { message, match }', default: '—', description: 'Validation error. A string always shows; an object matches browser `ValidityState` keys.' },
       { name: 'required', type: 'boolean', default: '—', description: 'When explicitly `false`, shows gray "(optional)" text after the label.' },
-      { name: 'labelTooltip', type: 'ReactNode', default: '—', description: 'Tooltip content displayed next to the label via an info icon.' },
-      { name: 'children', type: 'ReactNode', default: '—', description: '—' },
-      { name: 'className', type: 'string', default: '—', description: '—' },
-      { name: 'size', type: '"xs" | "sm" | "base" | "lg"', default: '"base"', description: '—' },
-      { name: 'disabled', type: 'boolean', default: '—', description: '—' },
+      { name: 'labelTooltip', type: 'string | Snippet', default: '—', description: 'Tooltip content displayed next to the label via an info icon.' },
+      { name: 'size', type: '"xs" | "sm" | "base" | "lg"', default: '"base"', description: 'Controls height, padding, font size, and child icon size.' },
+      { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables the input and every button in the group.' },
+      { name: 'class', type: 'string', default: "''", description: 'Additional CSS classes for the group root. Remaining attributes are forwarded.' },
+      { name: 'children', type: 'Snippet', default: '—', description: 'InputGroupInput, InputGroupAddon, InputGroupButton, and InputGroupSuffix parts.' },
     ],
   },
   InputGroupInput: {
-    description: 'The text input element. Inherits `size`, `disabled`, and `error` from InputGroup context.',
+    description: 'The text input element. Inherits `size`, `disabled`, `error`, and `aria-describedby` from InputGroup context.',
     props: [
-      { name: '—', type: '—', default: '—', description: 'No component-specific props. Accepts standard HTML attributes.' },
+      { name: 'class', type: 'string', default: "''", description: 'Additional CSS classes. Remaining attributes are forwarded to the native input.' },
     ],
   },
   InputGroupAddon: {
     description: 'Container for icons, text, or compact buttons positioned at the start or end of the input.',
     props: [
       { name: 'align', type: '"start" | "end"', default: '"start"', description: 'Position relative to the input.' },
-      { name: 'className', type: 'string', default: '—', description: 'Additional CSS classes.' },
+      { name: 'class', type: 'string', default: "''", description: 'Additional CSS classes.' },
+      { name: 'children', type: 'Snippet', default: '—', description: 'Icons, text, spinners, or an InputGroupButton.' },
     ],
   },
   InputGroupButton: {
-    description: 'Button for secondary actions like toggle, copy, or help. Renders inside an Addon.',
+    description: 'Button for secondary actions like toggle, copy, or help. Renders inside an Addon in container mode, or standalone in individual/hybrid mode.',
     props: [
-      { name: 'tooltip', type: 'ReactNode', default: '—', description: 'When provided, wraps the button in a Tooltip. Automatically sets aria-label from a string value.' },
+      { name: 'tooltip', type: 'string | Snippet', default: '—', description: 'When provided, wraps the button in a Tooltip. Automatically sets aria-label from a string value.' },
       { name: 'tooltipSide', type: '"top" | "right" | "bottom" | "left"', default: '"bottom"', description: 'Preferred side for the tooltip popup.' },
       { name: 'variant', type: '"primary" | "secondary" | "ghost" | "destructive" | "secondary-destructive" | "outline"', default: '"ghost"', description: 'Button visual style. Defaults to ghost.' },
-      { name: 'size', type: '"xs" | "sm" | "base" | "lg"', default: '"sm"', description: 'Button size.' },
+      { name: 'size', type: '"xs" | "sm" | "base" | "lg"', default: 'derived from group', description: 'One size down inside an Addon; matches the group size in individual mode.' },
+      { name: 'class', type: 'string', default: "''", description: 'Additional CSS classes for the button.' },
     ],
   },
   InputGroupSuffix: {
     description: 'Inline text that flows seamlessly next to the typed value (e.g., `.workers.dev`).',
     props: [
-      { name: 'className', type: 'string', default: '—', description: 'Additional CSS classes.' },
+      { name: 'class', type: 'string', default: "''", description: 'Additional CSS classes.' },
+      { name: 'children', type: 'Snippet', default: '—', description: 'Suffix content.' },
     ],
   },
   Text: {
