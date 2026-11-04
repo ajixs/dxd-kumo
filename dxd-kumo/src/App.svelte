@@ -129,7 +129,7 @@
   }
   .drawer-btn-inline { display: inline-flex; align-items: center; justify-content: center; background: none; border: none; cursor: pointer; color: var(--text-color-kumo-default); padding: 6px; border-radius: 6px; }
   .drawer-btn-inline:hover { background: var(--color-kumo-fill); }
-  main { padding: 24px; max-width: 960px; margin: 0 auto; position: relative; z-index: 1; }
+  main { padding: 24px; max-width: 960px; margin: 0 auto; }
   .drawer-btn {
     display: none;
   }

@@ -51,13 +51,13 @@
 
 <style>
   .component-example {
-    overflow: hidden;
+    overflow: visible;
     border-radius: 0.5rem;
     margin: 1rem 0;
     max-width: 100%;
   }
   .component-example-code {
-    overflow: hidden;
+    overflow: visible;
     max-width: 100%;
   }
   .component-preview {
