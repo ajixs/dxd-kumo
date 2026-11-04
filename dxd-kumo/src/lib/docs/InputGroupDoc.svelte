@@ -333,6 +333,9 @@
   </InputGroup>
 </ComponentExample>
 
+<h3>Svelte implementation note</h3>
+<p>The reference implementation uses React child-list introspection to move hybrid children into a separate container zone. Svelte snippets are opaque until rendered, so this port uses the supported Svelte approach: it observes rendered direct children with an attached <code>MutationObserver</code>, publishes the detected mode through context, and applies the equivalent border, radius, overlap, and focus classes to each part. The resulting DOM is intentionally not identical to the React implementation, but the interaction and visual behavior are preserved.</p>
+
 <h2>API Reference</h2>
 <h3><code>InputGroup</code></h3>
 <p>The root container that provides context to all child components. Accepts Field props (<code>label</code>, <code>description</code>, <code>error</code>) and wraps content in a Field when label is provided.</p>
