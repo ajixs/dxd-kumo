@@ -16,7 +16,6 @@
     controlFirst = false,
     hideLabel = false,
     class: klass = '',
-    className = '',
   } = $props();
 
   // ID stabil: dari prop (Input) atau buat sendiri.
@@ -32,22 +31,52 @@
     !rendersNothing(label) || showOptional || !rendersNothing(labelTooltip)
   );
   const normError = $derived(normalizeFieldError(error));
-  // match: true/string tampil; false sembunyi (paritas FieldBase.Error match).
-  const showError = $derived(normError && normError.match !== false);
   const errId = $derived(`${id}-error`);
-  const descId = $derived(`${id}-desc`);
-  const describedBy = $derived(showError ? errId : description ? descId : undefined);
+  const descId = $derived(`${id}-description`);
+  let root = $state();
+  let validityMatches = $state(false);
+
+  function updateValidityMatch() {
+    const match = normError?.match;
+    if (typeof match === 'boolean') {
+      validityMatches = match;
+      return;
+    }
+
+    const control = root?.querySelector('input, select, textarea');
+    validityMatches = Boolean(control?.validity?.[match]);
+  }
+
+  $effect(() => {
+    updateValidityMatch();
+  });
+
+  const showError = $derived(Boolean(normError && validityMatches));
+  const hasError = $derived(Boolean(normError));
+  const hasDescription = $derived(!rendersNothing(description));
+  const describedBy = $derived(
+    showError ? errId : !hasError && hasDescription ? descId : undefined
+  );
 
   const fieldContext = {
     get id() { return id; },
+    get descriptionId() { return descId; },
+    get errorId() { return errId; },
     get describedBy() { return describedBy; },
     focusControl,
   };
   setContext("field", fieldContext);
 </script>
 
-{#if showError || hasLabelContent}
-  <div class={cn(fieldVariants({ controlFirst }), klass, className)}>
+{#if hasError || hasDescription || hasLabelContent}
+  <div
+    bind:this={root}
+    data-kumo-component="Field"
+    class={cn(fieldVariants({ controlFirst }), klass)}
+    oninput={updateValidityMatch}
+    onchange={updateValidityMatch}
+    oninvalidcapture={updateValidityMatch}
+  >
     {#if hasLabelContent && !hideLabel}
       <Label htmlFor={id} showOptional={showOptional} tooltip={labelTooltip}>
         {#if typeof label === 'function'}
@@ -60,12 +89,20 @@
     {@render children?.()}
     {#if showError}
       <p id={errId} class="text-sm leading-snug text-kumo-danger col-span-full select-none" role="alert">
-        {normError.message}
+        {#if typeof normError.message === 'function'}
+          {@render normError.message()}
+        {:else}
+          {normError.message}
+        {/if}
       </p>
     {/if}
-    {#if !showError && description}
+    {#if !hasError && hasDescription}
       <p id={descId} class="text-sm leading-snug text-kumo-subtle col-span-full">
-        {description}
+        {#if typeof description === 'function'}
+          {@render description()}
+        {:else}
+          {description}
+        {/if}
       </p>
     {/if}
   </div>

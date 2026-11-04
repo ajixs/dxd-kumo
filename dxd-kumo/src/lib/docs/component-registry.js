@@ -113,15 +113,16 @@ export const COMPONENT_REGISTRY = {
   Field: {
     description: 'Form field wrapper with label, description, and error display around any control.',
     props: [
-      { name: 'children', type: 'ReactNode', default: '—', description: 'The form control element(s) to wrap (Input, Select, Checkbox, etc.).' },
-      { name: 'label', type: 'ReactNode', default: '—', description: 'The label content — can be a string or any React node.' },
+      { name: 'children', type: 'Snippet', default: '—', description: 'The form control element(s) to wrap (Input, Select, Checkbox, etc.).' },
+      { name: 'label', type: 'string | Snippet', default: '—', description: 'The label content.' },
       { name: 'required', type: 'boolean', default: '—', description: 'When `true`, no indicator. When explicitly `false`, shows gray "(optional)".' },
-      { name: 'labelTooltip', type: 'ReactNode', default: '—', description: 'Tooltip content displayed next to the label via an info icon.' },
-      { name: 'error', type: '{ message: ReactNode; match: string }', default: '—', description: 'Validation error with a message and a browser ValidityState match key.' },
-      { name: 'description', type: 'ReactNode', default: '—', description: 'Helper text displayed below the control (hidden when error is present).' },
+      { name: 'labelTooltip', type: 'string | Snippet', default: '—', description: 'Tooltip content displayed next to the label via an info icon.' },
+      { name: 'error', type: 'string | { message: string | Snippet; match: boolean | keyof ValidityState }', default: '—', description: 'String convenience or structured validation error matched against the wrapped control.' },
+      { name: 'description', type: 'string | Snippet', default: '—', description: 'Helper text displayed below the control when no error object is present.' },
       { name: 'controlFirst', type: 'boolean', default: 'false', description: 'When `true`, places the control before the label (for checkbox/switch layouts).' },
       { name: 'hideLabel', type: 'boolean', default: 'false', description: 'When `true`, renders layout/description/error but skips the label element.' },
-      { name: 'className', type: 'string', default: '—', description: 'Additional CSS classes merged via `cn()`.' },
+      { name: 'fieldId', type: 'string', default: 'generated', description: 'ID shared by the label and a context-aware child control.' },
+      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes merged via `cn()`.' },
     ],
   },
   Input: {
