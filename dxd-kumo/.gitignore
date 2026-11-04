@@ -1,2 +1,2 @@
-.build-number
-src/lib/build-version.js
+# Build counter & generated version are tracked in git on purpose:
+# the version badge must reflect the same sequence on every machine/clone.

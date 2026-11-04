@@ -13,6 +13,7 @@
   },
   "packageManager": "npm@11.6.2",
   "scripts": {
+    "predev": "node scripts/bump-build.js",
     "prebuild": "node scripts/bump-build.js",
     "dev": "vite --host 0.0.0.0 --port 5173 --strictPort",
     "build": "vite build",
