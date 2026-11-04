@@ -97,6 +97,10 @@ export const AVAILABLE_SLUGS = [
   'badge',
   'grid',
   'meter',
+  'collapsible',
+  'code-highlighted',
+  'cloudflare-logo',
+  'surface',
 ];
 
 export const AVAILABLE_PAGES = new Set(AVAILABLE_SLUGS);
