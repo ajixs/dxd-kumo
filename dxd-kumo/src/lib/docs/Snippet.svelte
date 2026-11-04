@@ -118,6 +118,7 @@
   .snippet-block {
     position: relative;
     margin: 1rem 0;
+    max-width: 100%;
   }
   .snippet-block :global(pre.shiki),
   .snippet-pre {
