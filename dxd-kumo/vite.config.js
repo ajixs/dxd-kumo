@@ -4,7 +4,9 @@ import tailwindcss from '@tailwindcss/vite';
 import path from 'path';
 
 export default defineConfig({
-  plugins: [svelte(), tailwindcss()],
+  plugins: [svelte({
+    configFile: false,
+  }), tailwindcss()],
   resolve: {
     alias: {
       '@dxd/kumo': path.resolve('./src/lib/custom'),
