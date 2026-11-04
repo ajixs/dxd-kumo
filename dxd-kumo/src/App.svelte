@@ -163,9 +163,9 @@
        hanya .sidenav yang fixed position saat terbuka */
     .sidebar-wrap:not(.open) { position: relative; inset: auto; z-index: auto; }
     .sidebar-wrap { position: relative; inset: auto; z-index: auto; pointer-events: auto; }
-    .sidebar-wrap :global(.sidenav) { transform: translateX(-100%); transition: transform 0.25s ease; height: 100vh; width: 280px; position: fixed; top: 0; left: 0; }
+    .sidebar-wrap :global(.sidenav) { transform: translateX(-100%); transition: transform 0.25s ease; height: 100vh; width: 280px; position: fixed; top: 0; left: 0; z-index: 80; }
     .sidebar-wrap.open :global(.sidenav) { transform: translateX(0); }
-    .sidebar-wrap .scrim { display: block; position: fixed; inset: 0; background: rgba(0,0,0,0.4); opacity: 0; pointer-events: none; transition: opacity 0.25s ease; }
+    .sidebar-wrap .scrim { display: block; position: fixed; inset: 0; z-index: 70; background: rgba(0,0,0,0.4); opacity: 0; pointer-events: none; transition: opacity 0.25s ease; }
     .sidebar-wrap.open .scrim { opacity: 1; pointer-events: auto; }
   }
 </style>
