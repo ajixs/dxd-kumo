@@ -69,6 +69,14 @@ h2 { font-size: var(--text-lg); font-weight: 600; margin-top: 24px; }
   cursor: pointer;
 }
 
+/* Popup outline offset (port kumo-binding.css:347) — dark mode offset inward
+   supaya outline selaras dengan geometri path arrow (inner vs outer stroke).
+   Dipakai: Popover, Tooltip. */
+[data-mode='dark'] .kumo-tooltip-popup,
+[data-mode='dark'] .kumo-popover-popup {
+  outline-offset: -1px;
+}
+
 /* Refresh animation for RefreshButton (port kumo.css) */
 @keyframes refresh {
   from {

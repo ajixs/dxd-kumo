@@ -22,7 +22,7 @@
   // Popup + Arrow into a single component. New code composes the parts, but
   // `side`/`align`/`sideOffset`/`alignOffset`/`strategy` remain here.
   const classes = $derived(
-    cn(popoverVariants({ side, align, sideOffset, alignOffset }), 'min-w-48', klass),
+    cn(popoverVariants({ side, align, sideOffset, alignOffset }), klass),
   );
 </script>
 

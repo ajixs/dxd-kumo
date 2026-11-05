@@ -52,6 +52,22 @@ describe('popover contract (upstream parity)', () => {
     }
   });
 
+  it('popup classes are 1:1 with the upstream popupBaseClassName', () => {
+    const c = popoverVariants();
+    expect(c).toContain('flex flex-col rounded-lg bg-kumo-base px-4 py-3 text-sm text-kumo-default');
+    expect(c).toContain('shadow-md outline outline-kumo-line kumo-popover-popup');
+    expect(c).toContain('origin-[var(--bits-floating-transform-origin)]');
+    expect(c).toContain('transition-[transform,scale,opacity] duration-150');
+    expect(c).toContain('data-starting-style:scale-90 data-starting-style:opacity-0');
+    expect(c).toContain('data-ending-style:scale-90 data-ending-style:opacity-0');
+    expect(c).toContain('data-instant:duration-0');
+    // jangan tambah kelas yang tidak ada di upstream
+    expect(c).not.toContain('min-w-');
+    expect(c).not.toContain('shadow-lg');
+    expect(c).not.toContain('ring');
+    expect(c).not.toContain('outline-hidden');
+  });
+
   it('unknown side does not throw', () => {
     expect(() => popoverVariants({ side: 'nope' })).not.toThrow();
   });
@@ -132,6 +148,34 @@ describe('popover rendering', () => {
     expect(description.tagName).toBe('P');
     const close = document.querySelector('[data-testid="popover-close"]');
     expect(close.tagName).toBe('BUTTON');
+  });
+
+  it('renders the 1:1 arrow span with rotation classes and the 3-path SVG', async () => {
+    const { container } = render(PopoverCompoundFixture);
+    await settle();
+    const trigger = container.querySelector('[data-testid="popover-trigger"]');
+    await fireEvent.click(trigger);
+    await settle();
+
+    const arrow = document.querySelector('[data-kumo-part="arrow"]');
+    expect(arrow).not.toBeNull();
+    expect(arrow.className).toContain('flex');
+    expect(arrow.className).toContain('data-[side=bottom]:-top-2');
+    expect(arrow.className).toContain('data-[side=left]:right-[-13px]');
+    expect(arrow.className).toContain('data-[side=right]:left-[-13px]');
+    expect(arrow.className).toContain('data-[side=top]:rotate-180');
+    // tidak ada margin negatif ekstra di luar upstream
+    expect(arrow.className).not.toContain('-mt-');
+    expect(arrow.className).not.toContain('-mb-');
+
+    const svg = arrow.querySelector('svg');
+    expect(svg).not.toBeNull();
+    expect(svg.querySelectorAll('path').length).toBe(3);
+    expect(svg.querySelector('.fill-kumo-base')).not.toBeNull();
+    expect(svg.querySelector('.fill-kumo-arrow-edge')).not.toBeNull();
+    expect(svg.querySelector('.fill-kumo-arrow-stroke')).not.toBeNull();
+    // arrow harus anak langsung dari popup
+    expect(arrow.parentElement).toBe(document.querySelector('[data-testid="popover-content"]'));
   });
 
   it('caller classes are applied on the popup surface', async () => {
