@@ -37,7 +37,7 @@ describe('documentation availability', () => {
   });
 
   it('covers the M1c components', () => {
-    for (const slug of ['collapsible', 'code-highlighted', 'cloudflare-logo', 'surface']) {
+    for (const slug of ['collapsible', 'code-highlighted', 'cloudflare-logo', 'link', 'surface']) {
       expect(AVAILABLE_SLUGS).toContain(slug);
     }
   });

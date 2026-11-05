@@ -102,6 +102,7 @@ export const AVAILABLE_SLUGS = [
   'dropdown',
   'code-highlighted',
   'cloudflare-logo',
+  'link',
   'surface',
 ];
 
