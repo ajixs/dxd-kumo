@@ -142,7 +142,7 @@ describe('popover rendering', () => {
 
     const title = document.querySelector('[data-testid="popover-title"]');
     expect(title).toBeInTheDocument();
-    expect(title.tagName).toBe('H2');
+    expect(title.tagName).toBe('H3');
     const description = document.querySelector('[data-testid="popover-description"]');
     expect(description).toBeInTheDocument();
     expect(description.tagName).toBe('P');

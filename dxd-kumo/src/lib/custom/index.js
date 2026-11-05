@@ -72,3 +72,6 @@ export { dropdownVariants, KUMO_DROPDOWN_VARIANTS, KUMO_DROPDOWN_DEFAULT_VARIANT
 import Popover from './popover-compound.js';
 export { Popover };
 export { popoverVariants, KUMO_POPOVER_VARIANTS, KUMO_POPOVER_DEFAULT_VARIANTS } from './popover-variants.js';
+import Tabs from './tabs-compound.js';
+export { Tabs };
+export { tabsVariants, KUMO_TABS_VARIANTS, KUMO_TABS_DEFAULT_VARIANTS } from './tabs-variants.js';

@@ -17,6 +17,7 @@ const granular = [
   ['loader', 'Loader'],
   ['meter', 'Meter'],
   ['surface', 'Surface'],
+  ['tabs', 'Tabs'],
   ['text', 'Text'],
   ['tooltip', 'Tooltip'],
 ];
