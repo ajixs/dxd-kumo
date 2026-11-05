@@ -15,6 +15,7 @@
     className = undefined,
     variant = 'segmented',
     size = 'base',
+    listNode = $bindable(null),
     ...rest
   } = $props();
 
@@ -24,8 +25,6 @@
   let activeTabLeft = $state('0px');
   let activeTabTop = $state('0px');
   let activeTabHeight = $state('0px');
-
-  let listNode = $state(null);
 
   function measure() {
     const list = listNode;
@@ -56,7 +55,6 @@
 </script>
 
 <div
-  bind:this={listNode}
   data-kumo-component="Tabs"
   data-kumo-part="indicator"
   style="--active-tab-width:{activeTabWidth}; --active-tab-left:{activeTabLeft}; --active-tab-top:{activeTabTop}; --active-tab-height:{activeTabHeight};"

@@ -170,7 +170,16 @@
 <h2>Usage</h2>
 <Snippet code={usageCode} lang="svelte" />
 <ComponentExample code={usageCode} controlled={false}>
-  <Tabs {tabs3} selectedValue="tab1" />
+  <div class="flex flex-col items-start gap-6">
+    <div>
+      <p class="mb-2 text-sm text-kumo-subtle">Segmented (default)</p>
+      <Tabs tabs={tabs3} selectedValue="tab1" />
+    </div>
+    <div>
+      <p class="mb-2 text-sm text-kumo-subtle">Underline</p>
+      <Tabs variant="underline" tabs={tabs3} selectedValue="tab1" />
+    </div>
+  </div>
 </ComponentExample>
 
 <h2>Examples</h2>
@@ -180,7 +189,7 @@
 <h4>Segmented (Default)</h4>
 <p>A pill-shaped indicator slides between tabs on a subtle background.</p>
 <ComponentExample code={segmentedCode} controlled={false}>
-  <Tabs {tabs3} selectedValue="tab1" />
+  <Tabs tabs={tabs3} selectedValue="tab1" />
 </ComponentExample>
 
 <h4>Underline</h4>
@@ -189,7 +198,7 @@
   text for emphasis.
 </p>
 <ComponentExample code={underlineCode} controlled={false}>
-  <Tabs variant="underline" {tabs3} selectedValue="tab1" />
+  <Tabs variant="underline" tabs={tabs3} selectedValue="tab1" />
 </ComponentExample>
 
 <h3>Small Size</h3>
@@ -202,11 +211,11 @@
   <div class="flex flex-col items-start gap-6">
     <div>
       <p class="mb-2 text-sm text-kumo-subtle">Segmented sm</p>
-      <Tabs variant="segmented" size="sm" {tabs3} selectedValue="tab1" />
+      <Tabs variant="segmented" size="sm" tabs={tabs3} selectedValue="tab1" />
     </div>
     <div>
       <p class="mb-2 text-sm text-kumo-subtle">Underline sm</p>
-      <Tabs variant="underline" size="sm" {tabs3} selectedValue="tab1" />
+      <Tabs variant="underline" size="sm" tabs={tabs3} selectedValue="tab1" />
     </div>
   </div>
 </ComponentExample>
@@ -215,7 +224,7 @@
 <p>Use the <code>value</code> and <code>onValueChange</code> props for controlled state.</p>
 <ComponentExample code={controlledCode} controlled={false}>
   <div class="space-y-4">
-    <Tabs {tabs3} bind:value={activeTab} />
+    <Tabs tabs={tabs3} bind:value={activeTab} />
     <p class="text-sm text-kumo-subtle">
       Active tab: <code class="text-sm">{activeTab}</code>
     </p>

@@ -68,7 +68,7 @@ export function tabsVariants({
     .join(' ');
 
   const tab = [
-    'relative z-2 flex items-center rounded bg-transparent whitespace-nowrap focus:ring-kumo-focus/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-kumo-brand',
+    'relative z-2 flex items-center rounded bg-transparent whitespace-nowrap focus:ring-kumo-focus/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-kumo-brand forced-colors:focus-visible:-outline-offset-2',
     isSm ? 'text-xs' : 'text-base',
     isSegmented &&
       'my-0.5 text-kumo-subtle hover:text-kumo-default focus-visible:ring-inset aria-selected:text-kumo-default',

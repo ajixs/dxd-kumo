@@ -183,8 +183,12 @@ describe('tabs contract (upstream parity)', () => {
       expect(headings, `missing heading: ${h}`).toContain(h);
     }
     // live widgets: segmented + underline + sm x2 + controlled + many + overflow + dynamic
-    const liveTabs = container.querySelectorAll('[data-kumo-part="list"]');
-    expect(liveTabs.length).toBeGreaterThanOrEqual(8);
+    const liveTabs = Array.from(container.querySelectorAll('[data-kumo-part="list"]'));
+    expect(liveTabs).toHaveLength(10);
+    // Every live preview must actually receive `tabs`; an empty list still
+    // renders the wrapper and indicator, so count rendered tab triggers too.
+    expect(liveTabs.every((list) => list.querySelectorAll('[role="tab"]').length > 0)).toBe(true);
+    expect(container.querySelectorAll('[role="tab"]')).toHaveLength(47);
   });
 
   it('registry exposes upstream props in Svelte terms', () => {
