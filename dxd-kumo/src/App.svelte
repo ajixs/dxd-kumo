@@ -21,13 +21,15 @@
 import CodeDoc from './lib/docs/CodeDoc.svelte';
 import CloudflareLogoDoc from './lib/docs/CloudflareLogoDoc.svelte';
 import SurfaceDoc from './lib/docs/SurfaceDoc.svelte';
+import LinkDoc from './lib/docs/LinkDoc.svelte';
 import ButtonGroupDoc from './lib/docs/ButtonGroupDoc.svelte';
 import DropdownDoc from './lib/docs/DropdownDoc.svelte';
+import CodeHighlightedDoc from './lib/docs/CodeHighlightedDoc.svelte';
 
 
   import { BUILD_VERSION } from './lib/build-version.js';
 
-  const PAGES = { loader: LoaderDoc, tooltip: TooltipDoc, button: ButtonDoc, label: LabelDoc, field: FieldDoc, input: InputDoc, 'input-area': InputAreaDoc, 'input-group': InputGroupDoc, text: TextDoc, 'layer-card': LayerCardDoc, icon: IconDoc, badge: BadgeDoc, grid: GridDoc, meter: MeterDoc, collapsible: CollapsibleDoc, code: CodeDoc, 'code-highlighted': CodeDoc, 'cloudflare-logo': CloudflareLogoDoc, surface: SurfaceDoc, 'button-group': ButtonGroupDoc, dropdown: DropdownDoc };
+  const PAGES = { loader: LoaderDoc, tooltip: TooltipDoc, button: ButtonDoc, label: LabelDoc, field: FieldDoc, input: InputDoc, 'input-area': InputAreaDoc, 'input-group': InputGroupDoc, text: TextDoc, 'layer-card': LayerCardDoc, icon: IconDoc, badge: BadgeDoc, grid: GridDoc, meter: MeterDoc, collapsible: CollapsibleDoc, code: CodeDoc, 'code-highlighted': CodeHighlightedDoc, 'cloudflare-logo': CloudflareLogoDoc, surface: SurfaceDoc, link: LinkDoc, 'button-group': ButtonGroupDoc, dropdown: DropdownDoc };
 
   let current = $state(
     typeof location !== 'undefined' && location.hash ? location.hash.slice(1) : 'loader'

@@ -13,6 +13,7 @@ const granular = [
   ['input', 'Input'],
   ['input-group', 'InputGroup'],
   ['label', 'Label'],
+  ['link', 'Link'],
   ['loader', 'Loader'],
   ['meter', 'Meter'],
   ['surface', 'Surface'],
@@ -32,6 +33,12 @@ describe('documented package exports', () => {
     expect(module[name]).toBeDefined();
   });
 
+  it('resolves the highlighted code granular export', async () => {
+    const module = await import('@dxd/kumo/components/code');
+    expect(module.Code).toBeDefined();
+    expect(module.Code.Block).toBeDefined();
+    expect(module.CodeHighlighted).toBeDefined();
+  });
   it('exports the complete input granular surface', async () => {
     const input = await import('@dxd/kumo/components/input');
     expect(input.Input).toBeDefined();

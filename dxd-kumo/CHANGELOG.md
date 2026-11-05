@@ -8,6 +8,7 @@ Semua perubahan user-facing dicatat di sini, ditulis bareng kode di ronde yang s
 ## [Unreleased]
 
 ### Added
+- `[link]` port Link + `Link.ExternalIcon` + `LinkProvider` ke Svelte 5: varian `inline` (link color + underline, default), `current` (mewarisi warna parent), `plain` (link color tanpa underline) dengan kelas upstream apa adanya; `render` snippet untuk komposisi router (bypass provider), prop `to` deprecated tetap resolve + warning dev, provider berbasis context yang memetakan `href` ke komponen routing aplikasi, granular `@dxd/kumo/components/link`, docs `/link`, registry, nav slug, 20 test.
 - `[button-group]` port ButtonGroup ke Svelte: layout wrapper `role="group"` untuk tombol-adjacent
   (split button); trigger render kustom via `DropdownMenu.Root` + `DropdownMenu.Trigger` + `DropdownMenu.Content`; registry, nav slug, ekspor barrel + granular.
 - `[dropdown]` port DropdownMenu compound lengkap ke Svelte 5 berbasis Bits UI: Trigger/Content/Item/LinkItem/CheckboxItem/Sub/Separator/Group/Label/RadioGroup, variant danger, inset+icon, disabled/checked/radio state, nested menu, link compatibility, long-list scrolling, docs 8 examples, registry, route, dan root+granular exports.

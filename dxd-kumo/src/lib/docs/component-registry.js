@@ -235,6 +235,24 @@ export const COMPONENT_REGISTRY = {
       { name: 'children', type: 'Snippet', default: '—', description: 'Text content.' },
     ],
   },
+  Link: {
+    description: 'Styled anchor for inline text links: inline, current (inherits color), and plain variants, with Link.ExternalIcon and LinkProvider routing hooks.',
+    props: [
+      { name: 'variant', type: '"inline" | "current" | "plain"', default: '"inline"', description: 'Visual style: inline (link color + underline), current (inherits parent color + underline), plain (link color, no underline).' },
+      { name: 'href', type: 'string', default: '—', description: 'Link destination. Use this for internal and external URLs alike.' },
+      { name: 'render', type: 'Snippet<[props]>', default: '—', description: 'Snippet receiving the merged anchor props; bypasses LinkProvider for full control over the rendered element.' },
+      { name: 'to', type: 'string', default: '—', description: 'Deprecated. Use href. Still resolves as a fallback and logs a dev warning.' },
+      { name: 'class', type: 'string', default: "''", description: 'Additional CSS classes merged after the variant classes.' },
+      { name: 'children', type: 'Snippet', default: '—', description: 'Link content.' },
+    ],
+  },
+  LinkExternalIcon: {
+    description: 'Arrow-out-of-box SVG marking links that open outside the current site. aria-hidden and sized 1em to sit inline with text.',
+    props: [
+      { name: 'class', type: 'string', default: "''", description: 'Additional CSS classes (link-external-icon is always applied).' },
+      { name: '...props', type: 'SVGProps<SVGSVGElement>', default: '—', description: 'Any other native SVG attribute (width, height, stroke-width, …).' },
+    ],
+  },
   LayerCard: {
     description: 'Card container for both simple surfaces and layered layouts.',
     props: [
@@ -443,6 +461,15 @@ export const COMPONENT_REGISTRY = {
     { name: 'inset', type: 'boolean', default: 'false', description: 'Force icon-aligned indentation.' },
     { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables selection.' },
     { name: 'class', type: 'string', default: "''", description: 'Additional row classes.' },
+  ] },
+  CodeHighlighted: { description: 'Shiki-powered syntax highlighting with optional line numbers, highlighted lines, themes, and copy action.', props: [
+    { name: 'code', type: 'string', default: '—', description: 'Source code to highlight.' },
+    { name: 'lang', type: '"svelte" | "js" | "ts" | "tsx" | "bash" | "css" | "json" | "jsonc"', default: '"ts"', description: 'Syntax language used by Shiki.' },
+    { name: 'variant', type: '"surface" | "plain"', default: '"surface"', description: 'Whether to render a bordered surface container.' },
+    { name: 'highlightLines', type: 'number[]', default: '[]', description: 'One-based line numbers to mark as highlighted.' },
+    { name: 'showLineNumbers', type: 'boolean', default: 'false', description: 'Display one-based line numbers.' },
+    { name: 'showCopyButton', type: 'boolean', default: 'false', description: 'Display an accessible copy action.' },
+    { name: 'class', type: 'string', default: "''", description: 'Additional CSS classes.' },
   ] },
   DropdownMenuRadioItemIndicator: { description: 'Check indicator for the selected radio item. Bits UI 2.x has no primitive — this is a Svelte adapter that renders a check when `checked` is true.', props: [
     { name: 'checked', type: 'boolean', default: 'false', description: 'Whether to show the check.' },

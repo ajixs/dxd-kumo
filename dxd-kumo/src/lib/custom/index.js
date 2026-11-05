@@ -10,7 +10,12 @@ export { buttonVariants, KUMO_BUTTON_VARIANTS, KUMO_BUTTON_DEFAULT_VARIANTS } fr
 export { default as ButtonGroup } from './ButtonGroup.svelte';
 export { KUMO_BUTTON_GROUP_VARIANTS, KUMO_BUTTON_GROUP_DEFAULT_VARIANTS, KUMO_BUTTON_GROUP_STYLING } from './button-group-variants.js';
 export { default as LinkButton } from './LinkButton.svelte';
-export { default as RefreshButton } from './RefreshButton.svelte';
+// Compound (namespace) export: `<Link.ExternalIcon>`.
+import Link from './link-compound.js';
+import LinkExternalIcon from './LinkExternalIcon.svelte';
+import LinkProvider from './LinkProvider.svelte';
+export { Link, LinkExternalIcon, LinkProvider };
+export { linkVariants, KUMO_LINK_VARIANTS, KUMO_LINK_DEFAULT_VARIANTS } from './link-variants.js';
 export { default as Label } from './Label.svelte';
 export { labelVariants, KUMO_LABEL_VARIANTS, KUMO_LABEL_DEFAULT_VARIANTS } from './label-variants.js';
 export { default as Field } from './Field.svelte';
@@ -52,8 +57,10 @@ export {
 };
 // Backwards-compatible alias for the raw panel part.
 export { default as CollapsibleContent } from './CollapsiblePanel.svelte';
-export { default as Code } from './Code.svelte';
+import Code from './code-compound.js';
+export { Code };
 export { default as CodeBlock } from './CodeBlock.svelte';
+export { default as CodeHighlighted } from './CodeHighlighted.svelte';
 export { default as CloudflareLogo } from './CloudflareLogo.svelte';
 export { default as PoweredByCloudflare } from './PoweredByCloudflare.svelte';
 export { generateCloudflareLogoSvg } from './cloudflare-logo.js';
