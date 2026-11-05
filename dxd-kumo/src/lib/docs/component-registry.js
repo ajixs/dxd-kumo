@@ -443,6 +443,32 @@ export const COMPONENT_REGISTRY = {
     { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables selection.' },
     { name: 'class', type: 'string', default: "''", description: 'Additional row classes.' },
   ] },
+  DropdownMenuRadioItemIndicator: { description: 'Check indicator for the selected radio item. Bits UI 2.x has no primitive — this is a Svelte adapter that renders a check when `checked` is true.', props: [
+    { name: 'checked', type: 'boolean', default: 'false', description: 'Whether to show the check.' },
+    { name: 'children', type: 'Snippet', default: '—', description: 'Custom check element.' },
+    { name: 'class', type: 'string', default: "''", description: 'Additional indicator classes.' },
+  ] },
+  DropdownMenuShortcut: { description: 'Presentational span for keyboard shortcut hints. Matches upstream styling.', props: [
+    { name: 'children', type: 'Snippet', default: '—', description: 'Shortcut text.' },
+    { name: 'class', type: 'string', default: "''", description: 'Additional shortcut classes.' },
+  ] },
+  DropdownMenuPortal: { description: 'Moves the menu popup to a target element. Wraps Bits UI Portal; prefer Content for most use cases.', props: [
+    { name: 'to', type: 'string | HTMLElement', default: 'document.body', description: 'Portal target container or selector.' },
+    { name: 'disabled', type: 'boolean', default: 'false', description: 'Render inline without portalling.' },
+    { name: 'children', type: 'Snippet', default: '—', description: 'Content to portal.' },
+  ] },
+  DropdownMenuPositioner: { description: 'Positions the popup against the trigger using the Content primitive. Prefer Content for most use cases; use Positioner for custom popup layout.', props: [
+    { name: 'sideOffset', type: 'number', default: '8', description: 'Distance from the trigger.' },
+    { name: 'alignOffset', type: 'number', default: '0', description: 'Alignment offset.' },
+    { name: 'forceMount', type: 'boolean', default: 'false', description: 'Keep content mounted while closed.' },
+    { name: 'container', type: 'string | HTMLElement', default: '—', description: 'Portal target container.' },
+    { name: 'class', type: 'string', default: "''", description: 'Additional positioner classes.' },
+    { name: 'children', type: 'Snippet', default: '—', description: 'Menu rows. The child snippet receives positional props from the primitive.' },
+  ] },
+  DropdownMenuPopup: { description: 'Styled popup surface that receives positional props from Positioner. Prefer Content for most use cases.', props: [
+    { name: 'children', type: 'Snippet', default: '—', description: 'Menu rows.' },
+    { name: 'class', type: 'string', default: "''", description: 'Additional popup surface classes.' },
+  ] },
   Surface: {
     description: 'Surface container. Deprecated — use LayerCard instead. Compatibility wrapper that keeps the Surface API.',
     props: [

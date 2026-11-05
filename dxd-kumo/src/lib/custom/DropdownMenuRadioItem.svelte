@@ -2,7 +2,7 @@
   import { DropdownMenu as BitsMenu } from 'bits-ui';
   import { cn } from '../../utils/cn.js';
   import DropdownMenuIcon from './DropdownMenuIcon.svelte';
-  import Icon from './Icon.svelte';
+  import DropdownMenuRadioItemIndicator from './DropdownMenuRadioItemIndicator.svelte';
   import { DROPDOWN_MENU_ROW_CLASSES } from './dropdown-variants.js';
 
   let { children, value, icon = undefined, inset = false, class: klass = '', ...rest } = $props();
@@ -13,7 +13,7 @@
   <div {...iProps.props} class={itemClass} data-kumo-component="DropdownMenu" data-kumo-part="radio-item">
     <DropdownMenuIcon {icon} />
     {@render children?.()}
-    {#if iProps.checked}<Icon name="check" size={16} class="ml-auto" />{/if}
+    <DropdownMenuRadioItemIndicator checked={iProps.checked} />
   </div>
 {/snippet}
 

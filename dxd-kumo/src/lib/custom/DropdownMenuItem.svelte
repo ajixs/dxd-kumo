@@ -21,6 +21,15 @@
     dropdownVariants({ variant }),
     klass,
   ));
+
+  // Deprecated `href` compatibility (upstream DropdownMenuItem). External URLs
+  // (http/https or protocol-relative) open in a new tab with `noreferrer` by
+  // default; explicit `target`/`rel` from the caller always win. Internal hrefs
+  // stay native same-tab anchors until the Link component is ported — use
+  // `DropdownMenu.LinkItem` for navigation links.
+  const isExternalHref = $derived(/^(https?:)?\/\//.test(href ?? ''));
+  const linkTarget = $derived(rest.target ?? (isExternalHref ? '_blank' : undefined));
+  const linkRel = $derived(rest.rel ?? (isExternalHref ? 'noreferrer' : undefined));
 </script>
 
 {#snippet itemContent()}
@@ -33,7 +42,7 @@
 
 {#if href}
   {#snippet linkChild(iProps)}
-    <a {...iProps.props} {href} class={itemClass} data-kumo-component="DropdownMenu" data-kumo-part="item">
+    <a {...iProps.props} {href} target={linkTarget} rel={linkRel} class={itemClass} data-kumo-component="DropdownMenu" data-kumo-part="item">
       {@render itemContent()}
     </a>
   {/snippet}

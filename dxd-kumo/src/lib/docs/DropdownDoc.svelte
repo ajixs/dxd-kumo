@@ -239,7 +239,7 @@
 </ComponentExample>
 
 <h3>Navigation Links</h3>
-<p>Use <code>DropdownMenu.LinkItem</code> as the canonical semantic link API. The <code>href</code> prop on <code>Item</code> is deprecated compatibility only.</p>
+<p>Use <code>DropdownMenu.LinkItem</code> as the canonical semantic link API. The <code>href</code> prop on <code>Item</code> is deprecated compatibility only: external URLs (<code>http(s)</code> or protocol-relative) open in a new tab with <code>rel="noreferrer"</code> unless the caller supplies <code>target</code>/<code>rel</code>; internal hrefs stay native same-tab anchors until the Link component is ported.</p>
 <ComponentExample code={linksCode}>
   <DropdownMenu.Root>
     <DropdownMenu.Trigger>
@@ -282,3 +282,8 @@
 <h3>DropdownMenu.Label</h3><PropsTable component="DropdownMenuLabel" />
 <h3>DropdownMenu.RadioGroup</h3><PropsTable component="DropdownMenuRadioGroup" />
 <h3>DropdownMenu.RadioItem</h3><PropsTable component="DropdownMenuRadioItem" />
+<h3>DropdownMenu.RadioItemIndicator</h3><PropsTable component="DropdownMenuRadioItemIndicator" />
+<h3>DropdownMenu.Shortcut</h3><PropsTable component="DropdownMenuShortcut" />
+<h3>DropdownMenu.Portal</h3><PropsTable component="DropdownMenuPortal" />
+<h3>DropdownMenu.Positioner</h3><PropsTable component="DropdownMenuPositioner" />
+<h3>DropdownMenu.Popup</h3><PropsTable component="DropdownMenuPopup" />
