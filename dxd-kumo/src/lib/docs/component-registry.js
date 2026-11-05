@@ -343,6 +343,106 @@ export const COMPONENT_REGISTRY = {
       { name: 'class', type: 'string', default: "''", description: 'Additional CSS classes.' },
     ],
   },
+  DropdownMenu: {
+    description: 'Accessible action menu anchored to a trigger.',
+    props: [
+      { name: 'open', type: 'boolean', default: 'false', description: 'Bindable open state.' },
+      { name: 'onOpenChange', type: '(open: boolean) => void', default: '—', description: 'Called when the primitive requests an open-state change.' },
+      { name: 'children', type: 'Snippet', default: '—', description: 'Trigger, content, and other compound parts.' },
+    ],
+  },
+  DropdownMenuTrigger: {
+    description: 'Button that opens or closes the dropdown.',
+    props: [
+      { name: 'render', type: 'Snippet<[props]>', default: '—', description: 'Custom trigger snippet that spreads primitive props.' },
+      { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables the trigger.' },
+      { name: 'class', type: 'string', default: "''", description: 'Additional trigger classes.' },
+      { name: 'children', type: 'Snippet', default: '—', description: 'Default trigger content.' },
+    ],
+  },
+  DropdownMenuContent: {
+    description: 'Portalled, positioned and styled dropdown surface.',
+    props: [
+      { name: 'side', type: '"top" | "right" | "bottom" | "left"', default: '"bottom"', description: 'Preferred popup side.' },
+      { name: 'align', type: '"start" | "center" | "end"', default: '"start"', description: 'Popup alignment.' },
+      { name: 'sideOffset', type: 'number', default: '8', description: 'Distance from the trigger.' },
+      { name: 'forceMount', type: 'boolean', default: 'false', description: 'Keep content mounted while closed.' },
+      { name: 'class', type: 'string', default: "''", description: 'Additional popup classes.' },
+      { name: 'children', type: 'Snippet', default: '—', description: 'Menu rows.' },
+    ],
+  },
+  DropdownMenuItem: {
+    description: 'Action row in a dropdown menu.',
+    props: [
+      { name: 'variant', type: '"default" | "danger"', default: '"default"', description: 'Normal or destructive styling.' },
+      { name: 'icon', type: 'string | Snippet', default: '—', description: 'Local icon name or icon snippet.' },
+      { name: 'inset', type: 'boolean', default: 'false', description: 'Force text alignment with icon rows.' },
+      { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables selection.' },
+      { name: 'onSelect', type: '(event: Event) => void', default: '—', description: 'Selection handler; prevent default to cancel closing.' },
+      { name: 'href', type: 'string', default: '—', description: 'Deprecated link compatibility; use LinkItem.' },
+      { name: 'class', type: 'string', default: "''", description: 'Additional row classes.' },
+    ],
+  },
+  DropdownMenuLinkItem: {
+    description: 'Canonical semantic anchor row for navigation.',
+    props: [
+      { name: 'href*', type: 'string', default: 'required', description: 'Link destination.' },
+      { name: 'variant', type: '"default" | "danger"', default: '"default"', description: 'Normal or destructive styling.' },
+      { name: 'icon', type: 'string | Snippet', default: '—', description: 'Local icon name or icon snippet.' },
+      { name: 'inset', type: 'boolean', default: 'false', description: 'Force icon-aligned indentation.' },
+      { name: 'class', type: 'string', default: "''", description: 'Additional anchor classes.' },
+    ],
+  },
+  DropdownMenuCheckboxItem: {
+    description: 'Independently toggleable menu item.',
+    props: [
+      { name: 'checked', type: 'boolean', default: 'false', description: 'Bindable checked state.' },
+      { name: 'onCheckedChange', type: '(checked: boolean) => void', default: '—', description: 'Checked-state callback.' },
+      { name: 'closeOnSelect', type: 'boolean', default: 'true', description: 'Whether selection closes the menu.' },
+      { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables selection.' },
+      { name: 'class', type: 'string', default: "''", description: 'Additional row classes.' },
+    ],
+  },
+  DropdownMenuSub: { description: 'State root for a nested submenu.', props: [
+    { name: 'open', type: 'boolean', default: 'false', description: 'Bindable submenu state.' },
+    { name: 'onOpenChange', type: '(open: boolean) => void', default: '—', description: 'Submenu state callback.' },
+    { name: 'children', type: 'Snippet', default: '—', description: 'SubTrigger and SubContent.' },
+  ] },
+  DropdownMenuSubTrigger: { description: 'Row that opens a nested submenu.', props: [
+    { name: 'icon', type: 'string | Snippet', default: '—', description: 'Optional leading icon.' },
+    { name: 'inset', type: 'boolean', default: 'false', description: 'Force icon-aligned indentation.' },
+    { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables the submenu trigger.' },
+    { name: 'class', type: 'string', default: "''", description: 'Additional row classes.' },
+  ] },
+  DropdownMenuSubContent: { description: 'Portalled popup for nested menu items.', props: [
+    { name: 'sideOffset', type: 'number', default: '2', description: 'Submenu overlap offset.' },
+    { name: 'alignOffset', type: 'number', default: '-6', description: 'Aligns the first row with its trigger.' },
+    { name: 'forceMount', type: 'boolean', default: 'false', description: 'Keep content mounted while closed.' },
+    { name: 'class', type: 'string', default: "''", description: 'Additional popup classes.' },
+  ] },
+  DropdownMenuSeparator: { description: 'Visual divider between menu rows.', props: [
+    { name: 'class', type: 'string', default: "''", description: 'Additional separator classes.' },
+  ] },
+  DropdownMenuGroup: { description: 'Groups related menu rows.', props: [
+    { name: 'children', type: 'Snippet', default: '—', description: 'Grouped rows and label.' },
+    { name: 'class', type: 'string', default: "''", description: 'Additional group classes.' },
+  ] },
+  DropdownMenuLabel: { description: 'Non-selectable heading for a menu group.', props: [
+    { name: 'inset', type: 'boolean', default: 'false', description: 'Force icon-aligned indentation.' },
+    { name: 'class', type: 'string', default: "''", description: 'Additional label classes.' },
+  ] },
+  DropdownMenuRadioGroup: { description: 'Controls one selected radio item.', props: [
+    { name: 'value', type: 'string', default: "''", description: 'Bindable selected value.' },
+    { name: 'onValueChange', type: '(value: string) => void', default: '—', description: 'Selected-value callback.' },
+    { name: 'children', type: 'Snippet', default: '—', description: 'Radio items.' },
+  ] },
+  DropdownMenuRadioItem: { description: 'Single-select item inside a RadioGroup.', props: [
+    { name: 'value*', type: 'string', default: 'required', description: 'Value selected by this row.' },
+    { name: 'icon', type: 'string | Snippet', default: '—', description: 'Optional leading icon.' },
+    { name: 'inset', type: 'boolean', default: 'false', description: 'Force icon-aligned indentation.' },
+    { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables selection.' },
+    { name: 'class', type: 'string', default: "''", description: 'Additional row classes.' },
+  ] },
   Surface: {
     description: 'Surface container. Deprecated — use LayerCard instead. Compatibility wrapper that keeps the Surface API.',
     props: [

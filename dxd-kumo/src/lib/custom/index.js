@@ -58,3 +58,6 @@ export { default as PoweredByCloudflare } from './PoweredByCloudflare.svelte';
 export { generateCloudflareLogoSvg } from './cloudflare-logo.js';
 export { default as Surface } from './Surface.svelte';
 export { surfaceVariants, KUMO_SURFACE_VARIANTS, KUMO_SURFACE_DEFAULT_VARIANTS } from './surface-variants.js';
+import DropdownMenu from './dropdown-compound.js';
+export { DropdownMenu };
+export { dropdownVariants, KUMO_DROPDOWN_VARIANTS, KUMO_DROPDOWN_DEFAULT_VARIANTS } from './dropdown-variants.js';

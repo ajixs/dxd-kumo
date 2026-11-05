@@ -6,6 +6,7 @@ const granular = [
   ['cloudflare-logo', 'CloudflareLogo'],
   ['code', 'Code'],
   ['collapsible', 'Collapsible'],
+  ['dropdown', 'DropdownMenu'],
   ['field', 'Field'],
   ['grid', 'Grid'],
   ['icon', 'Icon'],

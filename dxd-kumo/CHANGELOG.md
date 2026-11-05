@@ -8,6 +8,7 @@ Semua perubahan user-facing dicatat di sini, ditulis bareng kode di ronde yang s
 ## [Unreleased]
 
 ### Added
+- `[dropdown]` port DropdownMenu compound lengkap ke Svelte 5 berbasis Bits UI: Trigger/Content/Item/LinkItem/CheckboxItem/Sub/Separator/Group/Label/RadioGroup, variant danger, inset+icon, disabled/checked/radio state, nested menu, link compatibility, long-list scrolling, docs 8 examples, registry, route, dan root+granular exports.
 - `[collapsible]` port Collapsible ke Svelte-native (0.1.15.154): komponen disclosure berbasis bits-ui untuk show/hide content dengan animasi. Sub-komponen: Collapsible.Root, Collapsible.Trigger, Collapsible.Panel, Collapsible.DefaultTrigger (tombol dengan caret icon animasi), Collapsible.DefaultPanel (panel dengan left border accent). Dukung controlled (open/onOpenChange) dan uncontrolled (defaultOpen). Pattern accordion via state index.
 - `[code]` port Code + CodeBlock Svelte-native: `Code` menampilkan teks monospace tanpa syntax highlighting (5 lang hint: ts/tsx/jsonc/bash/css), `CodeBlock` membungkusnya dalam container bordered. Keduanya deprecated di upstream — pengganti `CodeHighlighted` belum di-port.
 - `[cloudflare-logo]` port CloudflareLogo + PoweredByCloudflare + `generateCloudflareLogoSvg()`: varian glyph/full, warna color/black/white, wordmark ikut `currentColor` agar menyesuaikan dark mode.

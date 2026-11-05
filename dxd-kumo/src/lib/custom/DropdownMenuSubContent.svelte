@@ -1,0 +1,28 @@
+<script>
+  import { DropdownMenu as BitsMenu } from 'bits-ui';
+  import { cn } from '../../utils/cn.js';
+  import { mergeProps } from 'svelte-toolbelt';
+
+  let { children, class: klass = '', container = undefined, sideOffset = 2, alignOffset = -6, ...rest } = $props();
+  const popupClass = $derived(cn(
+    'group/menu max-h-[var(--bits-menu-content-available-height)] min-w-36 overflow-y-auto rounded-lg bg-kumo-control p-1.5 text-kumo-default shadow-lg ring ring-kumo-line outline-hidden',
+    'origin-[var(--bits-menu-content-transform-origin)] transition-[transform,scale,opacity] duration-150 motion-reduce:transition-none',
+    'data-[state=closed]:scale-95 data-[state=closed]:opacity-0',
+    klass,
+  ));
+</script>
+
+<BitsMenu.Portal to={container}>
+  {#snippet contentChild(iProps)}
+    <div {...iProps.wrapperProps}>
+      <div {...mergeProps(iProps.props, {
+        'data-kumo-component': 'DropdownMenu',
+        'data-kumo-part': 'submenu-content',
+        class: popupClass,
+      })}>
+        {@render children?.()}
+      </div>
+    </div>
+  {/snippet}
+  <BitsMenu.SubContent {sideOffset} {alignOffset} {...rest} child={contentChild} />
+</BitsMenu.Portal>

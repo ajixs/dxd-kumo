@@ -24,7 +24,7 @@ Status: **✅ port** = ada di `dxd-kumo/src/lib/custom/` + `*Doc.svelte` + regis
 | 15 | date-picker | ⬜ belum | M2 | butuh pengganti react-day-picker |
 | 16 | date-range-picker | ⬜ belum | M2 | deprecated → alias DatePicker range |
 | 17 | dialog | ⬜ belum | M3 | dep layer-card; controlled via `open` |
-| 18 | dropdown | ⬜ belum | M1* | zero-dep, dipakai layer-dialog M3 |
+| 18 | dropdown | ✅ port | M1* | DropdownMenu compound berbasis Bits UI; 8 demos, docs, root+granular exports |
 | 19 | empty | ⬜ belum | M4 | dep button+text |
 | 20 | field | ✅ port | M1 | Field.svelte + FieldDoc + registry |
 | 21 | flow | ⬜ belum | M5 | TERBERAT, 8 file |
@@ -57,17 +57,17 @@ Status: **✅ port** = ada di `dxd-kumo/src/lib/custom/` + `*Doc.svelte` + regis
 | 48 | toolbar | ⬜ belum | M3 | dep input+input-group |
 | 49 | tooltip | ✅ port | M1 | Tooltip.svelte + tooltip-variants (+ .bits.bak) |
 
-**Total: 49 → 18 port (badge, button, button-group, cloudflare-logo, code, collapsible, field, grid, input, input-group, label, layer-card, loader, meter, surface, text, tooltip, + InputArea di modul input) · 31 belum.**
+**Total: 49 → 19 port (badge, button, button-group, cloudflare-logo, code, collapsible, dropdown, field, grid, input, input-group, label, layer-card, loader, meter, surface, text, tooltip, + InputArea di modul input) · 30 belum.**
 
 ## 2. Docs pages (original/packages/kumo-docs-astro/src/pages/components — 46 file)
 
 | Halaman docs | Status | Doc.svelte |
 |---|---|---|
-| badge, button, button-group, cloudflare-logo, code-highlighted, collapsible, field, grid, input, input-area, input-group, label, layer-card, loader, meter, surface, text, tooltip | ✅ port | Masing-masing memiliki `*Doc.svelte` |
+| badge, button, button-group, cloudflare-logo, code-highlighted, collapsible, dropdown, field, grid, input, input-area, input-group, label, layer-card, loader, meter, surface, text, tooltip | ✅ port | Masing-masing memiliki `*Doc.svelte` |
 | icon (utility docs) | ✅ port | IconDoc.svelte |
 | halaman lainnya | 🟨 stub | StubDoc.svelte (fallback via App.svelte) |
 
-**Route docs aktif: 20** (18 baris di atas — `code` & `code-highlighted` berbagi satu Doc — + Icon + Surface) · slug lainnya tetap memakai `StubDoc.svelte` sampai di-port.
+**Route docs aktif: 21** (19 baris di atas — `code` & `code-highlighted` berbagi satu Doc — + Icon + Surface) · slug lainnya tetap memakai `StubDoc.svelte` sampai di-port.
 
 ## 3. Charts (pages/charts — 6 file: index, colors, custom, maps, sankey, timeseries)
 
@@ -98,8 +98,8 @@ installation, contributing, colors, accessibility, figma, cli, skill, registry, 
 
 | Kategori | Total | Port | Stub | Belum |
 |---|---|---|---|---|
-| Library components | 49 | 18 | — | 31 |
-| Docs components | 46 | 20 | 26 | — |
+| Library components | 49 | 19 | — | 30 |
+| Docs components | 46 | 21 | 25 | — |
 | Charts | 6 | 0 | 6 | — |
 | Blocks | 3 | 0 | 3 | — |
 | Static | 10 | — | — | (n/a audit ini) |

@@ -99,6 +99,7 @@ export const AVAILABLE_SLUGS = [
   'grid',
   'meter',
   'collapsible',
+  'dropdown',
   'code-highlighted',
   'cloudflare-logo',
   'surface',
