@@ -8,6 +8,7 @@ export { tooltipVariants, KUMO_TOOLTIP_VARIANTS, KUMO_TOOLTIP_DEFAULT_VARIANTS }
 export { default as Button } from './Button.svelte';
 export { buttonVariants, KUMO_BUTTON_VARIANTS, KUMO_BUTTON_DEFAULT_VARIANTS } from './button-variants.js';
 export { default as ButtonGroup } from './ButtonGroup.svelte';
+export { KUMO_BUTTON_GROUP_VARIANTS, KUMO_BUTTON_GROUP_DEFAULT_VARIANTS, KUMO_BUTTON_GROUP_STYLING } from './button-group-variants.js';
 export { default as LinkButton } from './LinkButton.svelte';
 export { default as RefreshButton } from './RefreshButton.svelte';
 export { default as Label } from './Label.svelte';

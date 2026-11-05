@@ -1,34 +1,21 @@
 <script>
   import Button from '../custom/Button.svelte';
   import ButtonGroup from '../custom/ButtonGroup.svelte';
+  import DropdownMenu from '../custom/dropdown-compound.js';
   import Icon from '../custom/Icon.svelte';
   import ComponentExample from './ComponentExample.svelte';
   import PropsTable from './PropsTable.svelte';
   import Snippet from './Snippet.svelte';
+  import { demoSnippet } from './button-group-snippets.js';
 
   const barrelCode = `import { ButtonGroup } from '@dxd/kumo';`;
   const granularCode = `import { ButtonGroup } from '@dxd/kumo/components/button-group';`;
 
-  const heroCode = `<ButtonGroup aria-label="Deploy">
-  <Button variant="primary">Deploy</Button>
-  <Button variant="primary" shape="square" aria-label="More deploy options">
-    <Icon name="caret-down" size={18} />
-  </Button>
-</ButtonGroup>`;
-
-  const usageCode = `<ButtonGroup aria-label="Deploy">
-  <Button variant="primary">Deploy</Button>
-  <Button variant="primary" shape="square" aria-label="More deploy options">
-    <Icon name="caret-down" size={18} />
-  </Button>
-</ButtonGroup>`;
-
-  const splitCode = `<ButtonGroup aria-label="Deploy">
-  <Button variant="primary">Deploy</Button>
-  <Button variant="primary" shape="square" aria-label="More deploy options">
-    <Icon name="caret-down" size={18} />
-  </Button>
-</ButtonGroup>`;
+  // Hero, Usage, and the Split button example all render — and copy — the
+  // exact same DropdownMenu split-button composition (upstream parity).
+  const heroCode = demoSnippet;
+  const usageCode = demoSnippet;
+  const splitCode = demoSnippet;
 
   const secondaryCode = `<ButtonGroup aria-label="Save">
   <Button variant="secondary">Save</Button>
@@ -65,9 +52,20 @@
 <ComponentExample code={heroCode} controlled={false}>
   <ButtonGroup aria-label="Deploy">
     <Button variant="primary">Deploy</Button>
-    <Button variant="primary" shape="square" aria-label="More deploy options">
-      <Icon name="caret-down" size={18} />
-    </Button>
+    <DropdownMenu.Root>
+      <DropdownMenu.Trigger>
+        {#snippet render(props)}
+          <Button {...props} variant="primary" shape="square" aria-label="More deploy options">
+            <Icon name="caret-down" size={18} />
+          </Button>
+        {/snippet}
+      </DropdownMenu.Trigger>
+      <DropdownMenu.Content>
+        <DropdownMenu.Item>Deploy to staging</DropdownMenu.Item>
+        <DropdownMenu.Item>Deploy and tail logs</DropdownMenu.Item>
+        <DropdownMenu.Item>Schedule deploy…</DropdownMenu.Item>
+      </DropdownMenu.Content>
+    </DropdownMenu.Root>
   </ButtonGroup>
 </ComponentExample>
 
@@ -107,9 +105,20 @@
 <ComponentExample code={splitCode} controlled={false}>
   <ButtonGroup aria-label="Deploy">
     <Button variant="primary">Deploy</Button>
-    <Button variant="primary" shape="square" aria-label="More deploy options">
-      <Icon name="caret-down" size={18} />
-    </Button>
+    <DropdownMenu.Root>
+      <DropdownMenu.Trigger>
+        {#snippet render(props)}
+          <Button {...props} variant="primary" shape="square" aria-label="More deploy options">
+            <Icon name="caret-down" size={18} />
+          </Button>
+        {/snippet}
+      </DropdownMenu.Trigger>
+      <DropdownMenu.Content>
+        <DropdownMenu.Item>Deploy to staging</DropdownMenu.Item>
+        <DropdownMenu.Item>Deploy and tail logs</DropdownMenu.Item>
+        <DropdownMenu.Item>Schedule deploy…</DropdownMenu.Item>
+      </DropdownMenu.Content>
+    </DropdownMenu.Root>
   </ButtonGroup>
 </ComponentExample>
 

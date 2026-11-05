@@ -1,4 +1,4 @@
-import { cleanup, render } from '@testing-library/svelte';
+import { cleanup, fireEvent, render } from '@testing-library/svelte';
 import { createRawSnippet } from 'svelte';
 import { afterEach, describe, expect, it } from 'vitest';
 import ButtonGroup from '../src/lib/custom/ButtonGroup.svelte';
@@ -10,10 +10,13 @@ import {
   KUMO_BUTTON_GROUP_VARIANTS,
 } from '../src/lib/custom/button-group-variants.js';
 import ButtonGroupDoc from '../src/lib/docs/ButtonGroupDoc.svelte';
+import { demoSnippet } from '../src/lib/docs/button-group-snippets.js';
 import { COMPONENT_REGISTRY } from '../src/lib/docs/component-registry.js';
 import { AVAILABLE_SLUGS } from '../src/lib/docs/nav-data.js';
 
 afterEach(cleanup);
+
+const settle = () => new Promise((resolve) => setTimeout(resolve, 80));
 
 const span = (text) =>
   createRawSnippet(() => ({ render: () => `<span>${text}</span>` }));
@@ -256,5 +259,68 @@ describe('ButtonGroup exported surface', () => {
     expect(module.KUMO_BUTTON_GROUP_VARIANTS).toBeDefined();
     expect(module.KUMO_BUTTON_GROUP_DEFAULT_VARIANTS).toBeDefined();
     expect(module.KUMO_BUTTON_GROUP_STYLING).toBeDefined();
+  });
+
+  it('resolves the full ButtonGroup surface from the root barrel', async () => {
+    const root = await import('@dxd/kumo');
+
+    expect(root.ButtonGroup).toBeDefined();
+    expect(root.KUMO_BUTTON_GROUP_VARIANTS).toBeDefined();
+    expect(root.KUMO_BUTTON_GROUP_DEFAULT_VARIANTS).toBeDefined();
+    expect(root.KUMO_BUTTON_GROUP_STYLING).toBeDefined();
+    // Barrel and granular must export the same binding for each symbol.
+    const granular = await import('@dxd/kumo/components/button-group');
+    expect(root.KUMO_BUTTON_GROUP_STYLING).toBe(granular.KUMO_BUTTON_GROUP_STYLING);
+    expect(root.KUMO_BUTTON_GROUP_VARIANTS).toBe(granular.KUMO_BUTTON_GROUP_VARIANTS);
+    expect(root.KUMO_BUTTON_GROUP_DEFAULT_VARIANTS).toBe(granular.KUMO_BUTTON_GROUP_DEFAULT_VARIANTS);
+  });
+});
+
+describe('ButtonGroup split-button docs parity', () => {
+  it('renders a real DropdownMenu split button and opens it from the trigger', async () => {
+    const { container } = render(ButtonGroupDoc);
+    await settle();
+
+    const hero = container.querySelector('.component-preview [role="group"]');
+    expect(hero).toBeTruthy();
+    const buttons = Array.from(hero.querySelectorAll('button'));
+    expect(buttons[0]).toHaveTextContent('Deploy');
+
+    const trigger = buttons[1];
+    expect(trigger).toHaveAttribute('aria-label', 'More deploy options');
+    expect(trigger).toHaveAttribute('aria-expanded', 'false');
+    await fireEvent.click(trigger);
+    await settle();
+
+    expect(trigger).toHaveAttribute('aria-expanded', 'true');
+    expect(document.querySelector('[role="menu"]')).toBeTruthy();
+    const item = Array.from(document.querySelectorAll('[role="menuitem"]'))
+      .find((node) => node.textContent.includes('Deploy to staging'));
+    expect(item).toBeTruthy();
+    await fireEvent.click(item);
+    await settle();
+    expect(trigger).toHaveAttribute('aria-expanded', 'false');
+  });
+
+  it('shows the exact split-button snippet that the page renders', () => {
+    const { container } = render(ButtonGroupDoc);
+
+    // Every copied snippet (hero, usage, split example) is the canonical demo
+    // source, so what a reader copies is what they just saw running.
+    const occurrences = container.textContent.split(demoSnippet).length - 1;
+    expect(occurrences).toBeGreaterThanOrEqual(3);
+    // And the shown snippet is a real DropdownMenu composition, not an inert
+    // second Button (the bug this test pins down).
+    expect(container.textContent).toContain('<DropdownMenu.Trigger>');
+    expect(container.textContent).toContain('{#snippet render(props)}');
+  });
+
+  it('records the ButtonGroup changelog entry in the package changelog, not the repo root', async () => {
+    const { readFileSync } = await import('node:fs');
+    const pkgChangelog = readFileSync(`${process.cwd()}/CHANGELOG.md`, 'utf8');
+    const rootChangelog = readFileSync(`${process.cwd()}/../CHANGELOG.md`, 'utf8');
+
+    expect(pkgChangelog).toContain('[button-group]');
+    expect(rootChangelog).not.toContain('[button-group]');
   });
 });
