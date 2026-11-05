@@ -15,7 +15,10 @@ export const demoSnippet = `<ButtonGroup aria-label="Deploy">
         </Button>
       {/snippet}
     </DropdownMenu.Trigger>
-    <DropdownMenu.Content>
+    <!-- alignOffset shifts the menu back across the caret so its leading edge
+         lines up with the start of the split button. The primary "Deploy"
+         button is ~69px wide at the base size. -->
+    <DropdownMenu.Content align="start" alignOffset={-69}>
       <DropdownMenu.Item>Deploy to staging</DropdownMenu.Item>
       <DropdownMenu.Item>Deploy and tail logs</DropdownMenu.Item>
       <DropdownMenu.Item>Schedule deploy…</DropdownMenu.Item>

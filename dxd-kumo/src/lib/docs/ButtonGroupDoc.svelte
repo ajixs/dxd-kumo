@@ -27,7 +27,7 @@
         </Button>
       {/snippet}
     </DropdownMenu.Trigger>
-    <DropdownMenu.Content>
+    <DropdownMenu.Content align="start" alignOffset={-55}>
       <DropdownMenu.Item>Save as draft</DropdownMenu.Item>
       <DropdownMenu.Item>Save and publish</DropdownMenu.Item>
       <DropdownMenu.Item>Save a copy…</DropdownMenu.Item>
@@ -46,7 +46,7 @@
           </Button>
         {/snippet}
       </DropdownMenu.Trigger>
-      <DropdownMenu.Content>
+      <DropdownMenu.Content align="start" alignOffset={-55}>
         <DropdownMenu.Item>Deploy to staging</DropdownMenu.Item>
         <DropdownMenu.Item>Schedule deploy…</DropdownMenu.Item>
       </DropdownMenu.Content>
@@ -62,7 +62,7 @@
           </Button>
         {/snippet}
       </DropdownMenu.Trigger>
-      <DropdownMenu.Content>
+      <DropdownMenu.Content align="start" alignOffset={-70}>
         <DropdownMenu.Item>Deploy to staging</DropdownMenu.Item>
         <DropdownMenu.Item>Schedule deploy…</DropdownMenu.Item>
       </DropdownMenu.Content>
@@ -78,7 +78,7 @@
           </Button>
         {/snippet}
       </DropdownMenu.Trigger>
-      <DropdownMenu.Content>
+      <DropdownMenu.Content align="start" alignOffset={-78}>
         <DropdownMenu.Item>Deploy to staging</DropdownMenu.Item>
         <DropdownMenu.Item>Schedule deploy…</DropdownMenu.Item>
       </DropdownMenu.Content>
@@ -101,7 +101,7 @@
           </Button>
         {/snippet}
       </DropdownMenu.Trigger>
-      <DropdownMenu.Content>
+      <DropdownMenu.Content align="start" alignOffset={-69}>
         <DropdownMenu.Item>Deploy to staging</DropdownMenu.Item>
         <DropdownMenu.Item>Deploy and tail logs</DropdownMenu.Item>
         <DropdownMenu.Item>Schedule deploy…</DropdownMenu.Item>
@@ -154,7 +154,7 @@
           </Button>
         {/snippet}
       </DropdownMenu.Trigger>
-      <DropdownMenu.Content>
+      <DropdownMenu.Content align="start" alignOffset={-69}>
         <DropdownMenu.Item>Deploy to staging</DropdownMenu.Item>
         <DropdownMenu.Item>Deploy and tail logs</DropdownMenu.Item>
         <DropdownMenu.Item>Schedule deploy…</DropdownMenu.Item>
@@ -176,7 +176,7 @@
           </Button>
         {/snippet}
       </DropdownMenu.Trigger>
-      <DropdownMenu.Content>
+      <DropdownMenu.Content align="start" alignOffset={-55}>
         <DropdownMenu.Item>Save as draft</DropdownMenu.Item>
         <DropdownMenu.Item>Save and publish</DropdownMenu.Item>
         <DropdownMenu.Item>Save a copy…</DropdownMenu.Item>
@@ -199,7 +199,7 @@
             </Button>
           {/snippet}
         </DropdownMenu.Trigger>
-        <DropdownMenu.Content>
+        <DropdownMenu.Content align="start" alignOffset={-55}>
           <DropdownMenu.Item>Deploy to staging</DropdownMenu.Item>
           <DropdownMenu.Item>Schedule deploy…</DropdownMenu.Item>
         </DropdownMenu.Content>
@@ -215,7 +215,7 @@
             </Button>
           {/snippet}
         </DropdownMenu.Trigger>
-        <DropdownMenu.Content>
+        <DropdownMenu.Content align="start" alignOffset={-70}>
           <DropdownMenu.Item>Deploy to staging</DropdownMenu.Item>
           <DropdownMenu.Item>Schedule deploy…</DropdownMenu.Item>
         </DropdownMenu.Content>
@@ -231,7 +231,7 @@
             </Button>
           {/snippet}
         </DropdownMenu.Trigger>
-        <DropdownMenu.Content>
+        <DropdownMenu.Content align="start" alignOffset={-78}>
           <DropdownMenu.Item>Deploy to staging</DropdownMenu.Item>
           <DropdownMenu.Item>Schedule deploy…</DropdownMenu.Item>
         </DropdownMenu.Content>
