@@ -3,6 +3,7 @@
   import PropsTable from './PropsTable.svelte';
   import Snippet from './Snippet.svelte';
   import Popover from '../custom/popover-compound.js';
+  import Button from '../custom/Button.svelte';
 
   const barrelCode = `import { Popover } from '@dxd/kumo';`;
   const granularCode = `import { Popover } from '@dxd/kumo/components/popover';`;
@@ -26,14 +27,29 @@
   <button {...props}>Render-driven trigger</button>
 )} />`;
 
-  const sideCode = `<Popover.Content side="top">Top</Popover.Content>
-<Popover.Content side="bottom">Bottom</Popover.Content>
-<Popover.Content side="left">Left</Popover.Content>
-<Popover.Content side="right">Right</Popover.Content>`;
+  const positioningCode = `<script>
+  import { Popover, Button } from "@dxd/kumo";
+<\/script>
 
-  const alignmentCode = `<Popover.Content align="start">Start</Popover.Content>
-<Popover.Content align="center">Center</Popover.Content>
-<Popover.Content align="end">End</Popover.Content>`;
+<div class="flex flex-wrap gap-4">
+  {#each ["bottom", "top", "left", "right"] as side (side)}
+    <Popover.Root>
+      <Popover.Trigger>
+        {#snippet render({ props })}
+          <Button {...props} variant="secondary">{side}</Button>
+        {/snippet}
+      </Popover.Trigger>
+      <Popover.Portal>
+        <Popover.Content side={side}>
+          <Popover.Title>{side}</Popover.Title>
+          <Popover.Description>
+            {side === "bottom" ? "Popover on bottom (default)." : \`Popover on \${side}.\`}
+          </Popover.Description>
+        </Popover.Content>
+      </Popover.Portal>
+    </Popover.Root>
+  {/each}
+</div>`;
 
   const controlledCode = `<script>
   import { Popover } from "@dxd/kumo";
@@ -95,74 +111,31 @@
 </p>
 <Snippet code={renderCode} lang="svelte" />
 
-<h2>Placements and alignment</h2>
+<h3>Positioning</h3>
 <p>
-  <code>side</code> selects which edge of the trigger the popover opens toward;
-  <code>align</code> selects the alignment along that edge.
+  Use the <code>side</code> prop on <code>Popover.Content</code> to control where
+  the popover appears relative to the trigger.
 </p>
-<ComponentExample code={sideCode} controlled={false}>
-  <div class="grid grid-cols-2 gap-4">
-    <Popover.Root><Popover.Trigger>Top</Popover.Trigger>
-      <Popover.Portal><Popover.Content side="top">Top</Popover.Content></Popover.Portal>
-    </Popover.Root>
-    <Popover.Root><Popover.Trigger>Bottom</Popover.Trigger>
-      <Popover.Portal><Popover.Content side="bottom">Bottom</Popover.Content></Popover.Portal>
-    </Popover.Root>
-    <Popover.Root><Popover.Trigger>Left</Popover.Trigger>
-      <Popover.Portal><Popover.Content side="left">Left</Popover.Content></Popover.Portal>
-    </Popover.Root>
-    <Popover.Root><Popover.Trigger>Right</Popover.Trigger>
-      <Popover.Portal><Popover.Content side="right">Right</Popover.Content></Popover.Portal>
-    </Popover.Root>
+<ComponentExample code={positioningCode} controlled={false}>
+  <div class="flex flex-wrap gap-4">
+    {#each ['bottom', 'top', 'left', 'right'] as side (side)}
+      <Popover.Root>
+        <Popover.Trigger>
+          {#snippet render({ props })}
+            <Button {...props} variant="secondary">{side}</Button>
+          {/snippet}
+        </Popover.Trigger>
+        <Popover.Portal>
+          <Popover.Content side={side}>
+            <Popover.Title>{side}</Popover.Title>
+            <Popover.Description>
+              {side === 'bottom' ? 'Popover on bottom (default).' : `Popover on ${side}.`}
+            </Popover.Description>
+          </Popover.Content>
+        </Popover.Portal>
+      </Popover.Root>
+    {/each}
   </div>
-</ComponentExample>
-
-<h3>Variants</h3>
-<div class="not-prose overflow-x-auto">
-  <table class="w-full text-sm">
-    <thead>
-      <tr class="border-b border-kumo-hairline text-kumo-strong">
-        <th class="px-4 py-3 text-left font-semibold">side</th>
-        <th class="px-4 py-3 text-left font-semibold">Description</th>
-        <th class="px-4 py-3 text-left font-semibold">Use case</th>
-      </tr>
-    </thead>
-    <tbody class="text-kumo-strong">
-      <tr class="border-b border-kumo-hairline">
-        <td class="px-4 py-3 font-mono text-xs">top</td>
-        <td class="px-4 py-3 text-xs">Popover appears above the trigger</td>
-        <td class="px-4 py-3 text-xs">Tooltips above a control</td>
-      </tr>
-      <tr class="border-b border-kumo-hairline">
-        <td class="px-4 py-3 font-mono text-xs">bottom</td>
-        <td class="px-4 py-3 text-xs">Popover appears below the trigger</td>
-        <td class="px-4 py-3 text-xs">Default: menus and settings</td>
-      </tr>
-      <tr class="border-b border-kumo-hairline">
-        <td class="px-4 py-3 font-mono text-xs">left</td>
-        <td class="px-4 py-3 text-xs">Popover appears to the left of the trigger</td>
-        <td class="px-4 py-3 text-xs">Docked panels, right-to-left layouts</td>
-      </tr>
-      <tr class="border-b border-kumo-hairline">
-        <td class="px-4 py-3 font-mono text-xs">right</td>
-        <td class="px-4 py-3 text-xs">Popover appears to the right of the trigger</td>
-        <td class="px-4 py-3 text-xs">Side sheets, confirmations</td>
-      </tr>
-    </tbody>
-  </table>
-</div>
-
-<h3>Alignment</h3>
-<ComponentExample code={alignmentCode} controlled={false}>
-  <Popover.Root><Popover.Trigger>Start</Popover.Trigger>
-    <Popover.Portal><Popover.Content align="start">Start</Popover.Content></Popover.Portal>
-  </Popover.Root>
-  <Popover.Root><Popover.Trigger>Center</Popover.Trigger>
-    <Popover.Portal><Popover.Content align="center">Center</Popover.Content></Popover.Portal>
-  </Popover.Root>
-  <Popover.Root><Popover.Trigger>End</Popover.Trigger>
-    <Popover.Portal><Popover.Content align="end">End</Popover.Content></Popover.Portal>
-  </Popover.Root>
 </ComponentExample>
 
 <h2>Controlled open state</h2>

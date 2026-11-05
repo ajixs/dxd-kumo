@@ -15,6 +15,7 @@
     anchor = undefined,
     customAnchor = undefined,
     container = undefined,
+    avoidCollisions = false,
     ...rest
   } = $props();
 
@@ -32,6 +33,7 @@
     {align}
     {sideOffset}
     {alignOffset}
+    {avoidCollisions}
     strategy={strategy}
     {anchor}
     {customAnchor}

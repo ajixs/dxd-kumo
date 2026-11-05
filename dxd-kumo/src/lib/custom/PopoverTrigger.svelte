@@ -22,12 +22,17 @@
 </script>
 
 {#snippet defaultTriggerChild({ props })}
-  <button {...props} type="button" data-kumo-component="Popover" data-kumo-part="trigger">
+  <button {...props} type="button">
     {@render children?.()}
   </button>
 {/snippet}
 
+<!-- data-kumo-* diteruskan via restProps bits-ui sehingga menempel di DOM
+     untuk kasus default maupun render snippet (1:1 upstream yang menaruhnya
+     langsung pada PopoverBase.Trigger) -->
 <BitsPopover.Trigger
+  data-kumo-component="Popover"
+  data-kumo-part="trigger"
   class={classes}
   {disabled}
   {openOnHover}

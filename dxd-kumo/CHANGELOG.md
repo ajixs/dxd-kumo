@@ -31,6 +31,7 @@ Semua perubahan user-facing dicatat di sini, ditulis bareng kode di ronde yang s
 - `[collapsible]` Transisi panel disamakan dengan SidebarNav: grid `0fr → 1fr`, opacity, 250ms CSS `ease`; caret mengikuti timing nav 200ms. Controlled state direkonsiliasi setelah parent update agar tidak terjadi flicker close→open.
 - `[collapsible]` Semua preview dokumentasi kini memakai panel mounted yang sama dengan contoh Edit details, termasuk custom trigger, sehingga timing buka/tutup konsisten. Panel tertutup diberi `inert` + `aria-hidden` agar form/control yang tetap mounted tidak dapat difokuskan screen reader atau keyboard.
 - `[dropdown]` `DropdownMenuSubContent` offsetnya sekarang berasal dari `data-side` yang resolusi oleh primitive: `top`/`bottom` → sideOffset 8, alignOffset 0; `left`/`right` → sideOffset 2, alignOffset -6. Nilai caller (`sideOffset`/`alignOffset`) selalu menang, dan `onPlaced` dipanggil (bukan diabaikan). Test menutupi asumsi.
+- `[popover]` Placement `side="right"` (dan sisi lain) kini tidak ter-flip oleh `avoidCollisions`/`flip` middleware floating-ui: `PopoverContent` menerima prop `avoidCollisions` (default `false`) dan meneruskannya ke `BitsPopover.Content`, sehingga popup tetap muncul di sisi yang diminta meski lebar popup sedikit melebihi sisa ruang viewport. Diuji untuk ke-4 sisi (top/bottom/left/right): gap ~8px, centering silang, arrow visible.
 
 ## [layer-card] fungsi auto-detect layered ala Svelte (0.1.9.33)
 - Samakan fungsi dgn asli: layered vs surface auto-detect dari children (ada Primary/Secondary atau tidak).
