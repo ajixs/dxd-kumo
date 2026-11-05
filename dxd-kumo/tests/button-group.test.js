@@ -1,4 +1,5 @@
 import { cleanup, fireEvent, render } from '@testing-library/svelte';
+import { readFileSync } from 'node:fs';
 import { createRawSnippet } from 'svelte';
 import { afterEach, describe, expect, it } from 'vitest';
 import ButtonGroup from '../src/lib/custom/ButtonGroup.svelte';
@@ -313,6 +314,80 @@ describe('ButtonGroup split-button docs parity', () => {
     // second Button (the bug this test pins down).
     expect(container.textContent).toContain('<DropdownMenu.Trigger>');
     expect(container.textContent).toContain('{#snippet render(props)}');
+  });
+
+  it('opens a real dropdown from the Secondary example', async () => {
+    const { container } = render(ButtonGroupDoc);
+    await settle();
+
+    const previews = container.querySelectorAll('.component-preview');
+    const secondary = previews[2].querySelector('[role="group"]');
+    expect(secondary).toBeTruthy();
+
+    const trigger = secondary.querySelectorAll('button')[1];
+    expect(trigger).toHaveAttribute('aria-haspopup', 'menu');
+    await fireEvent.click(trigger);
+    await settle();
+
+    expect(trigger).toHaveAttribute('aria-expanded', 'true');
+    const item = Array.from(document.querySelectorAll('[role="menuitem"]')).find((node) =>
+      node.textContent.includes('Save as draft'),
+    );
+    expect(item).toBeTruthy();
+  });
+
+  it('opens a real dropdown from every Sizes example and keeps each pair aligned', async () => {
+    const { container } = render(ButtonGroupDoc);
+    await settle();
+
+    const previews = container.querySelectorAll('.component-preview');
+    const groups = Array.from(previews[3].querySelectorAll('[role="group"]'));
+    expect(groups).toHaveLength(3);
+
+    // sm / base / lg must each keep the trigger on the same size token as the
+    // label. jsdom has no layout engine, so assert the size contract rather
+    // than a 0px bounding box (real heights verified in the browser).
+    const dimension = (el) => {
+      const token = el.className
+        .split(/\s+/)
+        .find((name) => /^(?:h|size)-\d+(?:\.\d+)?$/.test(name));
+      return token ? token.replace(/^(?:h|size)-/, '') : undefined;
+    };
+    const expectedSizes = ['6.5', '9', '10'];
+    const expectedIcons = ['14', '18', '18'];
+    groups.forEach((group, index) => {
+      const [label, trigger] = group.querySelectorAll('button');
+      expect(dimension(label)).toBe(expectedSizes[index]);
+      expect(dimension(trigger)).toBe(expectedSizes[index]);
+      // The caret scales with the button so a 26px sm control is not crowded
+      // by a base-size icon.
+      expect(trigger.querySelector('svg')).toHaveAttribute('width', expectedIcons[index]);
+    });
+
+    for (const group of groups) {
+      const trigger = group.querySelectorAll('button')[1];
+      expect(trigger).toHaveAttribute('aria-haspopup', 'menu');
+      await fireEvent.click(trigger);
+      await settle();
+      expect(trigger).toHaveAttribute('aria-expanded', 'true');
+      const item = Array.from(document.querySelectorAll('[role="menuitem"]')).find((node) =>
+        node.textContent.includes('Deploy to staging'),
+      );
+      expect(item).toBeTruthy();
+      await fireEvent.keyDown(document, { key: 'Escape' });
+      await settle();
+    }
+  });
+
+  it('documents the Secondary and Sizes examples as real DropdownMenu compositions', () => {
+    // Read the docs source: the copied snippet for these two sections must be
+    // the same DropdownMenu composition that renders, not an inert Button pair.
+    const source = readFileSync(`${process.cwd()}/src/lib/docs/ButtonGroupDoc.svelte`, 'utf8');
+    const secondary = source.slice(source.indexOf('const secondaryCode'), source.indexOf('const sizesCode'));
+    const sizes = source.slice(source.indexOf('const sizesCode'), source.indexOf('</script>'));
+
+    expect(secondary).toContain('<DropdownMenu.Trigger>');
+    expect(sizes.split('<DropdownMenu.Trigger>').length - 1).toBe(3);
   });
 
   it('records the ButtonGroup changelog entry in the package changelog, not the repo root', async () => {
