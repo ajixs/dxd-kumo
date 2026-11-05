@@ -103,6 +103,7 @@ export const AVAILABLE_SLUGS = [
   'code-highlighted',
   'cloudflare-logo',
   'link',
+  'popover',
   'surface',
 ];
 

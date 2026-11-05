@@ -69,3 +69,6 @@ export { surfaceVariants, KUMO_SURFACE_VARIANTS, KUMO_SURFACE_DEFAULT_VARIANTS }
 import DropdownMenu from './dropdown-compound.js';
 export { DropdownMenu };
 export { dropdownVariants, KUMO_DROPDOWN_VARIANTS, KUMO_DROPDOWN_DEFAULT_VARIANTS } from './dropdown-variants.js';
+import Popover from './popover-compound.js';
+export { Popover };
+export { popoverVariants, KUMO_POPOVER_VARIANTS, KUMO_POPOVER_DEFAULT_VARIANTS } from './popover-variants.js';
