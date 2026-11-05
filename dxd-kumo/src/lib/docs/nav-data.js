@@ -86,6 +86,7 @@ export const AVAILABLE_SLUGS = [
   'loader',
   'tooltip',
   'button',
+  'button-group',
   'label',
   'field',
   'input',

@@ -12,7 +12,7 @@ Status: **✅ port** = ada di `dxd-kumo/src/lib/custom/` + `*Doc.svelte` + regis
 | 3 | banner | ⬜ belum | M3 | compound; dep link |
 | 4 | breadcrumbs | ⬜ belum | M3 | dep button+loader (✓) |
 | 5 | button | ✅ port | M1 | Button + LinkButton + RefreshButton + button-variants; registry ada |
-| 6 | button-group | ⬜ belum | M1* | zero-dep, dipakai layer-dialog M3 |
+| 6 | button-group | ✅ port | M1* | zero-dep — layout wrapper split button, dipakai layer-dialog M3 |
 | 7 | chart | ⬜ belum | M5 | TERBERAT (echarts, 17 file) |
 | 8 | checkbox | ⬜ belum | M2 | dep label |
 | 9 | clipboard-text | ⬜ belum | M4 | dep button+input |
@@ -57,17 +57,17 @@ Status: **✅ port** = ada di `dxd-kumo/src/lib/custom/` + `*Doc.svelte` + regis
 | 48 | toolbar | ⬜ belum | M3 | dep input+input-group |
 | 49 | tooltip | ✅ port | M1 | Tooltip.svelte + tooltip-variants (+ .bits.bak) |
 
-**Total: 49 → 17 port (badge, button, cloudflare-logo, code, collapsible, field, grid, input, input-group, label, layer-card, loader, meter, surface, text, tooltip, + InputArea di modul input) · 32 belum.**
+**Total: 49 → 18 port (badge, button, button-group, cloudflare-logo, code, collapsible, field, grid, input, input-group, label, layer-card, loader, meter, surface, text, tooltip, + InputArea di modul input) · 31 belum.**
 
 ## 2. Docs pages (original/packages/kumo-docs-astro/src/pages/components — 46 file)
 
 | Halaman docs | Status | Doc.svelte |
 |---|---|---|
-| badge, button, cloudflare-logo, code-highlighted, collapsible, field, grid, input, input-area, input-group, label, layer-card, loader, meter, surface, text, tooltip | ✅ port | Masing-masing memiliki `*Doc.svelte` |
+| badge, button, button-group, cloudflare-logo, code-highlighted, collapsible, field, grid, input, input-area, input-group, label, layer-card, loader, meter, surface, text, tooltip | ✅ port | Masing-masing memiliki `*Doc.svelte` |
 | icon (utility docs) | ✅ port | IconDoc.svelte |
 | halaman lainnya | 🟨 stub | StubDoc.svelte (fallback via App.svelte) |
 
-**Route docs aktif: 18** (16 komponen di atas — `code` & `code-highlighted` berbagi satu Doc — + Icon + Surface) · slug lainnya tetap memakai `StubDoc.svelte` sampai di-port.
+**Route docs aktif: 20** (18 baris di atas — `code` & `code-highlighted` berbagi satu Doc — + Icon + Surface) · slug lainnya tetap memakai `StubDoc.svelte` sampai di-port.
 
 ## 3. Charts (pages/charts — 6 file: index, colors, custom, maps, sankey, timeseries)
 
@@ -98,8 +98,8 @@ installation, contributing, colors, accessibility, figma, cli, skill, registry, 
 
 | Kategori | Total | Port | Stub | Belum |
 |---|---|---|---|---|
-| Library components | 49 | 3 | — | 46 |
-| Docs components | 46 | 3 | 43 | — |
+| Library components | 49 | 18 | — | 31 |
+| Docs components | 46 | 20 | 26 | — |
 | Charts | 6 | 0 | 6 | — |
 | Blocks | 3 | 0 | 3 | — |
 | Static | 10 | — | — | (n/a audit ini) |

@@ -1,0 +1,153 @@
+<script>
+  import Button from '../custom/Button.svelte';
+  import ButtonGroup from '../custom/ButtonGroup.svelte';
+  import Icon from '../custom/Icon.svelte';
+  import ComponentExample from './ComponentExample.svelte';
+  import PropsTable from './PropsTable.svelte';
+  import Snippet from './Snippet.svelte';
+
+  const barrelCode = `import { ButtonGroup } from '@dxd/kumo';`;
+  const granularCode = `import { ButtonGroup } from '@dxd/kumo/components/button-group';`;
+
+  const heroCode = `<ButtonGroup aria-label="Deploy">
+  <Button variant="primary">Deploy</Button>
+  <Button variant="primary" shape="square" aria-label="More deploy options">
+    <Icon name="caret-down" size={18} />
+  </Button>
+</ButtonGroup>`;
+
+  const usageCode = `<ButtonGroup aria-label="Deploy">
+  <Button variant="primary">Deploy</Button>
+  <Button variant="primary" shape="square" aria-label="More deploy options">
+    <Icon name="caret-down" size={18} />
+  </Button>
+</ButtonGroup>`;
+
+  const splitCode = `<ButtonGroup aria-label="Deploy">
+  <Button variant="primary">Deploy</Button>
+  <Button variant="primary" shape="square" aria-label="More deploy options">
+    <Icon name="caret-down" size={18} />
+  </Button>
+</ButtonGroup>`;
+
+  const secondaryCode = `<ButtonGroup aria-label="Save">
+  <Button variant="secondary">Save</Button>
+  <Button variant="secondary" shape="square" aria-label="More save options">
+    <Icon name="caret-down" size={18} />
+  </Button>
+</ButtonGroup>`;
+
+  const sizesCode = `<div class="flex flex-wrap items-center gap-4">
+  <ButtonGroup aria-label="Deploy">
+    <Button size="sm" variant="primary">Deploy</Button>
+    <Button size="sm" variant="primary" shape="square" aria-label="More deploy options">
+      <Icon name="caret-down" size={18} />
+    </Button>
+  </ButtonGroup>
+  <ButtonGroup aria-label="Deploy">
+    <Button variant="primary">Deploy</Button>
+    <Button variant="primary" shape="square" aria-label="More deploy options">
+      <Icon name="caret-down" size={18} />
+    </Button>
+  </ButtonGroup>
+  <ButtonGroup aria-label="Deploy">
+    <Button size="lg" variant="primary">Deploy</Button>
+    <Button size="lg" variant="primary" shape="square" aria-label="More deploy options">
+      <Icon name="caret-down" size={18} />
+    </Button>
+  </ButtonGroup>
+</div>`;
+</script>
+
+<h1>Button Group</h1>
+<p>Joins a primary action and a dropdown trigger into a single split button.</p>
+
+<ComponentExample code={heroCode} controlled={false}>
+  <ButtonGroup aria-label="Deploy">
+    <Button variant="primary">Deploy</Button>
+    <Button variant="primary" shape="square" aria-label="More deploy options">
+      <Icon name="caret-down" size={18} />
+    </Button>
+  </ButtonGroup>
+</ComponentExample>
+
+<h2>When to use</h2>
+<p>
+  <code>ButtonGroup</code> joins a small set of tightly-coupled buttons into a single
+  control — most commonly a <strong>split button</strong>: a primary action next to a
+  dropdown trigger for related, secondary actions.
+</p>
+<p>
+  <strong>Grouping multiple independent buttons or inputs?</strong> Use <code>Toolbar</code>
+  instead. A toolbar (for example a formatting bar or a page-level set of actions) needs
+  roaming-focus keyboard semantics that <code>ButtonGroup</code> intentionally does not provide.
+</p>
+
+<h2>Installation</h2>
+<h3>Barrel</h3>
+<Snippet code={barrelCode} lang="js" />
+<h3>Granular</h3>
+<Snippet code={granularCode} lang="js" />
+
+<h2>Usage</h2>
+<p>
+  <code>ButtonGroup</code> is a layout wrapper. Its children keep their own <code>variant</code>,
+  <code>size</code>, and <code>shape</code> — the group only flattens the inner corners and
+  overlaps borders so the buttons share a single seam. Give the group an <code>aria-label</code>
+  describing the action, and give the icon-only trigger its own <code>aria-label</code>. The
+  group always renders with <code>role="group"</code> so assistive technology treats the
+  children as a related set.
+</p>
+<Snippet code={usageCode} lang="svelte" />
+
+<h2>Examples</h2>
+
+<h3>Split button</h3>
+<p>A primary action joined with a dropdown trigger for secondary actions.</p>
+<ComponentExample code={splitCode} controlled={false}>
+  <ButtonGroup aria-label="Deploy">
+    <Button variant="primary">Deploy</Button>
+    <Button variant="primary" shape="square" aria-label="More deploy options">
+      <Icon name="caret-down" size={18} />
+    </Button>
+  </ButtonGroup>
+</ComponentExample>
+
+<h3>Secondary</h3>
+<p>Split buttons work with any button variant.</p>
+<ComponentExample code={secondaryCode} controlled={false}>
+  <ButtonGroup aria-label="Save">
+    <Button variant="secondary">Save</Button>
+    <Button variant="secondary" shape="square" aria-label="More save options">
+      <Icon name="caret-down" size={18} />
+    </Button>
+  </ButtonGroup>
+</ComponentExample>
+
+<h3>Sizes</h3>
+<p>Match the <code>size</code> on both buttons to keep the split button aligned.</p>
+<ComponentExample code={sizesCode} controlled={false}>
+  <div class="flex flex-wrap items-center gap-4">
+    <ButtonGroup aria-label="Deploy">
+      <Button size="sm" variant="primary">Deploy</Button>
+      <Button size="sm" variant="primary" shape="square" aria-label="More deploy options">
+        <Icon name="caret-down" size={18} />
+      </Button>
+    </ButtonGroup>
+    <ButtonGroup aria-label="Deploy">
+      <Button variant="primary">Deploy</Button>
+      <Button variant="primary" shape="square" aria-label="More deploy options">
+        <Icon name="caret-down" size={18} />
+      </Button>
+    </ButtonGroup>
+    <ButtonGroup aria-label="Deploy">
+      <Button size="lg" variant="primary">Deploy</Button>
+      <Button size="lg" variant="primary" shape="square" aria-label="More deploy options">
+        <Icon name="caret-down" size={18} />
+      </Button>
+    </ButtonGroup>
+  </div>
+</ComponentExample>
+
+<h2>API Reference</h2>
+<PropsTable component="ButtonGroup" />

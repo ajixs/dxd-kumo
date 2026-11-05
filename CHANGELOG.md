@@ -1,5 +1,7 @@
 # Changelog
 
+- [button-group] Port ButtonGroup ke Svelte: layout wrapper `role="group"` untuk tombol-adjacent (split button), `data-kumo-component`, flat border-radius + overlap 1px antar anak, drop shadow per-tombol dihapus, child di-stack saat focus-visible; halaman docs (installation/usage/examples/API), registry, nav slug, ekspor barrel + granular.
+
 - [snippet-controlled] Aktifkan controlled editing pada seluruh demo `ComponentExample`, dengan renderer allowlist untuk komponen datar dan fallback aman untuk markup bersarang.
 - [snippet-ui] Samakan ukuran tombol pencil/check dengan tombol copy: 1.625rem persegi.
 - [snippet-parser] Tambahkan primitive props untuk Text, Input, Label, dan contoh docs terkait.
