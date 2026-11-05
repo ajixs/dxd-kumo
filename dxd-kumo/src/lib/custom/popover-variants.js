@@ -41,7 +41,8 @@ export function popoverVariants({
 } = {}) {
   return [
     // 1:1 dengan `popupBaseClassName` upstream (popover.tsx:184).
-    'flex flex-col rounded-lg bg-kumo-base px-4 py-3 text-sm text-kumo-default',
+    // `relative` dibutuhkan arrow untuk menempel di tepi popup.
+    'relative flex flex-col rounded-lg bg-kumo-base px-4 py-3 text-sm text-kumo-default',
     'shadow-md outline outline-kumo-line kumo-popover-popup',
     // Base UI memakai `origin-(--transform-origin)`;
     // bits-ui mengekspos var yang sama sebagai `--bits-floating-transform-origin`.

@@ -77,6 +77,37 @@ h2 { font-size: var(--text-lg); font-weight: 600; margin-top: 24px; }
   outline-offset: -1px;
 }
 
+/* Popover arrow — penempatan 1:1 dengan `PopoverArrow` upstream (popover.tsx).
+   Arrow adalah anak langsung popup, jadi posisinya dibaca dari `data-side` popup
+   induk: tetap di tengah tepi yang menghadap trigger, dan ikut benar kalau
+   floating-ui membalik placement (flip). */
+.kumo-popover-arrow {
+  position: absolute;
+  display: flex;
+  width: 20px;
+  height: 10px;
+}
+.kumo-popover-popup[data-side='bottom'] > .kumo-popover-arrow {
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.kumo-popover-popup[data-side='top'] > .kumo-popover-arrow {
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%) rotate(180deg);
+}
+.kumo-popover-popup[data-side='left'] > .kumo-popover-arrow {
+  right: -13px;
+  top: 50%;
+  transform: translateY(-50%) rotate(90deg);
+}
+.kumo-popover-popup[data-side='right'] > .kumo-popover-arrow {
+  left: -13px;
+  top: 50%;
+  transform: translateY(-50%) rotate(-90deg);
+}
+
 /* Refresh animation for RefreshButton (port kumo.css) */
 @keyframes refresh {
   from {

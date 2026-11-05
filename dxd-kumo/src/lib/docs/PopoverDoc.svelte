@@ -14,7 +14,7 @@
 <Popover.Root>
   <Popover.Trigger>Open popover</Popover.Trigger>
   <Popover.Portal>
-    <Popover.Content side="bottom" align="start">
+    <Popover.Content side="bottom">
       <Popover.Title>Notifications</Popover.Title>
       <Popover.Description>You have 1 new message.</Popover.Description>
       <Popover.Close>Close</Popover.Close>
@@ -44,7 +44,7 @@
 <Popover.Root bind:open>
   <Popover.Trigger>{open ? 'Close' : 'Open popover'}</Popover.Trigger>
   <Popover.Portal>
-    <Popover.Content side="bottom" align="start">
+    <Popover.Content side="bottom">
       {open ? 'Open content' : 'Nothing to see'}
       <Popover.Close on:click={() => (open = false)}>Close</Popover.Close>
     </Popover.Content>
@@ -63,7 +63,7 @@
   <Popover.Root>
     <Popover.Trigger>Open popover</Popover.Trigger>
     <Popover.Portal>
-      <Popover.Content side="bottom" align="start">
+      <Popover.Content side="bottom">
         <Popover.Title>Notifications</Popover.Title>
         <Popover.Description>You have 1 new message.</Popover.Description>
         <Popover.Close>Close</Popover.Close>

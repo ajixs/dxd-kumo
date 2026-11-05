@@ -54,7 +54,7 @@ describe('popover contract (upstream parity)', () => {
 
   it('popup classes are 1:1 with the upstream popupBaseClassName', () => {
     const c = popoverVariants();
-    expect(c).toContain('flex flex-col rounded-lg bg-kumo-base px-4 py-3 text-sm text-kumo-default');
+    expect(c).toContain('relative flex flex-col rounded-lg bg-kumo-base px-4 py-3 text-sm text-kumo-default');
     expect(c).toContain('shadow-md outline outline-kumo-line kumo-popover-popup');
     expect(c).toContain('origin-[var(--bits-floating-transform-origin)]');
     expect(c).toContain('transition-[transform,scale,opacity] duration-150');
@@ -150,23 +150,24 @@ describe('popover rendering', () => {
     expect(close.tagName).toBe('BUTTON');
   });
 
-  it('renders the 1:1 arrow span with rotation classes and the 3-path SVG', async () => {
+  it('renders the 1:1 arrow with the 3-path SVG, centred on the facing edge', async () => {
     const { container } = render(PopoverCompoundFixture);
     await settle();
     const trigger = container.querySelector('[data-testid="popover-trigger"]');
     await fireEvent.click(trigger);
     await settle();
 
+    const popup = document.querySelector('[data-testid="popover-content"]');
     const arrow = document.querySelector('[data-kumo-part="arrow"]');
     expect(arrow).not.toBeNull();
-    expect(arrow.className).toContain('flex');
-    expect(arrow.className).toContain('data-[side=bottom]:-top-2');
-    expect(arrow.className).toContain('data-[side=left]:right-[-13px]');
-    expect(arrow.className).toContain('data-[side=right]:left-[-13px]');
-    expect(arrow.className).toContain('data-[side=top]:rotate-180');
-    // tidak ada margin negatif ekstra di luar upstream
-    expect(arrow.className).not.toContain('-mt-');
-    expect(arrow.className).not.toContain('-mb-');
+    // anak langsung popup, supaya CSS `[data-side=…] > .kumo-popover-arrow` kena
+    expect(arrow.parentElement).toBe(popup);
+    expect(arrow).toHaveClass('kumo-popover-arrow');
+    // popup harus `relative` agar arrow bisa menempel di tepi
+    expect(popup).toHaveClass('relative');
+    // arrow tidak boleh membawa inline style dari middleware bits-ui (yang
+    // menyembunyikannya di side left/right)
+    expect(arrow.getAttribute('style')).toBeNull();
 
     const svg = arrow.querySelector('svg');
     expect(svg).not.toBeNull();
@@ -174,8 +175,6 @@ describe('popover rendering', () => {
     expect(svg.querySelector('.fill-kumo-base')).not.toBeNull();
     expect(svg.querySelector('.fill-kumo-arrow-edge')).not.toBeNull();
     expect(svg.querySelector('.fill-kumo-arrow-stroke')).not.toBeNull();
-    // arrow harus anak langsung dari popup
-    expect(arrow.parentElement).toBe(document.querySelector('[data-testid="popover-content"]'));
   });
 
   it('caller classes are applied on the popup surface', async () => {
