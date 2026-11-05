@@ -75,7 +75,10 @@
   .component-example-code :global(.snippet-block) {
     margin: 0;
   }
-  .component-example-code :global(.snippet-block pre) {
+  /* Demo code panel: flush against the preview box above (1:1 upstream
+     ComponentExample.astro `pre.astro-code` override). */
+  .component-example-code :global(.snippet-block pre.shiki),
+  .component-example-code :global(.snippet-block pre.snippet-pre) {
     border-radius: 0 0 0.5rem 0.5rem;
     border-top: 0;
   }

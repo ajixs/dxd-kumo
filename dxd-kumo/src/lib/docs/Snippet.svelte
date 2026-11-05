@@ -1,7 +1,6 @@
 <script>
   import Icon from '../custom/Icon.svelte';
-  import { createHighlighterCore } from 'shiki/core';
-  import { createJavaScriptRegexEngine } from 'shiki/engine/javascript';
+  import { CODE_LANG_MAP, getCodeHighlighter } from './code-highlighter.js';
 
   let { code = '', lang = 'svelte', editable = false, onDraftChange = null } = $props();
 
@@ -10,34 +9,6 @@
   let timer;
   let editing = $state(false);
   let editDraft = $state('');
-  let highlighterPromise;
-
-  async function getHighlighter() {
-    if (!highlighterPromise) {
-      highlighterPromise = (async () => {
-        const [svelteLang, jsLang, tsLang, tsxLang, bashLang, cssLang, jsonLang, githubLight, vesper] = await Promise.all([
-          import('shiki/langs/svelte.mjs'),
-          import('shiki/langs/javascript.mjs'),
-          import('shiki/langs/typescript.mjs'),
-          import('shiki/langs/tsx.mjs'),
-          import('shiki/langs/bash.mjs'),
-          import('shiki/langs/css.mjs'),
-          import('shiki/langs/json.mjs'),
-          import('shiki/themes/github-light.mjs'),
-          import('shiki/themes/vesper.mjs'),
-        ]);
-        const hl = await createHighlighterCore({
-          themes: [githubLight.default, vesper.default],
-          langs: [svelteLang.default, jsLang.default, tsLang.default, tsxLang.default, bashLang.default, cssLang.default, jsonLang.default],
-          engine: createJavaScriptRegexEngine(),
-        });
-        return hl;
-      })();
-    }
-    return highlighterPromise;
-  }
-
-  const LANG_MAP = { svelte: 'svelte', js: 'javascript', ts: 'typescript', tsx: 'tsx', bash: 'bash', css: 'css', json: 'json' };
 
   $effect(() => {
     // Capture reactive props before the first await; Svelte only tracks synchronous reads.
@@ -46,13 +17,15 @@
     let cancelled = false;
     (async () => {
       try {
-        const hl = await getHighlighter();
+        const highlighter = await getCodeHighlighter();
         if (cancelled) return;
-        html = hl.codeToHtml(source, {
-          lang: LANG_MAP[sourceLang] ?? 'svelte',
+        html = highlighter.codeToHtml(source, {
+          lang: CODE_LANG_MAP[sourceLang] ?? 'svelte',
           themes: { light: 'github-light', dark: 'vesper' },
         });
-      } catch (e) { if (!cancelled) console.error('[Snippet] shiki failed:', e); }
+      } catch (error) {
+        if (!cancelled) console.error('[Snippet] shiki failed:', error);
+      }
     })();
     return () => { cancelled = true; };
   });
@@ -92,8 +65,10 @@
   {#if editable && editing}
     <textarea class="snippet-edit" value={editDraft} oninput={handleInput} rows={Math.min(24, Math.max(4, editDraft.split('\n').length + 1))} spellcheck="false"></textarea>
   {:else if html}
-    <!-- eslint-disable-next-line svelte/no-at-html-tags -->
-    {@html html}
+    <div class="snippet-shiki">
+      <!-- eslint-disable-next-line svelte/no-at-html-tags -->
+      {@html html}
+    </div>
   {:else}<pre class="snippet-pre"><code>{code}</code></pre>{/if}
   <div class="snippet-actions">
     {#if editable}
@@ -127,17 +102,22 @@
     border-radius: 0.5rem;
     border: 1px solid var(--color-kumo-hairline);
     margin: 0;
-    padding: 0.875rem 2.5rem 0.875rem 1rem;
+    /* 1:1 upstream `.code-block .astro-code`: right padding clears the copy button */
+    padding: 0.875rem 2rem 0.875rem 1rem;
     font-size: 0.875rem;
     line-height: 1.5;
     overflow-x: auto;
-    background: var(--color-kumo-recessed);
   }
   .snippet-pre code {
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     background: none;
     padding: 0;
     color: var(--text-color-kumo-default);
+  }
+  /* Plain fallback (no Shiki yet) needs its own surface; the highlighted path
+     keeps Shiki's inline theme background, exactly like upstream. */
+  .snippet-pre {
+    background: var(--color-kumo-recessed);
   }
   /* Shiki: light pakai inline style bawaan Shiki; dark override via data-mode (1:1 global.css source) */
   .snippet-block :global(pre.shiki) {
