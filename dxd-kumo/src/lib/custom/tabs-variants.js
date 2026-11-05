@@ -82,10 +82,10 @@ export function tabsVariants({
 
   const indicator = [
     'absolute left-0 z-1',
-    'w-(--active-tab-width) translate-x-(--active-tab-left) transition-all duration-200',
+    'transition-all duration-200',
     isSegmented &&
       [
-        'top-(--active-tab-top) h-(--active-tab-height) bg-kumo-base shadow-sm ring ring-kumo-line',
+        'bg-kumo-base shadow-sm ring ring-kumo-line',
         isSm ? 'rounded' : 'rounded-md',
       ].join(' '),
     isUnderline && 'bottom-0 h-0.5 bg-kumo-brand',

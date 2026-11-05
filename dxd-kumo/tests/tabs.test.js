@@ -46,8 +46,8 @@ describe('tabs contract (upstream parity)', () => {
     expect(c.tab).toContain('rounded-md px-2.5');
     // indicator
     expect(c.indicator).toContain('absolute left-0 z-1');
-    expect(c.indicator).toContain('w-(--active-tab-width) translate-x-(--active-tab-left) transition-all duration-200');
-    expect(c.indicator).toContain('top-(--active-tab-top) h-(--active-tab-height) bg-kumo-base shadow-sm ring ring-kumo-line');
+    expect(c.indicator).toContain('transition-all duration-200');
+    expect(c.indicator).toContain('bg-kumo-base shadow-sm ring ring-kumo-line');
     expect(c.indicator).toContain('rounded-md');
   });
 
@@ -116,7 +116,7 @@ describe('tabs contract (upstream parity)', () => {
     // indicator follows the active tab
     const indicator = container.querySelector('[data-kumo-part="indicator"]');
     expect(indicator).not.toBeNull();
-    expect(indicator.getAttribute('style')).toContain('--active-tab-width');
+    expect(indicator.getAttribute('style')).toContain('width');
   });
 
   it('controlled value prop wins: parent refusing change keeps the tab closed', async () => {

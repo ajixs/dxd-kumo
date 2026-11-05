@@ -67,7 +67,6 @@
     justify-content: center;
     border-radius: 0.5rem 0.5rem 0 0;
     border: 1px solid var(--color-kumo-hairline);
-    border-bottom: 0;
     background: var(--color-kumo-canvas);
     padding: 1.5rem;
     gap: 0.5rem;
