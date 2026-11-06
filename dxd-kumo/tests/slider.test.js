@@ -21,13 +21,26 @@ describe('Slider', () => {
     expect(sliders).toHaveLength(2);
   });
 
-  it('meng-apply size variant "sm" (shell h-6, thumb w-3.5)', () => {
+  it('meng-apply size variant "sm" (shell h-6 rounded-md, thumb w-4 rounded)', () => {
     const { container } = render(Slider, { props: { min: 0, max: 100, defaultValue: 50, size: 'sm' } });
     const shell = container.querySelector('.bg-kumo-recessed');
     expect(shell).toBeInTheDocument();
     expect(shell?.classList.toString()).toContain('h-6');
+    expect(shell?.classList.toString()).toContain('rounded-md');
     const thumb = container.querySelector('[role="slider"]');
-    expect(thumb?.classList.toString()).toContain('w-3.5');
+    expect(thumb?.classList.toString()).toContain('w-4');
+    expect(thumb?.classList.toString()).toContain('rounded');
+    const indicator = container.querySelector('[data-slider-range]');
+    expect(indicator?.classList.toString()).toContain('rounded');
+    expect(indicator?.classList.toString()).not.toContain('rounded-md');
+  });
+
+  it('indicator punya tinggi penuh (bits-ui default 0 → shell kosong)', () => {
+    const { container } = render(Slider, { props: { min: 0, max: 100, defaultValue: 50 } });
+    const indicator = container.querySelector('[data-slider-range]');
+    expect(indicator).toBeInTheDocument();
+    expect(indicator?.classList.toString()).toContain('h-full');
+    expect(indicator?.classList.toString()).toContain('rounded-md');
   });
 
   it('meng-apply size variant "base" (default, shell h-8 rounded-lg)', () => {

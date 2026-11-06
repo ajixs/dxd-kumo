@@ -1,7 +1,7 @@
 # PROGRESS — Milestone 1 (M1 / M1D)
 
 Dokumen acuan progres port Kumo (React) → Svelte 5 di `dxd-kumo`.
-Terakhir diperbarui: **6 November 2026** · build **0.1.29.226**
+Terakhir diperbarui: **6 November 2026** · build **0.1.29.227**
 
 ## Ringkasan
 
@@ -9,7 +9,7 @@ Terakhir diperbarui: **6 November 2026** · build **0.1.29.226**
 |---|---|
 | Komponen M1 selesai | **24 / 24** (100%) |
 | Komponen M2 selesai | **2 / 11** — checkbox, slider |
-| Test suite | **378 test / 37 file** lulus |
+| Test suite | **379 test / 37 file** lulus |
 | `svelte-check` | **0 error**, 13 warning (pola snapshot yang disengaja) |
 | Build produksi | hijau (`npm run build`) |
 | Halaman docs aktif | **28** route (`PAGES` di `App.svelte`) |
@@ -92,11 +92,28 @@ Laporan user: "secara fungsi benar, tapi secara tampilan belum 1:1". Akar masala
    - Fix: blok `:root` dan `[data-mode='dark']` diubah ke bentuk `var(..., fallback)` persis upstream. Ikut terkoreksi `--color-kumo-fill-hover` dark (lokal 37.1%, upstream 26.9% via `--color-neutral-800`).
 3. **Root cause #3 — geometri indicator.** bits-ui `Slider.Range` berhenti di **center** thumb; Base UI (upstream) memanjang sampai **tepi** thumb (+8px). Terukur: single upstream `indRight − thumbCenter = +8`, lokal `0`; range upstream `indRight − lastThumbRight = 0`, lokal `−8`.
    - Fix: `-mr-2 pr-2` pada `BitsSlider.Range` (semua tipe) + `-ml-2 pl-2` tetap untuk multiple. Sesudah fix: single `+8` dan range `0` — sama dengan upstream.
-4. **Demo parity:** `defaultValue` Basic 50 → **40**, Range `[20,80]` → **`[25,75]`**, mengikuti demo upstream.
+4. **Root cause #4 — indicator TIDAK PUNYA TINGGI (kotak slider kosong).** Ini yang paling kelihatan: `BitsSlider.Range` dirender `position:absolute; left:0%; right:59%` tanpa tinggi → `height: 0px`. Fill putihnya sama sekali tak terlihat, yang tampak hanya track recessed. Upstream: `position:relative; height:inherit` → 26px.
+   - Fix: tambah `h-full` pada `BitsSlider.Range`. Sesudah: `indH = 26`, `indTopRel = 3` (sama dengan thumb dan sama dengan live).
+5. **Varian `sm` ternyata salah 3 kelas.** Upstream sm: shell `h-6 rounded-md`, thumb `w-4 rounded`, indicator `rounded`. Port lokal: shell `h-6 rounded` (4px, harusnya 6px), thumb `w-3.5` (14px, harusnya 16px), indicator selalu `rounded-md`.
+   - Fix: `slider-variants.js` sekarang mengembalikan `{ shell, thumb, indicator }`; radius indicator mengikuti size (`rounded` sm / `rounded-md` base). Verifikasi: sm shell 24px/6px, thumb 16×18/4px, indH 18/4px — identik live.
+6. **Demo parity:** `defaultValue` Basic 50 → **40**, Range `[20,80]` → **`[25,75]`**, mengikuti demo upstream.
+
+**Tabel parity final (lokal = live, diukur dari `getBoundingClientRect` + `getComputedStyle`):**
+
+| Ukuran | base (live) | base (lokal) | sm (live) | sm (lokal) |
+|---|---|---|---|---|
+| shell height | 32 | 32 | 24 | 24 |
+| shell radius | 8px | 8px | 6px | 6px |
+| thumb | 16×26 | 16×26 | 16×18 | 16×18 |
+| thumb radius | 6px | 6px | 4px | 4px |
+| indicator height | 26 | 26 | 18 | 18 |
+| indicator radius | 6px | 6px | 4px | 4px |
+| indicator top offset | 3 | 3 | 3 | 3 |
+
 
 **Bukti parity (computed style, light mode, lokal = live):** shell `oklch(0.965 0 0)`, indicator `oklch(0.9875 0 0)`, badge `oklch(0.12 0 0)` / teks `oklch(0.97 0 none)`, grip `oklab(0.12 0 0 / 0.25)`, label `oklch(0.205 0 none)`, min/max `oklch(0.556 0 none)`. Dark mode sudah sama sejak awal (15% / 32% / 0.985).
 
-**Gates:** 378 test lulus (37 file) · svelte-check 0 error/13 warning · `npm run build` hijau · build **0.1.29.226**.
+**Gates:** 379 test lulus (37 file) · svelte-check 0 error/13 warning · `npm run build` hijau · build **0.1.29.227**.
 
 ## Gap / catatan terbuka
 
@@ -107,9 +124,9 @@ Laporan user: "secara fungsi benar, tapi secara tampilan belum 1:1". Akar masala
 
 ## Verifikasi terakhir (6 Nov 2026)
 
-- `npx vitest run` → 37 file, **378 test lulus**.
+- `npx vitest run` → 37 file, **379 test lulus**.
 - `npx svelte-check` → **0 error, 13 warning** (pola snapshot yang disengaja).
-- `npm run build` → hijau, versi `0.1.29.226`.
+- `npm run build` → hijau, versi `0.1.29.227`.
 - Audit browser 28 route: 0 console error.
 - Uji klik mouse asli: `/radio` 18/18 grup interaktif bolak-balik normal (2 grup `disabled` dikecualikan), `/tabs` 10/10 tablist, `/switch` 23/23 switch interaktif (2 `disabled` dikecualikan).
 

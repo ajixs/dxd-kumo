@@ -146,7 +146,9 @@
              fill tepat di tepi kiri thumb pertama. -->
         <BitsSlider.Range
           class={cn(
-            'box-content! rounded-md bg-kumo-overlay shadow-sm ring ring-kumo-line -mr-2 pr-2',
+            'box-content! bg-kumo-overlay shadow-sm ring ring-kumo-line -mr-2 pr-2',
+            'h-full',
+            variants.indicator,
             sliderType === 'multiple' ? '-ml-2 pl-2' : ''
           )}
         />
