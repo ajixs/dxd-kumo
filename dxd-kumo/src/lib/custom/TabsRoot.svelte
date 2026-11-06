@@ -44,7 +44,11 @@
   const isSm = $derived(s === 'sm');
 
   const items = $derived(tabs ?? []);
-  const isControlled = $derived(value !== undefined);
+  // Controlled iff the parent supplied `value` up front — snapshot it, do not
+  // derive it. Uncontrolled selection assigns the bindable, so a derived check
+  // would flip to "controlled" and could fight the bits-ui internal write.
+  // svelte-ignore state_referenced_locally
+  const isControlled = value !== undefined;
   // Same controlled contract as Collapsible: the callback requests a change,
   // but the rendered state stays owned by the parent until it sends a new
   // `value`. Bits UI writes optimistically into the bindable, so reconcile

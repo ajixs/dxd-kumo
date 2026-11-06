@@ -212,4 +212,27 @@ describe('tabs contract (upstream parity)', () => {
     expect(barrelTabs).toBeDefined();
     expect(barrelTabs.Root).toBeDefined();
   });
+
+  it('uncontrolled tabs keep switching back and forth without reverting to a previous tab', async () => {
+    // Shares the same controlled-flag contract as RadioGroup; a derived check
+    // that flips to "controlled" on the first selection would revert neighbors
+    // of a click. Verify with an uncontrolled fixture that has more than two tabs.
+    const { getAllByRole } = render(TabsDefaultFixture);
+    const tabs = getAllByRole('tab');
+    for (const [to, from] of [
+      [2, 0],
+      [0, 2],
+      [2, 0],
+      [0, 2],
+    ]) {
+      fireEvent.click(tabs[to]);
+      await settle();
+      expect(tabs[to]).toHaveAttribute('aria-selected', 'true');
+      expect(tabs[from]).toHaveAttribute('aria-selected', 'false');
+      fireEvent.click(tabs[from]);
+      await settle();
+      expect(tabs[from]).toHaveAttribute('aria-selected', 'true');
+      expect(tabs[to]).toHaveAttribute('aria-selected', 'false');
+    }
+  });
 });
