@@ -1,6 +1,5 @@
 <script>
-  import Code from '../custom/Code.svelte';
-  import CodeBlock from '../custom/CodeBlock.svelte';
+  import Code from '../custom/code-compound.js';
   import ComponentExample from './ComponentExample.svelte';
   import PropsTable from './PropsTable.svelte';
   import Snippet from './Snippet.svelte';
@@ -40,7 +39,7 @@
 <h3>Code Block</h3>
 <p>Use <code>Code.Block</code> for code in a bordered container with surface background.</p>
 <ComponentExample code={blockCode} controlled>
-  <CodeBlock code="const greeting = 'Hello!';" lang="tsx" />
+  <Code.Block code="const greeting = 'Hello!';" lang="tsx" />
 </ComponentExample>
 
 <h3>Language Variants</h3>

@@ -1,7 +1,8 @@
 import { render, cleanup } from '@testing-library/svelte';
 import { describe, expect, it, afterEach } from 'vitest';
-import Code from '../src/lib/custom/Code.svelte';
+import Code from '../src/lib/custom/code-compound.js';
 import CodeBlock from '../src/lib/custom/CodeBlock.svelte';
+import CodeHighlighted from '../src/lib/custom/CodeHighlighted.svelte';
 
 afterEach(cleanup);
 
@@ -16,6 +17,67 @@ describe('Code web parity', () => {
     expect(pre).toBeInTheDocument();
     expect(pre?.textContent).toBe('const x = 1;');
     expect(pre).toHaveAttribute('data-kumo-component', 'Code');
+  });
+
+  it('exposes Code.Block as the documented compound API', () => {
+    expect(Code.Block).toBe(CodeBlock);
+  });
+
+  it('matches upstream Code and CodeBlock spacing and color tokens', async () => {
+    const { codeVariants } = await import('../src/lib/custom/code-variants.js');
+    const code = render(Code, { code: 'x', lang: 'ts' }).container.querySelector('pre');
+    const block = render(CodeBlock, { code: 'x', lang: 'ts' }).container.querySelector('[data-kumo-part="block"]');
+    expect(codeVariants({ lang: 'ts' })).toContain('leading-[20px]');
+    expect(code).toHaveClass('leading-[20px]', 'bg-transparent', 'p-0');
+    expect(block?.className).toContain('[&>pre]:p-2.5!');
+  });
+
+  it('renders highlighted code with line options', () => {
+    const { container } = render(CodeHighlighted, {
+      code: 'const x = 1;\nconst y = 2;',
+      lang: 'ts',
+      highlightLines: [2],
+      showLineNumbers: true,
+    });
+
+    const root = container.querySelector('[data-kumo-component="CodeHighlighted"]');
+    expect(root).toBeInTheDocument();
+    expect(root).toHaveAttribute('data-lang', 'ts');
+    expect(root).toHaveClass('rounded-md', 'border', 'border-kumo-fill', 'bg-kumo-base');
+    expect(root?.querySelector('pre')).toHaveClass('p-2.5!', 'font-mono', 'text-sm', 'leading-[20px]', 'text-kumo-subtle');
+    expect(root?.querySelectorAll('[data-line-number]')).toHaveLength(2);
+    expect(root?.querySelector('[data-highlighted="true"]')).toBeInTheDocument();
+  });
+  it('keeps the copy button visible whenever enabled', () => {
+    const { container, rerender } = render(CodeHighlighted, {
+      code: 'const x = 1;\\nconst y = 2;',
+      lang: 'ts',
+      showCopyButton: true,
+    });
+
+    const button = container.querySelector('button[aria-label="Copy code"]');
+    expect(button).toHaveClass('code-highlighted-copy-btn');
+    expect(button?.querySelector('svg path')).toHaveAttribute('d');
+    expect(button?.querySelector('svg path')?.getAttribute('d')).not.toBe('');
+    expect(button?.parentElement).toHaveClass('code-highlighted-actions');
+    expect(button?.parentElement).not.toHaveClass('opacity-0');
+
+    rerender({ code: 'const x = 1;', lang: 'ts', showCopyButton: false });
+    expect(container.querySelector('button[aria-label="Copy code"]')).not.toBeInTheDocument();
+  });
+
+  it('documents CodeHighlighted in the nav and registry', async () => {
+    const { AVAILABLE_PAGES } = await import('../src/lib/docs/nav-data.js');
+    const { COMPONENT_REGISTRY } = await import('../src/lib/docs/component-registry.js');
+    expect(AVAILABLE_PAGES.has('code-highlighted')).toBe(true);
+    expect(COMPONENT_REGISTRY.CodeHighlighted.props.map((prop) => prop.name)).toEqual([
+      'code', 'lang', 'variant', 'highlightLines', 'showLineNumbers', 'showCopyButton', 'class',
+    ]);
+  });
+
+  it('routes code-highlighted to its dedicated documentation', () => {
+    const app = require('fs').readFileSync(`${process.cwd()}/src/App.svelte`, 'utf8');
+    expect(app).toContain("'code-highlighted': CodeHighlightedDoc");
   });
 
   it('renders code block with container', () => {

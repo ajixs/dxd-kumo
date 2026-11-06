@@ -14,7 +14,7 @@
   data-kumo-component="Code"
   data-kumo-part="block"
   class={cn(
-    'min-w-0 rounded-md border border-kumo-fill bg-kumo-base [&>pre]:p-2.5',
+    'min-w-0 rounded-md border border-kumo-fill bg-kumo-base [&>pre]:p-2.5!',
     klass
   )}
   {...rest}
