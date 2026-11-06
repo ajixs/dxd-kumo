@@ -539,6 +539,47 @@ export const COMPONENT_REGISTRY = {
       { name: 'class', type: 'string', default: "''", description: 'Additional CSS classes. Not used on the root; forwarded to parts on request.' },
     ],
   },
+  'TableOfContents': {
+    description: 'Presentational compound component for section navigation with an active indicator bar.',
+    props: [
+      { name: 'children', type: 'Snippet', default: '—', description: 'Root markup: Title, List, Item, Group.' },
+      { name: 'className', type: 'string', default: '—', description: 'Additional CSS classes for the root <nav> element.' },
+      { name: 'aria-label', type: 'string', default: '"Table of contents"', description: 'Accessible label for the nav landmark.' },
+    ],
+  },
+  'TableOfContents.Title': {
+    description: 'Optional uppercase heading displayed above the list (renders a <p>).',
+    props: [
+      { name: 'children', type: 'Snippet', default: '—', description: 'Heading text.' },
+      { name: 'className', type: 'string', default: '—', description: 'Additional CSS classes.' },
+    ],
+  },
+  'TableOfContents.List': {
+    description: 'List container with a left border rail (renders a <ul>).',
+    props: [
+      { name: 'children', type: 'Snippet', default: '—', description: 'Item and Group children.' },
+      { name: 'className', type: 'string', default: '—', description: 'Additional CSS classes.' },
+    ],
+  },
+  'TableOfContents.Item': {
+    description: 'Individual navigation link. Set `active` for the current section. Use the `render` snippet to swap the anchor for a router link or button.',
+    props: [
+      { name: 'active', type: 'boolean', default: 'false', description: 'Whether this item represents the currently active section.' },
+      { name: 'href', type: 'string', default: '—', description: 'Anchor target.' },
+      { name: 'render', type: 'Snippet', default: '—', description: 'Custom element snippet receiving merged anchor props (`{ props, children }`).' },
+      { name: 'onclick', type: '(e: MouseEvent) => void', default: '—', description: 'Click handler merged into the rendered anchor/custom element.' },
+      { name: 'className', type: 'string', default: '—', description: 'Additional CSS classes for the link element.' },
+    ],
+  },
+  'TableOfContents.Group': {
+    description: 'Groups items under a labeled section with indented children. Pass `href` to make the label a clickable link, or omit for a plain title.',
+    props: [
+      { name: 'label*', type: 'string', default: 'required', description: 'Label displayed above the group\'s items.' },
+      { name: 'href', type: 'string', default: '—', description: 'URL the group label links to. When provided, the label renders as a clickable link with item styling.' },
+      { name: 'active', type: 'boolean', default: 'false', description: 'Whether this group\'s label represents the currently active section. Only applies when `href` is provided.' },
+      { name: 'children', type: 'Snippet', default: '—', description: 'Item children, rendered in a nested list.' },
+    ],
+  },
 };
 
 export function getComponentData(name) {

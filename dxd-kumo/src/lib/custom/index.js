@@ -75,3 +75,13 @@ export { popoverVariants, KUMO_POPOVER_VARIANTS, KUMO_POPOVER_DEFAULT_VARIANTS }
 import Tabs from './tabs-compound.js';
 export { Tabs };
 export { tabsVariants, KUMO_TABS_VARIANTS, KUMO_TABS_DEFAULT_VARIANTS } from './tabs-variants.js';
+import TableOfContents from './table-of-contents-compound.js';
+export { TableOfContents };
+export { useTableOfContentsActiveId } from './use-table-of-contents-active-id.svelte.js';
+export {
+  tocVariants,
+  KUMO_TABLE_OF_CONTENTS_VARIANTS,
+  KUMO_TABLE_OF_CONTENTS_DEFAULT_VARIANTS,
+  KUMO_TABLE_OF_CONTENTS_ITEM_BASE,
+  KUMO_TABLE_OF_CONTENTS_NESTED_LIST_CLASSES,
+} from './table-of-contents-variants.js';

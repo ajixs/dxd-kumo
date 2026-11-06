@@ -18,6 +18,7 @@ const granular = [
   ['meter', 'Meter'],
   ['surface', 'Surface'],
   ['tabs', 'Tabs'],
+  ['table-of-contents', 'TableOfContents'],
   ['text', 'Text'],
   ['tooltip', 'Tooltip'],
 ];
