@@ -63,8 +63,13 @@
   );
 </script>
 
-<svelte:element
-  this={tooltip ? "span" : "button"}
+{#snippet tooltipTrigger({ props } = {})}
+  <Button {...rest} {...props} type="button" disabled={isDisabled} aria-label={ariaLabel} {icon} {variant} size={effSize} class={buttonClass}>
+    {@render children?.()}
+  </Button>
+{/snippet}
+
+<span
   bind:this={node}
   data-slot="input-group-button"
   data-variant={variant}
@@ -72,14 +77,10 @@
   class="contents"
 >
   {#if tooltip}
-    <Tooltip content={tooltip} side={tooltipSide}>
-      <Button type="button" disabled={isDisabled} aria-label={ariaLabel} {...rest} {icon} {variant} size={effSize} class={buttonClass}>
-        {@render children?.()}
-      </Button>
-    </Tooltip>
+    <Tooltip content={tooltip} side={tooltipSide} child={tooltipTrigger} />
   {:else}
-    <Button type="button" disabled={isDisabled} aria-label={ariaLabel} {...rest} {icon} {variant} size={effSize} class={buttonClass}>
+    <Button {...rest} type="button" disabled={isDisabled} aria-label={ariaLabel} {icon} {variant} size={effSize} class={buttonClass}>
       {@render children?.()}
     </Button>
   {/if}
-</svelte:element>
+</span>

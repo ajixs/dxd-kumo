@@ -184,7 +184,7 @@ const toc = useTableOfContentsActiveId({
   `hashchange` (default `true`).
 </p>
 
-<h2>Examples</h2>
+<h2 id="examples">Examples</h2>
 
 <h3>Interactive</h3>
 <p>
@@ -244,7 +244,7 @@ const toc = useTableOfContentsActiveId({
         <TableOfContents.Title>On this page</TableOfContents.Title>
         <TableOfContents.List>
           <TableOfContents.Item active class="cursor-pointer">Overview</TableOfContents.Item>
-          <TableOfContents.Group label="Examples" href="#examples-demo">
+          <TableOfContents.Group label="Examples" href="#examples">
             <TableOfContents.Item class="cursor-pointer">Basic example</TableOfContents.Item>
             <TableOfContents.Item class="cursor-pointer">Advanced example</TableOfContents.Item>
           </TableOfContents.Group>
@@ -252,7 +252,7 @@ const toc = useTableOfContentsActiveId({
             <TableOfContents.Item class="cursor-pointer">Installation</TableOfContents.Item>
             <TableOfContents.Item class="cursor-pointer">Configuration</TableOfContents.Item>
           </TableOfContents.Group>
-          <TableOfContents.Group label="API" href="#api-demo">
+          <TableOfContents.Group label="API" href="#api-reference">
             <TableOfContents.Item class="cursor-pointer">Props</TableOfContents.Item>
             <TableOfContents.Item class="cursor-pointer">Events</TableOfContents.Item>
           </TableOfContents.Group>
@@ -317,7 +317,7 @@ const toc = useTableOfContentsActiveId({
   </div>
 </div>
 
-<h2>API Reference</h2>
+<h2 id="api-reference">API Reference</h2>
 
 <h3>TableOfContents</h3>
 <p>Root nav container with a default `aria-label` of "Table of contents".</p>

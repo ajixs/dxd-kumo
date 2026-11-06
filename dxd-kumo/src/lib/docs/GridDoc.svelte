@@ -11,9 +11,9 @@
 
 <h2>Installation</h2>
 <h3>Barrel</h3>
-<ComponentExample code={`import { Grid } from '@dxd/kumo';`} lang="js" editable={false} />
+<ComponentExample code={`import { Grid } from '@dxd/kumo';`} lang="js" editable={false} preview={false} />
 <h3>Granular</h3>
-<ComponentExample code={`import { Grid } from '@dxd/kumo/components/grid';`} lang="js" editable={false} />
+<ComponentExample code={`import { Grid } from '@dxd/kumo/components/grid';`} lang="js" editable={false} preview={false} />
 
 <h2>Usage</h2>
 <ComponentExample

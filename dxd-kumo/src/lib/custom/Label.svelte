@@ -30,8 +30,8 @@
   const labelContentVariants = () => cn('inline-flex items-center gap-1');
 </script>
 
-{#snippet infoButton()}
-  <Button variant="ghost" size="xs" shape="square" aria-label={effTooltipAria}>
+{#snippet infoButton({ props } = {})}
+  <Button {...props} variant="ghost" size="xs" shape="square" aria-label={effTooltipAria}>
     <Icon name="info" size={16} />
   </Button>
 {/snippet}
@@ -44,7 +44,7 @@
         <span class="font-normal text-kumo-subtle">{effOptional}</span>
       {/if}
       {#if tooltip}
-        <Tooltip content={tooltip}>{@render infoButton()}</Tooltip>
+        <Tooltip content={tooltip} child={infoButton} />
       {/if}
     </button>
   {:else}
@@ -54,7 +54,7 @@
         <span class="font-normal text-kumo-subtle">{effOptional}</span>
       {/if}
       {#if tooltip}
-        <Tooltip content={tooltip}>{@render infoButton()}</Tooltip>
+        <Tooltip content={tooltip} child={infoButton} />
       {/if}
     </span>
   {/if}
@@ -65,7 +65,7 @@
       <span class="font-normal text-kumo-subtle">{effOptional}</span>
     {/if}
     {#if tooltip}
-      <Tooltip content={tooltip}>{@render infoButton()}</Tooltip>
+      <Tooltip content={tooltip} child={infoButton} />
     {/if}
   </label>
 {/if}

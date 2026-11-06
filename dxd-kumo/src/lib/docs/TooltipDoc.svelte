@@ -7,23 +7,47 @@
 
   const barrelCode = `import { Tooltip } from '@dxd/kumo';`;
   const granularCode = `import { Tooltip } from '@dxd/kumo/components/tooltip';`;
+
+  // The trigger element must BE the interactive element. Passing `child` lets
+  // Tooltip merge its trigger props into that element instead of wrapping it in
+  // a second <button> (which would nest interactive content and leave the outer
+  // button without an accessible name).
   const usageCode = `<Tooltip content="Add new item">
-  <Button variant="secondary">Hover me</Button>
+  {#snippet child({ props })}
+    <Button {...props} variant="secondary">Hover me</Button>
+  {/snippet}
 </Tooltip>`;
-  const basicCode = `<Tooltip content="Add new item">
-  <Button variant="secondary">Hover me</Button>
+
+  const basicCode = usageCode;
+
+  const sidesCode = `<Tooltip content="Top" side="top">
+  {#snippet child({ props })}
+    <Button {...props} variant="secondary">Top</Button>
+  {/snippet}
+</Tooltip>
+<!-- same shape for side="bottom" | "left" | "right" -->`;
+
+  const multipleCode = `<Tooltip content="First">
+  {#snippet child({ props })}
+    <Button {...props} variant="secondary">One</Button>
+  {/snippet}
+</Tooltip>
+<Tooltip content="Second">
+  {#snippet child({ props })}
+    <Button {...props} variant="secondary">Two</Button>
+  {/snippet}
 </Tooltip>`;
-  const sidesCode = `<Tooltip content="Top" side="top"><Button variant="secondary">Top</Button></Tooltip>
-<Tooltip content="Bottom" side="bottom"><Button variant="secondary">Bottom</Button></Tooltip>
-<Tooltip content="Left" side="left"><Button variant="secondary">Left</Button></Tooltip>
-<Tooltip content="Right" side="right"><Button variant="secondary">Right</Button></Tooltip>`;
-  const multipleCode = `<Tooltip content="First"><Button variant="secondary">One</Button></Tooltip>
-<Tooltip content="Second"><Button variant="secondary">Two</Button></Tooltip>`;
+
   const longContentCode = `<Tooltip content="This tooltip has enough content to demonstrate wrapping across multiple lines.">
-  <Button variant="secondary">Long content</Button>
+  {#snippet child({ props })}
+    <Button {...props} variant="secondary">Long content</Button>
+  {/snippet}
 </Tooltip>`;
+
   const delayCode = `<Tooltip content="Appears quickly" delay={100}>
-  <Button variant="secondary">Delay 100ms</Button>
+  {#snippet child({ props })}
+    <Button {...props} variant="secondary">Delay 100ms</Button>
+  {/snippet}
 </Tooltip>`;
 </script>
 
@@ -32,7 +56,9 @@
 
 <ComponentExample code={basicCode} controlled>
   <Tooltip content="Add new item">
-    <Button variant="secondary">Hover me</Button>
+    {#snippet child({ props })}
+      <Button {...props} variant="secondary">Hover me</Button>
+    {/snippet}
   </Tooltip>
 </ComponentExample>
 
@@ -51,29 +77,57 @@
 
 <h3>Sides</h3>
 <ComponentExample code={sidesCode} controlled>
-  <Tooltip content="Top" side="top"><Button variant="secondary">Top</Button></Tooltip>
-  <Tooltip content="Bottom" side="bottom"><Button variant="secondary">Bottom</Button></Tooltip>
-  <Tooltip content="Left" side="left"><Button variant="secondary">Left</Button></Tooltip>
-  <Tooltip content="Right" side="right"><Button variant="secondary">Right</Button></Tooltip>
+  <Tooltip content="Top" side="top">
+    {#snippet child({ props })}
+      <Button {...props} variant="secondary">Top</Button>
+    {/snippet}
+  </Tooltip>
+  <Tooltip content="Bottom" side="bottom">
+    {#snippet child({ props })}
+      <Button {...props} variant="secondary">Bottom</Button>
+    {/snippet}
+  </Tooltip>
+  <Tooltip content="Left" side="left">
+    {#snippet child({ props })}
+      <Button {...props} variant="secondary">Left</Button>
+    {/snippet}
+  </Tooltip>
+  <Tooltip content="Right" side="right">
+    {#snippet child({ props })}
+      <Button {...props} variant="secondary">Right</Button>
+    {/snippet}
+  </Tooltip>
 </ComponentExample>
 
 <h3>Multiple</h3>
 <ComponentExample code={multipleCode} controlled>
-  <Tooltip content="First"><Button variant="secondary">One</Button></Tooltip>
-  <Tooltip content="Second"><Button variant="secondary">Two</Button></Tooltip>
+  <Tooltip content="First">
+    {#snippet child({ props })}
+      <Button {...props} variant="secondary">One</Button>
+    {/snippet}
+  </Tooltip>
+  <Tooltip content="Second">
+    {#snippet child({ props })}
+      <Button {...props} variant="secondary">Two</Button>
+    {/snippet}
+  </Tooltip>
 </ComponentExample>
 
 <h3>Long Content</h3>
 <ComponentExample code={longContentCode} controlled>
   <Tooltip content="This tooltip has enough content to demonstrate wrapping across multiple lines.">
-    <Button variant="secondary">Long content</Button>
+    {#snippet child({ props })}
+      <Button {...props} variant="secondary">Long content</Button>
+    {/snippet}
   </Tooltip>
 </ComponentExample>
 
 <h3>Delay Control</h3>
 <ComponentExample code={delayCode} controlled>
   <Tooltip content="Appears quickly" delay={100}>
-    <Button variant="secondary">Delay 100ms</Button>
+    {#snippet child({ props })}
+      <Button {...props} variant="secondary">Delay 100ms</Button>
+    {/snippet}
   </Tooltip>
 </ComponentExample>
 

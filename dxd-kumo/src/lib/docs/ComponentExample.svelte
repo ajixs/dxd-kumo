@@ -14,7 +14,7 @@
   } from './parse-snippet.js';
 
   const COMPONENTS = { Button, Loader, Label, Input, Text, Icon, Badge, Meter };
-  let { code = '', lang = 'svelte', editable = true, controlled = false, children } = $props();
+  let { code = '', lang = 'svelte', editable = true, controlled = false, preview = true, children } = $props();
   let draft = $state('');
   $effect(() => {
     draft = code;
@@ -32,7 +32,7 @@
 </script>
 
 <div class="not-prose component-example">
-  <div class="component-preview">
+  <div class="component-preview" class:no-preview={!preview}>
     {#if flatEditable}
       {#key draft}
         {#each parsed as item (item.component + item.text + JSON.stringify(item.props))}
@@ -59,6 +59,9 @@
   .component-example-code {
     overflow: visible;
     max-width: 100%;
+  }
+  .component-preview.no-preview {
+    display: none;
   }
   .component-preview {
     display: flex;

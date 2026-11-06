@@ -18,6 +18,8 @@
   let {
     content,
     children,
+    child: childProp = undefined,
+    triggerAriaLabel = undefined,
     render = null,
     class: klass = '',
     className = '',
@@ -37,14 +39,22 @@
   </span>
 {/snippet}
 
+{#snippet defaultChild({ props })}
+  <button {...props} class="m-0 inline-flex h-auto min-h-0 cursor-default items-center border-none bg-transparent p-0 shadow-none" aria-label={triggerAriaLabel}>
+    {#if render}{@render render()}{:else}{@render children?.()}{/if}
+  </button>
+{/snippet}
+
 {#if disabled}
   {@render disabledTrigger()}
 {:else}
   <Tooltip.Provider {closeDelay} delayDuration={delay}>
     <Tooltip.Root {...rest} open={open} onOpenChange={handleOpenChange}>
-      <Tooltip.Trigger class="m-0 inline-flex h-auto min-h-0 cursor-default items-center border-none bg-transparent p-0 shadow-none" ontouchstart={handleTouchStart}>
-        {#if render}{@render render()}{:else}{@render children?.()}{/if}
-      </Tooltip.Trigger>
+      <Tooltip.Trigger
+        class="m-0 inline-flex h-auto min-h-0 cursor-default items-center border-none bg-transparent p-0 shadow-none"
+        ontouchstart={handleTouchStart}
+        child={childProp ?? defaultChild}
+      />
       <Tooltip.Portal {container}>
         <Tooltip.Content {side} {align} sideOffset={10} class={cn(tooltipVariants({ side }), 'kumo-tooltip-popup max-w-[var(--available-width)]', klass, className)}>
           <Tooltip.Arrow>
