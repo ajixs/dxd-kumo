@@ -105,6 +105,7 @@ export const AVAILABLE_SLUGS = [
   'link',
   'popover',
   'radio',
+  'switch',
   'tabs',
   'table-of-contents',
   'surface',

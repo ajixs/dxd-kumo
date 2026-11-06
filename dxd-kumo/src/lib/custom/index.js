@@ -84,6 +84,13 @@ export {
   KUMO_RADIO_VARIANTS,
   KUMO_RADIO_DEFAULT_VARIANTS,
 } from './radio-variants.js';
+import Switch from './switch-compound.js';
+export { Switch };
+export {
+  switchVariants,
+  KUMO_SWITCH_VARIANTS,
+  KUMO_SWITCH_DEFAULT_VARIANTS,
+} from './switch-variants.js';
 export {
   tocVariants,
   KUMO_TABLE_OF_CONTENTS_VARIANTS,

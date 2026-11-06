@@ -35,7 +35,7 @@ Status: **✅ port** = ada di `dxd-kumo/src/lib/custom/` + `*Doc.svelte` + regis
 | 26 | label | ✅ port | M1 | Label.svelte + docs + registry |
 | 27 | layer-card | ✅ port | M1 | LayerCard primary/secondary + docs + variants |
 | 28 | layer-dialog | ⬜ belum | M3 | dep dropdown+button-group+text |
-| 29 | link | ⬜ belum | M1 | LinkProvider → native `<a>` |
+| 29 | link | ✅ selesai | M1 | Link + LinkButton + LinkProvider + LinkExternalIcon + LinkDoc + registry; 3 varian terverifikasi live |
 | 30 | loader | ✅ port | M1 | Loader + loader-variants + skeleton-line menyusul |
 | 31 | menubar | ⬜ belum | M2 | dep tooltip |
 | 32 | meter | ✅ port | M1 | Meter.svelte + required accessible label + docs |
@@ -47,7 +47,7 @@ Status: **✅ port** = ada di `dxd-kumo/src/lib/custom/` + `*Doc.svelte` + regis
 | 38 | sidebar | ⬜ belum | M4 | dep button+loader+tooltip; **HILANG dari dxd nav-data** |
 | 39 | slider | ⬜ belum | M2 | SATU-SATUNYA dibangun manual (Bits Slider) |
 | 40 | surface | ✅ port | M1c | wrapper di atas LayerCard; deprecated alias |
-| 41 | switch | ⬜ belum | M1 | dep field |
+| 41 | switch | ✅ selesai | M1 | compound Switch/Item/Group/Legend di atas bits-ui Switch.Root; Field built-in; 12 test |
 | 42 | table | ⬜ belum | M4 | dep checkbox; separate files, bukan Object.assign |
 | 43 | table-of-contents | ✅ selesai | M1 | compound + scrollspy hook; commit 13862b8 |
 | 44 | tabs | ✅ selesai | M1 | compound + custom indicator; commit c8e60a9 |
