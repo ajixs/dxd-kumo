@@ -1,11 +1,11 @@
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, vi, afterEach } from 'vitest';
 import { render, cleanup } from '@testing-library/svelte';
 import { tick } from 'svelte';
-import { afterEach } from 'vitest';
 import Slider from '../src/lib/custom/Slider.svelte';
 
 describe('Slider', () => {
   afterEach(() => cleanup());
+
   it('renders a single slider dengan nilai default', () => {
     const { getByRole } = render(Slider, { props: { min: 0, max: 100, defaultValue: 50 } });
     const slider = getByRole('slider');
@@ -21,18 +21,38 @@ describe('Slider', () => {
     expect(sliders).toHaveLength(2);
   });
 
-  it('meng-apply size variant "sm"', () => {
+  it('meng-apply size variant "sm" (shell h-6, thumb w-3.5)', () => {
     const { container } = render(Slider, { props: { min: 0, max: 100, defaultValue: 50, size: 'sm' } });
-    const sliderEl = container.querySelector('[data-slider-root]');
-    expect(sliderEl).toBeInTheDocument();
-    // sm: track h-1.5 (6px), thumb size-3.5 (14px)
-    expect(sliderEl?.classList.toString()).toContain('h-1.5');
+    const shell = container.querySelector('.bg-kumo-recessed');
+    expect(shell).toBeInTheDocument();
+    expect(shell?.classList.toString()).toContain('h-6');
+    const thumb = container.querySelector('[role="slider"]');
+    expect(thumb?.classList.toString()).toContain('w-3.5');
   });
 
-  it('meng-apply size variant "base" (default)', () => {
+  it('meng-apply size variant "base" (default, shell h-8 rounded-lg)', () => {
     const { container } = render(Slider, { props: { min: 0, max: 100, defaultValue: 50 } });
-    const sliderEl = container.querySelector('[data-slider-root]');
-    expect(sliderEl?.classList.toString()).toContain('h-2');
+    const shell = container.querySelector('.bg-kumo-recessed');
+    expect(shell?.classList.toString()).toContain('h-8');
+    expect(shell?.classList.toString()).toContain('rounded-lg');
+    const thumb = container.querySelector('[role="slider"]');
+    expect(thumb?.classList.toString()).toContain('w-4');
+  });
+
+  it('men-render label di atas shell', () => {
+    const { container } = render(Slider, {
+      props: { min: 0, max: 100, defaultValue: 50, label: 'Volume' }
+    });
+    const label = container.querySelector('.font-medium.text-kumo-default');
+    expect(label).toBeInTheDocument();
+    expect(label?.textContent).toBe('Volume');
+  });
+
+  it('men-render min/max labels di bawah shell', () => {
+    const { container } = render(Slider, { props: { min: 0, max: 100, defaultValue: 50 } });
+    const minmax = container.querySelector('.justify-between');
+    expect(minmax).toBeInTheDocument();
+    expect(minmax?.textContent?.replace(/\s/g, '')).toBe('0100');
   });
 
   it('mendukung nilai controlled', async () => {
@@ -53,7 +73,7 @@ describe('Slider', () => {
     expect(slider).toHaveAttribute('aria-valuenow', '80');
   });
 
-  it('men-render thumb label dengan nilai yang diformat', () => {
+  it('men-render thumb label dengan nilai yang diformat (percent 0-100 scale)', () => {
     const { container } = render(Slider, {
       props: {
         min: 0,
@@ -62,34 +82,35 @@ describe('Slider', () => {
         format: { style: 'percent', maximumFractionDigits: 0 }
       }
     });
-    const thumbLabel = container.querySelector('[class*="bg-kumo-emphasis"]');
-    expect(thumbLabel).toBeInTheDocument();
-    expect(thumbLabel?.textContent).toBe('75%');
+    const output = container.querySelector('output');
+    expect(output).toBeInTheDocument();
+    expect(output?.textContent).toBe('75%');
   });
 
   it('men-render thumb label nilai mentah bila tanpa format', () => {
     const { container } = render(Slider, {
       props: { min: 0, max: 100, defaultValue: 42 }
     });
-    const thumbLabel = container.querySelector('[class*="bg-kumo-emphasis"]');
-    expect(thumbLabel).toBeInTheDocument();
-    expect(thumbLabel?.textContent).toBe('42');
+    const output = container.querySelector('output');
+    expect(output?.textContent).toBe('42');
   });
 
-  it('men-jalankan onValueChange saat nilai berubah', async () => {
+  it('tidak memanggil onValueChange saat render awal', () => {
     const fn = vi.fn();
-    const { getByRole } = render(Slider, {
+    render(Slider, {
       props: { min: 0, max: 100, defaultValue: 50, onValueChange: fn }
     });
     expect(fn).not.toHaveBeenCalled();
   });
 
-  it('disabled slider tidak interaktif', () => {
-    const { getAllByRole } = render(Slider, {
+  it('disabled slider: aria-disabled true + data-disabled di wrapper', () => {
+    const { container, getAllByRole } = render(Slider, {
       props: { min: 0, max: 100, defaultValue: 50, disabled: true }
     });
     const slider = getAllByRole('slider')[0];
     expect(slider).toHaveAttribute('aria-disabled', 'true');
+    const wrapper = container.querySelector('.data-disabled\\:opacity-50');
+    expect(wrapper).toHaveAttribute('data-disabled');
   });
 
   it('mendukung format custom function', () => {
@@ -101,8 +122,21 @@ describe('Slider', () => {
         format: (v) => `${v} units`
       }
     });
-    const thumbLabel = container.querySelector('[class*="bg-kumo-emphasis"]');
-    expect(thumbLabel).toBeInTheDocument();
-    expect(thumbLabel?.textContent).toBe('33 units');
+    const output = container.querySelector('output');
+    expect(output?.textContent).toBe('33 units');
+  });
+
+  it('range slider: indicator punya -ml-2 pl-2 (box-content multiple)', () => {
+    const { container } = render(Slider, { props: { min: 0, max: 100, defaultValue: [20, 80] } });
+    const range = container.querySelector('[data-slider-range]');
+    expect(range?.classList.toString()).toContain('-ml-2');
+    expect(range?.classList.toString()).toContain('pl-2');
+  });
+
+  it('single slider: indicator punya pr-2 (box-content single)', () => {
+    const { container } = render(Slider, { props: { min: 0, max: 100, defaultValue: 50 } });
+    const range = container.querySelector('[data-slider-range]');
+    expect(range?.classList.toString()).toContain('pr-2');
+    expect(range?.classList.toString()).not.toContain('-ml-2');
   });
 });

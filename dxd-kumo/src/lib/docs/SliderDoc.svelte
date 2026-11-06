@@ -135,3 +135,19 @@
 <h2>API Reference</h2>
 <PropsTable component="Slider" />
 
+<style>
+  .slider-demo,
+  .slider-stack {
+    width: min(100%, 18rem);
+  }
+  .slider-stack {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .slider-readout {
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+    color: var(--text-color-kumo-muted, #666);
+  }
+</style>
+
