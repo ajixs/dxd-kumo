@@ -127,6 +127,28 @@ describe('radio contract (upstream parity)', () => {
     expect(after[0].getAttribute('aria-checked')).toBe('false');
   });
 
+  it('uncontrolled: can go back to the first item after selecting the second', async () => {
+    const { container } = render(UncontrolledFixture);
+    await fireEvent.click(items(container)[1]);
+    expect(items(container)[1].getAttribute('aria-checked')).toBe('true');
+
+    // Regression: the group used to flip to "controlled" after the first
+    // selection and revert this click to the previously selected value.
+    await fireEvent.click(items(container)[0]);
+    const after = items(container);
+    expect(after[0].getAttribute('aria-checked')).toBe('true');
+    expect(after[1].getAttribute('aria-checked')).toBe('false');
+  });
+
+  it('uncontrolled: keeps switching back and forth across many clicks', async () => {
+    const { container } = render(UncontrolledFixture);
+    for (const target of [1, 0, 1, 0]) {
+      await fireEvent.click(items(container)[target]);
+      const checked = items(container).findIndex((c) => c.getAttribute('aria-checked') === 'true');
+      expect(checked).toBe(target);
+    }
+  });
+
   it('controlled: fires onValueChange and accepts the parent write-back', async () => {
     const { container } = render(BasicFixture);
     await fireEvent.click(items(container)[1]);

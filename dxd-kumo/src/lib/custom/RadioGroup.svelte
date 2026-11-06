@@ -46,7 +46,12 @@
 
   const toPrimitive = (v) => (v === undefined || v === null ? '' : String(v));
 
-  const isControlled = $derived(value !== undefined);
+  // Controlled iff the parent supplied `value` up front — snapshot it, do not
+  // derive it. Uncontrolled selection assigns the bindable (`value = resolved`),
+  // so a derived check would flip to "controlled" after the first click and then
+  // revert every later click to that stale value (radio 2 -> radio 1 stuck).
+  // svelte-ignore state_referenced_locally
+  const isControlled = value !== undefined;
   let innerValue = $state(defaultValue ?? '');
   const rootValue = $derived(isControlled ? value : innerValue);
   // bits-ui writes into the bindable, so it must be writable state; the effect
