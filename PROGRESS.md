@@ -1,20 +1,21 @@
 # PROGRESS — Milestone 1 (M1 / M1D)
 
 Dokumen acuan progres port Kumo (React) → Svelte 5 di `dxd-kumo`.
-Terakhir diperbarui: **6 November 2026** · build **0.1.26.212**
+Terakhir diperbarui: **6 November 2026** · build **0.1.28.219**
 
 ## Ringkasan
 
 | Metrik | Nilai |
 |---|---|
 | Komponen M1 selesai | **24 / 24** (100%) |
-| Test suite | **346 test / 35 file** lulus |
-| `svelte-check` | **0 error**, 6 warning (pre-existing, file Tabs) |
+| Komponen M2 selesai | **1 / 11** — checkbox |
+| Test suite | **363 test / 36 file** lulus |
+| `svelte-check` | **0 error**, 11 warning (semua pola `state_referenced_locally` snapshot yang disengaja: Tabs, RadioGroup, CheckboxGroup, CheckboxLegend) |
 | Build produksi | hijau (`npm run build`) |
-| Halaman docs aktif | **27** route (`PAGES` di `App.svelte`) |
+| Halaman docs aktif | **28** route (`PAGES` di `App.svelte`) |
 | Console error saat audit seluruh route | **0** |
 
-Status M1D: **selesai**. Komponen M1 terakhir (switch) ditutup di commit `5edb98e`.
+Status M1D: **selesai**. Komponen M1 terakhir (switch) ditutup di commit `5edb98e`. M2 dibuka dengan **checkbox**.
 
 ## Komponen M1 — status detail
 
@@ -59,6 +60,18 @@ Legenda kolom: Doc = halaman docs · Route = terdaftar di `PAGES` (`App.svelte`)
 6. **Switch** (`5edb98e`) — komponen M1 terakhir: compound Switch/Item/Group/Legend di atas bits-ui `Switch.Root`, 12 test.
 7. **Link** ditandai selesai (kode sudah lengkap sejak `68efebe`; MAPPING baru di-update).
 
+## Yang dikerjakan di M2 — Checkbox (sesi 6 Nov 2026)
+
+1. **Audit dulu (sesuai instruksi user)** — baca upstream `checkbox.tsx` (632 baris) + `CheckboxDemo.tsx` (192 baris) + probe live `kumo-ui.com/components/checkbox/` (26 checkbox, 6 group, 12 section demo) sebelum menulis kode.
+2. **Checkbox compound** — `Checkbox` / `Checkbox.Item` / `Checkbox.Group` / `Checkbox.Legend` di atas bits-ui `Checkbox.Root` + `Checkbox.Group`. Variant `default|error`, appearance `default|card`, `controlFirst`, indeterminate (icon `minus` baru di icon-paths), group `value/defaultValue/onValueChange/allValues/orientation`, joined-card grid horizontal.
+3. **16 test baru** (`tests/checkbox.test.js` + 8 fixture) — TDD RED→GREEN.
+4. **3 bug ditemukan saat verifikasi & diperbaiki:**
+   - Controlled group tidak bisa toggle: `handleValueChange` tidak menulis bindable `value` → tiap klik revert. Fix: `value = resolved` sebelum callback.
+   - `effect_update_depth_exceeded` di `Checkbox.Legend`: `$effect.pre` baca+tulis `legends` → loop. Fix: register sekali via `untrack` + cleanup `onMount`.
+   - Label aksesibel jadi "…(optional)": `showOptional` harus selalu `false` untuk checkbox (upstream tanpa suffix).
+5. **Responsif app shell** — di mobile: sidebar jadi off-canvas drawer (wrapper `position: fixed` width 0, konten full-bleed), hamburger fixed z-60 di bawah drawer, CSS shell dipindah ke `app.css` (akar masalah "kepotong": scoping Svelte). Topbar mobile: logo kiri, build badge + toggle tema kanan tanpa tumpang tindih.
+6. **Verifikasi browser** (#checkbox @375px): 26 checkbox/6 fieldset, toggle bolak-balik OK (single, group, card), dark↔light berfungsi, drawer buka-tutup OK, scrollWidth 375 (full-width).
+
 ## Gap / catatan terbuka
 
 - **Test belum ada** untuk: `button`, `label`, `layer-card`, `loader`, `text`, `tooltip`. Tercover sebagian oleh audit dogfood (runtime) dan test docs, tapi belum ada regresi otomatis per komponen.
@@ -68,9 +81,9 @@ Legenda kolom: Doc = halaman docs · Route = terdaftar di `PAGES` (`App.svelte`)
 
 ## Verifikasi terakhir (6 Nov 2026)
 
-- `npx vitest run` → 35 file, **346 test lulus**.
-- `npx svelte-check` → **0 error, 6 warning**.
-- `npm run build` → hijau, versi `0.1.26.212`.
+- `npx vitest run` → 36 file, **363 test lulus**.
+- `npx svelte-check` → **0 error, 11 warning** (pola snapshot yang disengaja).
+- `npm run build` → hijau, versi `0.1.28.219`.
 - Audit browser 28 route: 0 console error.
 - Uji klik mouse asli: `/radio` 18/18 grup interaktif bolak-balik normal (2 grup `disabled` dikecualikan), `/tabs` 10/10 tablist, `/switch` 23/23 switch interaktif (2 `disabled` dikecualikan).
 

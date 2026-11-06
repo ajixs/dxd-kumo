@@ -292,3 +292,162 @@ h2 { font-size: var(--text-lg); font-weight: 600; margin-top: 24px; }
     display: none;
   }
 }
+
+/* ── App shell (docs layout) ─────────────────────────────────────────────────
+   Kept in the global stylesheet so the responsive drawer rules are not subject
+   to Svelte's component scoping. */
+
+.shell { display: flex; min-height: 100vh; width: 100%; }
+.content { flex: 1 1 auto; min-width: 0; }
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-bottom: 1px solid var(--color-kumo-hairline);
+  background: var(--color-kumo-base);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.app-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-color-kumo-default);
+  padding: 4px;
+  border-radius: 6px;
+}
+.app-icon:hover { background: var(--color-kumo-fill); }
+.app-mark { color: var(--text-color-kumo-brand); font-size: 22px; line-height: 1; }
+
+/* Pushed to the far right regardless of how many siblings the topbar has. */
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.build-badge {
+  font-size: 9px;
+  font-weight: 600;
+  font-family: ui-monospace, monospace;
+  color: var(--text-color-kumo-muted, #666);
+  border: 1px solid var(--color-kumo-hairline);
+  border-radius: 4px;
+  padding: 1px 6px;
+  white-space: nowrap;
+  background: var(--color-kumo-base);
+  flex-shrink: 0;
+}
+
+.drawer-btn-inline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-color-kumo-default);
+  padding: 6px;
+  border-radius: 6px;
+}
+.drawer-btn-inline:hover { background: var(--color-kumo-fill); }
+
+.drawer-btn { display: none; }
+.scrim { display: none; border: 0; padding: 0; }
+
+.sidebar-wrap {
+  width: 240px;
+  flex-shrink: 0;
+  overflow: hidden;
+  transition: width 0.25s ease, opacity 0.25s ease, margin 0.25s ease;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  align-self: flex-start;
+}
+.sidebar-wrap .sidenav { width: 240px; }
+.sidebar-wrap.collapsed { width: 0; opacity: 0; margin: 0; }
+
+@media (max-width: 767px) {
+  /* Sidebar wrapper leaves the flow entirely so .content fills the viewport. */
+  .sidebar-wrap {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 100vh;
+    overflow: visible;
+    opacity: 1;
+    transform: none;
+    margin: 0;
+    pointer-events: none;
+    z-index: 90;
+    transition: none;
+  }
+  .sidebar-wrap.collapsed { width: 0; opacity: 1; margin: 0; }
+  .sidebar-wrap.open { pointer-events: auto; }
+
+  .sidebar-wrap .sidenav {
+    display: block;
+    width: 280px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+    z-index: 90;
+  }
+  .sidebar-wrap.open .sidenav { transform: translateX(0); }
+
+  .sidebar-wrap .scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    border: 0;
+    padding: 0;
+    background: rgba(0, 0, 0, 0.4);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+    z-index: 85;
+  }
+  .sidebar-wrap.open .scrim { opacity: 1; pointer-events: auto; }
+
+  .drawer-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    top: 8px;
+    left: 8px;
+    /* Di bawah sidenav (90) supaya drawer menutupi hamburger saat terbuka;
+       tetap di atas topbar (10) dan scrim (85) menutupinya juga via scrim. */
+    z-index: 60;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: var(--color-kumo-base);
+    color: var(--text-color-kumo-default);
+    border: 1px solid var(--color-kumo-hairline);
+    cursor: pointer;
+  }
+  .drawer-btn-inline { display: none; }
+
+  .topbar { padding: 10px 12px; }
+  main { padding: 16px; max-width: 100%; }
+}
+
+@media (min-width: 768px) {
+  .drawer-btn { display: none; }
+  .drawer-btn-inline { display: inline-flex; }
+}

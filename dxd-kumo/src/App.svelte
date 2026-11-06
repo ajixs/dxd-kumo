@@ -23,6 +23,7 @@ import CloudflareLogoDoc from './lib/docs/CloudflareLogoDoc.svelte';
 import SurfaceDoc from './lib/docs/SurfaceDoc.svelte';
 import LinkDoc from './lib/docs/LinkDoc.svelte';
 import SwitchDoc from './lib/docs/SwitchDoc.svelte';
+import CheckboxDoc from './lib/docs/CheckboxDoc.svelte';
 import ButtonGroupDoc from './lib/docs/ButtonGroupDoc.svelte';
 import DropdownDoc from './lib/docs/DropdownDoc.svelte';
 import CodeHighlightedDoc from './lib/docs/CodeHighlightedDoc.svelte';
@@ -34,7 +35,7 @@ import RadioDoc from './lib/docs/RadioDoc.svelte';
 
   import { BUILD_VERSION } from './lib/build-version.js';
 
-  const PAGES = { loader: LoaderDoc, tooltip: TooltipDoc, button: ButtonDoc, label: LabelDoc, field: FieldDoc, input: InputDoc, 'input-area': InputAreaDoc, 'input-group': InputGroupDoc, text: TextDoc, 'layer-card': LayerCardDoc, icon: IconDoc, badge: BadgeDoc, grid: GridDoc, meter: MeterDoc, collapsible: CollapsibleDoc, code: CodeDoc, 'code-highlighted': CodeHighlightedDoc, 'cloudflare-logo': CloudflareLogoDoc, surface: SurfaceDoc, link: LinkDoc, 'button-group': ButtonGroupDoc, dropdown: DropdownDoc, popover: PopoverDoc, radio: RadioDoc, switch: SwitchDoc, tabs: TabsDoc, 'table-of-contents': TableOfContentsDoc };
+  const PAGES = { loader: LoaderDoc, tooltip: TooltipDoc, button: ButtonDoc, label: LabelDoc, field: FieldDoc, input: InputDoc, 'input-area': InputAreaDoc, 'input-group': InputGroupDoc, text: TextDoc, 'layer-card': LayerCardDoc, icon: IconDoc, badge: BadgeDoc, grid: GridDoc, meter: MeterDoc, collapsible: CollapsibleDoc, code: CodeDoc, 'code-highlighted': CodeHighlightedDoc, 'cloudflare-logo': CloudflareLogoDoc, surface: SurfaceDoc, link: LinkDoc, 'button-group': ButtonGroupDoc, dropdown: DropdownDoc, popover: PopoverDoc, radio: RadioDoc, switch: SwitchDoc, checkbox: CheckboxDoc, tabs: TabsDoc, 'table-of-contents': TableOfContentsDoc };
 
   let current = $state(
     typeof location !== 'undefined' && location.hash ? location.hash.slice(1) : 'loader'
@@ -98,9 +99,9 @@ import RadioDoc from './lib/docs/RadioDoc.svelte';
         <span class="app-mark">⬢</span>
       </button>
       <div class="topbar-right">
+        <span class="build-badge" title="major.minor.components.build">{BUILD_VERSION}</span>
         <ThemeToggle {mode} onToggle={() => (mode = mode === 'light' ? 'dark' : 'light')} />
       </div>
-      <span class="build-badge" title="major.minor.components.build">{BUILD_VERSION}</span>
     </header>
     <main class="kumo-prose">
       {#key current}
@@ -118,67 +119,3 @@ import RadioDoc from './lib/docs/RadioDoc.svelte';
   <SearchDialog onClose={() => (searchOpen = false)} onNavigate={navigate} />
 {/if}
 
-<style>
-  .shell { display: flex; min-height: 100vh; }
-  .content { flex: 1; min-width: 0; }
-  .topbar {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 12px 24px;
-    border-bottom: 1px solid var(--color-kumo-hairline);
-    background: var(--color-kumo-base);
-    position: sticky; top: 0; z-index: 10;
-  }
-  .app-icon { display: inline-flex; align-items: center; justify-content: center; background: none; border: none; cursor: pointer; color: var(--text-color-kumo-default); padding: 4px; border-radius: 6px; }
-  .app-icon:hover { background: var(--color-kumo-fill); }
-  .app-mark { color: var(--text-color-kumo-brand); font-size: 22px; line-height: 1; }
-  .topbar-right { display: flex; align-items: center; gap: 8px; }
-  .build-badge {
-    position: absolute; bottom: 12px; right: 64px;
-    font-size: 9px; font-weight: 600; font-family: ui-monospace, monospace;
-    color: var(--text-color-kumo-muted, #666);
-    border: 1px solid var(--color-kumo-hairline);
-    border-radius: 4px; padding: 1px 6px; white-space: nowrap;
-    background: var(--color-kumo-base);
-  }
-  .drawer-btn-inline { display: inline-flex; align-items: center; justify-content: center; background: none; border: none; cursor: pointer; color: var(--text-color-kumo-default); padding: 6px; border-radius: 6px; }
-  .drawer-btn-inline:hover { background: var(--color-kumo-fill); }
-  main { padding: 24px; max-width: 960px; margin: 0 auto; }
-  .drawer-btn {
-    display: none;
-  }
-  @media (max-width: 767px) {
-    .drawer-btn {
-      display: inline-flex; align-items: center; justify-content: center;
-      position: fixed; top: 10px; left: 10px; z-index: 60;
-      width: 36px; height: 36px; border-radius: 8px;
-      background: var(--color-kumo-base); color: var(--text-color-kumo-default);
-      border: 1px solid var(--color-kumo-hairline); cursor: pointer;
-    }
-    .drawer-btn-inline { display: none; }
-  }
-  @media (min-width: 768px) {
-    .drawer-btn { display: none; }
-    .drawer-btn-inline { display: inline-flex; }
-  }
-  .scrim { display: none; border: 0; padding: 0; }
-  .sidebar-wrap {
-    width: 240px; flex-shrink: 0; overflow: hidden;
-    transition: width 0.25s ease, opacity 0.25s ease, margin 0.25s ease;
-    position: sticky; top: 0; height: 100vh; align-self: flex-start;
-  }
-  .sidebar-wrap :global(.sidenav) { width: 240px; }
-  .sidebar-wrap.collapsed { width: 0; opacity: 0; margin: 0; }
-  @media (max-width: 767px) {
-    .topbar { padding-left: 52px; }
-    .sidebar-wrap { width: auto; overflow: visible; opacity: 1; }
-    .sidebar-wrap.collapsed { width: 0; opacity: 0; margin: 0; pointer-events: none; }
-    /* Mobile drawer: sidebar-wrap tetap di flow (bukan fixed overlay),
-       hanya .sidenav yang fixed position saat terbuka */
-    .sidebar-wrap:not(.open) { position: relative; inset: auto; z-index: auto; }
-    .sidebar-wrap { position: relative; inset: auto; z-index: auto; pointer-events: auto; }
-    .sidebar-wrap :global(.sidenav) { transform: translateX(-100%); transition: transform 0.25s ease; height: 100vh; width: 280px; position: fixed; top: 0; left: 0; z-index: 80; }
-    .sidebar-wrap.open :global(.sidenav) { transform: translateX(0); }
-    .sidebar-wrap .scrim { display: block; position: fixed; inset: 0; z-index: 70; background: rgba(0,0,0,0.4); opacity: 0; pointer-events: none; transition: opacity 0.25s ease; }
-    .sidebar-wrap.open .scrim { opacity: 1; pointer-events: auto; }
-  }
-</style>

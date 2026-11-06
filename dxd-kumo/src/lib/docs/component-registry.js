@@ -642,6 +642,68 @@ export const COMPONENT_REGISTRY = {
     ],
   },
 
+  Checkbox: {
+    description: 'A control that allows the user to toggle between checked and not checked. Features built-in label support with automatic horizontal layout.',
+    props: [
+      { name: 'label', type: 'string | Snippet', default: '—', description: 'Label content. When present, the checkbox is wrapped in a label for an automatic accessible name.' },
+      { name: 'labelTooltip', type: 'string', default: '—', description: 'Tooltip shown next to the label via the info icon.' },
+      { name: 'controlFirst', type: 'boolean', default: 'true', description: 'When true, the checkbox appears before the label; false puts the label first.' },
+      { name: 'checked', type: 'boolean', default: 'false', description: 'Checked state. Bindable with `bind:checked`.' },
+      { name: 'indeterminate', type: 'boolean', default: 'false', description: 'Indeterminate state. Bindable with `bind:indeterminate`.' },
+      { name: 'disabled', type: 'boolean', default: 'false', description: 'Whether the checkbox is disabled.' },
+      { name: 'onCheckedChange', type: '(checked: boolean) => void', default: '—', description: 'Called with the new checked value whenever it changes.' },
+      { name: 'name', type: 'string', default: '—', description: 'Name for form submission.' },
+      { name: 'required', type: 'boolean', default: 'false', description: 'Whether the field is required.' },
+      { name: 'variant', type: '"default" | "error"', default: '"default"', description: 'Visual variant; error renders a danger ring (visual only).' },
+      { name: 'className', type: 'string', default: '—', description: 'Additional CSS classes for the control.' },
+      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes for the control.' },
+    ],
+  },
+  'Checkbox.Group': {
+    description: 'Wrapper for multiple checkboxes with legend, description, and error support.',
+    props: [
+      { name: 'legend', type: 'string', default: '—', description: 'Accessible label shown above the group.' },
+      { name: 'children*', type: 'Snippet', default: '—', description: 'Checkbox.Item and Checkbox.Legend children.' },
+      { name: 'error', type: 'string', default: '—', description: 'Error message for the group (only appears in groups).' },
+      { name: 'description', type: 'string | Snippet', default: '—', description: 'Helper text for the group.' },
+      { name: 'defaultValue', type: 'string[]', default: '—', description: 'Values of checkboxes initially checked (uncontrolled).' },
+      { name: 'value', type: 'string[]', default: 'controlled', description: 'Checked values. Bindable with `bind:value`.' },
+      { name: 'onValueChange', type: '(value: string[]) => void', default: '—', description: 'Called when checkbox values change.' },
+      { name: 'allValues', type: 'string[]', default: '—', description: 'All possible checkbox values (parent checkbox pattern).' },
+      { name: 'disabled', type: 'boolean', default: 'false', description: 'Whether all checkboxes in the group are disabled.' },
+      { name: 'orientation', type: '"vertical" | "horizontal"', default: '"vertical"', description: 'Layout direction of the checkbox items.' },
+      { name: 'appearance', type: '"default" | "card"', default: '"default"', description: 'Visual appearance applied to all items; per-item `appearance` overrides.' },
+      { name: 'controlFirst', type: 'boolean', default: 'true (default) | false (card)', description: 'Checkbox-first layout for all items.' },
+      { name: 'className', type: 'string', default: '—', description: 'Additional CSS classes for the group.' },
+      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes for the group.' },
+    ],
+  },
+  'Checkbox.Legend': {
+    description: 'Composable legend sub-component for Checkbox.Group. Use instead of the legend string prop when you need custom legend styling.',
+    props: [
+      { name: 'children*', type: 'Snippet', default: '—', description: 'Legend content.' },
+      { name: 'className', type: 'string', default: '—', description: 'Additional CSS classes (e.g. "sr-only" to visually hide).' },
+      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes.' },
+    ],
+  },
+  'Checkbox.Item': {
+    description: 'Individual checkbox within Checkbox.Group.',
+    props: [
+      { name: 'label', type: 'string', default: '—', description: 'Label text displayed next to the checkbox.' },
+      { name: 'description', type: 'string | Snippet', default: '—', description: 'Description text below the label (card appearance only).' },
+      { name: 'value', type: 'string', default: '—', description: 'Value of the checkbox (required in a group).' },
+      { name: 'checked', type: 'boolean', default: 'false', description: 'Checked state. Bindable with `bind:checked`.' },
+      { name: 'indeterminate', type: 'boolean', default: 'false', description: 'Indeterminate state. Bindable with `bind:indeterminate`.' },
+      { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables this item.' },
+      { name: 'onCheckedChange', type: '(checked: boolean) => void', default: '—', description: 'Called with the new checked value whenever it changes.' },
+      { name: 'name', type: 'string', default: '—', description: 'Name for form submission.' },
+      { name: 'variant', type: '"default" | "error"', default: '"default"', description: 'Visual variant; error renders a danger ring.' },
+      { name: 'appearance', type: '"default" | "card"', default: 'inherits group', description: 'Override the group appearance for this item.' },
+      { name: 'className', type: 'string', default: '—', description: 'Additional CSS classes for the label wrapper.' },
+      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes for the label wrapper.' },
+    ],
+  },
+
   Switch: {
     description:
       'Two-state toggle with a built-in label. Squircle track + sliding thumb, default (blue) and neutral (monochrome) variants, three sizes.',

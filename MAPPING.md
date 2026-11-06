@@ -14,7 +14,7 @@ Status: **✅ port** = ada di `dxd-kumo/src/lib/custom/` + `*Doc.svelte` + regis
 | 5 | button | ✅ port | M1 | Button + LinkButton + RefreshButton + button-variants; registry ada |
 | 6 | button-group | ✅ port | M1* | zero-dep — layout wrapper split button, dipakai layer-dialog M3 |
 | 7 | chart | ⬜ belum | M5 | TERBERAT (echarts, 17 file) |
-| 8 | checkbox | ⬜ belum | M2 | dep label |
+| 8 | checkbox | ✅ selesai | M2 | dep label |
 | 9 | clipboard-text | ⬜ belum | M4 | dep button+input |
 | 10 | cloudflare-logo | ✅ port | M1c | CloudflareLogo + PoweredByCloudflare + generateCloudflareLogoSvg |
 | 11 | code | ✅ port | M1c | Code + CodeBlock + CodeHighlighted (tokeniser lokal); commit f587db3 |

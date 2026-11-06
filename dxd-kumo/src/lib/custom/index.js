@@ -91,6 +91,13 @@ export {
   KUMO_SWITCH_VARIANTS,
   KUMO_SWITCH_DEFAULT_VARIANTS,
 } from './switch-variants.js';
+import Checkbox from './checkbox-compound.js';
+export { Checkbox };
+export {
+  checkboxVariants,
+  KUMO_CHECKBOX_VARIANTS,
+  KUMO_CHECKBOX_DEFAULT_VARIANTS,
+} from './checkbox-variants.js';
 export {
   tocVariants,
   KUMO_TABLE_OF_CONTENTS_VARIANTS,

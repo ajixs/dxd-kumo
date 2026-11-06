@@ -83,6 +83,7 @@ function labelOf(slug) {
 }
 
 export const AVAILABLE_SLUGS = [
+  'checkbox',
   'loader',
   'tooltip',
   'button',
