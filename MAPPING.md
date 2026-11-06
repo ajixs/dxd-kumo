@@ -49,8 +49,8 @@ Status: **✅ port** = ada di `dxd-kumo/src/lib/custom/` + `*Doc.svelte` + regis
 | 40 | surface | ✅ port | M1c | wrapper di atas LayerCard; deprecated alias |
 | 41 | switch | ⬜ belum | M1 | dep field |
 | 42 | table | ⬜ belum | M4 | dep checkbox; separate files, bukan Object.assign |
-| 43 | table-of-contents | ⬜ belum | M1 | scroll spy (TableOfContents.svelte docs-shell ada, komponen library belum) |
-| 44 | tabs | ⬜ belum | M1 | compound |
+| 43 | table-of-contents | ✅ selesai | M1 | compound + scrollspy hook; commit 13862b8 |
+| 44 | tabs | ✅ selesai | M1 | compound + custom indicator; commit c8e60a9 |
 | 45 | tag-input | ⬜ belum | M2 | dep button+input |
 | 46 | text | ✅ port | M1 | Text.svelte + docs + variants |
 | 47 | toast | ⬜ belum | M3 | dep button |
