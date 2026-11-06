@@ -17,7 +17,7 @@ Status: **✅ port** = ada di `dxd-kumo/src/lib/custom/` + `*Doc.svelte` + regis
 | 8 | checkbox | ⬜ belum | M2 | dep label |
 | 9 | clipboard-text | ⬜ belum | M4 | dep button+input |
 | 10 | cloudflare-logo | ✅ port | M1c | CloudflareLogo + PoweredByCloudflare + generateCloudflareLogoSvg |
-| 11 | code | ✅ port | M1c | Code + CodeBlock; deprecated di upstream, tanpa Shiki |
+| 11 | code | ✅ port | M1c | Code + CodeBlock + CodeHighlighted (tokeniser lokal); commit f587db3 |
 | 12 | collapsible | ✅ port | M1c | Root/Trigger/Panel + DefaultTrigger/DefaultPanel |
 | 13 | combobox | ⬜ belum | M2 | compound; dep field |
 | 14 | command-palette | ⬜ belum | M2 | ~865 baris, kompleks |
@@ -40,8 +40,8 @@ Status: **✅ port** = ada di `dxd-kumo/src/lib/custom/` + `*Doc.svelte` + regis
 | 31 | menubar | ⬜ belum | M2 | dep tooltip |
 | 32 | meter | ✅ port | M1 | Meter.svelte + required accessible label + docs |
 | 33 | pagination | ⬜ belum | M3 | butuh select+input-group (M2) |
-| 34 | popover | ⬜ belum | M1 | floating, portal |
-| 35 | radio | ⬜ belum | M1 | compound |
+| 34 | popover | ✅ port | M1 | Root/Trigger/Portal/Content + side/align/anchor; docs + tests |
+| 35 | radio | ✅ selesai | M1 | compound Group/Item/Legend + variant/appearance; 28 test; commit f173e08 |
 | 36 | select | ⬜ belum | M2 | compound; dep button+field+input+label+loader |
 | 37 | sensitive-input | ⬜ belum | M2 | dep field+input+button+loader+label |
 | 38 | sidebar | ⬜ belum | M4 | dep button+loader+tooltip; **HILANG dari dxd nav-data** |
