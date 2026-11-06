@@ -1,7 +1,7 @@
 # PROGRESS — Milestone 1 (M1 / M1D)
 
 Dokumen acuan progres port Kumo (React) → Svelte 5 di `dxd-kumo`.
-Terakhir diperbarui: **6 November 2026** · build **0.1.29.227**
+Terakhir diperbarui: **6 November 2026** · build **0.1.29.229**
 
 ## Ringkasan
 
@@ -9,7 +9,7 @@ Terakhir diperbarui: **6 November 2026** · build **0.1.29.227**
 |---|---|
 | Komponen M1 selesai | **24 / 24** (100%) |
 | Komponen M2 selesai | **2 / 11** — checkbox, slider |
-| Test suite | **379 test / 37 file** lulus |
+| Test suite | **380 test / 37 file** lulus |
 | `svelte-check` | **0 error**, 13 warning (pola snapshot yang disengaja) |
 | Build produksi | hijau (`npm run build`) |
 | Halaman docs aktif | **28** route (`PAGES` di `App.svelte`) |
@@ -113,7 +113,29 @@ Laporan user: "secara fungsi benar, tapi secara tampilan belum 1:1". Akar masala
 
 **Bukti parity (computed style, light mode, lokal = live):** shell `oklch(0.965 0 0)`, indicator `oklch(0.9875 0 0)`, badge `oklch(0.12 0 0)` / teks `oklch(0.97 0 none)`, grip `oklab(0.12 0 0 / 0.25)`, label `oklch(0.205 0 none)`, min/max `oklch(0.556 0 none)`. Dark mode sudah sama sejak awal (15% / 32% / 0.985).
 
-**Gates:** 379 test lulus (37 file) · svelte-check 0 error/13 warning · `npm run build` hijau · build **0.1.29.227**.
+**Gates:** 380 test lulus (37 file) · svelte-check 0 error/13 warning · `npm run build` hijau · build **0.1.29.229**.
+
+## Yang dikerjakan di M2 — Slider parity round 4 (sesi 6 Nov 2026)
+
+Laporan user: "kurang sentuhan kecil, di upstream di dalam kotaknya kayak ada garis".
+
+**Root cause #5 — z-order indicator vs thumb.** Di upstream, `BaseSlider.Indicator` adalah anak **pertama** `Track`, jadi thumb + garis grip-nya menggambar DI ATAS fill. Port Svelte menaruh `<BitsSlider.Range>` **setelah** `{#each thumbItems}`, sehingga fill putih menutupi thumb → garis grip (`h-1/2 w-0.5 bg-kumo-contrast/25`, 2px) hilang dan thumb tampak blok putih polos.
+
+Bukti piksel (satu baris scan `y` tengah kotak, skala 8-bit):
+
+| posisi | upstream | lokal sebelum | lokal sesudah |
+|---|---|---|---|
+| fill | 251 | 251 | 251 |
+| garis grip di tengah thumb | **190** | *tidak ada* (251) | **190** |
+| ring tepi kanan fill | 210 | 211 | 211 |
+| track | 243 | 243 | 243 |
+
+Profil vertikal (dalam area fill) juga identik: `199:226 (ring) 200:243 201:242 202:216 (ring atas fill) 203–228:251 (fill) 229:200 230:233 231:240 232:225 (ring bawah fill)` — sama persis di kedua sisi.
+
+**Root cause #6 — `textSize` tidak ikut size.** Upstream: `textSize = size === "sm" ? "text-xs" : "text-sm"` dipakai untuk label, badge, dan min/max. Port selalu `text-sm`. Fix: `textSize` derived dari `size` dan dipakai di ketiga tempat.
+
+**Fix:** pindahkan `<BitsSlider.Range>` ke atas `{#each thumbItems}` + tambah test regresi urutan DOM (total test slider 16, suite 380).
+
 
 ## Gap / catatan terbuka
 
@@ -124,9 +146,9 @@ Laporan user: "secara fungsi benar, tapi secara tampilan belum 1:1". Akar masala
 
 ## Verifikasi terakhir (6 Nov 2026)
 
-- `npx vitest run` → 37 file, **379 test lulus**.
+- `npx vitest run` → 37 file, **380 test lulus**.
 - `npx svelte-check` → **0 error, 13 warning** (pola snapshot yang disengaja).
-- `npm run build` → hijau, versi `0.1.29.227`.
+- `npm run build` → hijau, versi `0.1.29.229`.
 - Audit browser 28 route: 0 console error.
 - Uji klik mouse asli: `/radio` 18/18 grup interaktif bolak-balik normal (2 grup `disabled` dikecualikan), `/tabs` 10/10 tablist, `/switch` 23/23 switch interaktif (2 `disabled` dikecualikan).
 

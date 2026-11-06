@@ -35,6 +35,15 @@ describe('Slider', () => {
     expect(indicator?.classList.toString()).not.toContain('rounded-md');
   });
 
+  it('indicator dirender SEBELUM thumb (grip thumb menimpa fill)', () => {
+    const { container } = render(Slider, { props: { min: 0, max: 100, defaultValue: 40 } });
+    const root = container.querySelector('[data-slider-root]');
+    const first = root?.children[0];
+    expect(first?.hasAttribute('data-slider-range')).toBe(true);
+    const thumb = container.querySelector('[role="slider"]');
+    expect(first).not.toBe(thumb);
+  });
+
   it('indicator punya tinggi penuh (bits-ui default 0 → shell kosong)', () => {
     const { container } = render(Slider, { props: { min: 0, max: 100, defaultValue: 50 } });
     const indicator = container.querySelector('[data-slider-range]');

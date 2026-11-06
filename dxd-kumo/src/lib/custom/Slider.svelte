@@ -65,6 +65,9 @@
   }
 
   const variants = $derived(sliderVariants({ size }));
+  // Upstream: textSize = size === "sm" ? "text-xs" : "text-sm" (label, badge,
+  // min/max). Sebelumnya selalu text-sm sehingga slider sm kelebihan besar.
+  const textSize = $derived(size === 'sm' ? 'text-xs' : 'text-sm');
 
   /** Format satu nilai thumb untuk badge di bawah thumb. */
   function formatValue(v) {
@@ -89,7 +92,7 @@
   {#if label}
     <div
       id={id ? `${id}-label` : undefined}
-      class="font-medium text-kumo-default text-sm"
+      class={cn('font-medium text-kumo-default', textSize)}
     >
       {label}
     </div>
@@ -115,6 +118,23 @@
       {...rest}
     >
       {#snippet children({ tickItems, thumbItems })}
+        <!-- indicator (filled range) HARUS dirender SEBELUM thumb: upstream
+             menaruh BaseSlider.Indicator sebagai anak pertama Track, sehingga
+             thumb + garis grip-nya menimpa fill. Kalau Range ditaruh setelah
+             thumb, fill menutupi grip dan thumb tampak sebagai blok putih polos
+             tanpa garis tengah (masalah "garis di dalam kotak" yang hilang).
+
+             Geometri: bits-ui Range berhenti di CENTER thumb, Base UI berhenti
+             di TEPI thumb (+8px) → -mr-2 pr-2 memanjang ke kanan; -ml-2 pl-2
+             untuk multiple agar tepi kiri fill tepat di tepi thumb pertama. -->
+        <BitsSlider.Range
+          class={cn(
+            'box-content! bg-kumo-overlay shadow-sm ring ring-kumo-line -mr-2 pr-2',
+            'h-full',
+            variants.indicator,
+            sliderType === 'multiple' ? '-ml-2 pl-2' : ''
+          )}
+        />
         {#each thumbItems as thumb (thumb.index)}
           <BitsSlider.Thumb
             index={thumb.index}
@@ -133,31 +153,21 @@
             <!-- value badge di bawah thumb (upstream: top-full mt-[11px]) -->
             <span
               aria-hidden="true"
-              class="absolute top-full left-1/2 mt-[11px] -translate-x-1/2 rounded bg-kumo-contrast px-1.5 font-medium whitespace-nowrap text-kumo-inverse tabular-nums text-sm group-data-disabled:bg-kumo-fill group-data-disabled:text-kumo-default"
+              class={cn(
+                'absolute top-full left-1/2 mt-[11px] -translate-x-1/2 rounded bg-kumo-contrast px-1.5 font-medium whitespace-nowrap text-kumo-inverse tabular-nums group-data-disabled:bg-kumo-fill group-data-disabled:text-kumo-default',
+                textSize
+              )}
             >
               <output data-orientation={orientation} aria-live="off">{formatValue(thumb.value)}</output>
             </span>
           </BitsSlider.Thumb>
         {/each}
-        <!-- indicator (filled range) — upstream: box-content!, radius md.
-             bits-ui Range width berbasis CENTER thumb; Base UI (upstream) berbasis
-             TEPi thumb. Fix: -mr-2 pr-2 memanjang fill +8px ke kanan sampai tepi
-             thumb (single), ditambah -ml-2 pl-2 untuk multiple agar tepi kiri
-             fill tepat di tepi kiri thumb pertama. -->
-        <BitsSlider.Range
-          class={cn(
-            'box-content! bg-kumo-overlay shadow-sm ring ring-kumo-line -mr-2 pr-2',
-            'h-full',
-            variants.indicator,
-            sliderType === 'multiple' ? '-ml-2 pl-2' : ''
-          )}
-        />
       {/snippet}
     </BitsSlider.Root>
   </div>
 
   <!-- min/max labels -->
-  <div aria-hidden="true" class="flex justify-between text-kumo-subtle tabular-nums text-sm">
+  <div aria-hidden="true" class={cn('flex justify-between text-kumo-subtle tabular-nums', textSize)}>
     <span>{formatValue(min)}</span>
     <span>{formatValue(max)}</span>
   </div>
