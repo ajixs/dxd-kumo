@@ -5,11 +5,11 @@
   import PropsTable from './PropsTable.svelte';
   import Snippet from './Snippet.svelte';
 
-  const basicCode = `<Slider label="Volume" min={0} max={100} defaultValue={50} />`;
+  const basicCode = `<Slider label="Volume" min={0} max={100} defaultValue={40} />`;
   const barrelCode = `import { Slider } from '@dxd/kumo';`;
   const granularCode = `import { Slider } from '@dxd/kumo/components/slider';`;
   const usageCode = `<Slider min={0} max={100} defaultValue={50} />`;
-  const rangeCode = `<Slider min={0} max={100} defaultValue={[20, 80]} />`;
+  const rangeCode = `<Slider min={0} max={100} defaultValue={[25, 75]} />`;
   const stepCode = `<Slider min={0} max={5} step={1} defaultValue={2} />`;
   const formattedCode = `<Slider
   min={0}
@@ -47,7 +47,7 @@
 
 <ComponentExample code={basicCode}>
   <div class="slider-demo">
-    <Slider label="Volume" min={0} max={100} defaultValue={50} />
+    <Slider label="Volume" min={0} max={100} defaultValue={40} />
   </div>
 </ComponentExample>
 
@@ -66,7 +66,7 @@
 <p>A single thumb with the current value shown in a badge above it and the minimum and maximum at either end of the track.</p>
 <ComponentExample code={basicCode}>
   <div class="slider-demo">
-    <Slider label="Volume" min={0} max={100} defaultValue={50} />
+    <Slider label="Volume" min={0} max={100} defaultValue={40} />
   </div>
 </ComponentExample>
 
@@ -74,7 +74,7 @@
 <p>Pass an array to <code>value</code> or <code>defaultValue</code> to render one thumb per value.</p>
 <ComponentExample code={rangeCode}>
   <div class="slider-demo">
-    <Slider label="Price range" min={0} max={100} defaultValue={[20, 80]} />
+    <Slider label="Price range" min={0} max={100} defaultValue={[25, 75]} />
   </div>
 </ComponentExample>
 

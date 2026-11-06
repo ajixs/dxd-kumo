@@ -1,7 +1,7 @@
 # PROGRESS — Milestone 1 (M1 / M1D)
 
 Dokumen acuan progres port Kumo (React) → Svelte 5 di `dxd-kumo`.
-Terakhir diperbarui: **6 November 2026** · build **0.1.29.223**
+Terakhir diperbarui: **6 November 2026** · build **0.1.29.226**
 
 ## Ringkasan
 
@@ -9,7 +9,7 @@ Terakhir diperbarui: **6 November 2026** · build **0.1.29.223**
 |---|---|
 | Komponen M1 selesai | **24 / 24** (100%) |
 | Komponen M2 selesai | **2 / 11** — checkbox, slider |
-| Test suite | **374 test / 37 file** lulus |
+| Test suite | **378 test / 37 file** lulus |
 | `svelte-check` | **0 error**, 13 warning (pola snapshot yang disengaja) |
 | Build produksi | hijau (`npm run build`) |
 | Halaman docs aktif | **28** route (`PAGES` di `App.svelte`) |
@@ -82,6 +82,22 @@ Legenda kolom: Doc = halaman docs · Route = terdaftar di `PAGES` (`App.svelte`)
 6. **Verifikasi browser:** `#slider` menampilkan 7 demo, 10 thumb, 9 slider roots, nilai `50,50,20,80,2,75,50,50`, API table tampil tanpa `Unknown component`.
 7. **Parity round 2 (laporan user: fungsi OK tapi visual beda dengan upstream)** — DOM live di-pull langsung (`astro-island` SSR): struktur ternyata root wrapper `flex-col gap-2` + label `font-medium text-sm` + shell `bg-kumo-recessed p-[3px] ring h-8` + thumb `w-4 rounded-md` dengan grip + value badge DI BAWAH thumb (`mt-[11px]`, `bg-kumo-contrast`, `output` tabular-nums) + min/max labels `justify-between`. Diport 1:1, termasuk indikator `box-content!` (`pr-2` single, `-ml-2 pl-2` multiple). Dua bug render ikut ditemukan: bits-ui root `<span>` inline height 0 (thumb h-full spike 437px → fix `block relative h-full w-full`) dan wrapper `.slider-demo` tanpa width (→ `min(100%,18rem)`). Badge overlap min/max terverifikasi sama persis dengan live (gap -15px kedua sisi). Test slider naik ke 14.
 
+## Yang dikerjakan di M2 — Slider parity round 3 (sesi 6 Nov 2026)
+
+Laporan user: "secara fungsi benar, tapi secara tampilan belum 1:1". Akar masalah ternyata **bukan di komponen Slider**, melainkan di lapisan token.
+
+1. **Root cause #1 — `tokens.css` kehilangan blok primitif.** `theme-kumo.css` upstream memakai pola `var(--color-kumo-neutral-975, oklch(8.5% 0 0))`; nilai `var(--color-kumo-neutral-*)` itu didefinisikan di **`kumo-binding.css`** yang belum pernah diport. Akibatnya seluruh fallback terpakai: contrast light 8.5% (upstream 12%), overlay 97.5% (upstream 98.75%), recessed 96% (upstream 96.5%). Efeknya bukan cuma di Slider — semua permukaan Kumo (badge, input, popover) tampil lebih gelap.
+   - Fix: tambah `@theme` primitif dari `kumo-binding.css` (red-650/750, blue-400/800, orange-650, teal-650, `--color-kumo-neutral-*` 50…1000, `--ease-bounce`, `--default-transition-duration`).
+2. **Root cause #2 — `@layer base` hardcode nilai, bukan `var()`.** Upstream menulis `var(--color-neutral-900, oklch(21% …))` sehingga override palette Tailwind ikut berlaku; port lokal menulis nilai hasil resolve-nya. Efek: `--text-color-kumo-default` light jadi `oklch(0.21 0.006 285.885)` (zinc) padahal upstream `oklch(0.205 0 0)`.
+   - Fix: blok `:root` dan `[data-mode='dark']` diubah ke bentuk `var(..., fallback)` persis upstream. Ikut terkoreksi `--color-kumo-fill-hover` dark (lokal 37.1%, upstream 26.9% via `--color-neutral-800`).
+3. **Root cause #3 — geometri indicator.** bits-ui `Slider.Range` berhenti di **center** thumb; Base UI (upstream) memanjang sampai **tepi** thumb (+8px). Terukur: single upstream `indRight − thumbCenter = +8`, lokal `0`; range upstream `indRight − lastThumbRight = 0`, lokal `−8`.
+   - Fix: `-mr-2 pr-2` pada `BitsSlider.Range` (semua tipe) + `-ml-2 pl-2` tetap untuk multiple. Sesudah fix: single `+8` dan range `0` — sama dengan upstream.
+4. **Demo parity:** `defaultValue` Basic 50 → **40**, Range `[20,80]` → **`[25,75]`**, mengikuti demo upstream.
+
+**Bukti parity (computed style, light mode, lokal = live):** shell `oklch(0.965 0 0)`, indicator `oklch(0.9875 0 0)`, badge `oklch(0.12 0 0)` / teks `oklch(0.97 0 none)`, grip `oklab(0.12 0 0 / 0.25)`, label `oklch(0.205 0 none)`, min/max `oklch(0.556 0 none)`. Dark mode sudah sama sejak awal (15% / 32% / 0.985).
+
+**Gates:** 378 test lulus (37 file) · svelte-check 0 error/13 warning · `npm run build` hijau · build **0.1.29.226**.
+
 ## Gap / catatan terbuka
 
 - **Test belum ada** untuk: `button`, `label`, `layer-card`, `loader`, `text`, `tooltip`. Tercover sebagian oleh audit dogfood (runtime) dan test docs, tapi belum ada regresi otomatis per komponen.
@@ -91,9 +107,9 @@ Legenda kolom: Doc = halaman docs · Route = terdaftar di `PAGES` (`App.svelte`)
 
 ## Verifikasi terakhir (6 Nov 2026)
 
-- `npx vitest run` → 37 file, **374 test lulus**.
+- `npx vitest run` → 37 file, **378 test lulus**.
 - `npx svelte-check` → **0 error, 13 warning** (pola snapshot yang disengaja).
-- `npm run build` → hijau, versi `0.1.28.219`.
+- `npm run build` → hijau, versi `0.1.29.226`.
 - Audit browser 28 route: 0 console error.
 - Uji klik mouse asli: `/radio` 18/18 grup interaktif bolak-balik normal (2 grup `disabled` dikecualikan), `/tabs` 10/10 tablist, `/switch` 23/23 switch interaktif (2 `disabled` dikecualikan).
 

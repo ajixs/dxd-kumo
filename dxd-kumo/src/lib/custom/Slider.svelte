@@ -139,11 +139,15 @@
             </span>
           </BitsSlider.Thumb>
         {/each}
-        <!-- indicator (filled range) -->
+        <!-- indicator (filled range) — upstream: box-content!, radius md.
+             bits-ui Range width berbasis CENTER thumb; Base UI (upstream) berbasis
+             TEPi thumb. Fix: -mr-2 pr-2 memanjang fill +8px ke kanan sampai tepi
+             thumb (single), ditambah -ml-2 pl-2 untuk multiple agar tepi kiri
+             fill tepat di tepi kiri thumb pertama. -->
         <BitsSlider.Range
           class={cn(
-            'box-content! bg-kumo-overlay shadow-sm ring ring-kumo-line',
-            sliderType === 'multiple' ? '-ml-2 pl-2' : 'pr-2'
+            'box-content! rounded-md bg-kumo-overlay shadow-sm ring ring-kumo-line -mr-2 pr-2',
+            sliderType === 'multiple' ? '-ml-2 pl-2' : ''
           )}
         />
       {/snippet}
