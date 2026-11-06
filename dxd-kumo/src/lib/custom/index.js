@@ -98,6 +98,13 @@ export {
   KUMO_CHECKBOX_VARIANTS,
   KUMO_CHECKBOX_DEFAULT_VARIANTS,
 } from './checkbox-variants.js';
+import Slider from './Slider.svelte';
+export { Slider };
+export {
+  sliderVariants,
+  KUMO_SLIDER_VARIANTS,
+  KUMO_SLIDER_DEFAULT_VARIANTS,
+} from './slider-variants.js';
 export {
   tocVariants,
   KUMO_TABLE_OF_CONTENTS_VARIANTS,

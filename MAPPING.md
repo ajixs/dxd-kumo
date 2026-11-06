@@ -45,7 +45,7 @@ Status: **✅ port** = ada di `dxd-kumo/src/lib/custom/` + `*Doc.svelte` + regis
 | 36 | select | ⬜ belum | M2 | compound; dep button+field+input+label+loader |
 | 37 | sensitive-input | ⬜ belum | M2 | dep field+input+button+loader+label |
 | 38 | sidebar | ⬜ belum | M4 | dep button+loader+tooltip; **HILANG dari dxd nav-data** |
-| 39 | slider | ⬜ belum | M2 | SATU-SATUNYA dibangun manual (Bits Slider) |
+| 39 | slider | ✅ selesai | M2 | SATU-SATUNYA dibangun manual (Bits Slider) |
 | 40 | surface | ✅ port | M1c | wrapper di atas LayerCard; deprecated alias |
 | 41 | switch | ✅ selesai | M1 | compound Switch/Item/Group/Legend di atas bits-ui Switch.Root; Field built-in; 12 test |
 | 42 | table | ⬜ belum | M4 | dep checkbox; separate files, bukan Object.assign |

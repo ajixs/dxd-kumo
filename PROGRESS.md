@@ -8,9 +8,9 @@ Terakhir diperbarui: **6 November 2026** · build **0.1.28.219**
 | Metrik | Nilai |
 |---|---|
 | Komponen M1 selesai | **24 / 24** (100%) |
-| Komponen M2 selesai | **1 / 11** — checkbox |
-| Test suite | **363 test / 36 file** lulus |
-| `svelte-check` | **0 error**, 11 warning (semua pola `state_referenced_locally` snapshot yang disengaja: Tabs, RadioGroup, CheckboxGroup, CheckboxLegend) |
+| Komponen M2 selesai | **2 / 11** — checkbox, slider |
+| Test suite | **374 test / 37 file** lulus |
+| `svelte-check` | **0 error**, 13 warning (pola snapshot yang disengaja) |
 | Build produksi | hijau (`npm run build`) |
 | Halaman docs aktif | **28** route (`PAGES` di `App.svelte`) |
 | Console error saat audit seluruh route | **0** |
@@ -72,6 +72,15 @@ Legenda kolom: Doc = halaman docs · Route = terdaftar di `PAGES` (`App.svelte`)
 5. **Responsif app shell** — di mobile: sidebar jadi off-canvas drawer (wrapper `position: fixed` width 0, konten full-bleed), hamburger fixed z-60 di bawah drawer, CSS shell dipindah ke `app.css` (akar masalah "kepotong": scoping Svelte). Topbar mobile: logo kiri, build badge + toggle tema kanan tanpa tumpang tindih.
 6. **Verifikasi browser** (#checkbox @375px): 26 checkbox/6 fieldset, toggle bolak-balik OK (single, group, card), dark↔light berfungsi, drawer buka-tutup OK, scrollWidth 375 (full-width).
 
+## Yang dikerjakan di M2 — Slider (sesi 6 Nov 2026)
+
+1. **Audit upstream/live dulu** — audit source (191 baris component + 67 baris demo dari `/tmp/m2-audit-sources.txt`), bits-ui Slider exports/types, dan live `kumo-ui.com/components/slider/`. Live memiliki 7 demo: Basic Slider, Range, Custom Range and Step, Formatted Values, Sizes, Controlled, Disabled.
+2. **Slider manual di atas bits-ui** — single/range (`type=single|multiple`), controlled/uncontrolled, `min/max/step`, disabled, orientation/dir, `size=sm|base`, Intl/custom formatter, thumb labels, range fill.
+3. **10 test baru** (`tests/slider.test.js`) — default, range, size, controlled update, format, callback, disabled.
+4. **Bug Bits UI ditangani:** Bits Slider tidak punya `defaultValue` dan wajib `type`; wrapper mengelola uncontrolled state sendiri dan memberi `type` eksplisit. Snippet root harus memakai `children({ thumbItems })`, bukan nama snippet `root`.
+5. **Docs/wiring:** `SliderDoc.svelte` 7 demo + API, registry, root barrel, granular `@dxd/kumo/components/slider`, nav slug, route App, package export test.
+6. **Verifikasi browser:** `#slider` menampilkan 7 demo, 10 thumb, 9 slider roots, nilai `50,50,20,80,2,75,50,50`, API table tampil tanpa `Unknown component`.
+
 ## Gap / catatan terbuka
 
 - **Test belum ada** untuk: `button`, `label`, `layer-card`, `loader`, `text`, `tooltip`. Tercover sebagian oleh audit dogfood (runtime) dan test docs, tapi belum ada regresi otomatis per komponen.
@@ -81,8 +90,8 @@ Legenda kolom: Doc = halaman docs · Route = terdaftar di `PAGES` (`App.svelte`)
 
 ## Verifikasi terakhir (6 Nov 2026)
 
-- `npx vitest run` → 36 file, **363 test lulus**.
-- `npx svelte-check` → **0 error, 11 warning** (pola snapshot yang disengaja).
+- `npx vitest run` → 37 file, **374 test lulus**.
+- `npx svelte-check` → **0 error, 13 warning** (pola snapshot yang disengaja).
 - `npm run build` → hijau, versi `0.1.28.219`.
 - Audit browser 28 route: 0 console error.
 - Uji klik mouse asli: `/radio` 18/18 grup interaktif bolak-balik normal (2 grup `disabled` dikecualikan), `/tabs` 10/10 tablist, `/switch` 23/23 switch interaktif (2 `disabled` dikecualikan).

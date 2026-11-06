@@ -1,0 +1,137 @@
+<script>
+  import Slider from '../custom/Slider.svelte';
+  import Icon from '../custom/Icon.svelte';
+  import ComponentExample from './ComponentExample.svelte';
+  import PropsTable from './PropsTable.svelte';
+  import Snippet from './Snippet.svelte';
+
+  const basicCode = `<Slider label="Volume" min={0} max={100} defaultValue={50} />`;
+  const barrelCode = `import { Slider } from '@dxd/kumo';`;
+  const granularCode = `import { Slider } from '@dxd/kumo/components/slider';`;
+  const usageCode = `<Slider min={0} max={100} defaultValue={50} />`;
+  const rangeCode = `<Slider min={0} max={100} defaultValue={[20, 80]} />`;
+  const stepCode = `<Slider min={0} max={5} step={1} defaultValue={2} />`;
+  const formattedCode = `<Slider
+  min={0}
+  max={100}
+  defaultValue={75}
+  format={{ style: 'percent', maximumFractionDigits: 0 }}
+/>`;
+  const sizesCode = `<Slider size="sm" min={0} max={100} defaultValue={50} />
+<Slider size="base" min={0} max={100} defaultValue={50} />`;
+  const controlledCode = `<Slider min={0} max={100} value={value} onValueChange={(v) => setValue(v)} />`;
+  const disabledCode = `<Slider min={0} max={100} defaultValue={50} disabled />`;
+  const apiCode = `import { Slider } from '@dxd/kumo';\n\n<Slider
+  min={0}
+  max={100}
+  step={1}
+  defaultValue={50}
+  size="base"
+  orientation="horizontal"
+  disabled={false}
+  onValueChange={(value) => console.log(value)}
+/>`;
+
+  let controlledValue = $state(50);
+  let controlledOnChange = (v) => {
+    controlledValue = typeof v === 'number' ? v : v[0];
+  };
+</script>
+
+{#snippet sliderIcon()}
+  <Icon name="slider-horizontal" size={14} />
+{/snippet}
+
+<h1>Slider</h1>
+<p>A numeric slider with a single or dual-thumb control for picking a value or range within a bounded track.</p>
+
+<ComponentExample code={basicCode}>
+  <div class="slider-demo">
+    <Slider label="Volume" min={0} max={100} defaultValue={50} />
+  </div>
+</ComponentExample>
+
+<h2>Installation</h2>
+<h3>Barrel</h3>
+<Snippet code={barrelCode} lang="js" />
+<h3>Granular</h3>
+<Snippet code={granularCode} lang="js" />
+
+<h2>Usage</h2>
+<Snippet code={usageCode} lang="svelte" />
+
+<h2>Examples</h2>
+
+<h3>Basic Slider</h3>
+<p>A single thumb with the current value shown in a badge above it and the minimum and maximum at either end of the track.</p>
+<ComponentExample code={basicCode}>
+  <div class="slider-demo">
+    <Slider label="Volume" min={0} max={100} defaultValue={50} />
+  </div>
+</ComponentExample>
+
+<h3>Range</h3>
+<p>Pass an array to <code>value</code> or <code>defaultValue</code> to render one thumb per value.</p>
+<ComponentExample code={rangeCode}>
+  <div class="slider-demo">
+    <Slider label="Price range" min={0} max={100} defaultValue={[20, 80]} />
+  </div>
+</ComponentExample>
+
+<h3>Custom Range and Step</h3>
+<p>Set <code>min</code>, <code>max</code>, and <code>step</code> to constrain the values the slider can snap to.</p>
+<ComponentExample code={stepCode}>
+  <div class="slider-demo">
+    <Slider label="Match count" min={0} max={5} step={1} defaultValue={2} />
+  </div>
+</ComponentExample>
+
+<h3>Formatted Values</h3>
+<p><code>format</code> takes <code>Intl.NumberFormat</code> options and applies to the value badges above each thumb.</p>
+<ComponentExample code={formattedCode}>
+  <div class="slider-demo">
+    <Slider
+      label="Sampling rate"
+      min={0}
+      max={100}
+      defaultValue={75}
+      format={{ style: 'percent', maximumFractionDigits: 0 }}
+    />
+  </div>
+</ComponentExample>
+
+<h3>Sizes</h3>
+<p>Use <code>size="sm"</code> for dense layouts.</p>
+<ComponentExample code={sizesCode}>
+  <div class="slider-stack">
+    <Slider label="Small" size="sm" min={0} max={100} defaultValue={50} />
+    <Slider label="Base" size="base" min={0} max={100} defaultValue={50} />
+  </div>
+</ComponentExample>
+
+<h3>Controlled</h3>
+<p>Pass <code>value</code> and <code>onValueChange</code> to control the slider from the outside.</p>
+<ComponentExample code={controlledCode}>
+  <div class="slider-demo">
+    <Slider
+      label="Brightness"
+      min={0}
+      max={100}
+      value={controlledValue}
+      onValueChange={controlledOnChange}
+    />
+    <p class="slider-readout">Brightness: {controlledValue}%</p>
+  </div>
+</ComponentExample>
+
+<h3>Disabled</h3>
+<p>A disabled slider shows the track and thumb in a reduced-opacity style and does not respond to interaction.</p>
+<ComponentExample code={disabledCode}>
+  <div class="slider-demo">
+    <Slider label="Locked" min={0} max={100} defaultValue={50} disabled />
+  </div>
+</ComponentExample>
+
+<h2>API Reference</h2>
+<PropsTable component="Slider" />
+
