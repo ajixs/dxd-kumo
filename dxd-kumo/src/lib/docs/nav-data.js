@@ -104,6 +104,7 @@ export const AVAILABLE_SLUGS = [
   'cloudflare-logo',
   'link',
   'popover',
+  'radio',
   'tabs',
   'table-of-contents',
   'surface',

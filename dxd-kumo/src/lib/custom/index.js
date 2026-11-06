@@ -78,6 +78,12 @@ export { tabsVariants, KUMO_TABS_VARIANTS, KUMO_TABS_DEFAULT_VARIANTS } from './
 import TableOfContents from './table-of-contents-compound.js';
 export { TableOfContents };
 export { useTableOfContentsActiveId } from './use-table-of-contents-active-id.svelte.js';
+export { default as Radio } from './radio-compound.js';
+export {
+  radioVariants,
+  KUMO_RADIO_VARIANTS,
+  KUMO_RADIO_DEFAULT_VARIANTS,
+} from './radio-variants.js';
 export {
   tocVariants,
   KUMO_TABLE_OF_CONTENTS_VARIANTS,

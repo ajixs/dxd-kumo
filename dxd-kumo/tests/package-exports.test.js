@@ -16,6 +16,7 @@ const granular = [
   ['link', 'Link'],
   ['loader', 'Loader'],
   ['meter', 'Meter'],
+  ['radio', 'Radio'],
   ['surface', 'Surface'],
   ['tabs', 'Tabs'],
   ['table-of-contents', 'TableOfContents'],

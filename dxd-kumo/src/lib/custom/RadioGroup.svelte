@@ -1,0 +1,155 @@
+<script>
+  import { setContext } from 'svelte';
+  import { tick } from 'svelte';
+  import { RadioGroup as BitsRadioGroup } from 'bits-ui';
+  import { cn } from '../../utils/cn.js';
+  import { RADIO_CONTEXT_KEY } from './radio-variants.js';
+  import { uniqueId } from './field-variants.js';
+
+  /**
+   * Radio.Group — 1:1 port of upstream `RadioGroup`.
+   *
+   * The group is a semantic `<fieldset>` (like Base UI's `Fieldset.Root`) whose
+   * label is a styled `<div>`, matching the rendered live DOM; the fieldset is
+   * wired to that label through `aria-labelledby` so the group actually has an
+   * accessible name (the live page ships the label div without the link).
+   *
+   * `Radio.Legend` children register themselves through context and render
+   * above the items container — that keeps a composable legend outside the
+   * segmented surface, exactly like upstream's child-list introspection.
+   */
+  let {
+    legend = undefined,
+    children,
+    orientation = 'vertical',
+    appearance = 'default',
+    error = undefined,
+    description = undefined,
+    defaultValue = undefined,
+    value = $bindable(undefined),
+    onValueChange = undefined,
+    disabled = false,
+    controlPosition = undefined,
+    name = undefined,
+    className = undefined,
+    class: klass = undefined,
+    ...rest
+  } = $props();
+
+  const legendId = uniqueId('radio-legend');
+
+  /** Legends contributed by `<Radio.Legend>` children, in document order. */
+  let legends = $state([]);
+
+  /** String → original value, so typed (non-string) values survive the primitive. */
+  const valueMap = new Map();
+
+  const toPrimitive = (v) => (v === undefined || v === null ? '' : String(v));
+
+  const isControlled = $derived(value !== undefined);
+  let innerValue = $state(defaultValue ?? '');
+  const rootValue = $derived(isControlled ? value : innerValue);
+  // bits-ui writes into the bindable, so it must be writable state; the effect
+  // keeps it reconciled with whatever the parent currently owns.
+  let primitiveValue = $state(toPrimitive(rootValue));
+
+  $effect(() => {
+    primitiveValue = toPrimitive(rootValue);
+  });
+
+  function handleValueChange(next) {
+    const resolved = valueMap.has(String(next)) ? valueMap.get(String(next)) : next;
+    if (isControlled) {
+      // Controlled: the callback requests a change, the parent decides.
+      onValueChange?.(resolved);
+      void tick().then(() => {
+        primitiveValue = toPrimitive(value);
+      });
+      return;
+    }
+    value = resolved;
+    innerValue = resolved;
+    onValueChange?.(resolved);
+  }
+
+  setContext(RADIO_CONTEXT_KEY, {
+    get appearance() {
+      return appearance;
+    },
+    get orientation() {
+      return orientation;
+    },
+    get controlPosition() {
+      return controlPosition;
+    },
+    registerLegend(entry) {
+      legends = [...legends, entry];
+      return () => {
+        legends = legends.filter((item) => item !== entry);
+      };
+    },
+    registerValue(v) {
+      const key = String(v);
+      if (!valueMap.has(key)) valueMap.set(key, v);
+    },
+  });
+
+  const itemsClasses = $derived(
+    cn(
+      appearance === 'segmented'
+        ? 'inline-flex w-max flex-row flex-nowrap items-center self-start rounded-lg bg-kumo-control shadow-xs ring ring-kumo-line'
+        : orientation === 'vertical'
+          ? appearance === 'card'
+            ? 'flex flex-col overflow-hidden rounded-lg ring ring-kumo-line'
+            : 'flex flex-col gap-2'
+          : appearance === 'card'
+            ? 'grid grid-cols-2 overflow-hidden rounded-lg bg-kumo-base ring ring-kumo-line'
+            : 'flex flex-row flex-wrap gap-2',
+    ),
+  );
+
+  const fieldsetClasses = $derived(
+    cn(
+      'flex flex-col p-0',
+      appearance === 'card' || appearance === 'segmented' ? 'gap-2' : 'gap-4',
+      className,
+      klass,
+    ),
+  );
+</script>
+
+<fieldset
+  class={fieldsetClasses}
+  {disabled}
+  aria-labelledby={legend ? legendId : undefined}
+  {...rest}
+>
+  {#if legend}
+    <div id={legendId} class="text-base font-medium text-kumo-default">{legend}</div>
+  {/if}
+  {#each legends as entry (entry.id)}
+    <div class={cn('text-base font-medium text-kumo-default', entry.klass)}>
+      {@render entry.children?.()}
+    </div>
+  {/each}
+  <BitsRadioGroup.Root
+    bind:value={primitiveValue}
+    onValueChange={handleValueChange}
+    {disabled}
+    {name}
+    {orientation}
+    data-kumo-component="Radio"
+    data-kumo-part="items"
+    class={itemsClasses}
+  >
+    {#if children}
+      {@render children()}
+    {/if}
+  </BitsRadioGroup.Root>
+  {#if error}
+    <p class="text-sm text-kumo-danger">{error}</p>
+  {/if}
+  {#if description}
+    <p class="text-sm text-kumo-subtle">{description}</p>
+  {/if}
+</fieldset>
