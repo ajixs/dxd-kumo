@@ -46,9 +46,9 @@
   value={value}
   onValueChange={(v) => (value = v)}
 >
-  <Radio.Item label="Small" value="sm" />
-  <Radio.Item label="Medium" value="md" />
-  <Radio.Item label="Large" value="lg" />
+  <Radio.Item label="Small" value="sm" size="sm" />
+  <Radio.Item label="Medium" value="md" size="base" />
+  <Radio.Item label="Large" value="lg" size="lg" />
 </Radio.Group>`;
 
   const segmentedCode = `<Radio.Group
@@ -249,9 +249,9 @@
     value={horizontalSize}
     onValueChange={(v) => (horizontalSize = v)}
   >
-    <Radio.Item label="Small" value="sm" />
-    <Radio.Item label="Medium" value="md" />
-    <Radio.Item label="Large" value="lg" />
+    <Radio.Item label="Small" value="sm" size="sm" />
+    <Radio.Item label="Medium" value="md" size="base" />
+    <Radio.Item label="Large" value="lg" size="lg" />
   </Radio.Group>
 </ComponentExample>
 

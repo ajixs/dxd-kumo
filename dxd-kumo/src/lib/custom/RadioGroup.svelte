@@ -31,6 +31,7 @@
     disabled = false,
     controlPosition = undefined,
     name = undefined,
+    size = 'base',
     className = undefined,
     class: klass = undefined,
     ...rest
@@ -86,6 +87,9 @@
     },
     get controlPosition() {
       return controlPosition;
+    },
+    get size() {
+      return size;
     },
     registerLegend(entry) {
       legends = [...legends, entry];

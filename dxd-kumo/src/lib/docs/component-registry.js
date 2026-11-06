@@ -614,6 +614,7 @@ export const COMPONENT_REGISTRY = {
       { name: 'controlPosition', type: '"start" | "end"', default: '"end" (card) | "start" (segmented) | "start" (default)', description: 'Placement of the radio control relative to the label.' },
       { name: 'name', type: 'string', default: '—', description: 'Form name for the radio group.' },
       { name: 'onValueChange', type: '(value: any) => void', default: '—', description: 'Called when selection changes; receives the selected value.' },
+      { name: 'size', type: '"sm" | "base" | "lg"', default: '"base"', description: 'Size of the radio control + dot across all items. Per-item `size` overrides this.' },
       { name: 'className', type: 'string', default: '—', description: 'Additional CSS classes for the group.' },
       { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes for the group.' },
     ],
@@ -637,6 +638,7 @@ export const COMPONENT_REGISTRY = {
       { name: 'className', type: 'string', default: '—', description: 'Additional CSS classes for the label element.' },
       { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes for the label element.' },
       { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables this item.' },
+      { name: 'size', type: '"sm" | "base" | "lg"', default: 'inherits group', description: 'Size of this item\'s radio control and dot. Inherits the group size when not set.' },
     ],
   },
 

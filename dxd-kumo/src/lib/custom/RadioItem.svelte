@@ -17,6 +17,11 @@
    * span — the equivalent of Base UI's `<Radio.Indicator keepMounted>`.
    * bits-ui ships `data-state="checked"`; upstream styling is written against
    * `data-checked`, so both markers are injected here.
+   *
+   * `size` axis (enhancement beyond upstream, which has no radio size):
+   *   sm   → control 14×14, dot 6×6, label text-sm
+   *   base → control 16×16, dot 8×8, label text-base
+   *   lg   → control 20×20, dot 10×10, label text-lg
    */
   let {
     variant = 'default',
@@ -27,6 +32,7 @@
     className = undefined,
     class: klass = undefined,
     disabled = false,
+    size = undefined,
     ...rest
   } = $props();
 
@@ -50,6 +56,18 @@
   const effectiveControlPosition = $derived(
     ctx?.controlPosition ?? (isCard ? 'end' : 'start'),
   );
+
+  /** Item size: own prop > group context > base default. */
+  const effectiveSize = $derived(size ?? ctx?.size ?? 'base');
+
+  const sizeScale = {
+    sm: { control: 'h-3.5 w-3.5', dot: 'w-1.5 h-1.5', label: 'text-sm' },
+    base: { control: 'h-4 w-4', dot: 'w-2 h-2', label: 'text-base' },
+    lg: { control: 'h-5 w-5', dot: 'w-2.5 h-2.5', label: 'text-lg' },
+  };
+  const controlDim = $derived(sizeScale[effectiveSize]?.control ?? sizeScale.base.control);
+  const dotDim = $derived(sizeScale[effectiveSize]?.dot ?? sizeScale.base.dot);
+  const labelFont = $derived(sizeScale[effectiveSize]?.label ?? sizeScale.base.label);
 
   const labelClasses = $derived(
     cn(
@@ -111,7 +129,7 @@
         ? 'sr-only'
         : isCard
           ? cn(
-              'relative mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border-0 bg-kumo-base ring focus:ring-kumo-focus focus:outline-hidden focus-visible:ring-2 focus-visible:ring-kumo-brand',
+              `relative mt-0.5 flex ${controlDim} shrink-0 items-center justify-center rounded-full border-0 bg-kumo-base ring focus:ring-kumo-focus focus:outline-hidden focus-visible:ring-2 focus-visible:ring-kumo-brand`,
               variant === 'error' ? 'ring-kumo-danger' : 'ring-kumo-line',
               !disabled &&
                 variant !== 'error' &&
@@ -120,7 +138,7 @@
               'data-checked:bg-kumo-contrast',
             )
           : cn(
-              'relative mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border-0 bg-kumo-base ring after:absolute after:-inset-x-3 after:-inset-y-2 focus:outline-hidden',
+              `relative mt-0.5 flex ${controlDim} shrink-0 items-center justify-center rounded-full border-0 bg-kumo-base ring after:absolute after:-inset-x-3 after:-inset-y-2 focus:outline-hidden`,
               variant === 'error' ? 'ring-kumo-danger' : 'ring-kumo-line',
               !disabled &&
                 variant !== 'error' &&
@@ -147,7 +165,7 @@
       {#snippet child({ props, checked })}
         <button {...props} data-checked={checked ? '' : undefined} data-unchecked={checked ? undefined : ''}>
           <span data-checked={checked ? '' : undefined} data-unchecked={checked ? undefined : ''} class="flex items-center justify-center">
-            <span class="h-2 w-2 rounded-full bg-kumo-base"></span>
+            <span class={`${dotDim} rounded-full bg-kumo-base`}></span>
           </span>
         </button>
       {/snippet}
@@ -163,7 +181,7 @@
     </span>
   {:else if isCard}
     <div class="flex min-w-0 flex-1 flex-col gap-0.5">
-      <span class="text-base font-medium text-kumo-default">
+      <span class={`${labelFont} font-medium text-kumo-default`}>
         {#if label}
           {#if typeof label === 'function'}
             {@render label()}
@@ -187,7 +205,7 @@
       {#snippet child({ props, checked })}
         <button {...props} data-checked={checked ? '' : undefined} data-unchecked={checked ? undefined : ''}>
           <span data-checked={checked ? '' : undefined} data-unchecked={checked ? undefined : ''} class="flex items-center justify-center">
-            <span class="h-2 w-2 rounded-full bg-kumo-base"></span>
+            <span class={`${dotDim} rounded-full bg-kumo-base`}></span>
           </span>
         </button>
       {/snippet}
@@ -204,12 +222,12 @@
       {#snippet child({ props, checked })}
         <button {...props} data-checked={checked ? '' : undefined} data-unchecked={checked ? undefined : ''}>
           <span data-checked={checked ? '' : undefined} data-unchecked={checked ? undefined : ''} class="flex items-center justify-center">
-            <span class="h-2 w-2 rounded-full bg-kumo-base"></span>
+            <span class={`${dotDim} rounded-full bg-kumo-base`}></span>
           </span>
         </button>
       {/snippet}
     </BitsRadioGroup.Item>
-    <span class="text-base text-kumo-default">
+    <span class={`${labelFont} text-kumo-default`}>
       {#if label}
         {#if typeof label === 'function'}
           {@render label()}
