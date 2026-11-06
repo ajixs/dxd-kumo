@@ -80,6 +80,7 @@ Legenda kolom: Doc = halaman docs · Route = terdaftar di `PAGES` (`App.svelte`)
 4. **Bug Bits UI ditangani:** Bits Slider tidak punya `defaultValue` dan wajib `type`; wrapper mengelola uncontrolled state sendiri dan memberi `type` eksplisit. Snippet root harus memakai `children({ thumbItems })`, bukan nama snippet `root`.
 5. **Docs/wiring:** `SliderDoc.svelte` 7 demo + API, registry, root barrel, granular `@dxd/kumo/components/slider`, nav slug, route App, package export test.
 6. **Verifikasi browser:** `#slider` menampilkan 7 demo, 10 thumb, 9 slider roots, nilai `50,50,20,80,2,75,50,50`, API table tampil tanpa `Unknown component`.
+7. **Parity round 2 (laporan user: fungsi OK tapi visual beda dengan upstream)** — DOM live di-pull langsung (`astro-island` SSR): struktur ternyata root wrapper `flex-col gap-2` + label `font-medium text-sm` + shell `bg-kumo-recessed p-[3px] ring h-8` + thumb `w-4 rounded-md` dengan grip + value badge DI BAWAH thumb (`mt-[11px]`, `bg-kumo-contrast`, `output` tabular-nums) + min/max labels `justify-between`. Diport 1:1, termasuk indikator `box-content!` (`pr-2` single, `-ml-2 pl-2` multiple). Dua bug render ikut ditemukan: bits-ui root `<span>` inline height 0 (thumb h-full spike 437px → fix `block relative h-full w-full`) dan wrapper `.slider-demo` tanpa width (→ `min(100%,18rem)`). Badge overlap min/max terverifikasi sama persis dengan live (gap -15px kedua sisi). Test slider naik ke 14.
 
 ## Gap / catatan terbuka
 
