@@ -1,7 +1,7 @@
 # PROGRESS — Milestone 1 (M1 / M1D)
 
 Dokumen acuan progres port Kumo (React) → Svelte 5 di `dxd-kumo`.
-Terakhir diperbarui: **6 November 2026** · build **0.1.28.219**
+Terakhir diperbarui: **6 November 2026** · build **0.1.29.223**
 
 ## Ringkasan
 
