@@ -8,8 +8,8 @@ Terakhir diperbarui: **6 November 2026** · build **0.1.29.229**
 | Metrik | Nilai |
 |---|---|
 | Komponen M1 selesai | **24 / 24** (100%) |
-| Komponen M2 selesai | **3 / 11** — checkbox, slider, select |
-| Test suite | **400 test / 38 file** lulus |
+| Komponen M2 selesai | **4 / 11** — checkbox, slider, select, sensitive-input |
+| Test suite | **425 test / 39 file** lulus |
 | `svelte-check` | **0 error**, 13 warning (pola snapshot yang disengaja) |
 | Build produksi | hijau (`npm run build`) |
 | Halaman docs aktif | **28** route (`PAGES` di `App.svelte`) |

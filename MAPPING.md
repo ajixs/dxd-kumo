@@ -42,8 +42,8 @@ Status: **✅ port** = ada di `dxd-kumo/src/lib/custom/` + `*Doc.svelte` + regis
 | 33 | pagination | ⬜ belum | M3 | butuh select+input-group (M2) |
 | 34 | popover | ✅ port | M1 | Root/Trigger/Portal/Content + side/align/anchor; docs + tests |
 | 35 | radio | ✅ selesai | M1 | compound Group/Item/Legend + variant/appearance; 28 test; commit f173e08 |
-| 36 | select | ✅ selesai | M2 | compound Option/Group/GroupLabel/Separator di atas bits-ui Select; object-value bridge (bits-ui string-only); SkeletonLine loading; 18 test; commit 4e6cd1c |
-| 37 | sensitive-input | ⬜ belum | M2 | dep field+input+button+loader+label |
+| 36 | select | ✅ selesai | M2 | compound Option/Group/GroupLabel/Separator di atas bits-ui Select; object-value bridge (bits-ui string-only); SkeletonLine loading; 20 test; commits 4e6cd1c, 51dff7b, a56e963, fd2f995 |
+| 37 | sensitive-input | ✅ selesai | M2 | mask/reveal/copy di atas input lokal; use-copy-feedback.svelte.js hook; aria masked-state + live region; 22 test; granular components/sensitive-input; commit c6b26c8 |
 | 38 | sidebar | ⬜ belum | M4 | dep button+loader+tooltip; **HILANG dari dxd nav-data** |
 | 39 | slider | ✅ selesai | M2 | SATU-SATUNYA dibangun manual (Bits Slider) |
 | 40 | surface | ✅ port | M1c | wrapper di atas LayerCard; deprecated alias |
