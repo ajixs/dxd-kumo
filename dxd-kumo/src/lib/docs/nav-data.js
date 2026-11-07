@@ -111,6 +111,7 @@ export const AVAILABLE_SLUGS = [
   'table-of-contents',
   'surface',
   'slider',
+  'select',
 ];
 
 export const AVAILABLE_PAGES = new Set(AVAILABLE_SLUGS);

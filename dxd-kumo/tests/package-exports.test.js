@@ -18,6 +18,7 @@ const granular = [
   ['loader', 'Loader'],
   ['meter', 'Meter'],
   ['radio', 'Radio'],
+  ['select', 'Select'],
   ['slider', 'Slider'],
   ['surface', 'Surface'],
   ['tabs', 'Tabs'],
@@ -52,5 +53,18 @@ describe('documented package exports', () => {
     expect(input.inputVariants).toBeTypeOf('function');
     expect(input.KUMO_INPUT_VARIANTS).toBeDefined();
     expect(input.KUMO_INPUT_DEFAULT_VARIANTS).toBeDefined();
+  });
+
+  it('exports the complete select granular surface', async () => {
+    const select = await import('@dxd/kumo/components/select');
+    expect(select.Select).toBeDefined();
+    expect(select.Select.Option).toBeDefined();
+    expect(select.Select.Group).toBeDefined();
+    expect(select.Select.GroupLabel).toBeDefined();
+    expect(select.Select.Separator).toBeDefined();
+    expect(select.selectVariants).toBeTypeOf('function');
+    expect(select.KUMO_SELECT_VARIANTS).toBeDefined();
+    expect(select.KUMO_SELECT_DEFAULT_VARIANTS).toBeDefined();
+    expect(select.KUMO_SELECT_TRIGGER_ICONS).toBeDefined();
   });
 });

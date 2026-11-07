@@ -105,6 +105,25 @@ export {
   KUMO_SLIDER_VARIANTS,
   KUMO_SLIDER_DEFAULT_VARIANTS,
 } from './slider-variants.js';
+import SelectRoot from './Select.svelte';
+import SelectOption from './SelectOption.svelte';
+import SelectGroup from './SelectGroup.svelte';
+import SelectGroupLabel from './SelectGroupLabel.svelte';
+import SelectSeparator from './SelectSeparator.svelte';
+
+const Select = Object.assign(SelectRoot, {
+  Option: SelectOption,
+  Group: SelectGroup,
+  GroupLabel: SelectGroupLabel,
+  Separator: SelectSeparator,
+});
+export { Select, SelectOption, SelectGroup, SelectGroupLabel, SelectSeparator };
+export {
+  selectVariants,
+  KUMO_SELECT_VARIANTS,
+  KUMO_SELECT_DEFAULT_VARIANTS,
+  KUMO_SELECT_TRIGGER_ICONS,
+} from './select-variants.js';
 export {
   tocVariants,
   KUMO_TABLE_OF_CONTENTS_VARIANTS,
