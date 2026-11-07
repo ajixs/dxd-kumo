@@ -1,0 +1,116 @@
+<script>
+  import TagInput from '../custom/TagInput.svelte';
+  import Button from '../custom/Button.svelte';
+  import ComponentExample from './ComponentExample.svelte';
+  import PropsTable from './PropsTable.svelte';
+  import Snippet from './Snippet.svelte';
+
+  let recipients = $state(['ava@cloudflare.com']);
+  let submitted = $state(null);
+
+  const usageCode = `<TagInput\n  label="Labels"\n  value={tags}\n  onValueChange={setTags}\n  placeholder="Add a label"\n/>`;
+  const unrestrictedCode = `<TagInput\n  defaultValue={['frontend', 'priority']}\n  label="Labels"\n  description="Accepts any non-empty value."\n  placeholder="Add a label"\n/>`;
+  const limitedCode = `<TagInput\n  defaultValue={['alpha']}\n  label="Access groups"\n  maxValues={3}\n  description="A maximum of three groups."\n  placeholder="Type a group name"\n/>`;
+  const formCode = `<form onsubmit={handleSubmit}>\n  <TagInput name="topics" required label="Topics" />\n  <Button type="submit" variant="primary">Submit</Button>\n</form>`;
+  const readOnlyCode = `<TagInput\n  readOnly\n  defaultValue={['billing', 'dns', 'workers']}\n  label="Assigned teams"\n/>`;
+  const localizationCode = `<TagInput\n  label="Etiquetas"\n  labels={{\n    input: 'Agregar etiqueta',\n    removeValue: (value) => \`Eliminar \${value}\`,\n    invalidValue: (value) => \`\${value} no es valido.\`,\n  }}\n/>`;
+
+  function submitForm(event) {
+    event.preventDefault();
+    submitted = ['example-topic'];
+  }
+</script>
+
+<h1>Tag Input</h1>
+<p>A creatable multi-value input for values that do not come from a predefined option list.</p>
+
+<h2>Installation</h2>
+<Snippet code={`import { TagInput } from '@dxd/kumo';`} lang="js" />
+
+<h2>Usage</h2>
+<p>Use <code>value</code> with <code>onValueChange</code> for controlled usage, or <code>defaultValue</code> for an uncontrolled tag list.</p>
+<Snippet code={usageCode} lang="svelte" />
+
+<h2>Examples</h2>
+<h3>Basic</h3>
+<ComponentExample code={`<TagInput label="Recipients" description="Paste comma- or newline-separated email addresses." placeholder="name@example.com" />`}>
+  <div class="w-full max-w-md">
+    <TagInput
+      label="Recipients"
+      description="Paste comma- or newline-separated email addresses."
+      placeholder="name@example.com"
+      value={recipients}
+      onValueChange={(next) => (recipients = next)}
+      validateValue={(v) => /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(v)}
+    />
+  </div>
+</ComponentExample>
+
+<h3>Unrestricted values</h3>
+<ComponentExample code={unrestrictedCode}>
+  <div class="w-full max-w-md">
+    <TagInput
+      defaultValue={['frontend', 'priority']}
+      label="Labels"
+      description="Accepts any non-empty value."
+      placeholder="Add a label"
+    />
+  </div>
+</ComponentExample>
+
+<h3>Maximum values</h3>
+<ComponentExample code={limitedCode}>
+  <div class="w-full max-w-md">
+    <TagInput
+      defaultValue={['alpha']}
+      label="Access groups"
+      maxValues={3}
+      description="A maximum of three groups."
+      placeholder="Type a group name"
+    />
+  </div>
+</ComponentExample>
+
+<h3>Forms</h3>
+<p>Set <code>name</code> to submit each tag as a separate form value. <code>required</code> passes once at least one tag exists.</p>
+<ComponentExample code={formCode}>
+  <form class="flex w-full max-w-md flex-col gap-3" onsubmit={submitForm}>
+    <TagInput name="topics" required label="Topics" description="Add at least one topic, then submit." placeholder="Add a topic" />
+    <div class="flex items-center gap-3">
+      <Button type="submit" variant="primary">Submit</Button>
+      {#if submitted}<code class="text-sm text-kumo-subtle">topics: {JSON.stringify(submitted)}</code>{/if}
+    </div>
+  </form>
+</ComponentExample>
+
+<h3>Read-only</h3>
+<p><code>readOnly</code> shows tags and keeps the input focusable, but prevents adding or removing tags.</p>
+<ComponentExample code={readOnlyCode}>
+  <div class="w-full max-w-md">
+    <TagInput readOnly defaultValue={['billing', 'dns', 'workers']} label="Assigned teams" description="Managed by your organization's administrator." />
+  </div>
+</ComponentExample>
+
+<h3>Localization</h3>
+<ComponentExample code={localizationCode}>
+  <div class="w-full max-w-md">
+    <TagInput
+      defaultValue={['uno']}
+      label="Etiquetas"
+      labels={{
+        input: 'Agregar etiqueta',
+        removeValue: (value) => `Eliminar ${value}`,
+        invalidValue: (value) => `${value} no es valido.`,
+        maxValuesReached: (max) => `Maximo de ${max} etiquetas.`,
+      }}
+      maxValues={3}
+      placeholder="Agregar una etiqueta"
+    />
+  </div>
+</ComponentExample>
+
+<h2>Behavior</h2>
+<p>Press Enter, comma, or Tab to create a tag. Blur also commits the current value. Pasting comma- or newline-separated text inserts it at the caret, then creates each value. Duplicate values are ignored.</p>
+
+<h2>API Reference</h2>
+<PropsTable component="TagInput" />

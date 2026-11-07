@@ -131,6 +131,14 @@ export {
   KUMO_TABLE_OF_CONTENTS_ITEM_BASE,
   KUMO_TABLE_OF_CONTENTS_NESTED_LIST_CLASSES,
 } from './table-of-contents-variants.js';
+import TagInput from './TagInput.svelte';
+export { TagInput };
+export {
+  KUMO_TAG_INPUT_VARIANTS,
+  KUMO_TAG_INPUT_DEFAULT_VARIANTS,
+  KUMO_TAG_INPUT_STYLING,
+} from './tag-input-variants.js';
+
 import SensitiveInput from './SensitiveInput.svelte';
 export { SensitiveInput };
 export {

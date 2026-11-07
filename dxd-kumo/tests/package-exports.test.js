@@ -22,6 +22,7 @@ const granular = [
   ['sensitive-input', 'SensitiveInput'],
   ['slider', 'Slider'],
   ['surface', 'Surface'],
+  ['tag-input', 'TagInput'],
   ['tabs', 'Tabs'],
   ['table-of-contents', 'TableOfContents'],
   ['text', 'Text'],
@@ -67,5 +68,13 @@ describe('documented package exports', () => {
     expect(select.KUMO_SELECT_VARIANTS).toBeDefined();
     expect(select.KUMO_SELECT_DEFAULT_VARIANTS).toBeDefined();
     expect(select.KUMO_SELECT_TRIGGER_ICONS).toBeDefined();
+  });
+
+  it('exports the complete tag input granular surface', async () => {
+    const tagInput = await import('@dxd/kumo/components/tag-input');
+    expect(tagInput.TagInput).toBeDefined();
+    expect(tagInput.KUMO_TAG_INPUT_VARIANTS).toBeDefined();
+    expect(tagInput.KUMO_TAG_INPUT_DEFAULT_VARIANTS).toBeDefined();
+    expect(tagInput.KUMO_TAG_INPUT_STYLING).toBeDefined();
   });
 });

@@ -27,6 +27,7 @@ import CheckboxDoc from './lib/docs/CheckboxDoc.svelte';
 import SliderDoc from './lib/docs/SliderDoc.svelte';
 import SelectDoc from './lib/docs/SelectDoc.svelte';
 import SensitiveInputDoc from './lib/docs/SensitiveInputDoc.svelte';
+import TagInputDoc from './lib/docs/TagInputDoc.svelte';
 import ButtonGroupDoc from './lib/docs/ButtonGroupDoc.svelte';
 import DropdownDoc from './lib/docs/DropdownDoc.svelte';
 import CodeHighlightedDoc from './lib/docs/CodeHighlightedDoc.svelte';
@@ -38,7 +39,7 @@ import RadioDoc from './lib/docs/RadioDoc.svelte';
 
   import { BUILD_VERSION } from './lib/build-version.js';
 
-  const PAGES = { loader: LoaderDoc, tooltip: TooltipDoc, button: ButtonDoc, label: LabelDoc, field: FieldDoc, input: InputDoc, 'input-area': InputAreaDoc, 'input-group': InputGroupDoc, text: TextDoc, 'layer-card': LayerCardDoc, icon: IconDoc, badge: BadgeDoc, grid: GridDoc, meter: MeterDoc, collapsible: CollapsibleDoc, code: CodeDoc, 'code-highlighted': CodeHighlightedDoc, 'cloudflare-logo': CloudflareLogoDoc, surface: SurfaceDoc, link: LinkDoc, 'button-group': ButtonGroupDoc, dropdown: DropdownDoc, popover: PopoverDoc, radio: RadioDoc, switch: SwitchDoc,  checkbox: CheckboxDoc, slider: SliderDoc, select: SelectDoc, 'sensitive-input': SensitiveInputDoc, tabs: TabsDoc, 'table-of-contents': TableOfContentsDoc };
+  const PAGES = { loader: LoaderDoc, tooltip: TooltipDoc, button: ButtonDoc, label: LabelDoc, field: FieldDoc, input: InputDoc, 'input-area': InputAreaDoc, 'input-group': InputGroupDoc, text: TextDoc, 'layer-card': LayerCardDoc, icon: IconDoc, badge: BadgeDoc, grid: GridDoc, meter: MeterDoc, collapsible: CollapsibleDoc, code: CodeDoc, 'code-highlighted': CodeHighlightedDoc, 'cloudflare-logo': CloudflareLogoDoc, surface: SurfaceDoc, link: LinkDoc, 'button-group': ButtonGroupDoc, dropdown: DropdownDoc, popover: PopoverDoc, radio: RadioDoc, switch: SwitchDoc,  checkbox: CheckboxDoc, slider: SliderDoc, select: SelectDoc, 'sensitive-input': SensitiveInputDoc, 'tag-input': TagInputDoc, tabs: TabsDoc, 'table-of-contents': TableOfContentsDoc };
 
   let current = $state(
     typeof location !== 'undefined' && location.hash ? location.hash.slice(1) : 'loader'

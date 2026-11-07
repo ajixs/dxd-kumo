@@ -113,6 +113,7 @@ export const AVAILABLE_SLUGS = [
   'slider',
   'select',
   'sensitive-input',
+  'tag-input',
 ];
 
 export const AVAILABLE_PAGES = new Set(AVAILABLE_SLUGS);
