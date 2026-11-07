@@ -51,7 +51,7 @@ Status: **✅ port** = ada di `dxd-kumo/src/lib/custom/` + `*Doc.svelte` + regis
 | 42 | table | ⬜ belum | M4 | dep checkbox; separate files, bukan Object.assign |
 | 43 | table-of-contents | ✅ selesai | M1 | compound + scrollspy hook; commit 13862b8 |
 | 44 | tabs | ✅ selesai | M1 | compound + custom indicator; commit c8e60a9 |
-| 45 | tag-input | ✅ selesai | M2 | creatable multi-value input; comma/newline paste; validation + maxValues; native forms; readOnly/localization; 21 test; granular components/tag-input; commit 32ccb05 |
+| 45 | tag-input | ✅ selesai | M2 | creatable multi-value input; comma/newline paste; validation + maxValues; native forms; controlled/uncontrolled; readOnly/localization; 23 test; granular components/tag-input; commits 32ccb05, 9e692e9 |
 | 46 | text | ✅ port | M1 | Text.svelte + docs + variants |
 | 47 | toast | ⬜ belum | M3 | dep button |
 | 48 | toolbar | ⬜ belum | M3 | dep input+input-group |
