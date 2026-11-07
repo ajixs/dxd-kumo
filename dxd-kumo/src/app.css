@@ -81,6 +81,31 @@ h2 { font-size: var(--text-lg); font-weight: 600; margin-top: 24px; }
   );
 }
 
+/* Select option check indicator parity live upstream:
+   span[data-selected] selalu di-DOM; tampil saat selected (item aria-selected=true).
+   Hide saat belum dipilih. */
+[data-kumo-component='Select'][data-kumo-part='option'] [data-selected='true'] {
+  display: inline-flex;
+}
+[data-kumo-component='Select'][data-kumo-part='option'] [data-selected='false'],
+[data-kumo-component='Select'][data-kumo-part='option']:not([aria-selected='true']) [data-selected] {
+  display: none;
+}
+
+/* Trigger value: nested span untuk multiple display (parity upstream
+   select.tsx:503: <span><span>Name, Location, Size</span></span>) */
+[data-kumo-part='trigger'] [data-kumo-part='value'] > span {
+  display: contents;
+}
+
+/* Popup min-width: match anchor width (parity upstream select.tsx:560
+   min-w-[--anchor-width]). bits-ui Content sets minWidth="max-content"
+   via inline style; !important override diperlukan agar class menang. */
+[data-kumo-component='Select'][data-kumo-part='popup'] {
+  min-width: var(--bits-floating-anchor-width) !important;
+}
+
+
 /* Clickable affordance (port kumo.css) */
 :where(
     a[href],

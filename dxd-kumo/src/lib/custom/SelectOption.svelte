@@ -54,10 +54,18 @@
   aria-disabled={disabled ? 'true' : undefined}
   {...rest}
 >
-  {#snippet children({ selected })}
-    {@render children?.()}
-    {#if selected}
-      <Icon name="check" size={14} class="text-kumo-default shrink-0" />
-    {/if}
+  {#snippet children({ selected: itemSelected })}
+    <!-- parity upstream select.tsx:629-635:
+         <div>{value}</div>
+         <span data-selected aria-hidden="true">
+           <CheckIcon size="1em" fill="currentColor" />
+         </span>
+         Icon selalu dirender; CSS [data-selected] atau sibling selector
+         menentukan visibilitas agar tidak ada layout shift saat pilih. -->
+    <div>{@render children?.()}</div>
+    <!-- Check indicator: selalu di-DOM (parity live), tampil saat selected. -->
+    <span data-selected aria-hidden="true">
+      <Icon name="check" size="1em" class="fill-current" />
+    </span>
   {/snippet}
 </BitsSelect.Item>

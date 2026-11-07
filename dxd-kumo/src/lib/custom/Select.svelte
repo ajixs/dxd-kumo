@@ -340,13 +340,19 @@
         {#if loading}
           <SkeletonLine class="w-32" />
         {:else if showPlaceholder}
-          <span class="min-w-0 truncate text-kumo-placeholder">{placeholder}</span>
+          <!-- parity upstream select.tsx:503 -->
+          <span class="min-w-0 truncate data-[placeholder]:text-kumo-placeholder">{placeholder}</span>
         {:else if renderValue}
+          <!-- parity upstream: trigger value dalam nested span (select.tsx:503:
+               <span><span>Name, Location, Size</span></span>) -->
           <span class="min-w-0 truncate" data-kumo-part="value">
-            {renderValue(currentValue)}
+            <span>{renderValue(currentValue)}</span>
           </span>
         {:else}
-          <span class="min-w-0 truncate" data-kumo-part="value">{displayText}</span>
+          <span class="min-w-0 truncate" data-kumo-part="value">
+            <!-- upstream: <span>{valueChildrenFn}</span> — nested span parity -->
+            <span>{displayText}</span>
+          </span>
         {/if}
         <Icon
           name="caret-up-down"
@@ -366,14 +372,19 @@
           'flex flex-col',
           'max-h-[var(--available-height)] bg-kumo-base text-kumo-default',
           'rounded-lg shadow-lg ring ring-kumo-line',
-          'max-w-(--available-width) min-w-(--anchor-width) py-1.5',
+          // bits-ui FloatingLayer wrapper sets minWidth="max-content" (override class),
+          // we need to match anchor width. Upstream sets min-w-[--anchor-width]
+          // on Popup. We override inline style with !important in CSS (see app.css).
+          'py-1.5',
         )}
         data-kumo-component="Select"
         data-kumo-part="popup"
+        style="min-width: var(--bits-floating-anchor-width);"
       >
         <BitsSelect.Viewport
           class={cn(
             'min-h-0 flex-1 scroll-pt-2 scroll-pb-2 overflow-y-auto overscroll-none',
+            // overflow-auto scroll container (upstream select.tsx:566).
           )}
         >
           {#if children}

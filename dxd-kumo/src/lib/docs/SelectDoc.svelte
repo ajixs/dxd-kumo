@@ -197,7 +197,9 @@
 
 <style>
   .select-demo {
-    width: min(100%, 18rem);
+    /* parity live upstream: trigger tumbuh selebar container, popup match.
+       24rem cukup untuk trigger dengan label panjang (multiple comma-separated). */
+    width: min(100%, 24rem);
     display: grid;
     gap: 1.25rem;
   }
