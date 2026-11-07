@@ -5,6 +5,7 @@ const granular = [
   ['button', 'Button'],
   ['checkbox', 'Checkbox'],
   ['cloudflare-logo', 'CloudflareLogo'],
+  ['combobox', 'Combobox'],
   ['code', 'Code'],
   ['collapsible', 'Collapsible'],
   ['dropdown', 'DropdownMenu'],
@@ -68,6 +69,24 @@ describe('documented package exports', () => {
     expect(select.KUMO_SELECT_VARIANTS).toBeDefined();
     expect(select.KUMO_SELECT_DEFAULT_VARIANTS).toBeDefined();
     expect(select.KUMO_SELECT_TRIGGER_ICONS).toBeDefined();
+  });
+
+  it('exports the complete combobox granular surface', async () => {
+    const combobox = await import('@dxd/kumo/components/combobox');
+    expect(combobox.Combobox).toBeDefined();
+    expect(combobox.Combobox.TriggerInput).toBeDefined();
+    expect(combobox.Combobox.TriggerValue).toBeDefined();
+    expect(combobox.Combobox.TriggerMultipleWithInput).toBeDefined();
+    expect(combobox.Combobox.Content).toBeDefined();
+    expect(combobox.Combobox.Item).toBeDefined();
+    expect(combobox.Combobox.Empty).toBeDefined();
+    expect(combobox.Combobox.Chip).toBeDefined();
+    expect(combobox.Combobox.List).toBeDefined();
+    expect(combobox.Combobox.Group).toBeDefined();
+    expect(combobox.Combobox.GroupLabel).toBeDefined();
+    expect(combobox.KUMO_COMBOBOX_VARIANTS).toBeDefined();
+    expect(combobox.KUMO_COMBOBOX_DEFAULT_VARIANTS).toBeDefined();
+    expect(combobox.KUMO_COMBOBOX_CHIP).toBeDefined();
   });
 
   it('exports the complete tag input granular surface', async () => {

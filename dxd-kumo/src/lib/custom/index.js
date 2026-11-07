@@ -139,6 +139,52 @@ export {
   KUMO_TAG_INPUT_STYLING,
 } from './tag-input-variants.js';
 
+import ComboboxRoot from './Combobox.svelte';
+import ComboboxTriggerInput from './ComboboxTriggerInput.svelte';
+import ComboboxTriggerValue from './ComboboxTriggerValue.svelte';
+import ComboboxTriggerMultipleWithInput from './ComboboxTriggerMultipleWithInput.svelte';
+import ComboboxContent from './ComboboxContent.svelte';
+import ComboboxItem from './ComboboxItem.svelte';
+import ComboboxEmpty from './ComboboxEmpty.svelte';
+import ComboboxChip from './ComboboxChip.svelte';
+import ComboboxList from './ComboboxList.svelte';
+import ComboboxGroup from './ComboboxGroup.svelte';
+import ComboboxGroupLabel from './ComboboxGroupLabel.svelte';
+
+const Combobox = Object.assign(ComboboxRoot, {
+  TriggerInput: ComboboxTriggerInput,
+  TriggerValue: ComboboxTriggerValue,
+  TriggerMultipleWithInput: ComboboxTriggerMultipleWithInput,
+  Content: ComboboxContent,
+  Item: ComboboxItem,
+  Empty: ComboboxEmpty,
+  Chip: ComboboxChip,
+  List: ComboboxList,
+  Group: ComboboxGroup,
+  GroupLabel: ComboboxGroupLabel,
+});
+export {
+  Combobox,
+  ComboboxTriggerInput,
+  ComboboxTriggerValue,
+  ComboboxTriggerMultipleWithInput,
+  ComboboxContent,
+  ComboboxItem,
+  ComboboxEmpty,
+  ComboboxChip,
+  ComboboxList,
+  ComboboxGroup,
+  ComboboxGroupLabel,
+};
+export {
+  KUMO_COMBOBOX_VARIANTS,
+  KUMO_COMBOBOX_DEFAULT_VARIANTS,
+  KUMO_COMBOBOX_TRIGGER_VALUE_ICONS,
+  KUMO_COMBOBOX_TRIGGER_INPUT_ICONS,
+  KUMO_COMBOBOX_SIZE_MIN_HEIGHT,
+  KUMO_COMBOBOX_CHIP,
+} from './combobox-variants.js';
+
 import SensitiveInput from './SensitiveInput.svelte';
 export { SensitiveInput };
 export {
