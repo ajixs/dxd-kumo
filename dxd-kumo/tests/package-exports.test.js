@@ -19,6 +19,7 @@ const granular = [
   ['meter', 'Meter'],
   ['radio', 'Radio'],
   ['select', 'Select'],
+  ['sensitive-input', 'SensitiveInput'],
   ['slider', 'Slider'],
   ['surface', 'Surface'],
   ['tabs', 'Tabs'],

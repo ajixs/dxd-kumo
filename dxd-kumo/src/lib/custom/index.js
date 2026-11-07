@@ -131,3 +131,10 @@ export {
   KUMO_TABLE_OF_CONTENTS_ITEM_BASE,
   KUMO_TABLE_OF_CONTENTS_NESTED_LIST_CLASSES,
 } from './table-of-contents-variants.js';
+import SensitiveInput from './SensitiveInput.svelte';
+export { SensitiveInput };
+export {
+  KUMO_SENSITIVE_INPUT_VARIANTS,
+  KUMO_SENSITIVE_INPUT_DEFAULT_VARIANTS,
+} from './sensitive-input-variants.js';
+export { useCopyFeedback } from './use-copy-feedback.svelte.js';
