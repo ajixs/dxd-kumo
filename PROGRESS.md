@@ -8,8 +8,8 @@ Terakhir diperbarui: **6 November 2026** · build **0.1.29.229**
 | Metrik | Nilai |
 |---|---|
 | Komponen M1 selesai | **24 / 24** (100%) |
-| Komponen M2 selesai | **2 / 11** — checkbox, slider |
-| Test suite | **380 test / 37 file** lulus |
+| Komponen M2 selesai | **3 / 11** — checkbox, slider, select |
+| Test suite | **400 test / 38 file** lulus |
 | `svelte-check` | **0 error**, 13 warning (pola snapshot yang disengaja) |
 | Build produksi | hijau (`npm run build`) |
 | Halaman docs aktif | **28** route (`PAGES` di `App.svelte`) |
@@ -136,6 +136,28 @@ Profil vertikal (dalam area fill) juga identik: `199:226 (ring) 200:243 201:242 
 
 **Fix:** pindahkan `<BitsSlider.Range>` ke atas `{#each thumbItems}` + tambah test regresi urutan DOM (total test slider 16, suite 380).
 
+
+## Yang dikerjakan di M2 — Select (sesi 7 Nov 2026)
+
+Port Select React → Svelte 5 (upstream `select.tsx` 759 baris + demo 637 + test 808). Commit `4e6cd1c`.
+
+**Arsitektur:**
+- Fondasi `bits-ui` Select (Root/Trigger/Content/Viewport/Item/Group/GroupHeading) + Portal.
+- Compound parts: `Select.Option`, `.Group`, `.GroupLabel` (→ GroupHeading), `.Separator`.
+- `Separator` render `role="presentation"` + `my-1 h-px bg-kumo-hairline` — parity live (bukan `role=separator`).
+- `SkeletonLine` komponen baru (snapshot random width/duration/delay via CSS vars) + CSS `.skeleton-line`/`@keyframes shimmer` di `app.css`.
+
+**Object-value bridge (temuan kunci):** bits-ui v2 Select hanya menerima string values (`value?: string`), upstream menerima object + `isItemEqualToValue`. Solusi: registry di root — option mendaftarkan value-nya via `registerValue`, dapat key bridge (`s:<v>` primitive deterministik, `o:<n>` object unik per mount) yang dikirim ke bits-ui; `onValueChange` di-invert balik ke value asli sebelum callback user. Bug awal: `registerValue` tidak menyimpan entry primitive → `valueForKey('s:banana')` undefined → trigger tampil raw key. Fix: simpan juga entry primitive.
+
+**Parity aria:** bits-ui v2 hanya render `data-disabled`, upstream test assert `aria-disabled` — SelectOption set `aria-disabled` manual saat disabled.
+
+**Label:** upstream render label DI DALAM control via `SelectBase.Label` + `Label asContent` (div `m-0 text-base font-medium text-kumo-default select-none` di dalam snippet control). Implementasi awal salah arah (pass `hideLabel` ke Field tanpa render pengganti) → Field terasa "tidak jalan". Fix: Field `hideLabel` + render label node manual di dalam `SelectInner`.
+
+**Klik bits-ui v2 di jsdom:** trigger buka via `click` handler; option select via `pointerdown`+`pointerup` (bukan click). Test harus match.
+
+**Divergensi tercatat:** `alignItemWithTrigger` tidak dapat dipetakan penuh ke bits-ui (fallback anchored placement + collision flip); `placement="top"` dapat ter-flip ke bawah oleh collision avoidance (parity live, bukan bug).
+
+**Gate:** 18 test Select (suite 400/38 file), svelte-check 0 error / 26 warning (semua pre-existing), build hijau `0.1.30.230`, browser lokal: nav Select enabled + active, 13 section docs, 14 combobox, 0 console error, interaksi klik option → trigger "Feature request", trigger 36px/8px/12px/14px parity live, shimmer 1.66s/width 42% (random snapshot sesuai desain).
 
 ## Gap / catatan terbuka
 
