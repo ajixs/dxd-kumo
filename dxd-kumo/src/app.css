@@ -254,12 +254,12 @@ h2 { font-size: var(--text-lg); font-weight: 600; margin-top: 24px; }
   letter-spacing: -0.025em; scroll-margin-top: 6rem;
   margin-top: 1.5em; margin-bottom: 0.5em; font-weight: 600; line-height: 1.25;
 }
-.kumo-prose :where(h1):not(:where(.not-prose, .not-prose *)) { font-size: var(--text-4xl); line-height: var(--text-4xl--line-height); margin-top: 0; }
-.kumo-prose :where(h2):not(:where(.not-prose, .not-prose *)) { font-size: 1.5em; }
+.kumo-prose :where(h1):not(:where(.not-prose, .not-prose *)) { font-size: var(--text-4xl); line-height: var(--text-4xl--line-height); margin-top: 0; margin-bottom: 0; }
+.kumo-prose :where(h2):not(:where(.not-prose, .not-prose *)) { font-size: 24px; line-height: 32px; margin-top: 48px; margin-bottom: 16px; }
 .kumo-prose :where(h3):not(:where(.not-prose, .not-prose *)) { font-size: 1.25em; }
 .kumo-prose :where(h2, h3, h4):not(:where(.not-prose, .not-prose *)) + * { margin-top: 0; }
 .kumo-prose :where(p):not(:where(.not-prose, .not-prose *)) {
-  font-size: var(--text-base); line-height: 1.625; margin-top: 0.75em; margin-bottom: 0.75em;
+  font-size: var(--text-base); line-height: 1.625; margin-top: 1.25em; margin-bottom: 1.25em;
 }
 .kumo-prose :where(p + p):not(:where(.not-prose, .not-prose *)) { margin-top: 0.75rem; }
 .kumo-prose :where(ul, ol):not(:where(.not-prose, .not-prose *)) {
