@@ -36,6 +36,35 @@ describe('TagInput', () => {
     expect(input.value).toBe('');
   });
 
+  it('controlled mode reports new tags without mutating the parent-owned value', async () => {
+    const onValueChange = vi.fn();
+    const { container } = render(TagInput, {
+      props: {
+        'aria-label': 'Tags',
+        value: ['one'],
+        onValueChange,
+      },
+    });
+    const input = textInput(container);
+    await fireEvent.input(input, { target: { value: 'two' } });
+    await fireEvent.keyDown(input, { key: 'Enter' });
+    expect(onValueChange).toHaveBeenLastCalledWith(['one', 'two']);
+    expect(container.textContent).toContain('one');
+    expect(container.textContent).not.toContain('two');
+  });
+
+  it('ignores duplicate values', async () => {
+    const onValueChange = vi.fn();
+    const { container } = render(TagInput, {
+      props: { 'aria-label': 'Tags', defaultValue: ['one'], onValueChange },
+    });
+    const input = textInput(container);
+    await fireEvent.input(input, { target: { value: 'one' } });
+    await fireEvent.keyDown(input, { key: 'Enter' });
+    expect(onValueChange).toHaveBeenLastCalledWith(['one']);
+    expect(container.querySelectorAll('.truncate')).toHaveLength(1);
+  });
+
   it('ignores commit keys while an IME is composing', async () => {
     const onValueChange = vi.fn();
     const { container } = render(TagInput, {
