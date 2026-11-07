@@ -166,8 +166,17 @@ Port Select React → Svelte 5 (upstream `select.tsx` 759 baris + demo 637 + tes
 - **`skeleton-line`** disebut "menyusul" di catatan loader, belum ada file/komponen/halaman. Bukan baris tersendiri di MAPPING.
 - **6 warning `svelte-check`** semuanya berasal dari file Tabs (pola `state_referenced_locally` lama), bukan dari komponen baru.
 
-## Verifikasi terakhir (6 Nov 2026)
+## Verifikasi terakhir (6 Nov 2026 → Combobox 7 Nov 2026)
 
+**Combobox selesai (7 Nov 2026):**
+- 20 test Combobox (suite ~470/41 file), svelte-check 0 error / 40 warning
+- Browser audit: popup opens on input click, filter "ppl" → Apple + Pineapple (2 items, parity live contains), option select via Enter key, empty state shows "No labels found." (0 options)
+- Root cause filter sync: bits-ui inputValue binding not propagated to consumer → solved with layer-port oninput handler calling `ctx.setInputValue`
+- Filter architecture: ComboboxList iterates `ctx.filterItems(source)` (reactive $derived), parity upstream Combobox.List render-prop pattern
+- object-value bridge: same registry pattern as Select — `s:<string>` / `o:<unique>` keys
+- compound namespace: TriggerInput, TriggerValue, TriggerMultipleWithInput, Content, Item, Empty, Chip, List, Group, GroupLabel
+
+**Sebelum Combobox:**
 - `npx vitest run` → 37 file, **380 test lulus**.
 - `npx svelte-check` → **0 error, 13 warning** (pola snapshot yang disengaja).
 - `npm run build` → hijau, versi `0.1.29.229`.
@@ -176,7 +185,7 @@ Port Select React → Svelte 5 (upstream `select.tsx` 759 baris + demo 637 + tes
 
 ## Berikutnya (di luar M1)
 
-**M2** (11 komponen): autocomplete, checkbox, combobox, command-palette, date-picker, date-range-picker, menubar, select, sensitive-input, slider, tag-input.
+**M2** (11 komponen): autocomplete, checkbox, combobox, command-palette, date-picker, date-range-picker, menubar, select, sensitive-input, slider, tag-input. → **checkbox** → **select** → **combobox** → **sensitive-input** → **tag-input** → **slider** → sisanya.
 **M3** (7 komponen): banner, breadcrumbs, dialog, layer-dialog, pagination, toast, toolbar.
 
 Urutan yang disarankan (mengikuti dependency di MAPPING): **checkbox** (dep label ✓) → **slider** (bits-ui Slider, tanpa dependency lain) → **select** (dep button+field+input+label+loader, semua ✓) → **sensitive-input** → **tag-input** → sisanya.

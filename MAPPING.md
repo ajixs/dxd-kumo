@@ -19,7 +19,7 @@ Status: **✅ port** = ada di `dxd-kumo/src/lib/custom/` + `*Doc.svelte` + regis
 | 10 | cloudflare-logo | ✅ port | M1c | CloudflareLogo + PoweredByCloudflare + generateCloudflareLogoSvg |
 | 11 | code | ✅ port | M1c | Code + CodeBlock + CodeHighlighted (tokeniser lokal); commit f587db3 |
 | 12 | collapsible | ✅ port | M1c | Root/Trigger/Panel + DefaultTrigger/DefaultPanel |
-| 13 | combobox | ⬜ belum | M2 | compound; dep field |
+| 13 | combobox | ✅ selesai | M2 | compound di atas bits-ui Combobox; object-value bridge; contains filter (parity live); TriggerInput/TriggerValue/TriggerMultipleWithInput/Chip/Empty/List/Group/GroupLabel; granular components/combobox; 20 test; svelte-check 0 err |
 | 14 | command-palette | ⬜ belum | M2 | ~865 baris, kompleks |
 | 15 | date-picker | ⬜ belum | M2 | butuh pengganti react-day-picker |
 | 16 | date-range-picker | ⬜ belum | M2 | deprecated → alias DatePicker range |
