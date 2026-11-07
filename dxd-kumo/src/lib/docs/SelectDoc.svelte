@@ -75,6 +75,7 @@
   <div class="select-demo">
     <Select
       label="Issue type"
+      class="w-[200px]"
       items={{ bug: 'Bug', feature: 'Feature request', question: 'Question' }}
       placeholder="Select an issue type"
     />
@@ -84,17 +85,17 @@
 <h3>Sizes</h3>
 <ComponentExample code={sizesCode}>
   <div class="select-demo">
-    <Select size="xs" label="Extra small" items={{ a: 'Alpha' }} defaultValue="a" />
-    <Select size="sm" label="Small" items={{ a: 'Alpha' }} defaultValue="a" />
-    <Select size="base" label="Base" items={{ a: 'Alpha' }} defaultValue="a" />
-    <Select size="lg" label="Large" items={{ a: 'Alpha' }} defaultValue="a" />
+    <Select size="xs" label="Extra small" class="w-[200px]" items={{ a: 'Alpha' }} defaultValue="a" />
+    <Select size="sm" label="Small" class="w-[200px]" items={{ a: 'Alpha' }} defaultValue="a" />
+    <Select size="base" label="Base" class="w-[200px]" items={{ a: 'Alpha' }} defaultValue="a" />
+    <Select size="lg" label="Large" class="w-[200px]" items={{ a: 'Alpha' }} defaultValue="a" />
   </div>
 </ComponentExample>
 
 <h3>Grouped</h3>
 <ComponentExample code={groupedCode}>
   <div class="select-demo">
-    <Select label="Fruit" items={{ a: 'Apple', b: 'Banana' }} defaultValue="a">
+    <Select label="Fruit" class="w-[200px]" items={{ a: 'Apple', b: 'Banana' }} defaultValue="a">
       <Select.Group>
         <Select.GroupLabel>Citrus</Select.GroupLabel>
         <Select.Option value="orange">Orange</Select.Option>
@@ -109,14 +110,14 @@
 <h3>Loading</h3>
 <ComponentExample code={loadingCode}>
   <div class="select-demo">
-    <Select label="Region" loading items={{}} />
+    <Select label="Region" loading items={{}} class="w-[200px]" />
   </div>
 </ComponentExample>
 
 <h3>With error</h3>
 <ComponentExample code={errorCode}>
   <div class="select-demo">
-    <Select label="Issue type" error="Please select an issue type" items={{ bug: 'Bug' }} />
+    <Select label="Issue type" error="Please select an issue type" class="w-[280px]" items={{ bug: 'Bug' }} />
   </div>
 </ComponentExample>
 
@@ -125,6 +126,7 @@
   <div class="select-demo">
     <Select
       label="Issue type"
+      class="w-[280px]"
       description="We use this to route your report."
       items={{ bug: 'Bug', feature: 'Feature request' }}
     />
@@ -134,7 +136,7 @@
 <h3>Disabled</h3>
 <ComponentExample code={disabledCode}>
   <div class="select-demo">
-    <Select label="Region" disabled items={{}} />
+    <Select label="Region" disabled items={{}} class="w-[200px]" />
   </div>
 </ComponentExample>
 
@@ -143,6 +145,7 @@
   <div class="select-demo">
     <Select
       label="Plan"
+      class="w-[250px]"
       items={[
         { label: 'Free', value: 'free' },
         { label: 'Pro', value: 'pro', disabled: true },
@@ -157,6 +160,7 @@
   <div class="select-demo">
     <Select
       label="Assignees"
+      class="w-[250px]"
       multiple
       multipleWithIndicator
       items={{ ada: 'Ada', grace: 'Grace', alan: 'Alan' }}
@@ -170,6 +174,7 @@
   <div class="select-demo">
     <Select
       label="Region"
+      class="w-[200px]"
       items={{ us: 'United States', eu: 'Europe', apac: 'Asia Pacific' }}
       value={controlledValue}
       onValueChange={(v) => (controlledValue = v)}
@@ -183,6 +188,7 @@
   <div class="select-demo">
     <Select
       label="User"
+      class="w-[200px]"
       items={[
         { label: 'Ada Lovelace', value: { id: 1, name: 'Ada' } },
         { label: 'Grace Hopper', value: { id: 2, name: 'Grace' } },
@@ -197,9 +203,8 @@
 
 <style>
   .select-demo {
-    /* parity live upstream: trigger tumbuh selebar container, popup match.
-       24rem cukup untuk trigger dengan label panjang (multiple comma-separated). */
-    width: min(100%, 24rem);
+    /* Demo wrapper: stack vertikal, lebar bebas — lebar trigger dikontrol
+       class w-[Npx] per demo (parity SelectDemo.tsx upstream). */
     display: grid;
     gap: 1.25rem;
   }
