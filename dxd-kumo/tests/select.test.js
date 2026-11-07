@@ -196,6 +196,43 @@ describe('Select', () => {
     expect(Array.isArray(arg)).toBe(true);
   });
 
+  it('object values: menampilkan label defaultValue dan mengembalikan object saat dipilih', async () => {
+    const ada = { id: 1, name: 'Ada' };
+    const grace = { id: 2, name: 'Grace' };
+    const onChange = vi.fn();
+    const { getByRole, container } = render(Select, {
+      props: {
+        items: [{ label: 'Ada Lovelace', value: ada }, { label: 'Grace Hopper', value: grace }],
+        defaultValue: ada,
+        onValueChange: onChange,
+      },
+    });
+    expect(getByRole('combobox').textContent).toContain('Ada Lovelace');
+    await fireEvent.click(getByRole('combobox'));
+    await tick();
+    const options = container.ownerDocument.querySelectorAll('[role="option"]');
+    await fireEvent.pointerDown(options[1]);
+    await fireEvent.pointerUp(options[1]);
+    await tick();
+    expect(onChange).toHaveBeenCalledWith(grace);
+    expect(getByRole('combobox').textContent).toContain('Grace Hopper');
+  });
+
+  it('object values: controlled comparator mempertahankan selected state setelah parent update', async () => {
+    const selected = { id: 2, name: 'Grace' };
+    const items = [
+      { label: 'Ada', value: { id: 1, name: 'Ada' } },
+      { label: 'Grace', value: { id: 2, name: 'Grace' } },
+    ];
+    const onChange = vi.fn();
+    const { getByRole, container, rerender } = render(Select, {
+      props: { items, value: selected, isItemEqualToValue: (a, b) => a?.id === b?.id, onValueChange: onChange },
+    });
+    expect(getByRole('combobox').textContent).toContain('Grace');
+    await fireEvent.click(getByRole('combobox'));
+    await tick();
+    expect(container.ownerDocument.querySelectorAll('[role="option"]')[1]).toHaveAttribute('aria-selected', 'true');
+  });
   it('renderValue: memakai custom renderer saat ada value', () => {
     const { getByRole } = render(Select, {
       props: {

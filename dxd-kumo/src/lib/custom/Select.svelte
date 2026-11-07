@@ -96,7 +96,7 @@
   // Entry map dari SelectOption yang sudah mount + dari items. Key primitive
   // deterministik ('s:<v>'); object pakai counter. Comparator default:
   // reference equality untuk object, === untuk primitive.
-  let childEntries = $state({});
+  let childEntries = $state.raw({});
   let objectCounter = 0;
 
   function keyForPrimitive(v) {
@@ -175,7 +175,7 @@
   // ---- controlled vs uncontrolled (pola RadioGroup/Slider) ----
   // svelte-ignore state_referenced_locally
   const isControlled = value !== undefined;
-  let innerValue = $state(defaultValue);
+  let innerValue = $state.raw(defaultValue);
 
   const currentValue = $derived(isControlled ? value : innerValue);
 

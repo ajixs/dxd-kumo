@@ -33,12 +33,34 @@
   ]}
 />`;
   const multipleCode = `<Select
-  label="Assignees"
+  label="Visible Columns"
   multiple
-  multipleWithIndicator
-  items={{ ada: 'Ada', grace: 'Grace', alan: 'Alan' }}
-  defaultValue={['ada']}
-/>`;
+  renderValue={(selected) => selected.length > 3
+    ? selected.slice(0, 2).join(', ') + \` and \${selected.length - 2} more\`
+    : selected.join(', ')}
+  value={value}
+  onValueChange={(v) => setValue(v)}
+>
+  <Select.Option value="Name">Name</Select.Option>
+  <Select.Option value="Location">Location</Select.Option>
+  <Select.Option value="Size">Size</Select.Option>
+  <Select.Option value="Read">Read</Select.Option>
+  <Select.Option value="Write">Write</Select.Option>
+  <Select.Option value="CreatedAt">Created At</Select.Option>
+</Select>`;
+  const multipleOverflowCode = `<Select label="Compliance Frameworks" multiple value={value} onValueChange={setValue}>
+  <Select.Option value="eu">European Union Privacy Regulation</Select.Option>
+  <Select.Option value="ca">California Consumer Protection Act</Select.Option>
+  <Select.Option value="hipaa">Health Insurance Portability Act</Select.Option>
+  <Select.Option value="pci">Payment Card Industry Standard</Select.Option>
+</Select>`;
+  const multipleIndicatorCode = `<Select label="Issue Types" multiple value={value} renderValue={(selected) => <span>Issue Types <Badge>{selected.length}</Badge></span>}>
+  <Select.Option value="bug">Bug</Select.Option>
+  <Select.Option value="feature">Feature Request</Select.Option>
+  <Select.Option value="docs">Documentation</Select.Option>
+  <Select.Option value="performance">Performance Issue</Select.Option>
+  <Select.Option value="security">Security Vulnerability</Select.Option>
+</Select>`;
   const controlledCode = `<Select
   label="Region"
   items={{ us: 'United States', eu: 'Europe' }}
@@ -46,10 +68,15 @@
   onValueChange={(v) => setValue(v)}
 />`;
   const objectCode = `<Select
-  label="User"
-  items={[{ label: 'Ada', value: { id: 1, name: 'Ada' } }]}
-  onValueChange={(v) => console.log(v.id)}
-/>`;
+  label="Author"
+  value={author}
+  isItemEqualToValue={(item, value) => item.id === value.id}
+  renderValue={(author) => author.name}
+  onValueChange={(author) => setAuthor(author)}
+>
+  <Select.Option value={{ id: 1, name: 'Ada', title: 'Programmer' }}>Ada</Select.Option>
+  <Select.Option value={{ id: 2, name: 'Grace', title: 'Engineer' }}>Grace</Select.Option>
+</Select>`;
   const apiCode = `import { Select } from '@dxd/kumo';
 
 <Select
@@ -64,6 +91,16 @@
 />`;
 
   let controlledValue = $state('us');
+  const visibleColumns = ['Name', 'Location', 'Size', 'Read', 'Write', 'Created At'];
+  let visibleColumnValue = $state(['Name', 'Location', 'Size', 'Read']);
+  let complianceValue = $state(['eu', 'ca']);
+  let issueTypeValue = $state(['bug', 'feature']);
+  const authors = [
+    { id: 1, name: 'John Doe', title: 'Programmer' },
+    { id: 2, name: 'Alice Smith', title: 'Software Engineer' },
+    { id: 3, name: 'Michael Chan', title: 'UI/UX Designer' },
+  ];
+  let authorValue = $state(authors[0]);
 </script>
 
 <h2>Import</h2>
@@ -159,13 +196,44 @@
 <ComponentExample code={multipleCode}>
   <div class="select-demo">
     <Select
-      label="Assignees"
+      label="Visible Columns"
       class="w-[250px]"
       multiple
-      multipleWithIndicator
-      items={{ ada: 'Ada', grace: 'Grace', alan: 'Alan' }}
-      defaultValue={['ada']}
-    />
+      value={visibleColumnValue}
+      onValueChange={(v) => (visibleColumnValue = v)}
+      renderValue={(selected) => selected.length > 3
+        ? `${selected.slice(0, 2).join(', ')} and ${selected.length - 2} more`
+        : selected.join(', ')}
+    >
+      {#each visibleColumns as column}
+        <Select.Option value={column}>{column}</Select.Option>
+      {/each}
+    </Select>
+  </div>
+</ComponentExample>
+
+<h3>Multiple overflow</h3>
+<ComponentExample code={multipleOverflowCode}>
+  <div class="select-demo">
+    <Select label="Compliance Frameworks" class="w-[280px]" multiple value={complianceValue} onValueChange={(v) => (complianceValue = v)}>
+      <Select.Option value="eu">European Union Privacy Regulation</Select.Option>
+      <Select.Option value="ca">California Consumer Protection Act</Select.Option>
+      <Select.Option value="hipaa">Health Insurance Portability Act</Select.Option>
+      <Select.Option value="pci">Payment Card Industry Standard</Select.Option>
+    </Select>
+  </div>
+</ComponentExample>
+
+<h3>Multiple with indicator</h3>
+<ComponentExample code={multipleIndicatorCode}>
+  <div class="select-demo">
+    <Select label="Issue Types" class="w-[220px]" multiple value={issueTypeValue} onValueChange={(v) => (issueTypeValue = v)} renderValue={(selected) => `Issue Types (${selected.length})`}>
+      <Select.Option value="bug">Bug</Select.Option>
+      <Select.Option value="feature">Feature Request</Select.Option>
+      <Select.Option value="docs">Documentation</Select.Option>
+      <Select.Option value="performance">Performance Issue</Select.Option>
+      <Select.Option value="security">Security Vulnerability</Select.Option>
+    </Select>
   </div>
 </ComponentExample>
 
@@ -187,14 +255,19 @@
 <ComponentExample code={objectCode}>
   <div class="select-demo">
     <Select
-      label="User"
+      label="Author"
       class="w-[200px]"
-      items={[
-        { label: 'Ada Lovelace', value: { id: 1, name: 'Ada' } },
-        { label: 'Grace Hopper', value: { id: 2, name: 'Grace' } },
-      ]}
-      onValueChange={(v) => console.log('picked', v.id)}
-    />
+      placeholder="Select an author"
+      value={authorValue}
+      isItemEqualToValue={(item, selected) => item?.id === selected?.id}
+      renderValue={(author) => author?.name ?? ''}
+      onValueChange={(v) => (authorValue = v)}
+    >
+      {#each authors as author (author.id)}
+        <Select.Option value={author}>{author.name}</Select.Option>
+      {/each}
+    </Select>
+    <p class="select-readout">Selected: {authorValue.name} — {authorValue.title}</p>
   </div>
 </ComponentExample>
 
