@@ -6,18 +6,19 @@
   import Snippet from './Snippet.svelte';
 
   let recipients = $state(['ava@cloudflare.com']);
-  let submitted = $state(null);
+  let topics = $state([]);
 
   const usageCode = `<TagInput\n  label="Labels"\n  value={tags}\n  onValueChange={setTags}\n  placeholder="Add a label"\n/>`;
   const unrestrictedCode = `<TagInput\n  defaultValue={['frontend', 'priority']}\n  label="Labels"\n  description="Accepts any non-empty value."\n  placeholder="Add a label"\n/>`;
   const limitedCode = `<TagInput\n  defaultValue={['alpha']}\n  label="Access groups"\n  maxValues={3}\n  description="A maximum of three groups."\n  placeholder="Type a group name"\n/>`;
-  const formCode = `<form onsubmit={handleSubmit}>\n  <TagInput name="topics" required label="Topics" />\n  <Button type="submit" variant="primary">Submit</Button>\n</form>`;
+  const formCode = `<form onsubmit={handleSubmit}>\n  <TagInput name="topics" value={topics} onValueChange={setTopics} label="Topics" />\n  <button type="submit">Submit</button>\n</form>`;
   const readOnlyCode = `<TagInput\n  readOnly\n  defaultValue={['billing', 'dns', 'workers']}\n  label="Assigned teams"\n/>`;
   const localizationCode = `<TagInput\n  label="Etiquetas"\n  labels={{\n    input: 'Agregar etiqueta',\n    removeValue: (value) => \`Eliminar \${value}\`,\n    invalidValue: (value) => \`\${value} no es valido.\`,\n  }}\n/>`;
 
   function submitForm(event) {
     event.preventDefault();
-    submitted = ['example-topic'];
+    // Nilai tag dikelola onValueChange sehingga state docs selalu sinkron;
+    // form tidak boleh menimpa atau menyediakan nilai statis.
   }
 </script>
 
@@ -75,11 +76,17 @@
 <p>Set <code>name</code> to submit each tag as a separate form value. <code>required</code> passes once at least one tag exists.</p>
 <ComponentExample code={formCode}>
   <form class="flex w-full max-w-md flex-col gap-3" onsubmit={submitForm}>
-    <TagInput name="topics" required label="Topics" description="Add at least one topic, then submit." placeholder="Add a topic" />
-    <div class="flex items-center gap-3">
+    <TagInput
+      name="topics"
+      required
+      label="Topics"
+      description="Add at least one topic, then submit."
+      placeholder="Add a topic"
+      value={topics}
+      onValueChange={(next) => (topics = next)}
+    />
       <Button type="submit" variant="primary">Submit</Button>
-      {#if submitted}<code class="text-sm text-kumo-subtle">topics: {JSON.stringify(submitted)}</code>{/if}
-    </div>
+      {#if topics.length > 0}<code class="text-sm text-kumo-subtle">topics: {JSON.stringify(topics)}</code>{/if}
   </form>
 </ComponentExample>
 
