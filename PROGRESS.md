@@ -241,3 +241,30 @@ Urutan yang disarankan (mengikuti dependency di MAPPING): **checkbox** (dep labe
 - `MAPPING.md` = sumber status per baris (kolom Milestone + Status). Update di sana setiap komponen selesai.
 - `PROGRESS.md` (file ini) = ringkasan eksekutif M1: apa yang selesai, bukti verifikasi, dan apa yang tersisa.
 - Setiap komponen selesai wajib: docs page + route + slug + registry + test + update `MAPPING.md` + commit terpisah.
+
+## Yang dikerjakan di M2 — Autocomplete completion + DatePicker + CommandPalette (sesi 8–9 Nov 2026)
+
+### Autocomplete (completion)
+- `AutocompleteEmpty` part baru (flag `hasEmpty` via context), Group/GroupLabel/Separator, default Empty di Root.
+- Fix bug: `labelFor` typo di `isSelected`, nested group items via fallback `labelOf(v)`, `data-selected` `undefined` saat false (presence-variant Tailwind).
+- `PORTING-PLAYBOOK.md` dibuat — playbook retrospective untuk semua port berikutnya.
+
+### DatePicker
+- Engine kalender mandiri (pengganti react-day-picker + date-fns): `DatePicker.svelte` + `date-utils.js`.
+- Mode single/multiple/range, min/max constraints, hover range preview, caption dropdown (bulan/tahun), controlled month, footer snippet, fixedWeeks, disabled matchers (Date/before/after/dayOfWeek/fn).
+- DOM structure + classnames identik upstream sehingga styling band range & variant `[td[data-day]...]` bekerja as-is.
+- 19 test jsdom; verifikasi browser 8 skenario, `pageErrors: []`.
+
+### CommandPalette (pipeline 3 sub-agent: analyst → implementer → reviewer)
+- 15-part compound namespace: Dialog (bits-ui Dialog + LayerCard) + Autocomplete inline, reuse part Autocomplete port.
+- HighlightedText (merge ranges), ResultItem breadcrumbs, Loading/Empty/Footer.
+- Auto-highlight item pertama via synthetic ArrowDown (bits-ui 2.20.3 tanpa public highlight API) — re-highlight saat results berubah.
+- Enter via panel registry bridge; Cmd/Ctrl+Enter → `onSelect(item, {newTab:true})`.
+- Spec: `COMMAND-PALETTE-SPEC.md`. 22 test jsdom; verifikasi browser 9 skenario, `pageErrors: []`.
+
+### Bukti verifikasi (sesi 9 Nov 2026)
+- `npx vitest run` → 45 file, **546/546 test lulus**.
+- `npm run build` → hijau, versi `0.1.35.301`.
+- Commit: `5fa7bfd` (autocomplete), `f86b79f` (date-picker), `df98b72` (command-palette).
+
+**M2 tersisa:** date-range-picker (alias deprecated), menubar (alias deprecated). Kedua komponen deprecated upstream — diputuskan untuk dijadikan compatibility alias saja.
