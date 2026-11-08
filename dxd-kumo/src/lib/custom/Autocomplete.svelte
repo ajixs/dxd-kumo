@@ -44,10 +44,17 @@
 
   const filteredItems = $derived(
     items.filter((item) =>
-      String(item).toLowerCase().includes(String(inputValue).toLowerCase()),
+      String(itemLabel(item)).toLowerCase().includes(String(inputValue).toLowerCase()),
     ),
   );
   const isEmpty = $derived(filteredItems.length === 0);
+
+  // Item bisa string ATAU object { value, label } — tampilkan label.
+  function itemLabel(item) {
+    return typeof item === 'object' && item !== null
+      ? item.label ?? String(item.value)
+      : item;
+  }
 
   function handleValueChange(newValue) {
     inputValue = newValue;
@@ -90,8 +97,8 @@
 {#if isOpen}
   <AutocompleteContent>
     <AutocompleteList>
-      {#each filteredItems as item}
-        <AutocompleteItem value={item} onclick={() => selectItem(item)} />
+      {#each filteredItems as item (item)}
+        <AutocompleteItem value={itemLabel(item)} onclick={() => selectItem(itemLabel(item))} />
       {/each}
       {#if isEmpty}
         <div class="py-2 text-kumo-inactive">No results</div>

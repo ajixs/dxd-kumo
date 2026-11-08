@@ -1,6 +1,7 @@
 <script>
   import { Autocomplete } from '../custom/index.js';
   import Button from '../custom/Button.svelte';
+  import Snippet from './Snippet.svelte';
 
   // 9 contoh data
   const fruits = ['Apple', 'Apricot', 'Avocado', 'Banana', 'Blackberry', 'Blueberry', 'Cantaloupe', 'Cherry', 'Coconut'];
