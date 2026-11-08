@@ -7,19 +7,18 @@
   // Context opsional: part bisa dirender tanpa Root (fixture test).
   const ctx = getContext('kumo-autocomplete') ?? {};
 
-  let { value, className = '', children } = $props();
+  let { value, className = '', onSelect } = $props();
 
-  function handleSelect(event) {
+  function handleClick(event) {
     event.stopPropagation();
+    if (onSelect) onSelect(value);
     ctx.handleValueChange?.(value);
   }
-
-  const selected = $derived(ctx.inputValue?.current === value);
 </script>
 
 <div
   role="option"
-  aria-selected={selected ? 'true' : 'false'}
+  aria-selected="false"
   data-kumo-component="Autocomplete"
   data-kumo-part="item"
   class={cn(
@@ -27,11 +26,11 @@
     'data-highlighted:bg-kumo-tint data-selected:font-medium',
     className,
   )}
-  onclick={handleSelect}
+  onclick={handleClick}
 >
-  <div class="col-start-1">{@render children?.()}</div>
-  <span class="col-start-2 hidden items-center group-data-selected:flex" data-selected={selected || undefined}>
-    {#if selected}
+  <div class="col-start-1">{@html String(value)}</div>
+  <span class="col-start-2 hidden items-center group-data-selected:flex" data-selected={false}>
+    {#if false}
       <svg width="14" height="14" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
         <path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56A8,8,0,0,1,45.66,138.34L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z" />
       </svg>
