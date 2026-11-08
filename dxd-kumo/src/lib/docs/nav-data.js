@@ -75,14 +75,8 @@ export const NAV_BLOCKS = [
   'delete-resource'
 ].map((slug) => ({ slug: 'blocks/' + slug, label: labelOf(slug) }));
 
-function labelOf(slug) {
-  return slug
-    .split('-')
-    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-    .join(' ');
-}
-
 export const AVAILABLE_SLUGS = [
+  'autocomplete',
   'checkbox',
   'loader',
   'tooltip',
@@ -124,3 +118,10 @@ export const NAV = [
   { title: 'Get Started', items: NAV_STATIC.slice(0, 4) },
   { title: 'Components', items: NAV_COMPONENTS }
 ];
+
+function labelOf(slug) {
+  return slug
+    .split('-')
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(' ');
+}
