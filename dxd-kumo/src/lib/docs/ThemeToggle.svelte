@@ -14,11 +14,11 @@
 
 <style>
   .theme-toggle {
-    /* 1:1 dengan tombol topbar lain (drawer-btn-inline): flat, tanpa border */
-    background: transparent;
-    border: none;
-    width: 30px;
-    height: 30px;
+    background: var(--color-kumo-fill);
+    border: 1px solid var(--color-kumo-line);
+    border-radius: 6px;
+    width: 32px;
+    height: 32px;
     display: flex;
     align-items: center;
     justify-content: center;
