@@ -43,7 +43,11 @@
   function keyFor(item) {
     if (item === null || item === undefined) return String(item);
     if (typeof item !== 'object') return String(item);
-    if (itemToStringValue) return String(itemToStringValue(item));
+    // itemToStringValue boleh hanya mengerti grup (mis. (group) => group.label)
+    // sehingga untuk item biasa bisa menghasilkan undefined — jangan sampai
+    // semua item berbagi key "undefined" (semua ter-highlight sekaligus).
+    const s = itemToStringValue ? String(itemToStringValue(item)) : '';
+    if (s && s !== 'undefined' && s !== 'null') return s;
     if (!keyMap.has(item)) keyMap.set(item, `kumo-cp-item-${++keyCounter}`);
     return keyMap.get(item);
   }
