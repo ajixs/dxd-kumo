@@ -148,7 +148,80 @@
 
 <h3>With Grouped Items</h3>
 <p>Group related commands together with labels.</p>
-<ComponentExample code={`<!-- Grouped items with footer keyboard hints -->`}>
+<ComponentExample
+  code={`<script>
+  import CommandPalette from '@dxd/kumo/components/command-palette';
+  import Button from '@dxd/kumo/components/button';
+  import Icon from '@dxd/kumo/components/icon';
+
+  let open = $state(false);
+  let selected = $state(undefined);
+  let search = $state('');
+
+  const groups = [
+    {
+      label: 'Commands',
+      items: [
+        { id: 'new', icon: 'file', title: 'Create New Project' },
+        { id: 'settings', icon: 'gear', title: 'Open Settings' },
+        { id: 'search', icon: 'magnifying-glass', title: 'Search Files' },
+      ],
+    },
+  ];
+
+  const getSelectableItems = (items) => items.flatMap((group) => group.items);
+</script>
+
+<Button onclick={() => (open = true)}>Open Command Palette</Button>
+
+<CommandPalette.Root
+  bind:open
+  items={groups}
+  bind:value={search}
+  itemToStringValue={(group) => group.label}
+  {getSelectableItems}
+  onSelect={(item) => {
+    selected = item.title;
+    search = '';
+  }}
+>
+  <CommandPalette.Input placeholder="Type a command or search..." />
+  <CommandPalette.List>
+    <CommandPalette.Results>
+      {#snippet render(group)}
+        <CommandPalette.Group items={group.items}>
+          <CommandPalette.GroupLabel>{group.label}</CommandPalette.GroupLabel>
+          <CommandPalette.Items>
+            {#snippet render(item)}
+              <CommandPalette.Item value={item} onClick={() => (open = false)}>
+                <span class="flex items-center gap-3">
+                  {#if item.icon}
+                    <span class="text-kumo-subtle">
+                      <Icon name={item.icon} size={16} />
+                    </span>
+                  {/if}
+                  <span>{item.title}</span>
+                </span>
+              </CommandPalette.Item>
+            {/snippet}
+          </CommandPalette.Items>
+        </CommandPalette.Group>
+      {/snippet}
+    </CommandPalette.Results>
+    <CommandPalette.Empty>No commands found</CommandPalette.Empty>
+  </CommandPalette.List>
+  <CommandPalette.Footer>
+    <span class="flex items-center gap-2">
+      <kbd class="rounded border border-kumo-hairline bg-kumo-base px-1.5 py-0.5 text-[10px]">↑↓</kbd>
+      <span>Navigate</span>
+    </span>
+    <span class="flex items-center gap-2">
+      <kbd class="rounded border border-kumo-hairline bg-kumo-base px-1.5 py-0.5 text-[10px]">↵</kbd>
+      <span>Select</span>
+    </span>
+  </CommandPalette.Footer>
+</CommandPalette.Root>`}
+>
   <div class="flex flex-col items-start gap-4">
     <Button onclick={() => (basicOpen = true)}>Open Command Palette</Button>
     {#if basicSelected}
@@ -219,7 +292,44 @@
 
 <h3>Simple Flat List</h3>
 <p>For simpler use cases, use a flat array of items without grouping.</p>
-<ComponentExample code={`<!-- Flat list without grouping -->`}>
+<ComponentExample
+  code={`<script>
+  import CommandPalette from '@dxd/kumo/components/command-palette';
+  import Button from '@dxd/kumo/components/button';
+
+  let open = $state(false);
+  let search = $state('');
+
+  const items = [
+    { id: 'home', title: 'Home' },
+    { id: 'dashboard', title: 'Dashboard' },
+    { id: 'users', title: 'Users' },
+  ];
+</script>
+
+<Button onclick={() => (open = true)}>Open Simple Palette</Button>
+
+<CommandPalette.Root
+  bind:open
+  items={items}
+  bind:value={search}
+  itemToStringValue={(item) => item.title}
+  getSelectableItems={(items) => items}
+  onSelect={() => (open = false)}
+>
+  <CommandPalette.Input placeholder="Search actions..." />
+  <CommandPalette.List>
+    <CommandPalette.Results>
+      {#snippet render(item)}
+        <CommandPalette.Item value={item} onClick={() => (open = false)}>
+          {item.title}
+        </CommandPalette.Item>
+      {/snippet}
+    </CommandPalette.Results>
+    <CommandPalette.Empty>No actions found</CommandPalette.Empty>
+  </CommandPalette.List>
+</CommandPalette.Root>`}
+>
   <div class="flex flex-col items-start gap-4">
     <Button onclick={() => (simpleOpen = true)}>Open Simple Palette</Button>
 
@@ -250,7 +360,83 @@
 
 <h3>Loading State</h3>
 <p>Show a loading spinner while fetching results.</p>
-<ComponentExample code={`<!-- Conditional CommandPalette.Loading -->`}>
+<ComponentExample
+  code={`<script>
+  import CommandPalette from '@dxd/kumo/components/command-palette';
+  import Button from '@dxd/kumo/components/button';
+  import Icon from '@dxd/kumo/components/icon';
+
+  let open = $state(false);
+  let loading = $state(false);
+  let search = $state('');
+
+  const groups = [
+    {
+      label: 'Commands',
+      items: [
+        { id: 'new', icon: 'file', title: 'Create New Project' },
+        { id: 'settings', icon: 'gear', title: 'Open Settings' },
+        { id: 'search', icon: 'magnifying-glass', title: 'Search Files' },
+      ],
+    },
+  ];
+
+  const getSelectableItems = (items) => items.flatMap((group) => group.items);
+
+  const openWithLoading = () => {
+    open = true;
+    loading = true;
+    setTimeout(() => (loading = false), 1500);
+  };
+</script>
+
+<Button
+  onclick={() => {
+    openWithLoading();
+  }}
+>
+  Open with Loading
+</Button>
+
+<CommandPalette.Root
+  bind:open
+  items={loading ? [] : groups}
+  bind:value={search}
+  itemToStringValue={(group) => group.label}
+  {getSelectableItems}
+  onSelect={() => (open = false)}
+>
+  <CommandPalette.Input placeholder="Search..." />
+  <CommandPalette.List>
+    {#if loading}
+      <CommandPalette.Loading />
+    {:else}
+      <CommandPalette.Results>
+        {#snippet render(group)}
+          <CommandPalette.Group items={group.items}>
+            <CommandPalette.GroupLabel>{group.label}</CommandPalette.GroupLabel>
+            <CommandPalette.Items>
+              {#snippet render(item)}
+                <CommandPalette.Item value={item} onClick={() => (open = false)}>
+                  <span class="flex items-center gap-3">
+                    {#if item.icon}
+                      <span class="text-kumo-subtle">
+                        <Icon name={item.icon} size={16} />
+                      </span>
+                    {/if}
+                    <span>{item.title}</span>
+                  </span>
+                </CommandPalette.Item>
+              {/snippet}
+            </CommandPalette.Items>
+          </CommandPalette.Group>
+        {/snippet}
+      </CommandPalette.Results>
+      <CommandPalette.Empty>No results found</CommandPalette.Empty>
+    {/if}
+  </CommandPalette.List>
+</CommandPalette.Root>`}
+>
   <div class="flex flex-col items-start gap-4">
     <Button
       onclick={() => {
@@ -310,7 +496,74 @@
   <code>spellCheck</code>, and <code>data-*</code> to suppress browser and password manager
   autocomplete overlays.
 </p>
-<ComponentExample code={`<!-- Input with autoComplete="off" autoCorrect="off" autoCapitalize="none" spellCheck={false} data-1p-ignore="true" data-lpignore="true" -->`}>
+<ComponentExample
+  code={`<script>
+  import CommandPalette from '@dxd/kumo/components/command-palette';
+  import Button from '@dxd/kumo/components/button';
+  import Icon from '@dxd/kumo/components/icon';
+
+  let open = $state(false);
+  let search = $state('');
+
+  const groups = [
+    {
+      label: 'Commands',
+      items: [
+        { id: 'new', icon: 'file', title: 'Create New Project' },
+        { id: 'settings', icon: 'gear', title: 'Open Settings' },
+        { id: 'search', icon: 'magnifying-glass', title: 'Search Files' },
+      ],
+    },
+  ];
+
+  const getSelectableItems = (items) => items.flatMap((group) => group.items);
+</script>
+
+<Button onclick={() => (open = true)}>Open Palette</Button>
+
+<CommandPalette.Root
+  bind:open
+  items={groups}
+  bind:value={search}
+  itemToStringValue={(group) => group.label}
+  {getSelectableItems}
+  onSelect={() => (open = false)}
+>
+  <CommandPalette.Input
+    placeholder="Search commands..."
+    autoComplete="off"
+    autoCorrect="off"
+    autoCapitalize="none"
+    spellCheck={false}
+    data-1p-ignore="true"
+    data-lpignore="true"
+  />
+  <CommandPalette.List>
+    <CommandPalette.Results>
+      {#snippet render(group)}
+        <CommandPalette.Group items={group.items}>
+          <CommandPalette.GroupLabel>{group.label}</CommandPalette.GroupLabel>
+          <CommandPalette.Items>
+            {#snippet render(item)}
+              <CommandPalette.Item value={item} onClick={() => (open = false)}>
+                <span class="flex items-center gap-3">
+                  {#if item.icon}
+                    <span class="text-kumo-subtle">
+                      <Icon name={item.icon} size={16} />
+                    </span>
+                  {/if}
+                  <span>{item.title}</span>
+                </span>
+              </CommandPalette.Item>
+            {/snippet}
+          </CommandPalette.Items>
+        </CommandPalette.Group>
+      {/snippet}
+    </CommandPalette.Results>
+    <CommandPalette.Empty>No commands found</CommandPalette.Empty>
+  </CommandPalette.List>
+</CommandPalette.Root>`}
+>
   <div class="flex flex-col items-start gap-4">
     <Button onclick={() => (noAcOpen = true)}>Open Palette (No Autocomplete)</Button>
 
@@ -375,7 +628,70 @@
   Use <code>ResultItem</code> for rich items with breadcrumbs, icons, and optional text
   highlighting.
 </p>
-<ComponentExample code={`<!-- ResultItem with breadcrumbs + ⌘↵ footer -->`}>
+<ComponentExample
+  code={`<script>
+  import CommandPalette from '@dxd/kumo/components/command-palette';
+  import Button from '@dxd/kumo/components/button';
+  import Icon from '@dxd/kumo/components/icon';
+
+  let open = $state(false);
+  let search = $state('');
+
+  const results = [
+    {
+      id: 'intro',
+      icon: 'file',
+      title: 'Introduction',
+      breadcrumbs: ['Docs', 'Getting Started'],
+    },
+    {
+      id: 'install',
+      icon: 'gear',
+      title: 'Installation',
+      breadcrumbs: ['Docs', 'Getting Started'],
+    },
+  ];
+</script>
+
+<Button onclick={() => (open = true)}>Open with ResultItem</Button>
+
+<CommandPalette.Root
+  bind:open
+  items={results}
+  bind:value={search}
+  itemToStringValue={(item) => item.title}
+  getSelectableItems={(items) => items}
+>
+  <CommandPalette.Input placeholder="Search documentation..." />
+  <CommandPalette.List>
+    <CommandPalette.Results>
+      {#snippet render(item)}
+        <CommandPalette.ResultItem
+          value={item}
+          title={item.title}
+          breadcrumbs={item.breadcrumbs}
+          onClick={() => (open = false)}
+        >
+          {#snippet icon()}
+            <Icon name={item.icon} size={16} />
+          {/snippet}
+        </CommandPalette.ResultItem>
+      {/snippet}
+    </CommandPalette.Results>
+    <CommandPalette.Empty>No pages found</CommandPalette.Empty>
+  </CommandPalette.List>
+  <CommandPalette.Footer>
+    <span class="flex items-center gap-2">
+      <kbd class="rounded border border-kumo-hairline bg-kumo-base px-1.5 py-0.5 text-[10px]">↑↓</kbd>
+      <span>Navigate</span>
+    </span>
+    <span class="flex items-center gap-2">
+      <kbd class="rounded border border-kumo-hairline bg-kumo-base px-1.5 py-0.5 text-[10px]">⌘↵</kbd>
+      <span>Open in new tab</span>
+    </span>
+  </CommandPalette.Footer>
+</CommandPalette.Root>`}
+>
   <div class="flex flex-col items-start gap-4">
     <Button onclick={() => (resultOpen = true)}>Open with ResultItem</Button>
 
