@@ -9,7 +9,7 @@ Status: **✅ port** = ada di `dxd-kumo/src/lib/custom/` + `*Doc.svelte` + regis
 |---|----------|--------|--------------------------|---------|
 | 1 | autocomplete | ✅ selesai | M2 | free-form input + filtered suggestion popup; 7 demos (size/disabled/error/object); absolute-positioned popup via use: action; keyboard nav + click select; aria-combobox; 5 test; svelte-check 0 err; commit 9ffdedd |
 | 2 | badge | ✅ port | M1 | Badge.svelte + BadgeDoc + registry; filled/dot variants |
-| 3 | banner | ⬜ belum | M3 | compound; dep link |
+| 3 | banner | ✅ port | M3 | Banner + Banner.Action (compound); variant default/alert/error/secondary, size base/sm (sm→inline Link / xs CTA); context via Svelte setContext; href→LinkButton (versi GitHub terbaru); banner-variants + barrel granular; BannerDoc 13 demo; 9 test; audit 320-1440 0 overflow |
 | 4 | breadcrumbs | ⬜ belum | M3 | dep button+loader (✓) |
 | 5 | button | ✅ port | M1 | Button + LinkButton + RefreshButton + button-variants; registry ada |
 | 6 | button-group | ✅ port | M1* | zero-dep — layout wrapper split button, dipakai layer-dialog M3 |

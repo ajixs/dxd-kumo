@@ -112,6 +112,7 @@ export const AVAILABLE_SLUGS = [
   'date-picker',
   'command-palette',
   'skeleton-line',
+  'banner',
 ];
 
 export const AVAILABLE_PAGES = new Set(AVAILABLE_SLUGS);
