@@ -25,6 +25,19 @@ describe('Input Svelte-native parity', () => {
     expect(onValueChange).toHaveBeenCalledWith('updated');
   });
 
+  it('does not reference the error id when an object error does not match', async () => {
+    const { container } = render(Input, {
+      id: 'email',
+      label: 'Email',
+      error: { message: 'Email is required', match: false },
+    });
+    await Promise.resolve();
+
+    const control = screen.getByLabelText('Email');
+    expect(container.querySelector('#email-error')).toBeNull();
+    expect(control.getAttribute('aria-describedby') ?? '').not.toContain('email-error');
+  });
+
   it('aligns its own Field label and description ids', () => {
     render(Input, {
       id: 'email',

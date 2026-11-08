@@ -74,7 +74,7 @@
   data-slot="input-group-button"
   data-variant={variant}
   style={`--ig-icon:${iconSize}px`}
-  class="contents"
+  class="contents [&_svg]:size-[var(--ig-icon)] [&_svg]:shrink-0"
 >
   {#if tooltip}
     <Tooltip content={tooltip} side={tooltipSide} child={tooltipTrigger} />

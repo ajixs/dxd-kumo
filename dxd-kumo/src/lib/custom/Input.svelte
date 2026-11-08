@@ -4,6 +4,7 @@
   import { normalizeFieldError, uniqueId } from './field-variants.js';
   import { inputVariants } from './input-variants.js';
   import Field from './Field.svelte';
+  import InputControl from './InputControl.svelte';
 
   let {
     class: klass = '',
@@ -77,8 +78,8 @@
 
 {#if effLabel || error || description}
   <Field fieldId={effId} label={effLabel} required={required} labelTooltip={labelTooltip} description={description} error={normalizeFieldError(error)}>
-    <input id={effId} class={inputClasses} aria-describedby={outerField?.describedBy ?? (error ? `${effId}-error` : description ? `${effId}-description` : undefined)} value={value} oninput={(e) => { value = e.currentTarget.value; oninput?.(e); onValueChange?.(e.currentTarget.value); }} {...pmAttrs} {...inputProps} />
+    <InputControl id={effId} class={inputClasses} bind:value oninput={oninput} {onValueChange} {...pmAttrs} {...inputProps} />
   </Field>
 {:else}
-  <input id={effId} class={inputClasses} aria-describedby={outerField?.describedBy ?? (error ? `${effId}-error` : description ? `${effId}-description` : undefined)} value={value} oninput={(e) => { value = e.currentTarget.value; oninput?.(e); onValueChange?.(e.currentTarget.value); }} {...pmAttrs} {...inputProps} />
+  <InputControl id={effId} class={inputClasses} bind:value oninput={oninput} {onValueChange} {...pmAttrs} {...inputProps} />
 {/if}

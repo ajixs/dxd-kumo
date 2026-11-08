@@ -83,5 +83,7 @@ export const INPUT_GROUP_ZONE_CLASSES =
 export const INPUT_GROUP_MODE_CLASSES = {
   container: "overflow-hidden focus-within:ring-[1.5px] focus-within:ring-kumo-focus/50",
   individual: "isolate overflow-visible shadow-none ring-0",
-  hybrid: "isolate overflow-visible shadow-none ring-0 border border-kumo-line",
+  // In hybrid mode the container zone (see InputGroup.svelte) owns the
+  // border; the root itself stays border-less like individual mode.
+  hybrid: "isolate overflow-visible shadow-none ring-0",
 };

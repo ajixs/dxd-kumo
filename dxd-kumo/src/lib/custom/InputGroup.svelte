@@ -23,6 +23,7 @@
   } = $props();
 
   const inputId = uniqueId("ig");
+  const ZONE_SLOT = "input-group-container-zone";
 
   // Focus mode mirrors the authoritative direct-child analysis, but reads the
   // rendered DOM because Svelte cannot introspect `children` the way React can.
@@ -51,11 +52,45 @@
     return "container";
   }
 
+  // Hybrid mode mirrors upstream partitionChildren: Addon/Input/Suffix are
+  // wrapped in a container-zone div that owns a single border, while direct
+  // Button children stay outside the zone as siblings with their own border.
+  // Svelte cannot introspect the children snippet, so the partition is done
+  // on the rendered DOM. Moving the top-level nodes is safe: Svelte tracks
+  // each node by reference and only appends/removes at this level.
+  function repartition(root) {
+    const existing = root.querySelector(`:scope > [data-slot="${ZONE_SLOT}"]`);
+    if (focusMode === "hybrid") {
+      if (existing) return;
+      const kids = Array.from(root.children).filter(
+        (el) =>
+          el.getAttribute("data-slot") !== ZONE_SLOT &&
+          !(el.tagName === "LABEL" && el.getAttribute("aria-hidden") === "true")
+      );
+      const isDirectButton = (el) =>
+        el.getAttribute("data-slot") === "input-group-button";
+      const firstContainer = kids.find((el) => !isDirectButton(el));
+      const zone = document.createElement("div");
+      zone.dataset.slot = ZONE_SLOT;
+      zone.className = zoneClass;
+      if (firstContainer) root.insertBefore(zone, firstContainer);
+      else root.appendChild(zone);
+      for (const el of kids) {
+        if (!isDirectButton(el)) zone.appendChild(el);
+      }
+    } else if (existing) {
+      const parent = existing.parentNode;
+      while (existing.firstChild) parent.insertBefore(existing.firstChild, existing);
+      existing.remove();
+    }
+  }
+
   function watchMode(root) {
     if (!root || typeof MutationObserver === "undefined") return;
     const update = () => {
       const next = detectFocusMode(root);
       if (next !== focusMode) focusMode = next;
+      repartition(root);
     };
     update();
     const observer = new MutationObserver(update);
@@ -84,6 +119,30 @@
     get inputId() { return inputId; },
     get describedBy() { return describedBy; },
   });
+
+  // Zone wrapper for hybrid mode — mirrors upstream input-group.tsx:
+  // shares one border/ring for Addon+Input+Suffix while sibling buttons
+  // keep their own borders.
+  const zoneClass = $derived(
+    cn(
+      inputVariants({ size }),
+      "overflow-hidden",
+      "has-[input[aria-invalid=true]]:ring-kumo-danger",
+      "px-0",
+      "flex min-w-0 flex-1 items-center gap-0",
+      "shadow-none ring-0",
+      "border border-kumo-line",
+      "focus-within:border-kumo-focus/50",
+      "focus-within:z-2",
+      "not-first:-ml-px",
+      "rounded-none first:rounded-l-[inherit] last:rounded-r-[inherit]",
+      INPUT_GROUP_HAS_CLASSES[size] ?? "",
+      "has-data-[slot=input-group-suffix]:[&_input]:field-sizing-content",
+      "has-data-[slot=input-group-suffix]:[&_input]:max-w-full",
+      "has-data-[slot=input-group-suffix]:[&_input]:grow-0",
+      "has-data-[slot=input-group-suffix]:[&_input]:pr-0"
+    )
+  );
 
   const containerClass = $derived(
     cn(
@@ -122,7 +181,6 @@
       data-slot="input-group"
       data-focus-mode={focusMode}
       data-disabled={disabled ? "" : undefined}
-      role="group"
       class={containerClass}
       {@attach watchMode}
       {...rest}
@@ -136,7 +194,6 @@
     data-slot="input-group"
     data-focus-mode={focusMode}
     data-disabled={disabled ? "" : undefined}
-    role="group"
     class={cn(containerClass, "mb-0!")}
     {@attach watchMode}
     {...rest}
@@ -148,7 +205,6 @@
     data-slot="input-group"
     data-focus-mode={focusMode}
     data-disabled={disabled ? "" : undefined}
-    role="group"
     class={containerClass}
     {@attach watchMode}
     {...rest}

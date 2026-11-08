@@ -31,6 +31,39 @@ describe('InputGroup focus modes', () => {
     expect(groupEl(container)).toHaveAttribute('data-focus-mode', 'hybrid');
     expect(groupEl(container).tagName).toBe('DIV');
   });
+
+  it('partitions hybrid children into a bordered container zone with the button outside it', async () => {
+    const { container } = render(InputGroupFixture, { withAddon: true, buttonVariant: 'secondary' });
+    await Promise.resolve();
+    const group = groupEl(container);
+    const zone = group.querySelector('[data-slot="input-group-container-zone"]');
+
+    // Container zone exists, shares one border, and holds addon + input.
+    expect(zone).not.toBeNull();
+    expect(zone.className).toContain('border');
+    expect(zone.className).toContain('border-kumo-line');
+    expect(zone.querySelector('[data-slot="input-group-addon-start"]')).not.toBeNull();
+    expect(zone.querySelector('[data-slot="input-group-input"]')).not.toBeNull();
+    // Direct-child button is a sibling of the zone, not inside it.
+    const button = group.querySelector('[data-slot="input-group-button"]');
+    expect(zone.contains(button)).toBe(false);
+    expect(zone.parentElement).toBe(group);
+    expect(button.parentElement).toBe(group);
+    // The root itself no longer paints a border in hybrid mode.
+    expect(group.className).not.toContain('border-kumo-line');
+  });
+});
+
+describe('InputGroup root semantics', () => {
+  it('does not add role="group" to the root', async () => {
+    const { container } = render(InputGroupFixture, { buttonVariant: 'ghost' });
+    await Promise.resolve();
+    expect(groupEl(container)).not.toHaveAttribute('role');
+
+    const plain = render(InputGroupFixture, { withAddon: true, buttonVariant: 'secondary', label: 'Email' });
+    await Promise.resolve();
+    expect(groupEl(plain.container)).not.toHaveAttribute('role');
+  });
 });
 
 describe('InputGroup accessibility wiring', () => {
