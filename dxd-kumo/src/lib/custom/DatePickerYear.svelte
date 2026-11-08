@@ -97,7 +97,7 @@
   />
   {#if open && matches.length}
     <ul
-      class="absolute start-0 top-full z-20 mt-1 max-h-56 w-32 overflow-y-auto rounded-md bg-kumo-base p-1 text-sm shadow-md outline outline-kumo-line"
+      class="absolute start-0 top-full z-20 max-h-24 w-14 overflow-y-auto rounded-md bg-kumo-base p-1 text-sm shadow-md outline outline-kumo-line"
       role="listbox"
     >
       {#each matches as y, i (y)}
