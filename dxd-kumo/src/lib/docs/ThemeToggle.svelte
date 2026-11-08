@@ -14,7 +14,7 @@
 
 <style>
   .theme-toggle {
-    background: var(--color-kumo-fill);
+    background: transparent;
     border: 1px solid var(--color-kumo-line);
     border-radius: 6px;
     width: 32px;
