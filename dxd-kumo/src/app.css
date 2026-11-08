@@ -406,7 +406,7 @@ h2 { font-size: var(--text-lg); font-weight: 600; margin-top: 24px; }
 /* Pushed to the far right regardless of how many siblings the topbar has. */
 .topbar-right {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   gap: 8px;
   margin-left: auto;
   flex-shrink: 0;
