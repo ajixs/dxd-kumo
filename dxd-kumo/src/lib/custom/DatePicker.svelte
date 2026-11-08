@@ -11,6 +11,7 @@
   import { cn } from '../../utils/cn.js';
   import { buttonVariants } from './button-variants.js';
   import Icon from './Icon.svelte';
+  import DatePickerYear from './DatePickerYear.svelte';
   import {
     startOfDay,
     addMonths,
@@ -265,16 +266,11 @@
                   </option>
                 {/each}
               </select>
-              <select
-                class="text-base font-medium text-kumo-default flex h-7 items-center gap-1 rounded-md ps-2 pe-1 appearance-none bg-transparent cursor-pointer relative z-1 [&>svg]:text-kumo-subtle"
-                aria-label="Select year"
-                value={m.year}
-                onchange={(e) => goTo(new Date(Number(e.currentTarget.value), m.month, 1))}
-              >
-                {#each years as y}
-                  <option value={y}>{y}</option>
-                {/each}
-              </select>
+              <DatePickerYear
+                year={m.year}
+                {years}
+                onselect={(y) => goTo(new Date(y, m.month, 1))}
+              />
             </div>
           {:else}
             <span class="text-base font-medium text-kumo-default" data-kumo-part="caption_label">

@@ -174,7 +174,7 @@ describe('DatePicker navigation', () => {
     expect(next).not.toBeDisabled();
   });
 
-  it('captionLayout dropdown renders month/year selects that navigate', async () => {
+  it('captionLayout dropdown renders month select + year autocomplete that navigate', async () => {
     render(DatePickerFixture, {
       mode: 'single',
       captionLayout: 'dropdown',
@@ -183,12 +183,15 @@ describe('DatePicker navigation', () => {
       endMonth: new Date(2030, 11, 31),
     });
     const selects = [...document.querySelectorAll('select')];
-    expect(selects).toHaveLength(2);
-    await fireEvent.change(selects[1], { target: { value: '2026' } });
+    expect(selects).toHaveLength(1);
+    const yearInput = document.querySelector('input[aria-label="Select year"]');
+    expect(yearInput).toBeTruthy();
+    await fireEvent.focus(yearInput);
+    await fireEvent.input(yearInput, { target: { value: '2026' } });
+    await fireEvent.keyDown(yearInput, { key: 'Enter' });
     expect(T('dp-month-changes').textContent).toBe('1');
     await fireEvent.change(selects[0], { target: { value: '5' } });
     expect(document.body.textContent).toContain('June');
-    expect(document.body.textContent).toContain('2026');
   });
 });
 
