@@ -1,6 +1,7 @@
 <script>
   import { Collapsible as BitsCollapsible } from 'bits-ui';
   import { cn } from '../../utils/cn.js';
+  import Icon from './Icon.svelte';
   import { mergeProps } from 'svelte-toolbelt';
 
   let {
@@ -38,17 +39,11 @@
   <button {...resolveProps(iProps)}>
     <span>{@render children?.()}</span>
     <span class="inline-grid w-4 shrink-0 place-items-center">
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        viewBox="0 0 256 256"
-        width="12"
-        height="12"
-        fill="currentColor"
-        aria-hidden="true"
+      <Icon
+        name="caret-down-bold"
+        size={12}
         class="block size-3 origin-center transition-transform duration-200 ease-[ease] [[data-state=open]_&]:rotate-180"
-      >
-        <path d="M216.49,104.49l-80,80a12,12,0,0,1-17,0l-80-80a12,12,0,0,1,17-17L128,159l71.51-71.52a12,12,0,0,1,17,17Z" />
-      </svg>
+      />
     </span>
   </button>
 {/snippet}

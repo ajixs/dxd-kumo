@@ -14,7 +14,9 @@
     ...rest
   } = $props();
 
-  const classes = $derived(cn('group/trigger inline-flex items-center', klass));
+  // 1:1 upstream: trigger hanya meneruskan className consumer — tidak ada
+  // class default (button polos), supaya tidak mengubah layout pemanggil.
+  const classes = $derived(cn(klass));
   const child = $derived(render ?? defaultTriggerChild);
 
   // base-ui's `render` prop (a snippet) takes precedence over children; when it

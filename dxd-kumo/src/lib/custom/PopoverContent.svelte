@@ -2,7 +2,7 @@
   import { Popover as BitsPopover } from 'bits-ui';
   import { cn } from '../../utils/cn.js';
   import PopoverArrow from './PopoverArrow.svelte';
-  import { popoverVariants } from './popover-variants.js';
+  import { popoverContentVariants } from './popover-variants.js';
 
   let {
     children,
@@ -15,15 +15,16 @@
     anchor = undefined,
     customAnchor = undefined,
     container = undefined,
-    avoidCollisions = false,
     ...rest
   } = $props();
 
   // Base UI's deprecated `Popover.Content` combines Portal + Positioner +
   // Popup + Arrow into a single component. New code composes the parts, but
   // `side`/`align`/`sideOffset`/`alignOffset`/`strategy` remain here.
+  // Upstream `PopoverContent` memakai animasi opacity-only
+  // ('transition-opacity duration-150'), beda dengan `Popover.Popup`.
   const classes = $derived(
-    cn(popoverVariants({ side, align, sideOffset, alignOffset }), klass),
+    cn(popoverContentVariants({ side, align, sideOffset, alignOffset }), klass),
   );
 </script>
 
@@ -33,7 +34,6 @@
     {align}
     {sideOffset}
     {alignOffset}
-    {avoidCollisions}
     strategy={strategy}
     {anchor}
     {customAnchor}

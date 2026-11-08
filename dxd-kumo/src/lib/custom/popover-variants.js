@@ -58,6 +58,30 @@ export function popoverVariants({
 }
 
 /**
+ * Styling untuk `Popover.Content` (deprecated compound). 1:1 dengan upstream
+ * `PopoverContent` yang memakai animasi *opacity-only* — tanpa transform/scale
+ * seperti `Popover.Popup` (popover.tsx L360-366).
+ */
+export function popoverContentVariants({
+  side = KUMO_POPOVER_DEFAULT_VARIANTS.side,
+} = {}) {
+  return [
+    // 1:1 dengan `popupBaseClassName` upstream (popover.tsx:184).
+    // `relative` dibutuhkan arrow untuk menempel di tepi popup.
+    'relative flex flex-col rounded-lg bg-kumo-base px-4 py-3 text-sm text-kumo-default',
+    'shadow-md outline outline-kumo-line kumo-popover-popup',
+    'origin-[var(--bits-floating-transform-origin)]',
+    'transition-opacity duration-150',
+    'data-starting-style:opacity-0',
+    'data-ending-style:opacity-0',
+    'data-instant:duration-0',
+    resolveVariant(KUMO_POPOVER_VARIANTS.side, side, KUMO_POPOVER_DEFAULT_VARIANTS.side).classes,
+  ]
+    .filter(Boolean)
+    .join(' ');
+}
+
+/**
  * Verify that `popoverVariants('<side>')` is a valid data-side token.
  * @param {string} side
  * @returns {boolean}

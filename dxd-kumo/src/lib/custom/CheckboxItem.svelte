@@ -2,6 +2,7 @@
   import { getContext } from 'svelte';
   import { Checkbox as BitsCheckbox } from 'bits-ui';
   import { cn } from '../../utils/cn.js';
+  import Icon from './Icon.svelte';
   import { CHECKBOX_CONTEXT_KEY } from './checkbox-variants.js';
 
   /**
@@ -139,9 +140,9 @@
             class:invisible={!isChecked && !isIndeterminate}
           >
             {#if isIndeterminate}
-              <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 256 256" fill="currentColor"><path d="M216,128a8,8,0,0,1-8,8H48a8,8,0,0,1,0-16H208A8,8,0,0,1,216,128Z"></path></svg>
+              <Icon name="minus" size={12} />
             {:else}
-              <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"></path></svg>
+              <Icon name="check" size={12} />
             {/if}
           </span>
         </button>
@@ -172,9 +173,9 @@
             class:invisible={!isChecked && !isIndeterminate}
           >
             {#if isIndeterminate}
-              <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 256 256" fill="currentColor"><path d="M216,128a8,8,0,0,1-8,8H48a8,8,0,0,1,0-16H208A8,8,0,0,1,216,128Z"></path></svg>
+              <Icon name="minus" size={12} />
             {:else}
-              <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"></path></svg>
+              <Icon name="check" size={12} />
             {/if}
           </span>
         </button>
