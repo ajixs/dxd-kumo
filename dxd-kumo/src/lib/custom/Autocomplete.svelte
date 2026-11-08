@@ -31,7 +31,7 @@
 
   // Internal state (uncontrolled default; bridge controlled lewat $effect)
   let inputValue = $state(defaultValue ?? value ?? '');
-  let isOpen = $state(false);
+  let isOpen = $state(true);
   let activeIndex = $state(-1);
 
   // Controlled sync
