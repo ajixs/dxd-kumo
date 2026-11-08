@@ -18,6 +18,50 @@ export const KUMO_CODE_DEFAULT_VARIANTS = {
   lang: 'ts',
 };
 
+// Styling metadata for the Code component (for AI/Figma plugin consumption)
+export const KUMO_CODE_STYLING = {
+  // Base semantic tokens used
+  baseTokens: ['text-kumo-subtle'],
+  // Typography and layout
+  typography: {
+    fontFamily: 'font-mono',
+    fontSize: 'text-sm',
+    lineHeight: 'leading-[20px]',
+  },
+  // Container dimensions
+  dimensions: {
+    margin: 'm-0',
+    padding: 'p-0',
+    width: 'w-auto',
+  },
+  // Border and background
+  appearance: {
+    borderRadius: 'rounded-none',
+    border: 'border-none',
+    background: 'bg-transparent',
+  },
+};
+
+// Styling metadata for the CodeBlock component (for AI/Figma plugin consumption)
+export const KUMO_CODEBLOCK_STYLING = {
+  // Base semantic tokens used
+  baseTokens: ['bg-kumo-base', 'border-kumo-fill'],
+  // Container styling
+  container: {
+    minWidth: 'min-w-0',
+    borderRadius: 'rounded-md',
+    border: 'border border-kumo-fill',
+    background: 'bg-kumo-base',
+  },
+  // Inner code element padding
+  innerPadding: '[&>pre]:p-2.5',
+  // Parsed dimensions
+  dimensions: {
+    borderRadius: 6, // md = 6px
+    padding: 10, // p-2.5 = 10px
+  },
+};
+
 export function codeVariants({
   lang = KUMO_CODE_DEFAULT_VARIANTS.lang,
 }) {

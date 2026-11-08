@@ -1,6 +1,7 @@
 <script>
   import Badge from '../custom/Badge.svelte';
   import Icon from '../custom/Icon.svelte';
+  import Link from '../custom/link-compound.js';
   import ComponentExample from './ComponentExample.svelte';
   import PropsTable from './PropsTable.svelte';
   import Snippet from './Snippet.svelte';
@@ -33,9 +34,9 @@
   Workers <Badge variant="secondary">New</Badge>
 </p>`;
   const iconCode = `<Badge icon={checkIcon} variant="success">Verified</Badge>`;
-  const linkCode = `<a href="#badge-api">
-  <Badge variant="outline">View API reference</Badge>
-</a>`;
+  const linkCode = `<Link href="/changelog" variant="plain">
+  <Badge variant="outline">View changelog</Badge>
+</Link>`;
 </script>
 
 {#snippet checkIcon()}
@@ -116,7 +117,7 @@
 <h3>Linked badge</h3>
 <p>Wrap a badge in a link to make it navigable. The badge adds a ring when its ancestor link is hovered.</p>
 <ComponentExample code={linkCode}>
-  <a class="badge-link" href="#badge-api"><Badge variant="outline">View API reference</Badge></a>
+  <Link href="/changelog" variant="plain"><Badge variant="outline">View changelog</Badge></Link>
 </ComponentExample>
 
 <h2 id="badge-api">API Reference</h2>
@@ -124,5 +125,4 @@
 
 <style>
   .sentence-demo { display: flex; align-items: center; gap: 0.5rem; margin: 0; }
-  .badge-link { color: inherit; text-decoration: none; }
 </style>

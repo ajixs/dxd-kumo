@@ -77,8 +77,8 @@ describe("Collapsible disclosure behaviour", () => {
     // Upstream rotates the caret on the panel-open marker.
     const caret = trigger?.querySelector("svg");
     expect(caret?.getAttribute("class")).toContain("rotate-180");
-    expect(caret).toHaveClass("duration-200");
-    expect(caret?.getAttribute("class")).toContain("ease-[ease]");
+    expect(caret).toHaveClass("duration-100");
+    expect(caret).toHaveClass("ease-out");
     // Upstream uses Phosphor's bold CaretDownIcon, not the regular glyph.
     expect(caret?.querySelector("path")?.getAttribute("d")).toBe(
       "M216.49,104.49l-80,80a12,12,0,0,1-17,0l-80-80a12,12,0,0,1,17-17L128,159l71.51-71.52a12,12,0,0,1,17,17Z",
@@ -90,10 +90,10 @@ describe("Collapsible disclosure behaviour", () => {
     await tick();
 
     const panel = container.querySelector('[data-kumo-part="default-panel"]');
-    expect(panel?.getAttribute("class")).toContain("duration-[250ms]");
-    expect(panel?.getAttribute("class")).toContain("ease-[ease]");
-    expect(panel).toHaveClass("grid");
-    expect(panel?.className).toContain("grid-rows-[0fr]");
+    expect(panel?.getAttribute("class")).toContain("duration-100");
+    expect(panel?.getAttribute("class")).toContain("ease-out");
+    expect(panel).toHaveClass("overflow-hidden");
+    expect(panel?.className).toContain("transition-[height,opacity]");
     expect(panel?.querySelector(".border-l-2")).toBeInTheDocument();
     expect(panel?.querySelector(".border-kumo-fill")).toBeInTheDocument();
   });
@@ -141,9 +141,8 @@ describe("Collapsible disclosure behaviour", () => {
     expect(panel).not.toHaveAttribute("hidden");
     expect(panel).toHaveAttribute("aria-hidden", "true");
     expect(panel).toHaveAttribute("inert");
-    // Mounted panels collapse through the same 0fr/1fr grid transition as the nav.
-    expect(panel.className).toContain("grid-rows-[0fr]");
-    expect(panel.className).toContain("grid-rows-[1fr]");
+    // Mounted panels collapse through the same height/opacity transition as the nav.
+    expect(panel.className).toContain("transition-[height,opacity]");
   });
 
   it("preserves input value across collapse when keepMounted is set", async () => {

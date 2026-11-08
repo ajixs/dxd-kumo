@@ -15,6 +15,26 @@
   } = $props();
 
   const mounted = $derived(keepMounted || forceMount);
+
+  // The transition class animates `height`, so the panel must expose its
+  // natural content height as the `--collapsible-panel-height` custom
+  // property. A ResizeObserver keeps it in sync with content changes.
+  let panelEl = $state(null);
+  let contentEl = $state(null);
+  let observer;
+
+  $effect(() => {
+    if (!panelEl || !contentEl || typeof ResizeObserver === 'undefined') return;
+    observer?.disconnect();
+    observer = new ResizeObserver(() => {
+      const style = getComputedStyle(contentEl);
+      panelEl.style.setProperty(
+        '--collapsible-panel-height',
+        `${contentEl.offsetHeight + parseFloat(style.marginTop) + parseFloat(style.marginBottom)}px`,
+      );
+    });
+    observer.observe(contentEl);
+  });
 </script>
 
 {#snippet panelChild(iProps)}
@@ -24,9 +44,10 @@
     inert={iProps.open ? undefined : true}
     data-kumo-component="Collapsible"
     data-kumo-part="default-panel"
+    bind:this={panelEl}
     class={cn(COLLAPSIBLE_PANEL_TRANSITION_CLASS, klass)}
   >
-    <div class="min-h-0 overflow-hidden my-2 space-y-4 border-l-2 border-kumo-fill py-1 pr-1 pl-4">
+    <div class="my-2 space-y-4 border-l-2 border-kumo-fill py-1 pr-1 pl-4" bind:this={contentEl}>
       {@render children?.()}
     </div>
   </div>

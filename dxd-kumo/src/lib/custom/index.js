@@ -60,6 +60,7 @@ export {
 export { default as CollapsibleContent } from './CollapsiblePanel.svelte';
 import Code from './code-compound.js';
 export { Code };
+export { KUMO_CODE_STYLING, KUMO_CODEBLOCK_STYLING } from './code-variants.js';
 export { default as CodeBlock } from './CodeBlock.svelte';
 export { default as CodeHighlighted } from './CodeHighlighted.svelte';
 export { default as CloudflareLogo } from './CloudflareLogo.svelte';

@@ -42,7 +42,7 @@
       <Icon
         name="caret-down-bold"
         size={12}
-        class="block size-3 origin-center transition-transform duration-200 ease-[ease] [[data-state=open]_&]:rotate-180"
+        class="block size-3 origin-center transition-transform duration-100 ease-out [[data-state=open]_&]:rotate-180"
       />
     </span>
   </button>
