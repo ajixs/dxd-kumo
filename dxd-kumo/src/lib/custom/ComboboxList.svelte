@@ -19,12 +19,12 @@
   } = $props();
 
   const ctx = getContext('kumo-combobox') ?? {};
-  const source = $derived(items ?? ctx.items ?? []);
+  const source = $derived(items ?? ctx.rawItems ?? []);
   const visible = $derived(ctx.filterItems ? ctx.filterItems(source) : source);
 
   const classes = $derived(
     cn(
-      'min-h-0 flex-1 scroll-pt-2 scroll-pb-2 overflow-y-auto overscroll-contain',
+      'min-h-0 flex-1 scroll-pt-2 scroll-pb-2 overflow-y-auto overscroll-none',
       klass,
       className,
     ),

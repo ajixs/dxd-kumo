@@ -10,13 +10,13 @@
 
   const ctx = getContext('kumo-combobox') ?? {};
   const visible = $derived.by(() => {
-    const list = ctx.items ?? [];
+    const list = ctx.rawItems ?? [];
     return ctx.filterItems ? ctx.filterItems(list) : list;
   });
 
   const classes = $derived(
     cn(
-      'mx-1.5 shrink-0 px-4 py-2 text-[0.925rem] leading-4 text-kumo-subtle',
+      'mx-1.5 shrink-0 px-4 py-2 text-[0.925rem] leading-4 text-kumo-subtle empty:m-0 empty:p-0',
       klass,
       className,
     ),

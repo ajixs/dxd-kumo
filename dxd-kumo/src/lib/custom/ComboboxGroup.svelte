@@ -24,7 +24,21 @@
   } = $props();
 
   const ctx = getContext('kumo-combobox') ?? {};
-  const visible = $derived(items ? (ctx.filterItems ? ctx.filterItems(items) : items) : []);
+  // Dua mode (parity upstream):
+  // 1. iterator: `items` + `label` → Group mengiterasi item yang lolos filter
+  //    dan merender heading bawaan.
+  // 2. manual: tanpa `label` → children dirender SEKALI; consumer menaruh
+  //    GroupLabel + Collection sendiri (pola upstream).
+  // Catatan: untuk mode iterator, item sudah berupa raw items (bukan Collection);
+  // untuk manual, items bisa raw atau Collection → pakai ctx.items bila tidak ada
+  // items prop (consumer pakai root-level items, bukan collection-level).
+  const iteratorMode = $derived(Boolean(items && label));
+  const source = $derived(
+    iteratorMode ? items : (items ?? ctx.rawItems ?? []),
+  );
+  const visible = $derived(
+    iteratorMode ? (ctx.filterItems ? ctx.filterItems(source) : source) : null,
+  );
 
   const classes = $derived(
     cn(
@@ -56,9 +70,13 @@
       {label}
     </BitsCombobox.GroupHeading>
   {/if}
-  {#each visible as item, index (keyOf(item, index))}
-    {#if children}
-      {@render children(item)}
-    {/if}
-  {/each}
+  {#if visible}
+    {#each visible as item, index (keyOf(item, index))}
+      {#if children}
+        {@render children(item)}
+      {/if}
+    {/each}
+  {:else if children}
+    {@render children()}
+  {/if}
 </BitsCombobox.Group>

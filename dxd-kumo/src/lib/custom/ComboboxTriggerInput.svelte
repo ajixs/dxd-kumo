@@ -28,7 +28,14 @@
 
   const ctx = getContext('kumo-combobox') ?? { size: 'base', hasError: false };
   const iconStyles = $derived(KUMO_COMBOBOX_TRIGGER_INPUT_ICONS[ctx.size] ?? KUMO_COMBOBOX_TRIGGER_INPUT_ICONS.base);
-
+  // Trigger caret juga didaftarkan sebagai anchor fallback (lihat
+  // ComboboxTriggerValue — bits-ui Trigger tidak set triggerNode sendiri).
+  // Anchor utama popup = wrapper div full-width (data-kumo-cb-root),
+  // bukan caret yang menempel di ujung kanan.
+  let caretEl = $state(null);
+  $effect(() => {
+    if (caretEl) ctx.registerAnchor?.(caretEl);
+  });
   const wrapperClasses = $derived(
     cn(
       'relative inline-block w-full',
@@ -80,7 +87,7 @@
   }
 </script>
 
-<div class={wrapperClasses} data-kumo-component="Combobox" data-kumo-part="trigger-input">
+<div class={wrapperClasses} data-kumo-component="Combobox" data-kumo-part="trigger-input" data-kumo-cb-root={ctx.id ?? ''}>
   <BitsCombobox.Input
     {...rest}
     {placeholder}
@@ -101,6 +108,7 @@
   </button>
 
   <BitsCombobox.Trigger
+    bind:this={caretEl}
     aria-label={showOptionsLabel}
     class={triggerClasses}
     data-kumo-component="Combobox"

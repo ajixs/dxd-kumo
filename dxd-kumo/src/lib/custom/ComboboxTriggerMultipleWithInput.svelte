@@ -22,6 +22,7 @@
     placeholder = undefined,
     inputSide = 'right',
     renderItem = undefined,
+    value: controlledValue = undefined,
     class: klass = '',
     className = '',
     children,
@@ -50,13 +51,15 @@
       : 'min-w-[100px] flex-1 border-0 bg-inherit px-2 py-1',
   );
 
+  // Parity upstream: prop `value` eksplisit menang atas nilai internal
+  // (dipakai untuk pre-select / render chips dari luar).
   const selected = $derived.by(() => {
-    const v = ctx.selectedValues;
+    const v = controlledValue !== undefined ? controlledValue : ctx.selectedValues;
     return Array.isArray(v) ? v : v != null ? [v] : [];
   });
 </script>
 
-<div class={classes} data-kumo-component="Combobox" data-kumo-part="trigger-multiple" data-input-side={inputSide} {...rest}>
+<div class={classes} data-kumo-component="Combobox" data-kumo-part="trigger-multiple" data-kumo-cb-root={ctx.id ?? ''} data-input-side={inputSide} {...rest}>
   {#if inputSide === 'top'}
     <BitsCombobox.Input {placeholder} class={inputClasses} />
   {/if}

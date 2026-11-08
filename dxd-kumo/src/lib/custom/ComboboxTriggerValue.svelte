@@ -9,6 +9,9 @@
   //
   // Divergensi: bits-ui tidak punya part yang mengekspos selectedLabel ke
   // consumers; label diambil dari children (renderValue) atau placeholder.
+  // Selain itu bits-ui 2.20.3 Trigger tidak mendaftarkan triggerNode ke
+  // floating root — element ini mendaftarkan dirinya sebagai anchor via
+  // context agar Content terposisi benar.
   import { getContext } from 'svelte';
   import { Combobox as BitsCombobox } from 'bits-ui';
   import { cn } from '../../utils/cn.js';
@@ -25,6 +28,11 @@
   } = $props();
 
   const ctx = getContext('kumo-combobox') ?? { size: 'base', hasError: false };
+  let triggerEl = $state(null);
+  // Daftarkan element ini sebagai anchor popup (lihat catatan di atas).
+  $effect(() => {
+    if (triggerEl) ctx.registerAnchor?.(triggerEl);
+  });
   const iconStyles = $derived(KUMO_COMBOBOX_TRIGGER_VALUE_ICONS[ctx.size] ?? KUMO_COMBOBOX_TRIGGER_VALUE_ICONS.base);
   const hasPlaceholder = $derived(placeholder !== undefined && placeholder !== null);
   const showPlaceholder = $derived(hasPlaceholder && !ctx.selectedLabel);
@@ -45,9 +53,11 @@
 </script>
 
 <BitsCombobox.Trigger
+  bind:this={triggerEl}
   class={classes}
   data-kumo-component="Combobox"
   data-kumo-part="trigger"
+  data-kumo-cb-root={ctx.id ?? ''}
   {...rest}
 >
   {#snippet children()}

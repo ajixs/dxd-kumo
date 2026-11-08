@@ -18,6 +18,13 @@ import ComboboxChip from '../custom/ComboboxChip.svelte';
 import ComboboxList from '../custom/ComboboxList.svelte';
 import ComboboxGroup from '../custom/ComboboxGroup.svelte';
 import ComboboxGroupLabel from '../custom/ComboboxGroupLabel.svelte';
+import ComboboxInput from '../custom/ComboboxInput.svelte';
+import ComboboxValue from '../custom/ComboboxValue.svelte';
+import ComboboxIcon from '../custom/ComboboxIcon.svelte';
+import ComboboxTrigger from '../custom/ComboboxTrigger.svelte';
+import ComboboxCollection from '../custom/ComboboxCollection.svelte';
+import { createItems } from '../custom/combobox-items.js';
+import { useFilter, contains, startsWith, endsWith } from '../custom/combobox-filter.js';
 
 const Combobox = Object.assign(ComboboxRoot, {
   TriggerInput: ComboboxTriggerInput,
@@ -30,6 +37,13 @@ const Combobox = Object.assign(ComboboxRoot, {
   List: ComboboxList,
   Group: ComboboxGroup,
   GroupLabel: ComboboxGroupLabel,
+  Input: ComboboxInput,
+  Collection: ComboboxCollection,
+  Trigger: ComboboxTrigger,
+  Value: ComboboxValue,
+  Icon: ComboboxIcon,
+  createItems,
+  useFilter,
 });
 
 export {
@@ -44,6 +58,16 @@ export {
   ComboboxList,
   ComboboxGroup,
   ComboboxGroupLabel,
+  ComboboxInput,
+  ComboboxCollection,
+  ComboboxTrigger,
+  ComboboxValue,
+  ComboboxIcon,
+  createItems,
+  useFilter,
+  contains,
+  startsWith,
+  endsWith,
 };
 export {
   KUMO_COMBOBOX_VARIANTS,

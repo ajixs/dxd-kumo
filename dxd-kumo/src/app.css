@@ -92,6 +92,17 @@ h2 { font-size: var(--text-lg); font-weight: 600; margin-top: 24px; }
   display: none;
 }
 
+/* Combobox item check indicator — parity Select option:
+   span[data-selected] selalu di-DOM (tanpa layout shift) dan visibilitas
+   mengikuti state publik via data-selected="true"/"false". */
+[data-kumo-component='Combobox'][data-kumo-part='item'] [data-selected] {
+  display: none;
+  flex: 0 0 auto;
+}
+[data-kumo-component='Combobox'][data-kumo-part='item'] [data-selected='true'] {
+  display: inline-flex;
+}
+
 /* Trigger value: nested span untuk multiple display (parity upstream
    select.tsx:503: <span><span>Name, Location, Size</span></span>) */
 [data-kumo-part='trigger'] [data-kumo-part='value'] > span {

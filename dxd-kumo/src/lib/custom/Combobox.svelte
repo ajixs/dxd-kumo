@@ -27,6 +27,7 @@
   //   key ↔ value (pola Select).
   import { setContext, tick, untrack } from 'svelte';
   import { Combobox as BitsCombobox } from 'bits-ui';
+  import { contains } from './combobox-filter.js';
   import { normalizeFieldError } from './field-variants.js';
   import Field from './Field.svelte';
   import ComboboxItem from './ComboboxItem.svelte';
@@ -74,15 +75,12 @@
   // ---- input value (di-bind dari Root) ----
   let bitsInputValue = $state('');
 
-  // ---- filter (layer port; live probe 7 Nov: default = contains) ----
-  function contains(fnQuery, fnValue) {
-    return String(fnValue).toLowerCase().includes(String(fnQuery).toLowerCase());
-  }
-  const defaultFilter = (item, query) => contains(query, item?.label ?? item?.value ?? item);
+  // ---- filter (layer port; parity upstream Base UI: contains, case+accent-insensitive) ----
+  const defaultFilter = (item, query) => contains(labelOf(item), query);
 
   function labelOf(item) {
     if (item === null || item === undefined) return '';
-    if (typeof item === 'object') return item.label ?? item.value ?? '';
+    if (typeof item === 'object') return item.label ?? item.value ?? item.group ?? '';
     return String(item);
   }
 
@@ -98,41 +96,116 @@
     }
   }
 
+  // Label efektif: prioritas label dari Collection (createItems) untuk objek
+  // domain seperti { id, name } yang tidak punya field label/value.
+  function labelForFilter(item) {
+    const hit = normalizedItems.find((it) => it.raw === item);
+    return hit ? hit.label : labelOf(item);
+  }
+
   // Filter list (dipakai ComboboxList/ComboboxGroup — parity upstream useFilter).
+  // Group descriptor ({ items: [...] }) tetap dipertahankan bila salah satu
+  // child-nya cocok, supaya filter lintas-grup berperilaku seperti live:
+  // query "ger" → grup Europe tetap tampil dengan item Germany.
   function filterItems(list) {
     if (!Array.isArray(list)) return [];
     if (filter === null || !bitsInputValue) return list;
-    return list.filter((item) => matches(item));
+    return list.filter((item) => {
+      if (item && typeof item === 'object' && Array.isArray(item.items)) {
+        return item.items.some((child) => matches(child));
+      }
+      return matches(item);
+    });
   }
 
-  // ---- context untuk child parts (size + hasError + open control) ----
   const comboboxCtx = $state({
+    // id stabil untuk menghubungkan popup ke anchor tanpa menyimpan element
+    // (element trigger diganti saat re-render → referensi lama putus).
+    id: 'kumo-cb-' + Math.random().toString(36).slice(2, 8),
     get size() { return size; },
     get hasError() { return hasError; },
     get disabled() { return disabled; },
     get open() { return isOpen; },
     get inputValue() { return bitsInputValue; },
     get items() { return items; },
+    // Sumber item yang sudah dinormalisasi (string[] / object[] / Collection →
+    // raw array). Dipakai ComboboxList/Group/Empty sebagai default source agar
+    // `items={createItems(...)}` tetap teriterasi.
+    get rawItems() { return normalizedItems.map((it) => it.raw); },
     get multiple() { return multiple; },
     get selectedValues() { return currentValue; },
     get selectedLabel() {
       if (multiple) {
         const arr = Array.isArray(currentValue) ? currentValue : [];
         return arr.map((v) => {
-          const hit = normalizedItems.find((it) => equalsValue(it.value, v));
+          const hit = normalizedItems.find((it) => equalsValue(it.value, v) || (it.raw === v));
           return hit?.label ?? (typeof v === 'object' ? v?.label : String(v));
         }).filter(Boolean).join(', ');
       }
       if (currentValue == null || currentValue === '') return '';
-      const hit = normalizedItems.find((it) => equalsValue(it.value, currentValue));
+      const hit = normalizedItems.find((it) => equalsValue(it.value, currentValue) || (it.raw === currentValue));
       if (hit) return hit.label;
-      return typeof currentValue === 'object' ? (currentValue?.label ?? '') : String(currentValue);
+      return typeof currentValue === 'object' ? (currentValue?.label ?? currentValue?.name ?? '') : String(currentValue);
     },
-    setInputValue(v) { bitsInputValue = v ?? ''; },
+    setInputValue(v) {
+      bitsInputValue = v ?? '';
+      // Sinkron ke state internal bits-ui (root.opts.inputValue) supaya value
+      // yang tampil di <input> mengikuti layer port — binding `bind:inputValue`
+      // tidak kita pakai, jadi update manual via handler input element.
+      const el = document.querySelector('[data-kumo-part="popup"] [data-kumo-part="input"]');
+      if (el && el.value !== (v ?? '')) {
+        const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set;
+        setter.call(el, v ?? '');
+        el.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+    },
+    // Teks yang ditampilkan bits-ui di dalam input setelah item dipilih.
+    // Permintaan Dian: tampilkan ID/value, bukan nama/label. bits-ui memakai
+    // prop `label` item sebagai inputValue, jadi ini yang kita suplai.
+    valueTextFor(v) {
+      const hit = normalizedItems.find((it) => equalsValue(it.value, v) || it.raw === v);
+      if (hit) return String(hit.value);
+      return v != null && typeof v !== 'object' ? String(v) : '';
+    },
+    // Label manusiawi (dipakai trigger/chip/heading, bukan input).
+    labelFor(v) {
+      const hit = normalizedItems.find((it) => equalsValue(it.value, v) || it.raw === v);
+      return hit ? hit.label : undefined;
+    },
+    // Status terpilih untuk satu value — dipakai Combobox.Item agar check
+    // indicator tidak bergantung pada aria-selected internal bits-ui (yang
+    // tetap false karena item memakai key bridge, bukan value publik).
+    isSelected(v) {
+      const cur = currentValue;
+      if (multiple) {
+        const arr = Array.isArray(cur) ? cur : cur != null ? [cur] : [];
+        return arr.some((item) => equalsValue(item, v) || item === v);
+      }
+      return equalsValue(cur, v) || cur === v;
+    },
     filterItems,
     matches,
     labelOf,
-    setOpen(v) { isOpen = v; },
+    // Element anchor untuk popup — bits-ui 2.20.3 Combobox.Trigger TIDAK
+    // mendaftarkan triggerNode ke floating root (attachRef tanpa callback),
+    // sehingga demo yang hanya memakai TriggerValue/Trigger menghasilkan
+    // anchorNode null → popup tidak pernah diposisikan (stuck -200%).
+    // Layer port mendaftarkan element trigger sendiri dan Content memakainya
+    // sebagai customAnchor.
+    anchorEl: null,
+    registerAnchor(el) {
+      if (el) comboboxCtx.anchorEl = el;
+    },
+    setOpen(v) {
+      isOpen = v;
+      // Reset query saat menutup — parity live: buka ulang selalu input kosong
+      // + daftar penuh, sisa query sesi sebelumnya tidak membekas.
+      if (!v) {
+        bitsInputValue = '';
+        const el = document.querySelector('[data-kumo-part="popup"] [data-kumo-part="input"]');
+        if (el && el.value) el.value = '';
+      }
+    },
     clearValue() {
       if (disabled) return;
       handleValueChange(multiple ? [] : '');
@@ -146,16 +219,20 @@
   });
   setContext('kumo-combobox', comboboxCtx);
 
-  // ---- items normalization: string[] | object[] | Collection ----
+  // ---- items normalization: string[] | object[] | Collection (createItems) ----
   function normalizeItems(rawItems) {
     if (!rawItems) return [];
-    if (rawItems && Array.isArray(rawItems.rawItems)) {
+    // Collection dari createItems(): { rawItems, getValue, getLabel }
+    if (rawItems && !Array.isArray(rawItems) && Array.isArray(rawItems.rawItems)) {
+      const getValue = rawItems.getValue ?? rawItems.getItemValue;
+      const getLabel = rawItems.getLabel ?? rawItems.getItemLabel;
       return rawItems.rawItems.map((item) => ({
         raw: item,
-        value: rawItems.getValue(item),
-        label: rawItems.getLabel(item),
+        value: getValue ? getValue(item) : (item?.value ?? item),
+        label: getLabel ? getLabel(item) : (item?.label ?? String(item?.value ?? item)),
       }));
     }
+    if (!Array.isArray(rawItems)) return [];
     return rawItems.map((item) => {
       if (typeof item === 'object' && item !== null && !Array.isArray(item)) {
         return { raw: item, value: item.value, label: item.label };
@@ -185,7 +262,10 @@
       }
       return key;
     }
-    const fromItems = normalizedItems.find((it) => equalsValue(it.value, v));
+    // Object: cocokkan lewat `raw` juga, karena items {value,label} menormalkan
+    // value ke primitive sehingga perbandingan langsung object gagal dan baris
+    // jatuh ke key sementara 'o:N' (menyebabkan check indicator tidak muncul).
+    const fromItems = normalizedItems.find((it) => it.raw === v || equalsValue(it.value, v));
     const key = fromItems ? 'i:' + normalizedItems.indexOf(fromItems) : 'o:' + ++objectCounter;
     if (!childEntries[key]) {
       untrack(() => {
@@ -206,14 +286,21 @@
   function keyForValue(v) {
     if (v === null || v === undefined || v === '') return undefined;
     if (typeof v !== 'object') return keyForPrimitive(v);
-    const fromItems = normalizedItems.find((it) => equalsValue(it.value, v));
+    const fromItems = normalizedItems.find((it) => it.raw === v || equalsValue(it.value, v));
     if (fromItems) return 'i:' + normalizedItems.indexOf(fromItems);
     const found = Object.entries(childEntries).find(([, e]) => equalsValue(e.value, v));
     return found?.[0];
   }
 
   function valueForKey(k) {
-    return childEntries[k]?.value ?? normalizedItems[Number(k.slice(2))]?.value ?? undefined;
+    if (!k) return undefined;
+    // 'i:<index>' menunjuk item dari daftar `items`; kembalikan objek aslinya
+    // (raw), bukan primitive value, agar public value tetap object seperti
+    // yang diberikan consumer.
+    if (typeof k === 'string' && k.startsWith('i:')) {
+      return normalizedItems[Number(k.slice(2))]?.raw;
+    }
+    return childEntries[k]?.value ?? undefined;
   }
 
   setContext('kumo-combobox-values', { registerValue });
@@ -248,7 +335,15 @@
     let resolved;
     if (multiple) {
       const keys = Array.isArray(next) ? next : next != null ? [next] : [];
-      resolved = keys.map(valueForKey).filter((v) => v !== undefined);
+      // Elemen bisa berupa object/raw (dari removeChipValue) — jembatani ke
+      // key dulu, lalu balik ke nilai asli. Jangan menganggap semua elemen key.
+      resolved = keys
+        .map((k) => {
+          if (typeof k === 'object' && k !== null) return keyForValue(k) ?? k;
+          return k;
+        })
+        .map(valueForKey)
+        .filter((v) => v !== undefined);
     } else {
       resolved = next == null || next === '' ? null : (valueForKey(next) ?? next);
     }
@@ -260,8 +355,15 @@
     if (JSON.stringify(want) !== JSON.stringify(primitiveValue)) primitiveValue = want;
   }
 
-  function handleOpenChange(open) {
+  async function handleOpenChange(open) {
     isOpen = open;
+    // Reset query saat menutup — parity live: buka ulang selalu daftar penuh.
+    if (!open) {
+      bitsInputValue = '';
+      await tick();
+      const el = document.querySelector('[data-kumo-part="popup"] [data-kumo-part="input"]');
+      if (el && el.value) el.value = '';
+    }
   }
 
   // ---- Field wrapper decision ----
