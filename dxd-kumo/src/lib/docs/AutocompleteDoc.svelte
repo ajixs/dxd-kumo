@@ -71,10 +71,10 @@
 
 <h2>API Ringkasan</h2>
 <ul>
-  <li><code>items</code> — array string atau array { value, label }</li>
+  <li><code>items</code> — array string atau array &#123; value, label &#125;</li>
   <li><code>value / bind:value</code> — teks bebas, round-trip</li>
   <li><code>size</code> — xs, sm, base (default), lg</li>
-  <li><code>error</code> — { message, match } untuk ring merah</li>
+  <li><code>error</code> — &#123; message, match &#125; untuk ring merah</li>
   <li><code>label, description, required</code> — Field wrapper</li>
   <li><code>disabled</code> — blok interaksi</li>
   <li><code>onValueChange</code> — callback saat value berubah</li>

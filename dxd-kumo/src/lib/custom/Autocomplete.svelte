@@ -1,11 +1,8 @@
 <script>
   // Autocomplete — free-form text input dengan filtered suggestion list.
-  // Parity upstream kumo-ui.com/components/autocomplete:
-  //   - Input value TIDAK dibatasi ke items (beda dengan Combobox).
-  //   - Compound: Root, InputGroup, Content, List, Item.
-  //   - Field wrapper saat label ada.
+  // Popup HANYA terbuka saat input difokus/ketik.
+  // Parity upstream kumo-ui.com/components/autocomplete.
   import { setContext } from 'svelte';
-  import { tick } from 'svelte';
   import Field from './Field.svelte';
   import AutocompleteInputGroup from './AutocompleteInputGroup.svelte';
   import AutocompleteContent from './AutocompleteContent.svelte';
@@ -14,10 +11,10 @@
 
   let {
     items = [],
-    value = $bindable(undefined),
-    defaultValue = undefined,
+    value = $bindable(''),
+    defaultValue = '',
     onValueChange,
-    open = $bindable(true),
+    open = $bindable(false),
     onOpenChange,
     className = '',
     label,
@@ -25,60 +22,72 @@
     description,
     error,
     required,
+    disabled,
     size = 'base',
+    placeholder = 'Search...',
     children,
   } = $props();
 
-  // Internal state (uncontrolled default; bridge controlled lewat $effect)
-  let inputValue = $state(defaultValue ?? value ?? '');
-  let isOpen = $state(true);
-  let activeIndex = $state(-1);
+  // Internal state — popup tertutup default (parity live)
+  let inputValue = $state(defaultValue);
+  let isOpen = $state(false);
+  let inputEl = $state(null); // expose to Content via context
 
-  // Controlled sync
-  $effect.pre(() => {
-    if (value !== undefined && value !== inputValue) inputValue = value;
-  });
-  $effect.pre(() => {
-    if (open !== undefined && open !== isOpen) isOpen = open;
+  // Sync value → inputValue when external value changes (controlled mode)
+  $effect(() => {
+    inputValue = value;
   });
 
-  const filteredItems = $derived(
-    items.filter((item) =>
-      String(itemLabel(item)).toLowerCase().includes(String(inputValue).toLowerCase()),
-    ),
-  );
-  const isEmpty = $derived(filteredItems.length === 0);
-
-  // Item bisa string ATAU object { value, label } — tampilkan label.
+  // Item label extraction: string or { value, label }
   function itemLabel(item) {
     return typeof item === 'object' && item !== null
       ? item.label ?? String(item.value)
-      : item;
+      : String(item);
   }
 
-  function handleValueChange(newValue) {
-    inputValue = newValue;
-    onValueChange?.(newValue);
-  }
-
-  function handleOpenChange(newOpen) {
-    isOpen = newOpen;
-    onOpenChange?.(newOpen);
-  }
-
-  // Publish context untuk parts
-  setContext('kumo-autocomplete', {
-    hasError: Boolean(error),
-    inputValue: { get current() { return inputValue; } },
-    isOpen: { get current() { return isOpen; } },
-    handleValueChange,
-    handleOpenChange,
-  });
+  // Filter items by label (case-insensitive)
+  const filteredItems = $derived(
+    items.filter((item) =>
+      itemLabel(item).toLowerCase().includes(inputValue.toLowerCase()),
+    ),
+  );
 
   function selectItem(item) {
-    handleValueChange(item);
-    handleOpenChange(false);
+    const label = itemLabel(item);
+    inputValue = label;
+    value = label;
+    isOpen = false;
+    onValueChange?.(label);
+    onOpenChange?.(false);
   }
+
+  function handleInputChange(v) {
+    inputValue = v;
+    value = v;
+    isOpen = true;
+    onValueChange?.(v);
+    onOpenChange?.(true);
+  }
+
+  function handleFocus() {
+    isOpen = true;
+    onOpenChange?.(true);
+  }
+
+  function handleKeyDown(e) {
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      isOpen = true;
+      onOpenChange?.(true);
+    }
+  }
+
+  setContext('kumo-autocomplete', {
+    get hasError() { return Boolean(error); },
+    get inputValue() { return inputValue; },
+    get isOpen() { return isOpen; },
+    get inputEl() { return inputEl; },
+  });
 </script>
 
 {#if label}
@@ -93,14 +102,23 @@
   </div>
 {/if}
 
-<AutocompleteInputGroup {size} placeholder="Search..." />
+<AutocompleteInputGroup
+  {size}
+  {disabled}
+  {placeholder}
+  bind:inputEl
+  onInputChange={handleInputChange}
+  onFocus={handleFocus}
+  onKeyDown={handleKeyDown}
+/>
+
 {#if isOpen}
   <AutocompleteContent>
     <AutocompleteList>
-      {#each filteredItems as item (item)}
-        <AutocompleteItem value={itemLabel(item)} onclick={() => selectItem(itemLabel(item))} />
+      {#each filteredItems as item, idx (idx)}
+        <AutocompleteItem value={itemLabel(item)} onSelect={() => selectItem(item)} />
       {/each}
-      {#if isEmpty}
+      {#if filteredItems.length === 0}
         <div class="py-2 text-kumo-inactive">No results</div>
       {/if}
     </AutocompleteList>

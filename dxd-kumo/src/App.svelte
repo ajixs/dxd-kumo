@@ -36,6 +36,7 @@ import PopoverDoc from './lib/docs/PopoverDoc.svelte';
 import TabsDoc from './lib/docs/TabsDoc.svelte';
 import TableOfContentsDoc from './lib/docs/TableOfContentsDoc.svelte';
 import RadioDoc from './lib/docs/RadioDoc.svelte';
+import AutocompleteDoc from './lib/docs/AutocompleteDoc.svelte';
 
 
   import { BUILD_VERSION } from './lib/build-version.js';

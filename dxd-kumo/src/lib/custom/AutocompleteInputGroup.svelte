@@ -1,25 +1,34 @@
 <script>
   // AutocompleteInputGroup — input teks dengan styling Input Kumo.
-  // Parity upstream: inputVariants + w-full, error dari context.
   import { getContext } from 'svelte';
   import { inputVariants } from './input-variants.js';
   import { cn } from '../../utils/cn.js';
 
-  // Context opsional: part bisa dirender tanpa Root (fixture test).
   const ctx = getContext('kumo-autocomplete') ?? {};
 
-  let { size = 'base', placeholder, className = '', ...rest } = $props();
+  let {
+    size = 'base',
+    disabled = false,
+    placeholder = 'Search...',
+    className = '',
+    onInputChange,
+    onFocus,
+    onKeyDown,
+  } = $props();
 
   function handleInput(event) {
-    ctx.handleValueChange?.(event.currentTarget.value);
-    ctx.handleOpenChange?.(true);
+    onInputChange?.(event.currentTarget.value);
+  }
+
+  function handleFocus(event) {
+    onFocus?.(event);
   }
 
   function handleKeyDown(event) {
     if (event.key === 'ArrowDown') {
       event.preventDefault();
-      ctx.handleOpenChange?.(true);
     }
+    onKeyDown?.(event);
   }
 </script>
 
@@ -28,9 +37,12 @@
   role="combobox"
   aria-expanded={ctx.isOpen ? 'true' : 'false'}
   aria-autocomplete="list"
-  value={ctx.inputValue?.current ?? ''}
+  aria-disabled={disabled ? 'true' : 'false'}
+  value={ctx.inputValue ?? ''}
   oninput={handleInput}
+  onfocus={handleFocus}
   onkeydown={handleKeyDown}
+  {disabled}
   {placeholder}
   class={cn(
     inputVariants({
@@ -43,5 +55,4 @@
   )}
   data-kumo-component="Autocomplete"
   data-kumo-part="input"
-  {...rest}
 />
