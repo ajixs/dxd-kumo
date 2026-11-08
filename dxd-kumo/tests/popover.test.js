@@ -2,10 +2,11 @@ import { cleanup, fireEvent, render } from '@testing-library/svelte';
 import { afterEach, describe, expect, it } from 'vitest';
 import PopoverCompoundFixture from './fixtures/PopoverCompoundFixture.svelte';
 import PopoverGranularFixture from './fixtures/PopoverGranularFixture.svelte';
+import PopoverPartsFixture from './fixtures/PopoverPartsFixture.svelte';
 import PopoverDoc from '../src/lib/docs/PopoverDoc.svelte';
 import { COMPONENT_REGISTRY } from '../src/lib/docs/component-registry.js';
 import { AVAILABLE_SLUGS } from '../src/lib/docs/nav-data.js';
-import { popoverVariants, KUMO_POPOVER_VARIANTS, KUMO_POPOVER_DEFAULT_VARIANTS } from '../src/lib/custom/popover-variants.js';
+import { popoverVariants, popoverContentVariants, KUMO_POPOVER_VARIANTS, KUMO_POPOVER_DEFAULT_VARIANTS } from '../src/lib/custom/popover-variants.js';
 import barrelPopover, { popoverVariants as barrelVariants } from '../src/lib/custom/popover-compound.js';
 import { Popover as granularPopover, popoverVariants as granularVariants } from '../src/lib/components/popover.js';
 
@@ -17,6 +18,9 @@ const popoverParts = [
   'Trigger',
   'Portal',
   'Backdrop',
+  'Positioner',
+  'Popup',
+  'Viewport',
   'Content',
   'Title',
   'Description',
@@ -196,6 +200,57 @@ describe('popover rendering', () => {
     await fireEvent.click(trigger);
     await settle();
     expect(container.querySelector('[data-testid="popover-open"]').textContent).toBe('true');
+  });
+
+  it('Trigger tanpa class tidak menambah class default (button polos 1:1 upstream)', () => {
+    const { container } = render(PopoverCompoundFixture);
+    const trigger = container.querySelector('[data-testid="popover-trigger"]');
+    expect(trigger).not.toBeNull();
+    expect(trigger).not.toHaveClass('inline-flex');
+    expect(trigger).not.toHaveClass('items-center');
+    // hanya class dari consumer
+    expect(trigger.getAttribute('class').trim()).toBe('caller-trigger');
+  });
+
+  it('Popover.Positioner / Popup / Viewport ter-render tanpa error saat komposisi', async () => {
+    const { container } = render(PopoverPartsFixture);
+    await settle();
+    const trigger = container.querySelector('[data-testid="parts-trigger"]');
+    expect(trigger).toBeInTheDocument();
+
+    await fireEvent.click(trigger);
+    await settle();
+
+    const positioner = document.querySelector('[data-testid="parts-positioner"]');
+    expect(positioner).toBeInTheDocument();
+    expect(positioner).toHaveAttribute('data-state', 'open');
+    expect(positioner).toHaveAttribute('data-side', 'bottom');
+
+    const popup = document.querySelector('[data-testid="parts-popup"]');
+    expect(popup).toBeInTheDocument();
+    expect(popup).toHaveClass('bg-kumo-base');
+    expect(popup).toHaveAttribute('data-kumo-part', 'popup');
+
+    const viewport = document.querySelector('[data-testid="parts-viewport"]');
+    expect(viewport).toBeInTheDocument();
+    expect(viewport).toHaveClass('overflow-y-auto');
+    expect(viewport.parentElement).toBe(popup);
+
+    // arrow + close tetap bekerja di dalam komposisi
+    expect(popup.querySelector('[data-kumo-part="arrow"]')).not.toBeNull();
+    await fireEvent.click(document.querySelector('[data-testid="parts-close"]'));
+    await settle();
+    expect(trigger).toHaveAttribute('aria-expanded', 'false');
+  });
+
+  it('Popover.Content memakai animasi opacity-only (transition-opacity)', () => {
+    const c = popoverContentVariants();
+    expect(c).toContain('transition-opacity duration-150');
+    expect(c).toContain('data-starting-style:opacity-0');
+    expect(c).toContain('data-ending-style:opacity-0');
+    expect(c).not.toContain('scale-90');
+    // basis popup tetap 1:1
+    expect(c).toContain('relative flex flex-col rounded-lg bg-kumo-base px-4 py-3 text-sm text-kumo-default');
   });
 
   it('renders the popover page from the docs', async () => {

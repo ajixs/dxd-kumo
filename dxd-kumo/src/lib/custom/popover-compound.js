@@ -27,6 +27,9 @@ import PopoverClose from './PopoverClose.svelte';
 import PopoverArrow from './PopoverArrow.svelte';
 import PopoverPortal from './PopoverPortal.svelte';
 import PopoverBackdrop from './PopoverBackdrop.svelte';
+import PopoverPositioner from './PopoverPositioner.svelte';
+import PopoverPopup from './PopoverPopup.svelte';
+import PopoverViewport from './PopoverViewport.svelte';
 
 export { popoverVariants, KUMO_POPOVER_VARIANTS, KUMO_POPOVER_DEFAULT_VARIANTS } from './popover-variants.js';
 
@@ -35,6 +38,9 @@ const Popover = Object.assign(PopoverRoot, {
   Trigger: PopoverTrigger,
   Portal: PopoverPortal,
   Backdrop: PopoverBackdrop,
+  Positioner: PopoverPositioner,
+  Popup: PopoverPopup,
+  Viewport: PopoverViewport,
   Content: PopoverContent,
   Title: PopoverTitle,
   Description: PopoverDescription,
@@ -48,6 +54,9 @@ export {
   PopoverTrigger as Trigger,
   PopoverPortal as Portal,
   PopoverBackdrop as Backdrop,
+  PopoverPositioner as Positioner,
+  PopoverPopup as Popup,
+  PopoverViewport as Viewport,
   PopoverContent as Content,
   PopoverTitle as Title,
   PopoverDescription as Description,
