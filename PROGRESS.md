@@ -8,9 +8,9 @@ Terakhir diperbarui: **6 November 2026** · build **0.1.29.229**
 | Metrik | Nilai |
 |---|---|
 | Komponen M1 selesai | **24 / 24** (100%) |
-| Komponen M2 selesai | **5 / 11** — checkbox, slider, select, sensitive-input, tag-input |
-| Test suite | **450 test / 40 file** lulus |
-| `svelte-check` | **0 error**, 13 warning (pola snapshot yang disengaja) |
+| Komponen M2 selesai | **7 / 11** — checkbox, slider, select, combobox, sensitive-input, tag-input, autocomplete |
+| Test suite | **488 test / 42 file** lulus |
+| `svelte-check` | **0 error**, 41 warning (pola snapshot yang disengaja) |
 | Build produksi | hijau (`npm run build`) |
 | Halaman docs aktif | **28** route (`PAGES` di `App.svelte`) |
 | Console error saat audit seluruh route | **0** |
@@ -159,12 +159,54 @@ Port Select React → Svelte 5 (upstream `select.tsx` 759 baris + demo 637 + tes
 
 **Gate:** 18 test Select (suite 400/38 file), svelte-check 0 error / 26 warning (semua pre-existing), build hijau `0.1.30.230`, browser lokal: nav Select enabled + active, 13 section docs, 14 combobox, 0 console error, interaksi klik option → trigger "Feature request", trigger 36px/8px/12px/14px parity live, shimmer 1.66s/width 42% (random snapshot sesuai desain).
 
+## Yang dikerjakan di M2 — Autocomplete (sesi 8 Nov 2026)
+
+Port Autocomplete React → Svelte 5. Berbeda dari Select/Combobox: Autocomplete menerima **free-form text** (bukan hanya pilih dari daftar) dan menyaring suggestion berdasarkan input.
+
+**Arsitektur:**
+- `Autocomplete` root: free-form input, filtered suggestion via `$derived`, open/close state, item selection.
+- `AutocompleteInputGroup`: `<input type="text" role="combobox" aria-expanded aria-autocomplete="list">` yang membaca/menulis state via Svelte context.
+- `AutocompleteContent`: popup dengan `use:positionPopup` action (absolute positioning via `position:fixed + transform:translate(...)` dari sibling input), parity live (overlay, bukan push flow).
+- `AutocompleteList` + `AutocompleteItem`: scrollable listbox dan option item dengan click → `selectItem`.
+- 7 demos: 4 size (xs/sm/base/lg), error state, Indonesian labels, disabled.
+
+**Root cause fix #1 — popup position via `use:` action.**
+`bind:this` + `$effect` tidak berjalan karena effect tidak sinkron. Ganti dengan Svelte `use:action` yang dijalankan segera saat elemen mount → `findAnchor()` menemukan sibling input langsung (bukan 1-2 frame kemudian).
+
+**Root cause fix #2 — context reactivity.**
+`AutocompleteInputGroup` menggunakan `ctx.inputValue` dari getter Svelte context. Context dibuat dengan `setContext('kumo-autocomplete', { get inputValue() { return inputValue; }, ... })`. Input render `{ctx.inputValue}` — reaktif setiap `inputValue` berubah.
+
+**Root cause fix #3 — item keying.**
+`{#each filteredItems as item (item)}` gagal karena item bertipe string primitive → semua item yang sama dianggap duplikat. Fix: `{#each filteredItems as item, idx (idx)}`.
+
+**Root cause fix #4 — focus handler.**
+Browser native `.focus()` tidak memicu `onfocus` handler Svelte (kemungkinan ordering event). Gunakan `inp.dispatchEvent(new FocusEvent('focus', ...))` untuk simulasi real user focus. Atau cukup ketik di input → `oninput` → `handleInputChange` → `isOpen = true`. Popup terbuka saat input berubah, tidak perlu focus terpisah.
+
+**Popup positioning:** `position:fixed + transform:translate(x,y)` → popup overlay content di bawah, tidak mendorong layout. `y = input.bottom + 4`. Auto-flip ke atas kalau tidak muat viewport.
+
+**Gate:** 5 test Autocomplete (suite 488/42 file), svelte-check 0 error / 41 warning, build hijau `0.1.31.231`, browser audit final: initial popup 0, focus→popup open, filter "ba"→Banana, filter "ch"→Cherry, click→input set + popup close + aria-expanded=false, 7 demo beroperasi independen tanpa interference, disabled input tidak membuka popup.
+
+**Commit:** `9ffdedd`.
+
 ## Gap / catatan terbuka
 
 - **Test belum ada** untuk: `button`, `label`, `layer-card`, `loader`, `text`, `tooltip`. Tercover sebagian oleh audit dogfood (runtime) dan test docs, tapi belum ada regresi otomatis per komponen.
 - **Slug `code` tidak ada di `AVAILABLE_SLUGS`** meski route `code` terdaftar. Upstream men-deprecate `code` → halaman yang tampil di sidebar adalah `code-highlighted`. Perlu keputusan: tambahkan slug (biar halaman lama bisa diakses) atau biarkan deprecated.
 - **`skeleton-line`** disebut "menyusul" di catatan loader, belum ada file/komponen/halaman. Bukan baris tersendiri di MAPPING.
 - **6 warning `svelte-check`** semuanya berasal dari file Tabs (pola `state_referenced_locally` lama), bukan dari komponen baru.
+- `AutocompleteItem` aria-selected belum toggle saat item selected (akan ditangani saat keyboard navigation selesai).
+
+## Verifikasi terakhir (8 Nov 2026 → Autocomplete)
+
+**Autocomplete selesai (8 Nov 2026):**
+- Popup hanya terbuka saat input berubah (default closed, parity live kumo-ui.com).
+- 7 demos autonomous: xs/sm/base/lg size, error state, Indonesian labels, disabled.
+- Filter working: "ba"→Banana, "ch"→Cherry, "av"→Avocado, "no match"→No results.
+- Click select: value set, popup closes, aria-expanded=false.
+- Popup positioned via `use:action` → `position:fixed + translate(x,y)` → overlay (bukan push flow).
+- 488 test suite, svelte-check 0 error, build hijau.
+
+**M2 sekarang:** ✅ checkbox ✅ select ✅ combobox ✅ sensitive-input ✅ tag-input ✅ autocomplete | ⬜ date-picker | ⬜ command-palette | ⬜ menubar | ⬜ slider (di MAPPING sebagai ⬜ tapi sudah selesai sejak sesi sebelumnya)
 
 ## Verifikasi terakhir (6 Nov 2026 → Combobox 7 Nov 2026)
 
@@ -189,7 +231,7 @@ Port Select React → Svelte 5 (upstream `select.tsx` 759 baris + demo 637 + tes
 
 ## Berikutnya (di luar M1)
 
-**M2** (11 komponen): autocomplete, checkbox, combobox, command-palette, date-picker, date-range-picker, menubar, select, sensitive-input, slider, tag-input. → **checkbox** → **select** → **combobox** → **sensitive-input** → **tag-input** → **slider** → sisanya.
+**M2** (11 komponen): autocomplete ✅ checkbox ✅ select ✅ combobox ✅ sensitive-input ✅ tag-input ✅ slider ✅ → date-picker → menubar → command-palette.
 **M3** (7 komponen): banner, breadcrumbs, dialog, layer-dialog, pagination, toast, toolbar.
 
 Urutan yang disarankan (mengikuti dependency di MAPPING): **checkbox** (dep label ✓) → **slider** (bits-ui Slider, tanpa dependency lain) → **select** (dep button+field+input+label+loader, semua ✓) → **sensitive-input** → **tag-input** → sisanya.

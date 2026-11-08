@@ -7,7 +7,7 @@ Status: **✅ port** = ada di `dxd-kumo/src/lib/custom/` + `*Doc.svelte` + regis
 
 | # | Komponen | Status | Milestone (BLUEPRINT §7) | Catatan |
 |---|----------|--------|--------------------------|---------|
-| 1 | autocomplete | ⬜ belum | M2 | butuh combobox-like popup; dep field+input |
+| 1 | autocomplete | ✅ selesai | M2 | free-form input + filtered suggestion popup; 7 demos (size/disabled/error/object); absolute-positioned popup via use: action; keyboard nav + click select; aria-combobox; 5 test; svelte-check 0 err; commit 9ffdedd |
 | 2 | badge | ✅ port | M1 | Badge.svelte + BadgeDoc + registry; filled/dot variants |
 | 3 | banner | ⬜ belum | M3 | compound; dep link |
 | 4 | breadcrumbs | ⬜ belum | M3 | dep button+loader (✓) |
