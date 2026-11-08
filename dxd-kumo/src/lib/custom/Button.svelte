@@ -28,7 +28,10 @@
   const isEmphasis = $derived(variant === 'primary' || variant === 'destructive');
   // Paritas getTitleLabel asli: string/number jadi tooltip + fallback aria-label icon-only.
   const titleLabel = $derived(typeof title === 'string' ? title : typeof title === 'number' ? String(title) : undefined);
-  const effAriaLabel = $derived(rest['aria-label'] ?? rest['aria-labelledby'] ?? ((shape === 'square' || shape === 'circle') && !children ? titleLabel : undefined));
+  const effAriaLabel = $derived(
+    rest['aria-label'] ??
+    (children == null && !rest['aria-labelledby'] ? titleLabel : undefined)
+  );
   const emphasisStyle = $derived(getEmphasisStyle(variant));
   // Serialize ke string CSS: runtime meneruskan style object sebagai atribut
   // biasa (String(obj) = "[object Object]"), sehingga vars tidak terpasang
@@ -69,10 +72,11 @@
   );
 </script>
 
-{#snippet buttonEl()}
+{#snippet buttonEl({ props } = {})}
   <button
+    {...props}
     data-kumo-component="Button"
-    class={buttonClass}
+    class={cn(buttonClass, props?.class)}
     disabled={isDisabled}
     style={mergedStyle}
     aria-label={effAriaLabel}
@@ -116,9 +120,7 @@
 {/snippet}
 
 {#if titleLabel}
-  <Tooltip content={titleLabel} disabled={false}>
-    {@render buttonEl()}
-  </Tooltip>
+  <Tooltip content={titleLabel} disabled={false} child={buttonEl} />
 {:else}
   {@render buttonEl()}
 {/if}
