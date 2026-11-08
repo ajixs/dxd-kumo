@@ -262,3 +262,11 @@ export {
   isSameDay,
   isBetweenDays,
 } from './date-utils.js';
+
+// --- CommandPalette ---
+export {
+  CommandPalette,
+  CommandPaletteHighlightedText,
+  KUMO_COMMAND_PALETTE_VARIANTS,
+  KUMO_COMMAND_PALETTE_DEFAULT_VARIANTS,
+} from './command-palette-compound.js';

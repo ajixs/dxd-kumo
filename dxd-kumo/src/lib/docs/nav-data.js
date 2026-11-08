@@ -110,6 +110,7 @@ export const AVAILABLE_SLUGS = [
   'tag-input',
   'combobox',
   'date-picker',
+  'command-palette',
 ];
 
 export const AVAILABLE_PAGES = new Set(AVAILABLE_SLUGS);

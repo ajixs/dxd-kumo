@@ -1,0 +1,459 @@
+<script>
+  // CommandPaletteDoc — section-by-section parity dengan
+  // packages/kumo-docs-astro/src/pages/components/command-palette.mdx
+  // + semua demo dari components/demos/CommandPaletteDemo.tsx.
+  import CommandPalette from '../custom/command-palette-compound.js';
+  import Button from '../custom/Button.svelte';
+  import Icon from '../custom/Icon.svelte';
+  import ComponentExample from './ComponentExample.svelte';
+  import PropsTable from './PropsTable.svelte';
+  import Snippet from './Snippet.svelte';
+
+  // Demo state — tiap demo punya state sendiri (rule playbook).
+  let basicOpen = $state(false);
+  let basicSearch = $state('');
+  let basicSelected = $state(null);
+
+  let simpleOpen = $state(false);
+  let simpleSearch = $state('');
+
+  let loadingOpen = $state(false);
+  let loading = $state(false);
+  let loadingSearch = $state('');
+
+  let noAcOpen = $state(false);
+  let noAcSearch = $state('');
+
+  let resultOpen = $state(false);
+  let resultSearch = $state('');
+
+  const sampleGroups = [
+    {
+      id: 'commands',
+      label: 'Commands',
+      items: [
+        { id: 'new-project', title: 'Create New Project', icon: 'folder' },
+        { id: 'settings', title: 'Open Settings', icon: 'gear' },
+        { id: 'search', title: 'Search Files', icon: 'magnifying-glass' },
+      ],
+    },
+    {
+      id: 'pages',
+      label: 'Pages',
+      items: [
+        { id: 'home', title: 'Home', icon: 'house' },
+        { id: 'dashboard', title: 'Dashboard', icon: 'chart-line' },
+        { id: 'users', title: 'Users', icon: 'users' },
+      ],
+    },
+  ];
+
+  const simpleItems = [
+    { id: '1', title: 'Copy' },
+    { id: '2', title: 'Paste' },
+    { id: '3', title: 'Cut' },
+    { id: '4', title: 'Delete' },
+    { id: '5', title: 'Select All' },
+  ];
+
+  const searchResults = [
+    { id: '1', title: 'Button', breadcrumbs: ['Components'], icon: 'file' },
+    { id: '2', title: 'Dialog', breadcrumbs: ['Components'], icon: 'file' },
+    { id: '3', title: 'Page Header', breadcrumbs: ['Blocks'], icon: 'file' },
+  ];
+
+  const getSelectableItems = (groups) => groups.flatMap((group) => group.items);
+
+  function filterGroupsWithItems(groups, query) {
+    if (!query) return groups;
+    const lowerQuery = query.toLowerCase();
+    return groups
+      .map((group) => ({
+        ...group,
+        items: group.items.filter((item) => item.title.toLowerCase().includes(lowerQuery)),
+      }))
+      .filter((group) => group.items.length > 0);
+  }
+
+  const basicGroups = $derived(filterGroupsWithItems(sampleGroups, basicSearch));
+  const loadingGroups = $derived(filterGroupsWithItems(sampleGroups, loadingSearch));
+  const noAcGroups = $derived(filterGroupsWithItems(sampleGroups, noAcSearch));
+
+  const barrelCode = `import { CommandPalette } from '@dxd/kumo';`;
+  const granularCode = `import { CommandPalette } from '@dxd/kumo/components/command-palette';`;
+
+  const usageCode = `<CommandPalette.Root
+  open={open}
+  onOpenChange={setOpen}
+  items={items}
+  value={search}
+  onValueChange={setSearch}
+  itemToStringValue={(item) => item.title}
+  getSelectableItems={(items) => items}
+>
+  <CommandPalette.Input placeholder="Search..." />
+  <CommandPalette.List>
+    <CommandPalette.Results>
+      {#snippet render(item)}
+        <CommandPalette.Item value={item} onClick={() => setOpen(false)}>
+          {item.title}
+        </CommandPalette.Item>
+      {/snippet}
+    </CommandPalette.Results>
+    <CommandPalette.Empty>No results</CommandPalette.Empty>
+  </CommandPalette.List>
+</CommandPalette.Root>`;
+</script>
+
+<h1>Command Palette</h1>
+<p>
+  A composable command palette component for search and command dialogs. Built on the ported
+  Autocomplete primitive with accessible keyboard navigation and customizable styling.
+</p>
+
+<h2>Installation</h2>
+<p>Barrel:</p>
+<Snippet code={barrelCode} lang="js" />
+<p>Granular:</p>
+<Snippet code={granularCode} lang="js" />
+
+<h2>Usage</h2>
+<p>
+  CommandPalette is a compound component built on the Autocomplete primitive. It provides
+  accessible keyboard navigation and customizable styling for command palette interfaces.
+</p>
+<Snippet code={usageCode} lang="svelte" />
+
+<h2>Keyboard Navigation</h2>
+<p>Built-in keyboard navigation is provided automatically:</p>
+<ul>
+  <li>
+    <kbd class="rounded bg-kumo-control px-1.5 py-0.5">↑</kbd>
+    <kbd class="rounded bg-kumo-control px-1.5 py-0.5">↓</kbd> — Move highlight between items
+  </li>
+  <li>
+    <kbd class="rounded bg-kumo-control px-1.5 py-0.5">Enter</kbd> — Select highlighted item
+  </li>
+  <li>
+    <kbd class="rounded bg-kumo-control px-1.5 py-0.5">⌘/Ctrl</kbd> +
+    <kbd class="rounded bg-kumo-control px-1.5 py-0.5">Enter</kbd> — Select with
+    <code>newTab: true</code>
+  </li>
+  <li>
+    <kbd class="rounded bg-kumo-control px-1.5 py-0.5">Escape</kbd> — Close the dialog
+  </li>
+</ul>
+
+<h2>Examples</h2>
+
+<h3>With Grouped Items</h3>
+<p>Group related commands together with labels.</p>
+<ComponentExample code={`<!-- Grouped items with footer keyboard hints -->`}>
+  <div class="flex flex-col items-start gap-4">
+    <Button onclick={() => (basicOpen = true)}>Open Command Palette</Button>
+    {#if basicSelected}
+      <p class="text-sm text-kumo-subtle">
+        Last selected: <span class="text-kumo-default">{basicSelected}</span>
+      </p>
+    {/if}
+
+    <CommandPalette.Root
+      open={basicOpen}
+      onOpenChange={(open) => (basicOpen = open)}
+      items={basicGroups}
+      value={basicSearch}
+      onValueChange={(v) => (basicSearch = v)}
+      itemToStringValue={(group) => group.label}
+      onSelect={(item, { newTab }) => {
+        basicSelected = item.title;
+        basicOpen = false;
+        basicSearch = '';
+      }}
+      {getSelectableItems}
+    >
+      <CommandPalette.Input placeholder="Type a command or search..." />
+      <CommandPalette.List>
+        <CommandPalette.Results>
+          {#snippet render(group)}
+            <CommandPalette.Group items={group.items}>
+              <CommandPalette.GroupLabel>{group.label}</CommandPalette.GroupLabel>
+              <CommandPalette.Items>
+                {#snippet render(item)}
+                  <CommandPalette.Item
+                    value={item}
+                    onClick={() => {
+                      basicSelected = item.title;
+                      basicOpen = false;
+                      basicSearch = '';
+                    }}
+                  >
+                    <span class="flex items-center gap-3">
+                      {#if item.icon}
+                        <span class="text-kumo-subtle">
+                          <Icon name={item.icon} size={16} />
+                        </span>
+                      {/if}
+                      <span>{item.title}</span>
+                    </span>
+                  </CommandPalette.Item>
+                {/snippet}
+              </CommandPalette.Items>
+            </CommandPalette.Group>
+          {/snippet}
+        </CommandPalette.Results>
+        <CommandPalette.Empty>No commands found</CommandPalette.Empty>
+      </CommandPalette.List>
+      <CommandPalette.Footer>
+        <span class="flex items-center gap-2">
+          <kbd class="rounded border border-kumo-hairline bg-kumo-base px-1.5 py-0.5 text-[10px]">↑↓</kbd>
+          <span>Navigate</span>
+        </span>
+        <span class="flex items-center gap-2">
+          <kbd class="rounded border border-kumo-hairline bg-kumo-base px-1.5 py-0.5 text-[10px]">↵</kbd>
+          <span>Select</span>
+        </span>
+      </CommandPalette.Footer>
+    </CommandPalette.Root>
+  </div>
+</ComponentExample>
+
+<h3>Simple Flat List</h3>
+<p>For simpler use cases, use a flat array of items without grouping.</p>
+<ComponentExample code={`<!-- Flat list without grouping -->`}>
+  <div class="flex flex-col items-start gap-4">
+    <Button onclick={() => (simpleOpen = true)}>Open Simple Palette</Button>
+
+    <CommandPalette.Root
+      open={simpleOpen}
+      onOpenChange={(open) => (simpleOpen = open)}
+      items={simpleItems}
+      value={simpleSearch}
+      onValueChange={(v) => (simpleSearch = v)}
+      itemToStringValue={(item) => item.title}
+      onSelect={() => (simpleOpen = false)}
+      getSelectableItems={(items) => items}
+    >
+      <CommandPalette.Input placeholder="Search actions..." />
+      <CommandPalette.List>
+        <CommandPalette.Results>
+          {#snippet render(item)}
+            <CommandPalette.Item value={item} onClick={() => (simpleOpen = false)}>
+              {item.title}
+            </CommandPalette.Item>
+          {/snippet}
+        </CommandPalette.Results>
+        <CommandPalette.Empty>No actions found</CommandPalette.Empty>
+      </CommandPalette.List>
+    </CommandPalette.Root>
+  </div>
+</ComponentExample>
+
+<h3>Loading State</h3>
+<p>Show a loading spinner while fetching results.</p>
+<ComponentExample code={`<!-- Conditional CommandPalette.Loading -->`}>
+  <div class="flex flex-col items-start gap-4">
+    <Button
+      onclick={() => {
+        loadingOpen = true;
+        loading = true;
+        setTimeout(() => (loading = false), 1500);
+      }}
+    >
+      Open with Loading
+    </Button>
+
+    <CommandPalette.Root
+      open={loadingOpen}
+      onOpenChange={(open) => (loadingOpen = open)}
+      items={loading ? [] : loadingGroups}
+      value={loadingSearch}
+      onValueChange={(v) => (loadingSearch = v)}
+      itemToStringValue={(group) => group.label}
+      {getSelectableItems}
+    >
+      <CommandPalette.Input placeholder="Search..." />
+      <CommandPalette.List>
+        {#if loading}
+          <CommandPalette.Loading />
+        {:else}
+          <CommandPalette.Results>
+            {#snippet render(group)}
+              <CommandPalette.Group items={group.items}>
+                <CommandPalette.GroupLabel>{group.label}</CommandPalette.GroupLabel>
+                <CommandPalette.Items>
+                  {#snippet render(item)}
+                    <CommandPalette.Item value={item} onClick={() => (loadingOpen = false)}>
+                      <span class="flex items-center gap-3">
+                        {#if item.icon}
+                          <span class="text-kumo-subtle">
+                            <Icon name={item.icon} size={16} />
+                          </span>
+                        {/if}
+                        <span>{item.title}</span>
+                      </span>
+                    </CommandPalette.Item>
+                  {/snippet}
+                </CommandPalette.Items>
+              </CommandPalette.Group>
+            {/snippet}
+          </CommandPalette.Results>
+          <CommandPalette.Empty>No results found</CommandPalette.Empty>
+        {/if}
+      </CommandPalette.List>
+    </CommandPalette.Root>
+  </div>
+</ComponentExample>
+
+<h3>Disabling Browser Autocomplete</h3>
+<p>
+  Pass standard HTML input attributes like <code>autoComplete</code>, <code>autoCorrect</code>,
+  <code>spellCheck</code>, and <code>data-*</code> to suppress browser and password manager
+  autocomplete overlays.
+</p>
+<ComponentExample code={`<!-- Input with autoComplete="off" autoCorrect="off" autoCapitalize="none" spellCheck={false} data-1p-ignore="true" data-lpignore="true" -->`}>
+  <div class="flex flex-col items-start gap-4">
+    <Button onclick={() => (noAcOpen = true)}>Open Palette (No Autocomplete)</Button>
+
+    <CommandPalette.Root
+      open={noAcOpen}
+      onOpenChange={(open) => (noAcOpen = open)}
+      items={noAcGroups}
+      value={noAcSearch}
+      onValueChange={(v) => (noAcSearch = v)}
+      itemToStringValue={(group) => group.label}
+      onSelect={() => {
+        noAcOpen = false;
+        noAcSearch = '';
+      }}
+      {getSelectableItems}
+    >
+      <CommandPalette.Input
+        placeholder="Search commands..."
+        autoComplete="off"
+        autoCorrect="off"
+        autoCapitalize="none"
+        spellCheck={false}
+        data-1p-ignore="true"
+        data-lpignore="true"
+      />
+      <CommandPalette.List>
+        <CommandPalette.Results>
+          {#snippet render(group)}
+            <CommandPalette.Group items={group.items}>
+              <CommandPalette.GroupLabel>{group.label}</CommandPalette.GroupLabel>
+              <CommandPalette.Items>
+                {#snippet render(item)}
+                  <CommandPalette.Item
+                    value={item}
+                    onClick={() => {
+                      noAcOpen = false;
+                      noAcSearch = '';
+                    }}
+                  >
+                    <span class="flex items-center gap-3">
+                      {#if item.icon}
+                        <span class="text-kumo-subtle">
+                          <Icon name={item.icon} size={16} />
+                        </span>
+                      {/if}
+                      <span>{item.title}</span>
+                    </span>
+                  </CommandPalette.Item>
+                {/snippet}
+              </CommandPalette.Items>
+            </CommandPalette.Group>
+          {/snippet}
+        </CommandPalette.Results>
+        <CommandPalette.Empty>No commands found</CommandPalette.Empty>
+      </CommandPalette.List>
+    </CommandPalette.Root>
+  </div>
+</ComponentExample>
+
+<h3>ResultItem with Breadcrumbs</h3>
+<p>
+  Use <code>ResultItem</code> for rich items with breadcrumbs, icons, and optional text
+  highlighting.
+</p>
+<ComponentExample code={`<!-- ResultItem with breadcrumbs + ⌘↵ footer -->`}>
+  <div class="flex flex-col items-start gap-4">
+    <Button onclick={() => (resultOpen = true)}>Open with ResultItem</Button>
+
+    <CommandPalette.Root
+      open={resultOpen}
+      onOpenChange={(open) => (resultOpen = open)}
+      items={searchResults}
+      value={resultSearch}
+      onValueChange={(v) => (resultSearch = v)}
+      itemToStringValue={(item) => item.title}
+      getSelectableItems={(items) => items}
+    >
+      <CommandPalette.Input placeholder="Search documentation..." />
+      <CommandPalette.List>
+        <CommandPalette.Results>
+          {#snippet render(item)}
+            <CommandPalette.ResultItem
+              value={item}
+              title={item.title}
+              breadcrumbs={item.breadcrumbs}
+              onClick={() => (resultOpen = false)}
+            >
+              {#snippet icon()}
+                <Icon name={item.icon} size={16} />
+              {/snippet}
+            </CommandPalette.ResultItem>
+          {/snippet}
+        </CommandPalette.Results>
+        <CommandPalette.Empty>No pages found</CommandPalette.Empty>
+      </CommandPalette.List>
+      <CommandPalette.Footer>
+        <span class="flex items-center gap-2">
+          <kbd class="rounded border border-kumo-hairline bg-kumo-base px-1.5 py-0.5 text-[10px]">↑↓</kbd>
+          <span>Navigate</span>
+        </span>
+        <span class="flex items-center gap-2">
+          <kbd class="rounded border border-kumo-hairline bg-kumo-base px-1.5 py-0.5 text-[10px]">⌘↵</kbd>
+          <span>Open in new tab</span>
+        </span>
+      </CommandPalette.Footer>
+    </CommandPalette.Root>
+  </div>
+</ComponentExample>
+
+<h2>Component Parts</h2>
+<p>
+  <code>CommandPalette.Root</code> — The main wrapper that combines Dialog + Panel. Manages open
+  state and Autocomplete functionality.
+</p>
+<p>
+  <code>CommandPalette.Dialog</code> — Modal dialog wrapper. Use with Panel for swappable content
+  (e.g., drill-down navigation).
+</p>
+<p>
+  <code>CommandPalette.Panel</code> — Autocomplete panel without dialog. Use inside Dialog for
+  content that can swap without re-mounting.
+</p>
+<p>
+  <code>CommandPalette.Input</code> — Search input field with auto-focus and keyboard handling.
+</p>
+<p><code>CommandPalette.List</code> — Scrollable container for results.</p>
+<p><code>CommandPalette.Results</code> — Render snippet iterator for items/groups.</p>
+<p><code>CommandPalette.Group</code> — Category grouping container.</p>
+<p><code>CommandPalette.GroupLabel</code> — Section header text within a group.</p>
+<p><code>CommandPalette.Items</code> — Render snippet iterator for items within a group.</p>
+<p><code>CommandPalette.Item</code> — Basic selectable item.</p>
+<p>
+  <code>CommandPalette.ResultItem</code> — Rich item with breadcrumbs, icons, and text
+  highlighting.
+</p>
+<p>
+  <code>CommandPalette.HighlightedText</code> — Renders text with highlighted portions based on
+  match indices.
+</p>
+<p><code>CommandPalette.Empty</code> — Empty state when no results match.</p>
+<p><code>CommandPalette.Loading</code> — Loading spinner state.</p>
+<p><code>CommandPalette.Footer</code> — Footer for keyboard hints or other content.</p>
+
+<h2>API Reference</h2>
+<PropsTable component="CommandPalette" />
+<PropsTable component="CommandPalette.ResultItem" />
