@@ -20,8 +20,8 @@ Status: **✅ port** = ada di `dxd-kumo/src/lib/custom/` + `*Doc.svelte` + regis
 | 11 | code | ✅ port | M1c | Code + CodeBlock + CodeHighlighted (tokeniser lokal); commit f587db3 |
 | 12 | collapsible | ✅ port | M1c | Root/Trigger/Panel + DefaultTrigger/DefaultPanel |
 | 13 | combobox | ✅ selesai | M2 | compound di atas bits-ui Combobox; object-value bridge; contains filter (parity live); TriggerInput/TriggerValue/TriggerMultipleWithInput/Chip/Empty/List/Group/GroupLabel; granular components/combobox; positioning workaround wrapper floating + anchor marker DOM (parity single & multiple terverifikasi browser); 31 test; svelte-check 0 err |
-| 14 | command-palette | ⬜ belum | M2 | ~865 baris, kompleks |
-| 15 | date-picker | ⬜ belum | M2 | butuh pengganti react-day-picker |
+| 14 | command-palette | ✅ selesai | M2 | ~865 baris, kompleks |
+| 15 | date-picker | ✅ selesai | M2 | butuh pengganti react-day-picker |
 | 16 | date-range-picker | ⬜ belum | M2 | deprecated → alias DatePicker range |
 | 17 | dialog | ⬜ belum | M3 | dep layer-card; controlled via `open` |
 | 18 | dropdown | ✅ port | M1* | DropdownMenu compound berbasis Bits UI; 8 demos, docs, root+granular exports |
