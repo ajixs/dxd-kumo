@@ -169,10 +169,14 @@ Port Select React → Svelte 5 (upstream `select.tsx` 759 baris + demo 637 + tes
 ## Verifikasi terakhir (6 Nov 2026 → Combobox 7 Nov 2026)
 
 **Combobox selesai (7 Nov 2026):**
-- 20 test Combobox (suite ~470/41 file), svelte-check 0 error / 40 warning
-- Browser audit: popup opens on input click, filter "ppl" → Apple + Pineapple (2 items, parity live contains), option select via Enter key, empty state shows "No labels found." (0 options)
+- 31 test Combobox (suite 483/41 file), svelte-check 0 error / 37 warning
+- Browser audit final (7 Nov): single popup tepat di bawah trigger (anchorBottom 1184 → popTop 1194), 8 opsi; multiple popup flip ke atas anchor dengan 8 opsi penuh (popH 276), klik opsi nyata via CDP memilih (Selected ["Bingbot","Baiduspider"], 2 chip), remove chip X hanya menghapus chip terkait (fix handleValueChange object-raw bridge), popup tetap open; svelte-check 0 error
+- Root cause positioning: bits-ui 2.20.3 combobox-trigger tidak mendaftarkan triggerNode ke FloatingRoot → isPositioned false, wrapper translate(0,-200%)/stale. Solusi project-local: ComboboxContent menghitung posisi sendiri dari anchor marker DOM (prioritas: trigger-input → trigger-multiple → trigger), menulis style important ke wrapper floating, dipertahankan via MutationObserver + interval registry module-level
+- Fix anchor stale: `findAnchor()` marker DOM current-root menang atas `ctxRoot.anchorEl` tersimpan; tiap part trigger diberi `data-kumo-cb-root` id stabil
+- Fix available-height: popup flip ke atas memakai ruang `y - 8` (sebelumnya `vh - y - 8` salah sisi → popup terpotong 120px)
+- Fix remove chip: `handleValueChange` multiple menjembatani object/raw value ke key dulu (sebelumnya semua chip terhapus saat klik X satu chip)
 - Root cause filter sync: bits-ui inputValue binding not propagated to consumer → solved with layer-port oninput handler calling `ctx.setInputValue`
-- Filter architecture: ComboboxList iterates `ctx.filterItems(source)` (reactive $derived), parity upstream Combobox.List render-prop pattern
+- Filter architecture: ComboboxList iterates `ctx.filterItems(source)` (reactive $derived), parity upstream Combobox.List render-prop pattern; default filter contains, NFD diacritic-insensitive
 - object-value bridge: same registry pattern as Select — `s:<string>` / `o:<unique>` keys
 - compound namespace: TriggerInput, TriggerValue, TriggerMultipleWithInput, Content, Item, Empty, Chip, List, Group, GroupLabel
 
