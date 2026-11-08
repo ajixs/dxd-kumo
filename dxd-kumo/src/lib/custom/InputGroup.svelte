@@ -132,7 +132,7 @@
       "flex min-w-0 flex-1 items-center gap-0",
       "shadow-none ring-0",
       "border border-kumo-line",
-      "focus-within:border-kumo-focus/50",
+      "focus-within:border-kumo-focus/50 has-focus-visible:outline-hidden",
       "focus-within:z-2",
       "not-first:-ml-px",
       "rounded-none first:rounded-l-[inherit] last:rounded-r-[inherit]",

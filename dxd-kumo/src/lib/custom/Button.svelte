@@ -1,5 +1,6 @@
 <script>
   import { cn } from '../../utils/cn.js';
+  import { isComponent, unwrapLazyElement } from '../../utils/unwrap-lazy-element.js';
   import Loader from './Loader.svelte';
   import Tooltip from './Tooltip.svelte';
   import {
@@ -96,6 +97,9 @@
         {:else if typeof icon === 'string'}
           <!-- eslint-disable-next-line svelte/no-at-html-tags -->
           {@html icon}
+        {:else if isComponent(unwrapLazyElement(icon))}
+          {@const IconComponent = icon}
+          <IconComponent />
         {:else if icon}
           {@render icon?.()}
         {/if}
@@ -109,6 +113,9 @@
       {:else if typeof icon === 'string'}
         <!-- eslint-disable-next-line svelte/no-at-html-tags -->
         {@html icon}
+      {:else if isComponent(unwrapLazyElement(icon))}
+        {@const IconComponent = icon}
+        <IconComponent />
       {:else if icon}
         {@render icon?.()}
       {/if}

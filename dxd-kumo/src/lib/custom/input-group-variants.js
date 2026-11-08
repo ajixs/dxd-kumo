@@ -81,7 +81,7 @@ export const INPUT_GROUP_ZONE_CLASSES =
  * `hybrid` keeps a visible group border while child buttons paint their own.
  */
 export const INPUT_GROUP_MODE_CLASSES = {
-  container: "overflow-hidden focus-within:ring-[1.5px] focus-within:ring-kumo-focus/50",
+  container: "overflow-hidden focus-within:ring-[1.5px] focus-within:ring-kumo-focus/50 has-focus-visible:outline-hidden",
   individual: "isolate overflow-visible shadow-none ring-0",
   // In hybrid mode the container zone (see InputGroup.svelte) owns the
   // border; the root itself stays border-less like individual mode.

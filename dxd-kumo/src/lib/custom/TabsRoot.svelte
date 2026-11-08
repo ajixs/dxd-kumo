@@ -292,7 +292,7 @@
           tabindex={visible ? 0 : -1}
           onclick={() => scrollTabs(side)}
           class={cn(
-            'absolute inset-y-0 z-3 flex items-center border-0 bg-transparent p-0 transition-opacity duration-150 focus:outline-none focus-visible:[&>span]:ring-2 focus-visible:[&>span]:ring-kumo-brand',
+            'absolute inset-y-0 z-3 flex items-center border-0 bg-transparent p-0 transition-opacity duration-150 focus:outline-hidden focus-visible:[&>span]:ring-2 focus-visible:[&>span]:ring-kumo-brand',
             side === 'start'
               ? 'left-0 justify-start bg-linear-to-r'
               : 'right-0 justify-end bg-linear-to-l',

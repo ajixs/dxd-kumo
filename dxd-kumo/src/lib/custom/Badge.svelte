@@ -1,5 +1,6 @@
 <script>
   import { cn } from '../../utils/cn.js';
+  import { isComponent, unwrapLazyElement } from '../../utils/unwrap-lazy-element.js';
 
   let {
     variant = 'primary',
@@ -57,7 +58,12 @@
     <span aria-hidden="true" class={cn('size-1.75 shrink-0 rounded-full', dotColor)}></span>
   {:else if icon && appearance !== 'dot'}
     <span class="flex h-lh w-3 shrink-0 items-center justify-center [&>svg]:size-3">
-      {@render icon()}
+      {#if isComponent(unwrapLazyElement(icon))}
+        {@const IconComponent = icon}
+        <IconComponent />
+      {:else}
+        {@render icon()}
+      {/if}
     </span>
   {/if}
   {@render children?.()}
