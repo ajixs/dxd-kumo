@@ -17,7 +17,7 @@
     value = $bindable(undefined),
     defaultValue = undefined,
     onValueChange,
-    open = $bindable(false),
+    open = $bindable(true),
     onOpenChange,
     className = '',
     label,
