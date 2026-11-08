@@ -1,2 +1,2 @@
 // AUTO-GENERATED tiap build — jangan edit manual.
-export const BUILD_VERSION = '0.1.31.234';
+export const BUILD_VERSION = '0.1.35.302';
