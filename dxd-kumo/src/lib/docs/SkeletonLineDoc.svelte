@@ -35,6 +35,11 @@
     <SkeletonLine minWidth={50} maxWidth={70} />
   </div>
 </div>`;
+  const sketchCode = `<div class="flex w-64 flex-col gap-3 py-1">
+  <SkeletonLine variant="sketch" />
+  <SkeletonLine variant="sketch" />
+  <SkeletonLine variant="sketch" />
+</div>`;
 </script>
 
 <h1>Skeleton Line</h1>
@@ -103,6 +108,20 @@
   </div>
 </ComponentExample>
 
+<h2>Sketch Variant</h2>
+<p>
+  A wireframe-style bar: rounded fill with a sliding shimmer, a 1px outline, and construction
+  strokes that overshoot each corner by 4px. Leave 4px of room around it so an
+  <code>overflow: hidden</code> parent doesn't clip the strokes.
+</p>
+<ComponentExample code={sketchCode} controlled>
+  <div class="flex w-64 flex-col gap-3 py-1">
+    <SkeletonLine variant="sketch" />
+    <SkeletonLine variant="sketch" />
+    <SkeletonLine variant="sketch" />
+  </div>
+</ComponentExample>
+
 <h2>Card Loading State</h2>
 <p>Use skeleton lines to create loading states for cards and content areas.</p>
 <ComponentExample code={cardCode} controlled>
@@ -131,6 +150,7 @@
     <tr><td><code>minDelay</code></td><td><code>number</code></td><td><code>0</code></td></tr>
     <tr><td><code>maxDelay</code></td><td><code>number</code></td><td><code>0.5</code></td></tr>
     <tr><td><code>blockHeight</code></td><td><code>string | number</code></td><td>-</td></tr>
+    <tr><td><code>variant</code></td><td><code>&#39;default&#39; | &#39;sketch&#39;</code></td><td><code>&#39;default&#39;</code></td></tr>
     <tr><td><code>class</code></td><td><code>string</code></td><td>-</td></tr>
   </tbody>
 </table>

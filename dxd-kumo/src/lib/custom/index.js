@@ -1,6 +1,8 @@
 export { default as Icon } from './Icon.svelte';
 export { ICON_PATHS } from './icon-paths.js';
 export { default as Loader } from './Loader.svelte';
+export { default as SkeletonLine } from './SkeletonLine.svelte';
+export { KUMO_SKELETON_LINE_VARIANTS, KUMO_SKELETON_LINE_DEFAULT_VARIANTS } from './skeleton-line-variants.js';
 export { loaderVariants, KUMO_LOADER_VARIANTS, KUMO_LOADER_DEFAULT_VARIANTS } from './loader-variants.js';
 export { default as Tooltip } from './Tooltip.svelte';
 export { Tooltip as TooltipProvider } from 'bits-ui';
