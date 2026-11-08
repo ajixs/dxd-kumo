@@ -253,6 +253,9 @@ export {
 } from './autocomplete-variants.js';
 import DatePicker from './DatePicker.svelte';
 export { DatePicker };
+// Deprecated alias (upstream parity) — no docs page.
+import DateRangePicker from './DateRangePicker.svelte';
+export { DateRangePicker };
 export {
   isDateDisabled,
   getMonthMatrix,

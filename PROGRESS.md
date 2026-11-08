@@ -268,3 +268,24 @@ Urutan yang disarankan (mengikuti dependency di MAPPING): **checkbox** (dep labe
 - Commit: `5fa7bfd` (autocomplete), `f86b79f` (date-picker), `df98b72` (command-palette).
 
 **M2 tersisa:** date-range-picker (alias deprecated), menubar (alias deprecated). Kedua komponen deprecated upstream — diputuskan untuk dijadikan compatibility alias saja.
+
+## Penutupan M2 (sesi 9 Nov 2026, bagian akhir)
+
+### CommandPalette polish
+- Fix "dempet": `Items`/`Results` kini kontainer polos (bukan BitsCombobox.Viewport nested), item dirender sebagai sibling — gap 2px antar-item (`space-y-0.5`), 12px antar-grup (`space-y-3`), paritas upstream (`a9b87b0`).
+- Fix "semua item ke-highlight": `keyFor()` di Panel kini fallback ke key WeakMap unik bila `itemToStringValue(item)` undefined — sebelumnya semua item berbagi key `"undefined"` sehingga semuanya dapat `data-highlighted`.
+- Docs: 5 placeholder komentar HTML di blok kode `ComponentExample` diganti kode Svelte asli (`3edd3d5`).
+- Ikon: +35 ikon phosphor umum (`a841d18`), +4 ikon tema sun/moon/circle-half/monitor (`d10da3a`).
+- ThemeToggle GUI: ikon moon/sun, style flat-borderless → dikembalikan bordered dengan bg transparan (`7e6a8e1`); badge build bottom-aligned dengan tombol (`ecf1a89`).
+
+### date-range-picker (alias deprecated)
+- `DateRangePicker.svelte`: compatibility wrapper → `<DatePicker mode="range">` + deprecation warning DEV. Granular barrel + export utama. 2 test jsdom.
+
+### menubar (deprecated, TIDAK di-port)
+- Keputusan final: upstream menandai deprecated (→ `Tabs variant="segmented"`), dan API-nya (`options[]` + tooltip + arrow-nav) tidak dipetakan 1:1 ke Tabs — alias hanya akan menyesatkan. Diberi keterangan di `MAPPING.md` saja.
+
+### Bukti verifikasi penutup M2
+- `npx vitest run` → 46 file, **548/548 test lulus**.
+- `npm run build` → hijau.
+
+**M2 SELESAI: 10/11 komponen port penuh + 1 (menubar) deprecated-tidak di-port. Lanjut M3.**

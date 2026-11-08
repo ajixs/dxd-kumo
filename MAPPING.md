@@ -22,7 +22,7 @@ Status: **✅ port** = ada di `dxd-kumo/src/lib/custom/` + `*Doc.svelte` + regis
 | 13 | combobox | ✅ selesai | M2 | compound di atas bits-ui Combobox; object-value bridge; contains filter (parity live); TriggerInput/TriggerValue/TriggerMultipleWithInput/Chip/Empty/List/Group/GroupLabel; granular components/combobox; positioning workaround wrapper floating + anchor marker DOM (parity single & multiple terverifikasi browser); 31 test; svelte-check 0 err |
 | 14 | command-palette | ✅ selesai | M2 | ~865 baris, kompleks |
 | 15 | date-picker | ✅ selesai | M2 | butuh pengganti react-day-picker |
-| 16 | date-range-picker | ⬜ belum | M2 | deprecated → alias DatePicker range |
+| 16 | date-range-picker | ✅ alias | M2 | deprecated → alias DatePicker range (compatibility wrapper) |
 | 17 | dialog | ⬜ belum | M3 | dep layer-card; controlled via `open` |
 | 18 | dropdown | ✅ port | M1* | DropdownMenu compound berbasis Bits UI; 8 demos, docs, root+granular exports |
 | 19 | empty | ⬜ belum | M4 | dep button+text |
@@ -37,7 +37,7 @@ Status: **✅ port** = ada di `dxd-kumo/src/lib/custom/` + `*Doc.svelte` + regis
 | 28 | layer-dialog | ⬜ belum | M3 | dep dropdown+button-group+text |
 | 29 | link | ✅ selesai | M1 | Link + LinkButton + LinkProvider + LinkExternalIcon + LinkDoc + registry; 3 varian terverifikasi live |
 | 30 | loader | ✅ port | M1 | Loader + loader-variants + skeleton-line menyusul |
-| 31 | menubar | ⬜ belum | M2 | dep tooltip |
+| 31 | menubar | ⛔ tidak di-port | M2 | deprecated upstream (→ Tabs variant="segmented"); API beda total, tidak layak alias — cukup pakai Tabs |
 | 32 | meter | ✅ port | M1 | Meter.svelte + required accessible label + docs |
 | 33 | pagination | ⬜ belum | M3 | butuh select+input-group (M2) |
 | 34 | popover | ✅ port | M1 | Root/Trigger/Portal/Content + side/align/anchor; docs + tests |
