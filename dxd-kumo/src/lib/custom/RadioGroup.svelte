@@ -106,7 +106,7 @@
   const itemsClasses = $derived(
     cn(
       appearance === 'segmented'
-        ? 'inline-flex w-max flex-row flex-nowrap items-center self-start rounded-lg bg-kumo-control shadow-xs ring ring-kumo-line'
+        ? 'inline-flex w-max max-w-full flex-row flex-nowrap items-center self-start overflow-x-auto rounded-lg bg-kumo-control shadow-xs ring ring-kumo-line'
         : orientation === 'vertical'
           ? appearance === 'card'
             ? 'flex flex-col overflow-hidden rounded-lg ring ring-kumo-line'
@@ -119,7 +119,9 @@
 
   const fieldsetClasses = $derived(
     cn(
-      'flex flex-col p-0',
+      // min-w-0: fieldsets default to min-width:min-content in the UA sheet,
+      // which makes wide segmented groups overflow narrow containers.
+      'flex min-w-0 flex-col p-0',
       appearance === 'card' || appearance === 'segmented' ? 'gap-2' : 'gap-4',
       className,
       klass,

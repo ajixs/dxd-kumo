@@ -53,7 +53,7 @@ const basicCode = `<LayerCard class="w-[250px]">
   </LayerCardPrimary>
 </LayerCard>`;
 
-const multipleCode = `<div class="flex gap-4">
+const multipleCode = `<div class="flex flex-wrap gap-4">
   <LayerCard class="w-[200px]">
     <LayerCardSecondary>Components</LayerCardSecondary>
     <LayerCardPrimary>
@@ -190,7 +190,7 @@ let filtered = $derived(
 
 <h3>Multiple Cards</h3>
 <ComponentExample code={multipleCode} controlled lang="svelte">
-  <div class="flex gap-4">
+  <div class="flex flex-wrap gap-4">
     <LayerCard class="w-[200px]">
       <LayerCardSecondary>Components</LayerCardSecondary>
       <LayerCardPrimary>

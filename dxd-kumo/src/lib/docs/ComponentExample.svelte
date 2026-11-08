@@ -75,6 +75,13 @@
     gap: 0.5rem;
     flex-wrap: wrap;
   }
+  /* Flex items default to min-width:auto, so intrinsically wide demos (e.g.
+     tab sets) refuse to shrink below their content width and push the page
+     wider than the viewport. Zeroing the min-width lets them shrink; inner
+     overflow-x-auto containers then scroll on their own. */
+  .component-preview > :global(*) {
+    min-width: 0;
+  }
   .component-example-code :global(.snippet-block) {
     margin: 0;
   }

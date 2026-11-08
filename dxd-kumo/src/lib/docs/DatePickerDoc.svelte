@@ -211,7 +211,7 @@
   between panels. Set <code>showOutsideDays</code> to display them.
 </p>
 <ComponentExample code={rangeCode}>
-  <div class="flex flex-col gap-4">
+  <div class="flex flex-col gap-4 self-stretch overflow-x-auto">
     <DatePicker
       class="p-3"
       mode="range"
@@ -227,17 +227,19 @@
 <h3>Range with Min/Max Constraints</h3>
 <p>Constrain the range length using <code>min</code> and <code>max</code> props (in days/nights).</p>
 <ComponentExample code={rangeMinMaxCode}>
-  <DatePicker
-    class="p-3"
-    mode="range"
-    bind:selected={rangeMinMax}
-    min={3}
-    max={7}
-  >
-    {#snippet footer()}
-      <span class="text-xs text-kumo-subtle">Select 3-7 nights</span>
-    {/snippet}
-  </DatePicker>
+  <div class="self-stretch overflow-x-auto">
+    <DatePicker
+      class="p-3"
+      mode="range"
+      bind:selected={rangeMinMax}
+      min={3}
+      max={7}
+    >
+      {#snippet footer()}
+        <span class="text-xs text-kumo-subtle">Select 3-7 nights</span>
+      {/snippet}
+    </DatePicker>
+  </div>
 </ComponentExample>
 
 <h3>Month and Year Dropdowns</h3>
@@ -311,7 +313,7 @@
     </Popover.Trigger>
     <Popover.Portal>
       <Popover.Content className="p-0">
-        <div class="flex">
+        <div class="flex overflow-x-auto">
           <div class="flex flex-col gap-1 border-r border-kumo-hairline p-2 text-sm">
             {#each presets as preset (preset.label)}
               <button

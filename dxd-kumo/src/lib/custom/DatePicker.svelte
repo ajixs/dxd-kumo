@@ -366,10 +366,10 @@
         </table>
       </div>
     {/each}
-    {#if footer}
-      <div class="w-0 min-w-full pt-3" data-kumo-part="footer">
-        {@render footer()}
-      </div>
-    {/if}
   </div>
+  {#if footer}
+    <div class="w-0 min-w-full pt-3" data-kumo-part="footer">
+      {@render footer()}
+    </div>
+  {/if}
 </div>

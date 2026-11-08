@@ -295,6 +295,9 @@ h2 { font-size: var(--text-lg); font-weight: 600; margin-top: 24px; }
   padding: 0.75rem 1rem; margin: 0.75rem 0;
 }
 .kumo-prose :where(table):not(:where(.not-prose, .not-prose *)) { width: 100%; font-size: var(--text-base); }
+/* Wide tables scroll inside their own box instead of widening the page.
+   display:block is required so overflow-x applies to the table element. */
+.kumo-prose :where(table):not(:where(.not-prose, .not-prose *)) { display: block; overflow-x: auto; }
 .kumo-prose :where(thead):not(:where(.not-prose, .not-prose *)) { border-bottom: 1px solid var(--color-kumo-hairline); }
 .kumo-prose :where(thead th):not(:where(.not-prose, .not-prose *)) {
   color: var(--text-color-kumo-strong); font-weight: 600; padding: 0.5rem 0.75rem; text-align: left;

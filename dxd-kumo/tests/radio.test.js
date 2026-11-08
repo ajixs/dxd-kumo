@@ -66,7 +66,7 @@ describe('radio contract (upstream parity)', () => {
     const { container } = render(BasicFixture);
     const fieldset = container.querySelector('fieldset');
     expect(fieldset).toBeTruthy();
-    expect(fieldset.className).toContain('flex flex-col p-0 gap-4');
+    expect(fieldset.className).toContain('flex min-w-0 flex-col p-0 gap-4');
     expect(screen.getByText('Notification preference')).toBeTruthy();
   });
 
@@ -206,7 +206,7 @@ describe('radio contract (upstream parity)', () => {
     const { container } = render(SegmentedLegendFixture);
     const group = container.querySelector('[data-kumo-part="items"]');
     expect(group.className).toBe(
-      'inline-flex w-max flex-row flex-nowrap items-center self-start rounded-lg bg-kumo-control shadow-xs ring ring-kumo-line',
+      'inline-flex w-max max-w-full flex-row flex-nowrap items-center self-start overflow-x-auto rounded-lg bg-kumo-control shadow-xs ring ring-kumo-line',
     );
     const label = labels(container)[0];
     expect(label.className).toContain('group relative z-0 my-0 mr-0 -ml-px inline-flex h-8.5');
