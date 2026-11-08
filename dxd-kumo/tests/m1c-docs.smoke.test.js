@@ -132,7 +132,7 @@ describe("Collapsible doc interactivity", () => {
     }
 
     const textBlocks = container.querySelectorAll(
-      '[data-kumo-part="default-panel"] [data-kumo-component="Text"]',
+      '[data-kumo-part="default-panel"] .text-kumo-default',
     );
     expect(textBlocks.length).toBeGreaterThanOrEqual(panels.length - 1);
   });

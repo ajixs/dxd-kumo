@@ -68,44 +68,40 @@
   setContext("field", fieldContext);
 </script>
 
-{#if hasError || hasDescription || hasLabelContent}
-  <div
-    bind:this={root}
-    data-kumo-component="Field"
-    class={cn(fieldVariants({ controlFirst }), klass)}
-    oninput={updateValidityMatch}
-    onchange={updateValidityMatch}
-    oninvalidcapture={updateValidityMatch}
-  >
-    {#if hasLabelContent && !hideLabel}
-      <Label htmlFor={id} showOptional={showOptional} tooltip={labelTooltip}>
-        {#if typeof label === 'function'}
-          {@render label()}
-        {:else}
-          {label}
-        {/if}
-      </Label>
-    {/if}
-    {@render children?.()}
-    {#if showError}
-      <p id={errId} class="text-sm leading-snug text-kumo-danger col-span-full select-none" role="alert">
-        {#if typeof normError.message === 'function'}
-          {@render normError.message()}
-        {:else}
-          {normError.message}
-        {/if}
-      </p>
-    {/if}
-    {#if !hasError && hasDescription}
-      <p id={descId} class="text-sm leading-snug text-kumo-subtle col-span-full">
-        {#if typeof description === 'function'}
-          {@render description()}
-        {:else}
-          {description}
-        {/if}
-      </p>
-    {/if}
-  </div>
-{:else}
+<div
+  bind:this={root}
+  data-kumo-component="Field"
+  class={cn(fieldVariants({ controlFirst }), klass)}
+  oninput={updateValidityMatch}
+  onchange={updateValidityMatch}
+  oninvalidcapture={updateValidityMatch}
+>
+  {#if hasLabelContent && !hideLabel}
+    <Label htmlFor={id} showOptional={showOptional} tooltip={labelTooltip}>
+      {#if typeof label === 'function'}
+        {@render label()}
+      {:else}
+        {label}
+      {/if}
+    </Label>
+  {/if}
   {@render children?.()}
-{/if}
+  {#if showError}
+    <p id={errId} class="text-sm leading-snug text-kumo-danger col-span-full" role="alert">
+      {#if typeof normError.message === 'function'}
+        {@render normError.message()}
+      {:else}
+        {normError.message}
+      {/if}
+    </p>
+  {/if}
+  {#if !hasError && hasDescription}
+    <p id={descId} class="text-sm leading-snug text-kumo-subtle col-span-full">
+      {#if typeof description === 'function'}
+        {@render description()}
+      {:else}
+        {description}
+      {/if}
+    </p>
+  {/if}
+</div>

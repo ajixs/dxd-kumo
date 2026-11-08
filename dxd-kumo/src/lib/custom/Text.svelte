@@ -43,7 +43,6 @@
 
 <svelte:element
   this={Tag}
-  data-kumo-component="Text"
   class={textClass}
   {...rest}
 >

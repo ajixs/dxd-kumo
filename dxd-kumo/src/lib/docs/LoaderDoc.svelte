@@ -14,6 +14,7 @@
 <Loader size={45} />`;
   const customCode = `<Loader size={20} />
 <Loader size={60} />`;
+  const customColorCode = `<Loader class="text-kumo-subtle" />`;
 </script>
 
 <h1>Loader</h1>
@@ -48,6 +49,12 @@
 <ComponentExample code={customCode} controlled>
   <Loader size={20} />
   <Loader size={60} />
+</ComponentExample>
+
+<h3>Custom Color</h3>
+<p>Change the loader color using <code>class</code>.</p>
+<ComponentExample code={customColorCode} controlled>
+  <Loader class="text-kumo-subtle" />
 </ComponentExample>
 
 <h2>API Reference</h2>

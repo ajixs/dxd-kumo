@@ -22,15 +22,16 @@
     ...rest
   } = $props();
 
-  // svelte-ignore state_referenced_locally
-  const metrics = snapshot();
-
-  function snapshot() {
+  // Upstream: useMemo keyed pada [minWidth, maxWidth, minDuration,
+  // maxDuration, minDelay, maxDelay] — re-random saat props berubah.
+  const metrics = $derived.by(() => {
+    void minWidth; void maxWidth; void minDuration; void maxDuration;
+    void minDelay; void maxDelay;
     const width = Math.floor(Math.random() * (maxWidth - minWidth + 1) + minWidth);
     const duration = (Math.random() * (maxDuration - minDuration) + minDuration).toFixed(2);
     const delay = (Math.random() * (maxDelay - minDelay) + minDelay).toFixed(2);
     return { width, duration, delay };
-  }
+  });
 </script>
 
 {#if blockHeight !== undefined}

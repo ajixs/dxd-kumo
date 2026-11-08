@@ -23,10 +23,10 @@
 
   // Locale via context (KumoLocaleProvider), fallback EN.
   const locale = getContext("kumo-locale") ?? {};
-  const effOptional = $derived(optionalLabel ?? locale.optional ?? '(optional)');
-  const effTooltipAria = $derived(tooltipAriaLabel ?? locale.infoTooltip ?? 'More information');
+  const effOptional = $derived(optionalLabel ?? locale.label?.optional ?? '(optional)');
+  const effTooltipAria = $derived(tooltipAriaLabel ?? locale.label?.tooltip ?? 'More information');
 
-  const labelVariants = () => cn('m-0 text-base font-medium text-kumo-default');
+  const labelVariants = () => cn('m-0 text-base font-medium text-kumo-default select-none');
   const labelContentVariants = () => cn('inline-flex items-center gap-1');
 </script>
 
