@@ -1,6 +1,6 @@
 <script>
-  // ComboboxGroupLabel — port dari upstream Combobox.GroupLabel
-  // (combobox.tsx:490-500). Label untuk group dengan kelas mx-1.5 px-2 py-1.5 text-sm.
+  // ComboboxGroupLabel — port of upstream Combobox.GroupLabel
+  // (combobox.tsx:490-500). Group label with classes mx-1.5 px-2 py-1.5 text-sm.
   import { Combobox as BitsCombobox } from 'bits-ui';
   import { cn } from '../../utils/cn.js';
 

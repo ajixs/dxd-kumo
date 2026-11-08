@@ -21,8 +21,8 @@
   } = $props();
 
   const isCopy = $derived(isCopyVariant(variant));
-  // Paritas TS-level enforcement asli (bold?: never utk mono/heading,
-  // as wajib utk heading deprecated): runtime warn ala Svelte.
+  // Parity with the original TS-level enforcement (bold?: never for
+  // mono/heading, `as` required for deprecated heading): Svelte-style runtime warning.
   $effect.pre(() => {
     if (bold && !isCopy) console.warn('[kumo:text] prop bold hanya berlaku untuk varian copy; diabaikan.');
     if (variant?.startsWith?.('heading') && variant !== 'heading' && as === undefined)

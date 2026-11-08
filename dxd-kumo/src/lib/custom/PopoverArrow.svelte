@@ -7,13 +7,13 @@
     ...rest
   } = $props();
 
-  // Penempatan arrow murni CSS (`.kumo-popover-arrow` di app.css), dibaca dari
-  // `data-side` popup induk. Ini 1:1 dengan upstream `PopoverArrow`, yang juga
-  // hanya memakai utility `-top-2` / `right-[-13px]` / `rotate-90`.
+  // Arrow placement is pure CSS (`.kumo-popover-arrow` in app.css), driven by
+  // the parent popup's `data-side`. This is 1:1 with the upstream `PopoverArrow`,
+  // which also only uses the `-top-2` / `right-[-13px]` / `rotate-90` utilities.
   //
-  // Sengaja TIDAK memakai `BitsPopover.Arrow`: primitive itu menaruh inline
-  // `style` hasil middleware arrow, dan untuk side left/right hasilnya
-  // `visibility: hidden` (centerOffset != 0) sehingga panah hilang.
+  // Deliberately NOT using `BitsPopover.Arrow`: that primitive applies an
+  // inline `style` from the arrow middleware, and for the left/right sides the
+  // result is `visibility: hidden` (centerOffset != 0), so the arrow disappears.
   const classes = $derived(cn('kumo-popover-arrow', klass));
 </script>
 

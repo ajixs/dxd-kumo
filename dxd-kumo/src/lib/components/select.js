@@ -1,7 +1,7 @@
-/** Select granular barrel — 1:1 port dari upstream
+/** Select granular barrel — 1:1 port of upstream
  *  packages/kumo/src/components/select/index.ts.
  *
- *  Export shape: `Select` (compound namespace) dan parts
+ *  Export shape: `Select` (compound namespace) and parts
  *  `Select.Option`, `Select.Group`, `Select.GroupLabel`, `Select.Separator`.
  */
 import SelectRoot from '../custom/Select.svelte';

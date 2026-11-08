@@ -70,13 +70,13 @@ describe('SensitiveInput', () => {
     });
     const toggle = container.querySelector('[data-kumo-part="toggle-visibility"]');
     expect(toggle).toBeTruthy();
-    // Saat masked tombol eye ada di DOM tapi tersembunyi (opacity-0,
-    // pointer-events-none, tabindex -1) — parity upstream.
+    // While masked, the eye button is in the DOM but hidden (opacity-0,
+    // pointer-events-none, tabindex -1) — parity with upstream.
     expect(toggle?.className).toContain('opacity-0');
     expect(toggle?.getAttribute('tabindex')).toBe('-1');
     expect(toggle?.querySelector('svg')).toBeTruthy();
 
-    // reveal via container, lalu tombol eye meng-hide kembali
+    // reveal via the container, then the eye button hides it again
     await fireEvent.click(container.querySelector('[data-kumo-part="masked-container"]'));
     await tick();
     expect(container.querySelector('input')?.type).toBe('text');
@@ -183,7 +183,7 @@ describe('SensitiveInput', () => {
   });
 
   it('description dan error text ter-render via Field', () => {
-    // Field menampilkan error ATAU description (bukan keduanya) — parity upstream.
+    // Field shows the error OR description (not both) — parity with upstream.
     const withError = render(SensitiveInput, {
       props: { label: 'API Key', defaultValue: 'secret', error: 'Invalid key' },
     });

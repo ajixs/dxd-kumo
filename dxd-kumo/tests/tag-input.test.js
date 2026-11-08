@@ -275,7 +275,7 @@ describe('TagInput', () => {
     await fireEvent.keyDown(input, { key: 'Enter' });
     await tick();
     expect(container.textContent).toContain('Limit of 2 tags reached.');
-    // nilai yang diterima tetap tersimpan; draft yang gagal tetap mengikuti perilaku upstream.
+    // the accepted value is still stored; the failed draft still follows upstream behavior.
     expect(container.textContent).toContain('alpha');
     expect(container.textContent).toContain('beta');
     expect(input.value).toBe('beta, gamma');

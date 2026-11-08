@@ -24,16 +24,16 @@
     ...inputProps
   } = $props();
 
-  // ID stabil untuk asosiasi label; diteruskan ke Field + input.
+  // Stable ID for label association; forwarded to Field + input.
   const autoId = uniqueId('field');
-  // Bila dibungkus <Field> manual (tanpa label sendiri), pakai ID Field luar.
+  // When wrapped in a manual <Field> (without its own label), use the outer Field's ID.
   const outerField = getContext("field");
   const effId = $derived(id ?? outerField?.id ?? autoId);
 
   // Auto-apply error styling when error prop is truthy
   const variant = $derived(variantProp ?? (error ? 'error' : 'default'));
 
-  // Dev warnings paritas input.tsx: depresiasi variant="error" + accessible name.
+  // Dev warnings parity with input.tsx: variant="error" deprecation + accessible name.
   $effect(() => {
     if (!import.meta.env.DEV) return;
     if (variantProp === 'error') {

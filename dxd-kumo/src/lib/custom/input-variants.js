@@ -1,4 +1,4 @@
-// Input variants — 1:1 dari input.tsx (size: xs/sm/base/lg; variant: default/error).
+// Input variants — 1:1 from input.tsx (size: xs/sm/base/lg; variant: default/error).
 import { cn } from '../../utils/cn.js';
 import { resolveVariant } from '../../utils/resolve-variant.js';
 
@@ -49,7 +49,7 @@ export function inputVariants({ variant = 'default', size = 'base', focusIndicat
     resolveVariant(KUMO_INPUT_VARIANTS.size, size, KUMO_INPUT_DEFAULT_VARIANTS.size).classes,
     // Apply variant styles from KUMO_INPUT_VARIANTS
     resolveVariant(KUMO_INPUT_VARIANTS.variant, variant, KUMO_INPUT_DEFAULT_VARIANTS.variant).classes,
-    // Focus state handling (parent = wrapper seperti InputGroup, paritas input.tsx)
+    // Focus state handling (parent = wrapper like InputGroup, input.tsx parity)
     parentFocusIndicator &&
       (variant === 'error'
         ? 'focus-within:ring-[1.5px] focus-within:ring-kumo-danger/50'

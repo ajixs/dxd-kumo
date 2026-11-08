@@ -167,7 +167,7 @@ const filter = useCallback(
   </Autocomplete.Content>
 </Autocomplete>`;
 
-  // State per-demo (tidak shared antar demo).
+  // Per-demo state (not shared across demos).
   let controlledValue = $state('');
   let withFieldValue = $state('');
   let errorValue = $state('');
@@ -177,7 +177,7 @@ const filter = useCallback(
   let sizeValueBase = $state('');
   let sizeValueLg = $state('');
 
-  // Filter: contains case-insensitive pada item.label (parity upstream useFilter).
+  // Filter: case-insensitive contains on item.label (parity with upstream useFilter).
   const languageFilter = (item, query) => contains(item.label, query);
 
   function contains(text, query) {

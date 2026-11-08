@@ -40,12 +40,12 @@ export function popoverVariants({
   alignOffset = 0,
 } = {}) {
   return [
-    // 1:1 dengan `popupBaseClassName` upstream (popover.tsx:184).
-    // `relative` dibutuhkan arrow untuk menempel di tepi popup.
+    // 1:1 with upstream `popupBaseClassName` (popover.tsx:184).
+    // `relative` is needed so the arrow can stick to the popup edge.
     'relative flex flex-col rounded-lg bg-kumo-base px-4 py-3 text-sm text-kumo-default',
     'shadow-md outline outline-kumo-line kumo-popover-popup',
-    // Base UI memakai `origin-(--transform-origin)`;
-    // bits-ui mengekspos var yang sama sebagai `--bits-floating-transform-origin`.
+    // Base UI uses `origin-(--transform-origin)`;
+    // bits-ui exposes the same var as `--bits-floating-transform-origin`.
     'origin-[var(--bits-floating-transform-origin)]',
     'transition-[transform,scale,opacity] duration-150',
     'data-starting-style:scale-90 data-starting-style:opacity-0',
@@ -66,8 +66,8 @@ export function popoverContentVariants({
   side = KUMO_POPOVER_DEFAULT_VARIANTS.side,
 } = {}) {
   return [
-    // 1:1 dengan `popupBaseClassName` upstream (popover.tsx:184).
-    // `relative` dibutuhkan arrow untuk menempel di tepi popup.
+    // 1:1 with upstream `popupBaseClassName` (popover.tsx:184).
+    // `relative` is needed so the arrow can stick to the popup edge.
     'relative flex flex-col rounded-lg bg-kumo-base px-4 py-3 text-sm text-kumo-default',
     'shadow-md outline outline-kumo-line kumo-popover-popup',
     'origin-[var(--bits-floating-transform-origin)]',

@@ -2,7 +2,7 @@
   import { cn } from '../../utils/cn.js';
   import { ICON_PATHS } from './icon-paths.js';
 
-  // Ikon Phosphor regular — <Icon name="eye" size={16} class="..." />
+  // Phosphor regular icon — <Icon name="eye" size={16} class="..." />
   let {
     name,
     size = 16,

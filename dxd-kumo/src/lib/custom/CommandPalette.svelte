@@ -1,6 +1,6 @@
 <script>
   // CommandPalette Root — Dialog + Panel digabung (port CommandPalette.Root).
-  // Untuk drill-down/swappable content, gunakan CommandPalette.Dialog + .Panel.
+  // For drill-down/swappable content, use CommandPalette.Dialog + .Panel.
   import CommandPaletteDialog from './CommandPaletteDialog.svelte';
   import CommandPalettePanel from './CommandPalettePanel.svelte';
 

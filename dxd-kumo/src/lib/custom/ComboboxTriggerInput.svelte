@@ -1,13 +1,13 @@
 <script>
-  // ComboboxTriggerInput — 1:1 port dari upstream Combobox.TriggerInput
-  // (combobox.tsx:353-420). Input single-select dengan clear + caret trigger.
+  // ComboboxTriggerInput — 1:1 port of upstream Combobox.TriggerInput
+  // (combobox.tsx:353-420). Single-select input with clear + caret trigger.
   //
   // Live parity: input [role=combobox] aria-haspopup=listbox; wrapper div
   // relative inline-block w-full; clear button absolute (XIcon) + trigger
-  // button absolute (CaretUpDownIcon) dengan aria-label "Show options".
+  // button absolute (CaretUpDownIcon) with aria-label "Show options".
   //
-  // Divergensi: bits-ui tidak membuka popup saat click input; wrapper button
-  // (show-options) membuka popup lewat ComboboxBase.Trigger dari bits-ui.
+  // Divergence: bits-ui doesn't open the popup on input click; the wrapper button
+  // (show-options) opens the popup via the bits-ui ComboboxBase.Trigger.
   import { getContext } from 'svelte';
   import { Combobox as BitsCombobox } from 'bits-ui';
   import { cn } from '../../utils/cn.js';
@@ -28,10 +28,10 @@
 
   const ctx = getContext('kumo-combobox') ?? { size: 'base', hasError: false };
   const iconStyles = $derived(KUMO_COMBOBOX_TRIGGER_INPUT_ICONS[ctx.size] ?? KUMO_COMBOBOX_TRIGGER_INPUT_ICONS.base);
-  // Trigger caret juga didaftarkan sebagai anchor fallback (lihat
-  // ComboboxTriggerValue — bits-ui Trigger tidak set triggerNode sendiri).
-  // Anchor utama popup = wrapper div full-width (data-kumo-cb-root),
-  // bukan caret yang menempel di ujung kanan.
+  // The caret trigger is also registered as a fallback anchor (see
+  // ComboboxTriggerValue — bits-ui Trigger doesn't set triggerNode itself).
+  // Main popup anchor = the full-width wrapper div (data-kumo-cb-root),
+  // not the caret attached at the right edge.
   let caretEl = $state(null);
   $effect(() => {
     if (caretEl) ctx.registerAnchor?.(caretEl);
@@ -70,18 +70,18 @@
     ),
   );
 
-  // Clear: native button, memanggil context root untuk hapus value.
+  // Clear: native button, calls the root context to clear the value.
   function handleClear() {
     ctx.clearValue?.();
   }
 
-  // Klik input membuka popup — parity Base UI live behavior.
+  // Clicking the input opens the popup — Base UI live behavior parity.
   function handleInputClick() {
     if (!ctx.open) ctx.setOpen?.(true);
   }
 
-  // Lacak query filter di layer port (binding bits-ui inputValue tidak
-  // terpropagasi ke consumer — diverifikasi browser 7 Nov).
+  // Track the filter query in the port layer (the bits-ui inputValue binding doesn't
+  // propagate to consumers — verified in the browser 7 Nov).
   function handleInput(event) {
     ctx.setInputValue?.(event.currentTarget.value);
   }

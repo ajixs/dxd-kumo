@@ -1,5 +1,5 @@
 <script>
-  // CommandPaletteLoading — spinner Loader di tengah (consumer menampilkan kondisional).
+  // CommandPaletteLoading — centered Loader spinner (the consumer shows it conditionally).
   import { cn } from '../../utils/cn.js';
   import Loader from './Loader.svelte';
 

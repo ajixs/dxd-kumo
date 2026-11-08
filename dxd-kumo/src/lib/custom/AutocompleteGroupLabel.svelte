@@ -1,5 +1,5 @@
 <script>
-  // AutocompleteGroupLabel — port dari upstream Autocomplete.GroupLabel.
+  // AutocompleteGroupLabel — port of upstream Autocomplete.GroupLabel.
   import { Combobox as BitsCombobox } from 'bits-ui';
   import { cn } from '../../utils/cn.js';
 

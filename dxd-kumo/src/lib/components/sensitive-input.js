@@ -1,4 +1,4 @@
-/** SensitiveInput granular barrel — 1:1 port dari upstream
+/** SensitiveInput granular barrel — 1:1 port of upstream
  *  packages/kumo/src/components/sensitive-input/index.ts.
  */
 export { default as SensitiveInput } from '../custom/SensitiveInput.svelte';

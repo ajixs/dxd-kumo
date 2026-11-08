@@ -1,13 +1,13 @@
 <script>
-  // DatePicker — 1:1 port dari components/date-picker/date-picker.tsx.
+  // DatePicker — 1:1 port of components/date-picker/date-picker.tsx.
   //
-  // Upstream membungkus `react-day-picker`; versi Svelte ini engine kalender
-  // sendiri (tanpa dependensi) dengan DOM structure + class yang identik,
-  // sehingga semua styling upstream (band range di td, day button via
-  // `[td[data-day]...]_&`, dsb.) bekerja tanpa perubahan.
+  // Upstream wraps `react-day-picker`; this Svelte version is a calendar engine
+  // of its own (no dependencies) with an identical DOM structure + classes,
+  // so all upstream styling (range band on td, day button via
+  // `[td[data-day]...]_&`, etc.) works unchanged.
   //
-  // Konvensi naming upstream dipertahankan: `selected` + `onChange`
-  // (bukan onSelect) — mode: "single" | "multiple" | "range".
+  // The upstream naming convention is kept: `selected` + `onChange`
+  // (not onSelect) — mode: "single" | "multiple" | "range".
   import { cn } from '../../utils/cn.js';
   import { buttonVariants } from './button-variants.js';
   import Icon from './Icon.svelte';
@@ -28,7 +28,7 @@
     mode,
     selected = $bindable(undefined),
     onChange = undefined,
-    /** Bulan yang ditampilkan (controlled); bind:onMonthChange via callback. */
+    /** Displayed month (controlled); bind:onMonthChange via callback. */
     month = $bindable(undefined),
     onMonthChange = undefined,
     defaultMonth = undefined,
@@ -36,17 +36,17 @@
     showOutsideDays = undefined,
     fixedWeeks = false,
     disabled = undefined,
-    /** Range mode: jumlah hari minimum/maksimum dalam range. */
+    /** Range mode: minimum/maximum number of days in the range. */
     min = undefined,
-    /** Range mode: jumlah hari maksimum. Multiple mode: jumlah tanggal maksimum. */
+    /** Range mode: maximum number of days. Multiple mode: maximum number of dates. */
     max = undefined,
     startMonth = undefined,
     endMonth = undefined,
     captionLayout = 'label',
     navLayout = undefined,
-    /** Snippet di bawah kalender, mis. info usage limit. */
+    /** Snippet below the calendar, e.g. usage limit info. */
     footer = undefined,
-    /** Intl locale, mis. "id" atau "en-US". Default mengikuti runtime. */
+    /** Intl locale, e.g. "id" or "en-US". Default follows the runtime. */
     locale = undefined,
     weekStartsOn = 0,
     className = '',
@@ -73,7 +73,7 @@
   const hasNavAround = $derived(navLayout === 'around');
   const outsideVisible = $derived(showOutsideDays ?? numberOfMonths === 1);
 
-  // Tanggal aktif untuk preview range saat hover.
+  // Active date for the range preview on hover.
   let hovered = $state(undefined);
 
   const intl = (opts) => new Intl.DateTimeFormat(locale ?? undefined, opts);
@@ -94,7 +94,7 @@
   });
 
   const weekdayLabels = $derived.by(() => {
-    // 2024-09-01 adalah hari Minggu.
+    // 2024-09-01 is a Sunday.
     const fmt = intl({ weekday: 'narrow' });
     return Array.from({ length: 7 }, (_, i) => fmt.format(addDays(new Date(2024, 8, 1), (i + weekStartsOn) % 7)));
   });
@@ -115,7 +115,7 @@
   const monthStartBound = $derived(startMonth ? startOfDay(startMonth) : undefined);
   const monthEndBound = $derived(endMonth ? endOfDay(endMonth) : undefined);
 
-  /** Bulan sebelum/next masih dalam bound startMonth/endMonth? */
+  /** Are the prev/next months still within the startMonth/endMonth bounds? */
   const canGoPrev = $derived(!monthStartBound || addMonths(currentMonth, -1) >= startOfDay(monthStartBound));
   const canGoNext = $derived(
     !monthEndBound ||
@@ -131,7 +131,7 @@
     return yearsBetween(startMonth, endMonth, base);
   });
 
-  /** Range efektif: {from, to} dari selected, atau preview hover. */
+  /** Effective range: {from, to} from selected, or the hover preview. */
   const rangeActive = $derived.by(() => {
     if (mode !== 'range' || !selected?.from) return undefined;
     return { from: selected.from, to: selected.to ?? hovered };
@@ -151,11 +151,11 @@
 
   function isDisabled(date) {
     let base = isDateDisabled(date, disabled);
-    // Multiple: batas jumlah pilihan.
+    // Multiple: selection count limit.
     if (mode === 'multiple' && max != null && Array.isArray(selected)) {
       if (selected.length >= max && !selected.some((d) => isSameDay(d, date))) base = true;
     }
-    // Range: kunci hari di luar rentang min/max saat titik awal sudah dipilih.
+    // Range: lock days outside the min/max range once the start point is selected.
     if (mode === 'range' && (min != null || max != null)) {
       const from = selected?.from;
       if (from && !selected?.to && date >= from) {

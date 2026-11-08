@@ -3,7 +3,7 @@ import { render, fireEvent, cleanup } from '@testing-library/svelte';
 import CommandPaletteHost from './fixtures/CommandPaletteHost.svelte';
 import CommandPaletteHighlightedText from '../src/lib/custom/CommandPaletteHighlightedText.svelte';
 
-// jsdom tidak punya scrollIntoView; bits-ui memanggilnya saat item di-highlight.
+// jsdom lacks scrollIntoView; bits-ui calls it when an item is highlighted.
 if (!Element.prototype.scrollIntoView) {
   Element.prototype.scrollIntoView = function () {};
 }
@@ -110,8 +110,8 @@ describe('CommandPalette — items', () => {
     dash.dispatchEvent(
       new PointerEvent('pointerup', { bubbles: true, cancelable: true, clientX: 5, clientY: 5 }),
     );
-    // jsdom tidak mensintesis event click dari pointerup (di browser asli
-    // click otomatis mengikuti) — dispatch manual untuk path onClick Item.
+    // jsdom doesn't synthesize a click event from pointerup (in a real browser
+    // the click follows automatically) — dispatch manually for the Item onClick path.
     dash.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
     await new Promise((r) => setTimeout(r, 20));
     expect(onSelect).toHaveBeenCalledWith(
@@ -172,7 +172,7 @@ describe('CommandPalette.HighlightedText', () => {
       ],
     });
     const marks = container.querySelectorAll('mark');
-    // [0,3]="Auto" dan [4,6]="com" adjacent (4 <= 3+1) → merged [0,6]="Autocom".
+    // [0,3]="Auto" and [4,6]="com" adjacent (4 <= 3+1) → merged [0,6]="Autocom".
     expect(marks.length).toBe(1);
     expect(marks[0].textContent).toBe('Autocom');
     unmount();
@@ -217,8 +217,8 @@ describe('CommandPalette — keyboard navigation', () => {
   });
 
   it('auto-highlights the first item on open (autoHighlight="always" parity)', async () => {
-    // Regresi gap #4: item PERTAMA harus sudah ter-highlight begitu results
-    // muncul, sehingga Enter langsung memilih tanpa ArrowDown manual.
+    // Gap #4 regression: the FIRST item must already be highlighted as soon
+    // as results appear, so Enter selects immediately without a manual ArrowDown.
     render(CommandPaletteHost, {});
     await new Promise((r) => setTimeout(r, 40));
     const highlighted = document.querySelector('[data-highlighted]');
@@ -257,7 +257,7 @@ describe('CommandPalette — keyboard navigation', () => {
     render(CommandPaletteHost, { onSelect });
     const el = input();
     await new Promise((r) => setTimeout(r, 40));
-    // Tanpa ArrowDown — item pertama sudah ter-highlight oleh gap-#4 fix.
+    // Without ArrowDown — the first item is already highlighted by the gap-#4 fix.
     await fireEvent.keyDown(el, { key: 'Enter' });
     await new Promise((r) => setTimeout(r, 20));
     expect(onSelect).toHaveBeenCalled();

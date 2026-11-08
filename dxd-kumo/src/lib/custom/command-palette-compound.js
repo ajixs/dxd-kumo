@@ -1,4 +1,4 @@
-// CommandPalette compound namespace untuk import granular.
+// CommandPalette compound namespace for granular imports.
 import CommandPaletteRoot from './CommandPalette.svelte';
 import CommandPaletteDialog from './CommandPaletteDialog.svelte';
 import CommandPalettePanel from './CommandPalettePanel.svelte';

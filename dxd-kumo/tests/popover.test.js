@@ -65,7 +65,7 @@ describe('popover contract (upstream parity)', () => {
     expect(c).toContain('data-starting-style:scale-90 data-starting-style:opacity-0');
     expect(c).toContain('data-ending-style:scale-90 data-ending-style:opacity-0');
     expect(c).toContain('data-instant:duration-0');
-    // jangan tambah kelas yang tidak ada di upstream
+    // don't add classes that don't exist upstream
     expect(c).not.toContain('min-w-');
     expect(c).not.toContain('shadow-lg');
     expect(c).not.toContain('ring');
@@ -167,10 +167,10 @@ describe('popover rendering', () => {
     // anak langsung popup, supaya CSS `[data-side=…] > .kumo-popover-arrow` kena
     expect(arrow.parentElement).toBe(popup);
     expect(arrow).toHaveClass('kumo-popover-arrow');
-    // popup harus `relative` agar arrow bisa menempel di tepi
+    // popup must be `relative` so the arrow can stick to the edge
     expect(popup).toHaveClass('relative');
-    // arrow tidak boleh membawa inline style dari middleware bits-ui (yang
-    // menyembunyikannya di side left/right)
+    // the arrow must not carry inline styles from the bits-ui middleware
+    // (which hides it on the left/right sides)
     expect(arrow.getAttribute('style')).toBeNull();
 
     const svg = arrow.querySelector('svg');
@@ -208,7 +208,7 @@ describe('popover rendering', () => {
     expect(trigger).not.toBeNull();
     expect(trigger).not.toHaveClass('inline-flex');
     expect(trigger).not.toHaveClass('items-center');
-    // hanya class dari consumer
+    // only the consumer's classes
     expect(trigger.getAttribute('class').trim()).toBe('caller-trigger');
   });
 
@@ -236,7 +236,7 @@ describe('popover rendering', () => {
     expect(viewport).toHaveClass('overflow-y-auto');
     expect(viewport.parentElement).toBe(popup);
 
-    // arrow + close tetap bekerja di dalam komposisi
+    // arrow + close still work inside the composition
     expect(popup.querySelector('[data-kumo-part="arrow"]')).not.toBeNull();
     await fireEvent.click(document.querySelector('[data-testid="parts-close"]'));
     await settle();

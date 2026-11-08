@@ -1,8 +1,8 @@
 <script>
-  // ComboboxList — port dari upstream Combobox.List (combobox.tsx:475-488).
-  // Upstream memakai render-prop: `(item) => <Combobox.Item .../>` dan Base UI
-  // mengiterasi item yang lolos filter. Di sini List yang melakukan iterasi
-  // memakai context filter dari Combobox root.
+  // ComboboxList — port of upstream Combobox.List (combobox.tsx:475-488).
+  // Upstream uses a render prop: `(item) => <Combobox.Item .../>` and Base UI
+  // iterates the items that pass the filter. Here the List performs the iteration
+  // using the filter context from the Combobox root.
   //
   // Live parity: min-h-0 flex-1 scroll-pt-2 scroll-pb-2 overflow-y-auto
   // overscroll-contain.

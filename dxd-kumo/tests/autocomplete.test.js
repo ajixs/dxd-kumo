@@ -8,9 +8,9 @@ import AutocompleteGroup from '../src/lib/custom/AutocompleteGroup.svelte';
 import AutocompleteGroupLabel from '../src/lib/custom/AutocompleteGroupLabel.svelte';
 import AutocompleteSeparator from '../src/lib/custom/AutocompleteSeparator.svelte';
 
-// Autocomplete berdiri di atas bits-ui Combobox Root — parts (Content/List/
-// Item/Group) membutuhkan context bits-ui, jadi selalu dirender DI DALAM
-// Autocomplete root, tidak berdiri sendiri.
+// Autocomplete sits on top of the bits-ui Combobox Root — parts (Content/List/
+// Item/Group) require the bits-ui context, so they are always rendered INSIDE
+// the Autocomplete root, never standalone.
 
 const fruits = ['Apple', 'Banana', 'Cherry'];
 

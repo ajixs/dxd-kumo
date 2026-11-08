@@ -26,16 +26,16 @@
   } = $props();
 
   const isEmphasis = $derived(variant === 'primary' || variant === 'destructive');
-  // Paritas getTitleLabel asli: string/number jadi tooltip + fallback aria-label icon-only.
+  // Parity with the original getTitleLabel: string/number become the tooltip + icon-only aria-label fallback.
   const titleLabel = $derived(typeof title === 'string' ? title : typeof title === 'number' ? String(title) : undefined);
   const effAriaLabel = $derived(
     rest['aria-label'] ??
     (children == null && !rest['aria-labelledby'] ? titleLabel : undefined)
   );
   const emphasisStyle = $derived(getEmphasisStyle(variant));
-  // Serialize ke string CSS: runtime meneruskan style object sebagai atribut
-  // biasa (String(obj) = "[object Object]"), sehingga vars tidak terpasang
-  // dan tombol jadi transparan.
+  // Serialize to a CSS string: the runtime passes the style object as a plain
+  // attribute (String(obj) = "[object Object]"), so the vars don't get applied
+  // and the button turns transparent.
   const toStyleObject = (s) => {
     if (s == null || typeof s === 'object') return s;
     return Object.fromEntries(

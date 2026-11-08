@@ -60,7 +60,7 @@ import CommandPaletteDoc from './lib/docs/CommandPaletteDoc.svelte';
     try { localStorage.setItem('kumo-mode', mode); } catch {}
   });
 
-  // Cmd+K / Ctrl+K buka search.
+  // Cmd+K / Ctrl+K opens search.
   $effect(() => {
     function onKey(e) {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
@@ -68,7 +68,7 @@ import CommandPaletteDoc from './lib/docs/CommandPaletteDoc.svelte';
         searchOpen = true;
       }
     }
-    // Back/forward + paste link hash: sinkronkan halaman.
+    // Back/forward + pasted link hash: sync the page.
     function onHash() {
       const slug = location.hash ? location.hash.slice(1) : 'loader';
       if (slug !== current) current = slug;

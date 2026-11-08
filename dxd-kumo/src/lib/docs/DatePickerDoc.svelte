@@ -1,7 +1,7 @@
 <script>
-  // DatePickerDoc — section-by-section parity dengan
+  // DatePickerDoc — section-by-section parity with
   // packages/kumo-docs-astro/src/pages/components/date-picker.mdx
-  // + semua demo dari components/demos/DatePickerDemo.tsx.
+  // + all demos from components/demos/DatePickerDemo.tsx.
   import DatePicker from '../custom/DatePicker.svelte';
   import Popover from '../custom/popover-compound.js';
   import Button from '../custom/Button.svelte';
@@ -10,7 +10,7 @@
   import PropsTable from './PropsTable.svelte';
   import Snippet from './Snippet.svelte';
 
-  // Demo state — tiap demo punya state sendiri (rule playbook).
+  // Demo state — each demo has its own state (playbook rule).
   let singleDate = $state(undefined);
   let multipleDates = $state(undefined);
   let rangeValue = $state(undefined);

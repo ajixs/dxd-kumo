@@ -1,14 +1,14 @@
 <script>
-  // ComboboxContent — 1:1 port dari upstream Combobox.Content
-  // (combobox.tsx:202-270). Portal + Positioner + Popup digabung karena
-  // bits-ui Content sudah merangkap keduanya (PopperLayer).
+  // ComboboxContent — 1:1 port of upstream Combobox.Content
+  // (combobox.tsx:202-270). Portal + Positioner + Popup are merged because
+  // bits-ui Content already covers both (PopperLayer).
   //
-  // POSITIONING WORKAROUND (bits-ui 2.20.3): Combobox.Trigger tidak mendaftarkan
-  // triggerNode ke FloatingRoot, jadi isPositioned tetap false dan wrapper duduk
-  // di translate(0,-200%). Kita hitung posisi dari anchor terdaftar dan tulis ke
-  // wrapper floating. Library menulis ulang atribut style secara reaktif, jadi
-  // koreksi dipertahankan lewat MutationObserver (bukan rAF — rAF mati saat tab
-  // tidak visible), plus setTimeout berkala untuk scroll/resize.
+  // POSITIONING WORKAROUND (bits-ui 2.20.3): Combobox.Trigger does not register
+  // a triggerNode with FloatingRoot, so isPositioned stays false and the wrapper sits
+  // at translate(0,-200%). We compute the position from the registered anchor and write it
+  // to the floating wrapper. The library rewrites the style attribute reactively, so
+  // the correction is kept alive via MutationObserver (not rAF — rAF dies when the tab
+  // is not visible), plus a periodic setTimeout for scroll/resize.
   import { Combobox as BitsCombobox } from 'bits-ui';
   import { getContext } from 'svelte';
   import { cn } from '../../utils/cn.js';
@@ -36,8 +36,8 @@
   const ctxRoot = getContext('kumo-combobox') ?? {};
   const resolvedAnchor = $derived(anchor ?? ctxRoot.anchorEl ?? undefined);
 
-  // Registry global re-placer: satu interval modul-level yang memanggil semua
-  // place() popup terbuka. Tahan terhadap effect cleanup/restart Svelte.
+  // Global re-placer registry: one module-level interval that calls every
+  // open popup's place(). Robust against Svelte effect cleanup/restart.
   const placers = new Set();
   let keepalive = 0;
   const registerPlacer = (fn) => {
@@ -52,15 +52,15 @@
     }
   };
 
-  // Anchor dicari ulang tiap saat: elemen trigger bisa diganti saat re-render,
-  // jadi referensi element yang disimpan bisa putus (isConnected=false) ATAU
-  // menunjuk elemen lama yang masih connected. Marker DOM current-root selalu
-  // menang; stored anchor hanya fallback.
+  // The anchor is looked up again every time: the trigger element can be replaced on re-render,
+  // so a stored element reference can go stale (isConnected=false) OR
+  // point to an old element that is still connected. The current-root DOM marker always
+  // wins; the stored anchor is only a fallback.
   const findAnchor = () => {
     const rootId = ctxRoot.id;
     if (rootId) {
       const el =
-        // trigger-input wrapper (full-width input, bukan caret button)
+        // trigger-input wrapper (full-width input, not the caret button)
         document.querySelector(`[data-kumo-cb-root="${rootId}"][data-kumo-part="trigger-input"]`) ??
         // multiple-with-input container (chips + inline input)
         document.querySelector(`[data-kumo-cb-root="${rootId}"][data-kumo-part="trigger-multiple"]`) ??
@@ -118,7 +118,7 @@
       s.setProperty('transform', `translate(${x}px, ${y}px)`, 'important');
       s.setProperty('--bits-floating-anchor-width', `${r.width}px`, 'important');
       s.setProperty('--bits-floating-available-width', `${Math.max(0, window.innerWidth - x - 8)}px`, 'important');
-      // Ruang vertikal popup mengikuti sisi aktif: bawah = vh - y, atas = y.
+      // Popup vertical space follows the active side: bottom = vh - y, top = y.
       s.setProperty(
         '--bits-floating-available-height',
         `${placedAbove ? Math.max(120, y - 8) : Math.max(120, vh - y - 8)}px`,
@@ -137,14 +137,14 @@
         if (!applying) place();
       });
       observer.observe(wrap, { attributes: true, attributeFilter: ['style', 'class', 'data-state'] });
-      // keepalive: rect anchor berubah (scroll/layout) tanpa style mutation —
-      // re-place berkala selama popup terbuka (rAF mati saat tab hidden).
+      // keepalive: the anchor rect changes (scroll/layout) without a style mutation —
+      // re-place periodically while the popup is open (rAF dies when the tab is hidden).
       if (timer) window.clearInterval(timer);
       timer = window.setInterval(place, 200);
       return true;
     };
 
-    // frame-step sampai wrapper portal tersedia (tanpa rAF)
+    // frame-step until the portal wrapper is available (without rAF)
     let tries = 0;
     const step = () => {
       if (attach() || ++tries > 40) return;
@@ -152,10 +152,10 @@
     };
     step();
 
-    // Keepalive jangan digantungkan pada effect lifecycle: Svelte dapat memanggil
-    // cleanup saat dependency lain rerun dan interval tak pernah di-start ulang
-    // (step() sudah selesai). Daftarkan re-placer ke registry global modul;
-    // popup mendaftar saat mount, unregister saat unmount.
+    // Keepalive must not hang off the effect lifecycle: Svelte may call
+    // cleanup when another dependency reruns and the interval never restarts
+    // (step() is finished). Register the re-placer into the module's global registry;
+    // the popup registers on mount and unregisters on unmount.
     registerPlacer(place);
     observer = new MutationObserver(() => {
       if (!applying) place();

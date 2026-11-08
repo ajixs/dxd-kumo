@@ -1,16 +1,16 @@
 <script>
-  // ComboboxTriggerMultipleWithInput — port dari upstream
+  // ComboboxTriggerMultipleWithInput — port of upstream
   // Combobox.TriggerMultipleWithInput (combobox.tsx:555-615). Multi-select
   // trigger: chips for each selected value + inline input.
   //
-  // Pemakaian (parity upstream renderItem):
+  // Usage (upstream renderItem parity):
   //   <Combobox.TriggerMultipleWithInput placeholder="Select bots">
   //     {#snippet renderItem(selected)}
   //       <Combobox.Chip value={selected}>{selected.label}</Combobox.Chip>
   //     {/snippet}
   //   </Combobox.TriggerMultipleWithInput>
   //
-  // Live parity: container memakai kelas input (ring ring-kumo-line rounded-lg
+  // Live parity: the container uses the input classes (ring ring-kumo-line rounded-lg
   // bg-kumo-control) + flex-col gap-1 px-1.5 py-1, min-h per size.
   import { getContext } from 'svelte';
   import { Combobox as BitsCombobox } from 'bits-ui';
@@ -51,8 +51,8 @@
       : 'min-w-[100px] flex-1 border-0 bg-inherit px-2 py-1',
   );
 
-  // Parity upstream: prop `value` eksplisit menang atas nilai internal
-  // (dipakai untuk pre-select / render chips dari luar).
+  // Upstream parity: an explicit `value` prop wins over the internal value
+  // (used for pre-select / rendering chips externally).
   const selected = $derived.by(() => {
     const v = controlledValue !== undefined ? controlledValue : ctx.selectedValues;
     return Array.isArray(v) ? v : v != null ? [v] : [];

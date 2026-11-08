@@ -1,11 +1,11 @@
 <script>
-  // ComboboxValue — port dari upstream Combobox.Value (ComboboxBase.Value).
-  // Menampilkan label value terpilih tanpa memasang Trigger; dipakai untuk
+  // ComboboxValue — port of upstream Combobox.Value (ComboboxBase.Value).
+  // Displays the selected value's label without attaching a Trigger; used for
   // custom trigger (`<Combobox.Trigger>` + `<Combobox.Value>`).
   //
-  // Divergensi: bits-ui 2.20.3 tidak mengekspor `Value`, jadi label diambil
-  // dari context root (selectedLabel). `children` (bila ada) menang, sama
-  // seperti render-prop upstream.
+  // Divergence: bits-ui 2.20.3 doesn't export `Value`, so the label comes
+  // from the root context (selectedLabel). `children` (if present) wins, the
+  // same as the upstream render prop.
   import { getContext } from 'svelte';
   import { cn } from '../../utils/cn.js';
 

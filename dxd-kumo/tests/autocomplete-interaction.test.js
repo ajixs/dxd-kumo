@@ -5,13 +5,13 @@ import EmptyHost from './AutocompleteEmptyHost.svelte';
 
 const fruits = ['Apple', 'Apricot', 'Avocado', 'Banana', 'Blackberry'];
 
-// Autocomplete berdiri di atas bits-ui Combobox Root — parts (InputGroup/
-// Content/Item) membutuhkan context bits-ui, jadi selalu dirender
-// DI DALAM Autocomplete root.
+// Autocomplete sits on top of the bits-ui Combobox Root — parts (InputGroup/
+// Content/Item) require the bits-ui context, so they are always rendered
+// INSIDE the Autocomplete root.
 //
-// Catatan interaksi (bits-ui):
-// - Item dipilih lewat pointerdown → pointerup (bukan click).
-// - Popup di-portal ke <body> → query option dari document.
+// Interaction notes (bits-ui):
+// - An item is selected via pointerdown → pointerup (not click).
+// - The popup is portaled to <body> → query options from document.
 
 function setInputValue(input, v) {
   const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set;
@@ -89,7 +89,7 @@ describe('Autocomplete interaction', () => {
     await new Promise((r) => setTimeout(r, 10));
     expect(input.value).toBe('Apple');
 
-    // Clear, buka lagi, klik item ke-3 → 'Avocado'.
+    // Clear, reopen, click the 3rd item → 'Avocado'.
     setInputValue(input, '');
     await new Promise((r) => setTimeout(r, 10));
     options = await openPopup(container, input);
@@ -181,7 +181,7 @@ describe('Autocomplete interaction', () => {
     const input = container.querySelector('input');
     const options = await openPopup(container, input);
     expect(options.length).toBe(languages.length);
-    // isSelected dipakai oleh Item — harus tidak throw untuk object items.
+    // isSelected is used by Item — must not throw for object items.
     clickItem(options[1]);
     await new Promise((r) => setTimeout(r, 10));
     expect(input.value).toBe('Deutsch');
@@ -200,7 +200,7 @@ describe('Autocomplete interaction', () => {
     await new Promise((r) => setTimeout(r, 20));
     await fireEvent.keyDown(input, { key: 'Escape' });
     await new Promise((r) => setTimeout(r, 50));
-    // Free-form: teks yang diketik TIDAK direset saat popup ditutup.
+    // Free-form: the typed text is NOT reset when the popup closes.
     expect(input.value).toBe('blueberry smoothie');
 
     unmount();
@@ -211,7 +211,7 @@ describe('Autocomplete interaction', () => {
       props: { items: fruits, placeholder: 'fruit...' },
     });
     const input = container.querySelector('input');
-    // Ketik query tanpa match → Empty message muncul, popup tetap tampil.
+    // Type a query with no match → Empty message appears, popup stays open.
     await openPopup(container, input);
     setInputValue(input, 'zzz-no-match');
     await new Promise((r) => setTimeout(r, 20));

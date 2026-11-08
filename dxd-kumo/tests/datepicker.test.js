@@ -24,7 +24,7 @@ const clickDay = async (label, nth = 0) => {
 
 describe('date-utils', () => {
   it('builds a 6-column month matrix aligned to week start', () => {
-    // Oktober 2025: mulai hari Rabu (3), 31 hari → shift 3 + 31 = 34 → 5 baris.
+    // October 2025: starts on Wednesday (3), 31 days → shift 3 + 31 = 34 → 5 rows.
     const weeks = getMonthMatrix(2025, 9, { weekStartsOn: 0, fixedWeeks: false });
     expect(weeks.length).toBe(5);
     expect(weeks[0][0].getDay()).toBe(0);
@@ -43,7 +43,7 @@ describe('date-utils', () => {
     expect(isDateDisabled(d, new Date(2025, 9, 15))).toBe(true);
     expect(isDateDisabled(d, { before: new Date(2025, 9, 20) })).toBe(true);
     expect(isDateDisabled(d, { after: new Date(2025, 9, 20) })).toBe(false);
-    // 15 Oktober 2025 adalah hari Rabu (dayOfWeek 3).
+    // October 15, 2025 is a Wednesday (dayOfWeek 3).
     expect(isDateDisabled(d, { dayOfWeek: [2, 4] })).toBe(false);
     expect(isDateDisabled(d, [new Date(2025, 9, 1), { dayOfWeek: 3 }])).toBe(true);
     expect(isDateDisabled(d, (x) => x.getDate() === 15)).toBe(true);
@@ -71,7 +71,7 @@ describe('DatePicker render', () => {
 
   it('marks today with data-today and renders hidden cells in multi-month', () => {
     render(DatePickerFixture, { mode: 'single', numberOfMonths: 2, initialMonth: new Date() });
-    // multi-month → outside days hidden (td tanpa data-day)
+    // multi-month → outside days hidden (td without data-day)
     const emptyTds = [...document.querySelectorAll('[data-kumo-part="month_grid"] tbody td:not([data-day])')];
     expect(emptyTds.length).toBeGreaterThan(0);
     expect(document.querySelector('[data-kumo-part="month_grid"] td[data-today]')).toBeTruthy();
@@ -100,11 +100,11 @@ describe('DatePicker selection', () => {
     await clickDay(3);
     await clickDay(5);
     expect(T('dp-value').textContent).toBe('2025-10-03,2025-10-05');
-    // max tercapai → hari lain disabled, klik tidak mengubah
+    // max reached → other days disabled, clicking doesn't change the value
     expect(dayCell(7).hasAttribute('data-disabled')).toBe(true);
     await clickDay(7);
     expect(T('dp-value').textContent).toBe('2025-10-03,2025-10-05');
-    // toggle-off masih boleh
+    // toggle-off is still allowed
     await clickDay(3);
     expect(T('dp-value').textContent).toBe('2025-10-05');
   });
@@ -118,9 +118,9 @@ describe('DatePicker selection', () => {
     expect(dayCell(10).hasAttribute('data-range-start')).toBe(true);
     expect(dayCell(14).hasAttribute('data-range-end')).toBe(true);
     expect(dayCell(12).hasAttribute('data-range-middle')).toBe(true);
-    // semua hari dalam range ter-select (band), genap 1 hari = start+end
+    // every day in the range is selected (band), even a 1-day range = start+end
     expect(dayCell(12).getAttribute('data-selected')).toBe('true');
-    // klik sebelum `from` memulai range baru
+    // clicking before `from` starts a new range
     await clickDay(4);
     expect(T('dp-value').textContent).toBe('2025-10-04..');
   });
@@ -128,7 +128,7 @@ describe('DatePicker selection', () => {
   it('range min/max disables out-of-bounds days after picking start', async () => {
     render(DatePickerFixture, { mode: 'range', min: 3, max: 5, initialMonth: new Date(2025, 9, 1) });
     await clickDay(10);
-    // len = diff+1; dari 10 → 12 = 3 hari (valid), 11 = 2 hari (invalid), 16 = 7 (invalid)
+    // len = diff+1; from 10 → 12 = 3 days (valid), 11 = 2 days (invalid), 16 = 7 (invalid)
     expect(dayCell(11).hasAttribute('data-disabled')).toBe(true);
     expect(dayCell(12).hasAttribute('data-disabled')).toBe(false);
     expect(dayCell(14).hasAttribute('data-disabled')).toBe(false);
@@ -206,9 +206,9 @@ describe('DatePicker footer', () => {
 });
 
 describe('DatePicker one-way selected (React-parity usage)', () => {
-  // Regresi anomali: parent meng-pass `selected` one-way + update via onChange
-  // (pola demo docs). Marker td[data-selected] + button[aria-selected] harus
-  // tetap update setelah klik.
+  // Anomaly regression: parent passes `selected` one-way + updates via onChange
+  // (docs demo pattern). The td[data-selected] + button[aria-selected] markers
+  // must stay updated after clicks.
   it('single mode: click updates data-selected + aria-selected (one-way)', async () => {
     render(OnewayFixture, { mode: 'single', initialMonth: new Date(2025, 9, 1) });
     await clickDay(15);
@@ -216,7 +216,7 @@ describe('DatePicker one-way selected (React-parity usage)', () => {
     expect(dayCell(15).hasAttribute('data-selected')).toBe(true);
     expect(dayCell(15).getAttribute('data-selected')).toBe('true');
     expect(dayCell(15).querySelector('button').getAttribute('aria-selected')).toBe('true');
-    // Pilih hari lain → marker harus pindah
+    // Pick another day → the marker must move
     await clickDay(8);
     expect(T('dp-value').textContent).toBe('2025-10-08');
     expect(dayCell(8).hasAttribute('data-selected')).toBe(true);

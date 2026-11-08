@@ -1,6 +1,6 @@
 <script>
   // CommandPaletteResultItem — rich item: breadcrumbs, icon, highlight,
-  // external indicator, arrow. Port dari upstream CommandPalette.ResultItem.
+  // external indicator, arrow. Port of upstream CommandPalette.ResultItem.
   import { getContext } from 'svelte';
   import { Combobox as BitsCombobox } from 'bits-ui';
   import { cn } from '../../utils/cn.js';

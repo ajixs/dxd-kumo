@@ -1,9 +1,9 @@
 <script>
-  // ComboboxCollection — port dari upstream Combobox.Collection
-  // (ComboboxBase.Collection). Wadah item di dalam Group yang mengiterasi
-  // hasil filter, sejajar dengan Combobox.List di level popup.
+  // ComboboxCollection — port of upstream Combobox.Collection
+  // (ComboboxBase.Collection). Item container inside a Group that iterates
+  // the filter results, parallel to Combobox.List at the popup level.
   //
-  // Pemakaian:
+  // Usage:
   //   <Combobox.Group items={group.items}>
   //     <Combobox.GroupLabel>{group.name}</Combobox.GroupLabel>
   //     <Combobox.Collection items={group.items}>

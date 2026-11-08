@@ -1,5 +1,5 @@
-// Manual component registry — 1:1 dari TSDoc source (button.tsx).
-// Sementara sampai ada generator otomatis dari source.
+// Manual component registry — 1:1 from TSDoc sources (button.tsx).
+// Temporary until there's an automatic generator from source.
 export const COMPONENT_REGISTRY = {
   Select: {
     description: 'Select input for picking a value from a list of options.',

@@ -1,14 +1,14 @@
 <script>
-  // AutocompleteEmpty — port dari upstream Autocomplete.Empty.
-  // Hanya dirender bila tidak ada item yang lolos filter.
-  // Parity upstream: passthrough Base UI Empty (styling sama dengan Combobox.Empty).
+  // AutocompleteEmpty — port of upstream Autocomplete.Empty.
+  // Rendered only when no item passes the filter.
+  // Upstream parity: passthrough Base UI Empty (same styling as Combobox.Empty).
   import { getContext } from 'svelte';
   import { cn } from '../../utils/cn.js';
 
   let { children, class: klass = '', className = '', ...rest } = $props();
 
   const ctx = getContext('kumo-autocomplete') ?? {};
-  // Tandai bahwa Empty part ada → Content tidak auto-hide saat list kosong.
+  // Mark that the Empty part exists → Content does not auto-hide on an empty list.
   $effect(() => {
     ctx.hasEmpty = true;
     return () => {

@@ -17,8 +17,8 @@
 
   function submitForm(event) {
     event.preventDefault();
-    // Nilai tag dikelola onValueChange sehingga state docs selalu sinkron;
-    // form tidak boleh menimpa atau menyediakan nilai statis.
+    // Tag values are managed via onValueChange so docs state stays in sync;
+    // the form must not override or provide a static value.
   }
 </script>
 

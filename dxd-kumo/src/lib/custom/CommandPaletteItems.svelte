@@ -1,8 +1,8 @@
 <script>
-  // CommandPaletteItems — iterator item dalam sebuah Group.
-  // Parity upstream `const Items = Autocomplete.Collection`: item dirender
-  // sebagai SIBLING LANGSUNG (tanpa wrapper div) sehingga spacing
-  // (`space-y-0.5`) dari Group berlaku antar-item.
+  // CommandPaletteItems — item iterator inside a Group.
+  // Upstream parity `const Items = Autocomplete.Collection`: items render
+  // as DIRECT SIBLINGS (no wrapper div) so the spacing
+  // (`space-y-0.5`) from the Group applies between items.
   import { getContext } from 'svelte';
   import AutocompleteItem from './AutocompleteItem.svelte';
 

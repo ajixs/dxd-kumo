@@ -14,8 +14,8 @@
     ...rest
   } = $props();
 
-  // 1:1 upstream: trigger hanya meneruskan className consumer — tidak ada
-  // class default (button polos), supaya tidak mengubah layout pemanggil.
+  // 1:1 upstream: the trigger only forwards the consumer's className — no
+  // default classes (a plain button), so the caller's layout is unchanged.
   const classes = $derived(cn(klass));
   const child = $derived(render ?? defaultTriggerChild);
 
@@ -29,9 +29,9 @@
   </button>
 {/snippet}
 
-<!-- data-kumo-* diteruskan via restProps bits-ui sehingga menempel di DOM
-     untuk kasus default maupun render snippet (1:1 upstream yang menaruhnya
-     langsung pada PopoverBase.Trigger) -->
+<!-- data-kumo-* is forwarded via bits-ui restProps so it lands on the DOM
+     for both the default and render-snippet cases (1:1 with upstream, which
+     puts it directly on PopoverBase.Trigger) -->
 <BitsPopover.Trigger
   data-kumo-component="Popover"
   data-kumo-part="trigger"

@@ -1,9 +1,9 @@
 <script>
-  // ComboboxGroup — port dari upstream Combobox.Group + Combobox.Collection
-  // (combobox.tsx:502-509). Group menerima `items` + `label`, lalu mengiterasi
-  // item yang lolos filter (upstream: Combobox.Collection di dalam Group).
+  // ComboboxGroup — port of upstream Combobox.Group + Combobox.Collection
+  // (combobox.tsx:502-509). Group takes `items` + `label`, then iterates
+  // the items that pass the filter (upstream: Combobox.Collection inside the Group).
   //
-  // Pemakaian:
+  // Usage:
   //   <Combobox.Group items={group.items} label={group.name}>
   //     {(item) => <Combobox.Item value={item}>{item.label}</Combobox.Item>}
   //   </Combobox.Group>
@@ -24,14 +24,14 @@
   } = $props();
 
   const ctx = getContext('kumo-combobox') ?? {};
-  // Dua mode (parity upstream):
-  // 1. iterator: `items` + `label` → Group mengiterasi item yang lolos filter
-  //    dan merender heading bawaan.
-  // 2. manual: tanpa `label` → children dirender SEKALI; consumer menaruh
-  //    GroupLabel + Collection sendiri (pola upstream).
-  // Catatan: untuk mode iterator, item sudah berupa raw items (bukan Collection);
-  // untuk manual, items bisa raw atau Collection → pakai ctx.items bila tidak ada
-  // items prop (consumer pakai root-level items, bukan collection-level).
+  // Two modes (upstream parity):
+  // 1. iterator: `items` + `label` → the Group iterates the items that pass the filter
+  //    and renders its built-in heading.
+  // 2. manual: without `label` → children render ONCE; the consumer provides
+  //    its own GroupLabel + Collection (upstream pattern).
+  // Note: in iterator mode, items are already raw items (not a Collection);
+  // in manual mode, items can be raw or a Collection → use ctx.items when there is no
+  // items prop (the consumer uses root-level items, not collection-level).
   const iteratorMode = $derived(Boolean(items && label));
   const source = $derived(
     iteratorMode ? items : (items ?? ctx.rawItems ?? []),

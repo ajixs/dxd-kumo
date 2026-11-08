@@ -1,7 +1,7 @@
 <script>
-  // SelectGroupLabel — 1:1 port dari upstream Select.GroupLabel
-  // (select.tsx:696-721). bits-ui GroupHeading otomatis menyambungkan
-  // aria-labelledby ke parent group.
+  // SelectGroupLabel — 1:1 port of upstream Select.GroupLabel
+  // (select.tsx:696-721). bits-ui GroupHeading automatically wires
+  // aria-labelledby to the parent group.
   import { Select as BitsSelect } from 'bits-ui';
   import { cn } from '../../utils/cn.js';
 

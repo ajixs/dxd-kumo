@@ -1,12 +1,12 @@
 <script>
-  // SkeletonLine — 1:1 port dari upstream
+  // SkeletonLine — 1:1 port of upstream
   // packages/kumo/src/components/loader/skeleton-line.tsx.
   //
-  // Upstream: width/duration/delay di-random sekali per mount via useMemo,
-  // di-snapshot dari props (min/max). CSS vars --skeleton-width,
-  // --shimmer-duration, --shimmer-delay dikonsumsi .skeleton-line di
-  // app.css (port kumo-binding.css:230-266). blockHeight membungkus line
-  // dengan flex items-center agar skeleton block se-tinggi konten.
+  // Upstream: width/duration/delay are randomized once per mount via useMemo,
+  // snapshotted from the props (min/max). The CSS vars --skeleton-width,
+  // --shimmer-duration, --shimmer-delay are consumed by .skeleton-line in
+  // app.css (port of kumo-binding.css:230-266). blockHeight wraps the line
+  // with flex items-center so the skeleton block is as tall as the content.
   import { cn } from '../../utils/cn.js';
 
   let {
@@ -22,8 +22,8 @@
     ...rest
   } = $props();
 
-  // Upstream: useMemo keyed pada [minWidth, maxWidth, minDuration,
-  // maxDuration, minDelay, maxDelay] — re-random saat props berubah.
+  // Upstream: useMemo keyed on [minWidth, maxWidth, minDuration,
+  // maxDuration, minDelay, maxDelay] — re-randomized when the props change.
   const metrics = $derived.by(() => {
     void minWidth; void maxWidth; void minDuration; void maxDuration;
     void minDelay; void maxDelay;

@@ -1,4 +1,4 @@
-/** TagInput granular barrel — port dari packages/kumo/src/components/tag-input/index.ts. */
+/** TagInput granular barrel — port of packages/kumo/src/components/tag-input/index.ts. */
 export { default as TagInput } from '../custom/TagInput.svelte';
 export {
   KUMO_TAG_INPUT_VARIANTS,

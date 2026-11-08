@@ -1,11 +1,11 @@
 <script>
-  // AutocompleteContent — port dari upstream Autocomplete.Content
-  // (autocomplete.tsx:173-214). Portal + Positioner + Popup digabung karena
-  // bits-ui Content sudah merangkap keduanya.
+  // AutocompleteContent — port of upstream Autocomplete.Content
+  // (autocomplete.tsx:173-214). Portal + Positioner + Popup are merged because
+  // bits-ui Content already covers both.
   //
-  // Positioning: PLAIN bits-ui (pola Select). Tidak perlu workaround place()
-  // ala ComboboxContent — BitsCombobox.Input sudah mendaftarkan diri sebagai
-  // anchor ke FloatingLayer (FloatingLayer.Anchor), jadi popup terposisi benar.
+  // Positioning: PLAIN bits-ui (Select pattern). No place() workaround needed
+  // like ComboboxContent — BitsCombobox.Input already registers itself as
+  // an anchor to the FloatingLayer (FloatingLayer.Anchor), so the popup positions correctly.
   //
   // Live parity popup: flex flex-col
   //   max-h-[min(var(--available-height),24rem)] max-w-(--available-width)
@@ -38,9 +38,9 @@
 
   const ctxRoot = getContext('kumo-autocomplete') ?? {};
   const resolvedAnchor = $derived(anchor ?? ctxRoot.anchorEl ?? undefined);
-  // Parity upstream: state.empty && "hidden" — popup disembunyikan saat
-  // tidak ada item yang lolos filter. Pengecualian: bila consumer
-  // merender Autocomplete.Empty, popup tetap tampil untuk pesan not-found.
+  // Upstream parity: state.empty && "hidden" — the popup is hidden when
+  // no item passes the filter. Exception: when the consumer
+  // renders Autocomplete.Empty, the popup stays visible for the not-found message.
   const isEmpty = $derived(
     Boolean(ctxRoot.filterItems && ctxRoot.filterItems(ctxRoot.rawItems ?? []).length === 0),
   );

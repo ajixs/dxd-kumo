@@ -1,7 +1,7 @@
 <script>
-  // CommandPaletteDialog — port dari upstream CommandPalette.Dialog.
-  // Modal wrapper (backdrop, Esc, portal) di atas bits-ui Dialog,
-  // dengan LayerCard sebagai Dialog.Content.
+  // CommandPaletteDialog — port of upstream CommandPalette.Dialog.
+  // Modal wrapper (backdrop, Esc, portal) on top of the bits-ui Dialog,
+  // with LayerCard as the Dialog.Content.
   // Provider DialogContext: { onClose } → onOpenChange(false).
   import { setContext } from 'svelte';
   import { Dialog as BitsDialog } from 'bits-ui';

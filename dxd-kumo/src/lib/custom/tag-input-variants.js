@@ -1,5 +1,5 @@
-// TagInput variants — 1:1 dari tag-input.tsx: variant object kosong (error ring
-// berasal dari inputVariants), plus baseClasses styling.
+// TagInput variants — 1:1 from tag-input.tsx: an empty variant object (the
+// error ring comes from inputVariants), plus baseClasses styling.
 export const KUMO_TAG_INPUT_VARIANTS = {
   variant: {
     default: { classes: '', description: 'Default tag input appearance.' },

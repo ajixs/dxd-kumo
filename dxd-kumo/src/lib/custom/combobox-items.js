@@ -1,6 +1,6 @@
 // combobox-items.js — parity upstream `Combobox.createItems()` (combobox.tsx).
-// Upstream membuat Collection: array source + getValue/getLabel, dipakai Root
-// agar value/label stabil sementara objek asli tetap tersedia untuk renderer.
+// Upstream builds a Collection: source array + getValue/getLabel, used by the Root
+// so value/label stay stable while the original object stays available to the renderer.
 
 /**
  * Build a collection descriptor from application objects.
@@ -21,7 +21,7 @@ export function createItems(items, { getValue, getLabel } = {}) {
     rawItems: items,
     getValue,
     getLabel,
-    // Alias nama alternatif (beberapa versi upstream memakai getItemValue/Label).
+    // Alternative name alias (some upstream versions use getItemValue/Label).
     getItemValue: getValue,
     getItemLabel: getLabel,
   };

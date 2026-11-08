@@ -1,5 +1,5 @@
 <script>
-  // AutocompleteItem — 1:1 port dari upstream Autocomplete.Item.
+  // AutocompleteItem — 1:1 port of upstream Autocomplete.Item.
   // Live parity: group mx-1.5 grid grid-cols-[1fr_16px] gap-2 rounded px-2 py-1.5
   // text-base data-highlighted:bg-kumo-tint data-selected:font-medium;
   // check icon hidden → group-data-selected:flex.
@@ -20,8 +20,8 @@
   } = $props();
 
   const ctx = getContext('kumo-autocomplete') ?? null;
-  // Key untuk bits-ui Item — harus primitive. Untuk free-form autocomplete,
-  // key = label string (nilai yang ditulis ke input saat dipilih).
+  // Key for the bits-ui Item — must be primitive. For a free-form autocomplete,
+  // key = the label string (the value written to the input when selected).
   const itemKey = $derived(ctx?.labelFor(value) ?? (value != null && typeof value !== 'object' ? String(value) : ''));
   const labelText = $derived(label != null ? label : itemKey);
 

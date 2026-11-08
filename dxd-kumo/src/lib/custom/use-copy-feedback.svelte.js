@@ -1,8 +1,8 @@
-// Copy feedback hook — 1:1 dari utils/use-copy-feedback.ts.
+// Copy feedback hook — 1:1 from utils/use-copy-feedback.ts.
 //
-// Menjalankan operasi copy dan menahan feedback sukses dari percobaan
-// TERAKHIR yang berhasil. Percobaan async lama tidak boleh menimpa hasil
-// percobaan baru.
+// Runs the copy operation and holds the success feedback of the LAST
+// successful attempt. Stale async attempts must not clobber the result
+// of a newer attempt.
 import { onMount } from 'svelte';
 
 export function useCopyFeedback(duration = 2000) {

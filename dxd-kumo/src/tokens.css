@@ -10,11 +10,11 @@
 
 @import 'tailwindcss/theme.css' layer(theme);
 
-/* Primitive color definitions — port dari kumo-binding.css (@theme blok pertama).
-   WAJIB ada: theme-kumo.css mereferensikan var(--color-kumo-neutral-*, fallback)
-   dan fallback-nya BUKAN nilai upstream yang sebenarnya (mis. contrast light
-   fallback 8.5%, upstream asli 12%). Tanpa blok ini semua permukaan Kumo
-   (recessed/overlay/contrast/line/fill-hover) tampil lebih gelap dari upstream. */
+/* Primitive color definitions — port from kumo-binding.css (first @theme block).
+   REQUIRED: theme-kumo.css references var(--color-kumo-neutral-*, fallback),
+   and the fallbacks are NOT the actual upstream values (e.g. contrast light
+   fallback 8.5% vs the real upstream 12%). Without this block every Kumo
+   surface (recessed/overlay/contrast/line/fill-hover) renders darker than upstream. */
 @theme {
   --color-red-650: oklch(55% 0.238 27.4);
   --color-red-750: oklch(46% 0.195 27.2);

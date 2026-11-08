@@ -50,7 +50,7 @@
     node.style.height = `${height}px`;
   }
 
-  // Action: auto-resize + ikuti perubahan container (rewrap).
+  // Action: auto-resize + follow container changes (rewrap).
   function autoresize(node, enabled) {
     if (!enabled) {
       node.style.height = '';

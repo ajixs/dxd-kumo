@@ -21,8 +21,8 @@
   // Base UI's deprecated `Popover.Content` combines Portal + Positioner +
   // Popup + Arrow into a single component. New code composes the parts, but
   // `side`/`align`/`sideOffset`/`alignOffset`/`strategy` remain here.
-  // Upstream `PopoverContent` memakai animasi opacity-only
-  // ('transition-opacity duration-150'), beda dengan `Popover.Popup`.
+  // Upstream `PopoverContent` uses an opacity-only animation
+  // ('transition-opacity duration-150'), unlike `Popover.Popup`.
   const classes = $derived(
     cn(popoverContentVariants({ side, align, sideOffset, alignOffset }), klass),
   );

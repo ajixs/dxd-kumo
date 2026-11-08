@@ -1,10 +1,10 @@
 <script>
-  // AutocompleteList — port dari upstream Autocomplete.List.
-  // - Tanpa children/render: mengiterasi item yang lolos filter dan merender
+  // AutocompleteList — port of upstream Autocomplete.List.
+  // - Without children/render: iterates the items that pass the filter and renders
   //   AutocompleteItem default.
-  // - Dengan render: per-item render snippet (parity render-prop upstream):
+  // - With render: per-item render snippet (upstream render-prop parity):
   //   {#snippet render(item)}…{/snippet}
-  // - Dengan children: consumer meng-composisikan Group/Item sendiri.
+  // - With children: the consumer composes Group/Item itself.
   import { getContext } from 'svelte';
   import { Combobox as BitsCombobox } from 'bits-ui';
   import { cn } from '../../utils/cn.js';

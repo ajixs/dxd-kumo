@@ -1,5 +1,5 @@
-// Ikon Phosphor regular (path 256x256) — port lokal, tanpa dependensi.
-// Sumber path: @phosphor-icons/core (dipakai manual agar bundle kecil).
+// Phosphor regular icons (256x256 paths) — local port, no dependencies.
+// Path source: @phosphor-icons/core (used manually to keep the bundle small).
 export const ICON_PATHS = {
   plus: 'M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z',
   check: 'M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z',

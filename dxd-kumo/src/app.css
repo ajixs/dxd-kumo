@@ -41,7 +41,7 @@ h2 { font-size: var(--text-lg); font-weight: 600; margin-top: 24px; }
   background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.05) 50%, transparent 100%);
 }
 
-/* SkeletonLine (port kumo-binding.css): wave static, shimmer bergerak. */
+/* SkeletonLine (port kumo-binding.css): wave is static, shimmer moves. */
 @keyframes shimmer {
   0% { transform: translateX(-100%); }
   100% { transform: translateX(100%); }
@@ -81,9 +81,9 @@ h2 { font-size: var(--text-lg); font-weight: 600; margin-top: 24px; }
   );
 }
 
-/* Select option check indicator parity live upstream:
-   span[data-selected] selalu di-DOM; tampil saat selected (item aria-selected=true).
-   Hide saat belum dipilih. */
+/* Select option check indicator parity with live upstream:
+   span[data-selected] is always in the DOM; shown when selected (item aria-selected=true).
+   Hidden when not selected. */
 [data-kumo-component='Select'][data-kumo-part='option'] [data-selected='true'] {
   display: inline-flex;
 }
@@ -92,9 +92,9 @@ h2 { font-size: var(--text-lg); font-weight: 600; margin-top: 24px; }
   display: none;
 }
 
-/* Combobox item check indicator — parity Select option:
-   span[data-selected] selalu di-DOM (tanpa layout shift) dan visibilitas
-   mengikuti state publik via data-selected="true"/"false". */
+/* Combobox item check indicator — parity with Select option:
+   span[data-selected] is always in the DOM (no layout shift) and visibility
+   follows the public state via data-selected="true"/"false". */
 [data-kumo-component='Combobox'][data-kumo-part='item'] [data-selected] {
   display: none;
   flex: 0 0 auto;
@@ -103,7 +103,7 @@ h2 { font-size: var(--text-lg); font-weight: 600; margin-top: 24px; }
   display: inline-flex;
 }
 
-/* Trigger value: nested span untuk multiple display (parity upstream
+/* Trigger value: nested span for multiple display (parity with upstream
    select.tsx:503: <span><span>Name, Location, Size</span></span>) */
 [data-kumo-part='trigger'] [data-kumo-part='value'] > span {
   display: contents;
@@ -111,7 +111,7 @@ h2 { font-size: var(--text-lg); font-weight: 600; margin-top: 24px; }
 
 /* Popup min-width: match anchor width (parity upstream select.tsx:560
    min-w-[--anchor-width]). bits-ui Content sets minWidth="max-content"
-   via inline style; !important override diperlukan agar class menang. */
+   via inline style; a !important override is required so the class wins. */
 [data-kumo-component='Select'][data-kumo-part='popup'],
 [data-kumo-component='Autocomplete'][data-kumo-part='popup'] {
   min-width: var(--bits-floating-anchor-width) !important;
@@ -146,18 +146,18 @@ h2 { font-size: var(--text-lg); font-weight: 600; margin-top: 24px; }
   cursor: pointer;
 }
 
-/* Popup outline offset (port kumo-binding.css:347) — dark mode offset inward
-   supaya outline selaras dengan geometri path arrow (inner vs outer stroke).
-   Dipakai: Popover, Tooltip. */
+/* Popup outline offset (port kumo-binding.css:347) — dark mode offsets inward
+   so the outline aligns with the arrow path geometry (inner vs outer stroke).
+   Used by: Popover, Tooltip. */
 [data-mode='dark'] .kumo-tooltip-popup,
 [data-mode='dark'] .kumo-popover-popup {
   outline-offset: -1px;
 }
 
-/* Popover arrow — penempatan 1:1 dengan `PopoverArrow` upstream (popover.tsx).
-   Arrow adalah anak langsung popup, jadi posisinya dibaca dari `data-side` popup
-   induk: tetap di tengah tepi yang menghadap trigger, dan ikut benar kalau
-   floating-ui membalik placement (flip). */
+/* Popover arrow — 1:1 placement with upstream `PopoverArrow` (popover.tsx).
+   The arrow is a direct child of the popup, so its position is derived from
+   the parent popup's `data-side`: it stays centered on the edge facing the
+   trigger, and stays correct when floating-ui flips the placement. */
 .kumo-popover-arrow {
   position: absolute;
   display: flex;
@@ -310,8 +310,8 @@ h2 { font-size: var(--text-lg); font-weight: 600; margin-top: 24px; }
 .kumo-prose :where(.not-prose) { font-size: inherit; line-height: inherit; }
 
 /* ─── Tabs: scroll-driven fade mask + hidden scrollbar ───────────────────
-   Ported 1:1 dari kumo-binding.css upstream. Scrollbar hanya disembunyikan
-   saat scroll-driven animations didukung; browser lama tetap pakai native. */
+   Ported 1:1 from upstream kumo-binding.css. The scrollbar is only hidden
+   when scroll-driven animations are supported; older browsers keep the native one. */
 
 @keyframes kumo-scroll-fade-x-left {
   from { --fade-left-n: 0; }
@@ -507,8 +507,8 @@ h2 { font-size: var(--text-lg); font-weight: 600; margin-top: 24px; }
     position: fixed;
     top: 8px;
     left: 8px;
-    /* Di bawah sidenav (90) supaya drawer menutupi hamburger saat terbuka;
-       tetap di atas topbar (10) dan scrim (85) menutupinya juga via scrim. */
+    /* Below the sidenav (90) so the drawer covers the hamburger when open;
+       still above the topbar (10), and the scrim (85) covers it too. */
     z-index: 60;
     width: 36px;
     height: 36px;

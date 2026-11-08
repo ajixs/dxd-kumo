@@ -16,13 +16,13 @@ let {
 
 let hasSections = $state(false);
 
-// Auto-detect: tandai root saat mount, cek ada Primary/Secondary.
-// Hindari bind:this (pernah break reaktivitas di SidebarNav).
+// Auto-detect: mark the root on mount, check for Primary/Secondary.
+// Avoid bind:this (it once broke reactivity in SidebarNav).
 function detectSections(node) {
   hasSections = node.querySelector("[data-kumo-layer-section]") !== null;
 }
 
-// Auto-detect: ada Primary/Secondary -> layered. Prop layered override manual.
+// Auto-detect: Primary/Secondary present -> layered. The `layered` prop overrides manually.
 let isLayered = $derived(layered ?? hasSections);
 </script>
 

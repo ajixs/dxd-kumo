@@ -1,18 +1,18 @@
-// Slider variants — 1:1 dari slider.tsx (size: sm|base).
-// Upstream live DOM (kumo-ui.com/components/slider, diukur 6 Nov 2026):
+// Slider variants — 1:1 from slider.tsx (size: sm|base).
+// Upstream live DOM (kumo-ui.com/components/slider, measured Nov 6 2026):
 //   root wrapper  : flex flex-col gap-2 data-disabled:opacity-50 (+ w-72 utk single default)
 //   shell (base)  : bg-kumo-recessed p-[3px] ring ring-kumo-line h-8 rounded-lg
 //   shell (sm)    : bg-kumo-recessed p-[3px] ring ring-kumo-line h-6 rounded-md
 //   thumb (base)  : group h-full w-4 rounded-md
 //   thumb (sm)    : group h-full w-4 rounded
 //   indicator     : box-content! bg-kumo-overlay shadow-sm ring ring-kumo-line
-//                   base -> rounded-md, sm -> rounded   (radius mengikuti size)
+//                   base -> rounded-md, sm -> rounded   (radius follows size)
 //   value badge   : rounded bg-kumo-contrast px-1.5 font-medium text-kumo-inverse text-sm
-//                   (posisi di bawah thumb, mt-[11px])
+//                   (positioned below the thumb, mt-[11px])
 //   min/max labels: flex justify-between text-kumo-subtle tabular-nums text-sm
 //
-// Catatan: thumb sm TETAP w-4 (16px) di upstream — bukan w-3.5. Yang menyusut
-// hanya tinggi shell (24px) sehingga thumb h-full = 18px.
+// Note: the sm thumb is STILL w-4 (16px) upstream — not w-3.5. Only the
+// shell height shrinks (24px), so the thumb with h-full = 18px.
 import { cn } from '../../utils/cn.js';
 import { resolveVariant } from '../../utils/resolve-variant.js';
 
@@ -35,7 +35,7 @@ export const KUMO_SLIDER_DEFAULT_VARIANTS = {
   size: 'base',
 };
 
-/** Return { shell, thumb, indicator } class strings dari size variant. */
+/** Return { shell, thumb, indicator } class strings for a size variant. */
 export function sliderVariants({ size = KUMO_SLIDER_DEFAULT_VARIANTS.size } = {}) {
   const v = resolveVariant(KUMO_SLIDER_VARIANTS.size, size, KUMO_SLIDER_DEFAULT_VARIANTS.size);
   const isSm = size === 'sm';

@@ -1,5 +1,5 @@
 <script>
-  // CommandPaletteFooter — container keyboard hints (children wajib).
+  // CommandPaletteFooter — keyboard hints container (children required).
   import { cn } from '../../utils/cn.js';
 
   let { children, class: klass = '', className = '', ...rest } = $props();

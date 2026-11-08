@@ -1,4 +1,4 @@
-// Autocomplete compound namespace untuk import granular.
+// Autocomplete compound namespace for granular imports.
 import AutocompleteRoot from './Autocomplete.svelte';
 import AutocompleteInputGroup from './AutocompleteInputGroup.svelte';
 import AutocompleteContent from './AutocompleteContent.svelte';

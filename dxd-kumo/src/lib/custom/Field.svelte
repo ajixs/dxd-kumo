@@ -18,7 +18,7 @@
     class: klass = '',
   } = $props();
 
-  // ID stabil: dari prop (Input) atau buat sendiri.
+  // Stable ID: from the (Input) prop or self-generated.
   const autoId = uniqueId('field');
   const id = $derived(fieldId ?? autoId);
   function focusControl() {

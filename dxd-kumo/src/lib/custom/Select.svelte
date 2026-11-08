@@ -1,23 +1,23 @@
 <script>
-  // Select — 1:1 port dari upstream packages/kumo/src/components/select/select.tsx
-  // (compound Select dengan Field wrapper, items normalization, object-value
-  // bridge, skeleton loading, error/description, dan portal popup).
+  // Select — 1:1 port of upstream packages/kumo/src/components/select/select.tsx
+  // (compound Select with Field wrapper, items normalization, object-value
+  // bridge, skeleton loading, error/description, and a portal popup).
   //
-  // Parity live kumo-ui.com/components/select (6 Nov 2026):
+  // Live parity kumo-ui.com/components/select (Nov 6 2026):
   //   trigger [role=combobox], popup [role=listbox], option [role=option],
   //   group [role=group], group label div (bits-ui GroupHeading),
   //   separator div role=presentation my-1 h-px bg-kumo-hairline,
-  //   caret svg 16 text-kumo-subtle, check svg 14 pada option terpilih.
+  //   caret svg 16 text-kumo-subtle, check svg 14 on the selected option.
   //
-  // Divergensi terdokumentasi:
-  // - bits-ui tidak punya Select.Positioner/Popup terpisah — Content merangkap
-  //   keduanya (PopperLayer). Kelas popup ditaruh di Content, kelas listbox di
+  // Documented divergences:
+  // - bits-ui has no separate Select.Positioner/Popup — Content doubles as
+  //   both (PopperLayer). Popup classes go on Content, listbox classes on
   //   Viewport.
-  // - bits-ui Select.Root hanya menerima string values. Object values
-  //   (demo Language/Author) di-bridge lewat registry key ↔ value
-  //   (SelectOption.registerValue) dan comparator isItemEqualToValue.
-  // - alignItemWithTrigger tidak ada di bits-ui — selalu anchored placement
-  //   (side/align/sideOffset), collision avoidance tetap flip otomatis.
+  // - bits-ui Select.Root only accepts string values. Object values
+  //   (Language/Author demo) are bridged via a registry key ↔ value
+  //   (SelectOption.registerValue) and the isItemEqualToValue comparator.
+  // - alignItemWithTrigger does not exist in bits-ui — always anchored
+  //   placement (side/align/sideOffset), collision avoidance still auto-flips.
   import { getContext, setContext, tick, untrack } from 'svelte';
   import { uniqueId } from './field-variants.js';
   import { Select as BitsSelect } from 'bits-ui';
@@ -93,9 +93,9 @@
   const normalizedItems = $derived(normalizeItems(items));
 
   // ---- object-value bridge: registry key ↔ value ----
-  // Entry map dari SelectOption yang sudah mount + dari items. Key primitive
-  // deterministik ('s:<v>'); object pakai counter. Comparator default:
-  // reference equality untuk object, === untuk primitive.
+  // Entry map from mounted SelectOptions + from items. Primitive keys are
+  // deterministic ('s:<v>'); objects use a counter. Default comparator:
+  // reference equality for objects, === for primitives.
   let childEntries = $state.raw({});
   let objectCounter = 0;
 
@@ -107,7 +107,7 @@
     if (v === null || v === undefined) return '';
     if (typeof v !== 'object') {
       const key = keyForPrimitive(v);
-      // Simpan juga entry primitive agar valueForKey() bisa invert.
+      // Also store the primitive entry so valueForKey() can invert.
       if (childEntries[key]?.value !== v) {
         untrack(() => {
           childEntries = { ...childEntries, [key]: { value: v } };
@@ -127,7 +127,7 @@
     if (normalizedItems) {
       for (const item of normalizedItems) {
         if (typeof item.value === 'object' && item.value !== null) {
-          // Object dari items: daftarkan deterministik per index jika belum ada.
+          // Object from items: register deterministically per index if not present yet.
           const existing = Object.entries(map).find(
             ([, e]) => equalsValue(e.value, item.value),
           );
@@ -164,7 +164,7 @@
     return entries[k]?.value ?? undefined;
   }
 
-  // Provide context untuk SelectOption.
+  // Provide context for SelectOption.
   setContext('kumo-select', {
     registerValue,
     get size() {
@@ -189,7 +189,7 @@
     return k ? [k] : [];
   });
 
-  // bits-ui hanya menerima string (single) / string[] (multiple).
+  // bits-ui only accepts string (single) / string[] (multiple).
   let primitiveValue = $state(multiple ? [] : '');
   $effect(() => {
     const next = multiple ? selectedKeys : (selectedKeys[0] ?? '');
@@ -204,16 +204,16 @@
     } else {
       resolved = next == null || next === '' ? undefined : valueForKey(next);
       if (resolved === undefined && next) {
-        // Primitive string fallback (belum teregistrasi).
+        // Primitive string fallback (not registered yet).
         resolved = next;
       }
     }
     if (!isControlled) innerValue = resolved;
-    // Tulis bindable SEBELUM callback (pola pitfall #3: tanpa ini parent
-    // binding revert per klik).
+    // Write the bindable BEFORE the callback (pitfall pattern #3: without
+    // this the parent binding reverts on every click).
     else value = resolved;
     onValueChange?.(resolved);
-    // Setelah tick, paksa sinkron ulang bila parent menolak (refuse) perubahan.
+    // After a tick, force a re-sync if the parent refuses the change.
     await tick();
     const want = multiple ? selectedKeys : (selectedKeys[0] ?? '');
     if (JSON.stringify(want) !== JSON.stringify(primitiveValue)) primitiveValue = want;
@@ -232,7 +232,7 @@
   const triggerAriaLabel = $derived(
     propAriaLabel ?? (!triggerLabelledBy ? fallbackLabel : undefined),
   );
-  // Exclude aria-label/labelledby dari spread trigger (kita pass eksplisit).
+  // Exclude aria-label/labelledby from the trigger spread (we pass them explicitly).
   const {
     'aria-label': _al,
     'aria-labelledby': _alb,
@@ -251,7 +251,7 @@
   );
   const iconStyles = $derived(KUMO_SELECT_TRIGGER_ICONS[size] ?? KUMO_SELECT_TRIGGER_ICONS.base);
 
-  // ---- auto options dari items (upstream select.tsx:432-437) ----
+  // ---- auto options from items (upstream select.tsx:432-437) ----
   const showAutoOptions = $derived(!children && normalizedItems);
 
   // ---- value display ----
@@ -313,10 +313,10 @@
     items={normalizedItems}
   >
     {#if label && useFieldWrapper}
-      <!-- Label DI DALAM control (parity upstream select.tsx:468-480):
+      <!-- Label INSIDE the control (parity upstream select.tsx:468-480):
            SelectBase.Label m-0 text-base font-medium text-kumo-default select-none
-           + Label asContent. Field menyembunyikan label html (hideLabel) agar
-           tidak ada hover/focus coupling native <label> ke trigger. -->
+           + Label asContent. Field hides the html label (hideLabel) so there
+           is no native <label> hover/focus coupling to the trigger. -->
       <div
         id={labelId}
         class="m-0 text-base font-medium text-kumo-default select-none"
@@ -343,7 +343,7 @@
           <!-- parity upstream select.tsx:503 -->
           <span class="min-w-0 truncate data-[placeholder]:text-kumo-placeholder">{placeholder}</span>
         {:else if renderValue}
-          <!-- parity upstream: trigger value dalam nested span (select.tsx:503:
+          <!-- parity upstream: trigger value in a nested span (select.tsx:503:
                <span><span>Name, Location, Size</span></span>) -->
           <span class="min-w-0 truncate" data-kumo-part="value">
             <span>{renderValue(currentValue)}</span>

@@ -1,7 +1,7 @@
 <script>
-  // CommandPaletteItem — port dari upstream CommandPalette.Item.
-  // Render BitsCombobox.Item langsung (bukan AutocompleteItem) agar class
-  // default AutocompleteItem (grid + check icon) tidak ikut.
+  // CommandPaletteItem — port of upstream CommandPalette.Item.
+  // Render BitsCombobox.Item directly (not AutocompleteItem) so the
+  // AutocompleteItem defaults (grid + check icon) don't apply.
   // Highlight + click consumer dilaporkan ke PanelContext (bridge Enter/Cmd+Enter).
   import { getContext } from 'svelte';
   import { Combobox as BitsCombobox } from 'bits-ui';

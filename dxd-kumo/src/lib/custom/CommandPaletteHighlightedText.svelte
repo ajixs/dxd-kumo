@@ -1,7 +1,7 @@
 <script>
-  // CommandPaletteHighlightedText — pure rendering port dari upstream.
-  // highlights: [start, end][] dengan end INCLUSIVE. Range yang overlap
-  // atau adjacent di-merge. Render <mark class="rounded-sm bg-kumo-warning/50 text-kumo-default">.
+  // CommandPaletteHighlightedText — pure rendering port of upstream.
+  // highlights: [start, end][] with INCLUSIVE end. Overlapping ranges
+  // or adjacent ones are merged. Render <mark class="rounded-sm bg-kumo-warning/50 text-kumo-default">.
   let { text = '', highlights = undefined, className = '' } = $props();
 
   const parts = $derived.by(() => {

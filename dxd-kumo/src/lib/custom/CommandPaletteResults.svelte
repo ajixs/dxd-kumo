@@ -1,9 +1,9 @@
 <script>
   // CommandPaletteResults — iterator groups (space-y-3).
-  // Upstream: `<Autocomplete.List className="space-y-3">` di mana List
-  // base-ui adalah div polos — viewport scrollable adalah peran
-  // CommandPaletteList. Memakai AutocompleteList (BitsCombobox.Viewport
-  // + overflow/flex-1) di sini menciptakan viewport nested.
+  // Upstream: `<Autocomplete.List className="space-y-3">` where the List
+  // in base-ui is a plain div — the scrollable viewport is the
+  // CommandPaletteList's role. Using AutocompleteList (BitsCombobox.Viewport
+  // + overflow/flex-1) here would create a nested viewport.
   import { getContext } from 'svelte';
   import { cn } from '../../utils/cn.js';
   import AutocompleteItem from './AutocompleteItem.svelte';

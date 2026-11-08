@@ -119,7 +119,7 @@
   .snippet-pre {
     background: var(--color-kumo-recessed);
   }
-  /* Shiki: light pakai inline style bawaan Shiki; dark override via data-mode (1:1 global.css source) */
+  /* Shiki: light uses Shiki's built-in inline style; dark overrides via data-mode (1:1 global.css source) */
   .snippet-block :global(pre.shiki) {
     border: 1px solid var(--color-kumo-hairline);
   }

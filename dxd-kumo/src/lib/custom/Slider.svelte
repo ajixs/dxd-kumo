@@ -22,30 +22,30 @@
     ...rest
   } = $props();
 
-  // bits-ui pilih state single vs multi dari prop `type` (bukan dari bentuk
-  // value), dan jalur multi memanggil value.some() langsung — value number /
-  // undefined membuatnya crash. Tipe di-snapshot sekali dari defaultValue:
-  // array => 'multiple' (range), selain itu 'single'.
+  // bits-ui picks single vs multi state from the `type` prop (not from the
+  // value's shape), and the multi path calls value.some() directly — a number /
+  // undefined value crashes it. The type is snapshotted once from defaultValue:
+  // array => 'multiple' (range), anything else 'single'.
   // svelte-ignore state_referenced_locally
   const sliderType = Array.isArray(defaultValue) ? 'multiple' : 'single';
 
-  // Controlled iff parent supplied `value` up front — snapshot sekali (pola
-  // RadioGroup): uncontrolled handler menulis bindable, jadi derive akan
-  // flip jadi controlled setelah klik pertama dan nilai terkunci.
+  // Controlled iff parent supplied `value` up front — snapshot once
+  // (RadioGroup pattern): the uncontrolled handler writes the bindable, so
+  // deriving would flip it to controlled after the first click and lock the value.
   // svelte-ignore state_referenced_locally
   const isControlled = value !== undefined;
 
-  // Nilai internal untuk mode uncontrolled — selalu berbentuk yang benar
-  // sesuai sliderType (number utk single, array utk multiple).
+  // Internal value for uncontrolled mode — always kept in the correct
+  // shape per sliderType (number for single, array for multiple).
   const coerce = (v) =>
     sliderType === 'multiple'
       ? (Array.isArray(v) ? [...v] : [v])
       : (Array.isArray(v) ? (v[0] ?? min) : (v ?? min));
   let innerValue = $state(coerce(defaultValue));
 
-  // bits-ui menulis ke bindable; effect menjaga sinkron dengan nilai parent
-  // atau state internal. Referensi props langsung di effect penting agar update
-  // eksternal (rerender/binding parent) mengubah thumb.
+  // bits-ui writes into the bindable; the effect keeps it in sync with the
+  // parent value or internal state. Referencing the prop directly in the effect
+  // matters so external updates (parent rerender/binding) move the thumb.
   let primitiveValue = $state(coerce(isControlled ? value : innerValue));
   $effect(() => {
     primitiveValue = coerce(isControlled ? value : innerValue);
@@ -54,8 +54,8 @@
   function handleValueChange(next) {
     const resolved = coerce(next);
     if (isControlled) {
-      // Controlled: tulis bindable dulu supaya parent yang bind:value ikut
-      // sinkron — tanpa ini tiap drag revert ke nilai parent yang lama.
+      // Controlled: write the bindable first so the parent with bind:value
+      // stays in sync — without this every drag reverts to the parent's old value.
       value = resolved;
       onValueChange?.(resolved);
       return;
@@ -66,10 +66,10 @@
 
   const variants = $derived(sliderVariants({ size }));
   // Upstream: textSize = size === "sm" ? "text-xs" : "text-sm" (label, badge,
-  // min/max). Sebelumnya selalu text-sm sehingga slider sm kelebihan besar.
+  // min/max). Previously always text-sm, making the sm slider oversized.
   const textSize = $derived(size === 'sm' ? 'text-xs' : 'text-sm');
 
-  /** Format satu nilai thumb untuk badge di bawah thumb. */
+  /** Format a single thumb value for the badge below the thumb. */
   function formatValue(v) {
     if (!format) return v;
     if (typeof format === 'function') return format(v);
@@ -98,7 +98,7 @@
     </div>
   {/if}
 
-  <!-- shell recessed: track background; bits-ui Root jadi control di dalamnya -->
+  <!-- recessed shell: track background; the bits-ui Root becomes the control inside it -->
   <div class={cn('bg-kumo-recessed p-[3px] ring ring-kumo-line', variants.shell)}>
     <BitsSlider.Root
       type={sliderType}
@@ -118,7 +118,7 @@
       {...rest}
     >
       {#snippet children({ tickItems, thumbItems })}
-        <!-- indicator (filled range) HARUS dirender SEBELUM thumb: upstream
+        <!-- the indicator (filled range) MUST render BEFORE the thumb: upstream
              menaruh BaseSlider.Indicator sebagai anak pertama Track, sehingga
              thumb + garis grip-nya menimpa fill. Kalau Range ditaruh setelah
              thumb, fill menutupi grip dan thumb tampak sebagai blok putih polos
@@ -145,12 +145,12 @@
               variants.thumb
             )}
           >
-            <!-- grip indicator di tengah thumb -->
+            <!-- grip indicator in the center of the thumb -->
             <span
               aria-hidden="true"
               class="absolute top-1/2 left-1/2 h-1/2 w-0.5 -translate-1/2 rounded-full bg-kumo-contrast/25"
             ></span>
-            <!-- value badge di bawah thumb (upstream: top-full mt-[11px]) -->
+            <!-- value badge below the thumb (upstream: top-full mt-[11px]) -->
             <span
               aria-hidden="true"
               class={cn(

@@ -1,17 +1,17 @@
 <script>
   // Autocomplete — free-form text input + filtered suggestion list.
-  // Berdiri di atas bits-ui Combobox Root (same machinery as Kumo Combobox/Select).
+  // Built on bits-ui Combobox Root (same machinery as Kumo Combobox/Select).
   //
   // Parity upstream kumo-ui Autocomplete:
   //   input [role=combobox] aria-haspopup=listbox, free-form value
-  //   (value TIDAK constrained ke list), popup [role=listbox], item [role=option],
+  //   (value is NOT constrained to the list), popup [role=listbox], item [role=option],
   //   filter default = contains case-insensitive, arrow-key nav + Enter selects,
   //   Escape closes without clearing, click-outside closes.
   //
   // Divergensi vs Combobox:
-  // - value = teks bebas (input text), bukan key dari items list.
-  // - Item dipilih → bits-ui menulis label item ke input → value sinkron.
-  // - Query TIDAK direset saat popup tertutup (free-form text dipertahankan).
+  // - value = free-form text (input text), not a key from the items list.
+  // - Item selected → bits-ui writes the item label to the input → value syncs.
+  // - Query is NOT reset when the popup closes (free-form text is kept).
   import { setContext } from 'svelte';
   import { Combobox as BitsCombobox } from 'bits-ui';
   import { contains } from './combobox-filter.js';
@@ -75,7 +75,7 @@
   }
   const normalizedItems = $derived(normalizeItems(items));
 
-  // ---- inputValue = teks bebas (query) ----
+  // ---- inputValue = free-form text (query) ----
   let inputValue = $state(value ?? defaultValue ?? '');
 
   // Sync external value (controlled mode)
@@ -83,8 +83,8 @@
     if (value !== undefined && value !== inputValue) inputValue = value;
   });
 
-  // Free-form: setiap perubahan teks = perubahan value publik.
-  // Item dipilih → bits-ui menulis label ke input → oninput → value = label.
+  // Free-form: every text change = a public value change.
+  // Item selected → bits-ui writes the label to the input → oninput → value = label.
   function syncValue() {
     value = inputValue;
     onValueChange?.(inputValue);
@@ -118,12 +118,12 @@
     });
   }
 
-  // ---- bits-ui value: internal, free-form → pakai inputValue sebagai "value" ----
-  // bits-ui Combobox Root butuh `value` = key item yang dipilih. Untuk
-  // free-form, kita pakai inputValue sebagai key: saat item dipilih,
+  // ---- bits-ui value: internal, free-form → use inputValue as the "value" ----
+  // The bits-ui Combobox Root needs `value` = the selected item's key. For
+  // free-form, we use inputValue as the key: when an item is selected,
   // bits-ui onValueChange memberi label item → inputValue disinkron.
   function handleBitsValueChange(key) {
-    // key = label string dari item yang dipilih (labelFor)
+    // key = the label string of the selected item (labelFor)
     inputValue = key ?? '';
     syncValue();
   }
@@ -146,8 +146,8 @@
     filterItems,
     matches,
     labelOf,
-    // Teks yang ditulis bits-ui ke input setelah item dipilih.
-    // Fallback labelOf: item nested (di dalam Group) tidak ada di normalizedItems.
+    // The text bits-ui writes to the input after an item is selected.
+    // labelOf fallback: nested items (inside a Group) are not in normalizedItems.
     valueTextFor(v) {
       const hit = normalizedItems.find((it) => it.raw === v || it.label === v || it.value === v);
       if (hit) return hit.label;

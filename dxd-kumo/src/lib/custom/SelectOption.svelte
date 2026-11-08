@@ -1,14 +1,14 @@
 <script>
-  // SelectOption — 1:1 port dari upstream Select.Option
+  // SelectOption — 1:1 port of upstream Select.Option
   // (select.tsx:625-658).
   //
-  // Bridge object-value: bits-ui hanya menerima string values, jadi option
-  // mendaftarkan value-nya ke registry root dan memakai key hasil bridge
-  // sebagai item value. Primitive → key deterministik 's:<v>'; object →
-  // 'o:<n>' unik per mount (parity dengan `option-${index}` upstream).
+  // Object-value bridge: bits-ui only accepts string values, so an option
+  // registers its value with the root registry and uses the bridged key as
+  // the item value. Primitive → deterministic key 's:<v>'; object →
+  // 'o:<n>' unique per mount (parity with upstream `option-${index}`).
   //
-  // bits-ui v2 tidak punya Select.ItemText — children dirender langsung di
-  // dalam Item (textContent dipakai untuk typeahead via resolveItemLabel).
+  // bits-ui v2 has no Select.ItemText — children are rendered directly
+  // inside Item (textContent is used for typeahead via resolveItemLabel).
   import { getContext } from 'svelte';
   import { Select as BitsSelect } from 'bits-ui';
   import { cn } from '../../utils/cn.js';
@@ -24,7 +24,7 @@
     ...rest
   } = $props();
 
-  // Root context: registrasi value→key untuk object-value bridge.
+  // Root context: value→key registration for the object-value bridge.
   const rootCtx = getContext('kumo-select') ?? null;
   const itemKey = rootCtx?.registerValue
     ? rootCtx.registerValue(value)
@@ -60,10 +60,10 @@
          <span data-selected aria-hidden="true">
            <CheckIcon size="1em" fill="currentColor" />
          </span>
-         Icon selalu dirender; CSS [data-selected] atau sibling selector
-         menentukan visibilitas agar tidak ada layout shift saat pilih. -->
+         The icon is always rendered; CSS [data-selected] or a sibling
+         selector controls visibility so selecting causes no layout shift. -->
     <div>{@render children?.()}</div>
-    <!-- Check indicator: selalu di-DOM (parity live), tampil saat selected. -->
+    <!-- Check indicator: always in the DOM (live parity), shown when selected. -->
     <span data-selected aria-hidden="true">
       <Icon name="check" size="1em" class="fill-current" />
     </span>

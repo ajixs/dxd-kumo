@@ -1,17 +1,17 @@
 <script>
-  // ComboboxTriggerValue — 1:1 port dari upstream Combobox.TriggerValue
-  // (combobox.tsx:283-320). Trigger button yang menampilkan value terpilih,
-  // dipakai untuk mode "searchable inside" (popup punya Input sendiri).
+  // ComboboxTriggerValue — 1:1 port of upstream Combobox.TriggerValue
+  // (combobox.tsx:283-320). Trigger button that shows the selected value,
+  // used in "searchable inside" mode (the popup has its own Input).
   //
-  // Live parity: button [role=combobox] dengan kelas input (h-9 bg-kumo-control
-  // ring ring-kumo-line) + caret icon absolute kanan; placeholder muncul saat
-  // belum ada value dengan warna text-kumo-placeholder.
+  // Live parity: button [role=combobox] with the input classes (h-9 bg-kumo-control
+  // ring ring-kumo-line) + absolute right caret icon; the placeholder appears
+  // when there is no value yet, in the text-kumo-placeholder color.
   //
-  // Divergensi: bits-ui tidak punya part yang mengekspos selectedLabel ke
-  // consumers; label diambil dari children (renderValue) atau placeholder.
-  // Selain itu bits-ui 2.20.3 Trigger tidak mendaftarkan triggerNode ke
-  // floating root — element ini mendaftarkan dirinya sebagai anchor via
-  // context agar Content terposisi benar.
+  // Divergence: bits-ui has no part that exposes selectedLabel to
+  // consumers; the label comes from children (renderValue) or the placeholder.
+  // Additionally, the bits-ui 2.20.3 Trigger doesn't register a triggerNode with
+  // the floating root — this element registers itself as the anchor via
+  // context so the Content positions correctly.
   import { getContext } from 'svelte';
   import { Combobox as BitsCombobox } from 'bits-ui';
   import { cn } from '../../utils/cn.js';
@@ -29,7 +29,7 @@
 
   const ctx = getContext('kumo-combobox') ?? { size: 'base', hasError: false };
   let triggerEl = $state(null);
-  // Daftarkan element ini sebagai anchor popup (lihat catatan di atas).
+  // Register this element as the popup anchor (see note above).
   $effect(() => {
     if (triggerEl) ctx.registerAnchor?.(triggerEl);
   });

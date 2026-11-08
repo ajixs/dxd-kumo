@@ -1,11 +1,11 @@
-/** Combobox granular barrel — 1:1 port dari upstream
+/** Combobox granular barrel — 1:1 port of upstream
  *  packages/kumo/src/components/combobox/index.ts.
  *
- *  Export shape: `Combobox` (compound namespace) dan parts
+ *  Export shape: `Combobox` (compound namespace) and parts
  *  `TriggerInput`, `TriggerValue`, `TriggerMultipleWithInput`, `Content`,
  *  `Item`, `Empty`, `Chip`, `List`, `Group`, `GroupLabel`.
  *
- *  Divergensi dari bits-ui 2.20.3 terdokumentasi di Combobox.svelte.
+ *  Divergences from bits-ui 2.20.3 are documented in Combobox.svelte.
  */
 import ComboboxRoot from '../custom/Combobox.svelte';
 import ComboboxTriggerInput from '../custom/ComboboxTriggerInput.svelte';

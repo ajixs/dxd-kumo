@@ -101,7 +101,7 @@ describe('Select', () => {
         children: undefined
       }
     });
-    // Gunakan snippet group via items saja; group diuji lewat fixture compound
+    // Use only group snippets via items; groups are tested via the compound fixture
     await fireEvent.click(getByRole('combobox'));
     await tick();
     const doc = container.ownerDocument;
@@ -169,7 +169,7 @@ describe('Select', () => {
         children: undefined
       }
     });
-    // Diuji via fixture Grouped karena membutuhkan snippet children
+    // Tested via the Grouped fixture because it needs snippet children
     expect(getByRole('combobox')).toBeInTheDocument();
   });
 

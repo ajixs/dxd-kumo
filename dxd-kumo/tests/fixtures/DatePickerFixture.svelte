@@ -1,5 +1,5 @@
 <script>
-  // Fixture — host untuk DatePicker interaction tests (mode single/multiple/range,
+  // Fixture — host for DatePicker interaction tests (single/multiple/range modes,
   // controlled month, caption dropdown).
   import DatePicker from '../../src/lib/custom/DatePicker.svelte';
 

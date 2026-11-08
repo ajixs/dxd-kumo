@@ -25,7 +25,7 @@
     { key: 'blocks', title: 'Blocks', items: NAV_BLOCKS }
   ];
 
-  // Derived per-group agar template subscribe ke signal expanded.
+  // Derived per-group so the template subscribes to the expanded signal.
   const groupsState = $derived(
     GROUPS.map((g) => ({
       ...g,

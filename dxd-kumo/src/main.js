@@ -2,7 +2,7 @@ import './app.css';
 import App from './App.svelte';
 import { mount } from 'svelte';
 
-// Terapkan theme tersimpan SEBELUM mount (anti-FOUC + konsisten habis reload).
+// Apply the stored theme BEFORE mount (anti-FOUC + consistent after reload).
 try {
   const m = localStorage.getItem('kumo-mode');
   if (m === 'light' || m === 'dark') document.documentElement.dataset.mode = m;

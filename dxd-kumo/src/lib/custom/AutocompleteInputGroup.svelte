@@ -1,6 +1,6 @@
 <script>
-  // AutocompleteInputGroup — 1:1 port dari upstream Autocomplete.InputGroup.
-  // Input text free-form; klik/fokus membuka popup; typing mem-filter list.
+  // AutocompleteInputGroup — 1:1 port of upstream Autocomplete.InputGroup.
+  // Free-form text input; click/focus opens the popup; typing filters the list.
   import { getContext } from 'svelte';
   import { Combobox as BitsCombobox } from 'bits-ui';
   import { cn } from '../../utils/cn.js';
@@ -15,7 +15,7 @@
 
   const ctx = getContext('kumo-autocomplete') ?? { size: 'base', hasError: false };
 
-  // Anchor untuk popup — elemen full-width, dipakai customAnchor di Content.
+  // Anchor for the popup — full-width element, used as customAnchor in Content.
   let anchorEl = $state(null);
   $effect(() => {
     if (anchorEl) ctx.registerAnchor?.(anchorEl);
@@ -31,12 +31,12 @@
     ),
   );
 
-  // Klik input membuka popup — parity Base UI live behavior.
+  // Clicking the input opens the popup — Base UI live behavior parity.
   function handleInputClick() {
     if (!ctx.open) ctx.setOpen?.(true);
   }
 
-  // Ketik → sinkronkan ke layer filter + public value (free-form).
+  // Typing → sync to the filter layer + public value (free-form).
   function handleInput(event) {
     ctx.setInputValue?.(event.currentTarget.value);
   }

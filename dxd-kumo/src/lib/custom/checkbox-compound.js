@@ -2,9 +2,9 @@
  * Checkbox compound namespace — 1:1 port of upstream `packages/kumo/src/components/checkbox/index.ts`.
  *
  * Export shape mirrors Base UI's Object.assign surface so that
- * `<Checkbox.Group>`, `<Checkbox.Item>` dan `<Checkbox.Legend>` resolve saat
- * compile time. Tiga entry point tersedia (compound, named import, granular
- * barrel) tanpa perbedaan perilaku.
+  * `<Checkbox.Group>`, `<Checkbox.Item>` and `<Checkbox.Legend>` resolve at
+  * compile time. Three entry points are available (compound, named import, granular
+  * barrel) with no behavioral difference.
  */
 import CheckboxRoot from './Checkbox.svelte';
 import CheckboxItem from './CheckboxItem.svelte';

@@ -1,9 +1,9 @@
 <script>
-  // CommandPaletteInput — port dari upstream CommandPalette.Input.
+  // CommandPaletteInput — port of upstream CommandPalette.Input.
   // InputHeader (leading magnifying glass) + BitsCombobox.Input.
-  // - Escape → onClose() dari DialogContext.
+  // - Escape → onClose() from the DialogContext.
   // - Enter / Cmd+Enter → panelCtx.onInputKeyDown() (keyboard select bridge).
-  // - Typing → sinkron ke layer filter via ctx.setInputValue.
+  // - Typing → sync to the filter layer via ctx.setInputValue.
   import { getContext } from 'svelte';
   import { Combobox as BitsCombobox } from 'bits-ui';
   import { cn } from '../../utils/cn.js';
@@ -30,8 +30,8 @@
     if (autoFocus && inputEl) inputEl.focus();
   });
 
-  // Sinkronkan controlled value ke DOM input (bits-ui Combobox.Input
-  // memelihara nilai DOM sendiri; layer kumo punya state terpisah).
+  // Sync the controlled value to the DOM input (the bits-ui Combobox.Input
+  // maintains its own DOM value; the kumo layer has separate state).
   $effect(() => {
     if (!inputEl || !acCtx) return;
     const v = acCtx.inputValue ?? '';
@@ -39,13 +39,13 @@
   });
 
   function handleKeyDown(e) {
-    // Consumer handler dulu (mis. custom Escape/Backspace behavior).
+    // Consumer handler first (e.g. custom Escape/Backspace behavior).
     onKeyDown?.(e);
-    // Catatan: bits-ui memanggil preventDefault() untuk Enter sendiri,
-    // jadi cek defaultPrevented hanya relevan untuk key lain (Escape).
+    // Note: bits-ui calls preventDefault() for Enter itself,
+    // so the defaultPrevented check only matters for other keys (Escape).
     if (e.defaultPrevented && e.key !== 'Enter') return;
 
-    // Escape → tutup dialog.
+    // Escape → close the dialog.
     if (e.key === 'Escape' && dialogCtx?.onClose) {
       e.preventDefault();
       e.stopPropagation?.();
@@ -60,8 +60,8 @@
     acCtx?.setInputValue?.(e.currentTarget.value);
   }
 
-  // Action (bukan onkeydown pada div) supaya tidak memicu warning
-  // a11y svelte-check; keydown bubbling dari input tetap tertangkap.
+  // Action (not onkeydown on the div) so it doesn't trigger
+  // svelte-check a11y warnings; keydown bubbling from the input is still captured.
   function keydownTrap(node) {
     const listener = (e) => handleKeyDown(e);
     node.addEventListener('keydown', listener);

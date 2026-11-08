@@ -1,9 +1,9 @@
 <script>
-  // TagInput — 1:1 port dari components/tag-input/tag-input.tsx.
+  // TagInput — 1:1 port of components/tag-input/tag-input.tsx.
   //
-  // Creatable multi-value input: nilai dipisahkan koma/newline, commit pada
-  // Enter / comma / Tab / blur, paste multi-nilai menggabungkan ke draft di
-  // posisi caret, duplikat diabaikan, validasi + maxValues menghasilkan feedback.
+  // Creatable multi-value input: values separated by comma/newline, committed
+  // on Enter / comma / Tab / blur, multi-value paste merges into the draft at
+  // the caret position, duplicates are ignored, validation + maxValues yield feedback.
   import { cn } from '../../utils/cn.js';
   import { inputVariants } from './input-variants.js';
   import { normalizeFieldError, uniqueId } from './field-variants.js';
@@ -57,7 +57,7 @@
   });
 
   // ---- controlled vs uncontrolled ----
-  // Flag ditangkap sekali; jangan $derived (pitfall interaksi balik).
+  // The flag is captured once; do not use $derived (feedback-interaction pitfall).
   // svelte-ignore state_referenced_locally
   const isControlled = value !== undefined;
   // svelte-ignore state_referenced_locally
@@ -110,10 +110,10 @@
   function handleKeyDown(event) {
     onKeyDownProp?.(event);
     if (event.defaultPrevented || readOnly) return;
-    // Sinkronkan draft dari DOM untuk event keydown yang datang setelah native
-    // input editing (browser automation dan IME dapat melewati input binding).
+    // Sync the draft from the DOM for keydown events arriving after native
+    // input editing (browser automation and IME can bypass the input binding).
     const draft = syncDraft(event);
-    // Enter/Tab/comma saat IME menyusun hanya mengonfirmasi konversi, bukan tag.
+    // Enter/Tab/comma during IME composition only confirms the conversion, not a tag.
     if (event.isComposing || event.keyCode === 229) return;
     const currentDraft = event.currentTarget.value;
     if (!currentDraft && event.key === 'Backspace') {

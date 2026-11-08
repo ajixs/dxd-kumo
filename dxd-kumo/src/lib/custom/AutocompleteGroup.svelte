@@ -1,7 +1,7 @@
 <script>
-  // AutocompleteGroup — port dari upstream Autocomplete.Group.
-  // Mode iterator (items + label) mengiterasi item yang lolos filter;
-  // mode manual (children) dirender satu kali — consumer memakai GroupLabel sendiri.
+  // AutocompleteGroup — port of upstream Autocomplete.Group.
+  // Iterator mode (items + label) iterates the items that pass the filter;
+  // manual mode (children) renders once — the consumer provides its own GroupLabel.
   import { getContext } from 'svelte';
   import { Combobox as BitsCombobox } from 'bits-ui';
   import { cn } from '../../utils/cn.js';

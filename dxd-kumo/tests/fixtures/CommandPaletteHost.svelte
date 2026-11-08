@@ -1,6 +1,6 @@
 <script>
-  // Fixture host untuk test CommandPalette — struktur sama dengan
-  // renderCommandPalette di upstream command-palette.test.tsx.
+  // Fixture host for CommandPalette tests — same structure as
+  // renderCommandPalette in upstream command-palette.test.tsx.
   import CommandPalette from '../../src/lib/custom/command-palette-compound.js';
 
   let {

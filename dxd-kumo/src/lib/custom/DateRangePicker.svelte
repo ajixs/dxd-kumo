@@ -5,8 +5,8 @@
   // "Use DatePicker with mode="range" instead. DateRangePicker will be
   // removed in a future release."
   //
-  // Port ini adalah compatibility alias: meneruskan seluruh props ke
-  // <DatePicker mode="range">. Tidak ada halaman docs (paritas upstream).
+  // This port is a compatibility alias: Forwards all props to
+  // <DatePicker mode="range">. No docs page (upstream parity).
   import { cn } from '../../utils/cn.js';
   import DatePicker from './DatePicker.svelte';
 

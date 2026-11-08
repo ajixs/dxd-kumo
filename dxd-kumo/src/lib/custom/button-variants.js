@@ -152,12 +152,12 @@ export function getEmphasisStyle(variant) {
   const gradientEnd = token;
 
   return {
-    // Inline background langsung (bukan via var): style object Svelte
-    // dilewatkan sebagai atribut string, jadi properti standar ini yang
-    // menjamin tombol tidak transparan.
+    // Inline background directly (not via var): Svelte style objects
+    // are passed as a string attribute, so these standard properties
+    // guarantee the button isn't transparent.
     backgroundColor: bg,
     backgroundImage: `linear-gradient(to bottom, ${gradientStart}, ${gradientEnd})`,
-    // Vars tetap dipertahankan untuk ring + span overlay gradient + hover.
+    // Vars are kept for the ring + gradient overlay span + hover.
     '--kumo-button-emphasis-ring': ring,
     '--kumo-button-emphasis-bg': bg,
     '--kumo-button-emphasis-gradient-start': gradientStart,

@@ -1,7 +1,7 @@
 <script>
-  // SelectGroup — 1:1 port dari upstream Select.Group
-  // (select.tsx:663-688). Wrapper di atas bits-ui Select.Group yang
-  // merender div role=group + aria-labelledby dari heading di dalamnya.
+  // SelectGroup — 1:1 port of upstream Select.Group
+  // (select.tsx:663-688). Wrapper over bits-ui Select.Group that renders
+  // a div role=group + aria-labelledby from the heading inside it.
   import { Select as BitsSelect } from 'bits-ui';
   import { cn } from '../../utils/cn.js';
 

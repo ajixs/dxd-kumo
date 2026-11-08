@@ -1,7 +1,7 @@
 <script>
-  // Fixture one-way — parity dengan pola demo docs: `selected={value}` satu arah
-  // + `onChange` yang meng-update state parent (bukan bind:). Regresi untuk
-  // anomali "marker data-selected tidak update saat one-way".
+  // One-way fixture — parity with the docs demo pattern: `selected={value}` one-way
+  // + `onChange` updating parent state (not bind:). Regression for the
+  // "marker data-selected doesn't update in one-way" anomaly.
   import DatePicker from '../../src/lib/custom/DatePicker.svelte';
 
   let {
@@ -31,7 +31,7 @@
 >
 </DatePicker>
 
-<!-- Simulasi preset: parent meng-assign selected dari luar (one-way). -->
+<!-- Preset simulation: parent assigns selected from outside (one-way). -->
 {#if presetRange}
   <button type="button" data-testid="dp-preset" onclick={() => (selected = presetRange)}>preset</button>
 {/if}

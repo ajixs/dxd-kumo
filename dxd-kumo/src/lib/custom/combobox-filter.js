@@ -1,10 +1,10 @@
 // combobox-filter.js — parity upstream `Combobox.useFilter()` (Base UI).
 // Upstream: filtering case- AND accent-insensitive by default (Intl.Collator
-// under the hood). Implementasi port memakai normalisasi NFD + strip diakritik
-// lalu lowercase, yang setara untuk pencarian substring.
+// under the hood). This port's implementation uses NFD normalization + diacritic
+// stripping then lowercase, which is equivalent for substring search.
 //
-// Catatan: dipakai juga sebagai default filter root, jadi item berbentuk
-// string maupun object { value, label } sama-sama didukung.
+// Note: Also used as the root default filter, so both string
+// items and { value, label } objects are supported.
 
 function stripDiacritics(input) {
   return String(input ?? '')

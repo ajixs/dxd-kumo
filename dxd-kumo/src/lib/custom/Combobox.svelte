@@ -1,8 +1,8 @@
 <script>
-  // Combobox — compound Combobox di atas bits-ui Combobox (Base UI).
+  // Combobox — compound Combobox on top of bits-ui Combobox (Base UI).
   // Parity live kumo-ui.com/components/combobox (7 Nov 2026).
   //
-  // Struktur:
+  // Structure:
   //   <Combobox>                        ← Root / wrapper (Field + value bridge)
   //     <ComboboxTriggerInput />         ← input + clear + trigger button
   //     <ComboboxContent>               ← portal popup
@@ -15,16 +15,16 @@
   //     </ComboboxContent>
   //   </Combobox>
   //
-  // Divergensi dari bits-ui 2.20.3:
-  // - bits-ui tidak punya Chip/ChipRemove/TriggerValue/TriggerMultipleWithInput/
-  //   List/Empty — diimplementasikan layer port.
-  // - bits-ui Combobox.Input sudah punya input di dalam popup (searchable-inside);
-  //   TriggerInput adalah Input di luar popup (searchable-outside).
-  // - bits-ui tidak memfilter items; filter dilakukan layer port berdasarkan
-  //   inputValue bindable dari Root.
-  // - bits-ui tidak punya Clear part; clear button native pakai onOpenChange.
-  // - bits-ui Root hanya terima string; object values di-bridge lewat registry
-  //   key ↔ value (pola Select).
+  // Divergences from bits-ui 2.20.3:
+  // - bits-ui has no Chip/ChipRemove/TriggerValue/TriggerMultipleWithInput/
+  //   List/Empty — implemented in the port layer.
+  // - bits-ui Combobox.Input already has an input inside the popup (searchable-inside);
+  //   TriggerInput is an Input outside the popup (searchable-outside).
+  // - bits-ui does not filter items; filtering is done by the port layer based on
+  //   the Root's bindable inputValue.
+  // - bits-ui has no Clear part; the native clear button uses onOpenChange.
+  // - the bits-ui Root only accepts strings; object values are bridged via a key ↔ value
+  //   registry (Select pattern).
   import { setContext, tick, untrack } from 'svelte';
   import { Combobox as BitsCombobox } from 'bits-ui';
   import { contains } from './combobox-filter.js';
@@ -65,14 +65,14 @@
     ...rest
   } = $props();
 
-  // ---- error / hasError — didefinisikan sebelum context ----
+  // ---- error / hasError — defined before the context ----
   const errorObj = $derived(normalizeFieldError(error));
   const hasError = $derived(Boolean(errorObj));
 
-  // ---- open state (di-bind ke bits-ui Root) ----
+  // ---- open state (bound to the bits-ui Root) ----
   let isOpen = $state(false);
 
-  // ---- input value (di-bind dari Root) ----
+  // ---- input value (bound from the Root) ----
   let bitsInputValue = $state('');
 
   // ---- filter (layer port; parity upstream Base UI: contains, case+accent-insensitive) ----
@@ -84,7 +84,7 @@
     return String(item);
   }
 
-  // Predikat filter untuk satu raw item.
+  // Filter predicate for a single raw item.
   function matches(item) {
     const fn = filter === null ? null : (filter ?? defaultFilter);
     if (!fn) return true;
@@ -96,17 +96,17 @@
     }
   }
 
-  // Label efektif: prioritas label dari Collection (createItems) untuk objek
-  // domain seperti { id, name } yang tidak punya field label/value.
+  // Effective label: prefer the Collection label (createItems) for domain objects
+  // like { id, name } that have no label/value fields.
   function labelForFilter(item) {
     const hit = normalizedItems.find((it) => it.raw === item);
     return hit ? hit.label : labelOf(item);
   }
 
-  // Filter list (dipakai ComboboxList/ComboboxGroup — parity upstream useFilter).
-  // Group descriptor ({ items: [...] }) tetap dipertahankan bila salah satu
-  // child-nya cocok, supaya filter lintas-grup berperilaku seperti live:
-  // query "ger" → grup Europe tetap tampil dengan item Germany.
+  // Filter list (used by ComboboxList/ComboboxGroup — upstream useFilter parity).
+  // A group descriptor ({ items: [...] }) is kept when any of its
+  // children match, so cross-group filtering behaves like the live site:
+  // query "ger" → the Europe group still shows with the Germany item.
   function filterItems(list) {
     if (!Array.isArray(list)) return [];
     if (filter === null || !bitsInputValue) return list;
@@ -119,8 +119,8 @@
   }
 
   const comboboxCtx = $state({
-    // id stabil untuk menghubungkan popup ke anchor tanpa menyimpan element
-    // (element trigger diganti saat re-render → referensi lama putus).
+    // Stable id connecting the popup to the anchor without storing an element
+    // (the trigger element is replaced on re-render → old references break).
     id: 'kumo-cb-' + Math.random().toString(36).slice(2, 8),
     get size() { return size; },
     get hasError() { return hasError; },
@@ -128,9 +128,9 @@
     get open() { return isOpen; },
     get inputValue() { return bitsInputValue; },
     get items() { return items; },
-    // Sumber item yang sudah dinormalisasi (string[] / object[] / Collection →
-    // raw array). Dipakai ComboboxList/Group/Empty sebagai default source agar
-    // `items={createItems(...)}` tetap teriterasi.
+    // Normalized item source (string[] / object[] / Collection →
+    // raw array). Used by ComboboxList/Group/Empty as the default source so
+    // `items={createItems(...)}` still gets iterated.
     get rawItems() { return normalizedItems.map((it) => it.raw); },
     get multiple() { return multiple; },
     get selectedValues() { return currentValue; },
@@ -149,9 +149,9 @@
     },
     setInputValue(v) {
       bitsInputValue = v ?? '';
-      // Sinkron ke state internal bits-ui (root.opts.inputValue) supaya value
-      // yang tampil di <input> mengikuti layer port — binding `bind:inputValue`
-      // tidak kita pakai, jadi update manual via handler input element.
+      // Sync to the bits-ui internal state (root.opts.inputValue) so the value
+      // shown in the <input> follows the port layer — we don't use the `bind:inputValue`
+      // binding, so update manually via the input element handler.
       const el = document.querySelector('[data-kumo-part="popup"] [data-kumo-part="input"]');
       if (el && el.value !== (v ?? '')) {
         const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set;
@@ -159,22 +159,22 @@
         el.dispatchEvent(new Event('input', { bubbles: true }));
       }
     },
-    // Teks yang ditampilkan bits-ui di dalam input setelah item dipilih.
-    // Permintaan Dian: tampilkan ID/value, bukan nama/label. bits-ui memakai
-    // prop `label` item sebagai inputValue, jadi ini yang kita suplai.
+    // The text bits-ui displays inside the input after an item is selected.
+    // Dian's request: show the ID/value, not the name/label. bits-ui uses
+    // the item's `label` prop as inputValue, so that's what we supply.
     valueTextFor(v) {
       const hit = normalizedItems.find((it) => equalsValue(it.value, v) || it.raw === v);
       if (hit) return String(hit.value);
       return v != null && typeof v !== 'object' ? String(v) : '';
     },
-    // Label manusiawi (dipakai trigger/chip/heading, bukan input).
+    // Human-readable label (used by trigger/chip/heading, not the input).
     labelFor(v) {
       const hit = normalizedItems.find((it) => equalsValue(it.value, v) || it.raw === v);
       return hit ? hit.label : undefined;
     },
-    // Status terpilih untuk satu value — dipakai Combobox.Item agar check
-    // indicator tidak bergantung pada aria-selected internal bits-ui (yang
-    // tetap false karena item memakai key bridge, bukan value publik).
+    // Selected status for one value — used by Combobox.Item so the check
+    // indicator doesn't depend on bits-ui's internal aria-selected (which
+    // stays false because items use a key bridge, not the public value).
     isSelected(v) {
       const cur = currentValue;
       if (multiple) {
@@ -186,20 +186,20 @@
     filterItems,
     matches,
     labelOf,
-    // Element anchor untuk popup — bits-ui 2.20.3 Combobox.Trigger TIDAK
-    // mendaftarkan triggerNode ke floating root (attachRef tanpa callback),
-    // sehingga demo yang hanya memakai TriggerValue/Trigger menghasilkan
-    // anchorNode null → popup tidak pernah diposisikan (stuck -200%).
-    // Layer port mendaftarkan element trigger sendiri dan Content memakainya
-    // sebagai customAnchor.
+    // Anchor element for the popup — bits-ui 2.20.3 Combobox.Trigger does NOT
+    // register a triggerNode with the floating root (attachRef without a callback),
+    // so demos using only TriggerValue/Trigger end up with
+    // a null anchorNode → the popup is never positioned (stuck at -200%).
+    // The port layer registers its own trigger element and Content uses it
+    // as the customAnchor.
     anchorEl: null,
     registerAnchor(el) {
       if (el) comboboxCtx.anchorEl = el;
     },
     setOpen(v) {
       isOpen = v;
-      // Reset query saat menutup — parity live: buka ulang selalu input kosong
-      // + daftar penuh, sisa query sesi sebelumnya tidak membekas.
+      // Reset the query on close — live parity: reopening always starts with an empty input
+      // + full list; the previous session's query leaves no trace.
       if (!v) {
         bitsInputValue = '';
         const el = document.querySelector('[data-kumo-part="popup"] [data-kumo-part="input"]');
@@ -222,7 +222,7 @@
   // ---- items normalization: string[] | object[] | Collection (createItems) ----
   function normalizeItems(rawItems) {
     if (!rawItems) return [];
-    // Collection dari createItems(): { rawItems, getValue, getLabel }
+    // Collection from createItems(): { rawItems, getValue, getLabel }
     if (rawItems && !Array.isArray(rawItems) && Array.isArray(rawItems.rawItems)) {
       const getValue = rawItems.getValue ?? rawItems.getItemValue;
       const getLabel = rawItems.getLabel ?? rawItems.getItemLabel;
@@ -243,7 +243,7 @@
 
   const normalizedItems = $derived(normalizeItems(items));
 
-  // ---- object-value bridge (pola Select) ----
+  // ---- object-value bridge (Select pattern) ----
   let childEntries = $state.raw({});
   let objectCounter = 0;
 
@@ -262,9 +262,9 @@
       }
       return key;
     }
-    // Object: cocokkan lewat `raw` juga, karena items {value,label} menormalkan
-    // value ke primitive sehingga perbandingan langsung object gagal dan baris
-    // jatuh ke key sementara 'o:N' (menyebabkan check indicator tidak muncul).
+    // Object: also match via `raw`, because {value,label} items normalize
+    // the value to a primitive so direct object comparison fails and the row
+    // falls back to the temporary 'o:N' key (making the check indicator not appear).
     const fromItems = normalizedItems.find((it) => it.raw === v || equalsValue(it.value, v));
     const key = fromItems ? 'i:' + normalizedItems.indexOf(fromItems) : 'o:' + ++objectCounter;
     if (!childEntries[key]) {
@@ -294,9 +294,9 @@
 
   function valueForKey(k) {
     if (!k) return undefined;
-    // 'i:<index>' menunjuk item dari daftar `items`; kembalikan objek aslinya
-    // (raw), bukan primitive value, agar public value tetap object seperti
-    // yang diberikan consumer.
+    // 'i:<index>' points at an item from the `items` list; return the original
+    // (raw) object, not the primitive value, so the public value stays an object
+    // as the consumer provided.
     if (typeof k === 'string' && k.startsWith('i:')) {
       return normalizedItems[Number(k.slice(2))]?.raw;
     }
@@ -324,7 +324,7 @@
     return k ? [k] : [];
   });
 
-  // bits-ui hanya terima string (single) / string[] (multiple).
+  // bits-ui only accepts a string (single) / string[] (multiple).
   let primitiveValue = $state(multiple ? [] : '');
   $effect(() => {
     const next = multiple ? selectedKeys : (selectedKeys[0] ?? '');
@@ -335,8 +335,8 @@
     let resolved;
     if (multiple) {
       const keys = Array.isArray(next) ? next : next != null ? [next] : [];
-      // Elemen bisa berupa object/raw (dari removeChipValue) — jembatani ke
-      // key dulu, lalu balik ke nilai asli. Jangan menganggap semua elemen key.
+      // An element can be an object/raw (from removeChipValue) — bridge it to
+      // a key first, then back to the original value. Don't assume every element is a key.
       resolved = keys
         .map((k) => {
           if (typeof k === 'object' && k !== null) return keyForValue(k) ?? k;
@@ -357,7 +357,7 @@
 
   async function handleOpenChange(open) {
     isOpen = open;
-    // Reset query saat menutup — parity live: buka ulang selalu daftar penuh.
+    // Reset the query on close — live parity: reopening always shows the full list.
     if (!open) {
       bitsInputValue = '';
       await tick();

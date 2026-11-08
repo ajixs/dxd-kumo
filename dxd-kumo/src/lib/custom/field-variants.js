@@ -1,4 +1,4 @@
-// Field variants — port 1:1 dari field.tsx (Base UI Field → plain Svelte wrapper).
+// Field variants — 1:1 port of field.tsx (Base UI Field → plain Svelte wrapper).
 import { cn } from '../../utils/cn.js';
 
 export const KUMO_FIELD_VARIANTS = {

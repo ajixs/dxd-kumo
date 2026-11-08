@@ -1,7 +1,7 @@
 /** Slider granular barrel — single-component export.
  *
- *  Slider tidak punya compound namespace (single component, bukan
- *  Root/Item/Group/Legend), jadi granular barrel cukup export `Slider`.
+ *  Slider has no compound namespace (single component, not a
+ *  Root/Item/Group/Legend), so the granular barrel just exports `Slider`.
  */
 import Slider from '../custom/Slider.svelte';
 

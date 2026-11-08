@@ -14,5 +14,5 @@ export function autocompleteVariants({ size = KUMO_AUTOCOMPLETE_DEFAULT_VARIANTS
   return resolveVariant(KUMO_INPUT_VARIANTS.size, size, KUMO_AUTOCOMPLETE_DEFAULT_VARIANTS.size).classes;
 }
 
-// Alias singkat untuk internal.
+// Short internal alias.
 export const KUMO_AC_DEFAULT_VARIANTS = KUMO_AUTOCOMPLETE_DEFAULT_VARIANTS;

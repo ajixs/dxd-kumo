@@ -1,8 +1,8 @@
 <script>
-  // Port 1:1 dari upstream packages/kumo/src/utils/locale-provider.tsx
-  // (KumoLocaleProvider + useKumoLocale). Konsumsi via Label.svelte
-  // (getContext('kumo-locale')). Explicit props komponen tetap menang
-  // atas nilai terjemahan (optionalLabel / tooltipAriaLabel).
+  // 1:1 port of upstream packages/kumo/src/utils/locale-provider.tsx
+  // (KumoLocaleProvider + useKumoLocale). Consumed via Label.svelte
+  // (getContext('kumo-locale')). Explicit component props still win
+  // over translated values (optionalLabel / tooltipAriaLabel).
   import { setContext } from 'svelte';
 
   let { translations = {}, children } = $props();
@@ -29,7 +29,7 @@
     },
   });
 
-  // Getter delegasi agar konsumen membaca nilai reaktif, bukan snapshot awal.
+  // Delegating getter so consumers read the live value, not the initial snapshot.
   setContext('kumo-locale', {
     get label() { return locale.label; },
     get layerDialog() { return locale.layerDialog; },

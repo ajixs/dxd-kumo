@@ -1,4 +1,4 @@
-/** CommandPalette granular barrel — 1:1 port dari upstream
+/** CommandPalette granular barrel — 1:1 port of upstream
  *  packages/kumo/src/components/command-palette/index.ts.
  *
  *  Export shape: `CommandPalette` (compound namespace),

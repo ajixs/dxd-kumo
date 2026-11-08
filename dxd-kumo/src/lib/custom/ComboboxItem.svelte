@@ -1,9 +1,9 @@
 <script>
-  // ComboboxItem — 1:1 port dari upstream Combobox.Item
-  // (combobox.tsx:422-448). Item listbox dengan check indicator.
+  // ComboboxItem — 1:1 port of upstream Combobox.Item
+  // (combobox.tsx:422-448). Listbox item with a check indicator.
   // Live parity: group mx-1.5 grid grid-cols-[1fr_16px] gap-2 rounded px-2 py-1.5
   // text-base cursor-pointer data-highlighted:bg-kumo-tint;
-  // disabled: muted text + not-allowed cursor, tanpa highlight bg.
+  // disabled: muted text + not-allowed cursor, no highlight bg.
   import { getContext } from 'svelte';
   import { Combobox as BitsCombobox } from 'bits-ui';
   import { cn } from '../../utils/cn.js';
@@ -22,9 +22,9 @@
   const valuesCtx = getContext('kumo-combobox-values') ?? null;
   const comboCtx = getContext('kumo-combobox') ?? null;
   const itemKey = valuesCtx?.registerValue ? valuesCtx.registerValue(value) : '';
-  // Teks yang dipakai bits-ui sebagai inputValue setelah item dipilih.
-  // Permintaan Dian (7 Nov): tampilkan ID/value, bukan nama/label.
-  // Urutan: prop `label` eksplisit → valueTextFor(context) → String(value).
+  // The text bits-ui uses as inputValue after an item is selected.
+  // Dian's request (7 Nov): show the ID/value, not the name/label.
+  // Order: explicit `label` prop → valueTextFor(context) → String(value).
   const labelText = $derived.by(() => {
     if (label != null) return label;
     const fromCtx = comboCtx?.valueTextFor?.(value);
@@ -45,9 +45,9 @@
     ),
   );
 
-  // Check indicator mengikuti state publik (context), bukan aria-selected
-  // internal bits-ui — item memakai key bridge sehingga perbandingan internal
-  // tidak selalu cocok.
+  // The check indicator follows the public state (context), not bits-ui's internal
+  // aria-selected — the item uses a key bridge, so the internal comparison
+  // doesn't always match.
   const isSelected = $derived(Boolean(comboCtx?.isSelected?.(value)));
 </script>
 

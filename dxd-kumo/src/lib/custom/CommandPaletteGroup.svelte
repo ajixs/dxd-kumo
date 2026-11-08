@@ -1,6 +1,6 @@
 <script>
-  // CommandPaletteGroup — pembungkus grup dengan space-y-0.5 (wrap AutocompleteGroup).
-  // Menyediakan items (yang lolos filter) ke nested CommandPalette.Items via context.
+  // CommandPaletteGroup — group wrapper with space-y-0.5 (wraps AutocompleteGroup).
+  // Provides (filtered) items to nested CommandPalette.Items via context.
   import { setContext, getContext } from 'svelte';
   import { cn } from '../../utils/cn.js';
   import AutocompleteGroup from './AutocompleteGroup.svelte';

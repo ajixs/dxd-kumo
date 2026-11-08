@@ -1,7 +1,7 @@
 <script>
-  // ComboboxIcon — port dari upstream Combobox.Icon (ComboboxBase.Icon).
-  // Ikon caret untuk custom trigger (<Combobox.Trigger>): dijamin terhitung
-  // hanya saat custom trigger dipakai (tanpa TriggerValue/TriggerInput).
+  // ComboboxIcon — port of upstream Combobox.Icon (ComboboxBase.Icon).
+  // Caret icon for the custom trigger (<Combobox.Trigger>): guaranteed to be counted
+  // only when the custom trigger is used (without TriggerValue/TriggerInput).
   import { getContext } from 'svelte';
   import { cn } from '../../utils/cn.js';
   import { KUMO_COMBOBOX_TRIGGER_VALUE_ICONS } from './combobox-variants.js';

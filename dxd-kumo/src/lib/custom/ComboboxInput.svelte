@@ -1,10 +1,10 @@
 <script>
-  // ComboboxInput — 1:1 port dari upstream Combobox.Input (combobox.tsx:462-473).
-  // Input pencarian DI DALAM popup (varian "searchable inside"), dipakai
-  // bersama Combobox.TriggerValue.
+  // ComboboxInput — 1:1 port of upstream Combobox.Input (combobox.tsx:462-473).
+  // Search input INSIDE the popup ("searchable inside" variant), used
+  // together with Combobox.TriggerValue.
   //
   // Live parity: inputVariants() + mx-0 -mt-1.5 w-full shrink-0
-  // rounded-b-none first:mb-2 (sticky di atas list, menempel ke tepi popup).
+  // rounded-b-none first:mb-2 (sticky above the list, flush with the popup edge).
   import { Combobox as BitsCombobox } from 'bits-ui';
   import { getContext } from 'svelte';
   import { cn } from '../../utils/cn.js';
@@ -14,8 +14,8 @@
 
   const ctx = getContext('kumo-combobox') ?? {};
 
-  // Query filter di-track di layer port (binding bits-ui inputValue tidak
-  // terpropagasi ke consumer — diverifikasi browser 7 Nov).
+  // The filter query is tracked in the port layer (the bits-ui inputValue binding doesn't
+  // propagate to consumers — verified in the browser 7 Nov).
   function handleInput(event) {
     ctx.setInputValue?.(event.currentTarget.value);
     oninput?.(event);

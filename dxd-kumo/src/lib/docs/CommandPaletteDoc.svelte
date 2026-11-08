@@ -1,7 +1,7 @@
 <script>
-  // CommandPaletteDoc — section-by-section parity dengan
+  // CommandPaletteDoc — section-by-section parity with
   // packages/kumo-docs-astro/src/pages/components/command-palette.mdx
-  // + semua demo dari components/demos/CommandPaletteDemo.tsx.
+  // + all demos from components/demos/CommandPaletteDemo.tsx.
   import CommandPalette from '../custom/command-palette-compound.js';
   import Button from '../custom/Button.svelte';
   import Icon from '../custom/Icon.svelte';
@@ -9,7 +9,7 @@
   import PropsTable from './PropsTable.svelte';
   import Snippet from './Snippet.svelte';
 
-  // Demo state — tiap demo punya state sendiri (rule playbook).
+  // Demo state — each demo has its own state (playbook rule).
   let basicOpen = $state(false);
   let basicSearch = $state('');
   let basicSelected = $state(null);

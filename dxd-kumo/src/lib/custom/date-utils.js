@@ -1,17 +1,17 @@
 // date-utils — pure date helpers for the DatePicker engine.
 //
-// Menggantikan dependensi `react-day-picker` + `date-fns` upstream dengan
-// helper vanilla yang scope-nya dibatasi pada API yang dipakai DatePicker:
-// grid bulan, perbandingan tanggal, dan matcher `disabled`.
+// Replaces the upstream `react-day-picker` + `date-fns` dependencies with
+// vanilla helpers scoped to the API the DatePicker uses:
+// month grid, date comparison, and the `disabled` matcher.
 
-/** Normalisasi ke awal hari (00:00:00.000) — time zone tetap lokal. */
+/** Normalize to the start of the day (00:00:00.000) — time zone stays local. */
 export function startOfDay(date) {
   const d = new Date(date);
   d.setHours(0, 0, 0, 0);
   return d;
 }
 
-/** Tanggal + n bulan (clamp ke akhir bulan: 31 Jan + 1 bulan → 28/29 Feb). */
+/** Date + n months (clamped to end of month: Jan 31 + 1 month → Feb 28/29). */
 export function addMonths(date, n) {
   const d = startOfDay(date);
   const day = d.getDate();
@@ -28,13 +28,13 @@ export function addDays(date, n) {
   return d;
 }
 
-/** Selisih hari kalender (b - a), abaikan waktu. */
+/** Calendar day difference (b - a), ignoring time. */
 export function diffInDays(a, b) {
   const utc = (d) => Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
   return Math.round((utc(b) - utc(a)) / 86_400_000);
 }
 
-/** true jika tanggal sama (abaikan waktu). */
+/** true if the dates are equal (ignoring time). */
 export function isSameDay(a, b) {
   return (
     a != null &&
@@ -46,8 +46,8 @@ export function isSameDay(a, b) {
 }
 
 /**
- * Matriks 6 kolom × N minggu berisi `Date` untuk satu bulan.
- * Baris selalu dimulai pada `weekStartsOn` (0 = Minggu).
+  * A 6-column × N-week matrix of `Date`s for one month.
+  * Rows always start on `weekStartsOn` (0 = Sunday).
  */
 export function getMonthMatrix(year, month, { weekStartsOn = 0, fixedWeeks = false } = {}) {
   const first = new Date(year, month, 1);
@@ -70,9 +70,9 @@ export function getMonthMatrix(year, month, { weekStartsOn = 0, fixedWeeks = fal
 const asArray = (v) => (v == null ? [] : Array.isArray(v) ? v : [v]);
 
 /**
- * Matcher `disabled` ala react-day-picker (subset yang dipakai Kumo):
+  * react-day-picker-style `disabled` matcher (the subset Kumo uses):
  * Date, { before }, { after }, { dayOfWeek }, fungsi (date) => boolean,
- * atau array dari semuanya.
+  * or an array of any of them.
  */
 export function isDateDisabled(date, matchers) {
   if (matchers == null) return false;
@@ -80,9 +80,9 @@ export function isDateDisabled(date, matchers) {
     if (m == null) return false;
     if (typeof m === 'function') return !!m(date);
     if (m instanceof Date) return isSameDay(m, date);
-    // `before`: tanggal SEBELUM matcher disabled → date < m.before.
+    // `before`: date BEFORE the disabled matcher → date < m.before.
     if (m.before && diffInDays(m.before, date) < 0) return true;
-    // `after`: tanggal SETELAH matcher disabled → date > m.after.
+    // `after`: date AFTER the disabled matcher → date > m.after.
     if (m.after && diffInDays(m.after, date) > 0) return true;
     if (m.dayOfWeek != null) {
       return asArray(m.dayOfWeek).some((dw) => dw === date.getDay());
@@ -91,13 +91,13 @@ export function isDateDisabled(date, matchers) {
   });
 }
 
-/** true jika date ∈ [from, to] inklusif (abaikan waktu). */
+/** true if date ∈ [from, to] inclusive (ignoring time). */
 export function isBetweenDays(date, from, to) {
   const d = startOfDay(date);
   return d >= startOfDay(from) && d <= startOfDay(to);
 }
 
-/** Daftar tahun yang valid antara startMonth dan endMonth. */
+/** Valid years between startMonth and endMonth. */
 export function yearsBetween(startMonth, endMonth, fallbackYear) {
   const start = startMonth ? startMonth.getFullYear() : fallbackYear - 10;
   const end = endMonth ? endMonth.getFullYear() : fallbackYear + 10;
