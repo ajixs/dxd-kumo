@@ -109,6 +109,7 @@ export const AVAILABLE_SLUGS = [
   'sensitive-input',
   'tag-input',
   'combobox',
+  'date-picker',
 ];
 
 export const AVAILABLE_PAGES = new Set(AVAILABLE_SLUGS);

@@ -1,79 +1,86 @@
 <script>
-  // AutocompleteContent — popup dropdown Autocomplete dengan absolute positioning.
-  // Parity upstream: bg-kumo-control, rounded-lg, shadow, ring, max-h 24rem.
-  // Popup overlay content (bukan push flow) via transform dari anchor input.
+  // AutocompleteContent — port dari upstream Autocomplete.Content
+  // (autocomplete.tsx:173-214). Portal + Positioner + Popup digabung karena
+  // bits-ui Content sudah merangkap keduanya.
+  //
+  // Positioning: PLAIN bits-ui (pola Select). Tidak perlu workaround place()
+  // ala ComboboxContent — BitsCombobox.Input sudah mendaftarkan diri sebagai
+  // anchor ke FloatingLayer (FloatingLayer.Anchor), jadi popup terposisi benar.
+  //
+  // Live parity popup: flex flex-col
+  //   max-h-[min(var(--available-height),24rem)] max-w-(--available-width)
+  //   min-w-(--anchor-width) py-1.5
+  //   bg-kumo-control text-kumo-default rounded-lg shadow-lg ring ring-kumo-line
+  //   state.empty && hidden
+  import { Combobox as BitsCombobox } from 'bits-ui';
+  import { getContext } from 'svelte';
   import { cn } from '../../utils/cn.js';
 
-  let { className = '', children } = $props();
+  let {
+    children,
+    class: klass = '',
+    className = '',
+    align = 'start',
+    side = 'bottom',
+    sideOffset = 4,
+    alignOffset = undefined,
+    container = undefined,
+    anchor = undefined,
+    avoidCollisions = undefined,
+    collisionBoundary = undefined,
+    collisionPadding = undefined,
+    sticky = undefined,
+    hideWhenDetached = undefined,
+    strategy = undefined,
+    updatePositionStrategy = undefined,
+    ...rest
+  } = $props();
 
-  // Use action (fires synchronously on mount) instead of bind:this + $effect
-  // to guarantee el is available immediately when we need it.
-  function positionPopup(el) {
-    let timer = 0;
-    let observer = null;
+  const ctxRoot = getContext('kumo-autocomplete') ?? {};
+  const resolvedAnchor = $derived(anchor ?? ctxRoot.anchorEl ?? undefined);
+  // Parity upstream: state.empty && "hidden" — popup disembunyikan saat
+  // tidak ada item yang lolos filter. Pengecualian: bila consumer
+  // merender Autocomplete.Empty, popup tetap tampil untuk pesan not-found.
+  const isEmpty = $derived(
+    Boolean(ctxRoot.filterItems && ctxRoot.filterItems(ctxRoot.rawItems ?? []).length === 0),
+  );
+  const hidePopup = $derived(isEmpty && !ctxRoot.hasEmpty);
 
-    const findAnchor = () =>
-      el.previousElementSibling?.querySelector?.('input[type=text]') ?? undefined;
-
-    const place = () => {
-      const anchorEl = findAnchor();
-      if (!anchorEl || !anchorEl.isConnected) return;
-      const r = anchorEl.getBoundingClientRect();
-      if (!r.width && !r.height) return;
-      const x = Math.round(r.left);
-      const h = el.offsetHeight || 160; // fallback height
-      const vh = window.innerHeight;
-      let y = Math.round(r.bottom + 4);
-      let placedAbove = false;
-      const above = Math.round(r.top - h - 4);
-      if (y + h > vh - 8 && above > 8) {
-        y = above;
-        placedAbove = true;
-      }
-      el.style.setProperty('position', 'fixed');
-      el.style.setProperty('left', '0px');
-      el.style.setProperty('top', '0px');
-      el.style.setProperty('transform', `translate(${x}px, ${y}px)`);
-      el.dataset.kumoPlaced = String(placedAbove ? 'above' : 'below');
-    };
-
-    // Initial placement
-    place();
-
-    // Observe anchor for scroll/resize
-    const anchorEl = findAnchor();
-    if (anchorEl) {
-      observer = new MutationObserver(place);
-      observer.observe(anchorEl, { attributes: true, attributeFilter: ['style', 'class'] });
-    }
-
-    // Periodic placement for scroll / resize
-    timer = window.setInterval(place, 200);
-
-    return {
-      destroy() {
-        window.clearInterval(timer);
-        observer?.disconnect();
-      },
-    };
-  }
+  const classes = $derived(
+    cn(
+      'flex flex-col',
+      'max-h-[min(var(--bits-floating-available-height),24rem)] max-w-(--bits-floating-available-width) py-1.5',
+      'bg-kumo-control text-kumo-default',
+      'rounded-lg shadow-lg ring ring-kumo-line',
+      hidePopup && 'hidden',
+      klass,
+      className,
+    ),
+  );
 </script>
 
-<div
-  use:positionPopup
-  role="listbox"
-  class={cn(
-    'flex flex-col',
-    'max-h-[min(var(--available-height,24rem),24rem)] min-w-[var(--anchor-width,auto)]',
-    'py-1.5',
-    'bg-kumo-control text-kumo-default',
-    'rounded-lg shadow-lg ring ring-kumo-line',
-    'outline-none',
-    'z-50',
-    className,
-  )}
-  data-kumo-component="Autocomplete"
-  data-kumo-part="content"
->
-  {@render children?.()}
-</div>
+<BitsCombobox.Portal to={container}>
+  <BitsCombobox.Content
+    {align}
+    {sideOffset}
+    {alignOffset}
+    {side}
+    {avoidCollisions}
+    {collisionBoundary}
+    {collisionPadding}
+    {sticky}
+    {hideWhenDetached}
+    {strategy}
+    {updatePositionStrategy}
+    customAnchor={resolvedAnchor}
+    class={classes}
+    data-kumo-component="Autocomplete"
+    data-kumo-part="popup"
+    style="min-width: var(--bits-floating-anchor-width);"
+    {...rest}
+  >
+    {#if children}
+      {@render children()}
+    {/if}
+  </BitsCombobox.Content>
+</BitsCombobox.Portal>

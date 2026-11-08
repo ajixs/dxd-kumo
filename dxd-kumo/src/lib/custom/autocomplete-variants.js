@@ -1,6 +1,5 @@
-// Autocomplete variants — parity dengan React KUMO_AUTOCOMPLETE_VARIANTS
+// Autocomplete variants — parity upstream KUMO_AUTOCOMPLETE_VARIANTS.
 import { KUMO_INPUT_VARIANTS, KUMO_INPUT_DEFAULT_VARIANTS } from './input-variants.js';
-import { cn } from '../../utils/cn.js';
 import { resolveVariant } from '../../utils/resolve-variant.js';
 
 export const KUMO_AUTOCOMPLETE_VARIANTS = {
@@ -11,13 +10,9 @@ export const KUMO_AUTOCOMPLETE_DEFAULT_VARIANTS = {
   size: 'base',
 };
 
-/** Autocomplete classnames: size variant only (matches Input component) */
-export function autocompleteVariants({ size = 'base' } = {}) {
-  return cn(
-    resolveVariant(
-      KUMO_INPUT_VARIANTS.size,
-      size,
-      KUMO_AUTOCOMPLETE_DEFAULT_VARIANTS.size,
-    ).classes,
-  );
+export function autocompleteVariants({ size = KUMO_AUTOCOMPLETE_DEFAULT_VARIANTS.size } = {}) {
+  return resolveVariant(KUMO_INPUT_VARIANTS.size, size, KUMO_AUTOCOMPLETE_DEFAULT_VARIANTS.size).classes;
 }
+
+// Alias singkat untuk internal.
+export const KUMO_AC_DEFAULT_VARIANTS = KUMO_AUTOCOMPLETE_DEFAULT_VARIANTS;

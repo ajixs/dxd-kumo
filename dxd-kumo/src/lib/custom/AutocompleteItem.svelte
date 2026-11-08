@@ -1,35 +1,62 @@
 <script>
-  // AutocompleteItem — item opsi dropdown Autocomplete.
-  // Props: value (string label), onSelect (fn(label)), className.
+  // AutocompleteItem — 1:1 port dari upstream Autocomplete.Item.
+  // Live parity: group mx-1.5 grid grid-cols-[1fr_16px] gap-2 rounded px-2 py-1.5
+  // text-base data-highlighted:bg-kumo-tint data-selected:font-medium;
+  // check icon hidden → group-data-selected:flex.
+  import { getContext } from 'svelte';
+  import { Combobox as BitsCombobox } from 'bits-ui';
   import { cn } from '../../utils/cn.js';
+  import Icon from './Icon.svelte';
 
-  let { value, onSelect, className = '' } = $props();
+  let {
+    children,
+    value,
+    disabled = false,
+    label = undefined,
+    onSelect,
+    class: klass = '',
+    className = '',
+    ...rest
+  } = $props();
 
-  function handleClick(event) {
-    event.stopPropagation();
+  const ctx = getContext('kumo-autocomplete') ?? null;
+  // Key untuk bits-ui Item — harus primitive. Untuk free-form autocomplete,
+  // key = label string (nilai yang ditulis ke input saat dipilih).
+  const itemKey = $derived(ctx?.labelFor(value) ?? (value != null && typeof value !== 'object' ? String(value) : ''));
+  const labelText = $derived(label != null ? label : itemKey);
+
+  const classes = $derived(
+    cn(
+      'group mx-1.5 grid cursor-pointer grid-cols-[1fr_16px] gap-2 rounded px-2 py-1.5 text-base',
+      'data-highlighted:bg-kumo-tint data-selected:font-medium',
+      klass,
+      className,
+    ),
+  );
+
+  const isSelected = $derived(Boolean(ctx?.isSelected?.(value)));
+
+  function handleClick() {
     onSelect?.(value);
   }
 </script>
 
-<div
-  role="option"
-  aria-selected="false"
+<BitsCombobox.Item
+  value={itemKey}
+  label={labelText}
+  {disabled}
+  class={classes}
   data-kumo-component="Autocomplete"
   data-kumo-part="item"
-  class={cn(
-    'group mx-1.5 grid cursor-pointer grid-cols-[1fr_16px] gap-2 rounded px-2 py-1.5 text-base',
-    'data-highlighted:bg-kumo-tint data-selected:font-medium',
-    'hover:bg-kumo-tint transition-colors',
-    className,
-  )}
+  aria-disabled={disabled ? 'true' : undefined}
+  data-selected={isSelected ? 'true' : undefined}
   onclick={handleClick}
+  {...rest}
 >
-  <div class="col-start-1 truncate">{String(value)}</div>
-  <div class="col-start-2 flex items-center justify-center">
-    {#if false}
-      <svg width="14" height="14" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
-        <path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56A8,8,0,0,1,45.66,138.34L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z" />
-      </svg>
-    {/if}
-  </div>
-</div>
+  {#snippet children({ selected })}
+    <div class="col-start-1 truncate">{@render children?.()}</div>
+    <span class="col-start-2 hidden items-center justify-center group-data-selected:flex">
+      <Icon name="check" size="14" />
+    </span>
+  {/snippet}
+</BitsCombobox.Item>

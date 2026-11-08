@@ -214,13 +214,51 @@ export {
 export { useCopyFeedback } from './use-copy-feedback.svelte.js';
 
 // --- Autocomplete ---
-export { default as Autocomplete } from './Autocomplete.svelte';
-export { default as AutocompleteInputGroup } from './AutocompleteInputGroup.svelte';
-export { default as AutocompleteContent } from './AutocompleteContent.svelte';
-export { default as AutocompleteList } from './AutocompleteList.svelte';
-export { default as AutocompleteItem } from './AutocompleteItem.svelte';
+import AutocompleteRoot from './Autocomplete.svelte';
+import AutocompleteInputGroup from './AutocompleteInputGroup.svelte';
+import AutocompleteContent from './AutocompleteContent.svelte';
+import AutocompleteList from './AutocompleteList.svelte';
+import AutocompleteItem from './AutocompleteItem.svelte';
+import AutocompleteGroupLabel from './AutocompleteGroupLabel.svelte';
+import AutocompleteGroup from './AutocompleteGroup.svelte';
+import AutocompleteSeparator from './AutocompleteSeparator.svelte';
+import AutocompleteEmpty from './AutocompleteEmpty.svelte';
+
+const Autocomplete = Object.assign(AutocompleteRoot, {
+  InputGroup: AutocompleteInputGroup,
+  Content: AutocompleteContent,
+  List: AutocompleteList,
+  Item: AutocompleteItem,
+  GroupLabel: AutocompleteGroupLabel,
+  Group: AutocompleteGroup,
+  Separator: AutocompleteSeparator,
+  Empty: AutocompleteEmpty,
+});
+export {
+  Autocomplete,
+  AutocompleteInputGroup,
+  AutocompleteContent,
+  AutocompleteList,
+  AutocompleteItem,
+  AutocompleteGroupLabel,
+  AutocompleteGroup,
+  AutocompleteSeparator,
+  AutocompleteEmpty,
+};
 export {
   autocompleteVariants,
   KUMO_AUTOCOMPLETE_VARIANTS,
   KUMO_AUTOCOMPLETE_DEFAULT_VARIANTS,
+  KUMO_AC_DEFAULT_VARIANTS,
 } from './autocomplete-variants.js';
+import DatePicker from './DatePicker.svelte';
+export { DatePicker };
+export {
+  isDateDisabled,
+  getMonthMatrix,
+  addMonths,
+  addDays,
+  diffInDays,
+  isSameDay,
+  isBetweenDays,
+} from './date-utils.js';
