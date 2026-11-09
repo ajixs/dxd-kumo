@@ -152,6 +152,19 @@ export { tabsVariants, KUMO_TABS_VARIANTS, KUMO_TABS_DEFAULT_VARIANTS } from './
 import TableOfContents from './table-of-contents-compound.js';
 export { TableOfContents };
 export { useTableOfContentsActiveId } from './use-table-of-contents-active-id.svelte.js';
+import Table from './table-compound.js';
+export { Table };
+export {
+  KUMO_TABLE_VARIANTS,
+  KUMO_TABLE_DEFAULT_VARIANTS,
+  stickyColumnClasses,
+} from './table-variants.js';
+import InlineCopyText from './InlineCopyText.svelte';
+export { InlineCopyText };
+import Empty from './Empty.svelte';
+export { Empty };
+import ClipboardText from './ClipboardText.svelte';
+export { ClipboardText };
 export { default as Radio } from './radio-compound.js';
 export {
   radioVariants,

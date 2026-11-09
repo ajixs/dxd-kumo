@@ -1276,6 +1276,77 @@ export const COMPONENT_REGISTRY = {
       { name: 'labels', type: '{ copyAction, revealAction, hideAction }', default: '—', description: 'Accessible labels for i18n.' },
     ],
   },
+  InlineCopyText: {
+    description: 'Compact, borderless copy control for IDs and other short values displayed inline or inside dense table cells.',
+    props: [
+      { name: 'children', type: 'Snippet | string', default: '—', description: 'Text or rich content to display. Its value is copied unless `value` is provided.' },
+      { name: 'value', type: 'string', default: '—', description: 'The value to copy. Required when `children` is a snippet.' },
+      { name: 'variant', type: '"body" | "secondary" | "success" | "error" | "mono" | "mono-secondary"', default: '"mono-secondary"', description: 'Text variant; heading variants are not supported.' },
+      { name: 'size', type: '"xs" | "sm" | "base" | "lg"', default: '—', description: 'Text size. Only "lg" is supported for mono variants.' },
+      { name: 'bold', type: 'boolean', default: '—', description: 'Bold text; not supported for mono variants.' },
+      { name: 'truncate', type: 'boolean', default: 'true', description: 'Truncate overflowing text with an ellipsis.' },
+      { name: 'as', type: 'string', default: '"span"', description: 'Element rendered for the text content.' },
+      { name: 'onCopy', type: 'function', default: '—', description: 'Callback fired after text is copied successfully.' },
+      { name: 'onClick', type: 'function', default: '—', description: 'Consumer click handler; call event.preventDefault() to suppress copying.' },
+      { name: 'labels', type: '{ copyAction?: string, copied?: string }', default: '—', description: 'Accessible labels for localization; default "Copy to clipboard" / "Copied".' },
+      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes merged via cn().' },
+    ],
+  },
+  Table: {
+    description: 'Semantic HTML table with alternating row backgrounds, compact and sticky headers, and sticky columns with gradient fades.',
+    props: [
+      { name: 'layout', type: '"auto" | "fixed"', default: '"auto"', description: 'Table layout algorithm; "fixed" sizes columns via <colgroup>.' },
+      { name: 'class', type: 'string', default: "''", description: 'Additional CSS classes merged via cn().' },
+      { name: 'children', type: 'Snippet', default: '—', description: 'Table content: <colgroup>, Table.Header, Table.Body, Table.Footer.' },
+    ],
+  },
+  'Table.Header': {
+    description: 'Header section (<thead>). Supports a compact variant and a sticky mode for scrollable containers.',
+    props: [
+      { name: 'variant', type: '"default" | "compact"', default: '"default"', description: 'Compact uses smaller text, elevated th background, and marks the section with data-compact (drives sticky-head background).' },
+      { name: 'sticky', type: 'boolean', default: 'false', description: 'Stick the header row to the top of the scroll container.' },
+      { name: 'class', type: 'string', default: "''", description: 'Additional CSS classes.' },
+      { name: 'children', type: 'Snippet', default: '—', description: 'Header rows.' },
+    ],
+  },
+  'Table.Head': {
+    description: 'Header cell (<th>) with optional edge pinning.',
+    props: [
+      { name: 'sticky', type: '"left" | "right"', default: '—', description: 'Pin the header cell to a scroll-container edge; adds opaque background and a gradient fade at z-2.' },
+      { name: 'class', type: 'string', default: "''", description: 'Additional CSS classes.' },
+      { name: 'children', type: 'Snippet', default: '—', description: 'Cell content.' },
+    ],
+  },
+  'Table.Row': {
+    description: 'Table row (<tr>). "default" stripes even rows with kumo-elevated; "selected" tints the row.',
+    props: [
+      { name: 'variant', type: '"default" | "selected"', default: '"default"', description: 'Row background variant.' },
+      { name: 'class', type: 'string', default: "''", description: 'Additional CSS classes.' },
+      { name: 'children', type: 'Snippet', default: '—', description: 'Row cells.' },
+    ],
+  },
+  'Table.CheckHead': {
+    description: 'Header cell whose checkbox covers the entire cell area ("Select all rows").',
+    props: [
+      { name: 'checked', type: 'boolean', default: 'false', description: 'Checkbox checked state.' },
+      { name: 'indeterminate', type: 'boolean', default: 'false', description: 'Checkbox indeterminate state.' },
+      { name: 'onCheckedChange', type: '(checked, eventDetails) => void', default: '—', description: 'Called with the new checked state and an event-details object.' },
+      { name: 'onValueChange', type: '(checked: boolean) => void', default: '—', description: 'Deprecated alias kept for backward compatibility; fired alongside onCheckedChange.' },
+      { name: 'label', type: 'string', default: '"Select all rows"', description: 'Accessible name for the checkbox.' },
+      { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables the checkbox.' },
+    ],
+  },
+  'Table.CheckCell': {
+    description: 'Body cell whose checkbox covers the entire cell area ("Select row").',
+    props: [
+      { name: 'checked', type: 'boolean', default: 'false', description: 'Checkbox checked state.' },
+      { name: 'indeterminate', type: 'boolean', default: 'false', description: 'Checkbox indeterminate state.' },
+      { name: 'onCheckedChange', type: '(checked, eventDetails) => void', default: '—', description: 'Called with the new checked state and an event-details object.' },
+      { name: 'onValueChange', type: '(checked: boolean) => void', default: '—', description: 'Deprecated alias kept for backward compatibility; fired alongside onCheckedChange.' },
+      { name: 'label', type: 'string', default: '"Select row"', description: 'Accessible name for the checkbox.' },
+      { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables the checkbox.' },
+    ],
+  },
 };
 
 export function getComponentData(name) {
