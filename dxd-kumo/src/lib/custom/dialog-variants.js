@@ -124,9 +124,9 @@ export function dialogVariants({ size = KUMO_DIALOG_DEFAULT_VARIANTS.size } = {}
     // Bound the panel to the dynamic viewport and scroll tall content.
     // LayerCard sections must retain their height instead of shrinking and clipping.
     // Deviation from upstream (user request): z-50 keeps the popup above the
-    // docs shell's sticky navigation, and the mobile width is narrowed to
-    // calc(100vw-4rem) for comfier margins on small screens.
-    'shadow-m ring ring-kumo-line fixed top-8 left-1/2 z-50 sm:top-16 w-full max-w-[calc(100vw-4rem)] max-h-[calc(100dvh-4rem)] -translate-x-1/2 overflow-x-hidden overflow-y-auto overscroll-contain *:shrink-0 rounded-xl bg-kumo-base text-kumo-default duration-150 data-ending-style:scale-90 data-ending-style:opacity-0 data-starting-style:scale-90 data-starting-style:opacity-0',
+    // docs shell's sticky navigation, and top-16 on mobile clears the ~44px
+    // topbar so the panel is never clipped behind the burger menu.
+    'shadow-m ring ring-kumo-line fixed top-16 left-1/2 z-50 w-full max-w-[calc(100vw-2rem)] max-h-[calc(100dvh-4rem)] -translate-x-1/2 overflow-x-hidden overflow-y-auto overscroll-contain *:shrink-0 rounded-xl bg-kumo-base text-kumo-default duration-150 data-ending-style:scale-90 data-ending-style:opacity-0 data-starting-style:scale-90 data-starting-style:opacity-0',
     // Apply size from KUMO_DIALOG_VARIANTS
     resolveVariant(
       KUMO_DIALOG_VARIANTS.size,
