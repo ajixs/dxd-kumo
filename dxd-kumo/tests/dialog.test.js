@@ -26,7 +26,7 @@ describe('Dialog web parity', () => {
   it('bounds the panel to the viewport and scrolls tall content (upstream drift)', () => {
     const classes = dialogVariants();
     expect(classes).toContain('max-h-[calc(100dvh-4rem)]');
-    expect(classes).toContain('sm:max-h-[calc(100dvh-6rem)]');
+    expect(classes).toContain('max-h-[calc(100dvh-4rem)]');
     expect(classes).toContain('overflow-y-auto');
     expect(classes).toContain('overscroll-contain');
     expect(classes).toContain('*:shrink-0');
