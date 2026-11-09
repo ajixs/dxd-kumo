@@ -1563,6 +1563,48 @@ export const COMPONENT_REGISTRY = {
       { name: 'isDarkMode', type: 'boolean', default: 'false', description: 'Uses the dark chart palette.' },
     ],
   },
+  PageHeader: {
+    description: 'A composite block that combines breadcrumbs and optional tabs for page navigation.',
+    props: [
+      { name: 'breadcrumbs', type: 'Snippet', default: '—', description: 'Required breadcrumb trail (Breadcrumbs compound) rendered in the top row.' },
+      { name: 'title', type: 'string', default: 'undefined', description: 'Optional page title rendered as an h1.' },
+      { name: 'description', type: 'string', default: 'undefined', description: 'Optional page description rendered under the title.' },
+      { name: 'tabs', type: 'TabsItem[]', default: 'undefined', description: 'Optional tab items { value, label } rendered with the Tabs component.' },
+      { name: 'defaultTab', type: 'string', default: 'undefined', description: 'Initial selected tab value for uncontrolled mode.' },
+      { name: 'onValueChange', type: '(value: string) => void', default: 'undefined', description: 'Callback fired with the new tab value as a string.' },
+      { name: 'spacing', type: '"compact" | "base" | "relaxed"', default: '"base"', description: 'Spacing between header elements: gap-1 / gap-2 / gap-4.' },
+      { name: 'className', type: 'string', default: '""', description: 'Additional classes merged onto the root via cn(). `class` also accepted.' },
+      { name: 'children', type: 'Snippet', default: 'undefined', description: 'Optional action controls rendered on the right side of the tabs row (only when tabs are set).' },
+    ],
+  },
+  DeleteResource: {
+    description: 'A confirmation dialog for safely deleting resources, requiring users to type the resource name to confirm.',
+    props: [
+      { name: 'open', type: 'boolean', default: '—', description: 'Whether the dialog is open.' },
+      { name: 'onOpenChange', type: 'function', default: '—', description: 'Callback when open state changes.' },
+      { name: 'resourceType', type: 'string', default: '—', description: 'The type of resource being deleted (e.g., "Zone", "Worker", "KV Namespace").' },
+      { name: 'resourceName', type: 'string', default: '—', description: 'The name of the specific resource being deleted.' },
+      { name: 'onDelete', type: 'function', default: '—', description: 'Callback when delete is confirmed; may return a promise.' },
+      { name: 'isDeleting', type: 'boolean', default: 'false', description: 'Whether the delete action is in progress (spinner + disabled controls).' },
+      { name: 'caseSensitive', type: 'boolean', default: 'true', description: 'Whether the confirmation input must match case exactly.' },
+      { name: 'deleteButtonText', type: 'string', default: '"Delete {resourceType}"', description: 'Custom delete button text.' },
+      { name: 'size', type: '"sm" | "base"', default: '"base"', description: 'Dialog size variant.' },
+      { name: 'errorMessage', type: 'string', default: '—', description: 'Error message displayed as a banner when the delete action fails.' },
+      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes merged via cn().' },
+    ],
+  },
+  ResourceList: {
+    description: 'A layout component for resource list pages. Page-level layouts provide consistent structure for common page patterns like resource lists, dashboards, and settings.',
+    props: [
+      { name: 'title', type: 'string', default: "''", description: 'Page title displayed at the top.' },
+      { name: 'description', type: 'string', default: "''", description: 'Page description below the title.' },
+      { name: 'icon', type: 'Snippet', default: '—', description: 'Icon displayed next to the title.' },
+      { name: 'usage', type: 'Snippet', default: '—', description: 'Sidebar content for usage examples or quick start guides.' },
+      { name: 'additionalContent', type: 'Snippet', default: '—', description: 'Additional sidebar content (e.g., resources, links). Also rendered below the main content on mobile.' },
+      { name: 'children', type: 'Snippet', default: '—', description: 'Main content area for the resource list.' },
+      { name: 'className', type: 'string', default: '—', description: 'Additional CSS classes merged via cn(). `class` also accepted.' },
+    ],
+  },
 };
 
 export function getComponentData(name) {

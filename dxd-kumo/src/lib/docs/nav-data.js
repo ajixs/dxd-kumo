@@ -129,6 +129,9 @@ export const AVAILABLE_SLUGS = [
   'charts/maps',
   'charts/sankey',
   'charts/colors',
+  'blocks/page-header',
+  'blocks/delete-resource',
+  'blocks/resource-list',
 ];
 
 export const AVAILABLE_PAGES = new Set(AVAILABLE_SLUGS);

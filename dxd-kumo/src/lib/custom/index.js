@@ -395,3 +395,11 @@ export { default as TimeseriesChart } from './TimeseriesChart.svelte';
 export { default as SankeyChart } from './SankeyChart.svelte';
 export { BubbleMap, ChoroplethMap } from './Maps.svelte';
 export { default as GlobeMap } from './GlobeMap.svelte';
+
+export { default as PageHeader } from './PageHeader.svelte';
+export { default as DeleteResource } from './DeleteResource.svelte';
+export {
+  KUMO_DELETE_RESOURCE_VARIANTS,
+  KUMO_DELETE_RESOURCE_DEFAULT_VARIANTS,
+} from './delete-resource-variants.js';
+export { default as ResourceList } from './ResourceList.svelte';
