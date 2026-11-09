@@ -5,6 +5,9 @@ import BannerDoc from './lib/docs/BannerDoc.svelte';
 import DialogDoc from './lib/docs/DialogDoc.svelte';
 import BreadcrumbsDoc from './lib/docs/BreadcrumbsDoc.svelte';
 import PaginationDoc from './lib/docs/PaginationDoc.svelte';
+import ToolbarDoc from './lib/docs/ToolbarDoc.svelte';
+import LayerDialogDoc from './lib/docs/LayerDialogDoc.svelte';
+import ToastDoc from './lib/docs/ToastDoc.svelte';
   import TooltipDoc from './lib/docs/TooltipDoc.svelte';
   import ButtonDoc from './lib/docs/ButtonDoc.svelte';
   import StubDoc from './lib/docs/StubDoc.svelte';
@@ -48,7 +51,7 @@ import CommandPaletteDoc from './lib/docs/CommandPaletteDoc.svelte';
 
   import { BUILD_VERSION } from './lib/build-version.js';
 
-  const PAGES = { loader: LoaderDoc, tooltip: TooltipDoc, button: ButtonDoc, label: LabelDoc, field: FieldDoc, input: InputDoc, 'input-area': InputAreaDoc, 'input-group': InputGroupDoc, text: TextDoc, 'layer-card': LayerCardDoc, icon: IconDoc, badge: BadgeDoc, grid: GridDoc, meter: MeterDoc, collapsible: CollapsibleDoc, code: CodeDoc, 'code-highlighted': CodeHighlightedDoc, 'cloudflare-logo': CloudflareLogoDoc, surface: SurfaceDoc, link: LinkDoc, 'button-group': ButtonGroupDoc, dropdown: DropdownDoc, popover: PopoverDoc, radio: RadioDoc, switch: SwitchDoc,  checkbox: CheckboxDoc, slider: SliderDoc, select: SelectDoc, 'sensitive-input': SensitiveInputDoc, 'tag-input': TagInputDoc, 'date-picker': DatePickerDoc, combobox: ComboboxDoc, tabs: TabsDoc, 'table-of-contents': TableOfContentsDoc, autocomplete: AutocompleteDoc, 'command-palette': CommandPaletteDoc, 'skeleton-line': SkeletonLineDoc, banner: BannerDoc, dialog: DialogDoc, breadcrumbs: BreadcrumbsDoc, pagination: PaginationDoc } ;
+  const PAGES = { loader: LoaderDoc, tooltip: TooltipDoc, button: ButtonDoc, label: LabelDoc, field: FieldDoc, input: InputDoc, 'input-area': InputAreaDoc, 'input-group': InputGroupDoc, text: TextDoc, 'layer-card': LayerCardDoc, icon: IconDoc, badge: BadgeDoc, grid: GridDoc, meter: MeterDoc, collapsible: CollapsibleDoc, code: CodeDoc, 'code-highlighted': CodeHighlightedDoc, 'cloudflare-logo': CloudflareLogoDoc, surface: SurfaceDoc, link: LinkDoc, 'button-group': ButtonGroupDoc, dropdown: DropdownDoc, popover: PopoverDoc, radio: RadioDoc, switch: SwitchDoc,  checkbox: CheckboxDoc, slider: SliderDoc, select: SelectDoc, 'sensitive-input': SensitiveInputDoc, 'tag-input': TagInputDoc, 'date-picker': DatePickerDoc, combobox: ComboboxDoc, tabs: TabsDoc, 'table-of-contents': TableOfContentsDoc, autocomplete: AutocompleteDoc, 'command-palette': CommandPaletteDoc, 'skeleton-line': SkeletonLineDoc, banner: BannerDoc, dialog: DialogDoc, breadcrumbs: BreadcrumbsDoc, pagination: PaginationDoc, toolbar: ToolbarDoc, 'layer-dialog': LayerDialogDoc, toast: ToastDoc } ;
 
   let current = $state(
     typeof location !== 'undefined' && location.hash ? location.hash.slice(1) : 'loader'

@@ -16,7 +16,6 @@ export const NAV_COMPONENTS = [
   'badge',
   'banner',
   'breadcrumbs',
-  'breadcrumbs',
   'button',
   'button-group',
   'checkbox',
@@ -44,7 +43,6 @@ export const NAV_COMPONENTS = [
   'link',
   'loader',
   'meter',
-  'pagination',
   'popover',
   'radio',
   'select',
@@ -118,6 +116,9 @@ export const AVAILABLE_SLUGS = [
   'dialog',
   'breadcrumbs',
   'pagination',
+  'toast',
+  'toolbar',
+  'layer-dialog',
 ];
 
 export const AVAILABLE_PAGES = new Set(AVAILABLE_SLUGS);

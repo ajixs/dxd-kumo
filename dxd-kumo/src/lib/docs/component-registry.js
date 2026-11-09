@@ -1159,6 +1159,98 @@ export const COMPONENT_REGISTRY = {
       { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes.' },
     ],
   },
+  Toolbar: {
+    description: 'Compose explicit toolbar controls into one clean grouped card.',
+    props: [
+      { name: 'children', type: 'Snippet', default: '—', description: 'Toolbar controls rendered as one grouped card.' },
+      { name: 'size', type: '"xs" | "sm" | "base" | "lg"', default: '"base"', description: 'Deprecated. Sets every supported item size. Omit this prop to use the default base size.' },
+      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes merged onto the toolbar root.' },
+    ],
+  },
+  'LayerDialog.Root': {
+    description: 'Controls the open state of the layer dialog. Renders no element of its own.',
+    props: [
+      { name: 'open', type: 'boolean', default: 'false', description: 'Whether the dialog is open (bindable).' },
+      { name: 'onOpenChange', type: '(open: boolean) => void', default: '—', description: 'Called when the open state changes (runs cleanup for X, Close, Escape, backdrop).' },
+      { name: 'dismissDisabled', type: 'boolean', default: 'false', description: 'Prevent every user-initiated dismissal while dialog work is pending.' },
+      { name: 'disablePointerDismissal', type: 'boolean', default: 'false', description: 'Do not close the dialog when clicking outside it.' },
+      { name: 'modal', type: 'boolean', default: 'true', description: 'Kept for API parity; dialogs are always modal in this port.' },
+    ],
+  },
+  'LayerDialog.Alert': {
+    description: 'A confirmation dialog: forces role="alertdialog", always modal, blocks pointer dismissal, requires Actions.',
+    props: [
+      { name: 'open', type: 'boolean', default: 'false', description: 'Whether the alert dialog is open (bindable).' },
+      { name: 'onOpenChange', type: '(open: boolean) => void', default: '—', description: 'Called when the open state changes.' },
+      { name: 'dismissDisabled', type: 'boolean', default: 'false', description: 'Prevent every user-initiated dismissal while work is pending.' },
+    ],
+  },
+  'LayerDialog.Trigger': {
+    description: 'A button that opens the dialog when clicked.',
+    props: [
+      { name: 'render', type: 'Snippet', default: '—', description: 'Render snippet ({ props }) to render a custom element (e.g. a Kumo Button).' },
+      { name: 'children', type: 'Snippet', default: '—', description: 'Content of the default button element.' },
+    ],
+  },
+  'LayerDialog.Content': {
+    description: 'Portals the backdrop and popup, validates the composition, and lays out the body surface.',
+    props: [
+      { name: 'size', type: '"sm" | "base" | "lg" | "xl"', default: '"base"', description: 'Desktop-only dialog width (448/576/672/768px).' },
+      { name: 'verticalAlign', type: '"top" | "center"', default: '"center"', description: 'Desktop-only vertical placement.' },
+      { name: 'closeLabel', type: 'string', default: 'locale "Close"', description: 'Accessible label for the automatic X button.' },
+      { name: 'container', type: 'HTMLElement | null', default: '—', description: 'Portal container for the dialog and its action menus.' },
+    ],
+  },
+  'LayerDialog.Title': {
+    description: 'A heading (h2) that labels the dialog for accessibility.',
+    props: [
+      { name: 'children', type: 'Snippet', default: '—', description: 'Title content.' },
+    ],
+  },
+  'LayerDialog.Description': {
+    description: 'Optional supporting copy beneath the title inside the sticky title frame; becomes the accessible description.',
+    props: [
+      { name: 'children', type: 'Snippet', default: '—', description: 'Description content.' },
+    ],
+  },
+  'LayerDialog.Body': {
+    description: 'The scrollable content region.',
+    props: [
+      { name: 'children', type: 'Snippet', default: '—', description: 'Body content.' },
+    ],
+  },
+  'LayerDialog.Separator': {
+    description: 'A full-width divider between sections of body content.',
+    props: [
+      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes merged via cn().' },
+    ],
+  },
+  'LayerDialog.Actions': {
+    description: 'A footer with an automatic dismiss button and exactly one LayerDialog.Action.',
+    props: [
+      { name: 'dismissLabel', type: 'string', default: '"Close" / "Cancel"', description: 'Label for the automatic dismiss button; always closes the dialog.' },
+      { name: 'children', type: 'Snippet', default: '—', description: 'Exactly one LayerDialog.Action.' },
+    ],
+  },
+  'LayerDialog.Action': {
+    description: 'The primary action. Renders a Kumo Button and accepts standard button attributes.',
+    props: [
+      { name: 'variant', type: '"primary" | "destructive"', default: '"primary"', description: 'Primary action styling; use "destructive" for irreversible confirmations.' },
+      { name: 'menu', type: 'Snippet[]', default: '—', description: 'Related actions rendered in a matching split-button menu.' },
+      { name: 'menuLabel', type: 'string', default: '"More actions"', description: 'Accessible label for the split-button menu trigger.' },
+      { name: 'loading', type: 'boolean', default: 'false', description: 'Show a loader on the action button.' },
+      { name: 'disabled', type: 'boolean', default: 'false', description: 'Standard button attributes (disabled, onclick, type, form, ...) are forwarded.' },
+    ],
+  },
+  Toasty: {
+    description: 'Toast notification provider with a fixed bottom-right viewport.',
+    props: [
+      { name: 'children', type: 'Snippet', default: '—', description: 'Application content. Toasts render above it via the viewport.' },
+      { name: 'toastManager', type: 'KumoToastManager', default: '—', description: 'Optional manager from createKumoToastManager() for dispatching toasts outside the tree.' },
+      { name: 'container', type: 'Element | () => Element', default: '—', description: 'Container element for the viewport (e.g. inside a Shadow DOM).' },
+      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes merged via cn().' },
+    ],
+  },
 };
 
 export function getComponentData(name) {

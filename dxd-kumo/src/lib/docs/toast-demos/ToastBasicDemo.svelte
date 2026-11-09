@@ -1,6 +1,7 @@
 <script>
   // Basic toast with title and description (mirrors ToastBasicDemo).
-  import { Toasty, useKumoToastManager } from '@dxd/kumo/components/toast';
+  import Toasty from '../../custom/Toasty.svelte';
+import { useKumoToastManager } from '../../custom/toast-manager.svelte.js';
   import Button from '../../custom/Button.svelte';
 
   const toastManager = useKumoToastManager();

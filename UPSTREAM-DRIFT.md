@@ -17,7 +17,7 @@ Drift terbesar: **skeleton-line** (prop `variant` baru — sesuai temuan awal), 
 
 ## Detail per komponen
 
-### UNCHANGED (19)
+### UNCHANGED (20)
 
 | Komponen | Folder upstream | Keterangan |
 | --- | --- | --- |
@@ -40,6 +40,7 @@ Drift terbesar: **skeleton-line** (prop `variant` baru — sesuai temuan awal), 
 | tag-input | `tag-input/` | Identik |
 | text | `text/` | Identik |
 | tooltip | `tooltip/` | Identik |
+| toast | `toast/` | Identik (`toast.tsx` + `index.ts` — dicek terhadap GitHub `main` 2026-11-08) |
 
 ### DRIFTED (15)
 

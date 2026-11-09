@@ -66,7 +66,6 @@
 
 {@render children?.()}
 
-<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
 <div
   bind:this={viewportEl}
   class="fixed top-auto right-4 bottom-4 z-1 mx-auto flex w-[calc(100%-2rem)] flex-col-reverse sm:right-8 sm:bottom-8 sm:w-[340px]"
@@ -123,7 +122,7 @@
                 {/if}
                 {#if toast.actions?.length}
                   <div class="mt-2 flex min-w-0 flex-nowrap gap-2 p-px">
-                    {#each toast.actions as action}
+                    {#each toast.actions as action, actionIndex (actionIndex)}
                       <Button {...action}>
                         {action.children ?? null}
                       </Button>

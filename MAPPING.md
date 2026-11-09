@@ -34,7 +34,7 @@ Status: **✅ port** = ada di `dxd-kumo/src/lib/custom/` + `*Doc.svelte` + regis
 | 25 | input-group | ✅ port | M1 | compound InputGroup + docs + registry |
 | 26 | label | ✅ port | M1 | Label.svelte + docs + registry |
 | 27 | layer-card | ✅ port | M1 | LayerCard primary/secondary + docs + variants |
-| 28 | layer-dialog | ⬜ belum | M3 | dep dropdown+button-group+text |
+| 28 | layer-dialog | ✅ port | M3 | LayerDialog compound (Root/Alert/Trigger/Content/Title/Description/Body/Separator/Action/Actions); responsive bottom-sheet → dialog; sticky title frame dengan description condense + scroll mask emulasi; dismissDisabled memblokir X/Close/Escape/backdrop; 19 test; audit 320-430 ALL PASS |
 | 29 | link | ✅ selesai | M1 | Link + LinkButton + LinkProvider + LinkExternalIcon + LinkDoc + registry; 3 varian terverifikasi live |
 | 30 | loader | ✅ port | M1 | Loader + loader-variants + skeleton-line menyusul |
 | 31 | menubar | ⛔ tidak di-port | M2 | deprecated upstream (→ Tabs variant="segmented"); API beda total, tidak layak alias — cukup pakai Tabs |
@@ -53,8 +53,8 @@ Status: **✅ port** = ada di `dxd-kumo/src/lib/custom/` + `*Doc.svelte` + regis
 | 44 | tabs | ✅ selesai | M1 | compound + custom indicator; commit c8e60a9 |
 | 45 | tag-input | ✅ selesai | M2 | creatable multi-value input; comma/newline paste; validation + maxValues; native forms; controlled/uncontrolled; readOnly/localization; 23 test; granular components/tag-input; commits 32ccb05, 9e692e9, cb1f55b |
 | 46 | text | ✅ port | M1 | Text.svelte + docs + variants |
-| 47 | toast | ⬜ belum | M3 | dep button |
-| 48 | toolbar | ⬜ belum | M3 | dep input+input-group |
+| 47 | toast | ✅ port | M3 | Toasty provider + runes store ($state class) manager: add/update/remove/promise, dedupe id + bump; viewport fixed bottom-right, fly transition, keyframe toast-bump; 13 demo + docs page; 14 test |
+| 48 | toolbar | ✅ selesai | M3 | compound Toolbar.Button/Link/Input/InputGroup; roving focus DOM-driven (aria-disabled untuk disabled focusable); granular components/toolbar; ToolbarDoc 9 demo; 11 test; audit 320-430 0 overflow |
 | 49 | tooltip | ✅ port | M1 | Tooltip.svelte + tooltip-variants (+ .bits.bak) |
 
 **Total: 49 → 19 port (badge, button, button-group, cloudflare-logo, code, collapsible, dropdown, field, grid, input, input-group, label, layer-card, loader, meter, surface, text, tooltip, + InputArea di modul input) · 30 belum.**
