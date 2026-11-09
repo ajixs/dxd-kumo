@@ -119,6 +119,8 @@ export const AVAILABLE_SLUGS = [
   'toast',
   'toolbar',
   'layer-dialog',
+  'empty',
+  'clipboard-text',
 ];
 
 export const AVAILABLE_PAGES = new Set(AVAILABLE_SLUGS);
