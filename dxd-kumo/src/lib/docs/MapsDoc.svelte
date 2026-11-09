@@ -260,7 +260,7 @@
 
 <h2>Usage</h2>
 <Snippet
-  code={`import { BubbleMap, ChoroplethMap, type MapGeoJson } from "@cloudflare/kumo";
+  code={`import { BubbleMap, ChoroplethMap, type MapGeoJson } from "@dxd/kumo";
 import * as echarts from "echarts/core";
 import { MapChart, ScatterChart } from "echarts/charts";
 import { TooltipComponent, VisualMapComponent } from "echarts/components";

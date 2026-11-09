@@ -48,20 +48,21 @@
 </script>
 
 {#if loading}
-  <div
-    aria-hidden="true"
-    class={cn(itemClass, className ?? klass)}
-  >
-    <div class="flex items-center gap-2">
-      <span class="inline-block size-2 rounded-full bg-kumo-fill" />
-      <SkeletonLine class={variant === 'large' ? 'h-3 w-[8ch]' : 'h-3 w-[5ch]'} />
-      {#if variant === 'large'}
-        <SkeletonLine class="h-5 w-[5ch]" />
-      {:else}
-        <SkeletonLine class="h-3 w-[3ch]" />
-      {/if}
+  {#if variant === 'large'}
+    <div aria-hidden="true" class={cn(itemClass, className ?? klass)}>
+      <div class="flex items-center gap-2">
+        <span class="inline-block size-2 rounded-full bg-kumo-fill" />
+        <SkeletonLine class="h-3 w-[8ch]" />
+      </div>
+      <SkeletonLine class="h-5 w-[5ch]" />
     </div>
-  </div>
+  {:else}
+    <div aria-hidden="true" class={cn(itemClass, className ?? klass)}>
+      <span class="inline-block size-2 rounded-full bg-kumo-fill" />
+      <SkeletonLine class="h-3 w-[5ch]" />
+      <SkeletonLine class="h-3 w-[3ch]" />
+    </div>
+  {/if}
 {:else}
   <div
     role="button"
@@ -72,16 +73,16 @@
     onclick={onClick}
     onkeydown={onClick ? onInteractiveKeyDown : undefined}
   >
-    <div class="flex items-center gap-2">
-      <span
-        class={cn('inline-block size-2 rounded-full', inactive ? 'opacity-50' : '')}
-        style="background-color: {color}"
-      />
-      <span class={cn('text-xs', inactive ? 'opacity-50' : '')}>
-        {name}
-      </span>
-    </div>
     {#if variant === 'large'}
+      <div class="flex items-center gap-2">
+        <span
+          class={cn('inline-block size-2 rounded-full', inactive ? 'opacity-50' : '')}
+          style="background-color: {color}"
+        />
+        <span class={cn('text-xs', inactive ? 'opacity-50' : '')}>
+          {name}
+        </span>
+      </div>
       <div class="flex items-baseline gap-0.5">
         <span
           class={cn('text-lg leading-none font-medium', inactive ? 'opacity-50' : '')}
@@ -97,6 +98,11 @@
         {/if}
       </div>
     {:else}
+      <span
+        class={cn('inline-block size-2 rounded-full', inactive ? 'opacity-50' : '')}
+        style="background-color: {color}"
+      />
+      <span class={cn('text-xs', inactive ? 'opacity-50' : '')}>{name}</span>
       <span class={cn('text-xs font-medium', inactive ? 'opacity-50' : '')}>
         {value}
       </span>

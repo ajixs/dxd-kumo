@@ -410,7 +410,7 @@
       class="pointer-events-none stroke-kumo-line"
       stroke-width="2"
     ></path>
-    {#each markers as marker, index}
+    {#each markers as marker, index (marker.name + '-' + index)}
       {@const position = projection([marker.longitude, marker.latitude])}
       {@const isVisible =
         center &&

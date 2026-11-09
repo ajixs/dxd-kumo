@@ -282,6 +282,8 @@
   let popup = $state(null); // tooltip popup element (for collision measurement)
 
   // Keep latest props accessible inside event handlers without stale closures.
+  // A single $effect re-copies them on every reactive change so the handlers
+  // always read current values (the plain object is not itself reactive).
   const latest = {
     data,
     tooltipMode,
@@ -290,10 +292,6 @@
     markerColor: undefined,
     legendSelected: null,
   };
-  latest.data = data;
-  latest.tooltipMode = tooltipMode;
-  latest.tooltipMaxItems = tooltipMaxItems;
-  latest.onTimeRangeChange = onTimeRangeChange;
 
   // Clear stale legend selection so it can't keep filtering the tooltip when:
   // - legend selection is disabled (hidden legend removed), or
@@ -303,6 +301,16 @@
     void enableLegendSelection;
     void isDarkMode;
     latest.legendSelected = null;
+  });
+
+  // Re-copy the latest-props mirror whenever any tracked prop changes so
+  // event handlers (tooltip, brush, markers) always see current values.
+  $effect(() => {
+    latest.data = data;
+    latest.tooltipMode = tooltipMode;
+    latest.tooltipMaxItems = tooltipMaxItems;
+    latest.onTimeRangeChange = onTimeRangeChange;
+    latest.markerColor = markerColor;
   });
 
   let markerHover = false;
@@ -369,7 +377,6 @@
   const markerLabelBackgroundColor = $derived(
     isDarkMode ? 'rgba(0, 0, 0, 0.5)' : 'rgba(255, 255, 255, 0.5)',
   );
-  latest.markerColor = markerColor;
 
   const options = $derived.by(() => {
     const transformSeries = [];
@@ -726,11 +733,22 @@
     let boundaryLeft = 0;
     let boundaryWidth = rect.width;
     if (tooltipBoundary && tooltipBoundary !== 'clipping-ancestors') {
-      const boundaryEl = Array.isArray(tooltipBoundary)
-        ? tooltipBoundary[0]
-        : tooltipBoundary;
-      if (boundaryEl) {
-        const b = boundaryEl.getBoundingClientRect();
+      if (Array.isArray(tooltipBoundary)) {
+        // Multiple boundaries constrain to their intersection, like Base UI.
+        let left = -Infinity;
+        let right = Infinity;
+        for (const bEl of tooltipBoundary) {
+          if (!bEl) continue;
+          const b = bEl.getBoundingClientRect();
+          left = Math.max(left, b.left - rect.left);
+          right = Math.min(right, b.left - rect.left + b.width);
+        }
+        if (right > left) {
+          boundaryLeft = left;
+          boundaryWidth = right - left;
+        }
+      } else {
+        const b = tooltipBoundary.getBoundingClientRect();
         boundaryLeft = b.left - rect.left;
         boundaryWidth = b.width;
       }
@@ -743,6 +761,11 @@
       side === 'right'
         ? tooltipPos.x + SIDE_OFFSET
         : tooltipPos.x - popWidth - SIDE_OFFSET;
+
+    // If flipping would overflow the boundary too, keep the "right" side.
+    if (side === 'left' && left < boundaryLeft + COLLISION_PADDING) {
+      left = tooltipPos.x + SIDE_OFFSET;
+    }
 
     // align: "start" (top follows cursor), shifted up when it would overflow.
     let top = tooltipPos.y == null ? SIDE_OFFSET : tooltipPos.y + SIDE_OFFSET;
