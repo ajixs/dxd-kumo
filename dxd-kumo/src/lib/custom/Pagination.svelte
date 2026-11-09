@@ -98,7 +98,13 @@
 
 <div
   data-slot="pagination"
-  class={cn('flex w-full flex-wrap items-center gap-2', klass, className)}
+  class={cn(
+    // One row keeps the bar tight; the Info section shrinks and truncates so
+    // the whole layout always fits in one line.
+    'flex w-full flex-nowrap items-center gap-2 min-w-0',
+    klass,
+    className,
+  )}
 >
   {#if hasChildren}
     {@render children()}

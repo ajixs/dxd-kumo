@@ -35,7 +35,7 @@
 
 <div
   data-slot="pagination-info"
-  class={cn('text-sm text-kumo-subtle', klass, className)}
+  class={cn('text-sm text-kumo-subtle min-w-0 max-sm:truncate', klass, className)}
 >
   {#if render}
     {#if typeof rendered === 'string'}

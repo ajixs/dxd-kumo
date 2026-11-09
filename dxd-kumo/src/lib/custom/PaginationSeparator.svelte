@@ -7,5 +7,5 @@
 
 <div
   data-slot="pagination-separator"
-  class={cn('mx-2 h-6 border-l border-kumo-hairline', klass, className)}
+  class={cn('mx-2 h-6 border-l border-kumo-hairline max-sm:hidden', klass, className)}
 ></div>

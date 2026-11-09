@@ -262,7 +262,7 @@
       const match = normalizedItems.find((item) => equalsValue(item.value, v) || item.value === v);
       if (match) return match.label;
     }
-    return typeof v === 'string' ? v : '';
+    return v == null ? '' : String(v);
   }
 
   const displayText = $derived.by(() => {

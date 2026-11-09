@@ -33,7 +33,7 @@
 >
   {#if label}
     {#if typeof label === 'string'}
-      <span class="text-sm text-kumo-subtle">{label}</span>
+      <span class="text-sm text-kumo-subtle max-sm:sr-only">{label}</span>
     {:else}
       {@render label()}
     {/if}

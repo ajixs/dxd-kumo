@@ -69,6 +69,7 @@
       {#if showFullControls}
         <InputGroupButton
           variant="secondary"
+          class="max-sm:hidden"
           aria-label={ctx.labels().firstPage}
           disabled={ctx.page() <= 1}
           onclick={() => {
@@ -109,7 +110,7 @@
           </Select>
         {:else}
           <InputGroupInput
-            style="width: 50px"
+            style="width: 50px" 
             class="text-center"
             aria-label={ctx.labels().pageNumber}
             value={ctx.editingPage()}
@@ -140,6 +141,7 @@
       {#if showFullControls}
         <InputGroupButton
           variant="secondary"
+          class="max-sm:hidden"
           aria-label={ctx.labels().lastPage}
           disabled={ctx.page() >= ctx.maxPage()}
           onclick={() => {
