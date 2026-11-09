@@ -312,7 +312,7 @@
 {#if isAlert}
   <BitsAlertDialog.Portal to={container ?? undefined}>
     <BitsAlertDialog.Overlay
-      class="fixed inset-0 bg-kumo-recessed opacity-80 transition-all duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0"
+      class="fixed inset-0 z-40 bg-kumo-recessed opacity-80 transition-all duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0"
       data-layer-dialog-backdrop
     />
     <div class={viewportClasses}>
@@ -326,7 +326,7 @@
 {:else}
   <BitsDialog.Portal to={container ?? undefined}>
     <BitsDialog.Overlay
-      class="fixed inset-0 bg-kumo-recessed opacity-80 transition-all duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0"
+      class="fixed inset-0 z-40 bg-kumo-recessed opacity-80 transition-all duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0"
       data-layer-dialog-backdrop
     />
     <div class={viewportClasses}>

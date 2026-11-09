@@ -77,7 +77,7 @@ export function layerDialogViewportClasses(
   verticalAlign = KUMO_LAYER_DIALOG_DEFAULT_VARIANTS.verticalAlign,
 ) {
   return cn(
-    'pointer-events-none fixed inset-0 flex items-end justify-center sm:px-4',
+    'pointer-events-none fixed inset-0 z-40 flex items-end justify-center sm:px-4',
     resolveVariant(
       KUMO_LAYER_DIALOG_VARIANTS.verticalAlign,
       verticalAlign,
