@@ -1,10 +1,8 @@
 <script>
   // Promise-based toast showing loading, success, and error states.
   import Toasty from '../../custom/Toasty.svelte';
-import { useKumoToastManager } from '../../custom/toast-manager.svelte.js';
+import WithToastManager from './WithToastManager.svelte';
   import Button from '../../custom/Button.svelte';
-
-  const toastManager = useKumoToastManager();
 
   function simulateDeployment() {
     return new Promise((resolve, reject) => {
@@ -20,25 +18,29 @@ import { useKumoToastManager } from '../../custom/toast-manager.svelte.js';
 </script>
 
 <Toasty>
-  <Button
-    onclick={() =>
-      toastManager.promise(simulateDeployment(), {
-        loading: {
-          title: 'Deploying...',
-          description: 'Please wait while we deploy your Worker.',
-        },
-        success: (data) => ({
-          title: 'Deployed!',
-          description: `Worker "${data.name}" is now live.`,
-        }),
-        error: (err) => ({
-          title: 'Deployment failed',
-          description: err.message,
-          variant: 'error',
-        }),
-      })
-    }
-  >
-    Deploy with promise
-  </Button>
+  <WithToastManager>
+    {#snippet children(toastManager)}
+    <Button
+      onclick={() =>
+        toastManager.promise(simulateDeployment(), {
+          loading: {
+            title: 'Deploying...',
+            description: 'Please wait while we deploy your Worker.',
+          },
+          success: (data) => ({
+            title: 'Deployed!',
+            description: `Worker "${data.name}" is now live.`,
+          }),
+          error: (err) => ({
+            title: 'Deployment failed',
+            description: err.message,
+            variant: 'error',
+          }),
+        })
+      }
+    >
+      Deploy with promise
+    </Button>
+    {/snippet}
+  </WithToastManager>
 </Toasty>

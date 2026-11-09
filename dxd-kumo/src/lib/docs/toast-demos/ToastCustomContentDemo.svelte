@@ -2,12 +2,10 @@
   // Custom content toast (mirrors ToastCustomContentDemo). Svelte renders
   // custom content through a snippet instead of a React node.
   import Toasty from '../../custom/Toasty.svelte';
-import { useKumoToastManager } from '../../custom/toast-manager.svelte.js';
+import WithToastManager from './WithToastManager.svelte';
   import Button from '../../custom/Button.svelte';
   import Icon from '../../custom/Icon.svelte';
   import Link from '../../custom/link-compound.js';
-
-  const toastManager = useKumoToastManager();
 </script>
 
 {#snippet toastContent()}
@@ -18,14 +16,18 @@ import { useKumoToastManager } from '../../custom/toast-manager.svelte.js';
 {/snippet}
 
 <Toasty>
-  <Button
-    onclick={() =>
-      toastManager.add({
-        timeout: 0,
-        content: toastContent,
-      })
-    }
-  >
-    Show custom content
-  </Button>
+  <WithToastManager>
+    {#snippet children(toastManager)}
+    <Button
+      onclick={() =>
+        toastManager.add({
+          timeout: 0,
+          content: toastContent,
+        })
+      }
+    >
+      Show custom content
+    </Button>
+    {/snippet}
+  </WithToastManager>
 </Toasty>
