@@ -1,7 +1,20 @@
 // --- Banner ---
 import Banner from './banner-compound.js';
+import Breadcrumbs from './breadcrumbs-compound.js';
+import BreadcrumbsLink from './BreadcrumbsLink.svelte';
+import BreadcrumbsCurrent from './BreadcrumbsCurrent.svelte';
+import BreadcrumbsSeparator from './BreadcrumbsSeparator.svelte';
+import BreadcrumbsClipboard from './BreadcrumbsClipboard.svelte';
+import Pagination from './pagination-compound.js';
+import PaginationInfo from './PaginationInfo.svelte';
+import PaginationPageSize from './PaginationPageSize.svelte';
+import PaginationControls from './PaginationControls.svelte';
+import PaginationSeparator from './PaginationSeparator.svelte';
 import BannerAction from './BannerAction.svelte';
 export { Banner, BannerAction };
+export { Breadcrumbs, BreadcrumbsLink, BreadcrumbsCurrent, BreadcrumbsSeparator, BreadcrumbsClipboard };
+export { breadcrumbsVariants, KUMO_BREADCRUMBS_VARIANTS, KUMO_BREADCRUMBS_DEFAULT_VARIANTS } from './breadcrumbs-variants.js';
+export { Pagination, PaginationInfo, PaginationPageSize, PaginationControls, PaginationSeparator };
 export {
   bannerVariants,
   KUMO_BANNER_VARIANTS,
@@ -288,3 +301,19 @@ export {
   KUMO_COMMAND_PALETTE_VARIANTS,
   KUMO_COMMAND_PALETTE_DEFAULT_VARIANTS,
 } from './command-palette-compound.js';
+
+// --- Dialog ---
+import Dialog from './dialog-compound.js';
+import DialogContent from './Dialog.svelte';
+import DialogRoot from './DialogRoot.svelte';
+import DialogTrigger from './DialogTrigger.svelte';
+import DialogTitle from './DialogTitle.svelte';
+import DialogDescription from './DialogDescription.svelte';
+import DialogClose from './DialogClose.svelte';
+export { Dialog, DialogContent, DialogRoot, DialogTrigger, DialogTitle, DialogDescription, DialogClose };
+export {
+  dialogVariants,
+  KUMO_DIALOG_VARIANTS,
+  KUMO_DIALOG_DEFAULT_VARIANTS,
+  KUMO_DIALOG_STYLING,
+} from './dialog-variants.js';

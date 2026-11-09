@@ -1035,13 +1035,128 @@ export const COMPONENT_REGISTRY = {
       { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes merged via cn().' },
     ],
   },
-  'Banner.Action': {
-    description: 'Accent-aware banner CTA built on Kumo `Button`, or `LinkButton` when `href` is set.',
+  'Dialog.Root': {
+    description: 'Controls the open state of the dialog. Renders no HTML element of its own.',
     props: [
-      { name: 'variant', type: '"primary" | "secondary" | "ghost"', default: '"primary"', description: 'Visual variant of the CTA, aligned with `Button` naming.' },
-      { name: 'href', type: 'string', default: '—', description: 'Render the action as a link via `LinkButton` for client-side routing.' },
-      { name: 'icon', type: 'Snippet', default: '—', description: 'Icon snippet for an icon-only action.' },
-      { name: 'children', type: 'Snippet', default: '—', description: 'Action label content.' },
+      { name: 'role', type: '"dialog" | "alertdialog"', default: '"dialog"', description: 'The ARIA role for the dialog. Use `"alertdialog"` for destructive or confirmation flows.' },
+      { name: 'disablePointerDismissal', type: 'boolean', default: 'false', description: 'When true, prevents the dialog from being dismissed by clicking outside.' },
+      { name: 'open', type: 'boolean', default: 'false', description: 'Controlled open state of the dialog.' },
+      { name: 'onOpenChange', type: '(open: boolean) => void', default: '—', description: 'Callback fired when the open state changes.' },
+    ],
+  },
+  Dialog: {
+    description: 'The main dialog container that renders the modal backdrop and popup.',
+    props: [
+      { name: 'size', type: '"sm" | "base" | "lg" | "xl"', default: '"base"', description: 'Dialog width on desktop: 288px, 384px (default), 512px or 768px.' },
+      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes merged via cn().' },
+      { name: 'style', type: 'string', default: '—', description: 'Additional inline styles for the popup.' },
+      { name: 'container', type: 'HTMLElement | () => HTMLElement', default: '—', description: 'Container element for the portal; defaults to `document.body`.' },
+    ],
+  },
+  'Dialog.Trigger': {
+    description: 'A button that opens the dialog when clicked.',
+    props: [
+      { name: 'render', type: 'Snippet', default: '—', description: 'Render snippet receiving trigger props, e.g. for a Kumo `Button`.' },
+      { name: 'children', type: 'Snippet', default: '—', description: 'Trigger label content when `render` is not used.' },
+    ],
+  },
+  'Dialog.Title': {
+    description: 'A heading that labels the dialog for accessibility.',
+    props: [
+      { name: 'children', type: 'Snippet', default: '—', description: 'Title content.' },
+    ],
+  },
+  'Dialog.Description': {
+    description: 'A paragraph providing additional context about the dialog.',
+    props: [
+      { name: 'children', type: 'Snippet', default: '—', description: 'Description content.' },
+    ],
+  },
+  'Dialog.Close': {
+    description: 'A button that closes the dialog when clicked.',
+    props: [
+      { name: 'render', type: 'Snippet', default: '—', description: 'Render snippet receiving close props, e.g. for a Kumo `Button`.' },
+      { name: 'children', type: 'Snippet', default: '—', description: 'Close button content when `render` is not used.' },
+    ],
+  },
+  Breadcrumbs: {
+    description:
+      'Navigation breadcrumb trail showing the current page\'s location in a hierarchy.',
+    props: [
+      { name: 'size', type: '"sm" | "base"', default: '"base"', description: 'Breadcrumbs size; "sm" is compact breadcrumbs for dense UIs.' },
+      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes merged via cn().' },
+      { name: 'children', type: 'Snippet', default: '—', description: 'Breadcrumb children: Breadcrumbs.Link, Breadcrumbs.Separator, Breadcrumbs.Current, Breadcrumbs.Clipboard.' },
+    ],
+  },
+  'Breadcrumbs.Link': {
+    description: 'Ancestor crumb. Ancestors do not shrink; only the current page truncates.',
+    props: [
+      { name: 'href', type: 'string', default: '—', description: 'Target of the crumb link.' },
+      { name: 'icon', type: 'Snippet | string', default: '—', description: 'Icon rendered before the crumb label.' },
+    ],
+  },
+  'Breadcrumbs.Current': {
+    description: 'The current page crumb (aria-current="page").',
+    props: [
+      { name: 'loading', type: 'boolean', default: 'false', description: 'Replace the label with a SkeletonLine.' },
+      { name: 'icon', type: 'Snippet | string', default: '—', description: 'Icon rendered before the crumb label.' },
+    ],
+  },
+  'Breadcrumbs.Separator': {
+    description: 'Chevron separator between crumbs. Hidden from assistive tech.',
+    props: [],
+  },
+  'Breadcrumbs.Clipboard': {
+    description: 'Ghost button that copies a deeplink to the clipboard with a check-mark feedback.',
+    props: [
+      { name: 'text', type: 'string', default: '""', description: 'Text copied to the clipboard on click.' },
+    ],
+  },
+  Pagination: {
+    description: 'Page navigation controls with page count display. Supports both compound and legacy patterns.',
+    props: [
+      { name: 'setPage', type: '(page: number) => void', default: '—', description: 'Callback fired when the current page changes.' },
+      { name: 'page', type: 'number', default: '1', description: 'Current page number (1-indexed).' },
+      { name: 'perPage', type: 'number', default: '—', description: 'Number of items displayed per page.' },
+      { name: 'totalCount', type: 'number', default: '—', description: 'Total number of items across all pages. When omitted together with `hasNextPage`, controls switch to sequential-only mode.' },
+      { name: 'hasNextPage', type: 'boolean', default: '—', description: 'Whether another page exists when the total count is unknown (cursor-based APIs). Ignored when `totalCount` is provided.' },
+      { name: 'children', type: 'Snippet', default: '—', description: 'Compound children. Use `Pagination.Info`, `Pagination.PageSize`, `Pagination.Controls`, and `Pagination.Separator` for custom layouts.' },
+      { name: 'text', type: '(props: { page, perPage, totalCount, pageShowingRange }) => string | Snippet', default: '—', description: 'Legacy (deprecated) render prop for the info text. Use `Pagination.Info` with `render` instead.' },
+      { name: 'controls', type: '"full" | "simple"', default: '"full"', description: 'Legacy (deprecated) controls variant. Use `Pagination.Controls` with the same prop instead.' },
+      { name: 'labels', type: 'PaginationLabels', default: '—', description: 'Aria labels for i18n: `navigation`, `firstPage`, `previousPage`, `nextPage`, `lastPage`, `pageNumber`, `pageSize`. All default to English.' },
+      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes for the container.' },
+    ],
+  },
+  'Pagination.Info': {
+    description: 'The "Showing X-Y of Z" info text.',
+    props: [
+      { name: 'render', type: '(props: { page, perPage, totalCount, pageShowingRange }) => string | Snippet', default: '—', description: 'Custom render function for the info text.' },
+      { name: 'children', type: 'Snippet', default: '—', description: 'Snippet content rendered as the info text.' },
+      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes.' },
+    ],
+  },
+  'Pagination.PageSize': {
+    description: 'A dropdown that lets users select the number of items per page.',
+    props: [
+      { name: 'value', type: 'number', default: '—', description: 'Current page size value.' },
+      { name: 'onChange', type: '(size: number) => void', default: '—', description: 'Callback when the page size changes.' },
+      { name: 'options', type: 'number[]', default: '[25, 50, 100, 250]', description: 'Available page size options.' },
+      { name: 'label', type: 'string | Snippet', default: '"Per page:"', description: 'Label text shown before the selector.' },
+      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes.' },
+    ],
+  },
+  'Pagination.Controls': {
+    description: 'First / previous / page selector / next / last navigation controls inside an InputGroup.',
+    props: [
+      { name: 'controls', type: '"full" | "simple"', default: '"full"', description: 'Full renders first, previous, page input, next, and last buttons; simple renders only previous and next.' },
+      { name: 'pageSelector', type: '"input" | "dropdown"', default: '"input"', description: 'How the page number selector is rendered in "full" mode. "dropdown" renders an option for every page, so prefer "input" for large datasets.' },
+      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes.' },
+    ],
+  },
+  'Pagination.Separator': {
+    description: 'A vertical hairline separator between compound parts.',
+    props: [
+      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes.' },
     ],
   },
 };

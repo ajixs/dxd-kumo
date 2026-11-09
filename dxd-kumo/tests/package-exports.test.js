@@ -3,6 +3,8 @@ import { describe, expect, it } from 'vitest';
 const granular = [
   ['badge', 'Badge'],
   ['banner', 'Banner'],
+  ['pagination', 'Pagination'],
+  ['breadcrumbs', 'Breadcrumbs'],
   ['button', 'Button'],
   ['checkbox', 'Checkbox'],
   ['cloudflare-logo', 'CloudflareLogo'],

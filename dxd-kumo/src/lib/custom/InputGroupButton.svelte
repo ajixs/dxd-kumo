@@ -64,7 +64,7 @@
 </script>
 
 {#snippet tooltipTrigger({ props } = {})}
-  <Button {...rest} {...props} type="button" disabled={isDisabled} aria-label={ariaLabel} {icon} {variant} size={effSize} class={buttonClass}>
+  <Button {...rest} {...props} type="button" disabled={isDisabled} aria-label={ariaLabel ?? rest["aria-label"]} {icon} {variant} size={effSize} class={buttonClass}>
     {@render children?.()}
   </Button>
 {/snippet}
@@ -79,7 +79,7 @@
   {#if tooltip}
     <Tooltip content={tooltip} side={tooltipSide} child={tooltipTrigger} />
   {:else}
-    <Button {...rest} type="button" disabled={isDisabled} aria-label={ariaLabel} {icon} {variant} size={effSize} class={buttonClass}>
+    <Button {...rest} type="button" disabled={isDisabled} aria-label={ariaLabel ?? rest["aria-label"]} {icon} {variant} size={effSize} class={buttonClass}>
       {@render children?.()}
     </Button>
   {/if}

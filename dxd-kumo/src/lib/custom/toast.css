@@ -1,0 +1,46 @@
+/* Toast bump animation (port of upstream kumo-binding.css toast keyframes). */
+@keyframes toast-bump {
+  0% {
+    transform: scale(1);
+  }
+
+  20% {
+    transform: scale(1.02);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Identical to toast-bump: switching names lets repeated bumps replay */
+@keyframes toast-bump-alternate {
+  0% {
+    transform: scale(1);
+  }
+
+  20% {
+    transform: scale(1.02);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-toast-bump {
+  animation: toast-bump 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transform-origin: center;
+}
+
+.animate-toast-bump-alternate {
+  animation: toast-bump-alternate 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-toast-bump,
+  .animate-toast-bump-alternate {
+    animation: none;
+  }
+}

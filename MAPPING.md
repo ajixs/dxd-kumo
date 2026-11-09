@@ -23,7 +23,7 @@ Status: **✅ port** = ada di `dxd-kumo/src/lib/custom/` + `*Doc.svelte` + regis
 | 14 | command-palette | ✅ selesai | M2 | ~865 baris, kompleks |
 | 15 | date-picker | ✅ selesai | M2 | butuh pengganti react-day-picker |
 | 16 | date-range-picker | ✅ alias | M2 | deprecated → alias DatePicker range (compatibility wrapper) |
-| 17 | dialog | ⬜ belum | M3 | dep layer-card; controlled via `open` |
+| 17 | dialog | ✅ port | M3 | compound Root/Trigger/Title/Description/Close di bits-ui Dialog+AlertDialog; role context, disablePointerDismissal, 9 demo + docs page; drift upstream (max-h dvh + scroll internal) diikuti |
 | 18 | dropdown | ✅ port | M1* | DropdownMenu compound berbasis Bits UI; 8 demos, docs, root+granular exports |
 | 19 | empty | ⬜ belum | M4 | dep button+text |
 | 20 | field | ✅ port | M1 | Field.svelte + FieldDoc + registry |
