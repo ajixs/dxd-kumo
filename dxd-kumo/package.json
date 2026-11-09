@@ -21,6 +21,8 @@
   },
   "dependencies": {
     "bits-ui": "^2.13.0",
+    "d3-geo": "^3.1.2",
+    "echarts": "^6.1.0",
     "json5": "^2.2.3",
     "kumo-svelte": "^0.1.0",
     "shiki": "^4.6.0",

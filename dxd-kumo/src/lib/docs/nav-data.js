@@ -124,6 +124,11 @@ export const AVAILABLE_SLUGS = [
   'inline-copy-text',
   'table',
   'flow',
+  'charts/timeseries',
+  'charts/custom',
+  'charts/maps',
+  'charts/sankey',
+  'charts/colors',
 ];
 
 export const AVAILABLE_PAGES = new Set(AVAILABLE_SLUGS);

@@ -386,3 +386,12 @@ export {
   KUMO_DIALOG_DEFAULT_VARIANTS,
   KUMO_DIALOG_STYLING,
 } from './dialog-variants.js';
+
+// --- Charts ---
+export { ChartPalette, CHART_LIGHT_COLORS, CHART_DARK_COLORS, defaultValueFormat, escapeHtml } from './Color.js';
+export { default as Chart } from './EChart.svelte';
+export { default as ChartLegend } from './ChartLegend.svelte';
+export { default as TimeseriesChart } from './TimeseriesChart.svelte';
+export { default as SankeyChart } from './SankeyChart.svelte';
+export { BubbleMap, ChoroplethMap } from './Maps.svelte';
+export { default as GlobeMap } from './GlobeMap.svelte';
