@@ -1251,6 +1251,31 @@ export const COMPONENT_REGISTRY = {
       { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes merged via cn().' },
     ],
   },
+  Empty: {
+    description: 'Placeholder shown when a list, table, or page has no content to display, with optional icon, copyable command line, and action contents.',
+    props: [
+      { name: 'title*', type: 'string', default: 'required', description: 'Primary heading for the empty state.' },
+      { name: 'description', type: 'string', default: '—', description: 'Secondary description shown below the title; presence of it switches the title to heading/heading-lg.' },
+      { name: 'icon', type: 'Snippet', default: '—', description: 'Decorative icon rendered above the title.' },
+      { name: 'commandLine', type: 'string', default: '—', description: 'Shell command in a copyable code block; copy success shows a check icon for 1s.' },
+      { name: 'contents', type: 'Snippet', default: '—', description: 'Additional content (buttons, links) rendered below the description.' },
+      { name: 'size', type: '"sm" | "base" | "lg"', default: '"base"', description: 'Container size variant.' },
+      { name: 'class', type: 'string', default: "''", description: 'Additional CSS classes merged via cn().' },
+    ],
+  },
+  ClipboardText: {
+    description: 'A text component with a copy-to-clipboard button. Masks sensitive values, supports alternate text-to-copy, and an optional hover tooltip with an anchored "Copied!" toast.',
+    props: [
+      { name: 'text', type: 'string', default: '—', description: 'The text to display and copy to clipboard.' },
+      { name: 'textToCopy', type: 'string', default: '—', description: 'If provided, this text is copied to the clipboard instead of `text`.' },
+      { name: 'masked', type: 'boolean', default: 'false', description: 'Masks the text initially and adds a control to reveal or hide it.' },
+      { name: 'size', type: '"sm" | "base" | "lg"', default: '"lg"', description: 'Size of the clipboard text field.' },
+      { name: 'className', type: 'string', default: '', description: 'Additional CSS classes merged via cn().' },
+      { name: 'onCopy', type: 'function', default: '—', description: 'Callback fired after text is copied to clipboard.' },
+      { name: 'tooltip', type: '{ text, copiedText, side }', default: '—', description: 'Tooltip config. Shows tooltip on hover, anchored toast on click.' },
+      { name: 'labels', type: '{ copyAction, revealAction, hideAction }', default: '—', description: 'Accessible labels for i18n.' },
+    ],
+  },
 };
 
 export function getComponentData(name) {
