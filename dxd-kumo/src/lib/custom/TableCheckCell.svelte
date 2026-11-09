@@ -44,4 +44,5 @@
     {disabled}
     class="relative before:absolute before:-inset-3 before:content-['']"
   />
+  {@render children?.()}
 </TableCell>

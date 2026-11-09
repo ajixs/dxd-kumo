@@ -93,6 +93,38 @@
 </Table>`;
   const stickyColumnCode = `<Table.Cell sticky="right">{row.date}</Table.Cell>`;
 
+  const compactStickyCode = `<Table.Header variant="compact">
+  <Table.Row>
+    <Table.Head>Subject</Table.Head>
+    <Table.Head sticky="right"><span class="sr-only">Actions</span></Table.Head>
+  </Table.Row>
+</Table.Header>`;
+
+  const fullExampleCode = `<Table layout="fixed">
+  <colgroup>
+    <col />
+    <col />
+    <col style="width: 150px" />
+    <col style="width: 120px" />
+    <col style="width: 50px" />
+  </colgroup>
+  <Table.Header>
+    <Table.Row>
+      <Table.CheckHead checked={selectedIds.size === emailData.length}
+        indeterminate={selectedIds.size > 0 && selectedIds.size < emailData.length}
+        onCheckedChange={toggleAll} />
+      ...
+    </Table.Row>
+  </Table.Header>
+  <Table.Body>
+    {#each emailData as row (row.id)}
+      <Table.Row variant={selectedIds.has(row.id) ? 'selected' : 'default'}>
+        <Table.CheckCell checked={selectedIds.has(row.id)} onCheckedChange={() => toggleRow(row.id)} />
+        ...
+      </Table.Row>
+    {/each}
+  </Table.Body>
+</Table>`;
   // Sample data for demos (mirrors upstream TableDemo.tsx)
   const emailData = [
     { id: '1', subject: 'Kumo v1.0.0 released', from: 'Visal In', date: '5 seconds ago' },
@@ -342,6 +374,103 @@
                 —
               {/if}
             </Table.Cell>
+            <Table.Cell sticky="right" class="text-right">•••</Table.Cell>
+          </Table.Row>
+        {/each}
+      </Table.Body>
+    </Table>
+  </LayerCard>
+</ComponentExample>
+
+<h3>Compact Header with Sticky Column</h3>
+<p>Combining <code>variant="compact"</code> on <code>Table.Header</code> with <code>sticky</code> columns.</p>
+<ComponentExample code={compactStickyCode}>
+  <LayerCard class="w-full max-w-md overflow-x-auto p-0">
+    <Table>
+      <Table.Header variant="compact">
+        <Table.Row>
+          <Table.Head>Subject</Table.Head>
+          <Table.Head>From</Table.Head>
+          <Table.Head>Date</Table.Head>
+          <Table.Head>Tags</Table.Head>
+          <Table.Head sticky="right">
+            <span class="sr-only">Actions</span>
+          </Table.Head>
+        </Table.Row>
+      </Table.Header>
+      <Table.Body>
+        {#each emailData as row (row.id)}
+          <Table.Row>
+            <Table.Cell class="whitespace-nowrap">{row.subject}</Table.Cell>
+            <Table.Cell class="whitespace-nowrap">{row.from}</Table.Cell>
+            <Table.Cell class="whitespace-nowrap">{row.date}</Table.Cell>
+            <Table.Cell class="whitespace-nowrap">
+              {#if row.tags}
+                <div class="inline-flex gap-1">
+                  {#each row.tags as tag (tag)}
+                    <Badge>{tag}</Badge>
+                  {/each}
+                </div>
+              {:else}
+                —
+              {/if}
+            </Table.Cell>
+            <Table.Cell sticky="right" class="text-right">•••</Table.Cell>
+          </Table.Row>
+        {/each}
+      </Table.Body>
+    </Table>
+  </LayerCard>
+</ComponentExample>
+
+<h3>Full Example</h3>
+<p>Complete table with checkboxes, badges, action buttons, and fixed column widths.</p>
+<ComponentExample code={fullExampleCode}>
+  <LayerCard class="w-full overflow-x-auto p-0">
+    <Table layout="fixed">
+      <colgroup>
+        <col />
+        <col />
+        <col style="width: 150px" />
+        <col style="width: 120px" />
+        <col style="width: 50px" />
+      </colgroup>
+      <Table.Header>
+        <Table.Row>
+          <Table.CheckHead
+            checked={selectedIds.size === emailData.length}
+            indeterminate={selectedIds.size > 0 && selectedIds.size < emailData.length}
+            onCheckedChange={toggleAll}
+            aria-label="Select all rows"
+          />
+          <Table.Head>Subject</Table.Head>
+          <Table.Head>From</Table.Head>
+          <Table.Head>Date</Table.Head>
+          <Table.Head></Table.Head>
+        </Table.Row>
+      </Table.Header>
+      <Table.Body>
+        {#each emailData as row (row.id)}
+          <Table.Row variant={selectedIds.has(row.id) ? 'selected' : 'default'}>
+            <Table.CheckCell
+              checked={selectedIds.has(row.id)}
+              onCheckedChange={() => toggleRow(row.id)}
+              aria-label="Select {row.subject}"
+            />
+            <Table.Cell>
+              <div class="flex items-center gap-2">
+                <span class="truncate">{row.subject}</span>
+                {#if row.tags}
+                  <div class="ml-2 inline-flex gap-1">
+                    {#each row.tags as tag (tag)}
+                      <Badge>{tag}</Badge>
+                    {/each}
+                  </div>
+                {/if}
+              </div>
+            </Table.Cell>
+            <Table.Cell class="truncate">{row.from}</Table.Cell>
+            <Table.Cell class="whitespace-nowrap">{row.date}</Table.Cell>
             <Table.Cell sticky="right" class="text-right">•••</Table.Cell>
           </Table.Row>
         {/each}

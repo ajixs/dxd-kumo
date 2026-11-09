@@ -10,10 +10,6 @@
 
 <ClipboardText text="Copy this text" />`;
 
-  const sizesCode = `<ClipboardText text="0c239dd2" size="sm" />
-<ClipboardText text="0c239dd2" size="base" />
-<ClipboardText text="0c239dd2" size="lg" />`;
-
   const maskCode = `<ClipboardText
   text="sk_live_51H8_abc123"
   className="w-full"
@@ -93,15 +89,6 @@
 <ComponentExample code={longCode}>
   <div class="w-full max-w-md">
     <ClipboardText text="https://example.com/very/long/url/path" />
-  </div>
-</ComponentExample>
-
-<h3>Sizes</h3>
-<ComponentExample code={sizesCode}>
-  <div class="ct-stack">
-    <ClipboardText text="0c239dd2" size="sm" />
-    <ClipboardText text="0c239dd2" size="base" />
-    <ClipboardText text="0c239dd2" size="lg" />
   </div>
 </ComponentExample>
 

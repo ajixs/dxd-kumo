@@ -123,6 +123,7 @@ export const AVAILABLE_SLUGS = [
   'clipboard-text',
   'inline-copy-text',
   'table',
+  'flow',
 ];
 
 export const AVAILABLE_PAGES = new Set(AVAILABLE_SLUGS);

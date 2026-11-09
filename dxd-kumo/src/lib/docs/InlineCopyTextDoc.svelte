@@ -11,11 +11,6 @@
 </InlineCopyText>`;
   const barrelCode = `import { InlineCopyText } from '@dxd/kumo';`;
   const granularCode = `import InlineCopyText from '@dxd/kumo/components/inline-copy-text';`;
-  const basicCode = `<InlineCopyText
-  labels={{ copyAction: "Copy database ID", copied: "Database ID copied" }}
->
-  f86b3f10-32e9-4db7-ae95-84a1b2c3d4e5
-</InlineCopyText>`;
   const resourceRowCode = `<div className="group flex w-full max-w-xl items-center justify-between gap-4 rounded-lg bg-kumo-base px-4 py-3 ring ring-kumo-line">
   <span className="min-w-0 truncate text-sm text-kumo-default">
     Production database
@@ -64,15 +59,6 @@
 <Snippet code={granularCode} lang="js" />
 
 <h2>Examples</h2>
-
-<h3>Basic</h3>
-<ComponentExample code={basicCode}>
-  <InlineCopyText
-    labels={{ copyAction: 'Copy database ID', copied: 'Database ID copied' }}
-  >
-    f86b3f10-32e9-4db7-ae95-84a1b2c3d4e5
-  </InlineCopyText>
-</ComponentExample>
 
 <h3>Resource row</h3>
 <p>The copy icon also appears when an enclosing unnamed Tailwind <code>group</code> is hovered, so dense table rows can reveal it without their own hover state.</p>

@@ -15,6 +15,7 @@
 // node mounted (this is what the upstream async-insertion test relies on).
 // =============================================================================
 import { getContext, setContext } from 'svelte';
+import { computeEdges, computePositions, computeDiagramRect } from './flow-layout.js';
 
 /** Context keys — namespaced like the other Kumo ports. */
 export const FLOW_DESCENDANTS_CONTEXT_KEY = 'kumo-flow-descendants';
@@ -23,9 +24,9 @@ export const FLOW_ANCHOR_CONTEXT_KEY = 'kumo-flow-anchor';
 
 let nodeCounter = 0;
 /** Stable, unique id generator (stands in for React `useId`). */
-export function generateNodeId() {
+export function generateNodeId(prefix = 'kumo-flow-node') {
   nodeCounter += 1;
-  return `kumo-flow-node-${nodeCounter}`;
+  return `${prefix}-${nodeCounter}`;
 }
 
 // =============================================================================
@@ -48,11 +49,16 @@ const DOCUMENT_POSITION_FOLLOWING = 4;
  */
 export class FlowDescendantsGroup {
   /** Live sorted descendant list; template reads stay reactive. */
-  registeredDescendants = $state([]);
+  #registeredDescendants = $state([]);
 
   #map = new Map(); // id -> { id, props, renderOrder, element }
   #orderCounter = 0;
   #orderMap = new Map(); // id -> renderOrder (claimed once, stable)
+
+  /** Public reactive accessor used by nodes/lists/parallels. */
+  get descendants() {
+    return this.#registeredDescendants;
+  }
 
   /** Claim a stable render order for an id on first call. */
   claimRenderOrder(id) {
@@ -80,6 +86,16 @@ export class FlowDescendantsGroup {
     };
   }
 
+  /** Keep the stored DOM element fresh (e.g. when a render snippet element swaps). */
+  updateElement(id, element) {
+    const existing = this.#map.get(id);
+    if (!existing || existing.element === element) return;
+    this.#map.set(id, { ...existing, element });
+    // Re-commit only if ordering could shift; a basic no-op guard prevents
+    // spinning when nothing else changed. Comparing is cheap here.
+    this.#commit();
+  }
+
   #commit() {
     const items = [...this.#map.values()];
     items.sort((a, b) => {
@@ -90,7 +106,7 @@ export class FlowDescendantsGroup {
       }
       return a.renderOrder - b.renderOrder;
     });
-    this.registeredDescendants = items;
+    this.#registeredDescendants = items;
   }
 }
 
@@ -241,6 +257,21 @@ export class FlowStateStore {
       align: this.align,
       orientation: this.orientation,
     };
+  }
+
+  /** Derived edges — computed synchronously from the current flow state. */
+  get edges() {
+    return computeEdges(this.flowState);
+  }
+
+  /** Derived node positions — computed synchronously from the current flow state. */
+  get nodePositions() {
+    return computePositions(this.flowState);
+  }
+
+  /** Derived diagram rect (width/height of the laid-out content). */
+  get diagramRect() {
+    return computeDiagramRect(this.nodePositions, this.flowState);
   }
 }
 

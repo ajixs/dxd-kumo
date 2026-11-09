@@ -1347,6 +1347,48 @@ export const COMPONENT_REGISTRY = {
       { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables the checkbox.' },
     ],
   },
+  Flow: {
+    description: 'Directional process diagram with sequential and parallel branches, SVG connectors, and an optional pannable canvas.',
+    props: [
+      { name: 'orientation', type: '"horizontal" | "vertical"', default: '"horizontal"', description: 'Direction of the flow.' },
+      { name: 'canvas', type: 'boolean', default: 'true', description: 'Whether to render the pannable canvas wrapper with scrollbars and pan gestures.' },
+      { name: 'align', type: '"start" | "end" | "center"', default: '"start"', description: 'Cross-axis alignment of nodes.' },
+      { name: 'padding', type: '{ x?: number, y?: number }', default: '{ x: 16, y: 64 }', description: 'Padding around the diagram content within the canvas.' },
+      { name: 'onOverflowChange', type: '(overflow: { x: boolean, y: boolean }) => void', default: '—', description: 'Callback fired when the diagram overflows the canvas on either axis.' },
+      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes merged via cn().' },
+      { name: 'children', type: 'Snippet', default: '—', description: 'Flow content: Flow.Node, Flow.Parallel, Flow.List, Flow.Anchor.' },
+    ],
+  },
+  'Flow.Node': {
+    description: 'A single step in the flow. Can be disabled (greyed out, no connectors through it) and supports custom rendering.',
+    props: [
+      { name: 'id', type: 'string', default: '—', description: 'Stable identifier. Generated automatically when omitted.' },
+      { name: 'render', type: 'Snippet', default: '—', description: 'Custom element to render instead of the default styled node.' },
+      { name: 'disabled', type: 'boolean', default: 'false', description: 'Renders the node in a disabled (dimmed) state.' },
+      { name: 'children', type: 'Snippet', default: '—', description: 'Node content.' },
+    ],
+  },
+  'Flow.Parallel': {
+    description: 'Groups branches that run in parallel. Each child node/list becomes one branch.',
+    props: [
+      { name: 'align', type: '"end"', default: '—', description: 'When "end", each branch is right-aligned to the widest branch.' },
+      { name: 'children', type: 'Snippet', default: '—', description: 'Branches: Flow.Node or Flow.List children.' },
+    ],
+  },
+  'Flow.List': {
+    description: 'Sequential container that composes nodes and parallel groups in order.',
+    props: [
+      { name: 'children', type: 'Snippet', default: '—', description: 'Sequential Flow.Node / Flow.Parallel children.' },
+    ],
+  },
+  'Flow.Anchor': {
+    description: 'Named connection point inside a Flow.Node. Connectors route through anchors.',
+    props: [
+      { name: 'type', type: '"start" | "end"', default: '—', description: 'Determines if the anchor serves as a "start" or "end" point. Omitted to accept both.' },
+      { name: 'render', type: 'Snippet', default: '—', description: 'Custom element to render instead of the default anchor dot.' },
+      { name: 'children', type: 'Snippet', default: '—', description: 'Anchor content.' },
+    ],
+  },
 };
 
 export function getComponentData(name) {
