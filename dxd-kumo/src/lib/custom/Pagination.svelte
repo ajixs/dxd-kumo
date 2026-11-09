@@ -98,7 +98,7 @@
 
 <div
   data-slot="pagination"
-  class={cn('flex w-full items-center gap-2', klass, className)}
+  class={cn('flex w-full flex-wrap items-center gap-2', klass, className)}
 >
   {#if hasChildren}
     {@render children()}

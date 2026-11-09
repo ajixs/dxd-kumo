@@ -130,7 +130,7 @@ return (
 
   const pageSizeRightCode = `<Pagination page={page} setPage={(p) => (page = p)} {perPage} totalCount={500}>
   <Pagination.Info />
-  <div class="flex items-center gap-2">
+  <div class="flex flex-wrap items-center gap-2">
     <Pagination.Controls />
     <Pagination.Separator />
     <Pagination.PageSize
@@ -383,7 +383,7 @@ return (
     totalCount={500}
   >
     <Pagination.Info />
-    <div class="flex items-center gap-2">
+    <div class="flex flex-wrap items-center gap-2">
       <Pagination.Controls />
       <Pagination.Separator />
       <Pagination.PageSize
