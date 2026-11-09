@@ -27,18 +27,17 @@
   <Icon name="caret-down" />
 {/snippet}
 
+{#snippet triggerRender({ props })}
+  <Button {...props} aria-label={menuLabel} {variant} shape="square" icon={caretIcon} />
+{/snippet}
+
 {#if menu?.length}
   <ButtonGroup aria-label={menuLabel}>
     <Button {loading} {variant} class={className} {...rest}>
       {@render children?.()}
     </Button>
     <DropdownMenu.Root>
-      <DropdownMenu.Trigger
-        aria-label={menuLabel}
-        icon={caretIcon}
-        shape="square"
-        {variant}
-      />
+      <DropdownMenu.Trigger render={triggerRender} />
       <DropdownMenu.Content container={container?.container}>
         {#each menu as item, index (index)}
           <DropdownMenu.Item>{@render item?.()}</DropdownMenu.Item>
