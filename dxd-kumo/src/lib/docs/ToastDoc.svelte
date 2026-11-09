@@ -168,7 +168,7 @@ setTimeout(() => {
 <p>A notification system for displaying brief, non-intrusive messages to users.</p>
 
 <!-- Hero Demo -->
-<ComponentExample code={basicCode} preview={false}>
+<ComponentExample code={basicCode}>
   <ToastBasicDemo />
 </ComponentExample>
 
@@ -196,31 +196,31 @@ setTimeout(() => {
 
 <h3>Title and Description</h3>
 <p>A complete toast with both title and description.</p>
-<ComponentExample code={basicCode} preview={false}>
+<ComponentExample code={basicCode}>
   <ToastBasicDemo />
 </ComponentExample>
 
 <h3>Title Only</h3>
 <p>A simple toast with just a title for brief messages.</p>
-<ComponentExample code={titleOnlyCode} preview={false}>
+<ComponentExample code={titleOnlyCode}>
   <ToastTitleOnlyDemo />
 </ComponentExample>
 
 <h3>Description Only</h3>
 <p>A toast with only a description for more detailed messages.</p>
-<ComponentExample code={descriptionOnlyCode} preview={false}>
+<ComponentExample code={descriptionOnlyCode}>
   <ToastDescriptionOnlyDemo />
 </ComponentExample>
 
 <h3>Success Variant</h3>
 <p>Use the success variant for confirmations and positive outcomes.</p>
-<ComponentExample code={successCode} preview={false}>
+<ComponentExample code={successCode}>
   <ToastSuccessDemo />
 </ComponentExample>
 
 <h3>Multiple Toasts</h3>
 <p>Multiple toasts stack and animate smoothly. Hover over the stack to expand them.</p>
-<ComponentExample code={multipleCode} preview={false}>
+<ComponentExample code={multipleCode}>
   <ToastMultipleDemo />
 </ComponentExample>
 
@@ -229,7 +229,7 @@ setTimeout(() => {
   Give repeated notifications a stable <code>id</code> to keep one toast on screen. Click quickly:
   each trigger bumps the current toast instead of stacking another copy.
 </p>
-<ComponentExample code={deduplicatedCode} preview={false}>
+<ComponentExample code={deduplicatedCode}>
   <ToastDeduplicatedDemo />
 </ComponentExample>
 
@@ -238,43 +238,43 @@ setTimeout(() => {
   Update a toast in place from its current state. This example changes the deployment toast to
   success after it is created.
 </p>
-<ComponentExample code={functionalUpdateCode} preview={false}>
+<ComponentExample code={functionalUpdateCode}>
   <ToastFunctionalUpdateDemo />
 </ComponentExample>
 
 <h3>Error Variant</h3>
 <p>Use the error variant for critical issues that need attention.</p>
-<ComponentExample code={errorCode} preview={false}>
+<ComponentExample code={errorCode}>
   <ToastErrorDemo />
 </ComponentExample>
 
 <h3>Warning Variant</h3>
 <p>Use the warning variant for cautionary messages.</p>
-<ComponentExample code={warningCode} preview={false}>
+<ComponentExample code={warningCode}>
   <ToastWarningDemo />
 </ComponentExample>
 
 <h3>Info Variant</h3>
 <p>Use the info variant for neutral informational messages.</p>
-<ComponentExample code={infoCode} preview={false}>
+<ComponentExample code={infoCode}>
   <ToastInfoDemo />
 </ComponentExample>
 
 <h3>Custom Content</h3>
 <p>Use the content prop to render completely custom toast content.</p>
-<ComponentExample code={customContentCode} preview={false}>
+<ComponentExample code={customContentCode}>
   <ToastCustomContentDemo />
 </ComponentExample>
 
 <h3>Action Buttons</h3>
 <p>Add action buttons to toasts for user interaction.</p>
-<ComponentExample code={actionsCode} preview={false}>
+<ComponentExample code={actionsCode}>
   <ToastActionsDemo />
 </ComponentExample>
 
 <h3>Promise</h3>
 <p>Use the promise method to show loading, success, and error states automatically.</p>
-<ComponentExample code={promiseCode} preview={false}>
+<ComponentExample code={promiseCode}>
   <ToastPromiseDemo />
 </ComponentExample>
 
