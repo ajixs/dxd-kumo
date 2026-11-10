@@ -26,7 +26,7 @@
   const effOptional = $derived(optionalLabel ?? locale.label?.optional ?? '(optional)');
   const effTooltipAria = $derived(tooltipAriaLabel ?? locale.label?.tooltip ?? 'More information');
 
-  const labelVariants = () => cn('m-0 text-base font-medium text-kumo-default select-none');
+  const labelVariants = () => cn('m-0 text-base font-medium text-kumo-default');
   const labelContentVariants = () => cn('inline-flex items-center gap-1');
 </script>
 

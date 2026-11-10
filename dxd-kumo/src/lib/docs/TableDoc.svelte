@@ -31,7 +31,7 @@
   getCoreRowModel,
   useReactTable,
 } from "@tanstack/react-table";
-import { Table } from "@cloudflare/kumo";
+import { Table } from "@dxd/kumo";
 
 function DataTable({ data, columns }) {
   const table = useReactTable({

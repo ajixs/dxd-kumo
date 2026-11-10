@@ -112,9 +112,9 @@
 </p>
 
 <h2>Installation</h2>
-<p>Barrel:</p>
+<h3>Barrel</h3>
 <Snippet code={barrelCode} lang="js" />
-<p>Granular:</p>
+<h3>Granular</h3>
 <Snippet code={granularCode} lang="js" />
 
 <h2>Usage</h2>
@@ -737,39 +737,57 @@
 </ComponentExample>
 
 <h2>Component Parts</h2>
+
+<h3>CommandPalette.Root</h3>
 <p>
-  <code>CommandPalette.Root</code> — The main wrapper that combines Dialog + Panel. Manages open
-  state and Autocomplete functionality.
+  The main wrapper that combines Dialog + Panel. Manages open state and
+  Autocomplete functionality.
 </p>
-<p>
-  <code>CommandPalette.Dialog</code> — Modal dialog wrapper. Use with Panel for swappable content
-  (e.g., drill-down navigation).
-</p>
-<p>
-  <code>CommandPalette.Panel</code> — Autocomplete panel without dialog. Use inside Dialog for
-  content that can swap without re-mounting.
-</p>
-<p>
-  <code>CommandPalette.Input</code> — Search input field with auto-focus and keyboard handling.
-</p>
-<p><code>CommandPalette.List</code> — Scrollable container for results.</p>
-<p><code>CommandPalette.Results</code> — Render snippet iterator for items/groups.</p>
-<p><code>CommandPalette.Group</code> — Category grouping container.</p>
-<p><code>CommandPalette.GroupLabel</code> — Section header text within a group.</p>
-<p><code>CommandPalette.Items</code> — Render snippet iterator for items within a group.</p>
-<p><code>CommandPalette.Item</code> — Basic selectable item.</p>
-<p>
-  <code>CommandPalette.ResultItem</code> — Rich item with breadcrumbs, icons, and text
-  highlighting.
-</p>
-<p>
-  <code>CommandPalette.HighlightedText</code> — Renders text with highlighted portions based on
-  match indices.
-</p>
-<p><code>CommandPalette.Empty</code> — Empty state when no results match.</p>
-<p><code>CommandPalette.Loading</code> — Loading spinner state.</p>
-<p><code>CommandPalette.Footer</code> — Footer for keyboard hints or other content.</p>
+
+<h3>CommandPalette.Dialog</h3>
+<p>Modal dialog wrapper. Use with Panel for swappable content (e.g., drill-down navigation).</p>
+
+<h3>CommandPalette.Panel</h3>
+<p>Autocomplete panel without dialog. Use inside Dialog for content that can swap without re-mounting.</p>
+
+<h3>CommandPalette.Input</h3>
+<p>Search input field with auto-focus and keyboard handling.</p>
+
+<h3>CommandPalette.List</h3>
+<p>Scrollable container for results.</p>
+
+<h3>CommandPalette.Results</h3>
+<p>Render snippet iterator for items/groups.</p>
+
+<h3>CommandPalette.Group</h3>
+<p>Category grouping container.</p>
+
+<h3>CommandPalette.GroupLabel</h3>
+<p>Section header text within a group.</p>
+
+<h3>CommandPalette.Items</h3>
+<p>Render snippet iterator for items within a group.</p>
+
+<h3>CommandPalette.Item</h3>
+<p>Basic selectable item.</p>
+
+<h3>CommandPalette.ResultItem</h3>
+<p>Rich item with breadcrumbs, icons, and text highlighting.</p>
+
+<h3>CommandPalette.HighlightedText</h3>
+<p>Renders text with highlighted portions based on match indices.</p>
+
+<h3>CommandPalette.Empty</h3>
+<p>Empty state when no results match.</p>
+
+<h3>CommandPalette.Loading</h3>
+<p>Loading spinner state.</p>
+
+<h3>CommandPalette.Footer</h3>
+<p>Footer for keyboard hints or other content.</p>
 
 <h2>API Reference</h2>
+<h3>CommandPalette.Root Props</h3>
 <PropsTable component="CommandPalette" />
+<h3>CommandPalette.ResultItem Props</h3>
 <PropsTable component="CommandPalette.ResultItem" />

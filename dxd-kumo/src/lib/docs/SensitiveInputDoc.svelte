@@ -34,19 +34,14 @@
 <h1>Sensitive Input</h1>
 <p>A masked input for sensitive values like API keys and passwords. Click to reveal.</p>
 
-<h2>Import</h2>
+<h2>Installation</h2>
+<h3>Barrel</h3>
 <Snippet code={barrelCode} lang="js" />
+<h3>Granular</h3>
 <Snippet code={granularCode} lang="js" />
 
 <h2>Usage</h2>
 <Snippet code={usageCode} lang="js" />
-
-<h2>Basic</h2>
-<ComponentExample code={`<SensitiveInput label="API Key" defaultValue="my-api-key-value" />`}>
-  <div class="w-80">
-    <SensitiveInput label="API Key" defaultValue="my-api-key-value" />
-  </div>
-</ComponentExample>
 
 <h2>Sizes</h2>
 <p>SensitiveInput supports multiple sizes to fit different contexts.</p>

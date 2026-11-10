@@ -84,13 +84,17 @@ describe('CloudflareLogo web parity', () => {
     );
     for (const heading of [
       'Installation',
+      'Usage',
       'Examples',
-      'Full logo',
-      'Colors',
+      'Glyph Only',
+      'Color Variants',
+      'Glyph Color Variants',
       'Sizing',
-      'Brand menu',
-      'Powered by Cloudflare',
-      'SVG generation',
+      'Brand Assets Menu',
+      'PoweredByCloudflare',
+      'Basic Usage',
+      'Footer Example',
+      'SVG Generation',
       'API Reference',
     ]) {
       expect(source).toContain(`>${heading}<`);

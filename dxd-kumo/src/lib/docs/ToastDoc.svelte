@@ -16,10 +16,10 @@
   import ToastActionsDemo from './toast-demos/ToastActionsDemo.svelte';
   import ToastPromiseDemo from './toast-demos/ToastPromiseDemo.svelte';
 
-  const barrelCode = `import { Toasty, useKumoToastManager } from "@cloudflare/kumo";`;
-  const granularCode = `import { Toasty, useKumoToastManager } from "@cloudflare/kumo/components/toast";`;
+  const barrelCode = `import { Toasty, useKumoToastManager } from "@dxd/kumo";`;
+  const granularCode = `import { Toasty, useKumoToastManager } from "@dxd/kumo/components/toast";`;
 
-  const usageCode = `import { Toasty, useKumoToastManager, Button } from "@cloudflare/kumo";
+  const usageCode = `import { Toasty, useKumoToastManager, Button } from "@dxd/kumo";
 
 function ToastTrigger() {
   const toastManager = useKumoToastManager();
@@ -48,7 +48,7 @@ export default function App() {
 }`;
 
   const setupCode = `// In your app root or layout
-import { Toasty } from "@cloudflare/kumo";
+import { Toasty } from "@dxd/kumo";
 
 export function Layout({ children }) {
   return <Toasty>{children}</Toasty>;

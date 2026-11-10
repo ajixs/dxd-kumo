@@ -23,6 +23,12 @@
   const installationCode = `import { Radio } from "@dxd/kumo";`;
   const granularCode = `import { Radio } from "@dxd/kumo/components/radio";`;
 
+  const basicCode = `<Radio.Group legend="Notification preference" value={value} onValueChange={(v) => (value = v)}>
+  <Radio.Item label="Email" value="email" />
+  <Radio.Item label="SMS" value="sms" />
+  <Radio.Item label="Push notification" value="push" />
+</Radio.Group>`;
+
   const usageCode = `<script>
   import { Radio } from "@dxd/kumo";
   let value = $state("email");
@@ -213,6 +219,18 @@
   group has an accessible name.
 </p>
 
+<ComponentExample code={basicCode} controlled>
+  <Radio.Group
+    legend="Notification preference"
+    value={heroValue}
+    onValueChange={(v) => (heroValue = v)}
+  >
+    <Radio.Item label="Email" value="email" />
+    <Radio.Item label="SMS" value="sms" />
+    <Radio.Item label="Push notification" value="push" />
+  </Radio.Group>
+</ComponentExample>
+
 <h2>Installation</h2>
 
 <h3>Barrel</h3>
@@ -249,9 +267,9 @@
     value={horizontalSize}
     onValueChange={(v) => (horizontalSize = v)}
   >
-    <Radio.Item label="Small" value="sm" size="sm" />
-    <Radio.Item label="Medium" value="md" size="base" />
-    <Radio.Item label="Large" value="lg" size="lg" />
+    <Radio.Item label="Small" value="sm" />
+    <Radio.Item label="Medium" value="md" />
+    <Radio.Item label="Large" value="lg" />
   </Radio.Group>
 </ComponentExample>
 

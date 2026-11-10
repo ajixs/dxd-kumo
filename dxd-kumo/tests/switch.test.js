@@ -30,12 +30,12 @@ describe('switch contract (upstream parity)', () => {
   });
 
   it('switchVariants() returns 1:1 upstream size classes', () => {
-    expect(switchVariants({ size: 'sm', variant: 'default' })).toBe('h-4 w-8');
-    expect(switchVariants({ size: 'base', variant: 'default' })).toBe('h-4.5 w-9');
-    expect(switchVariants({ size: 'lg', variant: 'default' })).toBe('h-5 w-10');
+    expect(switchVariants({ size: 'sm', variant: 'default' })).toBe('h-5.5 w-8.5');
+    expect(switchVariants({ size: 'base', variant: 'default' })).toBe('h-6.5 w-10.5');
+    expect(switchVariants({ size: 'lg', variant: 'default' })).toBe('h-7.5 w-12.5');
     // variant classes are empty — colors follow the checked state
-    expect(switchVariants({ size: 'base', variant: 'neutral' })).toBe('h-4.5 w-9');
-    expect(switchVariants()).toBe('h-4.5 w-9');
+    expect(switchVariants({ size: 'base', variant: 'neutral' })).toBe('h-6.5 w-10.5');
+    expect(switchVariants()).toBe('h-6.5 w-10.5');
   });
 
   it('exposes the compound parts through every entry point', () => {

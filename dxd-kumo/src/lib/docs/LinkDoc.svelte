@@ -120,6 +120,17 @@
   </p>
 </ComponentExample>
 
+<h3>External Link with Icon</h3>
+<p>
+  Use <code>Link.ExternalIcon</code> to visually indicate links that navigate away from
+  your site.
+</p>
+<ComponentExample code={externalCode} controlled={false}>
+  <Link href="https://cloudflare.com" target="_blank" rel="noopener noreferrer" class="text-base">
+    Visit Cloudflare <Link.ExternalIcon />
+  </Link>
+</ComponentExample>
+
 <h3>Current variant (color inheritance)</h3>
 <p>
   The <code>current</code> variant inherits color from its parent, useful for links within colored
@@ -130,6 +141,17 @@
     This error message contains a <Link href="#" variant="current">link</Link> that inherits the red
     color from its parent.
   </p>
+</ComponentExample>
+
+<h3>Composition with render prop</h3>
+<p>
+  The render prop lets you compose Link styling onto any element, enabling
+  integration with framework routing components.
+</p>
+<ComponentExample code={renderCode} controlled={false}>
+  <Link href="#" render="article">
+    This whole article acts as a link
+  </Link>
 </ComponentExample>
 
 <h2>API Reference</h2>
@@ -176,14 +198,14 @@
 
 <h2>Design Guidelines</h2>
 
-<h3>When to use each variant</h3>
+<h3>When to Use Each Variant</h3>
 <ul>
   <li><strong>inline</strong> — default choice for links within body text</li>
   <li><strong>current</strong> — links inside alerts, banners, or other colored containers</li>
   <li><strong>plain</strong> — navigation menus, footers, or where underlines are distracting</li>
 </ul>
 
-<h3>External link indicators</h3>
+<h3>External Link Indicators</h3>
 <ul>
   <li>Always use <code>Link.ExternalIcon</code> for links that open in new tabs</li>
   <li>Set <code>target="_blank"</code> and <code>rel="noopener noreferrer"</code> for security</li>

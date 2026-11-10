@@ -1,5 +1,6 @@
 <script>
   import Tooltip from '../custom/Tooltip.svelte';
+  import TooltipProvider from '../custom/TooltipProvider.svelte';
   import Button from '../custom/Button.svelte';
   import Snippet from './Snippet.svelte';
   import PropsTable from './PropsTable.svelte';
@@ -18,48 +19,85 @@
   {/snippet}
 </Tooltip>`;
 
-  const basicCode = usageCode;
-
-  const sidesCode = `<Tooltip content="Top" side="top">
+  const basicCode = `<Tooltip content="Add">
   {#snippet child({ props })}
-    <Button {...props} variant="secondary">Top</Button>
+    <Button {...props} shape="square" icon="+" aria-label="Add" />
+  {/snippet}
+</Tooltip>`;
+
+  const multipleCode = `<Tooltip content="Add">
+  {#snippet child({ props })}
+    <Button {...props} shape="square" icon="+" aria-label="Add" />
   {/snippet}
 </Tooltip>
-<!-- same shape for side="bottom" | "left" | "right" -->`;
-
-  const multipleCode = `<Tooltip content="First">
+<Tooltip content="Change language">
   {#snippet child({ props })}
-    <Button {...props} variant="secondary">One</Button>
-  {/snippet}
-</Tooltip>
-<Tooltip content="Second">
-  {#snippet child({ props })}
-    <Button {...props} variant="secondary">Two</Button>
+    <Button {...props} shape="square" aria-label="Change language">…</Button>
   {/snippet}
 </Tooltip>`;
 
-  const longContentCode = `<Tooltip content="This tooltip has enough content to demonstrate wrapping across multiple lines.">
+  const longContentCode = `<Tooltip content={longContent} side="bottom">
   {#snippet child({ props })}
-    <Button {...props} variant="secondary">Long content</Button>
+    <Button {...props} variant="secondary">Near left edge</Button>
   {/snippet}
 </Tooltip>`;
 
-  const delayCode = `<Tooltip content="Appears quickly" delay={100}>
+  const delayCode = `<Tooltip content="Opens after 1 second" delay={1000}>
   {#snippet child({ props })}
-    <Button {...props} variant="secondary">Delay 100ms</Button>
+    <Button {...props} variant="secondary">1s open delay</Button>
   {/snippet}
 </Tooltip>`;
+
+  const providerCode = `<!-- Wrap your app or layout once -->
+<TooltipProvider>
+  <App />
+</TooltipProvider>
+
+<!-- Then use Tooltip anywhere inside -->
+<Tooltip content="Add">
+  {#snippet child({ props })}
+    <Button {...props} shape="square" icon="+" aria-label="Add" />
+  {/snippet}
+</Tooltip>`;
+
+  const longContent =
+    'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco.';
 </script>
+
+{#snippet translateIcon()}
+  <!-- Phosphor Translate regular icon (multi-element, not in ICON_PATHS) -->
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="16"
+    height="16"
+    viewBox="0 0 256 256"
+    fill="none"
+    stroke="currentColor"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    stroke-width="16"
+    aria-hidden="true"
+  >
+    <polyline points="240 216 184 104 128 216" />
+    <line x1="144" y1="184" x2="224" y2="184" />
+    <line x1="96" y1="32" x2="96" y2="56" />
+    <line x1="32" y1="56" x2="160" y2="56" />
+    <path d="M128,56a96,96,0,0,1-96,96" />
+    <path d="M69.47,88A96,96,0,0,0,160,152" />
+  </svg>
+{/snippet}
 
 <h1>Tooltip</h1>
 <p>A popup that displays information related to an element when it receives keyboard focus or hover.</p>
 
 <ComponentExample code={basicCode} controlled>
-  <Tooltip content="Add new item">
-    {#snippet child({ props })}
-      <Button {...props} variant="secondary">Hover me</Button>
-    {/snippet}
-  </Tooltip>
+  <TooltipProvider>
+    <Tooltip content="Add">
+      {#snippet child({ props })}
+        <Button {...props} shape="square" icon="+" aria-label="Add" />
+      {/snippet}
+    </Tooltip>
+  </TooltipProvider>
 </ComponentExample>
 
 <h2>Installation</h2>
@@ -75,61 +113,104 @@
 
 <h2>Examples</h2>
 
-<h3>Sides</h3>
-<ComponentExample code={sidesCode} controlled>
-  <Tooltip content="Top" side="top">
-    {#snippet child({ props })}
-      <Button {...props} variant="secondary">Top</Button>
-    {/snippet}
-  </Tooltip>
-  <Tooltip content="Bottom" side="bottom">
-    {#snippet child({ props })}
-      <Button {...props} variant="secondary">Bottom</Button>
-    {/snippet}
-  </Tooltip>
-  <Tooltip content="Left" side="left">
-    {#snippet child({ props })}
-      <Button {...props} variant="secondary">Left</Button>
-    {/snippet}
-  </Tooltip>
-  <Tooltip content="Right" side="right">
-    {#snippet child({ props })}
-      <Button {...props} variant="secondary">Right</Button>
-    {/snippet}
-  </Tooltip>
+<h3>Basic Tooltip</h3>
+<ComponentExample code={basicCode} controlled>
+  <TooltipProvider>
+    <Tooltip content="Add">
+      {#snippet child({ props })}
+        <Button {...props} shape="square" icon="+" aria-label="Add" />
+      {/snippet}
+    </Tooltip>
+  </TooltipProvider>
 </ComponentExample>
 
-<h3>Multiple</h3>
+<h3>Multiple Tooltips</h3>
 <ComponentExample code={multipleCode} controlled>
-  <Tooltip content="First">
-    {#snippet child({ props })}
-      <Button {...props} variant="secondary">One</Button>
-    {/snippet}
-  </Tooltip>
-  <Tooltip content="Second">
-    {#snippet child({ props })}
-      <Button {...props} variant="secondary">Two</Button>
-    {/snippet}
-  </Tooltip>
+  <TooltipProvider>
+    <div class="flex gap-2">
+      <Tooltip content="Add">
+        {#snippet child({ props })}
+          <Button {...props} shape="square" icon="+" aria-label="Add" />
+        {/snippet}
+      </Tooltip>
+      <Tooltip content="Change language">
+        {#snippet child({ props })}
+          <Button {...props} shape="square" aria-label="Change language">
+            {@render translateIcon()}
+          </Button>
+        {/snippet}
+      </Tooltip>
+    </div>
+  </TooltipProvider>
 </ComponentExample>
 
-<h3>Long Content</h3>
+<h3>Long Content / Overflow</h3>
+<p>
+  Tooltips with long content automatically constrain their width to the available
+  viewport space using `--available-width`. Hover over the edge buttons to see
+  the tooltip wrap instead of overflowing the viewport.
+</p>
 <ComponentExample code={longContentCode} controlled>
-  <Tooltip content="This tooltip has enough content to demonstrate wrapping across multiple lines.">
-    {#snippet child({ props })}
-      <Button {...props} variant="secondary">Long content</Button>
-    {/snippet}
-  </Tooltip>
+  <TooltipProvider>
+    <div class="flex w-full justify-between">
+      <Tooltip content={longContent} side="bottom">
+        {#snippet child({ props })}
+          <Button {...props} variant="secondary">Near left edge</Button>
+        {/snippet}
+      </Tooltip>
+      <Tooltip content={longContent} side="bottom">
+        {#snippet child({ props })}
+          <Button {...props} variant="secondary">Centered</Button>
+        {/snippet}
+      </Tooltip>
+      <Tooltip content={longContent} side="bottom">
+        {#snippet child({ props })}
+          <Button {...props} variant="secondary">Near right edge</Button>
+        {/snippet}
+      </Tooltip>
+    </div>
+  </TooltipProvider>
 </ComponentExample>
 
 <h3>Delay Control</h3>
+<p>
+  Use `delay` to control how long to wait before opening (default: 600ms) and
+  `closeDelay` to control how long to wait before closing (default: 0ms).
+</p>
 <ComponentExample code={delayCode} controlled>
-  <Tooltip content="Appears quickly" delay={100}>
-    {#snippet child({ props })}
-      <Button {...props} variant="secondary">Delay 100ms</Button>
-    {/snippet}
-  </Tooltip>
+  <TooltipProvider>
+    <div class="flex gap-4">
+      <Tooltip content="Opens after 1 second" delay={1000}>
+        {#snippet child({ props })}
+          <Button {...props} variant="secondary">1s open delay</Button>
+        {/snippet}
+      </Tooltip>
+      <Tooltip content="Stays open 500ms after leaving" closeDelay={500}>
+        {#snippet child({ props })}
+          <Button {...props} variant="secondary">500ms close delay</Button>
+        {/snippet}
+      </Tooltip>
+      <Tooltip content="Instant open, stays 1s" delay={0} closeDelay={1000}>
+        {#snippet child({ props })}
+          <Button {...props} variant="secondary">Instant + 1s close</Button>
+        {/snippet}
+      </Tooltip>
+    </div>
+  </TooltipProvider>
 </ComponentExample>
 
+<h2>TooltipProvider</h2>
+<p>
+  `TooltipProvider` groups multiple tooltips so that after the first tooltip has
+  been shown, switching to another skips the open delay. Place it once at your
+  app root or layout — not around each individual `Tooltip`.
+</p>
+<Snippet code={providerCode} lang="svelte" />
+
 <h2>API Reference</h2>
+
+<h3>Tooltip</h3>
 <PropsTable component="Tooltip" />
+
+<h3>TooltipProvider</h3>
+<PropsTable component="Tooltip.Provider" />

@@ -7,14 +7,8 @@
   const barrelCode = `import { Loader } from '@dxd/kumo';`;
   const granularCode = `import { Loader } from '@dxd/kumo/components/loader';`;
   const usageCode = `<Loader />`;
-  const defaultCode = `<Loader />`;
-  const sizesCode = `<Loader size="sm" />
-<Loader size="base" />
-<Loader size="lg" />
-<Loader size={45} />`;
-  const customCode = `<Loader size={20} />
-<Loader size={60} />`;
-  const customColorCode = `<Loader class="text-kumo-subtle" />`;
+  const defaultSizeCode = `<Loader />`;
+  const customSizeCode = `<Loader size={24} />`;
 </script>
 
 <h1>Loader</h1>
@@ -37,24 +31,14 @@
 
 <h2>Examples</h2>
 
-<h3>Sizes</h3>
-<ComponentExample code={sizesCode} controlled>
-  <Loader size="sm" />
-  <Loader size="base" />
-  <Loader size="lg" />
-  <Loader size={45} />
+<h3>Default Size</h3>
+<ComponentExample code={defaultSizeCode} controlled>
+  <Loader />
 </ComponentExample>
 
-<h3>Custom</h3>
-<ComponentExample code={customCode} controlled>
-  <Loader size={20} />
-  <Loader size={60} />
-</ComponentExample>
-
-<h3>Custom Color</h3>
-<p>Change the loader color using <code>class</code>.</p>
-<ComponentExample code={customColorCode} controlled>
-  <Loader class="text-kumo-subtle" />
+<h3>Custom Size</h3>
+<ComponentExample code={customSizeCode} controlled>
+  <Loader size={24} />
 </ComponentExample>
 
 <h2>API Reference</h2>

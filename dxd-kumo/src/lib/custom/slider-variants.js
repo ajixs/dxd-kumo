@@ -35,13 +35,16 @@ export const KUMO_SLIDER_DEFAULT_VARIANTS = {
   size: 'base',
 };
 
-/** Return { shell, thumb, indicator } class strings for a size variant. */
+/** Return the shell (track) class string for a size variant (upstream parity). */
 export function sliderVariants({ size = KUMO_SLIDER_DEFAULT_VARIANTS.size } = {}) {
   const v = resolveVariant(KUMO_SLIDER_VARIANTS.size, size, KUMO_SLIDER_DEFAULT_VARIANTS.size);
-  const isSm = size === 'sm';
-  return {
-    shell: v.classes,
-    thumb: isSm ? 'w-4 rounded' : 'w-4 rounded-md',
-    indicator: isSm ? 'rounded' : 'rounded-md',
-  };
+  return cn(
+    'bg-kumo-recessed p-[3px] ring ring-kumo-line',
+    v.classes,
+  );
+}
+
+/** Radius for the thumb/indicator hands, small vs default. */
+export function sliderInnerRadius(size) {
+  return size === 'sm' ? 'rounded' : 'rounded-md';
 }

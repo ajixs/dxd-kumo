@@ -572,6 +572,40 @@
   </LayerDialog.Root>
 </ComponentExample>
 
+<h2>Standard action</h2>
+<p>
+  Adding <code>Actions</code> selects exactly one Kumo primary action and an
+  automatic <strong>Close</strong> button. On mobile, the actions stay visible beneath
+  the scrolling body behind a hairline divider; on desktop, they occupy the fixed
+  footer. Consumers cannot add unrelated footer controls or extra CTAs. The primary
+  action accepts <code>variant="primary"</code> (default) or
+  <code>variant="destructive"</code>.
+</p>
+<ComponentExample code={actionCode}>
+  <LayerDialog.Root>
+    <LayerDialog.Trigger>
+      {#snippet render({ props})}<Button {...props}>Open settings</Button>{/snippet}
+    </LayerDialog.Trigger>
+    <LayerDialog.Content>
+      <LayerDialog.Title>Configure custom hostname</LayerDialog.Title>
+      <LayerDialog.Description>
+        Route requests for this hostname to your Worker.
+      </LayerDialog.Description>
+      <LayerDialog.Body>
+        <div class="flex flex-col gap-5">
+          <Input label="Hostname" bind:value={hostname} />
+          <Input label="Display name" bind:value={displayName} />
+        </div>
+      </LayerDialog.Body>
+      <LayerDialog.Actions>
+        <LayerDialog.Action disabled={!hostname || !displayName}>
+          Save hostname
+        </LayerDialog.Action>
+      </LayerDialog.Actions>
+    </LayerDialog.Content>
+  </LayerDialog.Root>
+</ComponentExample>
+
 <h2>Native forms</h2>
 <p>
   <code>Body</code> and <code>Actions</code> are separate slots, so the native

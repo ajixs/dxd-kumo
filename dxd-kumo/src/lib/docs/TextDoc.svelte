@@ -174,17 +174,6 @@
 <h2>Usage</h2>
 <Snippet code={usageCode} lang="svelte" />
 
-<h3>Semantic HTML</h3>
-<p>The <code>variant</code> prop controls visual styling only — it does not determine the HTML element rendered. Heading variants <strong>require</strong> the <code>as</code> prop to avoid silently excluding real section headings from the document outline. Body and monospace variants have sensible defaults (<code>p</code> and <code>span</code>) and accept <code>as</code> optionally.</p>
-<Snippet code={semanticCode} lang="svelte" />
-<p>The <code>as</code> prop accepts: <code>h1</code>–<code>h6</code>, <code>p</code>, <code>span</code>, <code>label</code>, <code>dt</code>, <code>dd</code>, <code>li</code>, <code>figcaption</code>, <code>legend</code>, <code>pre</code>, <code>code</code>, <code>em</code>, <code>strong</code>, <code>small</code>, <code>abbr</code>, <code>time</code>. Body variants default to <code>p</code>, monospace variants default to <code>span</code>, and heading variants have no default — you must choose explicitly.</p>
-
-<h3>Restrictions</h3>
-<p>The <code>bold</code> and <code>size</code> props are intentionally restricted to the <code>body</code>, <code>secondary</code>, <code>success</code>, and <code>error</code> text variants.</p>
-<Snippet code={restrictionsCode} lang="svelte" />
-<p>Monospace variants (<code>mono</code> and <code>mono-secondary</code>) can only set <code>size</code> to <code>lg</code> and cannot use the <code>bold</code> prop:</p>
-<Snippet code={monoRestrictionsCode} lang="svelte" />
-
 <h2>Truncate</h2>
 <p>Use the <code>truncate</code> prop to clip overflowing text with an ellipsis. This adds <code>truncate min-w-0</code> classes, which is useful when <code>Text</code> is inside a flex or grid container.</p>
 <ComponentExample code={truncateCode} controlled>

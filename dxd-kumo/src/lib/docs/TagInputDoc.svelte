@@ -33,20 +33,6 @@
 <Snippet code={usageCode} lang="svelte" />
 
 <h2>Examples</h2>
-<h3>Basic</h3>
-<ComponentExample code={`<TagInput label="Recipients" description="Paste comma- or newline-separated email addresses." placeholder="name@example.com" />`}>
-  <div class="w-full max-w-md">
-    <TagInput
-      label="Recipients"
-      description="Paste comma- or newline-separated email addresses."
-      placeholder="name@example.com"
-      value={recipients}
-      onValueChange={(next) => (recipients = next)}
-      validateValue={(v) => /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(v)}
-    />
-  </div>
-</ComponentExample>
-
 <h3>Unrestricted values</h3>
 <ComponentExample code={unrestrictedCode}>
   <div class="w-full max-w-md">
@@ -98,26 +84,18 @@
   </div>
 </ComponentExample>
 
-<h3>Localization</h3>
-<ComponentExample code={localizationCode}>
-  <div class="w-full max-w-md">
-    <TagInput
-      defaultValue={['uno']}
-      label="Etiquetas"
-      labels={{
-        input: 'Agregar etiqueta',
-        removeValue: (value) => `Eliminar ${value}`,
-        invalidValue: (value) => `${value} no es valido.`,
-        maxValuesReached: (max) => `Maximo de ${max} etiquetas.`,
-      }}
-      maxValues={3}
-      placeholder="Agregar una etiqueta"
-    />
-  </div>
-</ComponentExample>
+
 
 <h2>Behavior</h2>
-<p>Press Enter, comma, or Tab to create a tag. Blur also commits the current value. Pasting comma- or newline-separated text inserts it at the caret, then creates each value. Duplicate values are ignored.</p>
+<p>
+  Press Enter, comma, or Tab to create a tag. Blur also commits the current value. Pasting comma- or newline-separated text inserts it into the current text at the cursor, then creates each value synchronously. Pasting text without a separator works like a normal paste. Duplicate values are ignored.
+</p>
+
+<h2>Localization</h2>
+<p>
+  Use <code>labels</code> to translate all TagInput-generated text: the fallback input name, tag removal action, invalid-value feedback, and maximum-value feedback.
+</p>
+<Snippet code={localizationCode} lang="svelte" />
 
 <h2>API Reference</h2>
 <PropsTable component="TagInput" />

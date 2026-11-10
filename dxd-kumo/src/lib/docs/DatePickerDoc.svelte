@@ -371,3 +371,10 @@
   styling. Key props:
 </p>
 <PropsTable component="DatePicker" />
+
+<h3>Differences from react-day-picker</h3>
+<p>
+  For consistency with other Kumo form components, DatePicker uses <code>onChange</code> instead
+  of react-day-picker's <code>onSelect</code>. Full type inference is preserved — TypeScript
+  will correctly narrow the callback signature based on the <code>mode</code> prop.
+</p>

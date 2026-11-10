@@ -41,18 +41,15 @@ export const KUMO_INPUT_DEFAULT_VARIANTS = {
 /** Input classnames: base styles + size + variant + focus indicator. */
 export function inputVariants({ variant = 'default', size = 'base', focusIndicator = false, parentFocusIndicator = false } = {}) {
   return cn(
-    // Base styles; min-w-0 lets the input shrink inside narrow grid/flex
-    // containers instead of overflowing them with its intrinsic width.
-    'border-0 bg-kumo-control text-kumo-default ring ring-kumo-line outline-none focus:outline-hidden min-w-0',
+    // Base styles
+    'border-0 bg-kumo-control text-kumo-default ring ring-kumo-line outline-none focus:outline-hidden',
     // Disabled state and placeholder styles (using vanilla CSS class for Chrome compatibility)
     'kumo-input-placeholder disabled:text-kumo-inactive',
     // Apply size styles from KUMO_INPUT_VARIANTS
     resolveVariant(KUMO_INPUT_VARIANTS.size, size, KUMO_INPUT_DEFAULT_VARIANTS.size).classes,
     // Apply variant styles from KUMO_INPUT_VARIANTS
     resolveVariant(KUMO_INPUT_VARIANTS.variant, variant, KUMO_INPUT_DEFAULT_VARIANTS.variant).classes,
-    // Retain an outline when forced colors suppress the shared focus ring.
-    parentFocusIndicator && 'has-focus-visible:outline-hidden',
-    // Focus state handling (parent = wrapper like InputGroup, input.tsx parity)
+    // Focus state handling
     parentFocusIndicator &&
       (variant === 'error'
         ? 'focus-within:ring-[1.5px] focus-within:ring-kumo-danger/50'

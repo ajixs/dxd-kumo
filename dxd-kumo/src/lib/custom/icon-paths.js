@@ -1,5 +1,7 @@
-// Phosphor regular icons (256x256 paths) — local port, no dependencies.
-// Path source: @phosphor-icons/core (used manually to keep the bundle small).
+// Phosphor-inspired solid (filled) single-path glyphs (256x256 viewBox) —
+// local port, no dependencies. Each entry is ONE `<path d>` drawn with
+// fill-rule=nonzero so Icon.svelte renders a solid glyph. Multi-element
+// Phosphor icons are inlined as raw SVG directly at the usage site instead.
 export const ICON_PATHS = {
   'book-open': 'M232,48H160a40,40,0,0,0-32,16A40,40,0,0,0,96,48H24a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8H96a24,24,0,0,1,24,24,8,8,0,0,0,16,0,24,24,0,0,1,24-24h72a8,8,0,0,0,8-8V56A8,8,0,0,0,232,48ZM96,192H32V64H96a24,24,0,0,1,24,24V200A39.81,39.81,0,0,0,96,192Zm128,0H160a39.81,39.81,0,0,0-24,8V88a24,24,0,0,1,24-24h64Z',
   'download-simple': 'M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z',

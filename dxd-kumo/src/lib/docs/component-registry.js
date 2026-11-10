@@ -27,6 +27,30 @@ export const COMPONENT_REGISTRY = {
       { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes merged via cn().' },
     ],
   },
+  'Select.Option': {
+    description: 'A single selectable option inside a Select.',
+    props: [
+      { name: 'value', type: 'string | object', default: '—', description: 'Value reported by onValueChange when selected.' },
+      { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables selection for this option.' },
+      { name: 'children', type: 'ReactNode', default: '—', description: 'Label content displayed in the option row.' },
+    ],
+  },
+  'Select.Group': {
+    description: 'Groups related options with an accessible role="group".',
+    props: [
+      { name: 'children', type: 'ReactNode', default: '—', description: 'Select.Option items; typically preceded by a Select.GroupLabel.' },
+    ],
+  },
+  'Select.GroupLabel': {
+    description: 'Visible heading for a Select.Group, auto-associated for accessibility.',
+    props: [
+      { name: 'children', type: 'ReactNode', default: '—', description: 'Heading text.' },
+    ],
+  },
+  'Select.Separator': {
+    description: 'Visual divider between option groups (role="separator").',
+    props: [],
+  },
   Badge: {
     description: 'Small status label for categorizing or highlighting content.',
     props: [
@@ -59,17 +83,13 @@ export const COMPONENT_REGISTRY = {
   Meter: {
     description: 'Progress bar showing a measured value within a known range.',
     props: [
-      { name: 'label*', type: 'string', default: 'required', description: 'Accessible label displayed above the track.' },
-      { name: 'variant', type: '"primary" | "success" | "warning" | "error" | "info" | "neutral"', default: '"primary"', description: 'Semantic color applied to the indicator.' },
-      { name: 'icon', type: 'Snippet', default: '—', description: 'Optional icon displayed beside the label.' },
-      { name: 'value', type: 'number', default: '0', description: 'Current value clamped between min and max.' },
-      { name: 'min', type: 'number', default: '0', description: 'Minimum value.' },
-      { name: 'max', type: 'number', default: '100', description: 'Maximum value.' },
-      { name: 'customValue', type: 'string', default: '—', description: 'Custom formatted value text instead of percentage.' },
-      { name: 'showValue', type: 'boolean', default: 'true', description: 'Display the percentage next to the label.' },
-      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes for the meter root.' },
-      { name: 'trackClass', type: 'string', default: '—', description: 'Additional CSS classes for the track.' },
-      { name: 'indicatorClass', type: 'string', default: '—', description: 'Additional CSS classes for the indicator.' },
+      { name: 'value', type: 'number', default: '—', description: 'Current value, as a percentage of the track.' },
+      { name: 'label*', type: 'string', default: '—', description: 'Label text displayed above the track.' },
+      { name: 'customValue', type: 'string', default: '—', description: 'Custom formatted value text displayed instead of percentage.' },
+      { name: 'showValue', type: 'boolean', default: 'true', description: 'Whether to display the percentage value next to the label.' },
+      { name: 'className', type: 'string', default: '—', description: 'Additional CSS classes for the meter root.' },
+      { name: 'trackClassName', type: 'string', default: '—', description: 'Additional CSS classes for the track (background bar).' },
+      { name: 'indicatorClassName', type: 'string', default: '—', description: 'Additional CSS classes for the indicator (filled bar).' },
     ],
   },
   SensitiveInput: {
@@ -369,6 +389,16 @@ export const COMPONENT_REGISTRY = {
       { name: 'delay', type: 'number', default: '600', description: 'How long to wait before opening the tooltip, in milliseconds.' },
       { name: 'closeDelay', type: 'number', default: '0', description: 'How long to wait before closing the tooltip, in milliseconds.' },
       { name: 'disabled', type: 'boolean', default: '—', description: 'When `true`, renders children without the tooltip.' },
+    ],
+  },
+  'Tooltip.Provider': {
+    description: 'Groups multiple tooltips so that after the first tooltip has been shown, switching to another skips the open delay.',
+    props: [
+      { name: 'children', type: 'Snippet', default: '—', description: 'Tooltips to group.' },
+      { name: 'delayDuration', type: 'number', default: '700', description: 'How long to wait before opening the first tooltip in the group, in milliseconds.' },
+      { name: 'skipDelayDuration', type: 'number', default: '300', description: 'How long to keep the "skip the open delay" state active after a tooltip is shown, in milliseconds.' },
+      { name: 'disableClosingTrigger', type: 'boolean', default: 'false', description: 'When `true`, moving back onto the trigger does not close the tooltip.' },
+      { name: 'disableHoverableContent', type: 'boolean', default: 'false', description: 'When `true`, the tooltip content cannot be hovered to stay open.' },
     ],
   },
   RefreshButton: {
@@ -800,6 +830,90 @@ export const COMPONENT_REGISTRY = {
       { name: 'class', type: 'string', default: "''", description: 'Additional CSS classes. Not used on the root; forwarded to parts on request.' },
     ],
   },
+  'Popover.Trigger': {
+    description: 'A button that opens the popover when clicked.',
+    props: [
+      { name: 'children', type: 'Snippet', default: '—', description: 'Trigger label content.' },
+      { name: 'render', type: 'Snippet', default: '—', description: 'Render snippet receiving the primitive trigger props to spread onto a custom element.' },
+    ],
+  },
+  'Popover.Portal': {
+    description: 'Renders the popover outside the application DOM hierarchy.',
+    props: [
+      { name: 'container', type: 'string | HTMLElement', default: '—', description: 'Portal target; defaults to the provider container or document.body.' },
+      { name: 'children', type: 'Snippet', default: '—', description: 'Positioner (or Content) children to portal.' },
+    ],
+  },
+  'Popover.Backdrop': {
+    description: 'An optional backdrop rendered behind the popover.',
+    props: [
+      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes for the backdrop element.' },
+    ],
+  },
+  'Popover.Positioner': {
+    description: 'Positions the popup relative to its trigger or an anchor.',
+    props: [
+      { name: 'side', type: '"top" | "bottom" | "left" | "right"', default: '"bottom"', description: 'Preferred side of the anchor.' },
+      { name: 'align', type: '"start" | "center" | "end"', default: '"center"', description: 'Alignment along the side axis.' },
+      { name: 'sideOffset', type: 'number', default: '8', description: 'Distance between the anchor and the popup in pixels.' },
+      { name: 'alignOffset', type: 'number', default: '0', description: 'Offset along the alignment axis in pixels.' },
+      { name: 'anchor', type: 'VirtualElement | Element | Function', default: '—', description: 'Anchor the popup to this element instead of the trigger.' },
+      { name: 'container', type: 'string | HTMLElement', default: '—', description: 'Portal container override.' },
+      { name: 'children', type: 'Snippet', default: '—', description: 'Popup content.' },
+    ],
+  },
+  'Popover.Popup': {
+    description: 'The styled popup container. Place Popover.Arrow and the popover content directly inside it.',
+    props: [
+      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes for the popup surface.' },
+      { name: 'children', type: 'Snippet', default: '—', description: 'Popup content.' },
+    ],
+  },
+  'Popover.Arrow': {
+    description: "An optional arrow that points toward the popover's anchor.",
+    props: [
+      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes for the arrow.' },
+    ],
+  },
+  'Popover.Viewport': {
+    description: 'A viewport for animating content changes when one popup is shared by multiple triggers.',
+    props: [
+      { name: 'children', type: 'Snippet', default: '—', description: 'Popup content to keep mounted for transitions.' },
+    ],
+  },
+  'Popover.Content': {
+    description: 'Deprecated compatibility wrapper that combines Portal, Positioner, Popup, and Arrow. New code should compose the individual parts.',
+    props: [
+      { name: 'side', type: '"top" | "bottom" | "left" | "right"', default: '"bottom"', description: 'Preferred side of the trigger.' },
+      { name: 'align', type: '"start" | "center" | "end"', default: '"center"', description: 'Alignment along the side axis.' },
+      { name: 'sideOffset', type: 'number', default: '8', description: 'Distance between the trigger and the popup in pixels.' },
+      { name: 'alignOffset', type: 'number', default: '0', description: 'Offset along the alignment axis in pixels.' },
+      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes for the popup surface.' },
+      { name: 'children', type: 'Snippet', default: '—', description: 'Popup content.' },
+    ],
+  },
+  'Popover.Title': {
+    description: 'A heading that labels the popover for accessibility.',
+    props: [
+      { name: 'children', type: 'Snippet', default: '—', description: 'Heading text.' },
+      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes.' },
+    ],
+  },
+  'Popover.Description': {
+    description: 'A paragraph providing additional context about the popover content.',
+    props: [
+      { name: 'children', type: 'Snippet', default: '—', description: 'Description text.' },
+      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes.' },
+    ],
+  },
+  'Popover.Close': {
+    description: 'A button that closes the popover when clicked.',
+    props: [
+      { name: 'children', type: 'Snippet', default: '—', description: 'Close button content.' },
+      { name: 'render', type: 'Snippet', default: '—', description: 'Render snippet to render your own element.' },
+    ],
+  },
+
   'TableOfContents': {
     description: 'Presentational compound component for section navigation with an active indicator bar.',
     props: [

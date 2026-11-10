@@ -10,20 +10,47 @@
 
   const barrelCode = `import { CloudflareLogo } from '@dxd/kumo';`;
   const granularCode = `import CloudflareLogo from '@dxd/kumo/components/cloudflare-logo';`;
-  const usageCode = `<CloudflareLogo variant="glyph" class="w-12" />`;
-  const fullCode = `<CloudflareLogo variant="full" class="w-40" />`;
-  const colorsCode = `<CloudflareLogo color="color" class="w-32" />
-<CloudflareLogo color="black" class="w-32" />
-<CloudflareLogo color="white" class="w-32 bg-black p-2" />`;
-  const sizesCode = `<CloudflareLogo variant="glyph" class="w-6" />
-<CloudflareLogo variant="glyph" class="w-12" />
-<CloudflareLogo variant="glyph" class="w-24" />`;
+  const usageCode = `<CloudflareLogo class="w-36" />`;
+  const glyphCode = `<CloudflareLogo variant="glyph" class="w-24" />`;
+  const colorsCode = `<div class="flex flex-wrap items-center gap-8">
+  <CloudflareLogo class="w-28" color="color" />
+  <div class="rounded-lg bg-white p-4">
+    <CloudflareLogo class="w-28" color="black" />
+  </div>
+  <div class="rounded-lg bg-black p-4">
+    <CloudflareLogo class="w-28" color="white" />
+  </div>
+</div>`;
+  const glyphColorsCode = `<div class="flex flex-wrap items-center gap-8">
+  <CloudflareLogo variant="glyph" class="w-12" color="color" />
+  <div class="rounded-lg bg-white p-4">
+    <CloudflareLogo variant="glyph" class="w-12" color="black" />
+  </div>
+  <div class="rounded-lg bg-black p-4">
+    <CloudflareLogo variant="glyph" class="w-12" color="white" />
+  </div>
+</div>`;
+  const sizesCode = `<div class="flex flex-wrap items-end gap-6">
+  <CloudflareLogo class="w-20" />
+  <CloudflareLogo class="w-28" />
+  <CloudflareLogo class="w-44" />
+</div>`;
   const brandMenuCode = `<div class="flex items-center gap-2">
   <CloudflareLogo variant="glyph" color="color" class="h-5 w-auto" />
   <span>Cloudflare</span>
 </div>`;
-  const poweredByCode = `<PoweredByCloudflare />`;
-  const poweredByWhiteCode = `<PoweredByCloudflare color="white" />`;
+  const poweredByBasicCode = `<PoweredByCloudflare />`;
+  const poweredByVariantsCode = `<div class="flex flex-wrap items-center gap-4">
+  <PoweredByCloudflare />
+  <PoweredByCloudflare color="black" />
+  <div class="rounded-lg bg-black p-3">
+    <PoweredByCloudflare color="white" />
+  </div>
+</div>`;
+  const poweredByFooterCode = `<footer class="flex w-full items-center justify-between rounded-lg border border-kumo-hairline bg-kumo-elevated px-6 py-4">
+  <span class="text-sm text-kumo-subtle">© 2026 Your Company. All rights reserved.</span>
+  <PoweredByCloudflare />
+</footer>`;
   const svgCode = `const svg = generateCloudflareLogoSvg({ variant: 'glyph' });
 await navigator.clipboard.writeText(svg);`;
 
@@ -40,42 +67,71 @@ await navigator.clipboard.writeText(svg);`;
 <h1>Cloudflare logo</h1>
 <p>Cloudflare brand mark in glyph and full wordmark variants, in brand, black, or white.</p>
 
-<h2>Glyph</h2>
-<ComponentExample code={usageCode} controlled>
-  <CloudflareLogo variant="glyph" class="w-12" />
-</ComponentExample>
-
 <h2>Installation</h2>
 <h3>Barrel</h3>
 <Snippet code={barrelCode} lang="js" />
 <h3>Granular</h3>
 <Snippet code={granularCode} lang="js" />
 
+<h2>Usage</h2>
+<Snippet code={usageCode} lang="svelte" />
+
 <h2>Examples</h2>
 
-<h3>Full logo</h3>
-<p>The default variant pairs the cloud glyph with the CLOUDFLARE wordmark.</p>
-<ComponentExample code={fullCode} controlled>
-  <CloudflareLogo variant="full" class="w-40" />
-</ComponentExample>
-
-<h3>Colors</h3>
-<p>Use <code>color="black"</code> or <code>color="white"</code> for single-color contexts. The wordmark follows <code>currentColor</code>, so it adapts to dark mode.</p>
-<ComponentExample code={colorsCode} controlled>
-  <CloudflareLogo color="color" class="w-32" />
-  <CloudflareLogo color="black" class="w-32" />
-  <span class="bg-black p-2"><CloudflareLogo color="white" class="w-32" /></span>
-</ComponentExample>
-
-<h3>Sizing</h3>
-<p>The logo scales with a width utility on the root SVG.</p>
-<ComponentExample code={sizesCode} controlled>
-  <CloudflareLogo variant="glyph" class="w-6" />
-  <CloudflareLogo variant="glyph" class="w-12" />
+<h3>Glyph Only</h3>
+<p>
+  Use <code>variant="glyph"</code> to display just the cloud icon without the
+  wordmark.
+</p>
+<ComponentExample code={glyphCode} controlled>
   <CloudflareLogo variant="glyph" class="w-24" />
 </ComponentExample>
 
-<h3>Brand menu</h3>
+<h3>Color Variants</h3>
+<p>The logo supports three color schemes: brand colors, black, and white.</p>
+<ComponentExample code={colorsCode} controlled>
+  <div class="flex flex-wrap items-center gap-8">
+    <CloudflareLogo class="w-28" color="color" />
+    <div class="rounded-lg bg-white p-4">
+      <CloudflareLogo class="w-28" color="black" />
+    </div>
+    <div class="rounded-lg bg-black p-4">
+      <CloudflareLogo class="w-28" color="white" />
+    </div>
+  </div>
+</ComponentExample>
+
+<h3>Glyph Color Variants</h3>
+<ComponentExample code={glyphColorsCode} controlled>
+  <div class="flex flex-wrap items-center gap-8">
+    <CloudflareLogo variant="glyph" class="w-12" color="color" />
+    <div class="rounded-lg bg-white p-4">
+      <CloudflareLogo variant="glyph" class="w-12" color="black" />
+    </div>
+    <div class="rounded-lg bg-black p-4">
+      <CloudflareLogo variant="glyph" class="w-12" color="white" />
+    </div>
+  </div>
+</ComponentExample>
+
+<h3>Sizing</h3>
+<p>
+  Size the logo using CSS width classes. The height adjusts automatically to
+  maintain aspect ratio.
+</p>
+<ComponentExample code={sizesCode} controlled>
+  <div class="flex flex-wrap items-end gap-6">
+    <CloudflareLogo class="w-20" />
+    <CloudflareLogo class="w-28" />
+    <CloudflareLogo class="w-44" />
+  </div>
+</ComponentExample>
+
+<h3>Brand Assets Menu</h3>
+<p>
+  Combine with DropdownMenu to create a brand assets menu. Use <code>generateCloudflareLogoSvg()</code> to
+  get copy-paste ready SVG markup.
+</p>
 <ComponentExample code={brandMenuCode} controlled>
   <div class="flex items-center gap-2">
     <CloudflareLogo variant="glyph" color="color" class="h-5 w-auto" />
@@ -83,16 +139,36 @@ await navigator.clipboard.writeText(svg);`;
   </div>
 </ComponentExample>
 
-<h3>Powered by Cloudflare</h3>
-<p>Use <code>PoweredByCloudflare</code> for a linked attribution badge.</p>
-<ComponentExample code={poweredByCode} controlled>
+<h2>PoweredByCloudflare</h2>
+<p>
+  A pre-built "Powered by Cloudflare" badge component for footers and attribution.
+</p>
+
+<h3>Basic Usage</h3>
+<ComponentExample code={poweredByBasicCode} controlled>
   <PoweredByCloudflare />
 </ComponentExample>
-<ComponentExample code={poweredByWhiteCode} controlled>
-  <span class="bg-black p-3 inline-block rounded-lg"><PoweredByCloudflare color="white" /></span>
+
+<h3>Color Variants</h3>
+<ComponentExample code={poweredByVariantsCode} controlled>
+  <div class="flex flex-wrap items-center gap-4">
+    <PoweredByCloudflare />
+    <PoweredByCloudflare color="black" />
+    <div class="rounded-lg bg-black p-3">
+      <PoweredByCloudflare color="white" />
+    </div>
+  </div>
 </ComponentExample>
 
-<h3>SVG generation</h3>
+<h3>Footer Example</h3>
+<ComponentExample code={poweredByFooterCode} controlled>
+  <footer class="flex w-full items-center justify-between rounded-lg border border-kumo-hairline bg-kumo-elevated px-6 py-4">
+    <span class="text-sm text-kumo-subtle">© 2026 Your Company. All rights reserved.</span>
+    <PoweredByCloudflare />
+  </footer>
+</ComponentExample>
+
+<h2>SVG Generation</h2>
 <p><code>generateCloudflareLogoSvg()</code> returns SVG markup for non-Svelte contexts, such as copying to the clipboard.</p>
 <Snippet code={svgCode} lang="js" />
 <div class="mt-3">

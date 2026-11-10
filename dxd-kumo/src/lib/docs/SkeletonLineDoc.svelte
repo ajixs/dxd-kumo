@@ -35,25 +35,6 @@
     <SkeletonLine minWidth={50} maxWidth={70} />
   </div>
 </div>`;
-  const sketchCode = `<div class="flex w-64 flex-col gap-3">
-  <SkeletonLine variant="sketch" />
-  <SkeletonLine variant="sketch" />
-  <SkeletonLine variant="sketch" />
-</div>`;
-  const sketchCardCode = `<div class="w-64 rounded-lg p-4 ring ring-kumo-hairline">
-  <div class="mb-4">
-    <SkeletonLine variant="sketch" blockHeight={16} minWidth={40} maxWidth={60} />
-  </div>
-  <div class="flex flex-col gap-3">
-    <SkeletonLine variant="sketch" />
-    <SkeletonLine variant="sketch" />
-    <SkeletonLine variant="sketch" minWidth={50} maxWidth={70} />
-  </div>
-  <div class="mt-6 flex gap-2">
-    <SkeletonLine variant="sketch" minWidth={100} maxWidth={100} class="h-9 w-24" />
-    <SkeletonLine variant="sketch" minWidth={100} maxWidth={100} class="h-9 w-24" />
-  </div>
-</div>`;
 </script>
 
 <h1>Skeleton Line</h1>
@@ -118,42 +99,6 @@
     <div class="relative">
       <div class="absolute right-full bottom-0 top-0 mr-2 flex items-center border-r-2 border-kumo-fill pr-2 text-sm">64px</div>
       <SkeletonLine blockHeight={64} />
-    </div>
-  </div>
-</ComponentExample>
-
-<h2>Sketch Variant</h2>
-<p>
-  Set <code>variant="sketch"</code> for a wireframe-style placeholder: a rounded fill with the
-  same sliding shimmer, a 1px outline, and lighter construction strokes that overshoot each
-  corner by 4px. Leave 4px of room around the line so a parent with
-  <code>overflow: hidden</code> doesn't clip the strokes. The shimmer stops when reduced motion
-  is preferred.
-</p>
-<ComponentExample code={sketchCode} controlled>
-  <div class="flex w-64 flex-col gap-3">
-    <SkeletonLine variant="sketch" />
-    <SkeletonLine variant="sketch" />
-    <SkeletonLine variant="sketch" />
-  </div>
-</ComponentExample>
-<p class="mt-6 mb-4">
-  Give it a height and fixed width through <code>class</code> to stand in for buttons, icons
-  and badges alongside text lines.
-</p>
-<ComponentExample code={sketchCardCode} controlled>
-  <div class="w-64 rounded-lg p-4 ring ring-kumo-hairline">
-    <div class="mb-4">
-      <SkeletonLine variant="sketch" blockHeight={16} minWidth={40} maxWidth={60} />
-    </div>
-    <div class="flex flex-col gap-3">
-      <SkeletonLine variant="sketch" />
-      <SkeletonLine variant="sketch" />
-      <SkeletonLine variant="sketch" minWidth={50} maxWidth={70} />
-    </div>
-    <div class="mt-6 flex gap-2">
-      <SkeletonLine variant="sketch" minWidth={100} maxWidth={100} class="h-9 w-24" />
-      <SkeletonLine variant="sketch" minWidth={100} maxWidth={100} class="h-9 w-24" />
     </div>
   </div>
 </ComponentExample>

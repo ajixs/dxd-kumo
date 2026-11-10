@@ -12,15 +12,17 @@
   const rangeCode = `<Slider min={0} max={100} defaultValue={[25, 75]} />`;
   const stepCode = `<Slider min={0} max={5} step={1} defaultValue={2} />`;
   const formattedCode = `<Slider
+  label="Sampling rate"
   min={0}
-  max={100}
-  defaultValue={75}
-  format={{ style: 'percent', maximumFractionDigits: 0 }}
+  max={1}
+  step={0.05}
+  defaultValue={0.25}
+  format={{ style: 'percent' }}
 />`;
-  const sizesCode = `<Slider size="sm" min={0} max={100} defaultValue={50} />
-<Slider size="base" min={0} max={100} defaultValue={50} />`;
+  const sizesCode = `<Slider label="Small" size="sm" defaultValue={30} />
+<Slider label="Base" defaultValue={30} />`;
   const controlledCode = `<Slider min={0} max={100} value={value} onValueChange={(v) => setValue(v)} />`;
-  const disabledCode = `<Slider min={0} max={100} defaultValue={50} disabled />`;
+  const disabledCode = `<Slider label="Locked" defaultValue={70} disabled />`;
   const apiCode = `import { Slider } from '@dxd/kumo';\n\n<Slider
   min={0}
   max={100}
@@ -93,9 +95,10 @@
     <Slider
       label="Sampling rate"
       min={0}
-      max={100}
-      defaultValue={75}
-      format={{ style: 'percent', maximumFractionDigits: 0 }}
+      max={1}
+      step={0.05}
+      defaultValue={0.25}
+      format={{ style: 'percent' }}
     />
   </div>
 </ComponentExample>
@@ -104,8 +107,8 @@
 <p>Use <code>size="sm"</code> for dense layouts.</p>
 <ComponentExample code={sizesCode}>
   <div class="slider-stack">
-    <Slider label="Small" size="sm" min={0} max={100} defaultValue={50} />
-    <Slider label="Base" size="base" min={0} max={100} defaultValue={50} />
+    <Slider label="Small" size="sm" defaultValue={30} />
+    <Slider label="Base" defaultValue={30} />
   </div>
 </ComponentExample>
 
@@ -128,9 +131,25 @@
 <p>A disabled slider shows the track and thumb in a reduced-opacity style and does not respond to interaction.</p>
 <ComponentExample code={disabledCode}>
   <div class="slider-demo">
-    <Slider label="Locked" min={0} max={100} defaultValue={50} disabled />
+    <Slider label="Locked" defaultValue={70} disabled />
   </div>
 </ComponentExample>
+
+<h2>Accessibility</h2>
+<ul>
+  <li>
+    Each thumb is a native range input, so arrow keys, <code>Page Up</code>/<code>Page
+    Down</code>, and <code>Home</code>/<code>End</code> work by default.
+  </li>
+  <li>
+    <code>label</code> names the slider and its thumb. Without a visible label, pass
+    <code>aria-label</code>.
+  </li>
+  <li>
+    The value badges and range labels are hidden from assistive technology, because each
+    thumb already announces its formatted value.
+  </li>
+</ul>
 
 <h2>API Reference</h2>
 <PropsTable component="Slider" />

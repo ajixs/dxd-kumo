@@ -1,7 +1,7 @@
 <script>
   import { Slider as BitsSlider } from 'bits-ui';
   import { cn } from '../../utils/cn.js';
-  import { KUMO_SLIDER_DEFAULT_VARIANTS, sliderVariants } from './slider-variants.js';
+  import { KUMO_SLIDER_DEFAULT_VARIANTS, sliderVariants, sliderInnerRadius } from './slider-variants.js';
   let {
     value = $bindable(),
     defaultValue = 0,
@@ -64,7 +64,7 @@
     onValueChange?.(resolved);
   }
 
-  const variants = $derived(sliderVariants({ size }));
+  const innerRadius = $derived(sliderInnerRadius(size));
   // Upstream: textSize = size === "sm" ? "text-xs" : "text-sm" (label, badge,
   // min/max). Previously always text-sm, making the sm slider oversized.
   const textSize = $derived(size === 'sm' ? 'text-xs' : 'text-sm');
@@ -99,7 +99,7 @@
   {/if}
 
   <!-- recessed shell: track background; the bits-ui Root becomes the control inside it -->
-  <div class={cn('bg-kumo-recessed p-[3px] ring ring-kumo-line', variants.shell)}>
+  <div class={sliderVariants({ size })}>
     <BitsSlider.Root
       type={sliderType}
       bind:value={primitiveValue}
@@ -131,7 +131,7 @@
           class={cn(
             'box-content! bg-kumo-overlay shadow-sm ring ring-kumo-line -mr-2 pr-2',
             'h-full',
-            variants.indicator,
+            innerRadius,
             sliderType === 'multiple' ? '-ml-2 pl-2' : ''
           )}
         />
@@ -142,7 +142,7 @@
               'group h-full cursor-grab outline-none',
               'has-focus-visible:ring-2 has-focus-visible:ring-kumo-focus has-focus-visible:outline-hidden',
               'data-disabled:cursor-not-allowed data-dragging:cursor-grabbing',
-              variants.thumb
+              cn('w-4', innerRadius)
             )}
           >
             <!-- grip indicator in the center of the thumb -->

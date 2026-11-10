@@ -44,7 +44,7 @@ describe('Code web parity', () => {
     expect(root).toBeInTheDocument();
     expect(root).toHaveAttribute('data-lang', 'ts');
     expect(root).toHaveClass('rounded-md', 'border', 'border-kumo-fill', 'bg-kumo-base');
-    expect(root?.querySelector('pre')).toHaveClass('p-2.5!', 'font-mono', 'text-sm', 'leading-[20px]', 'text-kumo-subtle');
+    expect(root?.querySelector('pre')).toHaveClass('!p-4', 'font-mono', 'text-sm', 'leading-relaxed', 'text-kumo-subtle');
     expect(root?.querySelectorAll('[data-line-number]')).toHaveLength(2);
     expect(root?.querySelector('[data-highlighted="true"]')).toBeInTheDocument();
   });
@@ -56,11 +56,15 @@ describe('Code web parity', () => {
     });
 
     const button = container.querySelector('button[aria-label="Copy code"]');
-    expect(button).toHaveClass('code-highlighted-copy-btn');
-    expect(button?.querySelector('svg path')).toHaveAttribute('d');
-    expect(button?.querySelector('svg path')?.getAttribute('d')).not.toBe('');
-    expect(button?.parentElement).toHaveClass('code-highlighted-actions');
-    expect(button?.parentElement).not.toHaveClass('opacity-0');
+    expect(button).toHaveClass('bg-kumo-base');
+    expect(button).toHaveTextContent('Copy code');
+    expect(button?.parentElement).toHaveClass('shrink-0', 'px-2');
+    // Upstream reveals the button on hover and keeps it visible once copied.
+    expect(button?.parentElement).toHaveClass(
+      'opacity-0',
+      'transition-opacity',
+      'group-hover:opacity-100',
+    );
 
     rerender({ code: 'const x = 1;', lang: 'ts', showCopyButton: false });
     expect(container.querySelector('button[aria-label="Copy code"]')).not.toBeInTheDocument();

@@ -11,7 +11,7 @@
 </InlineCopyText>`;
   const barrelCode = `import { InlineCopyText } from '@dxd/kumo';`;
   const granularCode = `import InlineCopyText from '@dxd/kumo/components/inline-copy-text';`;
-  const usageCode = `import { InlineCopyText } from "@cloudflare/kumo";
+  const usageCode = `import { InlineCopyText } from "@dxd/kumo";
 
 export default function Example() {
   return (

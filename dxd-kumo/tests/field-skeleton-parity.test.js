@@ -32,17 +32,8 @@ describe('SkeletonLine metrics', () => {
   });
 });
 
-describe('SkeletonLine sketch variant', () => {
-  it('renders the sketch variant with outline and construction strokes', () => {
-    const { container } = render(SkeletonLine, { variant: 'sketch' });
-    const root = container.firstElementChild;
-    expect(root.getAttribute('data-variant')).toBe('sketch');
-    expect(root.className).toContain('relative h-2 w-(--skeleton-width)');
-    // fill + 4 edge strokes + outline
-    expect(root.children.length).toBe(6);
-  });
-
-  it('renders the default variant without sketch markup', () => {
+describe('SkeletonLine upstream markup', () => {
+  it('renders a plain skeleton line without extra markup', () => {
     const { container } = render(SkeletonLine, {});
     const root = container.firstElementChild;
     expect(root.className).toContain('skeleton-line');
@@ -50,17 +41,10 @@ describe('SkeletonLine sketch variant', () => {
     expect(root.children.length).toBe(0);
   });
 
-  it('honors blockHeight with the sketch variant', () => {
-    const { container } = render(SkeletonLine, { variant: 'sketch', blockHeight: 48 });
+  it('honors blockHeight', () => {
+    const { container } = render(SkeletonLine, { blockHeight: 48 });
     const wrap = container.firstElementChild;
     expect(wrap.className).toContain('flex items-center');
     expect(wrap.style.height).toBe('48px');
-    expect(wrap.firstElementChild.getAttribute('data-variant')).toBe('sketch');
-  });
-
-  it('exports the STYLING/variant constants', async () => {
-    const mod = await import('../src/lib/custom/skeleton-line-variants.js');
-    expect(Object.keys(mod.KUMO_SKELETON_LINE_VARIANTS.variant)).toEqual(['default', 'sketch']);
-    expect(mod.KUMO_SKELETON_LINE_DEFAULT_VARIANTS.variant).toBe('default');
   });
 });
