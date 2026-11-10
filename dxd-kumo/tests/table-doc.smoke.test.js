@@ -14,13 +14,19 @@ describe('Table docs page', () => {
       'Installation',
       'Usage',
       'Examples',
-      'Basic',
-      'With Checkbox',
+      'With Checkboxes',
       'Compact Header',
       'Selected Row',
-      'Fixed Layout',
+      'Fixed Layout with Column Sizes',
       'Sticky Column',
+      'Compact Header with Sticky Column',
+      'Full Example',
       'API Reference',
+      'TanStack Table Integration',
+      'Accessibility',
+      'Semantic HTML',
+      'Checkbox Labels',
+      'Keyboard Navigation',
     ]) {
       expect(screen.getByRole('heading', { name: heading })).toBeInTheDocument();
     }

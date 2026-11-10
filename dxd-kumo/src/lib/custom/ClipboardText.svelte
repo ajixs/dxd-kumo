@@ -24,7 +24,7 @@
   import { resolveVariant } from '../../utils/resolve-variant.js';
 
   let {
-    text = '',
+    text,
     textToCopy = undefined,
     masked = false,
     className = '',

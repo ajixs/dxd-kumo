@@ -54,8 +54,7 @@
 import { DeleteResource } from "./components/kumo/delete-resource/delete-resource";`;
 
   const usageCode = `<script>
-  import { DeleteResource } from "@cloudflare/kumo";
-  import { Button } from "@cloudflare/kumo";
+  import { DeleteResource, Button } from '@dxd/kumo';
 
   let open = $state(false);
   let isDeleting = $state(false);

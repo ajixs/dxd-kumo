@@ -26,7 +26,7 @@
     ...rest
   } = $props();
 
-  const resolvedClassName = $derived(className ?? klass);
+  const resolvedClassName = $derived(cn(className, klass));
 
   // Container DOM node that ECharts renders into.
   let el = $state(null);

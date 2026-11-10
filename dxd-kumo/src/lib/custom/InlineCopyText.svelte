@@ -41,16 +41,16 @@
   const childrenString = $derived(isStringChildren ? /** @type {string} */ (children) : '');
 
   // Svelte can't introspect snippet content, so rich children must always
-  // pass `value`. Surface a missing value loudly instead of copying "".
-  $effect.pre(() => {
+  // pass `value`. Match upstream: throw when children is not a string and no
+  // value is provided.
+  const valueToCopy = $derived.by(() => {
     if (!isStringChildren && children && value === undefined) {
-      console.warn(
-        '[kumo:inline-copy-text] InlineCopyText requires a `value` prop when children is a snippet.',
+      throw new Error(
+        'InlineCopyText requires a value prop when children is not a string.',
       );
     }
+    return value !== undefined ? value : childrenString;
   });
-
-  const valueToCopy = $derived(value !== undefined ? value : childrenString);
 
   const labelCopyAction = $derived(labels?.copyAction ?? DEFAULT_COPY_ACTION_LABEL);
   const labelCopied = $derived(labels?.copied ?? DEFAULT_COPIED_LABEL);

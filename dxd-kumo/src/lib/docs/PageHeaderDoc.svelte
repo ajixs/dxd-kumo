@@ -211,7 +211,7 @@
 <h2>Examples</h2>
 
 <h3>Hero</h3>
-<ComponentExample code={completeCode} preview={false}>
+<ComponentExample preview={false}>
   <div class="w-full">
     <PageHeader
       className="w-full"

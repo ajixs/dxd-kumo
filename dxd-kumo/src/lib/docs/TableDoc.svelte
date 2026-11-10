@@ -26,6 +26,60 @@
 </Table>`;
   const barrelCode = `import { Table } from '@dxd/kumo';`;
   const granularCode = `import Table from '@dxd/kumo/components/table';`;
+  const tanstackCode = `import {
+  flexRender,
+  getCoreRowModel,
+  useReactTable,
+} from "@tanstack/react-table";
+import { Table } from "@cloudflare/kumo";
+
+function DataTable({ data, columns }) {
+  const table = useReactTable({
+    data,
+    columns,
+    getCoreRowModel: getCoreRowModel(),
+    columnResizeMode: "onChange",
+  });
+
+  return (
+    <Table layout="fixed">
+      <colgroup>
+        {table.getAllColumns().map((column) => (
+          <col key={column.id} style={{ width: column.getSize() }} />
+        ))}
+      </colgroup>
+      <Table.Header>
+        {table.getHeaderGroups().map((headerGroup) => (
+          <Table.Row key={headerGroup.id}>
+            {headerGroup.headers.map((header) => (
+              <Table.Head key={header.id}>
+                {flexRender(
+                  header.column.columnDef.header,
+                  header.getContext(),
+                )}
+                <Table.ResizeHandle
+                  onMouseDown={header.getResizeHandler()}
+                  onTouchStart={header.getResizeHandler()}
+                />
+              </Table.Head>
+            ))}
+          </Table.Row>
+        ))}
+      </Table.Header>
+      <Table.Body>
+        {table.getRowModel().rows.map((row) => (
+          <Table.Row key={row.id}>
+            {row.getVisibleCells().map((cell) => (
+              <Table.Cell key={cell.id}>
+                {flexRender(cell.column.columnDef.cell, cell.getContext())}
+              </Table.Cell>
+            ))}
+          </Table.Row>
+        ))}
+      </Table.Body>
+    </Table>
+  );
+}`;
   const usageCode = `<Table layout="fixed">
   <Table.Header>
     <Table.Row>
@@ -40,24 +94,6 @@
     </Table.Row>
   </Table.Body>
 </Table>`;
-  const basicCode = `<Table>
-  <Table.Header>
-    <Table.Row>
-      <Table.Head>Subject</Table.Head>
-      <Table.Head>From</Table.Head>
-      <Table.Head>Date</Table.Head>
-    </Table.Row>
-  </Table.Header>
-  <Table.Body>
-    {#each rows as row (row.id)}
-      <Table.Row>
-        <Table.Cell>{row.subject}</Table.Cell>
-        <Table.Cell>{row.from}</Table.Cell>
-        <Table.Cell>{row.date}</Table.Cell>
-      </Table.Row>
-    {/each}
-  </Table.Body>
-</Table>`;
   const checkboxCode = `<Table.CheckHead
   checked={selectedIds.size === rows.length}
   indeterminate={selectedIds.size > 0 && selectedIds.size < rows.length}
@@ -69,6 +105,19 @@
     onCheckedChange={() => toggleRow(row.id)}
   />
 {/snippet}`;
+  const migrationCode = `// Before (deprecated)
+<Table.CheckCell onValueChange={(checked) => toggleRow(id)} />
+
+// After
+<Table.CheckCell onCheckedChange={(checked) => toggleRow(id)} />
+
+// With event details
+<Table.CheckCell
+  onCheckedChange={(checked, eventDetails) => {
+    toggleRow(id);
+    eventDetails?.event.stopPropagation();
+  }}
+/>`;
   const compactHeaderCode = `<Table.Header variant="compact">
   <Table.Row>
     <Table.Head>Subject</Table.Head>
@@ -136,7 +185,7 @@
 
   let selectedIds = $state(new Set());
 
-  function toggle(id) {
+  function toggleRow(id) {
     const next = new Set(selectedIds);
     if (next.has(id)) next.delete(id);
     else next.add(id);
@@ -189,33 +238,18 @@
 
 <h2>Examples</h2>
 
-<h3>Basic</h3>
-<p>By default, body rows use alternating backgrounds without row borders.</p>
-<ComponentExample code={basicCode}>
-  <LayerCard class="p-0">
-    <Table>
-      <Table.Header>
-        <Table.Row>
-          <Table.Head>Subject</Table.Head>
-          <Table.Head>From</Table.Head>
-          <Table.Head>Date</Table.Head>
-        </Table.Row>
-      </Table.Header>
-      <Table.Body>
-        {#each emailData.slice(0, 3) as row (row.id)}
-          <Table.Row>
-            <Table.Cell>{row.subject}</Table.Cell>
-            <Table.Cell>{row.from}</Table.Cell>
-            <Table.Cell>{row.date}</Table.Cell>
-          </Table.Row>
-        {/each}
-      </Table.Body>
-    </Table>
-  </LayerCard>
-</ComponentExample>
-
-<h3>With Checkbox</h3>
-<p>Use <code>Table.CheckHead</code> and <code>Table.CheckCell</code> to make the entire cell area a hit target for row selection.</p>
+<h3>With Checkboxes</h3>
+<p>
+  Add row selection with <code>Table.CheckHead</code> and <code>Table.CheckCell</code>. Both accept
+  <code>onCheckedChange</code>, which matches the underlying <code>Checkbox</code> component's
+  signature and exposes optional event details as a second argument.
+</p>
+<p>
+  The older <code>onValueChange</code> prop still works but is deprecated — the lint
+  rule will flag it and it will be removed in a future major version. Migrate
+  by renaming the prop:
+</p>
+<Snippet code={migrationCode} lang="tsx" />
 <ComponentExample code={checkboxCode}>
   <LayerCard class="p-0">
     <Table>
@@ -237,7 +271,7 @@
           <Table.Row>
             <Table.CheckCell
               checked={selectedIds.has(row.id)}
-              onCheckedChange={() => toggle(row.id)}
+              onCheckedChange={() => toggleRow(row.id)}
               aria-label="Select {row.subject}"
             />
             <Table.Cell>{row.subject}</Table.Cell>
@@ -298,7 +332,7 @@
           <Table.Row variant={selectedIds.has(row.id) ? 'selected' : 'default'}>
             <Table.CheckCell
               checked={selectedIds.has(row.id)}
-              onCheckedChange={() => toggle(row.id)}
+              onCheckedChange={() => toggleRow(row.id)}
               aria-label="Select {row.subject}"
             />
             <Table.Cell>{row.subject}</Table.Cell>
@@ -311,7 +345,7 @@
   </LayerCard>
 </ComponentExample>
 
-<h3>Fixed Layout</h3>
+<h3>Fixed Layout with Column Sizes</h3>
 <p>Use <code>layout="fixed"</code> plus a <code>&lt;colgroup&gt;</code> for equal-width columns.</p>
 <ComponentExample code={fixedLayoutCode}>
   <LayerCard class="p-0">
@@ -482,7 +516,26 @@
 <h2 id="table-api">API Reference</h2>
 <PropsTable component="Table" />
 <PropsTable component="Table.Header" />
-<PropsTable component="Table.Head" />
+<PropsTable component="Table.Body" />
 <PropsTable component="Table.Row" />
+<PropsTable component="Table.Head" />
+<PropsTable component="Table.Cell" />
 <PropsTable component="Table.CheckHead" />
 <PropsTable component="Table.CheckCell" />
+<PropsTable component="Table.ResizeHandle" />
+
+<h2>TanStack Table Integration</h2>
+<p>
+  For advanced features like sorting, filtering, and resizable columns, integrate with
+  <a href="https://tanstack.com/table" class="text-kumo-link hover:underline" target="_blank" rel="noopener noreferrer">TanStack Table</a>.
+  The Table component is designed to work seamlessly with TanStack's headless API.
+</p>
+<Snippet code={tanstackCode} lang="tsx" />
+
+<h2>Accessibility</h2>
+<h3>Semantic HTML</h3>
+<p>Table uses semantic <code>&lt;table&gt;</code>, <code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code>, <code>&lt;th&gt;</code>, and <code>&lt;td&gt;</code> elements for proper screen reader navigation.</p>
+<h3>Checkbox Labels</h3>
+<p>Always provide <code>aria-label</code> for <code>Table.CheckHead</code> and <code>Table.CheckCell</code> to describe their purpose.</p>
+<h3>Keyboard Navigation</h3>
+<p><kbd class="rounded bg-kumo-control px-1.5 py-0.5">Tab</kbd> moves focus through interactive elements. Checkboxes respond to <kbd class="rounded bg-kumo-control px-1.5 py-0.5">Space</kbd>.</p>

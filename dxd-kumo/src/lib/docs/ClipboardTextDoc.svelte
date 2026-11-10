@@ -35,10 +35,8 @@
 <h1>Clipboard Text</h1>
 <p>A text component with a copy-to-clipboard button.</p>
 
-<ComponentExample code={usageCode}>
-  <div class="w-80">
-    <ClipboardText text="Copy this text" />
-  </div>
+<ComponentExample>
+  <ClipboardText text="0c239dd2" />
 </ComponentExample>
 
 <h2>Installation</h2>
@@ -67,7 +65,6 @@
 </ComponentExample>
 
 <h3>Masked Value</h3>
-<p>Masks a sensitive value until the reveal button is pressed.</p>
 <ComponentExample code={maskCode}>
   <div class="w-full max-w-xs">
     <ClipboardText className="w-full" text="sk_live_51H8_abc123" masked />
@@ -75,7 +72,6 @@
 </ComponentExample>
 
 <h3>Copy Alternate Text</h3>
-<p>Display one value but copy a different one to the clipboard.</p>
 <ComponentExample code={alternateCode}>
   <div class="w-80">
     <ClipboardText
@@ -105,13 +101,3 @@
 
 <h2>API Reference</h2>
 <PropsTable component="ClipboardText" />
-
-<style>
-  .ct-stack {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    width: 100%;
-    max-width: 24rem;
-  }
-</style>

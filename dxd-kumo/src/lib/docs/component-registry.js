@@ -1309,6 +1309,13 @@ export const COMPONENT_REGISTRY = {
       { name: 'children', type: 'Snippet', default: '—', description: 'Header rows.' },
     ],
   },
+  'Table.Body': {
+    description: 'Body section (<tbody>) grouping table rows.',
+    props: [
+      { name: 'class', type: 'string', default: "''", description: 'Additional CSS classes.' },
+      { name: 'children', type: 'Snippet', default: '—', description: 'Body rows.' },
+    ],
+  },
   'Table.Head': {
     description: 'Header cell (<th>) with optional edge pinning.',
     props: [
@@ -1323,6 +1330,14 @@ export const COMPONENT_REGISTRY = {
       { name: 'variant', type: '"default" | "selected"', default: '"default"', description: 'Row background variant.' },
       { name: 'class', type: 'string', default: "''", description: 'Additional CSS classes.' },
       { name: 'children', type: 'Snippet', default: '—', description: 'Row cells.' },
+    ],
+  },
+  'Table.Cell': {
+    description: 'Data cell (<td>) with optional edge pinning.',
+    props: [
+      { name: 'sticky', type: '"left" | "right"', default: '—', description: 'Pin the cell to the left or right edge of the scroll container. Adds position: sticky, an opaque background, and a gradient fade on the inner edge. Requires the table parent to have overflow-x: auto.' },
+      { name: 'class', type: 'string', default: "''", description: 'Additional CSS classes.' },
+      { name: 'children', type: 'Snippet', default: '—', description: 'Cell content.' },
     ],
   },
   'Table.CheckHead': {
@@ -1345,6 +1360,14 @@ export const COMPONENT_REGISTRY = {
       { name: 'onValueChange', type: '(checked: boolean) => void', default: '—', description: 'Deprecated alias kept for backward compatibility; fired alongside onCheckedChange.' },
       { name: 'label', type: 'string', default: '"Select row"', description: 'Accessible name for the checkbox.' },
       { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables the checkbox.' },
+    ],
+  },
+  'Table.ResizeHandle': {
+    description: 'Invisible column-resize handle button, visible on group hover, positioned at the right edge of the header cell.',
+    props: [
+      { name: 'onmousedown', type: 'function', default: '—', description: 'Mouse handler to start resizing (e.g. TanStack getResizeHandler).' },
+      { name: 'ontouchstart', type: 'function', default: '—', description: 'Touch handler to start resizing (e.g. TanStack getResizeHandler).' },
+      { name: 'class', type: 'string', default: "''", description: 'Additional CSS classes.' },
     ],
   },
   Flow: {

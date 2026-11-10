@@ -49,7 +49,7 @@
 
 {#if loading}
   {#if variant === 'large'}
-    <div aria-hidden="true" class={cn(itemClass, className ?? klass)}>
+    <div aria-hidden="true" class={cn(itemClass, className, klass)}>
       <div class="flex items-center gap-2">
         <span class="inline-block size-2 rounded-full bg-kumo-fill" />
         <SkeletonLine class="h-3 w-[8ch]" />
@@ -57,7 +57,7 @@
       <SkeletonLine class="h-5 w-[5ch]" />
     </div>
   {:else}
-    <div aria-hidden="true" class={cn(itemClass, className ?? klass)}>
+    <div aria-hidden="true" class={cn(itemClass, className, klass)}>
       <span class="inline-block size-2 rounded-full bg-kumo-fill" />
       <SkeletonLine class="h-3 w-[5ch]" />
       <SkeletonLine class="h-3 w-[3ch]" />
@@ -67,7 +67,7 @@
   <div
     role="button"
     tabindex={onClick ? 0 : -1}
-    class={cn(itemClass, onClick ? 'cursor-pointer' : '', className ?? klass)}
+    class={cn(itemClass, onClick ? 'cursor-pointer' : '', className, klass)}
     onpointerenter={onPointerEnter}
     onpointerleave={onPointerLeave}
     onclick={onClick}
