@@ -1,0 +1,83 @@
+# AGENTS.md — Kumo Svelte Port
+
+Read this before touching anything. It exists so you do not "fix" deliberate deviations.
+
+## WHAT THIS REPO IS
+
+A 1:1 port of Cloudflare Kumo (React + Base UI) to **Svelte 5 runes + bits-ui**. Two packages live here:
+
+- `dxd-kumo/` — the port, package name `@dxd/kumo`. This is the only thing you edit.
+- `original/` — verbatim copy of upstream `@cloudflare/kumo`. **READ-ONLY.**
+
+Upstream also exists at `/home/dian/project/kumo2/original/`. Same content, also read-only.
+
+## NON-NEGOTIABLE RULES
+
+1. **Never modify `original/`.** Not a typo fix, not a formatting pass. It is the reference the port is diffed against.
+2. **Never "fix" an accepted deviation** (see table below). It looks wrong against upstream on purpose.
+3. **Docs parity is source-of-truth by heading.** The port doc's `<h2>`/`<h3>` sequence must match upstream `.mdx` `##`/`###` sequence, in order and casing.
+4. **Every component change updates `src/lib/docs/component-registry.js`.** Missing key = `PropsTable` renders an empty box, silently.
+5. **Verify in a browser, not just vitest.** jsdom does not run CSS or catch silent render failures.
+
+## WHERE THINGS LIVE
+
+| Need | Path |
+| --- | --- |
+| Component implementations | `src/lib/custom/*.svelte` (294 files) |
+| Compound namespace objects | `src/lib/custom/<name>-compound.js` |
+| Variant helpers | `src/lib/custom/<name>-variants.js` |
+| Barrel + per-component entry points | `src/lib/components/*.js` |
+| Doc pages (hash-routed) | `src/lib/docs/*Doc.svelte` (86 files) |
+| Props source for every doc page | `src/lib/docs/component-registry.js` (161 keys) |
+| Tests | `tests/*.test.js` (164 files) |
+| Upstream component source | `original/packages/kumo/src/components/<name>/` |
+| Upstream doc `.mdx` | `original/packages/kumo-docs-astro/src/pages/components/<name>.mdx` |
+| Upstream demo components | `original/packages/kumo-docs-astro/src/components/demos/<Name>Demo.tsx` |
+
+## COMMANDS
+
+Run from `dxd-kumo/`, not the repo root.
+
+```bash
+npx vitest run            # full suite: 76 files, 873 tests. This is the baseline.
+npx vitest run tests/x.test.js
+npm run build             # must succeed before you call anything done
+npm run dev               # http://192.168.229.4:5144/  (hash routes: /#meter, /#popover, ...)
+```
+
+## ACCEPTED DEVIATIONS — DO NOT "FIX"
+
+These differ from upstream deliberately. Changing them back breaks the port.
+
+| Upstream (React) | Port (Svelte) | Why |
+| --- | --- | --- |
+| `forwardRef` | `bind:this` | Svelte has no ref forwarding |
+| Base UI primitives | bits-ui 2.x primitives | bits-ui is the Svelte equivalent |
+| `className` | `class` | Svelte attribute |
+| `cn()` from a util package | local `cn()` | no dependency |
+| `useId()` | module-scoped counter | `useId` does not exist |
+| `motion/react` animations | CSS transitions | no motion dependency |
+| `onValueChange` on checkbox | `onCheckedChange` | matches bits-ui prop name |
+| Phosphor multi-element icons | inlined raw SVG at usage site | avoids a 3-file-per-icon dep |
+| Render props `{(x) => <El/>}` | snippets `{#snippet render(x)}` | Svelte idiom |
+| `focus:outline-none` | `focus:outline-hidden` | Tailwind v4 rename |
+| `data-[highlighted]:` | `data-highlighted:` | Tailwind v4 shorthand, functionally identical |
+| `has-[[data-checked]]` | `has-data-checked` | Tailwind v4 shorthand |
+| Separate Barrel / Granular docs h3s | same, kept split | matches upstream doc structure |
+| React date-picker engine | in-house vanilla calendar | no dependency; `onChange` naming preserved |
+| `@cloudflare/kumo` imports in examples | `@dxd/kumo` | package rename; CLI/bash snippets stay upstream verbatim |
+
+## GOTCHAS
+
+- **HMR staleness**: after a structural edit, hard-reload before concluding anything. Debugging a stale module wastes a lot of time.
+- **Duplicate state blocks**: some doc files declare demo state twice, once inside a `` const code = `...` `` template string and once live. A blind `replace()` hits both. Check line numbers first.
+- **`rowRefs`-style Maps**: `bind:this={map[key]}` is non-reactive and Svelte warns. Use a `use:` action that sets the entry on `update()`.
+- **Popup portals to `document.body`**: tests must query `document`, not the test `container`.
+- **Selection needs `pointerdown` then `pointerup`**, not `click`.
+- **`data-selected` renders only when true** (`undefined` when false), because Tailwind variants match attribute presence.
+
+## DEEPER DOCS
+
+- `PORTING-PLAYBOOK.md` — per-component porting workflow, bits-ui mapping table, test checklist, jsdom limits.
+- `KUMO-PORT.md` — **for consumers**: API map from Kumo React to `@dxd/kumo` Svelte. Point any agent that is *using* this library at that file, not this one.
+- Subdirectory `AGENTS.md` files — only where the area has its own conventions.
