@@ -1082,11 +1082,13 @@ import Select from '@dxd/kumo/components/select';
 <details><summary>Part props</summary>
 
 - **`Select.Option`** — A single selectable option inside a Select.
-  - value: string | object · disabled: boolean = false · children: ReactNode
+  - value: string | object · disabled: boolean = false · children: ReactNode · class: string = ''
 - **`Select.Group`** — Groups related options with an accessible role="group".
-  - children: ReactNode
+  - children: ReactNode · class: string = ''
 - **`Select.GroupLabel`** — Visible heading for a Select.Group, auto-associated for accessibility.
-  - children: ReactNode
+  - children: ReactNode · class: string = ''
+- **`Select.Separator`** — Visual divider between option groups (role="separator").
+  - class: string = ''
 
 </details>
 

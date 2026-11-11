@@ -33,23 +33,28 @@ export const COMPONENT_REGISTRY = {
       { name: 'value', type: 'string | object', default: '—', description: 'Value reported by onValueChange when selected.' },
       { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables selection for this option.' },
       { name: 'children', type: 'ReactNode', default: '—', description: 'Label content displayed in the option row.' },
+      { name: 'class', type: 'string', default: "''", description: 'Additional CSS classes for the option row.' },
     ],
   },
   'Select.Group': {
     description: 'Groups related options with an accessible role="group".',
     props: [
       { name: 'children', type: 'ReactNode', default: '—', description: 'Select.Option items; typically preceded by a Select.GroupLabel.' },
+      { name: 'class', type: 'string', default: "''", description: 'Additional CSS classes for the group container.' },
     ],
   },
   'Select.GroupLabel': {
     description: 'Visible heading for a Select.Group, auto-associated for accessibility.',
     props: [
       { name: 'children', type: 'ReactNode', default: '—', description: 'Heading text.' },
+      { name: 'class', type: 'string', default: "''", description: 'Additional CSS classes for the heading.' },
     ],
   },
   'Select.Separator': {
     description: 'Visual divider between option groups (role="separator").',
-    props: [],
+    props: [
+      { name: 'class', type: 'string', default: "''", description: 'Additional CSS classes for the divider.' },
+    ],
   },
   Badge: {
     description: 'Small status label for categorizing or highlighting content.',
