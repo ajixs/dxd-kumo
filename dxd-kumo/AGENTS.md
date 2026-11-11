@@ -78,6 +78,7 @@ These differ from upstream deliberately. Changing them back breaks the port.
 
 ## DEEPER DOCS
 
-- `PORTING-PLAYBOOK.md` — per-component porting workflow, bits-ui mapping table, test checklist, jsdom limits.
+- `KUMO-COMPONENTS.md` — **generated component catalog** (all components, import forms, parts, props, one example each). Regenerate with `npm run catalog` after changing a component, its doc page, or the registry. Never edit by hand.
 - `KUMO-PORT.md` — **for consumers**: API map from Kumo React to `@dxd/kumo` Svelte. Point any agent that is *using* this library at that file, not this one.
+- `PORTING-PLAYBOOK.md` — per-component porting workflow, bits-ui mapping table, test checklist, jsdom limits.
 - Subdirectory `AGENTS.md` files — only where the area has its own conventions.

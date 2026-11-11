@@ -74,6 +74,9 @@ combining Portal + Positioner + Popup + Arrow).
 
 ## FINDING WHAT EXISTS
 
+- **Component catalog (start here):** `KUMO-COMPONENTS.md` — every component, both
+  import forms, its parts, key props, and a copy-paste example. Auto-generated
+  by `npm run catalog` (regenerate after a registry/component change).
 - **Full prop reference (machine-readable):** `src/lib/docs/component-registry.js`
   — one key per component (`Select`, `Select.Option`, `Popover.Arrow`, …).
   Read this file. It is the API source of truth for every component.

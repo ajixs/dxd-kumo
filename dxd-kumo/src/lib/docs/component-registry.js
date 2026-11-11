@@ -567,7 +567,7 @@ export const COMPONENT_REGISTRY = {
     ],
   },
   Icon: {
-    description: 'Ikon Phosphor regular — 52 ikon lokal tanpa dependensi.',
+    description: 'Phosphor-style local icon set — 52 icons, no dependencies.',
     props: [
       { name: 'name', type: 'string', default: '—', description: 'Nama ikon (mis. "bell", "check", "arrow-right"). Lihat grid di halaman ini.' },
       { name: 'size', type: 'number', default: '16', description: 'Ukuran ikon dalam px (width & height).' },
