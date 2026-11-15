@@ -22,17 +22,26 @@
 
   const className = $derived(cn('w-10 leading-none', klass));
 
+  // Capture the originating DOM event before bits-ui emits its value-only
+  // callback, preserving Base UI's eventDetails.event consumer contract.
+  let lastEvent = undefined;
+
+  function recordEvent(event) {
+    lastEvent = event;
+  }
+
   function handleCheckedChange(newChecked) {
-    // Upstream forwards Base UI's CheckboxChangeEventDetails as the second
-    // argument; bits-ui only reports the value, so we provide a minimal
-    // details object to keep the same callback signature.
-    const eventDetails = { checked: newChecked };
-    onCheckedChange?.(newChecked, eventDetails);
+    onCheckedChange?.(newChecked, { checked: newChecked, event: lastEvent });
     onValueChange?.(newChecked);
   }
 </script>
 
-<TableHead class={className} {...rest}>
+<TableHead
+  class={className}
+  onclickcapture={recordEvent}
+  onkeydowncapture={recordEvent}
+  {...rest}
+>
   <Checkbox
     {checked}
     {indeterminate}

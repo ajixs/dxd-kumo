@@ -2,11 +2,16 @@
 // adapted to the Svelte compound namespace and @testing-library/svelte.
 import { describe, expect, it, vi, afterEach } from 'vitest';
 import { render, cleanup, screen, fireEvent } from '@testing-library/svelte';
+import { tick } from 'svelte';
 import TableStylingFixture from './fixtures/TableStylingFixture.svelte';
 import TableCheckCellFixture from './fixtures/TableCheckCellFixture.svelte';
 import TableCheckHeadFixture from './fixtures/TableCheckHeadFixture.svelte';
 import TableStickyFixture from './fixtures/TableStickyFixture.svelte';
 import Table from '../src/lib/custom/table-compound.js';
+import { Table as granularTable } from '../src/lib/components/table.js';
+import TableResizeHandleFixture from './fixtures/TableResizeHandleFixture.svelte';
+import TableCheckCellPropagationFixture from './fixtures/TableCheckCellPropagationFixture.svelte';
+import { getComponentData } from '../src/lib/docs/component-registry.js';
 
 afterEach(() => cleanup());
 
@@ -91,6 +96,79 @@ describe('Table.CheckCell / Table.CheckHead', () => {
 
     const { container: headContainer } = render(TableCheckHeadFixture, {});
     expect(headContainer.querySelector('[role="checkbox"]')?.getAttribute('aria-label')).toBe('Select all rows');
+  });
+});
+
+describe('Table event details', () => {
+  it('passes the originating click event to onCheckedChange', async () => {
+    const onCheckedChange = vi.fn();
+    render(TableCheckCellFixture, { onCheckedChange });
+
+    await fireEvent.click(screen.getByRole('checkbox'));
+
+    const [, details] = onCheckedChange.mock.calls[0];
+    expect(details.checked).toBe(true);
+    expect(details.event).toBeInstanceOf(Event);
+    expect(details.event.type).toBe('click');
+  });
+
+  it('passes the originating keyboard event for space activation', async () => {
+    const onCheckedChange = vi.fn();
+    render(TableCheckHeadFixture, { onCheckedChange });
+
+    await fireEvent.keyDown(screen.getByRole('checkbox'), { key: ' ' });
+
+    const [, details] = onCheckedChange.mock.calls[0];
+    expect(details.event).toBeInstanceOf(Event);
+    expect(details.event.type).toBe('keydown');
+  });
+
+  it('lets a Svelte row handler be skipped via stopPropagation', async () => {
+    render(TableCheckCellPropagationFixture);
+    await fireEvent.click(screen.getByRole('checkbox'));
+    await tick();
+
+    expect(screen.getByTestId('event-stopped').textContent).toBe('true');
+    expect(screen.getByTestId('row-clicks').textContent).toBe('0');
+  });
+});
+
+describe('Table.ResizeHandle', () => {
+  it('renders only the grip and keeps consumer children out of the DOM', () => {
+    const { container } = render(TableResizeHandleFixture);
+    const handle = container.querySelector('button[aria-label="Resize column"]');
+
+    expect(handle).toBeTruthy();
+    expect(handle.textContent.trim()).toBe('');
+    expect(handle.querySelectorAll('span').length).toBe(1);
+  });
+
+  it('carries the upstream class contract', () => {
+    const { container } = render(TableResizeHandleFixture);
+    const handle = container.querySelector('button[aria-label="Resize column"]');
+
+    for (const expected of [
+      'invisible h-full group-hover:visible',
+      'w-[10px]',
+      'cursor-col-resize',
+      'absolute top-0 right-0',
+    ]) {
+      expect(handle.className).toContain(expected);
+    }
+  });
+});
+
+describe('Table registry and entry points', () => {
+  it('documents Table.Footer so its PropsTable is not empty', () => {
+    const data = getComponentData('Table.Footer');
+    expect(data).toBeTruthy();
+    expect(data.props.map((p) => p.name)).toEqual(['class', 'children']);
+  });
+
+  it('serves the same namespace from the granular entry point', () => {
+    for (const part of ['Root', 'Header', 'Head', 'Row', 'Body', 'Cell', 'Footer', 'CheckCell', 'CheckHead', 'ResizeHandle']) {
+      expect(granularTable[part], `granular Table.${part} missing`).toBe(Table[part]);
+    }
   });
 });
 

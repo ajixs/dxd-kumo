@@ -25,17 +25,30 @@
 
   const className = $derived(cn('w-10 leading-none', klass));
 
+  // Upstream forwards Base UI's CheckboxChangeEventDetails (a `{ event, ... }`
+  // object) as the second callback argument, so consumers can call
+  // `eventDetails.event.stopPropagation()` to keep the click away from a row
+  // handler. bits-ui only reports the value, so the native event is captured in
+  // the cell's capture phase — it runs before the checkbox button handles the
+  // click, which keeps `event` available when the callback fires.
+  let lastEvent = undefined;
+
+  function recordEvent(event) {
+    lastEvent = event;
+  }
+
   function handleCheckedChange(newChecked) {
-    // Upstream forwards Base UI's CheckboxChangeEventDetails as the second
-    // argument; bits-ui only reports the value, so we provide a minimal
-    // details object to keep the same callback signature.
-    const eventDetails = { checked: newChecked };
-    onCheckedChange?.(newChecked, eventDetails);
+    onCheckedChange?.(newChecked, { checked: newChecked, event: lastEvent });
     onValueChange?.(newChecked);
   }
 </script>
 
-<TableCell class={className} {...rest}>
+<TableCell
+  class={className}
+  onclickcapture={recordEvent}
+  onkeydowncapture={recordEvent}
+  {...rest}
+>
   <Checkbox
     {checked}
     {indeterminate}

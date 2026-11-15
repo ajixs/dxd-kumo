@@ -520,6 +520,7 @@ function DataTable({ data, columns }) {
 <PropsTable component="Table.Row" />
 <PropsTable component="Table.Head" />
 <PropsTable component="Table.Cell" />
+<PropsTable component="Table.Footer" />
 <PropsTable component="Table.CheckHead" />
 <PropsTable component="Table.CheckCell" />
 <PropsTable component="Table.ResizeHandle" />

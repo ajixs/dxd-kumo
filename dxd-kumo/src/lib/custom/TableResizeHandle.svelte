@@ -5,7 +5,7 @@
    * Column resize handle — 1:1 port of upstream `TableResizeHandle`.
    * Invisible until the surrounding cell is hovered; used by resizable tables.
    */
-  let { class: klass = undefined, children, ...rest } = $props();
+  let { class: klass = undefined, children: _children = undefined, ...rest } = $props();
 
   const className = $derived(
     cn(
@@ -22,6 +22,5 @@
 </script>
 
 <button type="button" aria-label="Resize column" class={className} {...rest}>
-  {@render children?.()}
   <span class="h-5 w-[2px] rounded bg-kumo-hairline"></span>
 </button>
