@@ -3,6 +3,8 @@ import { cleanup, fireEvent, render } from '@testing-library/svelte';
 import { createRawSnippet } from 'svelte';
 import { tick } from 'svelte';
 import InlineCopyText from '../src/lib/custom/InlineCopyText.svelte';
+import InlineCopyTextLiteral from './fixtures/InlineCopyTextLiteral.svelte';
+import InlineCopyTextRich from './fixtures/InlineCopyTextRich.svelte';
 
 describe('InlineCopyText', () => {
   let writeText;
@@ -187,8 +189,34 @@ describe('InlineCopyText', () => {
     expect(button.dataset.kumoComponent).toBe('InlineCopyText');
   });
 
-  it('renders the CopySimple glyph while idle and the check glyph after copying', async () => {
-    render(InlineCopyText, { children: 'abc' });
+  it('copies literal child markup and swaps in the check icon', async () => {
+    render(InlineCopyTextLiteral);
+    const button = document.querySelector('button[data-kumo-component="InlineCopyText"]');
+
+    await fireEvent.click(button);
+    await tick();
+    await Promise.resolve();
+    await Promise.resolve();
+
+    expect(writeText).toHaveBeenCalledWith('database-123');
+    expect(button.querySelector('svg path').getAttribute('d')).toContain('M229.66,77.66');
+    expect(button.getAttribute('aria-label')).toBe('Copied');
+  });
+
+  it('uses an explicit value for rich children instead of their text', async () => {
+    render(InlineCopyTextRich);
+    const button = document.querySelector('button[data-kumo-component="InlineCopyText"]');
+
+    await fireEvent.click(button);
+    await tick();
+    await Promise.resolve();
+    await Promise.resolve();
+
+    expect(writeText).toHaveBeenCalledWith('f86b3f10-value');
+    expect(button.querySelector('svg path').getAttribute('d')).toContain('M229.66,77.66');
+  });
+
+  it('renders the CopySimple glyph while idle and the check glyph after copying', async () => {    render(InlineCopyText, { children: 'abc' });
     const button = document.querySelector('button[data-kumo-component="InlineCopyText"]');
 
     // Upstream uses CopySimpleIcon: a hollow outer square plus the small

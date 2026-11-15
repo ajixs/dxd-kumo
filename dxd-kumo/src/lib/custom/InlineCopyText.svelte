@@ -35,22 +35,31 @@
     ...rest
   } = $props();
 
-  // `children` accepts either a plain string (copied verbatim) or a Svelte 5
-  // snippet for rich content (requires the `value` prop).
+  // `children` may be passed as a plain string prop (copied verbatim) or as
+  // markup/snippet. Markup cannot be introspected as a string, so the copy
+  // value falls back to the rendered text content at click time.
   const isStringChildren = $derived(typeof children === 'string');
   const childrenString = $derived(isStringChildren ? /** @type {string} */ (children) : '');
 
   // Svelte can't introspect snippet content, so rich children must always
   // pass `value`. Match upstream: throw when children is not a string and no
   // value is provided.
-  const valueToCopy = $derived.by(() => {
-    if (!isStringChildren && children && value === undefined) {
-      throw new Error(
-        'InlineCopyText requires a value prop when children is not a string.',
-      );
+  let buttonElement;
+
+  function resolveCopyValue() {
+    if (value !== undefined) return value;
+    if (isStringChildren) return childrenString;
+    // Svelte compiles even literal child text into a snippet. Inspect the
+    // rendered Text element: comments are compiler anchors, while element
+    // children indicate rich content that needs an explicit copy value.
+    const textElement = buttonElement?.firstElementChild;
+    if (textElement && textElement.children.length === 0) {
+      return textElement.textContent ?? '';
     }
-    return value !== undefined ? value : childrenString;
-  });
+    throw new Error(
+      'InlineCopyText requires a value prop when children is not a string.',
+    );
+  }
 
   const labelCopyAction = $derived(labels?.copyAction ?? DEFAULT_COPY_ACTION_LABEL);
   const labelCopied = $derived(labels?.copied ?? DEFAULT_COPIED_LABEL);
@@ -70,7 +79,7 @@
       clearTimeout(resetTimeout);
     }
     try {
-      await navigator.clipboard.writeText(valueToCopy);
+      await navigator.clipboard.writeText(resolveCopyValue());
       copied = true;
       resetTimeout = setTimeout(() => {
         copied = false;
@@ -116,6 +125,7 @@
 
 <button
   {...rest}
+  bind:this={buttonElement}
   type="button"
   data-kumo-component="InlineCopyText"
   class={rootClass}
