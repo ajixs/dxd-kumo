@@ -88,6 +88,7 @@
     {@const path = createRoundedPath(connector, {
       isBottom: connector.isBottom,
       single: connector.single,
+      orientation,
     })}
     {@const pathId = connector.fromId && connector.toId ? `${connector.fromId}-${connector.toId}` : `path-${index}`}
     <g class={connector.disabled ? 'opacity-40' : undefined}>

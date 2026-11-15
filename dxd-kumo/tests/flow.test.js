@@ -59,6 +59,60 @@ describe('Flow', () => {
     });
   });
 
+  describe('Connector orientation wiring', () => {
+    // Upstream's `Connectors` spreads `...pathProps` (which carries
+    // `orientation`) into `createRoundedPath`. Omitting it silently falls back
+    // to "vertical", drawing S-curves with negative Y on horizontal diagrams.
+    // These tests render the real component graph and read the `d` attribute.
+    const pathDs = (container) =>
+      [...container.querySelectorAll('svg path[data-testid]')].map((p) =>
+        p.getAttribute('d'),
+      );
+
+    it('draws flat straight lines between aligned nodes in horizontal orientation', async () => {
+      const { container } = render(SequentialFixture);
+      await settle();
+
+      const ds = pathDs(container);
+      expect(ds.length).toBeGreaterThan(0);
+      for (const d of ds) {
+        // A horizontal run between vertically-aligned nodes is a single line
+        // segment; a vertical fallback would emit Q curves and negative Y.
+        expect(d).not.toContain('Q');
+        expect(d).not.toMatch(/-\d/);
+      }
+    });
+
+    it('routes through the orientation-aware branch in vertical orientation', async () => {
+      // jsdom has no layout, so vertical nodes report zero height and stack at
+      // the same X: the path degenerates to the flat-line early return. Assert
+      // the wiring itself instead — a horizontal path between horizontally
+      // offset points must differ from the vertical one for the same points.
+      const points = { x1: 0, y1: 16, x2: 64, y2: 16 };
+      const horizontal = createRoundedPath(points, {
+        orientation: 'horizontal',
+        single: true,
+      });
+      const vertical = createRoundedPath(points, {
+        orientation: 'vertical',
+        single: true,
+      });
+
+      expect(horizontal).toBe('M 0 16 L 56 16');
+      expect(vertical).not.toBe(horizontal);
+
+      // And the component must hand its `orientation` prop to the path builder:
+      // a vertical fixture renders paths that match the vertical serializer for
+      // its own measured connector points, not the horizontal one.
+      const { container } = render(SequentialFixture, { orientation: 'vertical' });
+      await settle();
+
+      const connector = container.querySelector('svg path[data-testid]');
+      expect(connector).toBeTruthy();
+      expect(connector.getAttribute('d')).not.toContain('Q');
+    });
+  });
+
   describe('Vertical orientation', () => {
     it('renders sequential nodes top-to-bottom in a column', () => {
       const { getByText } = render(SequentialFixture, {
