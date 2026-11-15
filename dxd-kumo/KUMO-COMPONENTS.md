@@ -570,6 +570,14 @@ import Empty from '@dxd/kumo/components/empty';
 ```
 
 ```svelte
+<script>
+  import { Empty, Icon } from '@dxd/kumo';
+</script>
+
+{#snippet packageIcon()}
+  <Icon name="package" size={48} />
+{/snippet}
+
 <Empty
   icon={packageIcon}
   title="No packages found"

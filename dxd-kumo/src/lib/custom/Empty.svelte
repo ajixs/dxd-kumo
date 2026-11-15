@@ -16,12 +16,12 @@
     class: className = '',
   } = $props();
 
-  const { copied: emptyStateCopied, runCopy } = useCopyFeedback(1000);
+  const copyFeedback = useCopyFeedback(1000);
 
   async function handleCopy() {
     if (!commandLine) return;
 
-    await runCopy(
+    await copyFeedback.runCopy(
       () => navigator.clipboard.writeText(commandLine),
       (error) => console.warn('Clipboard copy failed', error),
     );
@@ -68,7 +68,7 @@
         aria-label="Copy command"
         onclick={handleCopy}
       >
-        {#if emptyStateCopied}
+        {#if copyFeedback.copied}
           <Icon name="check" size={16} class="animate-bounce-in text-kumo-success" />
         {:else}
           <Icon name="copy" size={16} />

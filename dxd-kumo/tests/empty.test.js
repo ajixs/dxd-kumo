@@ -1,9 +1,26 @@
-import { render, screen } from '@testing-library/svelte';
-import { describe, expect, it } from 'vitest';
+import { render, screen, fireEvent, cleanup } from '@testing-library/svelte';
+import { describe, expect, it, vi, beforeEach, afterEach } from 'vitest';
+import { tick } from 'svelte';
 import Empty from '../src/lib/custom/Empty.svelte';
 import { KUMO_EMPTY_DEFAULT_VARIANTS, KUMO_EMPTY_VARIANTS, emptyVariants } from '../src/lib/custom/empty-variants.js';
 
 describe('Empty', () => {
+  let writeText;
+
+  beforeEach(() => {
+    writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: { writeText },
+    });
+  });
+
+  afterEach(() => {
+    cleanup();
+    vi.useRealTimers();
+    vi.restoreAllMocks();
+  });
+
   it('renders the title as a large heading when a description is present', () => {
     render(Empty, {
       title: 'No results found',
@@ -63,6 +80,35 @@ describe('Empty', () => {
 
     const copyIcon = copyButton.querySelector('svg');
     expect(copyIcon?.getAttribute('class') ?? '').not.toContain('group-hover:');
+  });
+
+  it('copies the command and shows success feedback briefly', async () => {
+    vi.useFakeTimers();
+    render(Empty, { title: 'Install Kumo', commandLine: 'npm install kumo' });
+
+    await fireEvent.click(screen.getByRole('button', { name: 'Copy command' }));
+    await tick();
+    await Promise.resolve();
+    await Promise.resolve();
+
+    expect(writeText).toHaveBeenCalledWith('npm install kumo');
+    expect(screen.getByRole('button', { name: 'Copy command' }).querySelector('.animate-bounce-in')).toBeTruthy();
+
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(screen.getByRole('button', { name: 'Copy command' }).querySelector('.animate-bounce-in')).toBeNull();
+  });
+
+  it('keeps the copy icon when clipboard write fails', async () => {
+    writeText.mockRejectedValueOnce(new Error('clipboard unavailable'));
+    render(Empty, { title: 'Install Kumo', commandLine: 'npm install kumo' });
+
+    await fireEvent.click(screen.getByRole('button', { name: 'Copy command' }));
+    await tick();
+    await Promise.resolve();
+
+    expect(writeText).toHaveBeenCalledWith('npm install kumo');
+    expect(screen.getByRole('button', { name: 'Copy command' }).querySelector('svg'))
+      .toBeTruthy();
   });
 
   it('exposes the size variant tables with base defaults', () => {
