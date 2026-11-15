@@ -10,6 +10,9 @@
   import ComponentExample from './ComponentExample.svelte';
   import Snippet from './Snippet.svelte';
   import ChartLegend from '../custom/ChartLegend.svelte';
+  import LayerCard from '../custom/LayerCard.svelte';
+  import LayerCardSecondary from '../custom/LayerCardSecondary.svelte';
+  import LayerCardPrimary from '../custom/LayerCardPrimary.svelte';
   import TimeseriesChart from '../custom/TimeseriesChart.svelte';
   import EChart from '../custom/EChart.svelte';
   import { ChartPalette } from '../custom/Color.js';
@@ -252,13 +255,10 @@ echarts.use([
   </div>
 </ComponentExample>
 
-<div class="rounded-lg border border-kumo-hairline bg-kumo-elevated">
-  <div class="p-4">
-    <div class="text-kumo-subtle">Read latency</div>
-  </div>
-
-  <div class="p-4">
-    <div class="mb-2 flex flex-wrap gap-4 divide-x divide-kumo-hairline px-2">
+<LayerCard>
+  <LayerCardSecondary>Read latency</LayerCardSecondary>
+  <LayerCardPrimary>
+    <div class="mb-2 flex gap-4 divide-x divide-kumo-hairline px-2">
       {#each exampleLegendItems as item (item.name)}
       <ChartLegend variant="large" name={item.name} color={item.color} value={item.value} unit={item.unit} />
       {/each}
@@ -271,5 +271,5 @@ echarts.use([
       height={300}
       tooltipFooter="Percentiles use a five-minute rolling window."
     />
-  </div>
-</div>
+  </LayerCardPrimary>
+</LayerCard>
