@@ -235,30 +235,26 @@
   to the vertical axis.
 </p>
 <ComponentExample code={verticalCode}>
-  <div class="h-64">
-    <Flow orientation="vertical">
-      <Flow.Node>Step 1</Flow.Node>
-      <Flow.Node>Step 2</Flow.Node>
-      <Flow.Node>Step 3</Flow.Node>
-    </Flow>
-  </div>
+  <Flow orientation="vertical">
+    <Flow.Node>Step 1</Flow.Node>
+    <Flow.Node>Step 2</Flow.Node>
+    <Flow.Node>Step 3</Flow.Node>
+  </Flow>
 </ComponentExample>
 <p>
   Parallel branches work the same way in vertical flows. In this orientation
   <code>align</code> controls horizontal alignment of nodes.
 </p>
 <ComponentExample code={verticalParallelCode}>
-  <div class="h-64">
-    <Flow orientation="vertical" align="center">
-      <Flow.Node>Start</Flow.Node>
-      <Flow.Parallel>
-        <Flow.Node>Branch A</Flow.Node>
-        <Flow.Node>Branch B</Flow.Node>
-        <Flow.Node>Branch C</Flow.Node>
-      </Flow.Parallel>
-      <Flow.Node>End</Flow.Node>
-    </Flow>
-  </div>
+  <Flow orientation="vertical" align="center">
+    <Flow.Node>Start</Flow.Node>
+    <Flow.Parallel>
+      <Flow.Node>Branch A</Flow.Node>
+      <Flow.Node>Branch B</Flow.Node>
+      <Flow.Node>Branch C</Flow.Node>
+    </Flow.Parallel>
+    <Flow.Node>End</Flow.Node>
+  </Flow>
 </ComponentExample>
 
 <h3>Custom Node Styling</h3>
