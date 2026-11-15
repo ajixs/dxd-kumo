@@ -189,6 +189,32 @@ describe('InlineCopyText', () => {
     expect(button.dataset.kumoComponent).toBe('InlineCopyText');
   });
 
+  it.each([true, false])('handles HTTP clipboard fallback success=%s', async (success) => {
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: undefined });
+    const original = Object.getOwnPropertyDescriptor(document, 'execCommand');
+    let selectedValue;
+    Object.defineProperty(document, 'execCommand', { configurable: true, value: vi.fn(() => {
+      selectedValue = document.querySelector('textarea').value;
+      return success;
+    }) });
+    const warning = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    try {
+      render(InlineCopyTextLiteral);
+      const button = document.querySelector('[data-kumo-component="InlineCopyText"]');
+      button.focus();
+      await fireEvent.click(button);
+      await tick();
+      expect(selectedValue).toBe('database-123');
+      expect(button.getAttribute('aria-label')).toBe(success ? 'Copied' : 'Copy to clipboard');
+      expect(document.activeElement).toBe(button);
+      expect(document.querySelector('textarea')).toBeNull();
+    } finally {
+      warning.mockRestore();
+      if (original) Object.defineProperty(document, 'execCommand', original);
+      else delete document.execCommand;
+    }
+  });
+
   it('copies literal child markup and swaps in the check icon', async () => {
     render(InlineCopyTextLiteral);
     const button = document.querySelector('button[data-kumo-component="InlineCopyText"]');

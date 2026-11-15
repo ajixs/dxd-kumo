@@ -79,7 +79,31 @@
       clearTimeout(resetTimeout);
     }
     try {
-      await navigator.clipboard.writeText(resolveCopyValue());
+      const text = resolveCopyValue();
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        // Clipboard API is unavailable on HTTP LAN origins.
+        const textarea = document.createElement('textarea');
+        const activeElement = document.activeElement;
+        const selection = document.getSelection();
+        const ranges = selection ? Array.from({ length: selection.rangeCount }, (_, i) => selection.getRangeAt(i).cloneRange()) : [];
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.cssText = 'position:fixed;left:-9999px;top:0';
+        document.body.appendChild(textarea);
+        try {
+          textarea.select();
+          if (!document.execCommand('copy')) throw new Error('Clipboard copy was rejected');
+        } finally {
+          textarea.remove();
+          activeElement?.focus?.({ preventScroll: true });
+          if (selection) {
+            selection.removeAllRanges();
+            for (const range of ranges) selection.addRange(range);
+          }
+        }
+      }
       copied = true;
       resetTimeout = setTimeout(() => {
         copied = false;

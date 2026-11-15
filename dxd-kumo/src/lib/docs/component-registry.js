@@ -1396,7 +1396,7 @@ export const COMPONENT_REGISTRY = {
     ],
   },
   InlineCopyText: {
-    description: 'Compact, borderless copy control for IDs and other short values displayed inline or inside dense table cells.',
+    description: 'Compact, borderless copy control for IDs and other short values displayed inline or inside dense table cells. Supports Clipboard API copying and a legacy copy fallback on HTTP origins.',
     props: [
       { name: 'children', type: 'Snippet | string', default: '—', description: 'Text or rich content to display. Its value is copied unless `value` is provided.' },
       { name: 'value', type: 'string', default: '—', description: 'The value to copy. Required when `children` is a snippet.' },

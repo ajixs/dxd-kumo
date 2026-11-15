@@ -664,7 +664,7 @@ import Icon from '@dxd/kumo/components/icon';
 
 ## InlineCopyText
 
-Compact, borderless copy control for IDs and other short values displayed inline or inside dense table cells.
+Compact, borderless copy control for IDs and other short values displayed inline or inside dense table cells. Supports Clipboard API copying and a legacy copy fallback on HTTP origins.
 
 ```js
 import { InlineCopyText } from '@dxd/kumo';
