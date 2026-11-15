@@ -417,4 +417,69 @@ const { rerender } = render(TimeseriesChart, {
     await waitFor(() => expect(screen.queryByText('Requests')).toBeNull());
     expect(screen.getByText('Errors')).not.toBeNull();
   });
+
+  // Regression: `getChart` used to be a plain <script> function, so `bind:this`
+  // exposed `undefined` and every docs demo that dispatches legend actions
+  // (charts index "Read latency", timeseries "Legend Click") silently no-oped.
+  it('exposes the live ECharts instance via the exported getChart()', async () => {
+    const mockChart = createMockChart();
+    const component = render(TimeseriesChart, {
+      echarts: createMockEcharts(mockChart),
+      data: [{ name: 'Requests', color: '#4290F0', data: [[Date.UTC(2026, 8, 18), 10]] }],
+    });
+
+    expect(component.component.getChart).toBeTypeOf('function');
+    await waitFor(() => expect(component.component.getChart()).toBe(mockChart));
+  });
+
+  it('registers the hidden legend when enableLegendSelection is set', async () => {
+    const mockChart = createMockChart();
+    render(TimeseriesChart, {
+      echarts: createMockEcharts(mockChart),
+      enableLegendSelection: true,
+      data: [{ name: 'Requests', color: '#4290F0', data: [[Date.UTC(2026, 8, 18), 10]] }],
+    });
+
+    await waitFor(() => expect(mockChart.setOption).toHaveBeenCalled());
+    const option = mockChart.setOption.mock.calls.at(-1)[0];
+    expect(option.legend).toEqual({ show: false });
+  });
+
+  // Regression: `tooltipStyle` used to be an object bound with `style={...}`,
+  // which Svelte never applied here, so the tooltip stayed pinned at the
+  // container's top-left corner instead of following the cursor.
+  it('positions the tooltip with an inline style that follows the cursor', async () => {
+    const mockChart = createMockChart();
+    const timestamp = Date.UTC(2026, 8, 18, 12, 0, 0);
+
+    const { container } = render(TimeseriesChart, {
+      echarts: createMockEcharts(mockChart),
+      data: [{ name: 'Requests', color: '#4290F0', data: [[timestamp, 10]] }],
+    });
+
+    // jsdom reports zero layout by default; give the container a real box so the
+    // collision math has something to work with.
+    const root = container.querySelector('.relative.w-full');
+    expect(root).not.toBeNull();
+    root.getBoundingClientRect = () => ({
+      x: 0, y: 0, left: 0, top: 0, right: 800, bottom: 300,
+      width: 800, height: 300, toJSON: () => ({}),
+    });
+
+    const updateAxisPointer = getHandler(mockChart, 'updateaxispointer');
+    expect(updateAxisPointer).toBeTypeOf('function');
+    await act(() => updateAxisPointer({ axesInfo: [{ value: timestamp }] }));
+
+    const tooltip = await screen.findByRole('tooltip');
+    expect(tooltip.getAttribute('style')).toContain('position: absolute');
+
+    await act(() =>
+      root.dispatchEvent(
+        new MouseEvent('mousemove', { clientX: 400, clientY: 120, bubbles: true }),
+      ),
+    );
+
+    // A cursor at x=400 with the tooltip flipped right lands at 400 + 12px.
+    await waitFor(() => expect(tooltip.getAttribute('style')).toContain('left: 412px'));
+  });
 });

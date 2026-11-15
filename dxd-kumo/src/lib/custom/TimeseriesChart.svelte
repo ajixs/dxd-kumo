@@ -573,7 +573,10 @@
     };
   });
 
-  function getChart() {
+  /** Live ECharts instance, or `null` before mount. Exported so consumers can
+      `bind:this` the chart and dispatch actions (legend isolation, highlight,
+      brush reset) exactly like upstream's `ref` + `chartRef.current`. */
+  export function getChart() {
     return chartComp?.getChart() ?? null;
   }
 
@@ -725,7 +728,7 @@
 
   const tooltipStyle = $derived.by(() => {
     const el = container;
-    if (!el) return {};
+    if (!el) return '';
     const rect = el.getBoundingClientRect();
     const popWidth = popup?.offsetWidth ?? 200;
     const popHeight = popup?.offsetHeight ?? 120;
@@ -774,11 +777,9 @@
       top = Math.max(COLLISION_PADDING, tooltipPos.y == null ? SIDE_OFFSET : tooltipPos.y - popHeight - SIDE_OFFSET);
     }
 
-    return {
-      position: 'absolute',
-      left: `${left}px`,
-      top: `${top}px`,
-    };
+    // Svelte does not apply a plain object bound to `style={...}` here, so the
+    // value is serialized into a string up front.
+    return `position: absolute; left: ${left}px; top: ${top}px;`;
   });
 
   // Skeleton geometry (mirrors upstream ChartSkeletonLoader).

@@ -26,7 +26,9 @@
     AxisPointerComponent,
     BrushComponent,
     GridComponent,
+    LegendComponent,
     MarkLineComponent,
+    ToolboxComponent,
     TooltipComponent,
   } from 'echarts/components';
   import { CanvasRenderer } from 'echarts/renderers';
@@ -38,7 +40,9 @@
     AxisPointerComponent,
     BrushComponent,
     GridComponent,
+    LegendComponent,
     MarkLineComponent,
+    ToolboxComponent,
     TooltipComponent,
     CanvasRenderer,
     AriaComponent,
@@ -133,6 +137,43 @@ echarts.use([
     { name: 'P75', color: ChartPalette.semantic('Neutral', isDarkMode()), value: '32', unit: 'ms' },
     { name: 'P50', color: ChartPalette.semantic('Neutral', isDarkMode()), value: '10', unit: 'ms' },
   ]);
+
+  // Click isolates a series: show only the clicked one and hide the rest via the
+  // (hidden) ECharts legend. Clicking the already-isolated series restores all.
+  let exampleChart = $state(null);
+  let hiddenSeries = $state({});
+
+  // A theme switch re-inits the ECharts instance, resetting legend selection to
+  // all-visible. Reset our state to match so the legend doesn't desync.
+  let lastIsDark = isDarkMode();
+  $effect(() => {
+    const dark = isDarkMode();
+    if (dark !== lastIsDark) {
+      lastIsDark = dark;
+      hiddenSeries = {};
+    }
+  });
+
+  function handleLegendClick(name) {
+    const chart = exampleChart?.getChart();
+
+    if (!chart) return;
+
+    const isIsolated = exampleLegendItems.every((s) =>
+      s.name === name ? !hiddenSeries[s.name] : hiddenSeries[s.name],
+    );
+
+    const next = {};
+    for (const s of exampleLegendItems) {
+      const shouldHide = isIsolated ? false : s.name !== name;
+      next[s.name] = shouldHide;
+      chart.dispatchAction({
+        type: shouldHide ? 'legendUnSelect' : 'legendSelect',
+        name: s.name,
+      });
+    }
+    hiddenSeries = next;
+  }
 </script>
 
 <h1>Charts</h1>
@@ -258,17 +299,28 @@ echarts.use([
 <LayerCard>
   <LayerCardSecondary>Read latency</LayerCardSecondary>
   <LayerCardPrimary>
-    <div class="mb-2 flex gap-4 divide-x divide-kumo-hairline px-2">
+    <div class="mb-2 flex divide-x divide-kumo-line px-2">
       {#each exampleLegendItems as item (item.name)}
-      <ChartLegend variant="large" name={item.name} color={item.color} value={item.value} unit={item.unit} />
+      <ChartLegend
+        variant="large"
+        name={item.name}
+        color={item.color}
+        value={item.value}
+        unit={item.unit}
+        inactive={hiddenSeries[item.name] ?? false}
+        onClick={() => handleLegendClick(item.name)}
+        class="not-first:pl-4"
+      />
       {/each}
     </div>
     <TimeseriesChart
+      bind:this={exampleChart}
       xAxisName="Time (UTC)"
       {echarts}
       isDarkMode={isDarkMode()}
       data={exampleData}
       height={300}
+      enableLegendSelection
       tooltipFooter="Percentiles use a five-minute rolling window."
     />
   </LayerCardPrimary>
