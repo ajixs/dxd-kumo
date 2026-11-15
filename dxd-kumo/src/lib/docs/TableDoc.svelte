@@ -2,6 +2,8 @@
   import Table from '../custom/table-compound.js';
   import LayerCard from '../custom/LayerCard.svelte';
   import Badge from '../custom/Badge.svelte';
+  import Button from '../custom/Button.svelte';
+  import DropdownMenu from '../custom/dropdown-compound.js';
   import ComponentExample from './ComponentExample.svelte';
   import PropsTable from './PropsTable.svelte';
   import Snippet from './Snippet.svelte';
@@ -140,16 +142,103 @@ function DataTable({ data, columns }) {
   </colgroup>
   <!-- … -->
 </Table>`;
-  const stickyColumnCode = `<Table.Cell sticky="right">{row.date}</Table.Cell>`;
+  const stickyColumnCode = `<script>
+  import { Table, Button, DropdownMenu } from '@dxd/kumo';
+<\/script>
 
-  const compactStickyCode = `<Table.Header variant="compact">
-  <Table.Row>
-    <Table.Head>Subject</Table.Head>
-    <Table.Head sticky="right"><span class="sr-only">Actions</span></Table.Head>
-  </Table.Row>
-</Table.Header>`;
+<Table>
+  <Table.Header>
+    <Table.Row>
+      <Table.Head>Subject</Table.Head>
+      <Table.Head>From</Table.Head>
+      <Table.Head>Date</Table.Head>
+      <Table.Head>Tags</Table.Head>
+      <Table.Head sticky="right"><span class="sr-only">Actions</span></Table.Head>
+    </Table.Row>
+  </Table.Header>
+  <Table.Body>
+    {#each rows as row (row.id)}
+      <Table.Row>
+        <Table.Cell class="whitespace-nowrap">{row.subject}</Table.Cell>
+        <Table.Cell class="whitespace-nowrap">{row.from}</Table.Cell>
+        <Table.Cell class="whitespace-nowrap">{row.date}</Table.Cell>
+        <Table.Cell class="whitespace-nowrap">{row.tags ?? '—'}</Table.Cell>
+        <Table.Cell sticky="right" class="text-right">
+          <DropdownMenu>
+            <DropdownMenu.Trigger>
+              {#snippet render(props)}
+                <Button {...props} variant="ghost" size="sm" shape="square" aria-label="More options">
+                  <!-- Phosphor DotsThree bold, inlined -->
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                    <path d="M144,128a16,16,0,1,1-16-16A16,16,0,0,1,144,128ZM60,112a16,16,0,1,0,16,16A16,16,0,0,0,60,112Zm136,0a16,16,0,1,0,16,16A16,16,0,0,0,196,112Z" />
+                  </svg>
+                </Button>
+              {/snippet}
+            </DropdownMenu.Trigger>
+            <DropdownMenu.Content>
+              <DropdownMenu.Item icon="eye">View</DropdownMenu.Item>
+              <DropdownMenu.Item icon="pencil">Edit</DropdownMenu.Item>
+              <DropdownMenu.Separator />
+              <DropdownMenu.Item variant="danger" icon="trash">Delete</DropdownMenu.Item>
+            </DropdownMenu.Content>
+          </DropdownMenu>
+        </Table.Cell>
+      </Table.Row>
+    {/each}
+  </Table.Body>
+</Table>`;
 
-  const fullExampleCode = `<Table layout="fixed">
+  const compactStickyCode = `<script>
+  import { Table, Button, DropdownMenu } from '@dxd/kumo';
+<\/script>
+
+<Table>
+  <Table.Header variant="compact">
+    <Table.Row>
+      <Table.Head>Subject</Table.Head>
+      <Table.Head>From</Table.Head>
+      <Table.Head>Date</Table.Head>
+      <Table.Head>Tags</Table.Head>
+      <Table.Head sticky="right"><span class="sr-only">Actions</span></Table.Head>
+    </Table.Row>
+  </Table.Header>
+  <Table.Body>
+    {#each rows as row (row.id)}
+      <Table.Row>
+        <Table.Cell class="whitespace-nowrap">{row.subject}</Table.Cell>
+        <Table.Cell class="whitespace-nowrap">{row.from}</Table.Cell>
+        <Table.Cell class="whitespace-nowrap">{row.date}</Table.Cell>
+        <Table.Cell class="whitespace-nowrap">{row.tags ?? '—'}</Table.Cell>
+        <Table.Cell sticky="right" class="text-right">
+          <DropdownMenu>
+            <DropdownMenu.Trigger>
+              {#snippet render(props)}
+                <Button {...props} variant="ghost" size="sm" shape="square" aria-label="More options">
+                  <!-- Phosphor DotsThree bold, inlined -->
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                    <path d="M144,128a16,16,0,1,1-16-16A16,16,0,0,1,144,128ZM60,112a16,16,0,1,0,16,16A16,16,0,0,0,60,112Zm136,0a16,16,0,1,0,16,16A16,16,0,0,0,196,112Z" />
+                  </svg>
+                </Button>
+              {/snippet}
+            </DropdownMenu.Trigger>
+            <DropdownMenu.Content>
+              <DropdownMenu.Item icon="eye">View</DropdownMenu.Item>
+              <DropdownMenu.Item icon="pencil">Edit</DropdownMenu.Item>
+              <DropdownMenu.Separator />
+              <DropdownMenu.Item variant="danger" icon="trash">Delete</DropdownMenu.Item>
+            </DropdownMenu.Content>
+          </DropdownMenu>
+        </Table.Cell>
+      </Table.Row>
+    {/each}
+  </Table.Body>
+</Table>`;
+
+  const fullExampleCode = `<script>
+  import { Table, Button, DropdownMenu, Badge } from '@dxd/kumo';
+<\/script>
+
+<Table layout="fixed">
   <colgroup>
     <col />
     <col />
@@ -159,17 +248,53 @@ function DataTable({ data, columns }) {
   </colgroup>
   <Table.Header>
     <Table.Row>
-      <Table.CheckHead checked={selectedIds.size === emailData.length}
-        indeterminate={selectedIds.size > 0 && selectedIds.size < emailData.length}
+      <Table.CheckHead checked={selectedIds.size === rows.length}
+        indeterminate={selectedIds.size > 0 && selectedIds.size < rows.length}
         onCheckedChange={toggleAll} />
-      ...
+      <Table.Head>Subject</Table.Head>
+      <Table.Head>From</Table.Head>
+      <Table.Head>Date</Table.Head>
+      <Table.Head></Table.Head>
     </Table.Row>
   </Table.Header>
   <Table.Body>
-    {#each emailData as row (row.id)}
+    {#each rows as row (row.id)}
       <Table.Row variant={selectedIds.has(row.id) ? 'selected' : 'default'}>
         <Table.CheckCell checked={selectedIds.has(row.id)} onCheckedChange={() => toggleRow(row.id)} />
-        ...
+        <Table.Cell>
+          <div class="flex items-center gap-2">
+            <span class="truncate">{row.subject}</span>
+            {#if row.tags}
+              <div class="ml-2 inline-flex gap-1">
+                {#each row.tags as tag (tag)}
+                  <Badge>{tag}</Badge>
+                {/each}
+              </div>
+            {/if}
+          </div>
+        </Table.Cell>
+        <Table.Cell class="truncate">{row.from}</Table.Cell>
+        <Table.Cell class="whitespace-nowrap">{row.date}</Table.Cell>
+        <Table.Cell sticky="right" class="text-right">
+          <DropdownMenu>
+            <DropdownMenu.Trigger>
+              {#snippet render(props)}
+                <Button {...props} variant="ghost" size="sm" shape="square" aria-label="More options">
+                  <!-- Phosphor DotsThree bold, inlined -->
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                    <path d="M144,128a16,16,0,1,1-16-16A16,16,0,0,1,144,128ZM60,112a16,16,0,1,0,16,16A16,16,0,0,0,60,112Zm136,0a16,16,0,1,0,16,16A16,16,0,0,0,196,112Z" />
+                  </svg>
+                </Button>
+              {/snippet}
+            </DropdownMenu.Trigger>
+            <DropdownMenu.Content>
+              <DropdownMenu.Item icon="eye">View</DropdownMenu.Item>
+              <DropdownMenu.Item icon="pencil">Edit</DropdownMenu.Item>
+              <DropdownMenu.Separator />
+              <DropdownMenu.Item variant="danger" icon="trash">Delete</DropdownMenu.Item>
+            </DropdownMenu.Content>
+          </DropdownMenu>
+        </Table.Cell>
       </Table.Row>
     {/each}
   </Table.Body>
@@ -200,6 +325,26 @@ function DataTable({ data, columns }) {
     }
   }
 </script>
+
+{#snippet actionMenu()}
+  <DropdownMenu>
+    <DropdownMenu.Trigger>
+      {#snippet render(props)}
+        <Button {...props} variant="ghost" size="sm" shape="square" aria-label="More options">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+            <path d="M144,128a16,16,0,1,1-16-16A16,16,0,0,1,144,128ZM60,112a16,16,0,1,0,16,16A16,16,0,0,0,60,112Zm136,0a16,16,0,1,0,16,16A16,16,0,0,0,196,112Z" />
+          </svg>
+        </Button>
+      {/snippet}
+    </DropdownMenu.Trigger>
+    <DropdownMenu.Content>
+      <DropdownMenu.Item icon="eye">View</DropdownMenu.Item>
+      <DropdownMenu.Item icon="pencil">Edit</DropdownMenu.Item>
+      <DropdownMenu.Separator />
+      <DropdownMenu.Item variant="danger" icon="trash">Delete</DropdownMenu.Item>
+    </DropdownMenu.Content>
+  </DropdownMenu>
+{/snippet}
 
 <h1>Table</h1>
 <p>A semantic HTML table with styled rows, cells, sticky columns, and row selection support.</p>
@@ -408,7 +553,7 @@ function DataTable({ data, columns }) {
                 —
               {/if}
             </Table.Cell>
-            <Table.Cell sticky="right" class="text-right">•••</Table.Cell>
+            <Table.Cell sticky="right" class="text-right">{@render actionMenu()}</Table.Cell>
           </Table.Row>
         {/each}
       </Table.Body>
@@ -449,7 +594,7 @@ function DataTable({ data, columns }) {
                 —
               {/if}
             </Table.Cell>
-            <Table.Cell sticky="right" class="text-right">•••</Table.Cell>
+            <Table.Cell sticky="right" class="text-right">{@render actionMenu()}</Table.Cell>
           </Table.Row>
         {/each}
       </Table.Body>
@@ -505,7 +650,7 @@ function DataTable({ data, columns }) {
             </Table.Cell>
             <Table.Cell class="truncate">{row.from}</Table.Cell>
             <Table.Cell class="whitespace-nowrap">{row.date}</Table.Cell>
-            <Table.Cell sticky="right" class="text-right">•••</Table.Cell>
+            <Table.Cell sticky="right" class="text-right">{@render actionMenu()}</Table.Cell>
           </Table.Row>
         {/each}
       </Table.Body>
