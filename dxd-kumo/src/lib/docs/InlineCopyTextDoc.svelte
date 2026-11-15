@@ -4,46 +4,58 @@
   import PropsTable from './PropsTable.svelte';
   import Snippet from './Snippet.svelte';
 
-  const introCode = `<InlineCopyText
-  labels={{ copyAction: "Copy database ID", copied: "Database ID copied" }}
+  const introCode = `<script>
+  import { InlineCopyText } from '@dxd/kumo';
+<\/script>
+
+<InlineCopyText
+  labels={{ copyAction: 'Copy database ID', copied: 'Database ID copied' }}
 >
   f86b3f10-32e9-4db7-ae95-84a1b2c3d4e5
 </InlineCopyText>`;
   const barrelCode = `import { InlineCopyText } from '@dxd/kumo';`;
   const granularCode = `import InlineCopyText from '@dxd/kumo/components/inline-copy-text';`;
-  const usageCode = `import { InlineCopyText } from "@dxd/kumo";
+  const usageCode = `<script>
+  import { InlineCopyText } from '@dxd/kumo';
+<\/script>
 
-export default function Example() {
-  return (
-    <InlineCopyText
-      labels={{ copyAction: "Copy database ID", copied: "Database ID copied" }}
-    >
-      f86b3f10-32e9-4db7-ae95-84a1b2c3d4e5
-    </InlineCopyText>
-  );
-}`;
-  const resourceRowCode = `<div className="group flex w-full max-w-xl items-center justify-between gap-4 rounded-lg bg-kumo-base px-4 py-3 ring ring-kumo-line">
-  <span className="min-w-0 truncate text-sm text-kumo-default">
+<InlineCopyText
+  labels={{ copyAction: 'Copy database ID', copied: 'Database ID copied' }}
+>
+  f86b3f10-32e9-4db7-ae95-84a1b2c3d4e5
+</InlineCopyText>`;
+
+  const resourceRowCode = `<script>
+  import { InlineCopyText } from '@dxd/kumo';
+<\/script>
+
+<div class="group flex w-full max-w-xl items-center justify-between gap-4 rounded-lg bg-kumo-base px-4 py-3 ring ring-kumo-line">
+  <span class="min-w-0 truncate text-sm text-kumo-default">
     Production database
   </span>
   <InlineCopyText
-    labels={{
-      copyAction: "Copy database ID",
-      copied: "Database ID copied",
-    }}
+    labels={{ copyAction: 'Copy database ID', copied: 'Database ID copied' }}
   >
     f86b3f10-32e9-4db7-ae95-84a1b2c3d4e5
   </InlineCopyText>
 </div>`;
-  const richContentCode = `<InlineCopyText
-  value="f86b3f10-32e9-4db7-ae95-84a1b2c3d4e5"
-  variant="body"
-  labels={{ copyAction: "Copy database ID", copied: "Database ID copied" }}
->
+
+  const richContentCode = `<script>
+  import { InlineCopyText } from '@dxd/kumo';
+<\/script>
+
+{#snippet richContent()}
   <span>
     Database ID: <strong>f86b3f10…</strong>
   </span>
-</InlineCopyText>`;
+{/snippet}
+
+<InlineCopyText
+  value="f86b3f10-32e9-4db7-ae95-84a1b2c3d4e5"
+  variant="body"
+  labels={{ copyAction: 'Copy database ID', copied: 'Database ID copied' }}
+  children={richContent}
+/>`;
 </script>
 
 {#snippet richContent()}
@@ -76,7 +88,7 @@ export default function Example() {
   <a href="#/components/clipboard-text" class="text-kumo-link hover:underline">ClipboardText</a>
   when the value should appear in a read-only, input-like field with an always-visible copy button.
 </p>
-<Snippet code={usageCode} lang="tsx" />
+<Snippet code={usageCode} lang="svelte" />
 
 <h2>Examples</h2>
 

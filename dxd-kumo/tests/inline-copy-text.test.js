@@ -186,4 +186,52 @@ describe('InlineCopyText', () => {
     expect(button.className).toContain('group/inline-copy');
     expect(button.dataset.kumoComponent).toBe('InlineCopyText');
   });
+
+  it('renders the CopySimple glyph while idle and the check glyph after copying', async () => {
+    render(InlineCopyText, { children: 'abc' });
+    const button = document.querySelector('button[data-kumo-component="InlineCopyText"]');
+
+    // Upstream uses CopySimpleIcon: a hollow outer square plus the small
+    // offset square, not the "copy" glyph with an inner document stroke.
+    const idlePath = button.querySelectorAll('svg path')[0].getAttribute('d');
+    expect(idlePath).toContain('M184,64H40a8');
+    expect(idlePath).toContain('M224,40V184');
+    expect(idlePath).not.toContain('H96a8');
+
+    await fireEvent.click(button);
+    await tick();
+    await Promise.resolve();
+
+    const copiedPath = button.querySelectorAll('svg path')[0].getAttribute('d');
+    expect(copiedPath).toContain('M229.66,77.66');
+  });
+
+  it('documents only Svelte examples with no React leftovers', async () => {
+    const { readFileSync } = await import('node:fs');
+    const doc = readFileSync('src/lib/docs/InlineCopyTextDoc.svelte', 'utf8');
+
+    expect(doc).not.toContain('export default function Example');
+    expect(doc).not.toMatch(/lang="tsx"/);
+    // `children={snippet}` is the documented Svelte prop form; React's version
+    // was a JSX child expression inside a class-string example.
+    expect(doc).not.toContain('return (');
+    expect(doc).not.toContain('import { InlineCopyText } from "@dxd/kumo"');
+    // const declarations above the </script> use React's attribute name; the
+    // live template must keep the documented `className` deviation.
+    const scriptBlock = doc.slice(0, doc.indexOf('</script>'));
+    expect(scriptBlock).not.toContain('className=');
+  });
+
+  it('every example constant is a self-contained Svelte snippet', async () => {
+    const { readFileSync } = await import('node:fs');
+    const doc = readFileSync('src/lib/docs/InlineCopyTextDoc.svelte', 'utf8');
+    const examples = [...doc.matchAll(/const (\w+Code) = `([\s\S]*?)`;/g)];
+
+    expect(examples.length).toBeGreaterThanOrEqual(5);
+    for (const [, name, code] of examples) {
+      if (name === 'barrelCode' || name === 'granularCode') continue;
+      expect(code, `${name} must import from @dxd/kumo`).toContain("from '@dxd/kumo'");
+      expect(code, `${name} must open a script block`).toContain('<script>');
+    }
+  });
 });

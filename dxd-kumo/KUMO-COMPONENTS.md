@@ -672,17 +672,15 @@ import InlineCopyText from '@dxd/kumo/components/inline-copy-text';
 ```
 
 ```svelte
-import { InlineCopyText } from "@dxd/kumo";
+<script>
+  import { InlineCopyText } from '@dxd/kumo';
+</script>
 
-export default function Example() {
-  return (
-    <InlineCopyText
-      labels={{ copyAction: "Copy database ID", copied: "Database ID copied" }}
-    >
-      f86b3f10-32e9-4db7-ae95-84a1b2c3d4e5
-    </InlineCopyText>
-  );
-}
+<InlineCopyText
+  labels={{ copyAction: 'Copy database ID', copied: 'Database ID copied' }}
+>
+  f86b3f10-32e9-4db7-ae95-84a1b2c3d4e5
+</InlineCopyText>
 ```
 
 **Props:** children: Snippet | string · value: string · variant: "body" | "secondary" | "success" | "error" | "mono" | "mono-secondary" = "mono-secondary" · size: "xs" | "sm" | "base" | "lg" · bold: boolean · truncate: boolean = true · as: string = "span" · onCopy: function · onClick: function · labels: { copyAction?: string, copied?: string } · class: string
