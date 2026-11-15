@@ -172,18 +172,37 @@
   // Attached via an action (rather than markup event attributes) so pan events
   // on this purely visual canvas container do not trigger svelte-check a11y
   // warnings; the listeners behave identically.
+  //
+  // Move/up listeners live on `window`, not on the wrapper: upstream's motion
+  // pan gesture keeps tracking the pointer outside the element (setPointerCapture
+  // semantics), so a drag that leaves the wrapper must keep panning. Listening
+  // on the wrapper alone also means `pointerleave` fires mid-drag and ends the
+  // pan prematurely — upstream has no such behaviour, so pointerleave is not
+  // wired at all. Window listeners are only installed while a pan is active.
   function panActions(node) {
-    node.addEventListener('pointerdown', handlePanStart);
-    node.addEventListener('pointermove', handlePanMove);
-    node.addEventListener('pointerup', handlePanEnd);
-    node.addEventListener('pointercancel', handlePanEnd);
-    node.addEventListener('pointerleave', handlePanEnd);
+    const onWindowMove = (e) => handlePanMove(e);
+    const onWindowEnd = () => stopPan();
+
+    const stopPan = () => {
+      window.removeEventListener('pointermove', onWindowMove);
+      window.removeEventListener('pointerup', onWindowEnd);
+      window.removeEventListener('pointercancel', onWindowEnd);
+      handlePanEnd();
+    };
+
+    const onPointerDown = (e) => {
+      if (isEventFromNode(e.target)) return;
+      handlePanStart(e);
+      if (!isPanning) return;
+      window.addEventListener('pointermove', onWindowMove);
+      window.addEventListener('pointerup', onWindowEnd);
+      window.addEventListener('pointercancel', onWindowEnd);
+    };
+
+    node.addEventListener('pointerdown', onPointerDown);
     return () => {
-      node.removeEventListener('pointerdown', handlePanStart);
-      node.removeEventListener('pointermove', handlePanMove);
-      node.removeEventListener('pointerup', handlePanEnd);
-      node.removeEventListener('pointercancel', handlePanEnd);
-      node.removeEventListener('pointerleave', handlePanEnd);
+      node.removeEventListener('pointerdown', onPointerDown);
+      stopPan();
     };
   }
 

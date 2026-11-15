@@ -2,7 +2,7 @@
 // The CDP browser-only tests live in `flow.browser.test.tsx` upstream and are
 // intentionally not ported here (they need a real browser + CDP; see the
 // upstream file for the pointer-drag / scroll-bar visual assertions).
-import { cleanup, render, screen } from '@testing-library/svelte';
+import { cleanup, fireEvent, render, screen } from '@testing-library/svelte';
 import { afterEach, describe, expect, it } from 'vitest';
 import { createRoundedPath } from '../src/lib/custom/flow-connectors.js';
 import { computeEdges } from '../src/lib/custom/flow-layout.js';
@@ -209,6 +209,71 @@ describe('Flow', () => {
       expect(getByText('Inner Branch B')).toBeTruthy();
       expect(getByText('After Inner Parallel')).toBeTruthy();
       expect(getByText('Final')).toBeTruthy();
+    });
+  });
+
+  describe('Pan gesture wiring', () => {
+    // Upstream drives panning with motion's `onPan*` gesture, which keeps
+    // tracking the pointer outside the element. The port uses pointer events,
+    // so move/up must be tracked on `window` while a pan is active: listening
+    // on the wrapper alone loses a drag that leaves the canvas, and a
+    // `pointerleave` listener ends the pan mid-drag (upstream has no such
+    // behaviour). jsdom cannot assert the translate transform (no layout), so
+    // these tests assert the observable pan contract: body cursor/user-select
+    // lock while panning, released on pointerup outside the wrapper.
+    const getWrapper = (container) => container.querySelector('.group.isolate.grow.overflow-hidden');
+
+    it('locks body cursor and user-select while panning', async () => {
+      const { container } = render(SequentialFixture);
+      await settle();
+      const wrapper = getWrapper(container);
+
+      await fireEvent.pointerDown(wrapper, { bubbles: true });
+      expect(document.body.style.cursor).toBe('grabbing');
+      expect(document.body.style.userSelect).toBe('none');
+
+      await fireEvent.pointerUp(window);
+      expect(document.body.style.cursor).toBe('');
+      expect(document.body.style.userSelect).toBe('');
+    });
+
+    it('keeps panning when the pointer leaves the wrapper mid-drag', async () => {
+      const { container } = render(SequentialFixture);
+      await settle();
+      const wrapper = getWrapper(container);
+
+      await fireEvent.pointerDown(wrapper, { bubbles: true });
+      await fireEvent.pointerLeave(wrapper);
+      // A pointerleave must not end the pan; only pointerup/cancel does.
+      expect(document.body.style.cursor).toBe('grabbing');
+
+      await fireEvent.pointerUp(window);
+      expect(document.body.style.cursor).toBe('');
+    });
+
+    it('ends the pan on pointerup dispatched outside the wrapper', async () => {
+      const { container } = render(SequentialFixture);
+      await settle();
+      const wrapper = getWrapper(container);
+
+      await fireEvent.pointerDown(wrapper, { bubbles: true });
+      expect(document.body.style.cursor).toBe('grabbing');
+
+      // window-level listener must catch a release anywhere on the page
+      await fireEvent.pointerUp(document.body);
+      expect(document.body.style.cursor).toBe('');
+      expect(document.body.style.userSelect).toBe('');
+    });
+
+    it('ignores pan starts on node content', async () => {
+      const { container, getByText } = render(SequentialFixture);
+      await settle();
+      const node = getByText('Step 1');
+
+      await fireEvent.pointerDown(node, { bubbles: true });
+      expect(document.body.style.cursor).toBe('');
+
+      await fireEvent.pointerUp(window);
     });
   });
 
