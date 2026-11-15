@@ -43,8 +43,6 @@
     CanvasRenderer,
   ]);
 
-  const barrelCode = `import { TimeseriesChart } from '@dxd/kumo';`;
-  const granularCode = `import TimeseriesChart from '@dxd/kumo/components/timeseries-chart';`;
 
   const basicCode = `<TimeseriesChart
   echarts={echarts}
@@ -661,11 +659,5 @@
   />
 </ComponentExample>
 
-<h2>Installation</h2>
-<h3>Barrel</h3>
-<Snippet code={barrelCode} lang="js" />
-<h3>Granular</h3>
-<Snippet code={granularCode} lang="js" />
-
-<h2>Props</h2>
+<h2>API Reference</h2>
 <PropsTable component="TimeseriesChart" />

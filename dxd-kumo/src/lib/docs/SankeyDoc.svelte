@@ -22,7 +22,7 @@
   const installCode = `npm install echarts`;
 
   const barrelCode = `import { SankeyChart } from '@dxd/kumo';`;
-  const granularCode = `import SankeyChart from '@dxd/kumo/components/chart';`;
+  const granularCode = `import { SankeyChart } from '@dxd/kumo/components/chart';`;
 
   const usageCode = `import { SankeyChart, ChartPalette } from '@dxd/kumo';
 import * as echarts from 'echarts/core';

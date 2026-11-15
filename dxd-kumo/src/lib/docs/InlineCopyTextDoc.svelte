@@ -14,7 +14,7 @@
   f86b3f10-32e9-4db7-ae95-84a1b2c3d4e5
 </InlineCopyText>`;
   const barrelCode = `import { InlineCopyText } from '@dxd/kumo';`;
-  const granularCode = `import InlineCopyText from '@dxd/kumo/components/inline-copy-text';`;
+  const granularCode = `import { InlineCopyText } from '@dxd/kumo/components/inline-copy-text';`;
   const usageCode = `<script>
   import { InlineCopyText } from '@dxd/kumo';
 <\/script>

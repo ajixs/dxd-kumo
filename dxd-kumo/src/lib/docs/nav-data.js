@@ -61,13 +61,16 @@ export const NAV_COMPONENTS = [
   'field'
 ].map((slug) => ({ slug, label: labelOf(slug) }));
 
+// Mirrors upstream SidebarNav.tsx `chartItems`: exact labels and order.
+// The index entry keeps its bare slug; the rest get the `charts/` prefix.
 export const NAV_CHARTS = [
-  'timeseries',
-  'custom',
-  'maps',
-  'sankey',
-  'colors'
-].map((slug) => ({ slug: 'charts/' + slug, label: labelOf(slug) }));
+  { slug: 'charts', label: 'Charts' },
+  { slug: 'charts/colors', label: 'Colors' },
+  { slug: 'charts/timeseries', label: 'Timeseries' },
+  { slug: 'charts/maps', label: 'Maps' },
+  { slug: 'charts/sankey', label: 'Sankey' },
+  { slug: 'charts/custom', label: 'Custom Chart' },
+];
 
 export const NAV_BLOCKS = [
   'page-header',
@@ -124,6 +127,7 @@ export const AVAILABLE_SLUGS = [
   'inline-copy-text',
   'table',
   'flow',
+  'charts',
   'charts/timeseries',
   'charts/custom',
   'charts/maps',

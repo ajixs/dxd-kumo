@@ -40,6 +40,21 @@
   ];
 
   // ── Code samples (shown next to each demo) ──────────────────────
+  const heroCode = `<PageHeader
+  className="w-full"
+  breadcrumbs={heroBreadcrumbs}
+  tabs={[
+    { label: "Overview", value: "overview" },
+    { label: "Metrics", value: "metrics" },
+    { label: "Deployments", value: "deployments" },
+    { label: "Bindings", value: "bindings" },
+  ]}
+  defaultTab="overview"
+  onValueChange={(value) => {
+    console.log(value);
+  }}
+/>`;
+
   const usageCode = `<PageHeader
   breadcrumbs={breadcrumbs}
   tabs={[
@@ -208,10 +223,7 @@
 <h1>Page Header</h1>
 <p>A composite component that combines breadcrumbs and tabs for page navigation.</p>
 
-<h2>Examples</h2>
-
-<h3>Hero</h3>
-<ComponentExample preview={false}>
+<ComponentExample preview={false} code={heroCode}>
   <div class="w-full">
     <PageHeader
       className="w-full"

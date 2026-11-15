@@ -37,7 +37,7 @@
   contents={emptyContents}
 />`;
   const barrelCode = `import { Empty } from '@dxd/kumo';`;
-  const granularCode = `import Empty from '@dxd/kumo/components/empty';`;
+  const granularCode = `import { Empty } from '@dxd/kumo/components/empty';`;
   const usageCode = `<script>
   import { Empty, Icon } from '@dxd/kumo';
 <\/script>

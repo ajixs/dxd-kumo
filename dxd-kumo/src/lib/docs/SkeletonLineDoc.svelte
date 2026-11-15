@@ -53,9 +53,6 @@
 <h3>Barrel</h3>
 <Snippet code={barrelCode} lang="js" />
 
-<h3>Granular</h3>
-<Snippet code={`import { SkeletonLine } from '@dxd/kumo/components/skeleton-line';`} lang="js" />
-
 <h2>Custom Widths</h2>
 <p>Control the randomized width range for more natural-looking skeletons.</p>
 <ComponentExample code={widthCode} controlled>

@@ -5,7 +5,6 @@
   // Mirrors the two upstream demos: a basic pie chart and an HTML tooltip using
   // `dangerousHtmlFormatter`.
   import EChart from '../custom/EChart.svelte';
-  import ChartLegend from '../custom/ChartLegend.svelte';
   import ComponentExample from './ComponentExample.svelte';
   import PropsTable from './PropsTable.svelte';
   import Snippet from './Snippet.svelte';
@@ -75,12 +74,6 @@
     ],
   };
 
-  const legendItems = [
-    { name: 'Requests', color: '#4290F0', value: '1,234', unit: 'req/s' },
-    { name: 'Storage', color: '#FC574A', value: '56', unit: 'GB' },
-    { name: 'Warnings', color: '#F8A054', value: '128' },
-  ];
-
   const introCode = `<Chart
   echarts={echarts}
   options={{
@@ -108,14 +101,12 @@ echarts.use([PieChart, GridComponent, TooltipComponent, LegendComponent, CanvasR
   }}
   height={400}
 />`;
-  const legendLargeCode = `<ChartLegend variant="large" name="Requests" color="#4290F0" value="1,234" unit="req/s" />`;
-  const legendSmallCode = `<ChartLegend variant="small" name="Requests" color="#4290F0" value="1,234" />`;
-  const legendLoadingCode = `<ChartLegend variant="large" loading />`;
 </script>
 
 <h1>Custom Chart</h1>
 <p>A base wrapper around Apache ECharts with full control over the option object. Use this component when you need a chart type not covered by a higher-level Kumo chart.</p>
 
+<h2>Custom Chart</h2>
 <ComponentExample code={introCode}>
   <EChart {echarts} options={pieChartOption} height={400} />
 </ComponentExample>
@@ -132,41 +123,6 @@ echarts.use([PieChart, GridComponent, TooltipComponent, LegendComponent, CanvasR
 </p>
 <ComponentExample code={tooltipCode}>
   <EChart {echarts} options={customTooltipOption} height={400} />
-</ComponentExample>
-
-<h2>ChartLegend</h2>
-<p>
-  <code>variant="large"</code> renders a stacked layout with a colored dot,
-  series name, and large value. <code>variant="small"</code> renders a compact
-  inline row. Both support a <code>loading</code> state that renders skeleton
-  placeholders, and an <code>inactive</code> state that fades the item to 50%
-  opacity.
-</p>
-
-<h3>Large item</h3>
-<ComponentExample code={legendLargeCode}>
-  <div class="flex flex-wrap gap-4 divide-x divide-kumo-hairline">
-    {#each legendItems as item (item.name)}
-      <ChartLegend variant="large" name={item.name} color={item.color} value={item.value} unit={item.unit} />
-    {/each}
-  </div>
-</ComponentExample>
-
-<h3>Small item</h3>
-<ComponentExample code={legendSmallCode}>
-  <div class="flex flex-wrap gap-4">
-    {#each legendItems as item (item.name)}
-      <ChartLegend variant="small" name={item.name} color={item.color} value={item.value} unit={item.unit} />
-    {/each}
-  </div>
-</ComponentExample>
-
-<h3>Loading state</h3>
-<ComponentExample code={legendLoadingCode}>
-  <div class="flex flex-wrap gap-4 divide-x divide-kumo-hairline">
-    <ChartLegend variant="large" loading />
-    <ChartLegend variant="small" loading />
-  </div>
 </ComponentExample>
 
 <PropsTable component="Chart" />

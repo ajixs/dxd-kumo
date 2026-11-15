@@ -126,13 +126,13 @@ import { DeleteResource } from "./components/kumo/delete-resource/delete-resourc
   your project so you have full control over the code.
 </p>
 
-<h3>1. Initialize Kumo config (first time only)</h3>
+<p><strong>1. Initialize Kumo config (first time only)</strong></p>
 <Snippet code={installInitCode} lang="bash" />
 
-<h3>2. Install the block</h3>
+<p><strong>2. Install the block</strong></p>
 <Snippet code={installAddCode} lang="bash" />
 
-<h3>3. Import from your local path</h3>
+<p><strong>3. Import from your local path</strong></p>
 <Snippet code={granularCode} lang="js" />
 
 <p class="text-kumo-subtle">

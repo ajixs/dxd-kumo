@@ -29,7 +29,6 @@ describe('Timeseries docs page', () => {
       'Legend Highlight',
       'Legend Click',
       'Loading State',
-      'Installation',
     ]) {
       expect(screen.getByRole('heading', { name: heading })).toBeInTheDocument();
     }

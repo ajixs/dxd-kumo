@@ -67,11 +67,12 @@ Internal conventions: see `AGENTS.md`.
 | [Toolbar](#toolbar) | 0 | Component | Compose explicit toolbar controls into one clean grouped card. |
 | [Tooltip](#tooltip) | 1 | Component | Accessible popup that shows additional information on hover/focus. |
 | [Field](#field) | 0 | Component | Form field wrapper with label, description, and error display around any control. |
+| [Charts](#charts) | 0 | Chart | Low-level wrapper around Apache ECharts. Manages the chart instance lifecycle (init, op... |
+| [Colors](#colors) | 0 | Chart |  |
 | [Timeseries](#timeseries) | 1 | Chart |  |
-| [Custom](#custom) | 0 | Chart |  |
 | [Maps](#maps) | 0 | Chart |  |
 | [Sankey](#sankey) | 1 | Chart |  |
-| [Colors](#colors) | 0 | Chart |  |
+| [Custom](#custom) | 0 | Chart |  |
 | [PageHeader](#pageheader) | 0 | Block | A composite block that combines breadcrumbs and optional tabs for page navigation. |
 | [ResourceList](#resourcelist) | 0 | Block | A layout component for resource list pages. Page-level layouts provide consistent struc... |
 | [DeleteResource](#deleteresource) | 0 | Block | A confirmation dialog for safely deleting resources, requiring users to type the resour... |
@@ -1467,6 +1468,28 @@ import Field from '@dxd/kumo/components/field';
 
 ---
 
+## Charts
+
+Low-level wrapper around Apache ECharts. Manages the chart instance lifecycle (init, option updates, event binding, resize observation, disposal) while the consumer supplies the echarts module and full option object.
+
+```js
+import { Charts } from '@dxd/kumo';
+import Charts from '@dxd/kumo/components/charts';
+```
+
+**Props:** echarts: typeof echarts · options: KumoChartOption · optionUpdateBehavior: SetOptionOpts = { notMerge: false, lazyUpdate: true } · className: string · isDarkMode: boolean = false · height: number = 350 · aspectRatio: number | string · onEvents: Partial<ChartEvents>
+
+---
+
+## Colors
+
+```js
+import { Colors } from '@dxd/kumo';
+import Colors from '@dxd/kumo/components/colors';
+```
+
+---
+
 ## Timeseries
 
 ```js
@@ -1482,15 +1505,6 @@ import Timeseries from '@dxd/kumo/components/timeseries';
   - echarts: typeof echarts · type: "line" | "bar" = "line" · data: TimeseriesData[] · markers: TimeseriesMarker[] · thresholds: TimeseriesThreshold[] · xAxisName: string · xAxisTickCount: number · xAxisHideLabelOverlap: boolean = true · xAxisTickFormat: function · yAxisTickFormat: function · yAxisTickLabelFormat: function · yAxisName: string · yAxisTickCount: number · yAxisMinInterval: number · tooltipValueFormat: function · tooltipTimestampFormat: function · tooltipFooter: string · tooltipMode: "all" | "single" = "all" · tooltipMaxItems: number = 10 · tooltipBoundary: "clipping-ancestors" | Element | Element[] = "clipping-ancestors" · tooltipFollowCursor: "both" | "x" = "both" · incomplete: { before?: number, after?: number } · enableLegendSelection: boolean = false · height: number = 350 · onTimeRangeChange: function · isDarkMode: boolean · gradient: boolean · loading: boolean · ariaDescription: string · optionUpdateBehavior: SetOptionOpts
 
 </details>
-
----
-
-## Custom
-
-```js
-import { Custom } from '@dxd/kumo';
-import Custom from '@dxd/kumo/components/custom';
-```
 
 ---
 
@@ -1546,11 +1560,11 @@ const links = [
 
 ---
 
-## Colors
+## Custom
 
 ```js
-import { Colors } from '@dxd/kumo';
-import Colors from '@dxd/kumo/components/colors';
+import { Custom } from '@dxd/kumo';
+import Custom from '@dxd/kumo/components/custom';
 ```
 
 ---
@@ -1665,8 +1679,6 @@ chart internals. Import from the barrel with the exact name below.
   - color: "color" | "black" | "white" = "color" · href: string = "https://www.cloudflare.com" · class: string = ''
 - **`Surface`** — Surface container. Deprecated — use LayerCard instead. Compatibility wrapper that keeps the Surface API.
   - color: "primary" | "secondary" = "primary" · render: Snippet · children: Snippet · class: string = ''
-- **`Chart`** — Low-level wrapper around Apache ECharts. Manages the chart instance lifecycle (init, option updates, event binding, resize observation, disposal) while the consumer supplies the echarts module and full option object.
-  - echarts: typeof echarts · options: KumoChartOption · optionUpdateBehavior: SetOptionOpts = { notMerge: false, lazyUpdate: true } · className: string · isDarkMode: boolean = false · height: number = 350 · aspectRatio: number | string · onEvents: Partial<ChartEvents>
 - **`ChartLegend`** — Pre-built legend item for use alongside a chart. Large variant is a stacked layout with a large value; small variant is a compact inline row.
   - variant: "small" | "large" = "small" · name: string · color: string · value: string · unit: string · inactive: boolean = false · loading: boolean = false · onPointerEnter: function · onPointerLeave: function · onClick: function · className: string
 - **`BubbleMap`** — Geographic bubble map. Bubbles are positioned by longitude/latitude over a GeoJSON land base and scaled between minRadius and maxRadius by value.
