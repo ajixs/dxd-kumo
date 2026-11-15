@@ -58,6 +58,41 @@
   // Anchored toast state (tooltip mode only).
   let toastVisible = $state(false);
   let toastBump = $state(0);
+  let copyButtonElement;
+
+  // The toast lives in <body> (the field clips its own overflow), so it must be
+  // positioned against the copy button from the document, not from the field.
+  function positionToast(node) {
+    document.body.appendChild(node);
+    const update = () => {
+      if (!copyButtonElement) return;
+      const anchor = copyButtonElement.getBoundingClientRect();
+      const rect = node.getBoundingClientRect();
+      const side = tooltipSide;
+      let left = anchor.left + (anchor.width - rect.width) / 2;
+      let top = anchor.top - rect.height - 8;
+      if (side === 'bottom') top = anchor.bottom + 8;
+      if (side === 'left' || side === 'right') {
+        left = side === 'left' ? anchor.left - rect.width - 8 : anchor.right + 8;
+        top = anchor.top + (anchor.height - rect.height) / 2;
+      }
+      node.style.left = `${Math.max(4, Math.min(left, window.innerWidth - rect.width - 4))}px`;
+      node.style.top = `${Math.max(4, Math.min(top, window.innerHeight - rect.height - 4))}px`;
+      node.dataset.side = side;
+    };
+    const observer = new ResizeObserver(update);
+    observer.observe(node);
+    if (copyButtonElement) observer.observe(copyButtonElement);
+    window.addEventListener('scroll', update, true);
+    window.addEventListener('resize', update);
+    update();
+    return { update, destroy() {
+      observer.disconnect();
+      window.removeEventListener('scroll', update, true);
+      window.removeEventListener('resize', update);
+      node.remove();
+    } };
+  }
 
   let resetTimeout = null;
   let toastTimeout = null;
@@ -178,6 +213,7 @@
 {#snippet copyButton(triggerProps = {})}
   <button
     type="button"
+    bind:this={copyButtonElement}
     {...triggerProps.props ?? {}}
     class={copyButtonClass}
     aria-label={labelCopy}
@@ -190,7 +226,7 @@
       )}
     >
       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" class="size-4">
-        <path d="M224 64H88a48.05 48.05 0 0 0-48 48v48a48.05 48.05 0 0 0 48 48h136a16 16 0 0 0 16-16V80a16 16 0 0 0-16-16ZM88 152a16 16 0 0 1 0-32h96a16 16 0 0 1 0 32Z" />
+        <path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/>
       </svg>
     </span>
     <span
@@ -200,7 +236,7 @@
       )}
     >
       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" class="size-4">
-        <path d="M216 64a8 8 0 0 1-8 8H152v112a8 8 0 0 1-8 8H64a8 8 0 0 1-8-8V72a8 8 0 0 1 8-8h112a8 8 0 0 1 8 8Zm-56-8H64a24 24 0 0 0-24 24v112a24 24 0 0 0 24 24h80a24 24 0 0 0 24-24V64Zm88 28a24 24 0 0 0-24-24h-40a8 8 0 0 0 0 16h40a8 8 0 0 1 8 8v112a8 8 0 0 1-8 8H128a8 8 0 0 0 0 16h80a24 24 0 0 0 24-24Z" />
+        <path d="M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z"/>
       </svg>
     </span>
   </button>
@@ -216,9 +252,9 @@
   >
     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" class="size-4">
       {#if revealed}
-        <path d="M222.63,104.05a8.2,8.2,0,0,0-.76-2.05C209.74,80.89,181.73,64,151.29,64c-13.52,0-26.53,3.86-38.37,10.4a103.29,103.29,0,0,0-30.24,25.75,116.09,116.09,0,0,0-6.76,9.24L23.57,86.42a8.42,8.42,0,0,0-7.57,1.53,8.28,8.28,0,0,0-1.57,7.57l120.66,120.51a8.42,8.42,0,0,0,2.05.76A8.24,8.24,0,0,0,140,216a8.23,8.23,0,0,0,7.5-4.86l15.29-33.29a116,116,0,0,0,6.76-9.24c10.29-14.25,38.3-31.11,68.75-31.11a8.24,8.24,0,0,0,4.42-1.29,8.29,8.29,0,0,0,1.57-7.57ZM157.5,152.48A87.71,87.71,0,0,1,148.41,164a75.24,75.24,0,0,1-4.43,5.65L84.67,109.46a75.24,75.24,0,0,1,4.43-5.65A87.72,87.72,0,0,1,104.57,90.23c9.64-5.92,20-9.23,30.88-9.23,21.16,0,40.9,10.28,52.56,19.89A87.74,87.74,0,0,1,157.5,152.48Zm16.82-48.64c-11.23-8.84-28.41-17.29-48.49-17.29-12.13,0-24.71,3.91-36.49,11.28A103.11,103.11,0,0,0,58.84,120.17,115.93,115.93,0,0,0,52,130.37L40.11,117.74l29.43-29.43L161,179.29l-13.31,29.15L222,107.59l-12.33,12.15A104,104,0,0,0,174.32,103.84Z" />
+        <path d="M53.92,34.62A8,8,0,1,0,42.08,45.38L61.32,66.55C25,88.84,9.38,123.2,8.69,124.76a8,8,0,0,0,0,6.5c.35.79,8.82,19.57,27.65,38.4C61.43,194.74,93.12,208,128,208a127.11,127.11,0,0,0,52.07-10.83l22,24.21a8,8,0,1,0,11.84-10.76Zm47.33,75.84,41.67,45.85a32,32,0,0,1-41.67-45.85ZM128,192c-30.78,0-57.67-11.19-79.93-33.25A133.16,133.16,0,0,1,25,128c4.69-8.79,19.66-33.39,47.35-49.38l18,19.75a48,48,0,0,0,63.66,70l14.73,16.2A112,112,0,0,1,128,192Zm6-95.43a8,8,0,0,1,3-15.72,48.16,48.16,0,0,1,38.77,42.64,8,8,0,0,1-7.22,8.71,6.39,6.39,0,0,1-.75,0,8,8,0,0,1-8-7.26A32.09,32.09,0,0,0,134,96.57Zm113.28,34.69c-.42.94-10.55,23.37-33.36,43.8a8,8,0,1,1-10.67-11.92A132.77,132.77,0,0,0,231.05,128a133.15,133.15,0,0,0-23.12-30.77C185.67,75.19,158.78,64,128,64a118.37,118.37,0,0,0-19.36,1.57A8,8,0,1,1,106,49.79,134,134,0,0,1,128,48c34.88,0,66.57,13.26,91.66,38.35,18.83,18.83,27.3,37.62,27.65,38.41A8,8,0,0,1,247.31,131.26Z"/>
       {:else}
-        <path d="M128,64C61,64,17.13,126.4,16,128.23a8,8,0,0,0,0,5.54C17.13,135.6,61,192,128,192s110.87-56.4,112-58.23a8,8,0,0,0,0-5.54C238.87,126.4,195,64,128,64Zm0,112a71.82,71.82,0,0,1-40-12C59.54,151.4,40,128,40,128S59.54,104.6,88,92a71.82,71.82,0,0,1,40-12c29.41,0,56.72,14.79,72.7,38.32C183.48,144.31,157.91,176,128,176Zm0-88a40,40,0,1,0,40,40A40,40,0,0,0,128,88Zm0,64a24,24,0,1,1,24-24A24,24,0,0,1,128,152Z" />
+        <path d="M247.31,124.76c-.35-.79-8.82-19.58-27.65-38.41C194.57,61.26,162.88,48,128,48S61.43,61.26,36.34,86.35C17.51,105.18,9,124,8.69,124.76a8,8,0,0,0,0,6.5c.35.79,8.82,19.57,27.65,38.4C61.43,194.74,93.12,208,128,208s66.57-13.26,91.66-38.34c18.83-18.83,27.3-37.61,27.65-38.4A8,8,0,0,0,247.31,124.76ZM128,192c-30.78,0-57.67-11.19-79.93-33.25A133.47,133.47,0,0,1,25,128,133.33,133.33,0,0,1,48.07,97.25C70.33,75.19,97.22,64,128,64s57.67,11.19,79.93,33.25A133.46,133.46,0,0,1,231.05,128C223.84,141.46,192.43,192,128,192Zm0-112a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Z"/>
       {/if}
     </svg>
   </button>
@@ -257,10 +293,13 @@
   {/if}
 
   {#if tooltip && toastVisible}
+    {#key toastBump}
     <span
+      use:positionToast={tooltipSide}
+      data-kumo-part="clipboard-toast"
       class={cn(
-        // Anchored to the field's top-right, just above the trailing copy button.
-        'pointer-events-none absolute -top-2 right-3 translate-x-1/2 translate-y-[-100%] origin-center whitespace-nowrap',
+        // Rendered into <body> by positionToast; anchored to the copy button.
+        'pointer-events-none fixed z-50 origin-center whitespace-nowrap',
         'flex origin-[var(--transform-origin)] flex-col rounded-md bg-kumo-base px-3 py-1.5 font-sans text-xs text-kumo-default',
         'shadow-lg outline outline-kumo-line',
         toastBump > 0 && 'animate-clipboard-toast-bump',
@@ -268,6 +307,7 @@
     >
       {copiedText}
     </span>
+    {/key}
   {/if}
 
   <span class="sr-only" aria-live="polite">

@@ -252,7 +252,9 @@ import ClipboardText from '@dxd/kumo/components/clipboard-text';
 ```
 
 ```svelte
-import { ClipboardText } from '@dxd/kumo';
+<script>
+  import { ClipboardText } from '@dxd/kumo';
+</script>
 
 <ClipboardText text="Copy this text" />
 ```

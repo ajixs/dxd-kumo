@@ -1391,7 +1391,7 @@ export const COMPONENT_REGISTRY = {
       { name: 'size', type: '"sm" | "base" | "lg"', default: '"lg"', description: 'Size of the clipboard text field.' },
       { name: 'className', type: 'string', default: '', description: 'Additional CSS classes merged via cn().' },
       { name: 'onCopy', type: 'function', default: '—', description: 'Callback fired after text is copied to clipboard.' },
-      { name: 'tooltip', type: '{ text, copiedText, side }', default: '—', description: 'Tooltip config. Shows tooltip on hover, anchored toast on click.' },
+      { name: 'tooltip', type: '{ text, copiedText, side }', default: '—', description: 'Tooltip config. Shows tooltip on hover and a portalled copied toast on click; side positions both relative to the copy button.' },
       { name: 'labels', type: '{ copyAction, revealAction, hideAction }', default: '—', description: 'Accessible labels for i18n.' },
     ],
   },

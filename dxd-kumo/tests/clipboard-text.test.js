@@ -136,29 +136,32 @@ describe('ClipboardText', () => {
     expect(
       document.querySelectorAll('[aria-live="polite"]').length,
     ).toBeGreaterThanOrEqual(1);
-    expect(container.querySelector('.animate-clipboard-toast-bump')).toBeNull();
+    expect(document.querySelector('.animate-clipboard-toast-bump')).toBeNull();
 
     vi.advanceTimersByTime(1000);
     await tick();
 
     await clickCopyButton(button, container);
 
-    const secondToast = container.querySelector('.animate-clipboard-toast-bump');
+    const secondToast = document.querySelector('.animate-clipboard-toast-bump');
     expect(secondToast).toBeTruthy();
     expect(
-      container.querySelectorAll('.animate-clipboard-toast-bump'),
+      document.querySelectorAll('.animate-clipboard-toast-bump'),
     ).toHaveLength(1);
     expect(liveRegion?.textContent).toBe('Copied!');
 
     await clickCopyButton(button, container);
 
-    const thirdToast = container.querySelector('.animate-clipboard-toast-bump');
+    const thirdToast = document.querySelector('.animate-clipboard-toast-bump');
     expect(thirdToast).toBeTruthy();
+    expect(thirdToast).not.toBe(secondToast);
+    expect(thirdToast.parentElement).toBe(document.body);
+    expect(thirdToast.dataset.side).toBe('top');
     // Re-click keeps exactly one anchored toast and re-applies the bump
     // animation to it (Base UI re-keys a fresh node per bump; the port reuses
     // the single node and replays the animation — same visible behaviour).
     expect(
-      container.querySelectorAll('.animate-clipboard-toast-bump'),
+      document.querySelectorAll('.animate-clipboard-toast-bump'),
     ).toHaveLength(1);
 
     vi.advanceTimersByTime(1499);
@@ -168,6 +171,17 @@ describe('ClipboardText', () => {
     vi.advanceTimersByTime(1);
     await tick();
     expect(liveRegion?.textContent).toBe('');
+  });
+
+  it.each(['top', 'bottom', 'left', 'right'])('positions the copied toast on %s outside the clipping container', async (side) => {
+    const { container } = render(ClipboardText, { text: 'value', tooltip: { side } });
+    await clickCopyButton(null, container);
+    const toast = document.querySelector('[data-kumo-part="clipboard-toast"]');
+    expect(toast.parentElement).toBe(document.body);
+    expect(toast.dataset.side).toBe(side);
+    expect(toast.style.left).not.toBe('');
+    expect(toast.style.top).not.toBe('');
+    expect(container.contains(toast)).toBe(false);
   });
 
   it('calls onCopy after a successful copy', async () => {

@@ -6,36 +6,77 @@
 
   const barrelCode = `import { ClipboardText } from '@dxd/kumo';`;
   const granularCode = `import { ClipboardText } from '@dxd/kumo/components/clipboard-text';`;
-  const usageCode = `import { ClipboardText } from '@dxd/kumo';
+  const basicCode = `<script>
+  import { ClipboardText } from '@dxd/kumo';
+<\/script>
+
+<ClipboardText text="0c239dd2" />`;
+
+  const usageCode = `<script>
+  import { ClipboardText } from '@dxd/kumo';
+<\/script>
 
 <ClipboardText text="Copy this text" />`;
 
-  const maskCode = `<ClipboardText
-  text="sk_live_51H8_abc123"
-  className="w-full"
-  masked
-/>`;
+  const maskCode = `<script>
+  import { ClipboardText } from '@dxd/kumo';
+<\/script>
 
-  const alternateCode = `<ClipboardText
-  text="sk_live_***********"
-  textToCopy="sk_live_51H8_abc123"
-/>`;
+<div class="w-full max-w-xs">
+  <ClipboardText className="w-full" text="sk_live_51H8_abc123" masked />
+</div>`;
 
-  const longCode = `<ClipboardText text="https://example.com/very/long/url/path" />`;
+  const alternateCode = `<script>
+  import { ClipboardText } from '@dxd/kumo';
+<\/script>
 
-  const tooltipCode = `<ClipboardText
-  text="npx kumo add button"
-  tooltip={{ text: 'Copy', copiedText: 'Copied!', side: 'top' }}
-/>`;
+<div class="w-80">
+  <ClipboardText
+    text="sk_live_***********"
+    textToCopy="sk_live_51H8_abc123"
+  />
+</div>`;
 
-  const shortCode = `<ClipboardText text="abc123" />`;
-  const apiKeyCode = `<ClipboardText text="sk_live_51H8..." />`;
+  const longCode = `<script>
+  import { ClipboardText } from '@dxd/kumo';
+<\/script>
+
+<div class="w-full max-w-md">
+  <ClipboardText text="https://example.com/very/long/url/path" />
+</div>`;
+
+  const tooltipCode = `<script>
+  import { ClipboardText } from '@dxd/kumo';
+<\/script>
+
+<div class="w-80">
+  <ClipboardText
+    text="npx kumo add button"
+    tooltip={{ text: 'Copy', copiedText: 'Copied!', side: 'top' }}
+  />
+</div>`;
+
+  const shortCode = `<script>
+  import { ClipboardText } from '@dxd/kumo';
+<\/script>
+
+<div class="w-80">
+  <ClipboardText text="abc123" />
+</div>`;
+
+  const apiKeyCode = `<script>
+  import { ClipboardText } from '@dxd/kumo';
+<\/script>
+
+<div class="w-80">
+  <ClipboardText text="sk_live_51H8..." />
+</div>`;
 </script>
 
 <h1>Clipboard Text</h1>
 <p>A text component with a copy-to-clipboard button.</p>
 
-<ComponentExample>
+<ComponentExample code={basicCode}>
   <ClipboardText text="0c239dd2" />
 </ComponentExample>
 
