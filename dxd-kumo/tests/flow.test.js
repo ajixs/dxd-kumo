@@ -111,6 +111,31 @@ describe('Flow', () => {
       expect(connector).toBeTruthy();
       expect(connector.getAttribute('d')).not.toContain('Q');
     });
+
+    it('renders hyphenated SVG attributes and a resolvable arrowhead marker', async () => {
+      // Svelte does not lowercase camelCase names on SVG elements: writing
+      // `strokeWidth`/`markerEnd` produced unknown attributes the browser
+      // ignores — 1px lines and no arrowheads, unlike upstream.
+      const { container } = render(SequentialFixture);
+      await settle();
+
+      const svg = container.querySelector('svg.overflow-visible');
+      const path = svg.querySelector('path[data-testid]');
+      expect(path.getAttribute('stroke-width')).toBe('2');
+      expect(path.getAttribute('stroke')).toBe('currentColor');
+      expect(path.getAttribute('fill')).toBe('none');
+
+      const markerEnd = path.getAttribute('marker-end');
+      expect(markerEnd).toMatch(/^url\(#.+\)$/);
+      // The referenced marker must exist inside the same svg (upstream renders
+      // it in <defs> with a per-instance id).
+      const markerId = markerEnd.replace(/url\(#|\)/g, '');
+      const marker = svg.querySelector(`marker[id="${markerId}"]`);
+      expect(marker).toBeTruthy();
+      expect(marker.getAttribute('refX')).toBe('0');
+      expect(marker.getAttribute('refY')).toBe('4');
+      expect(marker.getAttribute('markerUnits')).toBe('userSpaceOnUse');
+    });
   });
 
   describe('Vertical orientation', () => {

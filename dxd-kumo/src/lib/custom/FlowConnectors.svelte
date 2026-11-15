@@ -92,12 +92,17 @@
     })}
     {@const pathId = connector.fromId && connector.toId ? `${connector.fromId}-${connector.toId}` : `path-${index}`}
     <g class={connector.disabled ? 'opacity-40' : undefined}>
+      <!-- SVG attribute names are case-sensitive: `stroke-width` and
+           `marker-end` must be written as hyphenated literals. Svelte does not
+           lowercase camelCase names on SVG elements, so `strokeWidth` /
+           `markerEnd` land in the DOM as unknown attributes and the browser
+           ignores them (1px lines, no arrowheads). -->
       <path
         d={path}
         fill="none"
         stroke="currentColor"
-        strokeWidth="2"
-        markerEnd={`url(#${markerId})`}
+        stroke-width="2"
+        marker-end={`url(#${markerId})`}
         data-index={index}
         data-testid={pathId}
       />
