@@ -175,7 +175,7 @@
 <h1>Flow</h1>
 <p>A diagram builder for rendering directed flow diagrams: sequential steps, parallel branches, and nested groups, with SVG connectors drawn between measured nodes. Pan and scroll the canvas when the diagram overflows its container.</p>
 
-<ComponentExample>
+<ComponentExample code={parallelCode}>
   <Flow>
     <Flow.Node>Start</Flow.Node>
     <Flow.Parallel>
@@ -203,7 +203,7 @@
 
 <h3>Sequential Flow</h3>
 <p>A simple linear flow with nodes connected in sequence.</p>
-<ComponentExample>
+<ComponentExample code={usageCode}>
   <Flow>
     <Flow.Node>Step 1</Flow.Node>
     <Flow.Node>Step 2</Flow.Node>
