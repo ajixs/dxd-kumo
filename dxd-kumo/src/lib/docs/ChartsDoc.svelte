@@ -258,7 +258,7 @@ echarts.use([
   </div>
 
   <div class="p-4">
-    <div class="mb-2 flex gap-4 divide-x divide-kumo-hairline px-2">
+    <div class="mb-2 flex flex-wrap gap-4 divide-x divide-kumo-hairline px-2">
       {#each exampleLegendItems as item (item.name)}
       <ChartLegend variant="large" name={item.name} color={item.color} value={item.value} unit={item.unit} />
       {/each}

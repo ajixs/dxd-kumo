@@ -94,7 +94,14 @@
     position: relative;
     margin: 1rem 0;
     max-width: 100%;
-    overflow: visible;
+    /* Clip to the container so a long `pre.shiki` cannot widen the page on
+       mobile. The `pre` itself keeps `overflow-x: auto`, so the code still
+       scrolls horizontally inside its own box. */
+    overflow: hidden;
+  }
+  .snippet-shiki {
+    max-width: 100%;
+    overflow: hidden;
   }
   .snippet-block :global(pre.shiki),
   .snippet-pre {
