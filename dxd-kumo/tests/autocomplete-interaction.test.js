@@ -369,3 +369,48 @@ describe('Autocomplete — every documented part exists and is exported', () => 
     expect(broken, broken.join('\n')).toEqual([]);
   });
 });
+
+describe('Autocomplete — popup hides when nothing matches (upstream state.empty)', () => {
+  /**
+   * Upstream: `state.empty && "hidden"` on the Popup — the whole popup is hidden
+   * when no item passes the filter.
+   *
+   * The port used a Tailwind `hidden` class, which never worked: bits-ui writes
+   * `display: flex` as an INLINE style on the popup, and inline styles outrank
+   * classes. Measured before the fix: display stayed `flex`, the popup rendered
+   * 12px tall and 878px wide — a visible empty box.
+   *
+   * jsdom does not cascade `!important` against inline styles the way a browser
+   * does, so this asserts the contract: the attribute is set, and a rule keyed on
+   * that attribute uses `display: none !important`.
+   */
+  const CONTENT = readFileSync(
+    join(process.cwd(), 'src/lib/custom/AutocompleteContent.svelte'),
+    'utf8'
+  );
+  const BINDING = readFileSync(
+    join(process.cwd(), 'src/lib/styles/binding.css'),
+    'utf8'
+  );
+
+  it('Content sets data-kumo-empty when the filtered list is empty', () => {
+    expect(CONTENT).toContain("data-kumo-empty={hidePopup ? 'true' : undefined}");
+    // the class-based approach must not come back
+    expect(CONTENT).not.toContain("hidePopup && 'hidden'");
+  });
+
+  it('a rule hides the popup by attribute, with !important to beat inline style', () => {
+    const rule = BINDING.match(
+      /\[data-kumo-component='Autocomplete'\]\[data-kumo-part='popup'\]\[data-kumo-empty='true'\]\s*\{([^}]*)\}/
+    )?.[1];
+    expect(rule, 'hide rule missing from binding.css').toBeTruthy();
+    expect(rule).toMatch(/display:\s*none\s*!important/);
+  });
+
+  it('Empty still keeps the popup visible (consumer opted in)', () => {
+    // hidePopup is `isEmpty && !ctxRoot.hasEmpty`, so registering an Empty part
+    // must suppress the attribute. This is why Empty is not used in the docs, but
+    // the component behaviour stays intact.
+    expect(CONTENT).toContain('isEmpty && !ctxRoot.hasEmpty');
+  });
+});

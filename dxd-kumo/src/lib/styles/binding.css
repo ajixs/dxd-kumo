@@ -112,6 +112,19 @@
   min-width: var(--bits-floating-anchor-width) !important;
 }
 
+/* Empty-state hiding (parity upstream autocomplete.tsx: `state.empty && "hidden"`).
+   Upstream hides the whole popup when no item passes the filter. The port used a
+   `hidden` Tailwind class, which never took effect: bits-ui writes
+   `display: flex` as an INLINE style on the popup, and inline styles beat any
+   class. Measured before this fix: popup stayed `display: flex`, 12px tall and
+   878px wide — an empty box hanging under the input.
+   `!important` in a stylesheet is the only thing that outranks an inline style.
+   When the consumer renders <Autocomplete.Empty>, Content does not set the
+   attribute, so the popup stays visible for the message. */
+[data-kumo-component='Autocomplete'][data-kumo-part='popup'][data-kumo-empty='true'] {
+  display: none !important;
+}
+
 
 /* Clickable affordance (port kumo.css) */
 :where(

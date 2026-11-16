@@ -52,7 +52,6 @@
       'max-h-[min(var(--bits-floating-available-height),24rem)] max-w-(--bits-floating-available-width) py-1.5',
       'bg-kumo-control text-kumo-default',
       'rounded-lg shadow-lg ring ring-kumo-line',
-      hidePopup && 'hidden',
       klass,
       className,
     ),
@@ -76,6 +75,7 @@
     class={classes}
     data-kumo-component="Autocomplete"
     data-kumo-part="popup"
+    data-kumo-empty={hidePopup ? 'true' : undefined}
     style="min-width: var(--bits-floating-anchor-width);"
     {...rest}
   >
