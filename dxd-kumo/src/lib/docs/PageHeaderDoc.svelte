@@ -350,17 +350,15 @@
 <p>A composite component that combines breadcrumbs and tabs for page navigation.</p>
 
 <ComponentExample code={heroCode}>
-  <div class="w-full">
-    <PageHeader
-      class="w-full"
-      breadcrumbs={heroBreadcrumbs}
-      tabs={heroTabs}
-      defaultTab="overview"
-      onValueChange={(value) => console.log(value)}
-    >
-      {@render heroActions()}
-    </PageHeader>
-  </div>
+  <PageHeader
+    class="w-full"
+    breadcrumbs={heroBreadcrumbs}
+    tabs={heroTabs}
+    defaultTab="overview"
+    onValueChange={(value) => console.log(value)}
+  >
+    {@render heroActions()}
+  </PageHeader>
 </ComponentExample>
 
 <h2>Installation</h2>
@@ -370,13 +368,23 @@
   installing the package is all it takes. The block source lives in
   <code>src/lib/custom/PageHeader.svelte</code> if you need to fork it.
 </p>
-<Snippet code={`npm install @dxd/kumo`} lang="bash" />
-
-<p><strong>Barrel</strong></p>
-<Snippet code={`import { PageHeader } from '@dxd/kumo';`} lang="js" />
-
-<p><strong>Granular</strong></p>
-<Snippet code={`import { PageHeader } from '@dxd/kumo/components/page-header';`} lang="js" />
+<div class="space-y-4">
+  <div>
+    <p><strong>1. Install the package</strong></p>
+    <Snippet code={`npm install @dxd/kumo`} lang="bash" />
+  </div>
+  <div>
+    <p><strong>2. Import from the barrel</strong></p>
+    <Snippet code={`import { PageHeader } from '@dxd/kumo';`} lang="js" />
+  </div>
+  <div>
+    <p><strong>3. Or use the granular entry point</strong></p>
+    <Snippet
+      code={`import { PageHeader } from '@dxd/kumo/components/page-header';`}
+      lang="js"
+    />
+  </div>
+</div>
 
 <h2>Usage</h2>
 <Snippet code={usageCode} lang="svelte" />
@@ -395,26 +403,22 @@
 
 <h3>With Tabs</h3>
 <ComponentExample code={tabsCode}>
-  <div class="w-full">
-    <PageHeader
-      breadcrumbs={tabsBreadcrumbs}
-      tabs={basicTabs}
-      defaultTab="general"
-    />
-  </div>
+  <PageHeader
+    breadcrumbs={tabsBreadcrumbs}
+    tabs={basicTabs}
+    defaultTab="general"
+  />
 </ComponentExample>
 
 <h3>With Actions</h3>
 <ComponentExample code={actionsCode}>
-  <div class="w-full">
-    <PageHeader
-      breadcrumbs={actionsBreadcrumbs}
-      tabs={actionsTabs}
-      defaultTab="overview"
-    >
-      <Button variant="primary" size="base">Deploy</Button>
-    </PageHeader>
-  </div>
+  <PageHeader
+    breadcrumbs={actionsBreadcrumbs}
+    tabs={actionsTabs}
+    defaultTab="overview"
+  >
+    <Button variant="primary" size="base">Deploy</Button>
+  </PageHeader>
 </ComponentExample>
 
 <h3>With Title</h3>
@@ -434,17 +438,15 @@
 <h3>Complete Example</h3>
 <p>Combining breadcrumbs, title, description, tabs, and actions.</p>
 <ComponentExample code={completeCode}>
-  <div class="w-full">
-    <PageHeader
-      breadcrumbs={titleBreadcrumbs}
-      title="Page title"
-      description="Action-led, value-oriented description of what this page does."
-      tabs={completeTabs}
-      defaultTab="overview"
-    >
-      {@render completeActions()}
-    </PageHeader>
-  </div>
+  <PageHeader
+    breadcrumbs={titleBreadcrumbs}
+    title="Page title"
+    description="Action-led, value-oriented description of what this page does."
+    tabs={completeTabs}
+    defaultTab="overview"
+  >
+    {@render completeActions()}
+  </PageHeader>
 </ComponentExample>
 
 <h2 id="page-header-api">API Reference</h2>
