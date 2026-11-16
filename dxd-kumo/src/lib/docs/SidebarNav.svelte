@@ -122,14 +122,12 @@
 </nav>
 
 <style>
+  /* Visuals only. Size and positioning live in app.css: this <style> is
+     component-scoped, so a `width`/`position` here silently outranks the shell
+     rules that drive the desktop slide and the 280px mobile drawer. */
   .sidenav {
-    width: 240px;
-    flex-shrink: 0;
     border-right: 1px solid var(--color-kumo-hairline);
     padding: 16px 12px;
-    height: 100vh;
-    position: sticky;
-    top: 0;
     overflow-y: auto;
     background: var(--color-kumo-base);
   }

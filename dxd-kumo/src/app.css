@@ -210,6 +210,57 @@ h2 { font-size: var(--text-lg); font-weight: 600; margin-top: 24px; }
 .shell { display: flex; min-height: 100vh; width: 100%; }
 .content { flex: 1 1 auto; min-width: 0; }
 
+/* Base (mobile-first) sidebar wrapper. Desktop positioning lives in the
+   `min-width: 768px` block above. */
+.sidebar-wrap {
+  flex-shrink: 0;
+  width: 240px;
+  height: 100vh;
+}
+.sidebar-wrap .sidenav {
+  width: 240px;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+}
+
+/* ── Desktop shell (>= 768px) ────────────────────────────────────────────────
+   1:1 with upstream MainLayout.astro + SidebarNav.tsx:
+   the panel is `fixed` and slides with `translate-x`, and the content is offset
+   with an animated `margin-left` (upstream: 304px ↔ 48px, 300ms ease-out).
+   The panel must NOT be squeezed by its wrapper: collapsing `width` under
+   `overflow: hidden` clips the nav text mid-animation (visible width went
+   203 → 102 → 40 → 18 → 2px) instead of sliding the panel as one layer. */
+@media (min-width: 768px) {
+  .content {
+    margin-left: 240px;
+    transition: margin 0.3s ease-out;
+  }
+  .shell:has(.sidebar-wrap.collapsed) .content { margin-left: 0; }
+
+  .sidebar-wrap {
+    position: fixed;
+    inset-block: 0;
+    left: 0;
+    width: 240px;
+    height: 100vh;
+    overflow: visible;
+    z-index: 40;
+    transition: transform 0.3s ease-out;
+    will-change: transform;
+  }
+  /* Upstream: the panel is `fixed inset-y-0 left-12 w-64`. Here the fixed
+     container is `.sidebar-wrap`, so the panel just fills it — `sticky` would
+     fight the transform that drives the slide. */
+  .sidebar-wrap .sidenav {
+    width: 240px;
+    height: 100vh;
+    position: relative;
+    top: auto;
+  }
+  .sidebar-wrap.collapsed { transform: translateX(-100%); opacity: 1; margin: 0; }
+}
+
 .topbar {
   display: flex;
   align-items: center;
@@ -274,21 +325,9 @@ h2 { font-size: var(--text-lg); font-weight: 600; margin-top: 24px; }
 .drawer-btn { display: none; }
 .scrim { display: none; border: 0; padding: 0; }
 
-.sidebar-wrap {
-  width: 240px;
-  flex-shrink: 0;
-  overflow: hidden;
-  transition: width 0.25s ease, opacity 0.25s ease, margin 0.25s ease;
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  align-self: flex-start;
-}
-.sidebar-wrap .sidenav { width: 240px; }
-.sidebar-wrap.collapsed { width: 0; opacity: 0; margin: 0; }
-
 @media (max-width: 767px) {
   /* Sidebar wrapper leaves the flow entirely so .content fills the viewport. */
+  .content { margin-left: 0; transition: none; }
   .sidebar-wrap {
     position: fixed;
     top: 0;
@@ -303,7 +342,7 @@ h2 { font-size: var(--text-lg); font-weight: 600; margin-top: 24px; }
     z-index: 90;
     transition: none;
   }
-  .sidebar-wrap.collapsed { width: 0; opacity: 1; margin: 0; }
+  .sidebar-wrap.collapsed { width: 0; opacity: 1; margin: 0; transform: none; }
   .sidebar-wrap.open { pointer-events: auto; }
 
   .sidebar-wrap .sidenav {
