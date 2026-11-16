@@ -5,7 +5,13 @@
 /* Component binding CSS is shared with the published style entry points. */
 @import './lib/styles/binding.css';
 
-:root { color-scheme: light dark; }
+/* Upstream kumo-binding.css:41-47 sets `color-scheme: light` on :root and
+   `dark` only for [data-mode="dark"]. Using `light dark` instead makes the
+   browser follow the OS preference, so on a dark-OS machine the native
+   scrollbars stayed dark even in light mode — very high contrast against the
+   near-white canvas. */
+:root { color-scheme: light; }
+[data-mode='dark'] { color-scheme: dark; }
 html {
   scroll-behavior: smooth;
   letter-spacing: -0.01em;
@@ -260,24 +266,24 @@ h2 { font-size: var(--text-lg); font-weight: 600; margin-top: 24px; }
 }
 .sidebar-wrap.open .scrim { opacity: 1; pointer-events: auto; }
 
+/* Hamburger lives INSIDE the topbar now (upstream: one bar containing
+   [menu] Kumo ... [theme]). It used to be `position: fixed` with its own box and
+   border, which read as a separate floating control. */
 .drawer-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  position: fixed;
-  top: 8px;
-  left: 8px;
-  /* Below the drawer (90) so it covers the hamburger when open; above the
-     topbar (10), and the scrim (85) covers it too. */
-  z-index: 60;
-  width: 36px;
-  height: 36px;
-  border-radius: 8px;
-  background: var(--color-kumo-base);
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
   color: var(--text-color-kumo-default);
-  border: 1px solid var(--color-kumo-hairline);
   cursor: pointer;
 }
+.drawer-btn:hover { background: var(--color-kumo-fill); }
 
 /* ── Top nav (upstream StickyDocHeader.tsx) ──────────────────────────────────
    Upstream: `sticky top-0 z-10 flex h-12 border-b border-kumo-hairline
@@ -305,7 +311,8 @@ h2 { font-size: var(--text-lg); font-weight: 600; margin-top: 24px; }
   gap: 8px;
   min-width: 0;
   flex: 1 1 auto;
-  padding: 0 16px;
+  /* Upstream: px-3 (12px) base, md:px-6 (24px) from 768, lg:px-4 (16px) at lg. */
+  padding: 0 12px;
 }
 
 .topbar-actions {
@@ -357,9 +364,13 @@ h2 { font-size: var(--text-lg); font-weight: 600; margin-top: 24px; }
    Restored after the shell rewrite: without this the desktop `main` padding
    (24px) and `max-width: 960px` applied at 320px and code blocks leaked. */
 @media (max-width: 1023px) {
-  /* The floating hamburger sits at left:8px, so the header content starts past it. */
-  .topbar-main { padding-left: 52px; }
+  /* No rail below `lg`, so the page needs its own breathing room. The hamburger
+     is a normal flex child of the header, so no extra left padding is needed. */
   main { padding: 16px; max-width: 100%; }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .topbar-main { padding: 0 24px; }
 }
 
 /* ── Desktop shell (>= 1024px = Tailwind `lg`) ───────────────────────────────
@@ -457,7 +468,7 @@ h2 { font-size: var(--text-lg); font-weight: 600; margin-top: 24px; }
   .sidebar-wrap.collapsed .sidenav { border-right: 0; }
 
   /* Upstream: left area gets `lg:border-r`, right column is `w-12` centred. */
-  .topbar-main { padding-left: 16px; border-right: 1px solid var(--color-kumo-hairline); }
+  .topbar-main { padding: 0 16px; border-right: 1px solid var(--color-kumo-hairline); }
   .topbar-actions {
     width: 48px;
     flex-basis: 48px;

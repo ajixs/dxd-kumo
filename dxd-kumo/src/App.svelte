@@ -128,7 +128,6 @@ import ResourceListDoc from './lib/docs/ResourceListDoc.svelte';
 </script>
 
 <div class="shell">
-  <button type="button" class="drawer-btn" onclick={() => (drawerOpen = true)} aria-label="Open navigation">☰</button>
   <div class="sidebar-wrap" class:open={drawerOpen} class:collapsed={sidebarCollapsed}>
     <button type="button" class="scrim" aria-label="Close navigation" onclick={() => (drawerOpen = false)}></button>
     <SidebarNav
@@ -163,6 +162,12 @@ import ResourceListDoc from './lib/docs/ResourceListDoc.svelte';
          right that holds the theme toggle. -->
     <header class="topbar">
       <div class="topbar-main">
+        <!-- Upstream mobile header is ONE bar: [menu] Kumo ... [theme].
+             The hamburger used to be a separate fixed button floating over the
+             header, which read as three disconnected pieces. -->
+        <button type="button" class="drawer-btn" onclick={() => (drawerOpen = true)} aria-label="Open navigation">
+          <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2 4h12v1.5H2zm0 3.5h12V9H2zm0 3.5h12v1.5H2z"/></svg>
+        </button>
         <button type="button" class="app-icon" onclick={() => navigate('loader')} aria-label="Kumo home">
           <span class="app-mark">⬢</span>
         </button>

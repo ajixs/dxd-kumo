@@ -53,7 +53,9 @@ function rule(block, selector) {
 describe('desktop shell uses upstream lg (1024px) geometry', () => {
   it('switches at 1024px, not 768px', () => {
     expect(DESKTOP.length).toBeGreaterThan(100);
-    expect(APP_CSS).not.toContain('@media (min-width: 768px)');
+    // The shell must not switch at 768px. (A 768-1023px block may exist for
+    // header padding only — that is not a shell switch.)
+    expect(APP_CSS).not.toContain('@media (min-width: 768px) {');
     expect(APP_CSS).not.toContain('@media (max-width: 767px)');
   });
 
@@ -251,5 +253,24 @@ describe('nav header composition matches upstream', () => {
   it('the close button is wired to the shell', () => {
     const APP = readFileSync(join(ROOT, 'src/App.svelte'), 'utf8');
     expect(APP).toContain('onClose={() => (drawerOpen = false)}');
+  });
+});
+
+describe('native UI follows the app theme, not the OS', () => {
+  const TOKENS = readFileSync(join(ROOT, 'src/tokens.css'), 'utf8');
+
+  it(':root declares color-scheme: light, not "light dark"', () => {
+    // Upstream kumo-binding.css:41-47. With `light dark` the browser defers to
+    // prefers-color-scheme, so on a dark-OS machine the native scrollbars stayed
+    // dark in light mode — near-black on a near-white canvas.
+    expect(APP_CSS).toContain(':root { color-scheme: light; }');
+    expect(APP_CSS).not.toContain('color-scheme: light dark');
+    expect(TOKENS).not.toContain('color-scheme: light dark');
+  });
+
+  it('dark mode switches color-scheme via data-mode', () => {
+    expect(APP_CSS).toMatch(/\[data-mode='dark'\]\s*\{\s*color-scheme:\s*dark/);
+    // and the token file does the same for consumers
+    expect(TOKENS).toMatch(/\[data-theme='kumo'\] \[data-mode='dark'\][\s\S]{0,200}color-scheme:\s*dark/);
   });
 });

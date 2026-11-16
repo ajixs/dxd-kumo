@@ -279,7 +279,10 @@
 @layer base {
   :root,
   [data-theme='kumo'] {
-    color-scheme: light dark;
+    /* Upstream kumo-binding.css:41-47 — `light` here, `dark` only for
+       [data-mode="dark"]. `light dark` would defer to the OS preference and
+       render dark scrollbars in light mode. */
+    color-scheme: light;
     --text-color-kumo-default: var(--color-neutral-900, oklch(21% 0.006 285.885));
     --text-color-kumo-inverse: var(--color-neutral-100, oklch(97% 0 0));
     --text-color-kumo-strong: var(--color-neutral-950, oklch(14.5% 0 0));
@@ -341,6 +344,7 @@
   [data-mode='dark'] [data-theme='kumo'],
   [data-theme='kumo'][data-mode='dark'],
   [data-theme='kumo'] [data-mode='dark'] {
+    color-scheme: dark;
     --text-color-kumo-default: oklch(97% 0 0);
     --text-color-kumo-inverse: oklch(20.5% 0 0);
     --text-color-kumo-strong: oklch(98.5% 0 0);
