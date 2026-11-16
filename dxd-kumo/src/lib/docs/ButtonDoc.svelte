@@ -1,7 +1,6 @@
 <script>
   import Button from '../custom/Button.svelte';
   import LinkButton from '../custom/LinkButton.svelte';
-  import RefreshButton from '../custom/RefreshButton.svelte';
   import Icon from '../custom/Icon.svelte';
   import Snippet from './Snippet.svelte';
   import PropsTable from './PropsTable.svelte';
@@ -91,8 +90,6 @@
     Disabled with tooltip
   </LinkButton>
 </div>`;
-  const refreshCode = `<RefreshButton />
-<RefreshButton loading />`;
 </script>
 
 {#snippet plusIcon()}
@@ -246,17 +243,5 @@
   </div>
 </ComponentExample>
 
-<h3>Refresh Button</h3>
-<ComponentExample code={refreshCode} controlled>
-  <RefreshButton />
-  <RefreshButton loading />
-</ComponentExample>
-
 <h2>API Reference</h2>
 <PropsTable component="Button" />
-
-<h3>LinkButton</h3>
-<PropsTable component="LinkButton" />
-
-<h3>RefreshButton</h3>
-<PropsTable component="RefreshButton" />
