@@ -438,6 +438,12 @@ h2 { font-size: var(--text-lg); font-weight: 600; margin-top: 24px; }
     pointer-events: none;
     user-select: none;
   }
+  .rail-brand { gap: 8px; }
+  .rail-brand .rail-mark {
+    color: var(--text-color-kumo-brand);
+    font-size: 18px;
+    line-height: 1;
+  }
   .rail-brand .rail-title { font-size: 16px; font-weight: 500; }
 
   .sidebar-wrap {

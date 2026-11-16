@@ -155,7 +155,13 @@ import ResourceListDoc from './lib/docs/ResourceListDoc.svelte';
 
   <!-- Desktop brand label: sits above the sliding panel (z-50 vs z-40), so the
        panel slides behind it, exactly like upstream. -->
-  <div class="rail-brand"><h1 class="rail-title">Kumo</h1></div>
+  <!-- Desktop/tablet-landscape brand label. Carries the ⬢ mark so the logo is
+       still visible at >=1024px, where the topbar's app-icon is hidden to avoid
+       overlapping this very label. -->
+  <div class="rail-brand">
+    <span class="rail-mark" aria-hidden="true">⬢</span>
+    <h1 class="rail-title">Kumo</h1>
+  </div>
 
   <div class="content">
     <!-- Upstream StickyDocHeader: a flex-1 left area plus a 48px column on the

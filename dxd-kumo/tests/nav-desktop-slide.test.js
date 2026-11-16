@@ -326,3 +326,27 @@ describe('header padding is symmetric at every breakpoint', () => {
     expect(rule(DESKTOP, '.topbar-main')).toContain('padding: 0 16px');
   });
 });
+
+describe('the logo stays visible at every width', () => {
+  const APP = readFileSync(join(ROOT, 'src/App.svelte'), 'utf8');
+
+  it('below lg the topbar app-icon carries the mark', () => {
+    expect(APP).toContain('class="app-icon"');
+    expect(APP).toContain('class="app-mark"');
+  });
+
+  it('at lg the brand label carries the mark instead', () => {
+    // The topbar logo is hidden at >=1024px so it cannot collide with the fixed
+    // "Kumo" label (it used to overlap when the sidebar collapsed). Hiding it
+    // without a replacement left tablet-landscape/desktop with no logo at all,
+    // which is what "logonya hilang" was.
+    expect(APP).toContain('class="rail-mark"');
+    const brand = APP.slice(APP.indexOf('class="rail-brand"'), APP.indexOf('class="content"'));
+    expect(brand).toContain('⬢');
+    expect(brand).toContain('rail-title');
+  });
+
+  it('the rail mark is styled with the brand colour', () => {
+    expect(APP_CSS).toMatch(/\.rail-brand \.rail-mark\s*\{[^}]*color:\s*var\(--text-color-kumo-brand\)/);
+  });
+});
