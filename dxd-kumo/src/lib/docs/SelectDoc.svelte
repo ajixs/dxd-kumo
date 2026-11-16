@@ -850,6 +850,14 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  /* A Select trigger needs ~200px; two columns inside a phone-width preview
+     (137px each) overflow the page, so stack them. */
+  @media (max-width: 640px) {
+    .select-demo-2col {
+      grid-template-columns: 1fr;
+    }
+  }
+
   .select-demo-flex {
     display: flex;
     flex-wrap: wrap;

@@ -36,7 +36,7 @@
   <Button {...props} shape="square" icon={translateIcon} aria-label="Change language" />
 {/snippet}
 
-<div class="flex gap-2">
+<div class="flex flex-wrap gap-2">
   <Tooltip content="Add" child={addChild} />
   <Tooltip content="Change language" child={languageChild} />
 </div>`;
@@ -45,7 +45,7 @@
   <Button {...props} variant="secondary" />
 {/snippet}
 
-<div class="flex w-full justify-between">
+<div class="flex w-full flex-wrap justify-between gap-2">
   <Tooltip content={longContent} side="bottom" {child}>Near left edge</Tooltip>
   <Tooltip content={longContent} side="bottom" {child}>Centered</Tooltip>
   <Tooltip content={longContent} side="bottom" {child}>Near right edge</Tooltip>
@@ -55,7 +55,7 @@
   <Button {...props} variant="secondary" />
 {/snippet}
 
-<div class="flex gap-4">
+<div class="flex flex-wrap gap-4">
   <Tooltip content="Opens after 1 second" delay={1000} {child}>
     1s open delay
   </Tooltip>
@@ -155,7 +155,7 @@
 <h3>Multiple Tooltips</h3>
 <ComponentExample code={multipleCode}>
   <TooltipProvider>
-    <div class="flex gap-2">
+    <div class="flex flex-wrap gap-2">
       <Tooltip content="Add">
         {#snippet child({ props })}
           <Button {...props} shape="square" icon={plusIcon} aria-label="Add" />
@@ -178,7 +178,7 @@
 </p>
 <ComponentExample code={longContentCode}>
   <TooltipProvider>
-    <div class="flex w-full justify-between">
+    <div class="flex w-full flex-wrap justify-between gap-2">
       <Tooltip content={longContent} side="bottom">
         {#snippet child({ props })}
           <Button {...props} variant="secondary">Near left edge</Button>
@@ -206,7 +206,7 @@
 </p>
 <ComponentExample code={delayCode}>
   <TooltipProvider>
-    <div class="flex gap-4">
+    <div class="flex flex-wrap gap-4">
       <Tooltip content="Opens after 1 second" delay={1000}>
         {#snippet child({ props })}
           <Button {...props} variant="secondary">1s open delay</Button>
