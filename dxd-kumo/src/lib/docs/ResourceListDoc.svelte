@@ -1,5 +1,5 @@
 <script>
-  import ResourceList from '../custom/ResourceList.svelte';
+  import ResourceListDemo from './ResourceListDemo.svelte';
   import Surface from '../custom/Surface.svelte';
   import Code from '../custom/Code.svelte';
   import ComponentExample from './ComponentExample.svelte';
@@ -15,7 +15,6 @@
 
   // --- Complete demo (hero) ---
   const completeCode = `<ResourceList
-  class="min-h-[400px]"
   title="KV Namespaces"
   description="Store key-value data globally with low-latency access"
   icon={databaseIcon}
@@ -34,7 +33,6 @@
   </div>
 </ResourceList>`;
   const basicCode = `<ResourceList
-  class="min-h-[400px]"
   title="Databases"
   description="Manage your database instances and configurations"
   icon={databaseIcon}
@@ -44,7 +42,6 @@
   </Surface>
 </ResourceList>`;
   const withUsageCode = `<ResourceList
-  class="min-h-[400px]"
   title="API Keys"
   description="Create and manage API keys for your applications"
   usage={quickStartSnippet}
@@ -143,8 +140,7 @@ await KV.put('key', 'value');`}
 <p>A layout component for resource list pages with optional sidebar content.</p>
 
 <ComponentExample code={completeCode}>
-  <ResourceList
-    class="min-h-[400px]"
+  <ResourceListDemo
     title="KV Namespaces"
     description="Store key-value data globally with low-latency access"
     icon={databaseIcon}
@@ -152,7 +148,7 @@ await KV.put('key', 'value');`}
     additionalContent={learnMoreSnippet}
   >
     {@render kvContent()}
-  </ResourceList>
+  </ResourceListDemo>
 </ComponentExample>
 
 <h2>Installation</h2>
@@ -162,18 +158,31 @@ await KV.put('key', 'value');`}
   installing the package is all it takes. The block source lives in
   <code>src/lib/custom/ResourceList.svelte</code> if you need to fork it.
 </p>
-<Snippet code={`npm install @dxd/kumo`} lang="bash" />
 
-<p><strong>Barrel</strong></p>
-<Snippet code={`import { ResourceList } from '@dxd/kumo';`} lang="js" />
+<div class="space-y-4">
+  <div>
+    <p><strong>1. Install the package</strong></p>
+    <Snippet code={`npm install @dxd/kumo`} lang="bash" />
+  </div>
+  <div>
+    <p><strong>2. Import from the barrel</strong></p>
+    <Snippet code={`import { ResourceList } from '@dxd/kumo';`} lang="js" />
+  </div>
+  <div>
+    <p><strong>3. Or use the granular entry point</strong></p>
+    <Snippet
+      code={`import { ResourceList } from '@dxd/kumo/components/resource-list';`}
+      lang="js"
+    />
+  </div>
+</div>
 
-<p><strong>Granular</strong></p>
-<Snippet code={`import { ResourceList } from '@dxd/kumo/components/resource-list';`} lang="js" />
-  <p class="callout">
-    <strong>Why blocks?</strong> Blocks give you full ownership of the code,
-    allowing you to customize layouts to fit your specific needs. They're ideal
-    for page-level patterns that often need project-specific modifications.
-  </p>
+<!-- Callout (upstream Callout.astro: my-6 border-l-2 border-kumo-recessed pl-4 text-kumo-subtle) -->
+<div class="my-6 border-l-2 border-kumo-recessed pl-4 text-kumo-subtle">
+  <strong>Why blocks?</strong> Blocks give you full ownership of the code,
+  allowing you to customize layouts to fit your specific needs. They're ideal
+  for page-level patterns that often need project-specific modifications.
+</div>
 
 <h2>Usage</h2>
 <Snippet code={usageCode} lang="svelte" />
@@ -183,27 +192,25 @@ await KV.put('key', 'value');`}
 <h3>Basic</h3>
 <p>A minimal resource list page with title, description, and icon.</p>
 <ComponentExample code={basicCode}>
-  <ResourceList
-    class="min-h-[400px]"
+  <ResourceListDemo
     title="Databases"
     description="Manage your database instances and configurations"
     icon={databaseIcon}
   >
     {@render basicContent()}
-  </ResourceList>
+  </ResourceListDemo>
 </ComponentExample>
 
 <h3>With Usage Sidebar</h3>
 <p>Include a sidebar with usage examples or quick start guides.</p>
 <ComponentExample code={withUsageCode}>
-  <ResourceList
-    class="min-h-[400px]"
+  <ResourceListDemo
     title="API Keys"
     description="Create and manage API keys for your applications"
     usage={quickStartSnippet}
   >
     {@render apiKeysContent()}
-  </ResourceList>
+  </ResourceListDemo>
 </ComponentExample>
 
 <h2 id="resource-list-api">API Reference</h2>
