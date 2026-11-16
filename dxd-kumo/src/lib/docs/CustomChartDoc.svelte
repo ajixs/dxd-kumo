@@ -8,6 +8,7 @@
   import ComponentExample from './ComponentExample.svelte';
   import PropsTable from './PropsTable.svelte';
   import Snippet from './Snippet.svelte';
+  import { useIsDarkMode } from './use-is-dark-mode.svelte.js';
 
   // ECharts: use the core + specific modules to match upstream tree-shaking.
   import * as echarts from 'echarts/core';
@@ -21,6 +22,8 @@
   import { CanvasRenderer } from 'echarts/renderers';
 
   echarts.use([PieChart, LineChart, BarChart, GridComponent, TooltipComponent, LegendComponent, MarkLineComponent, CanvasRenderer]);
+
+  const isDarkMode = useIsDarkMode();
 
   const pieChartOption = {
     animation: true,
@@ -43,7 +46,7 @@
   const customTooltipOption = {
     tooltip: {
       trigger: 'item',
-      formatter: (params) => {
+      dangerousHtmlFormatter: (params) => {
         const safeName = echarts.format.encodeHTML(params.name);
         const safeValue = echarts.format.encodeHTML(String(params.value));
         const safePercent = echarts.format.encodeHTML(
@@ -74,12 +77,25 @@
     ],
   };
 
-  const introCode = `<Chart
+  const introCode = `<script>
+  import { Chart } from '@dxd/kumo';
+  import * as echarts from 'echarts/core';
+  import { PieChart } from 'echarts/charts';
+  import { GridComponent, TooltipComponent, LegendComponent } from 'echarts/components';
+  import { CanvasRenderer } from 'echarts/renderers';
+
+  echarts.use([PieChart, GridComponent, TooltipComponent, LegendComponent, CanvasRenderer]);
+  // Theme state: point this at your own dark-mode source.
+  let isDarkMode = $state(false);
+<\/script>
+
+<Chart
   echarts={echarts}
   options={{
-    series: [{ type: "pie", data: [{ value: 101, name: "Series A" }] }],
+    series: [{ type: 'pie', data: [{ value: 101, name: 'Series A' }] }],
   }}
   height={400}
+  isDarkMode={isDarkMode}
 />`;
   const importCode = `import * as echarts from 'echarts/core';
 import { PieChart } from 'echarts/charts';
@@ -87,19 +103,57 @@ import { GridComponent, TooltipComponent, LegendComponent } from 'echarts/compon
 import { CanvasRenderer } from 'echarts/renderers';
 
 echarts.use([PieChart, GridComponent, TooltipComponent, LegendComponent, CanvasRenderer]);`;
-  const tooltipCode = `<Chart
+  const tooltipCode = `<script>
+  import { Chart } from '@dxd/kumo';
+  import * as echarts from 'echarts/core';
+  import { PieChart } from 'echarts/charts';
+  import { GridComponent, TooltipComponent, LegendComponent } from 'echarts/components';
+  import { CanvasRenderer } from 'echarts/renderers';
+
+  echarts.use([PieChart, GridComponent, TooltipComponent, LegendComponent, CanvasRenderer]);
+  // Theme state: point this at your own dark-mode source.
+  let isDarkMode = $state(false);
+<\/script>
+
+<Chart
   echarts={echarts}
   options={{
     tooltip: {
-      trigger: "item",
+      trigger: 'item',
+      // Use dangerousHtmlFormatter, not formatter: the wrapper maps it onto
+      // ECharts' formatter and makes the HTML injection explicit.
       dangerousHtmlFormatter: (params) => {
+        // Escape every dynamic value to prevent XSS.
         const safeName = echarts.format.encodeHTML(params.name);
-        return \`<div>\${safeName}</div>\`;
+        const safeValue = echarts.format.encodeHTML(String(params.value));
+        const safePercent = echarts.format.encodeHTML(
+          String(Math.round(params.percent)),
+        );
+
+        return \`<div style="padding: 8px;">
+          <div style="font-weight: 600; margin-bottom: 4px;">\${safeName}</div>
+          <div>Value: <strong>\${safeValue}</strong></div>
+          <div style="font-size: 12px; opacity: 0.7; margin-top: 4px;">
+            \${safePercent}% of total
+          </div>
+        </div>\`;
       },
     },
-    series: [{ type: "pie", data: [{ value: 101, name: "Series A" }] }],
+    series: [
+      {
+        type: 'pie',
+        data: [
+          { value: 101, name: 'Series A' },
+          { value: 202, name: 'Series B' },
+          { value: 150, name: '<img src=x onerror=alert("XSS")>' },
+          { value: 303, name: 'Series C' },
+          { value: 404, name: 'Series D' },
+        ],
+      },
+    ],
   }}
   height={400}
+  isDarkMode={isDarkMode}
 />`;
 </script>
 
@@ -108,7 +162,7 @@ echarts.use([PieChart, GridComponent, TooltipComponent, LegendComponent, CanvasR
 
 <h2>Custom Chart</h2>
 <ComponentExample code={introCode}>
-  <EChart {echarts} options={pieChartOption} height={400} />
+  <EChart {echarts} options={pieChartOption} height={400} isDarkMode={isDarkMode()} />
 </ComponentExample>
 <Snippet code={importCode} lang="js" />
 
@@ -122,7 +176,7 @@ echarts.use([PieChart, GridComponent, TooltipComponent, LegendComponent, CanvasR
   <code>echarts.format.encodeHTML</code> to prevent XSS vulnerabilities.
 </p>
 <ComponentExample code={tooltipCode}>
-  <EChart {echarts} options={customTooltipOption} height={400} />
+  <EChart {echarts} options={customTooltipOption} height={400} isDarkMode={isDarkMode()} />
 </ComponentExample>
 
 <PropsTable component="Chart" />
