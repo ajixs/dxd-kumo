@@ -38,8 +38,18 @@ function constSnippets(source) {
   return out;
 }
 
-/** Unescape the template-literal escapes we use for `</script>` inside strings. */
-const unescape = (s) => s.replaceAll('\\/', '/').replaceAll('\\`', '`');
+/**
+ * Undo template-literal escaping so the fixture is byte-identical to what the
+ * page shows.
+ *
+ * The doc source is a template literal, so `\\` in the file is ONE backslash on
+ * screen. Missing that turned `join('\\n')` (backslash + n, as displayed) into
+ * `join('\\\\n')` (two backslashes) in the fixture — a different string, so the
+ * paste test was running code nobody sees.
+ *
+ * Single pass on purpose: `\\` must not be re-scanned into another escape.
+ */
+const unescape = (s) => s.replace(/\\([\\/`])/g, '$1');
 
 function main() {
   mkdirSync(OUT, { recursive: true });
