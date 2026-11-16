@@ -40,100 +40,226 @@
   ];
 
   // ── Code samples (shown next to each demo) ──────────────────────
-  const heroCode = `<PageHeader
-  className="w-full"
-  breadcrumbs={heroBreadcrumbs}
+  const heroCode = `<script>
+  import { Breadcrumbs, Button, Icon, PageHeader } from '@dxd/kumo';
+<\/script>
+
+{#snippet houseIcon()}
+  <Icon name="house" size={16} />
+{/snippet}
+
+{#snippet codeIcon()}
+  <Icon name="code" size={16} />
+{/snippet}
+
+{#snippet globeIcon()}
+  <Icon name="globe" size={16} />
+{/snippet}
+
+{#snippet breadcrumbs()}
+  <Breadcrumbs>
+    <Breadcrumbs.Link href="#" icon={houseIcon}>Workers &amp; Pages</Breadcrumbs.Link>
+    <Breadcrumbs.Separator />
+    <Breadcrumbs.Current>cloudflare-dev-platform</Breadcrumbs.Current>
+  </Breadcrumbs>
+{/snippet}
+
+<PageHeader
+  class="w-full"
+  {breadcrumbs}
   tabs={[
-    { label: "Overview", value: "overview" },
-    { label: "Metrics", value: "metrics" },
-    { label: "Deployments", value: "deployments" },
-    { label: "Bindings", value: "bindings" },
+    { label: 'Overview', value: 'overview' },
+    { label: 'Metrics', value: 'metrics' },
+    { label: 'Deployments', value: 'deployments' },
+    { label: 'Bindings', value: 'bindings' },
+    { label: 'Observability', value: 'observability' },
+    { label: 'Settings', value: 'settings' },
   ]}
   defaultTab="overview"
-  onValueChange={(value) => {
-    console.log(value);
-  }}
-/>`;
+  onValueChange={(value) => console.log(value)}
+>
+  <Button icon={codeIcon} class="h-8">Edit code</Button>
+  <Button icon={globeIcon} variant="primary" class="h-8">Visit</Button>
+</PageHeader>`;
 
-  const usageCode = `<PageHeader
-  breadcrumbs={breadcrumbs}
+  const usageCode = `<script>
+  import { Breadcrumbs, Button, Icon, PageHeader } from '@dxd/kumo';
+<\/script>
+
+{#snippet breadcrumbs()}
+  <Breadcrumbs>
+    <Breadcrumbs.Link href="#">Home</Breadcrumbs.Link>
+    <Breadcrumbs.Separator />
+    <Breadcrumbs.Link href="#">Projects</Breadcrumbs.Link>
+    <Breadcrumbs.Separator />
+    <Breadcrumbs.Current>My Project</Breadcrumbs.Current>
+  </Breadcrumbs>
+{/snippet}
+
+<PageHeader
+  {breadcrumbs}
   tabs={[
-    { label: "Overview", value: "overview" },
-    { label: "Settings", value: "settings" },
+    { label: 'Overview', value: 'overview' },
+    { label: 'Settings', value: 'settings' },
   ]}
   defaultTab="overview"
-  onValueChange={(value) => {
-    console.log(value);
-  }}
+  onValueChange={(value) => console.log(value)}
 />`;
 
-  const basicCode = `<PageHeader breadcrumbs={breadcrumbs} />`;
+  const basicCode = `<script>
+  import { Breadcrumbs, Button, Icon, PageHeader } from '@dxd/kumo';
+<\/script>
 
-  const iconsCode = `<PageHeader
-  breadcrumbs={
-    <Breadcrumbs>
-      <Breadcrumbs.Link icon={<Icon name="house" size={16} />} href="#">
-        Home
-      </Breadcrumbs.Link>
-      <Breadcrumbs.Separator />
-      <Breadcrumbs.Current icon={<Icon name="gear" size={16} />}>
-        Settings
-      </Breadcrumbs.Current>
-    </Breadcrumbs>
-  }
-/>`;
+{#snippet breadcrumbs()}
+  <Breadcrumbs>
+    <Breadcrumbs.Link href="#">Home</Breadcrumbs.Link>
+    <Breadcrumbs.Separator />
+    <Breadcrumbs.Current>Dashboard</Breadcrumbs.Current>
+  </Breadcrumbs>
+{/snippet}
 
-  const tabsCode = `<PageHeader
-  breadcrumbs={breadcrumbs}
+<PageHeader {breadcrumbs} />`;
+
+  const iconsCode = `<script>
+  import { Breadcrumbs, Button, Icon, PageHeader } from '@dxd/kumo';
+<\/script>
+
+{#snippet houseIcon()}
+  <Icon name="house" size={16} />
+{/snippet}
+
+{#snippet gearIcon()}
+  <Icon name="gear" size={16} />
+{/snippet}
+
+{#snippet breadcrumbs()}
+  <Breadcrumbs>
+    <Breadcrumbs.Link href="#" icon={houseIcon}>Home</Breadcrumbs.Link>
+    <Breadcrumbs.Separator />
+    <Breadcrumbs.Current icon={gearIcon}>Settings</Breadcrumbs.Current>
+  </Breadcrumbs>
+{/snippet}
+
+<PageHeader {breadcrumbs} />`;
+
+  const tabsCode = `<script>
+  import { Breadcrumbs, Button, Icon, PageHeader } from '@dxd/kumo';
+<\/script>
+
+{#snippet breadcrumbs()}
+  <Breadcrumbs>
+    <Breadcrumbs.Link href="#">Home</Breadcrumbs.Link>
+    <Breadcrumbs.Separator />
+    <Breadcrumbs.Current>Settings</Breadcrumbs.Current>
+  </Breadcrumbs>
+{/snippet}
+
+<PageHeader
+  {breadcrumbs}
   tabs={[
-    { label: "General", value: "general" },
-    { label: "Security", value: "security" },
-    { label: "Notifications", value: "notifications" },
+    { label: 'General', value: 'general' },
+    { label: 'Security', value: 'security' },
+    { label: 'Notifications', value: 'notifications' },
   ]}
   defaultTab="general"
 />`;
 
-  const actionsCode = `<PageHeader
-  breadcrumbs={breadcrumbs}
+  const actionsCode = `<script>
+  import { Breadcrumbs, Button, Icon, PageHeader } from '@dxd/kumo';
+<\/script>
+
+{#snippet breadcrumbs()}
+  <Breadcrumbs>
+    <Breadcrumbs.Link href="#">Home</Breadcrumbs.Link>
+    <Breadcrumbs.Separator />
+    <Breadcrumbs.Link href="#">Projects</Breadcrumbs.Link>
+    <Breadcrumbs.Separator />
+    <Breadcrumbs.Current>My Project</Breadcrumbs.Current>
+  </Breadcrumbs>
+{/snippet}
+
+<PageHeader
+  {breadcrumbs}
   tabs={[
-    { label: "Overview", value: "overview" },
-    { label: "Settings", value: "settings" },
+    { label: 'Overview', value: 'overview' },
+    { label: 'Settings', value: 'settings' },
   ]}
   defaultTab="overview"
 >
   <Button variant="primary" size="base">Deploy</Button>
 </PageHeader>`;
 
-  const titleCode = `<PageHeader
-  breadcrumbs={breadcrumbs}
+  const titleCode = `<script>
+  import { Breadcrumbs, Button, Icon, PageHeader } from '@dxd/kumo';
+<\/script>
+
+{#snippet breadcrumbs()}
+  <Breadcrumbs>
+    <Breadcrumbs.Link href="#">Home</Breadcrumbs.Link>
+    <Breadcrumbs.Separator />
+    <Breadcrumbs.Link href="#">Products</Breadcrumbs.Link>
+    <Breadcrumbs.Separator />
+    <Breadcrumbs.Current>Page title</Breadcrumbs.Current>
+  </Breadcrumbs>
+{/snippet}
+
+<PageHeader {breadcrumbs} title="Page title" />`;
+
+  const titleDescriptionCode = `<script>
+  import { Breadcrumbs, Button, Icon, PageHeader } from '@dxd/kumo';
+<\/script>
+
+{#snippet breadcrumbs()}
+  <Breadcrumbs>
+    <Breadcrumbs.Link href="#">Home</Breadcrumbs.Link>
+    <Breadcrumbs.Separator />
+    <Breadcrumbs.Link href="#">Products</Breadcrumbs.Link>
+    <Breadcrumbs.Separator />
+    <Breadcrumbs.Current>Page title</Breadcrumbs.Current>
+  </Breadcrumbs>
+{/snippet}
+
+<PageHeader
+  {breadcrumbs}
   title="Page title"
+  description="Action-led, value-oriented description of what this page does. Optional second sentence with use cases or prerequisites."
 />`;
 
-  const titleDescriptionCode = `<PageHeader
-  breadcrumbs={breadcrumbs}
-  title="Page title"
-  description="Action-led, value-oriented description of what this page does."
-/>`;
+  const completeCode = `<script>
+  import { Breadcrumbs, Button, Icon, PageHeader } from '@dxd/kumo';
+<\/script>
 
-  const completeCode = `<PageHeader
-  breadcrumbs={breadcrumbs}
+{#snippet plusIcon()}
+  <Icon name="plus" size={16} />
+{/snippet}
+
+{#snippet breadcrumbs()}
+  <Breadcrumbs>
+    <Breadcrumbs.Link href="#">Home</Breadcrumbs.Link>
+    <Breadcrumbs.Separator />
+    <Breadcrumbs.Link href="#">Products</Breadcrumbs.Link>
+    <Breadcrumbs.Separator />
+    <Breadcrumbs.Current>Page title</Breadcrumbs.Current>
+  </Breadcrumbs>
+{/snippet}
+
+<PageHeader
+  {breadcrumbs}
   title="Page title"
   description="Action-led, value-oriented description of what this page does."
   tabs={[
-    { label: "Overview", value: "overview" },
-    { label: "Analytics", value: "analytics" },
-    { label: "Settings", value: "settings" },
+    { label: 'Overview', value: 'overview' },
+    { label: 'Analytics', value: 'analytics' },
+    { label: 'Settings', value: 'settings' },
   ]}
   defaultTab="overview"
 >
   <Button variant="outline" size="sm">Export</Button>
-  <Button variant="primary" size="sm" icon={<Icon name="plus" size={16} />}>
-    New Item
-  </Button>
+  <Button variant="primary" size="sm" icon={plusIcon}>New Item</Button>
 </PageHeader>`;
 </script>
 
-<!-- ── Breadcrumb snippets (one pair per demo; demos stay independent) �─ -->
+<!-- ── Breadcrumb snippets (one pair per demo; demos stay independent) ── -->
 
 {#snippet heroBreadcrumbs()}
   <Breadcrumbs>
@@ -199,7 +325,7 @@
 <!-- ── Action (children) snippets ───────────────────────────────── -->
 
 {#snippet heroActions()}
-  <Button icon={heroCodeIcon} className="h-8">Edit code</Button>
+  <Button icon={heroCodeIcon} class="h-8">Edit code</Button>
   <Button icon={heroGlobeIcon} variant="primary" className="h-8">Visit</Button>
 {/snippet}
 
@@ -223,10 +349,10 @@
 <h1>Page Header</h1>
 <p>A composite component that combines breadcrumbs and tabs for page navigation.</p>
 
-<ComponentExample preview={false} code={heroCode}>
+<ComponentExample code={heroCode}>
   <div class="w-full">
     <PageHeader
-      className="w-full"
+      class="w-full"
       breadcrumbs={heroBreadcrumbs}
       tabs={heroTabs}
       defaultTab="overview"
@@ -252,8 +378,10 @@
 
 <p><strong>3. Import from your local path</strong></p>
 <Snippet
-  code={`import PageHeader from '@dxd/kumo/custom/PageHeader.svelte';`}
-  lang="svelte"
+  code={`// The path depends on your kumo.json blocksDir setting
+// Default: src/components/kumo/
+import { PageHeader } from "./components/kumo/page-header/page-header";`}
+  lang="js"
 />
 
 <h2>Usage</h2>

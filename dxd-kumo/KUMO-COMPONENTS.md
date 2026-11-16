@@ -1633,16 +1633,28 @@ import PageHeader from '@dxd/kumo/components/page-header';
 ```
 
 ```svelte
+<script>
+  import { Breadcrumbs, Button, Icon, PageHeader } from '@dxd/kumo';
+</script>
+
+{#snippet breadcrumbs()}
+  <Breadcrumbs>
+    <Breadcrumbs.Link href="#">Home</Breadcrumbs.Link>
+    <Breadcrumbs.Separator />
+    <Breadcrumbs.Link href="#">Projects</Breadcrumbs.Link>
+    <Breadcrumbs.Separator />
+    <Breadcrumbs.Current>My Project</Breadcrumbs.Current>
+  </Breadcrumbs>
+{/snippet}
+
 <PageHeader
-  breadcrumbs={breadcrumbs}
+  {breadcrumbs}
   tabs={[
-    { label: "Overview", value: "overview" },
-    { label: "Settings", value: "settings" },
+    { label: 'Overview', value: 'overview' },
+    { label: 'Settings', value: 'settings' },
   ]}
   defaultTab="overview"
-  onValueChange={(value) => {
-    console.log(value);
-  }}
+  onValueChange={(value) => console.log(value)}
 />
 ```
 
