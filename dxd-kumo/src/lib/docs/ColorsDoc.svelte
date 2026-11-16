@@ -7,6 +7,203 @@
   import LayerCardPrimary from '../custom/LayerCardPrimary.svelte';
   import LayerCardSecondary from '../custom/LayerCardSecondary.svelte';
   import Table from '../custom/table-compound.js';
+  import EChart from '../custom/EChart.svelte';
+  import { useIsDarkMode } from './use-is-dark-mode.svelte.js';
+
+  // ECharts modules for the demo charts — mirrors upstream ColorDemo.tsx.
+  import * as echarts from 'echarts/core';
+  import { BarChart, HeatmapChart, LineChart, PieChart } from 'echarts/charts';
+  import {
+    AxisPointerComponent,
+    GridComponent,
+    LegendComponent,
+    TooltipComponent,
+    VisualMapComponent,
+  } from 'echarts/components';
+  import { CanvasRenderer } from 'echarts/renderers';
+
+  echarts.use([
+    BarChart,
+    HeatmapChart,
+    LineChart,
+    PieChart,
+    AxisPointerComponent,
+    GridComponent,
+    LegendComponent,
+    TooltipComponent,
+    VisualMapComponent,
+    CanvasRenderer,
+  ]);
+
+  const isDarkMode = useIsDarkMode();
+
+  // ─── Demo data — mirrors upstream ColorDemo.tsx ─────────────────────────────
+  const BAR_LABELS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  const CACHE_DATA = {
+    Hit: [18200, 19400, 21000, 20500, 22100, 16800, 15200],
+    Miss: [4200, 4800, 5100, 4900, 5300, 3900, 3600],
+    Revalidated: [2800, 3100, 3300, 3200, 3500, 2600, 2400],
+    Expired: [1100, 1200, 1300, 1250, 1400, 1050, 950],
+    Unknown: [900, 1000, 1100, 1050, 1150, 850, 780],
+  };
+  const semanticBarSeries = $derived([
+    { name: 'Hit', data: CACHE_DATA.Hit, color: String(ChartPalette.semantic('Success', isDarkMode())), type: 'bar', stack: 'total', barWidth: 28 },
+    { name: 'Miss', data: CACHE_DATA.Miss, color: String(ChartPalette.semantic('Attention', isDarkMode())), type: 'bar', stack: 'total', barWidth: 28 },
+    { name: 'Revalidated', data: CACHE_DATA.Revalidated, color: String(ChartPalette.semantic('Neutral', isDarkMode())), type: 'bar', stack: 'total', barWidth: 28 },
+    { name: 'Expired', data: CACHE_DATA.Expired, color: String(ChartPalette.semantic('Warning', isDarkMode())), type: 'bar', stack: 'total', barWidth: 28 },
+    { name: 'Unknown', data: CACHE_DATA.Unknown, color: String(ChartPalette.semantic('Disabled', isDarkMode())), type: 'bar', stack: 'total', barWidth: 28 },
+  ]);
+  const semanticBarOption = $derived({
+    backgroundColor: 'transparent',
+    grid: { left: 56, right: 16, top: 40, bottom: 40 },
+    legend: { top: 4, left: 0, itemWidth: 10, itemHeight: 10, icon: 'circle', textStyle: { fontSize: 11 } },
+    tooltip: { trigger: 'axis' },
+    xAxis: { type: 'category', data: BAR_LABELS, axisLine: { show: false }, axisTick: { show: false } },
+    yAxis: { type: 'value', axisLine: { show: false }, axisTick: { show: false }, splitLine: { lineStyle: { type: 'dashed', opacity: 0.5 } } },
+    series: semanticBarSeries,
+  });
+
+  const HEATMAP_HOURS = ['00:00', '06:00', '12:00', '18:00'];
+  const HEATMAP_DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  const HEATMAP_VALUES = [
+    [4, 12, 24, 36],
+    [6, 14, 26, 38],
+    [8, 16, 28, 40],
+    [10, 18, 30, 42],
+    [12, 20, 32, 44],
+    [14, 22, 34, 46],
+    [16, 24, 36, 48],
+  ];
+  const heatmapScale = $derived(ChartPalette.sequential('blues', isDarkMode()));
+  const heatmapMax = $derived(Math.max(...HEATMAP_VALUES.flat()));
+  const heatmapData = $derived(
+    HEATMAP_DAYS.flatMap((_, dayIndex) =>
+      HEATMAP_HOURS.map((_, hourIndex) => [hourIndex, dayIndex, HEATMAP_VALUES[dayIndex][hourIndex]]),
+    ),
+  );
+  const heatmapPieces = $derived.by(() => {
+    const stepSize = Math.max(1, Math.ceil((heatmapMax + 1) / heatmapScale.length));
+    return heatmapScale.map((color, i) => {
+      const min = i * stepSize;
+      const max = i === heatmapScale.length - 1 ? heatmapMax : (i + 1) * stepSize - 1;
+      return { min, max, color, label: `${min}\u2013${max}` };
+    });
+  });
+  const heatmapOption = $derived({
+    backgroundColor: 'transparent',
+    grid: { left: 72, right: 24, top: 20, bottom: 70 },
+    // `dangerousHtmlFormatter` is the key EChart honours; a plain `formatter`
+    // is dropped by its tooltip transform (security), leaving no tooltip at all.
+    tooltip: {
+      position: 'top',
+      dangerousHtmlFormatter: (params) => {
+        const p = Array.isArray(params) ? params[0] : params;
+        const point = p?.data;
+        if (!point) return '';
+        const [hourIndex, dayIndex, value] = point;
+        const day = HEATMAP_DAYS[dayIndex] ?? '';
+        const hour = HEATMAP_HOURS[hourIndex] ?? '';
+        return `${day} ${hour}<br/>Request density: ${value}`;
+      },
+    },
+    xAxis: { type: 'category', data: HEATMAP_HOURS, splitArea: { show: true }, axisLine: { show: false }, axisTick: { show: false } },
+    yAxis: { type: 'category', data: HEATMAP_DAYS, splitArea: { show: true }, axisLine: { show: false }, axisTick: { show: false } },
+    visualMap: {
+      type: 'piecewise',
+      show: true,
+      dimension: 2,
+      orient: 'horizontal',
+      left: 'center',
+      bottom: 16,
+      itemWidth: 16,
+      itemHeight: 10,
+      textStyle: { fontSize: 11 },
+      pieces: heatmapPieces,
+    },
+    series: [
+      {
+        type: 'heatmap',
+        data: heatmapData,
+        label: { show: false },
+        itemStyle: {
+          borderColor: isDarkMode() ? '#1F2937' : '#bcd8fa',
+          borderWidth: 0.5,
+        },
+      },
+    ],
+  });
+
+  const SIX_SERIES = ['US', 'EU', 'APAC', 'LATAM', 'MEA', 'Other'];
+  const REGION_BASELINES = [4820, 3610, 2190, 1120, 640, 870];
+  const LINE_TIMESTAMPS = (() => {
+    const end = Date.now();
+    const step = 6 * 60 * 60 * 1000;
+    return Array.from({ length: 28 }, (_, i) => end - (27 - i) * step);
+  })();
+  const LINE_STYLE_BY_SERIES = { US: 'dashed', EU: 'solid', APAC: 'dashed', LATAM: 'solid', MEA: 'dotted', Other: 'solid' };
+  const lineSeries = $derived(
+    SIX_SERIES.map((name, i) => ({
+      name,
+      type: 'line',
+      data: LINE_TIMESTAMPS.map(
+        (ts, j) =>
+          [
+            ts,
+            Math.max(
+              0,
+              Math.round(
+                REGION_BASELINES[i] * (0.8 + 0.4 * Math.sin(j * 0.4 + i)) +
+                  (Math.random() - 0.5) * REGION_BASELINES[i] * 0.15,
+              ),
+            ),
+          ],
+      ),
+      color: String(ChartPalette.categorical(i, isDarkMode())),
+      showSymbol: false,
+      lineStyle: { width: 2, type: LINE_STYLE_BY_SERIES[name] ?? 'solid' },
+    })),
+  );
+  const lineChartOption = $derived({
+    backgroundColor: 'transparent',
+    legend: { top: 4, left: 0, itemWidth: 10, itemHeight: 10, icon: 'circle', textStyle: { fontSize: 11 } },
+    grid: { left: 56, right: 16, top: 52, bottom: 40 },
+    tooltip: { trigger: 'axis' },
+    xAxis: { type: 'time', name: 'Time (UTC)', axisLine: { show: false }, axisTick: { show: false } },
+    // The axis name sits above the grid's top edge; the grid starts at 52 so it
+    // clears the legend row (top: 4) instead of overlapping it.
+    yAxis: {
+      type: 'value',
+      name: 'Requests',
+      nameLocation: 'end',
+      nameGap: 12,
+      axisLine: { show: false },
+      axisTick: { show: false },
+      splitLine: { lineStyle: { type: 'dashed', opacity: 0.5 } },
+    },
+    series: lineSeries,
+  });
+
+  const COUNTRY_SLICES = [
+    { name: 'United States', value: 2000 },
+    { name: 'United Kingdom', value: 1500 },
+    { name: 'Germany', value: 1000 },
+    { name: 'France', value: 500 },
+    { name: 'Japan', value: 300 },
+    { name: 'Canada', value: 250 },
+  ];
+  const donutOption = $derived({
+    color: COUNTRY_SLICES.map((_, i) => String(ChartPalette.categorical(i, isDarkMode()))),
+    backgroundColor: 'transparent',
+    tooltip: { trigger: 'item', formatter: '{b}: {c} req ({d}%)' },
+    series: [
+      {
+        type: 'pie',
+        radius: ['42%', '70%'],
+        data: COUNTRY_SLICES,
+        label: { show: true, formatter: '{b}' },
+      },
+    ],
+  });
 
   // Semantic token names — mirrors ChartSemanticColorName in upstream Color.ts.
   const semanticColorNames = [
@@ -21,8 +218,8 @@
   // Categorical palette slots, indexed 0..5.
   const categoricalColorIndices = Array.from({ length: 6 }, (_, i) => i);
 
-  // Sequential scale steps ("blues" palette, light-mode ordering).
-  const sequentialScale = ChartPalette.sequential('blues', false);
+  // Sequential scale steps ("blues" palette) for the active theme.
+  const sequentialScale = $derived(ChartPalette.sequential('blues', isDarkMode()));
 
   // Quick-reference rows for the color systems table.
   const colorSystemRows = [
@@ -109,8 +306,10 @@
   }
 
   // Categorical palette with deuteranopia applied — same length as the palette.
-  const cvdColors = categoricalColorIndices.map((index) =>
-    simulateCvdHex(String(ChartPalette.categorical(index, false))),
+  const cvdColors = $derived(
+    categoricalColorIndices.map((index) =>
+      simulateCvdHex(String(ChartPalette.categorical(index, isDarkMode()))),
+    ),
   );
 </script>
 
@@ -197,10 +396,10 @@
               <div class="flex items-center gap-2">
                 <div
                   class="chart-swatch size-5 rounded"
-                  style:background-color={ChartPalette.semantic(name, false)}
+                  style:background-color={ChartPalette.semantic(name, isDarkMode())}
                 ></div>
                 <span class="font-mono text-xs">
-                  {ChartPalette.semantic(name, false)}
+                  {ChartPalette.semantic(name, isDarkMode())}
                 </span>
               </div>
             </Table.Cell>
@@ -208,6 +407,13 @@
         </Table.Row>
       </Table.Body>
     </Table>
+  </LayerCardPrimary>
+</LayerCard>
+
+<LayerCard>
+  <LayerCardSecondary>Bar chart — cache status by day (semantic tokens)</LayerCardSecondary>
+  <LayerCardPrimary class="overflow-visible">
+    <EChart {echarts} options={semanticBarOption} height={260} isDarkMode={isDarkMode()} />
   </LayerCardPrimary>
 </LayerCard>
 
@@ -243,11 +449,11 @@
                   class="chart-swatch size-5 rounded"
                   style:background-color={ChartPalette.categorical(
                     colorIdx,
-                    false,
+                    isDarkMode(),
                   )}
                 ></div>
                 <span class="font-mono text-xs">
-                  {ChartPalette.categorical(colorIdx, false)}
+                  {ChartPalette.categorical(colorIdx, isDarkMode())}
                 </span>
               </div>
             </Table.Cell>
@@ -306,6 +512,20 @@
         </Table.Row>
       </Table.Body>
     </Table>
+  </LayerCardPrimary>
+</LayerCard>
+
+<LayerCard>
+  <LayerCardSecondary>Donut chart — traffic by country</LayerCardSecondary>
+  <LayerCardPrimary class="overflow-visible">
+    <EChart {echarts} options={donutOption} height={300} isDarkMode={isDarkMode()} />
+  </LayerCardPrimary>
+</LayerCard>
+
+<LayerCard>
+  <LayerCardSecondary>Line chart — requests by region</LayerCardSecondary>
+  <LayerCardPrimary class="overflow-visible">
+    <EChart {echarts} options={lineChartOption} height={260} isDarkMode={isDarkMode()} />
   </LayerCardPrimary>
 </LayerCard>
 
@@ -370,5 +590,11 @@
         </Table.Row>
       </Table.Body>
     </Table>
+  </LayerCardPrimary>
+</LayerCard>
+<LayerCard>
+  <LayerCardSecondary>Heatmap — request density by day and hour (sequential scale)</LayerCardSecondary>
+  <LayerCardPrimary class="overflow-visible">
+    <EChart {echarts} options={heatmapOption} height={300} isDarkMode={isDarkMode()} />
   </LayerCardPrimary>
 </LayerCard>
