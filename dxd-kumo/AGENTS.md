@@ -45,7 +45,7 @@ Komponen UI Svelte 5 (runes) di atas bits-ui, dipaketkan sebagai `@dxd/kumo`.
 | Halaman dokumen (hash route) | `src/lib/docs/*Doc.svelte` (69 file) |
 | Komponen pendukung dokumen | `src/lib/docs/*.svelte` (ComponentExample, Snippet, PropsTable, ColorTokenReference, …) |
 | Sumber props tiap halaman | `src/lib/docs/component-registry.js` (166 key) |
-| Test | `tests/*.test.js` (108 file) |
+| Test | `tests/*.test.js` (109 file) |
 | Snippet hasil tempel (fixture) | `tests/fixtures/pasted/*.svelte` (56, hasil generate) |
 | Token warna | `src/tokens.css` |
 | Daftar token (hasil generate) | `src/lib/docs/color-tokens.js` |
@@ -187,6 +187,7 @@ kalau butuh prop atau contoh satu komponen, buka ke sana.
 | `DropdownMenu` | Menu konteks dengan submenu dan checkbox | `#dropdown` |
 | `Popover` | Panel mengambang dengan panah dan judul | `#popover` |
 | `Select` | Dropdown pilihan tunggal atau ganda | `#select` |
+| `Tooltip` | Keterangan saat hover atau fokus | `#tooltip` |
 
 Komponen lain yang sudah ada di paket tapi belum masuk daftar di atas: lihat
 `KUMO-COMPONENTS.md` (katalog hasil generate, memuat semua komponen beserta props

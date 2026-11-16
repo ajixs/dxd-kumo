@@ -1,15 +1,18 @@
 <script>
-  import { Button, DropdownMenu } from '@dxd/kumo';
+  import { Button, Collapsible } from '@dxd/kumo';
+
+  let open = $state(false);
 </script>
 
-<DropdownMenu.Root>
-  <DropdownMenu.Trigger>
-    {#snippet render(props)}<Button {...props}>Open</Button>{/snippet}
-  </DropdownMenu.Trigger>
-  <DropdownMenu.Content>
-    <DropdownMenu.Item onclick={() => console.log('edit')}>Edit</DropdownMenu.Item>
-    <DropdownMenu.Item>Duplicate</DropdownMenu.Item>
-    <DropdownMenu.Separator />
-    <DropdownMenu.LinkItem href="/settings">Settings</DropdownMenu.LinkItem>
-  </DropdownMenu.Content>
-</DropdownMenu.Root>
+<Collapsible.Root bind:open>
+  <Collapsible.Trigger>
+    {#snippet render(props)}
+      <Button variant="secondary" size="sm" {...props}>
+        {open ? 'Hide details' : 'Show details'}
+      </Button>
+    {/snippet}
+  </Collapsible.Trigger>
+  <Collapsible.Panel class="mt-3 rounded-lg bg-kumo-tint p-4">
+    Custom styled panel content.
+  </Collapsible.Panel>
+</Collapsible.Root>

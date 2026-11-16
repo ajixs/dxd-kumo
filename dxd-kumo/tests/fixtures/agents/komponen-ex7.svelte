@@ -1,14 +1,13 @@
 <script>
-  import { Checkbox } from '@dxd/kumo';
-
-  let preferences = $state(['email']);
+  import { LinkButton, Icon } from '@dxd/kumo';
 </script>
 
-<Checkbox.Group
-  legend="Email preferences"
-  description="Choose how you'd like to receive updates"
-  bind:value={preferences}
->
-  <Checkbox.Item value="email" label="Email notifications" />
-  <Checkbox.Item value="sms" label="SMS notifications" />
-</Checkbox.Group>
+{#snippet externalIcon()}
+  <Icon name="arrow-square-out" size={16} />
+{/snippet}
+
+<LinkButton href="/components/link" variant="secondary">Read docs</LinkButton>
+<LinkButton href="https://developers.cloudflare.com" variant="ghost"
+  icon={externalIcon} external>
+  Cloudflare Docs
+</LinkButton>

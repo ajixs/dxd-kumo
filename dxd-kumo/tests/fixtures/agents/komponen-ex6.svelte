@@ -1,7 +1,11 @@
 <script>
-  import { Checkbox } from '@dxd/kumo';
+  import { Button, Icon } from '@dxd/kumo';
 </script>
 
-<Checkbox label="Accept terms" />
-<Checkbox label="I agree" checked />
-<Checkbox label="Select all" indeterminate />
+{#snippet plusIcon()}
+  <Icon name="plus" size={16} />
+{/snippet}
+
+<Button variant="primary">Save</Button>
+<Button variant="secondary" icon={plusIcon}>Create Worker</Button>
+<Button variant="secondary" shape="square" icon={plusIcon} aria-label="Add item" />

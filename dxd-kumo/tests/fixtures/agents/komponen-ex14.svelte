@@ -1,12 +1,7 @@
 <script>
-  import { Select } from '@dxd/kumo';
+  import { CodeHighlighted } from '@dxd/kumo';
 
-  const fruits = [
-    { value: 'apple', label: 'Apple' },
-    { value: 'banana', label: 'Banana' },
-  ];
-
-  let value = $state('apple');
+  const code = ['const a = 1;', 'const b = 2;'].join('\n');
 </script>
 
-<Select label="Fruit" items={fruits} bind:value />
+<CodeHighlighted {code} lang="ts" showLineNumbers showCopyButton />

@@ -1,20 +1,19 @@
 <script>
-  import { DropdownMenu } from '@dxd/kumo';
+  import { Combobox } from '@dxd/kumo';
 
-  let language = $state('en');
+  const fruits = ['Apple', 'Apricot', 'Banana', 'Blackberry'];
+
+  let value = $state('');
 </script>
 
-<DropdownMenu.Root>
-  <DropdownMenu.Trigger>Language</DropdownMenu.Trigger>
-  <DropdownMenu.Content>
-    <DropdownMenu.Sub>
-      <DropdownMenu.SubTrigger>Language</DropdownMenu.SubTrigger>
-      <DropdownMenu.SubContent>
-        <DropdownMenu.RadioGroup bind:value={language}>
-          <DropdownMenu.RadioItem value="en">English</DropdownMenu.RadioItem>
-          <DropdownMenu.RadioItem value="de">Deutsch</DropdownMenu.RadioItem>
-        </DropdownMenu.RadioGroup>
-      </DropdownMenu.SubContent>
-    </DropdownMenu.Sub>
-  </DropdownMenu.Content>
-</DropdownMenu.Root>
+<Combobox items={fruits} bind:value>
+  <Combobox.TriggerInput placeholder="Pick a fruit" />
+  <Combobox.Content>
+    <Combobox.Empty />
+    <Combobox.List>
+      {#snippet children(item)}
+        <Combobox.Item value={item}>{item}</Combobox.Item>
+      {/snippet}
+    </Combobox.List>
+  </Combobox.Content>
+</Combobox>

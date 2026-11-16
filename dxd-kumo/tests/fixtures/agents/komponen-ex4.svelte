@@ -1,13 +1,18 @@
 <script>
-  import { LinkButton, Icon } from '@dxd/kumo';
+  import { Banner, Icon } from '@dxd/kumo';
 </script>
 
-{#snippet externalIcon()}
-  <Icon name="arrow-square-out" size={16} />
+{#snippet description()}
+  Your changes are saved and will be live in a few minutes.
 {/snippet}
 
-<LinkButton href="/components/link" variant="secondary">Read docs</LinkButton>
-<LinkButton href="https://developers.cloudflare.com" variant="ghost"
-  icon={externalIcon} external>
-  Cloudflare Docs
-</LinkButton>
+{#snippet action()}
+  <a href="/settings">Review settings</a>
+{/snippet}
+
+<Banner
+  variant="default"
+  title="Changes saved"
+  {description}
+  {action}
+/>

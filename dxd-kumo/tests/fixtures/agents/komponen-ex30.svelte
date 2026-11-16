@@ -1,14 +1,25 @@
 <script>
-  import { Autocomplete } from '@dxd/kumo';
+  import { Button, Popover } from '@dxd/kumo';
 
-  const fruits = ['Apple', 'Banana', 'Cherry'];
-  let value = $state('');
+  // DOMRect baris tabel, diambil saat tombolnya diklik.
+  let rect = $state(null);
+  let open = $state(false);
+
+  function pick(event) {
+    rect = event.currentTarget.closest('tr').getBoundingClientRect();
+    open = true;
+  }
 </script>
 
-<Autocomplete items={fruits} bind:value>
-  <Autocomplete.InputGroup placeholder="Search fruit…" />
-  <Autocomplete.Content>
-    <Autocomplete.Empty>No results</Autocomplete.Empty>
-    <Autocomplete.List />
-  </Autocomplete.Content>
-</Autocomplete>
+<Button onclick={pick}>Actions</Button>
+
+<Popover.Root bind:open>
+  <Popover.Portal>
+    <Popover.Positioner side="left" anchor={{ getBoundingClientRect: () => rect }}>
+      <Popover.Popup class="w-72">
+        <Popover.Title>Row actions</Popover.Title>
+        <Popover.Description>Anchored to the row, not to the button.</Popover.Description>
+      </Popover.Popup>
+    </Popover.Positioner>
+  </Popover.Portal>
+</Popover.Root>

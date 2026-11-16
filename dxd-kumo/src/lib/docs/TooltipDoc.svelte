@@ -19,15 +19,13 @@
 <\/script>
 
 {#snippet child({ props })}
-  <Button {...props} />
+  <Button {...props}>Hover me</Button>
 {/snippet}
 
-<Tooltip content="Tooltip text" {child}>
-  Hover me
-</Tooltip>`;
+<Tooltip content="Tooltip text" {child} />`;
 
   const basicCode = `<script>
-  import { Button, Icon, Tooltip } from '@dxd/kumo';
+  import { Button, Icon, Tooltip, TooltipProvider } from '@dxd/kumo';
 <\/script>
 
 {#snippet plusIcon()}
@@ -35,10 +33,12 @@
 {/snippet}
 
 {#snippet child({ props })}
-  <Button {...props} shape="square" icon={plusIcon} aria-label="Add" />
+  <Button {...props} shape="square" icon={plusIcon} aria-label="Add new item" />
 {/snippet}
 
-<Tooltip content="Add" {child} />`;
+<TooltipProvider>
+  <Tooltip content="Add new item" {child} />
+</TooltipProvider>`;
 
   const multipleCode = `<script>
   import { Button, Icon, Tooltip } from '@dxd/kumo';
@@ -90,34 +90,44 @@
     'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco.';
 <\/script>
 
-{#snippet child({ props })}
-  <Button {...props} variant="secondary" />
+{#snippet leftChild({ props })}
+  <Button {...props} variant="secondary">Near left edge</Button>
+{/snippet}
+
+{#snippet centerChild({ props })}
+  <Button {...props} variant="secondary">Centered</Button>
+{/snippet}
+
+{#snippet rightChild({ props })}
+  <Button {...props} variant="secondary">Near right edge</Button>
 {/snippet}
 
 <div class="flex w-full flex-wrap justify-between gap-2">
-  <Tooltip content={longContent} side="bottom" {child}>Near left edge</Tooltip>
-  <Tooltip content={longContent} side="bottom" {child}>Centered</Tooltip>
-  <Tooltip content={longContent} side="bottom" {child}>Near right edge</Tooltip>
+  <Tooltip content={longContent} side="bottom" child={leftChild} />
+  <Tooltip content={longContent} side="bottom" child={centerChild} />
+  <Tooltip content={longContent} side="bottom" child={rightChild} />
 </div>`;
 
   const delayCode = `<script>
   import { Button, Tooltip } from '@dxd/kumo';
 <\/script>
 
-{#snippet child({ props })}
-  <Button {...props} variant="secondary" />
+{#snippet slowChild({ props })}
+  <Button {...props} variant="secondary">1s open delay</Button>
+{/snippet}
+
+{#snippet lingerChild({ props })}
+  <Button {...props} variant="secondary">500ms close delay</Button>
+{/snippet}
+
+{#snippet instantChild({ props })}
+  <Button {...props} variant="secondary">Instant + 1s close</Button>
 {/snippet}
 
 <div class="flex flex-wrap gap-4">
-  <Tooltip content="Opens after 1 second" delay={1000} {child}>
-    1s open delay
-  </Tooltip>
-  <Tooltip content="Stays open 500ms after leaving" closeDelay={500} {child}>
-    500ms close delay
-  </Tooltip>
-  <Tooltip content="Instant open, stays 1s" delay={0} closeDelay={1000} {child}>
-    Instant + 1s close
-  </Tooltip>
+  <Tooltip content="Opens after 1 second" delay={1000} child={slowChild} />
+  <Tooltip content="Stays open 500ms after leaving" closeDelay={500} child={lingerChild} />
+  <Tooltip content="Instant open, stays 1s" delay={0} closeDelay={1000} child={instantChild} />
 </div>`;
 
   const providerCode = `<script>

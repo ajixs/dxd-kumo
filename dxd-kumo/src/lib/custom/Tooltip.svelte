@@ -131,6 +131,12 @@
           {side}
           {align}
           sideOffset={10}
+          // bits-ui's TooltipContentState does not publish `role`, so the popup
+          // rendered as a plain <div>: measured in the browser, the element exists
+          // with data-state="delayed-open" but `[role="tooltip"]` matched nothing.
+          // Base UI sets it, and without it screen readers never announce the
+          // tooltip that `aria-describedby` points at.
+          role="tooltip"
           class={cn(
             tooltipVariants({ side }),
             // Upstream constrains this to Base UI's `--available-width`. bits-ui

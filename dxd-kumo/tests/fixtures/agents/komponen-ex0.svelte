@@ -1,7 +1,14 @@
 <script>
-  import { Badge } from '@dxd/kumo';
+  import { Autocomplete } from '@dxd/kumo';
+
+  const fruits = ['Apple', 'Banana', 'Cherry'];
+  let value = $state('');
 </script>
 
-<Badge>Default</Badge>
-<Badge variant="success">Active</Badge>
-<Badge variant="red" appearance="dot">Offline</Badge>
+<Autocomplete items={fruits} bind:value>
+  <Autocomplete.InputGroup placeholder="Search fruit…" />
+  <Autocomplete.Content>
+    <Autocomplete.Empty>No results</Autocomplete.Empty>
+    <Autocomplete.List />
+  </Autocomplete.Content>
+</Autocomplete>

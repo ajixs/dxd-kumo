@@ -10,6 +10,61 @@ perintah, token, dan jebakan tetap di `AGENTS.md`.
 Urutan bagian mengikuti abjad. Satu komponen = satu bagian `##`, dengan tabel
 prop, contoh yang bisa ditempel, dan perilaku yang perlu diketahui.
 
+## AutoComplete
+
+Input dengan daftar saran. Memakai compound namespace.
+
+```svelte
+<script>
+  import { Autocomplete } from '@dxd/kumo';
+
+  const fruits = ['Apple', 'Banana', 'Cherry'];
+  let value = $state('');
+</script>
+
+<Autocomplete items={fruits} bind:value>
+  <Autocomplete.InputGroup placeholder="Search fruit…" />
+  <Autocomplete.Content>
+    <Autocomplete.Empty>No results</Autocomplete.Empty>
+    <Autocomplete.List />
+  </Autocomplete.Content>
+</Autocomplete>
+```
+
+**Root-nya adalah `Autocomplete` itu sendiri, bukan `Autocomplete.Root`.** Namespace
+tidak punya key `Root`, jadi `<Autocomplete.Root>` bernilai `undefined` dan
+merender kosong tanpa error.
+
+Bagian: `InputGroup`, `Content`, `List`, `Item`, `Group`, `GroupLabel`,
+`Separator`, `Empty`, `Collection`, dan `useFilter`.
+
+`<Autocomplete.List />` boleh kosong: ia membaca `items` dari context Root dan
+merender tiap item sendiri. Isi dengan children hanya kalau kamu mau menyusun
+`Group`/`Item` manual.
+
+Filter:
+
+```svelte
+<script>
+  import { Autocomplete } from '@dxd/kumo';
+  const { contains } = Autocomplete.useFilter();
+</script>
+```
+
+`contains` sudah accent-insensitive, jadi "cestina" menemukan "Čeština". Jangan
+menulis `toLowerCase().includes()` sendiri.
+
+`size` diletakkan di **`Autocomplete.InputGroup`**, bukan di `Root`:
+
+```svelte
+<Autocomplete.InputGroup size="sm" placeholder="Search…" />
+```
+
+Popup tidak dirender saat tidak ada hasil. Ini ditangani lewat atribut
+`data-kumo-empty` plus aturan `display: none !important` di `binding.css`.
+Jangan pakai class `hidden`: bits-ui menulis `display` sebagai inline style, dan
+inline style mengalahkan class.
+
 ## Badge
 
 Label status kecil. 17 variant, 2 appearance.
@@ -440,143 +495,149 @@ pernah terpotong. Demo di dokumen membungkusnya dengan `class="w-80"` atau
 baru, lakukan hal yang sama, dan pastikan snippet menampilkan pembungkus yang
 sama.
 
-## Popover
+## CodeHighlighted
 
-Panel mengambang yang menempel pada trigger, dengan panah, judul, dan deskripsi.
+Blok kode dengan syntax highlighting Shiki. Shiki dimuat malas dan dipakai
+bersama, jadi tidak ada provider yang perlu dipasang.
 
 ```svelte
 <script>
-  import { Button, Popover } from '@dxd/kumo';
+  import { CodeHighlighted } from '@dxd/kumo';
+
+  const code = ['const a = 1;', 'const b = 2;'].join('\n');
 </script>
 
-<Popover.Root>
-  <Popover.Trigger>
-    {#snippet render({ props })}<Button {...props}>Open</Button>{/snippet}
-  </Popover.Trigger>
-  <Popover.Portal>
-    <Popover.Positioner>
-      <Popover.Popup class="w-72">
-        <Popover.Arrow />
-        <Popover.Title>Notifications</Popover.Title>
-        <Popover.Description>You are all caught up.</Popover.Description>
-        <div class="mt-3">
-          <Popover.Close>Close</Popover.Close>
-        </div>
-      </Popover.Popup>
-    </Popover.Positioner>
-  </Popover.Portal>
-</Popover.Root>
+<CodeHighlighted {code} lang="ts" showLineNumbers showCopyButton />
 ```
-
-Bagian: `Root`, `Trigger`, `Portal`, `Backdrop`, `Positioner`, `Popup`, `Arrow`,
-`Viewport`, `Content`, `Title`, `Description`, `Close`.
-
-### Root dan Trigger
-
-| Bagian | Prop |
-| --- | --- |
-| `Root` | `open` (`bind:open`), `defaultOpen`, `onOpenChange`, `modal` |
-| `Trigger` | `render` (snippet), `openOnHover`, `openDelay` (default `700`) |
-
-- Snippet `render` menerima objek dengan key `props`. Tulis
-  `render({ props })` lalu spread ke elemenmu.
-- `openOnHover` membuka popover saat trigger di-hover, bukan diklik.
-  `openDelay` mengatur jeda dalam milidetik.
-- `aria-haspopup="dialog"` dan `aria-expanded` dipasang otomatis.
-
-### Positioner
 
 | Prop | Nilai | Default |
 | --- | --- | --- |
-| `side` | `top`, `right`, `bottom`, `left` | `bottom` |
-| `sideOffset` | number | `8` |
-| `align` | `start`, `center`, `end` | `center` |
-| `alignOffset` | number | `0` |
-| `anchor` | `{ getBoundingClientRect() }` atau elemen | trigger |
-| `avoidCollisions` | boolean | `true` |
-| `collisionPadding` | number | `8` |
-| `strategy` | `absolute`, `fixed` | `absolute` |
+| `code` | string | `''` |
+| `lang` | `svelte`, `js`, `ts`, `tsx`, `bash`, `css`, `json`, `jsonc` | `'ts'` |
+| `variant` | `default`, `plain` | `default` |
+| `highlightLines` | number[] (satu-basis) | `[]` |
+| `showLineNumbers` | boolean | `false` |
+| `showCopyButton` | boolean | `false` |
+| `labels` | `{ copy, copied }` | `{ copy: 'Copy code', copied: 'Copied!' }` |
+| `class` | string | `''` |
 
-`anchor` adalah cara menempelkan popover ke elemen lain, bukan ke trigger. Ini
-berguna saat trigger dan sasaran ada di pohon komponen berbeda, misalnya tombol
-aksi di dalam baris tabel yang harus menempel ke barisnya.
+Perilaku:
+
+- `variant="default"` merender permukaan bergaris (`rounded-md`, `border`,
+  `bg-kumo-base`). `variant="plain"` menghapus semuanya untuk ditanam di
+  kontainer lain.
+- Bahasa di luar daftar jatuh ke `typescript`, tidak error.
+- Tema tetap: `github-light` di mode terang, `vesper` di mode gelap. Tidak bisa
+  diganti, supaya semua blok kode di satu app seragam.
+- `highlightLines` memakai nomor baris mulai dari 1 dan menghasilkan
+  `.line-highlighted`. Warnanya bisa ditimpa lewat variabel CSS
+  `--kumo-code-highlight-bg` di elemen pembungkus.
+- `showLineNumbers` merender satu `[data-line-number]` per baris, dengan
+  `aria-hidden` supaya tidak dibacakan screen reader.
+- Selama Shiki belum siap, komponen merender teks polos lebih dulu, lalu
+  menggantinya dengan hasil highlight. Kalau Shiki gagal, kode tetap terbaca.
+- `showCopyButton` menaruh tombol ber-`aria-label` yang bisa diganti lewat
+  `labels`.
+
+Yang **tidak ada** di port ini, jangan ditulis di snippet:
+
+| Upstream | Di sini |
+| --- | --- |
+| `@cloudflare/kumo/code` sebagai entry terpisah | tidak ada. Impor dari `@dxd/kumo` atau `@dxd/kumo/components/code`. |
+| `ShikiProvider` | tidak ada. Shiki dimuat sendiri dan dipakai bersama. |
+| `useShikiHighlighter` | tidak ada. Bungkus `CodeHighlighted` dengan `variant="plain"`. |
+| `highlightCode` / `createServerHighlighter` dari `/code/server` | tidak ada. Prerender tetap aman karena teks polos dirender lebih dulu. |
+
+`CodeBlock` (tanpa highlighting) dan `Code` masih ada. `CodeHighlighted`
+menambahkan highlighting di atasnya.
+
+## Collapsible
+
+Disclosure: tombol yang membuka dan menutup satu bagian konten, dengan animasi
+tinggi.
 
 ```svelte
 <script>
-  import { Button, Popover } from '@dxd/kumo';
+  import { Collapsible } from '@dxd/kumo';
 
-  // DOMRect baris tabel, diambil saat tombolnya diklik.
-  let rect = $state(null);
   let open = $state(false);
-
-  function pick(event) {
-    rect = event.currentTarget.closest('tr').getBoundingClientRect();
-    open = true;
-  }
 </script>
 
-<Button onclick={pick}>Actions</Button>
-
-<Popover.Root bind:open>
-  <Popover.Portal>
-    <Popover.Positioner side="left" anchor={{ getBoundingClientRect: () => rect }}>
-      <Popover.Popup class="w-72">
-        <Popover.Title>Row actions</Popover.Title>
-        <Popover.Description>Anchored to the row, not to the button.</Popover.Description>
-      </Popover.Popup>
-    </Popover.Positioner>
-  </Popover.Portal>
-</Popover.Root>
+<Collapsible.Root bind:open>
+  <Collapsible.DefaultTrigger>Show details</Collapsible.DefaultTrigger>
+  <Collapsible.DefaultPanel>
+    Content with border-left accent styling.
+  </Collapsible.DefaultPanel>
+</Collapsible.Root>
 ```
 
-Objeknya cukup punya `getBoundingClientRect`. `DOMRect` hasil
-`getBoundingClientRect()` juga boleh dibungkus begitu. Karena `Root` di sini
-tidak punya `Trigger`, buka popover dengan `bind:open`.
+Bagian: `Root`, `Trigger`, `Panel`, `DefaultTrigger`, `DefaultPanel`.
 
-### Popup dan Title
+### Root
+
+| Prop | Nilai | Default |
+| --- | --- | --- |
+| `open` | boolean (`bind:open`) | — |
+| `defaultOpen` | boolean | `false` |
+| `onOpenChange` | `(open: boolean) => void` | — |
+| `disabled` | boolean | `false` |
+| `class` | string | `''` |
+
+### Trigger dan Panel
 
 | Bagian | Prop |
 | --- | --- |
-| `Popup` | `class`, `style` |
-| `Title` | `children`, `class` |
-| `Description` | `children`, `class` |
-| `Close` | `children`, `class` |
-| `Arrow` | `class` |
+| `Trigger` | `render` (snippet yang menerima props primitif), `class` |
+| `Panel` | `keepMounted`, `forceMount`, `class` |
+| `DefaultTrigger` | `children`, `class` |
+| `DefaultPanel` | `children`, `keepMounted`, `class` |
 
-- `Title` otomatis dipakai sebagai nama aksesibel popover. `Description` menjadi
-  deskripsinya. Selalu pasang `Title`.
-- `Popup` tidak punya lebar bawaan, jadi **beri `class` lebar** seperti `w-72`.
-  Tanpa itu, popover selebar isinya dan bisa melebar keluar layar.
-- `Content` adalah alias lama untuk `Popup`. Masih jalan, tapi pakai `Popup` di
-  kode baru.
-- `Viewport` untuk konten yang perlu scroll. Kalau judul dan panah harus tetap di
-  tempat, taruh daftar yang panjang di dalam `div` ber-`overflow-y-auto` sendiri,
-  bukan di `Popup`.
+`DefaultTrigger` sudah membawa label teks plus ikon caret yang berputar 180°
+saat terbuka. `DefaultPanel` menambahkan aksen border kiri dan spasi standar.
 
-### Perilaku
+Perilaku yang perlu diketahui:
 
-- Escape dan klik di luar menutup popover.
-- Fokus masuk ke popover saat dibuka dan kembali ke trigger saat ditutup.
-- Popover di-portal ke `document.body`. Test harus query `document`, bukan
-  `container`.
-- Variabel CSS `--bits-floating-anchor-width`, `--bits-floating-available-width`,
-  dan `--bits-floating-available-height` tersedia di dalam `Popup`.
+- **Panel yang tertutup benar-benar disembunyikan.** Ini yang tadinya bug:
+  dengan `keepMounted`, bits-ui membiarkan atribut `hidden` kosong, jadi panel
+  tetap terlihat penuh setelah ditutup. Sekarang kedua panel menulis `hidden`
+  sendiri, dan baru melakukannya setelah transisi keluar selesai supaya animasi
+  tutupnya tetap jalan.
+- `keepMounted` menyimpan panel di DOM sehingga isinya tidak hilang: nilai input,
+  posisi scroll, state komponen anak. Panelnya tetap `hidden` saat tertutup.
+- Transisi tinggi memakai
+  `var(--collapsible-panel-height, var(--bits-collapsible-content-height, auto))`.
+  Nama pertama diisi `DefaultPanel` (sudah termasuk margin pembungkus), nama
+  kedua disediakan bits-ui. Kalau hanya memakai nama Base UI, `Panel` polos tidak
+  punya nilainya dan tidak ada transisi sama sekali.
+- Trigger memakai `<button>` dengan `aria-expanded` dan `aria-controls`. Enter
+  dan Space sama-sama men-toggle.
+- Panel tertutup juga `aria-hidden="true"` dan `inert`, jadi isinya tidak bisa
+  di-Tab.
+- `render` di `Trigger` adalah padanan Svelte dari prop `render` upstream:
 
-### Kalau popover tertutup chrome aplikasi
+```svelte
+<script>
+  import { Button, Collapsible } from '@dxd/kumo';
 
-Popup ter-portal dengan `position: absolute` dan `z-index: auto`. Kalau app-mu
-punya topbar atau sidebar dengan `z-index` tinggi (di dokumen ini 85–90), popover
-yang menimpanya akan tergambar **di bawah** chrome itu dan tidak bisa diklik sama
-sekali. Naikkan lapisan portal dari sisi app:
+  let open = $state(false);
+</script>
 
-```css
-body > div[style*='--bits-floating-transform-origin'] {
-  z-index: 95 !important;
-}
+<Collapsible.Root bind:open>
+  <Collapsible.Trigger>
+    {#snippet render(props)}
+      <Button variant="secondary" size="sm" {...props}>
+        {open ? 'Hide details' : 'Show details'}
+      </Button>
+    {/snippet}
+  </Collapsible.Trigger>
+  <Collapsible.Panel class="mt-3 rounded-lg bg-kumo-tint p-4">
+    Custom styled panel content.
+  </Collapsible.Panel>
+</Collapsible.Root>
 ```
 
-`!important` wajib: bits-ui menulis `z-index: auto` di atribut `style` yang sama,
-dan inline style mengalahkan aturan biasa.
+Untuk pola accordion, pegang satu nilai `active` dan buka hanya item yang cocok.
+Jangan pakai `bind:open` per item, karena itu membiarkan banyak item terbuka.
 
 ## Combobox
 
@@ -672,447 +733,6 @@ Bagian: `TriggerInput`, `TriggerMultipleWithInput`, `Trigger`, `TriggerValue`,
 - Popup disembunyikan total saat tidak ada hasil, lewat `data-kumo-empty` plus
   aturan `!important` di `binding.css`. Jangan pakai class `hidden`: bits-ui
   menulis `display` sebagai inline style.
-
-## Select
-
-Dropdown pilihan tunggal atau ganda, dengan label, deskripsi, dan error bawaan.
-
-```svelte
-<script>
-  import { Select } from '@dxd/kumo';
-
-  const fruits = [
-    { value: 'apple', label: 'Apple' },
-    { value: 'banana', label: 'Banana' },
-  ];
-
-  let value = $state('apple');
-</script>
-
-<Select label="Fruit" items={fruits} bind:value />
-```
-
-| Prop | Nilai | Default |
-| --- | --- | --- |
-| `items` | array `{ value, label, disabled }` atau objek `{ key: label }` | — |
-| `value` | string, atau string[] saat `multiple` (`bind:value`) | — |
-| `defaultValue` | sama seperti `value` | — |
-| `onValueChange` | `(value) => void` | — |
-| `multiple` | boolean | `false` |
-| `label` | string | — |
-| `description` | string | — |
-| `error` | string | — |
-| `placeholder` | string | — |
-| `required` | boolean | `false` |
-| `disabled` | boolean | `false` |
-| `loading` | boolean | `false` |
-| `size` | `xs`, `sm`, `base`, `lg` | `base` |
-| `renderValue` | `(value) => string` | — |
-| `labelTooltip` | string | — |
-| `side` / `align` | posisi popup | — |
-| `sideOffset` / `alignOffset` | number | — |
-| `container` | HTMLElement | `document.body` |
-| `class` | string | `''` |
-
-Bagian: `Select` sendiri sebagai root, lalu `Select.Option`, `Select.Group`,
-`Select.GroupLabel`, `Select.Separator`.
-
-Perilaku:
-
-- `label` dirender sebagai label yang benar-benar terhubung ke trigger. Kalau
-  tidak ada label terlihat, **wajib** beri `aria-label` pada `Select`.
-- `error` menggantikan `description` dan memberi trigger ring merah.
-- `size` mengubah tinggi trigger: `xs` 20px, `sm` 26px, `base` 36px, `lg` 40px.
-- `loading` menonaktifkan trigger dan menampilkan spinner.
-- `multiple` membuat `value` menjadi array. Popup **tetap terbuka** setelah
-  memilih, jadi pengguna bisa memilih beberapa sekaligus.
-- `renderValue` mengubah teks di trigger. Saat `value` kosong, `placeholder`
-  yang tampil, bukan hasil `renderValue`.
-- Popup dibatasi setinggi ruang tersedia lalu di-scroll. Daftar 50 opsi pun tidak
-  keluar layar.
-
-### Option dan Group
-
-```svelte
-<script>
-  import { Select } from '@dxd/kumo';
-
-  const foods = [
-    { value: 'apple', label: 'Apple' },
-    { value: 'carrot', label: 'Carrot' },
-  ];
-
-  let value = $state('apple');
-</script>
-
-<Select label="Food" items={foods} bind:value>
-  <Select.Group>
-    <Select.GroupLabel>Fruits</Select.GroupLabel>
-    <Select.Option value="apple">Apple</Select.Option>
-    <Select.Option value="banana">Banana</Select.Option>
-  </Select.Group>
-  <Select.Separator />
-  <Select.Group>
-    <Select.GroupLabel>Vegetables</Select.GroupLabel>
-    <Select.Option value="carrot">Carrot</Select.Option>
-  </Select.Group>
-</Select>
-```
-
-- `Select.Group` merender `role="group"` yang terhubung ke `Select.GroupLabel`
-  lewat `aria-labelledby`, jadi screen reader mengumumkan nama grup.
-- `Select.Option` menerima `disabled`. Opsi yang dinonaktifkan ber-`aria-disabled`
-  dan tidak bisa dipilih, baik dengan klik maupun keyboard.
-- `Select.Separator` merender garis 1px dengan **`role="presentation"`**, bukan
-  `role="separator"`. Ini mengikuti Base UI; jangan "perbaiki" jadi `separator`.
-
-### Yang tidak ada di port ini
-
-`alignItemWithTrigger` tidak tersedia. bits-ui selalu memakai anchored placement,
-jadi popup selalu terbuka di bawah (atau di atas) trigger, tidak pernah menimpa
-trigger dengan opsi terpilih pas di atasnya. Halaman dokumen tetap memuat prosa
-upstream tentang fitur ini, ditambah catatan port yang terlihat.
-
-## DropdownMenu
-
-Menu konteks dengan item, checkbox, radio, submenu, dan link.
-
-```svelte
-<script>
-  import { Button, DropdownMenu } from '@dxd/kumo';
-</script>
-
-<DropdownMenu.Root>
-  <DropdownMenu.Trigger>
-    {#snippet render(props)}<Button {...props}>Open</Button>{/snippet}
-  </DropdownMenu.Trigger>
-  <DropdownMenu.Content>
-    <DropdownMenu.Item onclick={() => console.log('edit')}>Edit</DropdownMenu.Item>
-    <DropdownMenu.Item>Duplicate</DropdownMenu.Item>
-    <DropdownMenu.Separator />
-    <DropdownMenu.LinkItem href="/settings">Settings</DropdownMenu.LinkItem>
-  </DropdownMenu.Content>
-</DropdownMenu.Root>
-```
-
-Bagian: `Root`, `Trigger`, `Content`, `Portal`, `Positioner`, `Popup`, `Item`,
-`LinkItem`, `CheckboxItem`, `Sub`, `SubTrigger`, `SubContent`, `Separator`,
-`RadioGroup`, `RadioItem`, `RadioItemIndicator`, `Shortcut`.
-
-### Trigger
-
-| Prop | Nilai | Default |
-| --- | --- | --- |
-| `render` | snippet | — |
-| `class` | string | `''` |
-
-Snippet `render` menerima props **langsung**, jadi tulis `render(props)` lalu
-`{...props}`. Bentuk `render({ props })` juga diterima, untuk keseragaman dengan
-komponen lain.
-
-### Content
-
-| Prop | Nilai | Default |
-| --- | --- | --- |
-| `sideOffset` | number | `8` |
-| `container` | HTMLElement | `document.body` |
-| `class` | string | `''` |
-
-- Daftar panjang otomatis dibatasi setinggi ruang yang tersedia dan bisa
-  di-scroll, jadi tidak pernah keluar layar.
-- `Content` adalah singkatan untuk `Portal` + `Positioner` + `Popup`. Kalau perlu
-  mengatur posisi sendiri, susun ketiganya manual (lihat bagian Popup).
-
-### Item
-
-| Bagian | Prop |
-| --- | --- |
-| `Item` | `onclick`, `disabled`, `variant` (`default`, `danger`), `class` |
-| `LinkItem` | `href`, `external`, `icon`, `class` |
-| `CheckboxItem` | `checked` (`bind:`), `onCheckedChange`, `disabled`, `class` |
-| `RadioItem` | `value`, `disabled`, `class` |
-| `Shortcut` | `children`, `class` |
-
-- `Item` memakai `onclick` (huruf kecil), bukan `onClick`.
-- `LinkItem` merender `<a href>` sungguhan, jadi bisa dibuka di tab baru dan
-  dibaca screen reader sebagai tautan. Untuk `href` eksternal, `target="_blank"`
-  dan `rel` otomatis dipasang; bisa ditimpa pemanggil.
-- `CheckboxItem` butuh `bind:checked` supaya centangnya ikut berubah.
-- `RadioItem` harus berada di dalam `RadioGroup` yang punya `bind:value`.
-  `RadioItemIndicator` menampilkan tanda centang hanya untuk item terpilih.
-- `variant="danger"` untuk aksi destruktif.
-
-### Submenu
-
-```svelte
-<script>
-  import { DropdownMenu } from '@dxd/kumo';
-
-  let language = $state('en');
-</script>
-
-<DropdownMenu.Root>
-  <DropdownMenu.Trigger>Language</DropdownMenu.Trigger>
-  <DropdownMenu.Content>
-    <DropdownMenu.Sub>
-      <DropdownMenu.SubTrigger>Language</DropdownMenu.SubTrigger>
-      <DropdownMenu.SubContent>
-        <DropdownMenu.RadioGroup bind:value={language}>
-          <DropdownMenu.RadioItem value="en">English</DropdownMenu.RadioItem>
-          <DropdownMenu.RadioItem value="de">Deutsch</DropdownMenu.RadioItem>
-        </DropdownMenu.RadioGroup>
-      </DropdownMenu.SubContent>
-    </DropdownMenu.Sub>
-  </DropdownMenu.Content>
-</DropdownMenu.Root>
-```
-
-Submenu terbuka saat trigger di-hover, saat diklik, dan saat ArrowRight ditekan.
-
-### Portal, Positioner, dan Popup
-
-`Content` sudah membungkus ketiganya. Kalau perlu kendali penuh:
-
-```svelte
-<script>
-  import { DropdownMenu } from '@dxd/kumo';
-</script>
-
-<DropdownMenu.Root>
-  <DropdownMenu.Trigger>Open</DropdownMenu.Trigger>
-  <DropdownMenu.Portal>
-    <DropdownMenu.Positioner sideOffset={8}>
-      {#snippet child({ props })}
-        <DropdownMenu.Popup {...props} class="min-w-56">
-          <DropdownMenu.Item>Edit</DropdownMenu.Item>
-        </DropdownMenu.Popup>
-      {/snippet}
-    </DropdownMenu.Positioner>
-  </DropdownMenu.Portal>
-</DropdownMenu.Root>
-```
-
-Snippet `child` di `Positioner` menerima `{ props }` (dari bits-ui), berbeda dari
-`render` di `Trigger`. Jangan tertukar.
-
-### Perilaku
-
-- Escape menutup menu. Panah atas/bawah memindah highlight. Enter memilih.
-- Klik item menutup menu, kecuali item checkbox/radio di dalam submenu.
-- `aria-haspopup="menu"` dan `aria-expanded` dipasang otomatis di trigger.
-- Menu di-portal ke `document.body`. Test harus query `document`, bukan
-  `container`.
-- Tinggi maksimum memakai rantai fallback
-  `--bits-dropdown-menu-content-available-height` →
-  `--bits-menu-content-available-height` → `--bits-floating-available-height`.
-  bits-ui menamai variabel menurut primitive-nya, dan `Content` serta `SubContent`
-  memakai nama berbeda. Jangan disederhanakan jadi satu nama saja.
-
-## Dialog
-
-Modal dialog dengan backdrop, focus trap, dan tutup lewat Escape.
-
-```svelte
-<script>
-  import { Button, Dialog } from '@dxd/kumo';
-</script>
-
-<Dialog.Root>
-  <Dialog.Trigger>
-    {#snippet render({ props })}<Button {...props}>Open</Button>{/snippet}
-  </Dialog.Trigger>
-  <Dialog class="p-6">
-    <Dialog.Title>Confirm Action</Dialog.Title>
-    <Dialog.Description>This cannot be undone.</Dialog.Description>
-    <Dialog.Close>
-      {#snippet render({ props })}<Button variant="secondary" {...props}>Close</Button>{/snippet}
-    </Dialog.Close>
-  </Dialog>
-</Dialog.Root>
-```
-
-Bagian: `Root`, `Trigger`, `Title`, `Description`, `Close`, dan `Dialog` sendiri
-sebagai kontainer popup. Perhatikan: kontainernya adalah `<Dialog>`, bukan
-`<Dialog.Content>`.
-
-### Root
-
-| Prop | Nilai | Default |
-| --- | --- | --- |
-| `role` | `dialog`, `alertdialog` | `dialog` |
-| `disablePointerDismissal` | boolean | `false` |
-| `open` | boolean (`bind:open`) | `false` |
-| `onOpenChange` | `(open: boolean) => void` | — |
-| `onOpenChangeComplete` | `(open: boolean) => void` | — |
-
-- `role="alertdialog"` untuk aksi destruktif atau konfirmasi. `Dialog.Title` dan
-  `Dialog.Description` otomatis memakai primitive AlertDialog yang sesuai.
-- `disablePointerDismissal` membuat klik di luar dialog **tidak** menutupnya.
-  Gabungkan dengan `role="alertdialog"` untuk konfirmasi yang mengikat.
-
-### Dialog (kontainer)
-
-| Prop | Nilai | Default |
-| --- | --- | --- |
-| `size` | `sm`, `base`, `lg`, `xl` | `base` |
-| `class` | string | — |
-| `style` | string | — |
-| `container` | HTMLElement | `document.body` |
-
-Lebar per size: `sm` 288px, `base` 384px, `lg` 512px, `xl` 768px. `class` bisa
-menimpanya, misalnya `class="max-w-lg"` untuk membatasi di 512px.
-
-### Trigger dan Close
-
-Keduanya menerima snippet `render`. Snippet itu menerima objek dengan key
-`props`:
-
-```svelte
-<script>
-  import { Button, Dialog } from '@dxd/kumo';
-</script>
-
-<Dialog.Root>
-  <Dialog.Trigger>
-    {#snippet render({ props })}<Button {...props}>Open</Button>{/snippet}
-  </Dialog.Trigger>
-  <Dialog>
-    <Dialog.Title>Title</Dialog.Title>
-    <Dialog.Close>
-      {#snippet render({ props })}<Button {...props}>Close</Button>{/snippet}
-    </Dialog.Close>
-  </Dialog>
-</Dialog.Root>
-```
-
-- **`props` wajib di-spread** ke elemenmu, kalau tidak dialog tidak akan terbuka.
-- `Dialog.Trigger` menambahkan `aria-haspopup="dialog"` dan `aria-expanded`.
-- `Dialog.Close` menutup dialog. Boleh lebih dari satu dalam satu dialog.
-
-### Title dan Description
-
-`Dialog.Title` **bukan** `<h2>`. Ia merender `<div role="heading" aria-level="2">`
-dan otomatis dihubungkan ke dialog lewat `aria-labelledby`. Jadi jangan mencari
-`h2` di dalam dialog, dan jangan menambahkan `aria-labelledby` sendiri.
-
-`Dialog.Description` menjadi `aria-describedby`.
-
-Isi keduanya seperti ini, di dalam `<Dialog>`:
-
-    <Dialog.Title>Confirm Action</Dialog.Title>
-    <Dialog.Description>This cannot be undone.</Dialog.Description>
-
-Itu potongan, bukan file utuh — `Dialog.Title` tidak bisa render di luar dialog.
-Contoh lengkap yang bisa ditempel ada di awal bagian ini.
-
-Keduanya opsional secara teknis, tapi dialog tanpa `Title` tidak punya nama
-aksesibel. Selalu pasang.
-
-### Perilaku
-
-- Escape menutup dialog, kecuali `disablePointerDismissal` dipasang.
-- Fokus terkunci di dalam dialog; Tab berulang tidak keluar.
-- Klik backdrop menutup dialog, kecuali `disablePointerDismissal`.
-- Popup di-portal ke `document.body` secara default. Test harus query
-  `document`, bukan `container`.
-- Dialog bisa berisi Select, Combobox, atau DropdownMenu. Semuanya berfungsi di
-  dalam dialog.
-
-## DatePicker
-
-Kalender pemilih tanggal: mode satu tanggal, banyak tanggal, dan rentang.
-
-```svelte
-<script>
-  import { DatePicker } from '@dxd/kumo';
-
-  let date = $state(undefined);
-</script>
-
-<DatePicker mode="single" bind:selected={date} />
-```
-
-| Prop | Nilai | Default |
-| --- | --- | --- |
-| `mode` | `single`, `multiple`, `range` | — (**wajib**) |
-| `selected` | `Date`, `Date[]`, atau `{ from, to }` (`bind:selected`) | — |
-| `onChange` | `(selected) => void` | — |
-| `numberOfMonths` | number | `1` |
-| `disabled` | `Date`, `{ before }`, `{ after }`, `{ dayOfWeek }`, fungsi, atau array | — |
-| `min` | number | — |
-| `max` | number | — |
-| `month` | `Date` (`bind:month`) | — |
-| `onMonthChange` | `(month: Date) => void` | — |
-| `defaultMonth` | `Date` | bulan berjalan |
-| `captionLayout` | `label`, `dropdown` | `label` |
-| `navLayout` | `around`, `after` | — |
-| `showOutsideDays` | boolean | `numberOfMonths === 1` |
-| `fixedWeeks` | boolean | `false` |
-| `startMonth` / `endMonth` | `Date` | — |
-| `weekStartsOn` | `0`–`6` | `0` (Minggu) |
-| `locale` | string, mis. `'id'` atau `'en-US'` | locale runtime |
-| `footer` | snippet | — |
-| `class` | string | `''` |
-
-`onChange` mengikuti penamaan Kumo, bukan `onSelect` milik react-day-picker.
-Bentuk `selected` mengikuti `mode`: satu `Date`, array `Date`, atau objek
-`{ from, to }`.
-
-Perilaku:
-
-- `min` dan `max` berarti **jumlah hari dalam rentang**, hanya berlaku untuk
-  `mode="range"`. Pada `mode="multiple"`, `max` berarti jumlah tanggal maksimum,
-  dan `min` menjadi alias dari `max`.
-- Saat batas `max` tercapai, tanggal yang tersisa otomatis menjadi
-  `aria-disabled="true"`, bukan diam-diam mengabaikan klik.
-- `disabled` menerima satu matcher atau array matcher. Tanggal yang cocok
-  dirender `aria-disabled` dan tidak bisa dipilih.
-- `numberOfMonths={2}` merender dua tabel berdampingan. Tanggal di luar bulan
-  disembunyikan agar tidak muncul dua kali; set `showOutsideDays` untuk
-  menampilkannya.
-- `captionLayout="dropdown"` menambahkan `<select>` bulan (dan tahun bila
-  `startMonth`/`endMonth` diisi). Select-nya ber-`aria-label="Select month"`.
-- `footer` adalah snippet di bawah kalender, untuk info batas pemakaian.
-- `month` + `onMonthChange` untuk mengendalikan bulan yang ditampilkan, dipakai
-  oleh demo preset agar kalender melompat ke rentang yang dipilih.
-
-### Dipadukan dengan Popover
-
-Pola dropdown date picker. Trigger memakai `render` snippet yang menerima
-`props`, lalu `props` itu diteruskan ke `Button`:
-
-```svelte
-<script>
-  import { Button, DatePicker, Icon, Popover } from '@dxd/kumo';
-
-  let date = $state(undefined);
-</script>
-
-<Popover.Root>
-  <Popover.Trigger>
-    {#snippet render({ props })}
-      <Button {...props} variant="outline">
-        {#snippet icon()}
-          <Icon name="calendar" size={16} />
-        {/snippet}
-        {date ? date.toLocaleDateString() : 'Pick a date'}
-      </Button>
-    {/snippet}
-  </Popover.Trigger>
-  <Popover.Portal>
-    <Popover.Content class="p-3">
-      <DatePicker mode="single" bind:selected={date} />
-    </Popover.Content>
-  </Popover.Portal>
-</Popover.Root>
-```
-
-- Snippet `render` menerima objek dengan key `props`. **Destructure sebagai
-  `render({ props })`**, bukan `render(props)`: yang dioper adalah objek, bukan
-  props langsung.
-- `props` wajib di-spread ke elemen trigger (`{...props}`), kalau tidak popover
-  tidak akan pernah terbuka.
-- Untuk rentang, ganti ke `mode="range"` dan `numberOfMonths={2}`.
 
 ## CommandPalette
 
@@ -1338,201 +958,658 @@ Untuk mematikan overlay autofill browser dan password manager:
 `autoFocus` default `true`. `leading` dan `trailing` menerima snippet untuk
 mengganti ikon kiri atau menambah elemen kanan.
 
-## Collapsible
+## DatePicker
 
-Disclosure: tombol yang membuka dan menutup satu bagian konten, dengan animasi
-tinggi.
+Kalender pemilih tanggal: mode satu tanggal, banyak tanggal, dan rentang.
 
 ```svelte
 <script>
-  import { Collapsible } from '@dxd/kumo';
+  import { DatePicker } from '@dxd/kumo';
 
-  let open = $state(false);
+  let date = $state(undefined);
 </script>
 
-<Collapsible.Root bind:open>
-  <Collapsible.DefaultTrigger>Show details</Collapsible.DefaultTrigger>
-  <Collapsible.DefaultPanel>
-    Content with border-left accent styling.
-  </Collapsible.DefaultPanel>
-</Collapsible.Root>
+<DatePicker mode="single" bind:selected={date} />
 ```
 
-Bagian: `Root`, `Trigger`, `Panel`, `DefaultTrigger`, `DefaultPanel`.
+| Prop | Nilai | Default |
+| --- | --- | --- |
+| `mode` | `single`, `multiple`, `range` | — (**wajib**) |
+| `selected` | `Date`, `Date[]`, atau `{ from, to }` (`bind:selected`) | — |
+| `onChange` | `(selected) => void` | — |
+| `numberOfMonths` | number | `1` |
+| `disabled` | `Date`, `{ before }`, `{ after }`, `{ dayOfWeek }`, fungsi, atau array | — |
+| `min` | number | — |
+| `max` | number | — |
+| `month` | `Date` (`bind:month`) | — |
+| `onMonthChange` | `(month: Date) => void` | — |
+| `defaultMonth` | `Date` | bulan berjalan |
+| `captionLayout` | `label`, `dropdown` | `label` |
+| `navLayout` | `around`, `after` | — |
+| `showOutsideDays` | boolean | `numberOfMonths === 1` |
+| `fixedWeeks` | boolean | `false` |
+| `startMonth` / `endMonth` | `Date` | — |
+| `weekStartsOn` | `0`–`6` | `0` (Minggu) |
+| `locale` | string, mis. `'id'` atau `'en-US'` | locale runtime |
+| `footer` | snippet | — |
+| `class` | string | `''` |
+
+`onChange` mengikuti penamaan Kumo, bukan `onSelect` milik react-day-picker.
+Bentuk `selected` mengikuti `mode`: satu `Date`, array `Date`, atau objek
+`{ from, to }`.
+
+Perilaku:
+
+- `min` dan `max` berarti **jumlah hari dalam rentang**, hanya berlaku untuk
+  `mode="range"`. Pada `mode="multiple"`, `max` berarti jumlah tanggal maksimum,
+  dan `min` menjadi alias dari `max`.
+- Saat batas `max` tercapai, tanggal yang tersisa otomatis menjadi
+  `aria-disabled="true"`, bukan diam-diam mengabaikan klik.
+- `disabled` menerima satu matcher atau array matcher. Tanggal yang cocok
+  dirender `aria-disabled` dan tidak bisa dipilih.
+- `numberOfMonths={2}` merender dua tabel berdampingan. Tanggal di luar bulan
+  disembunyikan agar tidak muncul dua kali; set `showOutsideDays` untuk
+  menampilkannya.
+- `captionLayout="dropdown"` menambahkan `<select>` bulan (dan tahun bila
+  `startMonth`/`endMonth` diisi). Select-nya ber-`aria-label="Select month"`.
+- `footer` adalah snippet di bawah kalender, untuk info batas pemakaian.
+- `month` + `onMonthChange` untuk mengendalikan bulan yang ditampilkan, dipakai
+  oleh demo preset agar kalender melompat ke rentang yang dipilih.
+
+### Dipadukan dengan Popover
+
+Pola dropdown date picker. Trigger memakai `render` snippet yang menerima
+`props`, lalu `props` itu diteruskan ke `Button`:
+
+```svelte
+<script>
+  import { Button, DatePicker, Icon, Popover } from '@dxd/kumo';
+
+  let date = $state(undefined);
+</script>
+
+<Popover.Root>
+  <Popover.Trigger>
+    {#snippet render({ props })}
+      <Button {...props} variant="outline">
+        {#snippet icon()}
+          <Icon name="calendar" size={16} />
+        {/snippet}
+        {date ? date.toLocaleDateString() : 'Pick a date'}
+      </Button>
+    {/snippet}
+  </Popover.Trigger>
+  <Popover.Portal>
+    <Popover.Content class="p-3">
+      <DatePicker mode="single" bind:selected={date} />
+    </Popover.Content>
+  </Popover.Portal>
+</Popover.Root>
+```
+
+- Snippet `render` menerima objek dengan key `props`. **Destructure sebagai
+  `render({ props })`**, bukan `render(props)`: yang dioper adalah objek, bukan
+  props langsung.
+- `props` wajib di-spread ke elemen trigger (`{...props}`), kalau tidak popover
+  tidak akan pernah terbuka.
+- Untuk rentang, ganti ke `mode="range"` dan `numberOfMonths={2}`.
+
+## Dialog
+
+Modal dialog dengan backdrop, focus trap, dan tutup lewat Escape.
+
+```svelte
+<script>
+  import { Button, Dialog } from '@dxd/kumo';
+</script>
+
+<Dialog.Root>
+  <Dialog.Trigger>
+    {#snippet render({ props })}<Button {...props}>Open</Button>{/snippet}
+  </Dialog.Trigger>
+  <Dialog class="p-6">
+    <Dialog.Title>Confirm Action</Dialog.Title>
+    <Dialog.Description>This cannot be undone.</Dialog.Description>
+    <Dialog.Close>
+      {#snippet render({ props })}<Button variant="secondary" {...props}>Close</Button>{/snippet}
+    </Dialog.Close>
+  </Dialog>
+</Dialog.Root>
+```
+
+Bagian: `Root`, `Trigger`, `Title`, `Description`, `Close`, dan `Dialog` sendiri
+sebagai kontainer popup. Perhatikan: kontainernya adalah `<Dialog>`, bukan
+`<Dialog.Content>`.
 
 ### Root
 
 | Prop | Nilai | Default |
 | --- | --- | --- |
-| `open` | boolean (`bind:open`) | — |
-| `defaultOpen` | boolean | `false` |
+| `role` | `dialog`, `alertdialog` | `dialog` |
+| `disablePointerDismissal` | boolean | `false` |
+| `open` | boolean (`bind:open`) | `false` |
 | `onOpenChange` | `(open: boolean) => void` | — |
-| `disabled` | boolean | `false` |
+| `onOpenChangeComplete` | `(open: boolean) => void` | — |
+
+- `role="alertdialog"` untuk aksi destruktif atau konfirmasi. `Dialog.Title` dan
+  `Dialog.Description` otomatis memakai primitive AlertDialog yang sesuai.
+- `disablePointerDismissal` membuat klik di luar dialog **tidak** menutupnya.
+  Gabungkan dengan `role="alertdialog"` untuk konfirmasi yang mengikat.
+
+### Dialog (kontainer)
+
+| Prop | Nilai | Default |
+| --- | --- | --- |
+| `size` | `sm`, `base`, `lg`, `xl` | `base` |
+| `class` | string | — |
+| `style` | string | — |
+| `container` | HTMLElement | `document.body` |
+
+Lebar per size: `sm` 288px, `base` 384px, `lg` 512px, `xl` 768px. `class` bisa
+menimpanya, misalnya `class="max-w-lg"` untuk membatasi di 512px.
+
+### Trigger dan Close
+
+Keduanya menerima snippet `render`. Snippet itu menerima objek dengan key
+`props`:
+
+```svelte
+<script>
+  import { Button, Dialog } from '@dxd/kumo';
+</script>
+
+<Dialog.Root>
+  <Dialog.Trigger>
+    {#snippet render({ props })}<Button {...props}>Open</Button>{/snippet}
+  </Dialog.Trigger>
+  <Dialog>
+    <Dialog.Title>Title</Dialog.Title>
+    <Dialog.Close>
+      {#snippet render({ props })}<Button {...props}>Close</Button>{/snippet}
+    </Dialog.Close>
+  </Dialog>
+</Dialog.Root>
+```
+
+- **`props` wajib di-spread** ke elemenmu, kalau tidak dialog tidak akan terbuka.
+- `Dialog.Trigger` menambahkan `aria-haspopup="dialog"` dan `aria-expanded`.
+- `Dialog.Close` menutup dialog. Boleh lebih dari satu dalam satu dialog.
+
+### Title dan Description
+
+`Dialog.Title` **bukan** `<h2>`. Ia merender `<div role="heading" aria-level="2">`
+dan otomatis dihubungkan ke dialog lewat `aria-labelledby`. Jadi jangan mencari
+`h2` di dalam dialog, dan jangan menambahkan `aria-labelledby` sendiri.
+
+`Dialog.Description` menjadi `aria-describedby`.
+
+Isi keduanya seperti ini, di dalam `<Dialog>`:
+
+    <Dialog.Title>Confirm Action</Dialog.Title>
+    <Dialog.Description>This cannot be undone.</Dialog.Description>
+
+Itu potongan, bukan file utuh — `Dialog.Title` tidak bisa render di luar dialog.
+Contoh lengkap yang bisa ditempel ada di awal bagian ini.
+
+Keduanya opsional secara teknis, tapi dialog tanpa `Title` tidak punya nama
+aksesibel. Selalu pasang.
+
+### Perilaku
+
+- Escape menutup dialog, kecuali `disablePointerDismissal` dipasang.
+- Fokus terkunci di dalam dialog; Tab berulang tidak keluar.
+- Klik backdrop menutup dialog, kecuali `disablePointerDismissal`.
+- Popup di-portal ke `document.body` secara default. Test harus query
+  `document`, bukan `container`.
+- Dialog bisa berisi Select, Combobox, atau DropdownMenu. Semuanya berfungsi di
+  dalam dialog.
+
+## DropdownMenu
+
+Menu konteks dengan item, checkbox, radio, submenu, dan link.
+
+```svelte
+<script>
+  import { Button, DropdownMenu } from '@dxd/kumo';
+</script>
+
+<DropdownMenu.Root>
+  <DropdownMenu.Trigger>
+    {#snippet render(props)}<Button {...props}>Open</Button>{/snippet}
+  </DropdownMenu.Trigger>
+  <DropdownMenu.Content>
+    <DropdownMenu.Item onclick={() => console.log('edit')}>Edit</DropdownMenu.Item>
+    <DropdownMenu.Item>Duplicate</DropdownMenu.Item>
+    <DropdownMenu.Separator />
+    <DropdownMenu.LinkItem href="/settings">Settings</DropdownMenu.LinkItem>
+  </DropdownMenu.Content>
+</DropdownMenu.Root>
+```
+
+Bagian: `Root`, `Trigger`, `Content`, `Portal`, `Positioner`, `Popup`, `Item`,
+`LinkItem`, `CheckboxItem`, `Sub`, `SubTrigger`, `SubContent`, `Separator`,
+`RadioGroup`, `RadioItem`, `RadioItemIndicator`, `Shortcut`.
+
+### Trigger
+
+| Prop | Nilai | Default |
+| --- | --- | --- |
+| `render` | snippet | — |
 | `class` | string | `''` |
 
-### Trigger dan Panel
+Snippet `render` menerima props **langsung**, jadi tulis `render(props)` lalu
+`{...props}`. Bentuk `render({ props })` juga diterima, untuk keseragaman dengan
+komponen lain.
+
+### Content
+
+| Prop | Nilai | Default |
+| --- | --- | --- |
+| `sideOffset` | number | `8` |
+| `container` | HTMLElement | `document.body` |
+| `class` | string | `''` |
+
+- Daftar panjang otomatis dibatasi setinggi ruang yang tersedia dan bisa
+  di-scroll, jadi tidak pernah keluar layar.
+- `Content` adalah singkatan untuk `Portal` + `Positioner` + `Popup`. Kalau perlu
+  mengatur posisi sendiri, susun ketiganya manual (lihat bagian Popup).
+
+### Item
 
 | Bagian | Prop |
 | --- | --- |
-| `Trigger` | `render` (snippet yang menerima props primitif), `class` |
-| `Panel` | `keepMounted`, `forceMount`, `class` |
-| `DefaultTrigger` | `children`, `class` |
-| `DefaultPanel` | `children`, `keepMounted`, `class` |
+| `Item` | `onclick`, `disabled`, `variant` (`default`, `danger`), `class` |
+| `LinkItem` | `href`, `external`, `icon`, `class` |
+| `CheckboxItem` | `checked` (`bind:`), `onCheckedChange`, `disabled`, `class` |
+| `RadioItem` | `value`, `disabled`, `class` |
+| `Shortcut` | `children`, `class` |
 
-`DefaultTrigger` sudah membawa label teks plus ikon caret yang berputar 180°
-saat terbuka. `DefaultPanel` menambahkan aksen border kiri dan spasi standar.
+- `Item` memakai `onclick` (huruf kecil), bukan `onClick`.
+- `LinkItem` merender `<a href>` sungguhan, jadi bisa dibuka di tab baru dan
+  dibaca screen reader sebagai tautan. Untuk `href` eksternal, `target="_blank"`
+  dan `rel` otomatis dipasang; bisa ditimpa pemanggil.
+- `CheckboxItem` butuh `bind:checked` supaya centangnya ikut berubah.
+- `RadioItem` harus berada di dalam `RadioGroup` yang punya `bind:value`.
+  `RadioItemIndicator` menampilkan tanda centang hanya untuk item terpilih.
+- `variant="danger"` untuk aksi destruktif.
 
-Perilaku yang perlu diketahui:
-
-- **Panel yang tertutup benar-benar disembunyikan.** Ini yang tadinya bug:
-  dengan `keepMounted`, bits-ui membiarkan atribut `hidden` kosong, jadi panel
-  tetap terlihat penuh setelah ditutup. Sekarang kedua panel menulis `hidden`
-  sendiri, dan baru melakukannya setelah transisi keluar selesai supaya animasi
-  tutupnya tetap jalan.
-- `keepMounted` menyimpan panel di DOM sehingga isinya tidak hilang: nilai input,
-  posisi scroll, state komponen anak. Panelnya tetap `hidden` saat tertutup.
-- Transisi tinggi memakai
-  `var(--collapsible-panel-height, var(--bits-collapsible-content-height, auto))`.
-  Nama pertama diisi `DefaultPanel` (sudah termasuk margin pembungkus), nama
-  kedua disediakan bits-ui. Kalau hanya memakai nama Base UI, `Panel` polos tidak
-  punya nilainya dan tidak ada transisi sama sekali.
-- Trigger memakai `<button>` dengan `aria-expanded` dan `aria-controls`. Enter
-  dan Space sama-sama men-toggle.
-- Panel tertutup juga `aria-hidden="true"` dan `inert`, jadi isinya tidak bisa
-  di-Tab.
-- `render` di `Trigger` adalah padanan Svelte dari prop `render` upstream:
+### Submenu
 
 ```svelte
 <script>
-  import { Button, Collapsible } from '@dxd/kumo';
+  import { DropdownMenu } from '@dxd/kumo';
 
-  let open = $state(false);
+  let language = $state('en');
 </script>
 
-<Collapsible.Root bind:open>
-  <Collapsible.Trigger>
-    {#snippet render(props)}
-      <Button variant="secondary" size="sm" {...props}>
-        {open ? 'Hide details' : 'Show details'}
-      </Button>
-    {/snippet}
-  </Collapsible.Trigger>
-  <Collapsible.Panel class="mt-3 rounded-lg bg-kumo-tint p-4">
-    Custom styled panel content.
-  </Collapsible.Panel>
-</Collapsible.Root>
+<DropdownMenu.Root>
+  <DropdownMenu.Trigger>Language</DropdownMenu.Trigger>
+  <DropdownMenu.Content>
+    <DropdownMenu.Sub>
+      <DropdownMenu.SubTrigger>Language</DropdownMenu.SubTrigger>
+      <DropdownMenu.SubContent>
+        <DropdownMenu.RadioGroup bind:value={language}>
+          <DropdownMenu.RadioItem value="en">English</DropdownMenu.RadioItem>
+          <DropdownMenu.RadioItem value="de">Deutsch</DropdownMenu.RadioItem>
+        </DropdownMenu.RadioGroup>
+      </DropdownMenu.SubContent>
+    </DropdownMenu.Sub>
+  </DropdownMenu.Content>
+</DropdownMenu.Root>
 ```
 
-Untuk pola accordion, pegang satu nilai `active` dan buka hanya item yang cocok.
-Jangan pakai `bind:open` per item, karena itu membiarkan banyak item terbuka.
+Submenu terbuka saat trigger di-hover, saat diklik, dan saat ArrowRight ditekan.
 
-## CodeHighlighted
+### Portal, Positioner, dan Popup
 
-Blok kode dengan syntax highlighting Shiki. Shiki dimuat malas dan dipakai
-bersama, jadi tidak ada provider yang perlu dipasang.
+`Content` sudah membungkus ketiganya. Kalau perlu kendali penuh:
 
 ```svelte
 <script>
-  import { CodeHighlighted } from '@dxd/kumo';
-
-  const code = ['const a = 1;', 'const b = 2;'].join('\n');
+  import { DropdownMenu } from '@dxd/kumo';
 </script>
 
-<CodeHighlighted {code} lang="ts" showLineNumbers showCopyButton />
+<DropdownMenu.Root>
+  <DropdownMenu.Trigger>Open</DropdownMenu.Trigger>
+  <DropdownMenu.Portal>
+    <DropdownMenu.Positioner sideOffset={8}>
+      {#snippet child({ props })}
+        <DropdownMenu.Popup {...props} class="min-w-56">
+          <DropdownMenu.Item>Edit</DropdownMenu.Item>
+        </DropdownMenu.Popup>
+      {/snippet}
+    </DropdownMenu.Positioner>
+  </DropdownMenu.Portal>
+</DropdownMenu.Root>
+```
+
+Snippet `child` di `Positioner` menerima `{ props }` (dari bits-ui), berbeda dari
+`render` di `Trigger`. Jangan tertukar.
+
+### Perilaku
+
+- Escape menutup menu. Panah atas/bawah memindah highlight. Enter memilih.
+- Klik item menutup menu, kecuali item checkbox/radio di dalam submenu.
+- `aria-haspopup="menu"` dan `aria-expanded` dipasang otomatis di trigger.
+- Menu di-portal ke `document.body`. Test harus query `document`, bukan
+  `container`.
+- Tinggi maksimum memakai rantai fallback
+  `--bits-dropdown-menu-content-available-height` →
+  `--bits-menu-content-available-height` → `--bits-floating-available-height`.
+  bits-ui menamai variabel menurut primitive-nya, dan `Content` serta `SubContent`
+  memakai nama berbeda. Jangan disederhanakan jadi satu nama saja.
+
+## Popover
+
+Panel mengambang yang menempel pada trigger, dengan panah, judul, dan deskripsi.
+
+```svelte
+<script>
+  import { Button, Popover } from '@dxd/kumo';
+</script>
+
+<Popover.Root>
+  <Popover.Trigger>
+    {#snippet render({ props })}<Button {...props}>Open</Button>{/snippet}
+  </Popover.Trigger>
+  <Popover.Portal>
+    <Popover.Positioner>
+      <Popover.Popup class="w-72">
+        <Popover.Arrow />
+        <Popover.Title>Notifications</Popover.Title>
+        <Popover.Description>You are all caught up.</Popover.Description>
+        <div class="mt-3">
+          <Popover.Close>Close</Popover.Close>
+        </div>
+      </Popover.Popup>
+    </Popover.Positioner>
+  </Popover.Portal>
+</Popover.Root>
+```
+
+Bagian: `Root`, `Trigger`, `Portal`, `Backdrop`, `Positioner`, `Popup`, `Arrow`,
+`Viewport`, `Content`, `Title`, `Description`, `Close`.
+
+### Root dan Trigger
+
+| Bagian | Prop |
+| --- | --- |
+| `Root` | `open` (`bind:open`), `defaultOpen`, `onOpenChange`, `modal` |
+| `Trigger` | `render` (snippet), `openOnHover`, `openDelay` (default `700`) |
+
+- Snippet `render` menerima objek dengan key `props`. Tulis
+  `render({ props })` lalu spread ke elemenmu.
+- `openOnHover` membuka popover saat trigger di-hover, bukan diklik.
+  `openDelay` mengatur jeda dalam milidetik.
+- `aria-haspopup="dialog"` dan `aria-expanded` dipasang otomatis.
+
+### Positioner
+
+| Prop | Nilai | Default |
+| --- | --- | --- |
+| `side` | `top`, `right`, `bottom`, `left` | `bottom` |
+| `sideOffset` | number | `8` |
+| `align` | `start`, `center`, `end` | `center` |
+| `alignOffset` | number | `0` |
+| `anchor` | `{ getBoundingClientRect() }` atau elemen | trigger |
+| `avoidCollisions` | boolean | `true` |
+| `collisionPadding` | number | `8` |
+| `strategy` | `absolute`, `fixed` | `absolute` |
+
+`anchor` adalah cara menempelkan popover ke elemen lain, bukan ke trigger. Ini
+berguna saat trigger dan sasaran ada di pohon komponen berbeda, misalnya tombol
+aksi di dalam baris tabel yang harus menempel ke barisnya.
+
+```svelte
+<script>
+  import { Button, Popover } from '@dxd/kumo';
+
+  // DOMRect baris tabel, diambil saat tombolnya diklik.
+  let rect = $state(null);
+  let open = $state(false);
+
+  function pick(event) {
+    rect = event.currentTarget.closest('tr').getBoundingClientRect();
+    open = true;
+  }
+</script>
+
+<Button onclick={pick}>Actions</Button>
+
+<Popover.Root bind:open>
+  <Popover.Portal>
+    <Popover.Positioner side="left" anchor={{ getBoundingClientRect: () => rect }}>
+      <Popover.Popup class="w-72">
+        <Popover.Title>Row actions</Popover.Title>
+        <Popover.Description>Anchored to the row, not to the button.</Popover.Description>
+      </Popover.Popup>
+    </Popover.Positioner>
+  </Popover.Portal>
+</Popover.Root>
+```
+
+Objeknya cukup punya `getBoundingClientRect`. `DOMRect` hasil
+`getBoundingClientRect()` juga boleh dibungkus begitu. Karena `Root` di sini
+tidak punya `Trigger`, buka popover dengan `bind:open`.
+
+### Popup dan Title
+
+| Bagian | Prop |
+| --- | --- |
+| `Popup` | `class`, `style` |
+| `Title` | `children`, `class` |
+| `Description` | `children`, `class` |
+| `Close` | `children`, `class` |
+| `Arrow` | `class` |
+
+- `Title` otomatis dipakai sebagai nama aksesibel popover. `Description` menjadi
+  deskripsinya. Selalu pasang `Title`.
+- `Popup` tidak punya lebar bawaan, jadi **beri `class` lebar** seperti `w-72`.
+  Tanpa itu, popover selebar isinya dan bisa melebar keluar layar.
+- `Content` adalah alias lama untuk `Popup`. Masih jalan, tapi pakai `Popup` di
+  kode baru.
+- `Viewport` untuk konten yang perlu scroll. Kalau judul dan panah harus tetap di
+  tempat, taruh daftar yang panjang di dalam `div` ber-`overflow-y-auto` sendiri,
+  bukan di `Popup`.
+
+### Perilaku
+
+- Escape dan klik di luar menutup popover.
+- Fokus masuk ke popover saat dibuka dan kembali ke trigger saat ditutup.
+- Popover di-portal ke `document.body`. Test harus query `document`, bukan
+  `container`.
+- Variabel CSS `--bits-floating-anchor-width`, `--bits-floating-available-width`,
+  dan `--bits-floating-available-height` tersedia di dalam `Popup`.
+
+### Kalau popover tertutup chrome aplikasi
+
+Popup ter-portal dengan `position: absolute` dan `z-index: auto`. Kalau app-mu
+punya topbar atau sidebar dengan `z-index` tinggi (di dokumen ini 85–90), popover
+yang menimpanya akan tergambar **di bawah** chrome itu dan tidak bisa diklik sama
+sekali. Naikkan lapisan portal dari sisi app:
+
+```css
+body > div[style*='--bits-floating-transform-origin'] {
+  z-index: 95 !important;
+}
+```
+
+`!important` wajib: bits-ui menulis `z-index: auto` di atribut `style` yang sama,
+dan inline style mengalahkan aturan biasa.
+
+## Select
+
+Dropdown pilihan tunggal atau ganda, dengan label, deskripsi, dan error bawaan.
+
+```svelte
+<script>
+  import { Select } from '@dxd/kumo';
+
+  const fruits = [
+    { value: 'apple', label: 'Apple' },
+    { value: 'banana', label: 'Banana' },
+  ];
+
+  let value = $state('apple');
+</script>
+
+<Select label="Fruit" items={fruits} bind:value />
 ```
 
 | Prop | Nilai | Default |
 | --- | --- | --- |
-| `code` | string | `''` |
-| `lang` | `svelte`, `js`, `ts`, `tsx`, `bash`, `css`, `json`, `jsonc` | `'ts'` |
-| `variant` | `default`, `plain` | `default` |
-| `highlightLines` | number[] (satu-basis) | `[]` |
-| `showLineNumbers` | boolean | `false` |
-| `showCopyButton` | boolean | `false` |
-| `labels` | `{ copy, copied }` | `{ copy: 'Copy code', copied: 'Copied!' }` |
+| `items` | array `{ value, label, disabled }` atau objek `{ key: label }` | — |
+| `value` | string, atau string[] saat `multiple` (`bind:value`) | — |
+| `defaultValue` | sama seperti `value` | — |
+| `onValueChange` | `(value) => void` | — |
+| `multiple` | boolean | `false` |
+| `label` | string | — |
+| `description` | string | — |
+| `error` | string | — |
+| `placeholder` | string | — |
+| `required` | boolean | `false` |
+| `disabled` | boolean | `false` |
+| `loading` | boolean | `false` |
+| `size` | `xs`, `sm`, `base`, `lg` | `base` |
+| `renderValue` | `(value) => string` | — |
+| `labelTooltip` | string | — |
+| `side` / `align` | posisi popup | — |
+| `sideOffset` / `alignOffset` | number | — |
+| `container` | HTMLElement | `document.body` |
+| `class` | string | `''` |
+
+Bagian: `Select` sendiri sebagai root, lalu `Select.Option`, `Select.Group`,
+`Select.GroupLabel`, `Select.Separator`.
+
+Perilaku:
+
+- `label` dirender sebagai label yang benar-benar terhubung ke trigger. Kalau
+  tidak ada label terlihat, **wajib** beri `aria-label` pada `Select`.
+- `error` menggantikan `description` dan memberi trigger ring merah.
+- `size` mengubah tinggi trigger: `xs` 20px, `sm` 26px, `base` 36px, `lg` 40px.
+- `loading` menonaktifkan trigger dan menampilkan spinner.
+- `multiple` membuat `value` menjadi array. Popup **tetap terbuka** setelah
+  memilih, jadi pengguna bisa memilih beberapa sekaligus.
+- `renderValue` mengubah teks di trigger. Saat `value` kosong, `placeholder`
+  yang tampil, bukan hasil `renderValue`.
+- Popup dibatasi setinggi ruang tersedia lalu di-scroll. Daftar 50 opsi pun tidak
+  keluar layar.
+
+### Option dan Group
+
+```svelte
+<script>
+  import { Select } from '@dxd/kumo';
+
+  const foods = [
+    { value: 'apple', label: 'Apple' },
+    { value: 'carrot', label: 'Carrot' },
+  ];
+
+  let value = $state('apple');
+</script>
+
+<Select label="Food" items={foods} bind:value>
+  <Select.Group>
+    <Select.GroupLabel>Fruits</Select.GroupLabel>
+    <Select.Option value="apple">Apple</Select.Option>
+    <Select.Option value="banana">Banana</Select.Option>
+  </Select.Group>
+  <Select.Separator />
+  <Select.Group>
+    <Select.GroupLabel>Vegetables</Select.GroupLabel>
+    <Select.Option value="carrot">Carrot</Select.Option>
+  </Select.Group>
+</Select>
+```
+
+- `Select.Group` merender `role="group"` yang terhubung ke `Select.GroupLabel`
+  lewat `aria-labelledby`, jadi screen reader mengumumkan nama grup.
+- `Select.Option` menerima `disabled`. Opsi yang dinonaktifkan ber-`aria-disabled`
+  dan tidak bisa dipilih, baik dengan klik maupun keyboard.
+- `Select.Separator` merender garis 1px dengan **`role="presentation"`**, bukan
+  `role="separator"`. Ini mengikuti Base UI; jangan "perbaiki" jadi `separator`.
+
+### Yang tidak ada di port ini
+
+`alignItemWithTrigger` tidak tersedia. bits-ui selalu memakai anchored placement,
+jadi popup selalu terbuka di bawah (atau di atas) trigger, tidak pernah menimpa
+trigger dengan opsi terpilih pas di atasnya. Halaman dokumen tetap memuat prosa
+upstream tentang fitur ini, ditambah catatan port yang terlihat.
+
+## Tooltip
+
+Keterangan kecil yang muncul saat elemen di-hover atau di-fokus.
+
+```svelte
+<script>
+  import { Button, Tooltip, TooltipProvider } from '@dxd/kumo';
+</script>
+
+{#snippet child({ props })}
+  <Button {...props} shape="square" aria-label="Add">+</Button>
+{/snippet}
+
+<TooltipProvider>
+  <Tooltip content="Add new item" {child} />
+</TooltipProvider>
+```
+
+| Prop | Nilai | Default |
+| --- | --- | --- |
+| `content` | string | — |
+| `child` | snippet | — |
+| `render` | snippet | — |
+| `side` | `top`, `right`, `bottom`, `left` | `top` |
+| `align` | `start`, `center`, `end` | `center` |
+| `delay` | number (ms) | `600` |
+| `closeDelay` | number (ms) | `0` |
+| `disabled` | boolean | `false` |
+| `triggerAriaLabel` | string | — |
+| `open` | boolean (`bind:open`) | — |
+| `onOpenChange` | `(open: boolean) => void` | — |
+| `container` | HTMLElement | `document.body` |
 | `class` | string | `''` |
 
 Perilaku:
 
-- `variant="default"` merender permukaan bergaris (`rounded-md`, `border`,
-  `bg-kumo-base`). `variant="plain"` menghapus semuanya untuk ditanam di
-  kontainer lain.
-- Bahasa di luar daftar jatuh ke `typescript`, tidak error.
-- Tema tetap: `github-light` di mode terang, `vesper` di mode gelap. Tidak bisa
-  diganti, supaya semua blok kode di satu app seragam.
-- `highlightLines` memakai nomor baris mulai dari 1 dan menghasilkan
-  `.line-highlighted`. Warnanya bisa ditimpa lewat variabel CSS
-  `--kumo-code-highlight-bg` di elemen pembungkus.
-- `showLineNumbers` merender satu `[data-line-number]` per baris, dengan
-  `aria-hidden` supaya tidak dibacakan screen reader.
-- Selama Shiki belum siap, komponen merender teks polos lebih dulu, lalu
-  menggantinya dengan hasil highlight. Kalau Shiki gagal, kode tetap terbaca.
-- `showCopyButton` menaruh tombol ber-`aria-label` yang bisa diganti lewat
-  `labels`.
-
-Yang **tidak ada** di port ini, jangan ditulis di snippet:
-
-| Upstream | Di sini |
-| --- | --- |
-| `@cloudflare/kumo/code` sebagai entry terpisah | tidak ada. Impor dari `@dxd/kumo` atau `@dxd/kumo/components/code`. |
-| `ShikiProvider` | tidak ada. Shiki dimuat sendiri dan dipakai bersama. |
-| `useShikiHighlighter` | tidak ada. Bungkus `CodeHighlighted` dengan `variant="plain"`. |
-| `highlightCode` / `createServerHighlighter` dari `/code/server` | tidak ada. Prerender tetap aman karena teks polos dirender lebih dulu. |
-
-`CodeBlock` (tanpa highlighting) dan `Code` masih ada. `CodeHighlighted`
-menambahkan highlighting di atasnya.
-
-## AutoComplete
-
-Input dengan daftar saran. Memakai compound namespace.
+- `child` menerima snippet berisi **satu elemen interaktif**. Props trigger
+  digabung ke elemen itu, jadi jangan membungkusnya dengan `<button>` sendiri.
+- **Jangan menaruh label sebagai children `<Tooltip>` saat memakai `child`.**
+  Kalau `child` ada, `children` diabaikan, jadi teksnya hilang dan tombolnya
+  tanpa nama aksesibel. Taruh label **di dalam** elemen di snippet `child`:
 
 ```svelte
 <script>
-  import { Autocomplete } from '@dxd/kumo';
-
-  const fruits = ['Apple', 'Banana', 'Cherry'];
-  let value = $state('');
+  import { Button, Tooltip } from '@dxd/kumo';
 </script>
 
-<Autocomplete items={fruits} bind:value>
-  <Autocomplete.InputGroup placeholder="Search fruit…" />
-  <Autocomplete.Content>
-    <Autocomplete.Empty>No results</Autocomplete.Empty>
-    <Autocomplete.List />
-  </Autocomplete.Content>
-</Autocomplete>
+{#snippet child({ props })}
+  <Button {...props} variant="secondary">Near left edge</Button>
+{/snippet}
+
+<Tooltip content="Add new item" {child} />
 ```
 
-**Root-nya adalah `Autocomplete` itu sendiri, bukan `Autocomplete.Root`.** Namespace
-tidak punya key `Root`, jadi `<Autocomplete.Root>` bernilai `undefined` dan
-merender kosong tanpa error.
+- Tanpa `child`, `Tooltip` merender `<button>` sendiri dan memakai `children`
+  sebagai isinya. Untuk tombol ikon, pakai `child` supaya tidak ada `<button>`
+  bersarang.
+- `delay` adalah jeda sebelum muncul, `closeDelay` adalah jeda sebelum hilang.
+- Popup ber-`role="tooltip"` dan trigger mendapat `aria-describedby` yang
+  menunjuk ke popup itu, jadi screen reader membacakannya.
+- Popup dibatasi selebar ruang tersedia. Teks panjang **memanjang jadi satu baris
+  lebar**, tidak membungkus jadi kolom sempit. Untuk tooltip panjang, beri
+  `class="max-w-64"` atau pendekkan teksnya.
+- `TooltipProvider` mengelompokkan tooltip supaya jeda hanya berlaku sekali saat
+  berpindah antar trigger. Bungkus sekali di layout, bukan per tooltip.
 
-Bagian: `InputGroup`, `Content`, `List`, `Item`, `Group`, `GroupLabel`,
-`Separator`, `Empty`, `Collection`, dan `useFilter`.
-
-`<Autocomplete.List />` boleh kosong: ia membaca `items` dari context Root dan
-merender tiap item sendiri. Isi dengan children hanya kalau kamu mau menyusun
-`Group`/`Item` manual.
-
-Filter:
+### TooltipProvider
 
 ```svelte
-<script>
-  import { Autocomplete } from '@dxd/kumo';
-  const { contains } = Autocomplete.useFilter();
-</script>
+<TooltipProvider>
+  <!-- seluruh app di sini -->
+</TooltipProvider>
 ```
 
-`contains` sudah accent-insensitive, jadi "cestina" menemukan "Čeština". Jangan
-menulis `toLowerCase().includes()` sendiri.
-
-`size` diletakkan di **`Autocomplete.InputGroup`**, bukan di `Root`:
-
-```svelte
-<Autocomplete.InputGroup size="sm" placeholder="Search…" />
-```
-
-Popup tidak dirender saat tidak ada hasil. Ini ditangani lewat atribut
-`data-kumo-empty` plus aturan `display: none !important` di `binding.css`.
-Jangan pakai class `hidden`: bits-ui menulis `display` sebagai inline style, dan
-inline style mengalahkan class.
+Tanpa provider, setiap tooltip punya grup sendiri dan `delay` diulang dari nol
+tiap kali kursor pindah.

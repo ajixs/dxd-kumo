@@ -1597,12 +1597,10 @@ import Tooltip from '@dxd/kumo/components/tooltip';
 </script>
 
 {#snippet child({ props })}
-  <Button {...props} />
+  <Button {...props}>Hover me</Button>
 {/snippet}
 
-<Tooltip content="Tooltip text" {child}>
-  Hover me
-</Tooltip>
+<Tooltip content="Tooltip text" {child} />
 ```
 
 **Props:** content: ReactNode · children: ReactNode · class: string · side: "top" | "bottom" | "left" | "right" = "top" · align: "start" | "center" | "end" = "center" · delay: number = 600 · closeDelay: number = 0 · disabled: boolean
