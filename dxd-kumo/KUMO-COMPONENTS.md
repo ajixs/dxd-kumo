@@ -137,11 +137,14 @@ import Banner from '@dxd/kumo/components/banner';
 ```
 
 ```svelte
-<Banner
-  icon={<Icon name="info" />}
-  title="Update available"
-  description="A new version is ready to install."
-/>
+<script>
+  import { Banner } from '@dxd/kumo';
+  import { Icon } from '@dxd/kumo';
+</script>
+
+<Banner title="Update available" description="A new version is ready to install.">
+  {#snippet icon()}<Icon name="info" />{/snippet}
+</Banner>
 ```
 
 **Props:** variant: "default" | "alert" | "error" | "secondary" = "default" · size: "base" | "sm" = "base" · icon: Snippet · title: string · description: Snippet | string · action: Snippet · text: string · children: Snippet · class: string

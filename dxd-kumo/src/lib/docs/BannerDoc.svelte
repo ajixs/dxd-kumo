@@ -9,90 +9,96 @@
 
   const barrelCode = `import { Banner } from '@dxd/kumo';`;
   const granularCode = `import { Banner } from '@dxd/kumo/components/banner';`;
-  const usageCode = `<Banner
-  icon={<Icon name="info" />}
-  title="Update available"
-  description="A new version is ready to install."
-/>`;
+  const usageCode = `<script>
+  import { Banner } from '@dxd/kumo';
+  import { Icon } from '@dxd/kumo';
+<\/script>
 
-  const variantsCode = `<Banner
-  icon={<Icon name="info" />}
-  title="Update available"
-  description="A new version is ready to install."
-/>`;
-  const alertCode = `<Banner
-  icon={<Icon name="warning" />}
-  variant="alert"
-  title="Session expiring"
-  description="Your session will expire in 5 minutes."
-/>`;
-  const errorCode = `<Banner
-  icon={<Icon name="warning-circle" />}
-  variant="error"
-  title="Save failed"
-  description="We couldn't save your changes. Please try again."
-/>`;
-  const secondaryCode = `<Banner
-  icon={<Icon name="info" />}
-  variant="secondary"
-  title="Maintenance scheduled"
-  description="This service will be unavailable for 10 minutes."
-/>`;
-  const withIconCode = `<Banner
-  icon={<Icon name="warning" />}
-  variant="alert"
-  title="Review required"
-  description="Please review your billing information before proceeding."
-/>`;
-  const withActionCode = `<Banner
-  icon={<Icon name="info" />}
-  title="Update available"
-  description="A new version is ready to install."
-  action={
-    <>
-      <Banner.Action>Update</Banner.Action>
-      <Banner.Action variant="ghost" icon={<Icon name="x" />} aria-label="Dismiss" />
-    </>
-  }
-/>`;
-  const withActionsCode = `<Banner
-  icon={<Icon name="warning" />}
-  variant="error"
-  title="Your account is 90 days past due."
-  description="Pay now to avoid interruption."
-  action={
-    <>
-      <Banner.Action>Pay now</Banner.Action>
-      <Banner.Action variant="secondary">Go to billing</Banner.Action>
-    </>
-  }
-/>`;
+<Banner title="Update available" description="A new version is ready to install.">
+  {#snippet icon()}<Icon name="info" />{/snippet}
+</Banner>`;
+
+  const variantsCode = `<Banner title="Update available" description="A new version is ready to install.">
+  {#snippet icon()}<Icon name="info" />{/snippet}
+</Banner>
+<Banner variant="alert" title="Session expiring" description="Your session will expire in 5 minutes.">
+  {#snippet icon()}<Icon name="warning" />{/snippet}
+</Banner>
+<Banner variant="error" title="Save failed" description="We couldn't save your changes. Please try again.">
+  {#snippet icon()}<Icon name="warning-circle" />{/snippet}
+</Banner>
+<Banner variant="secondary" title="Maintenance scheduled" description="This service will be unavailable for 10 minutes.">
+  {#snippet icon()}<Icon name="info" />{/snippet}
+</Banner>`;
+
+  const alertCode = `<Banner variant="alert" title="Session expiring" description="Your session will expire in 5 minutes.">
+  {#snippet icon()}<Icon name="warning" />{/snippet}
+</Banner>`;
+
+  const errorCode = `<Banner variant="error" title="Save failed" description="We couldn't save your changes. Please try again.">
+  {#snippet icon()}<Icon name="warning-circle" />{/snippet}
+</Banner>`;
+
+  const secondaryCode = `<Banner variant="secondary" title="Maintenance scheduled" description="This service will be unavailable for 10 minutes.">
+  {#snippet icon()}<Icon name="info" />{/snippet}
+</Banner>`;
+
+  const withIconCode = `<Banner variant="alert" title="Review required" description="Please review your billing information before proceeding.">
+  {#snippet icon()}<Icon name="warning" />{/snippet}
+</Banner>`;
+
+  const withActionCode = `<Banner title="Update available" description="A new version is ready to install.">
+  {#snippet icon()}<Icon name="info" />{/snippet}
+  {#snippet action()}
+    <Banner.Action>Update</Banner.Action>
+    <Banner.Action variant="ghost" aria-label="Dismiss">
+      {#snippet icon()}<Icon name="x" />{/snippet}
+    </Banner.Action>
+  {/snippet}
+</Banner>`;
+
+  const withActionsCode = `<Banner variant="error" title="Your account is 90 days past due." description="Pay now to avoid interruption.">
+  {#snippet icon()}<Icon name="warning" />{/snippet}
+  {#snippet action()}
+    <Banner.Action>Pay now</Banner.Action>
+    <Banner.Action variant="secondary">Go to billing</Banner.Action>
+  {/snippet}
+</Banner>`;
+
   const compactCode = `<Banner
   size="sm"
   description="A DNS record for puppies.cloudflare.dev already exists in this zone."
-  action={<Link href="#">Manage DNS for puppies.cloudflare.dev</Link>}
-/>`;
+>
+  {#snippet action()}
+    <Link href="#">Manage DNS for puppies.cloudflare.dev</Link>
+  {/snippet}
+</Banner>`;
+
   const compactWithCtaCode = `<Banner
   size="sm"
   description="A DNS record for puppies.cloudflare.dev already exists in this zone."
-  action={
-    <>
-      <Banner.Action>Manage DNS</Banner.Action>
-      <Banner.Action variant="ghost">
-        <Icon name="x" />
-      </Banner.Action>
-    </>
-  }
-/>`;
+>
+  {#snippet action()}
+    <Banner.Action>Manage DNS</Banner.Action>
+    <Banner.Action variant="ghost">
+      {#snippet icon()}<Icon name="x" />{/snippet}
+    </Banner.Action>
+  {/snippet}
+</Banner>`;
+
   const compactWithoutActionCode = `<Banner
   size="sm"
   description="A DNS record for puppies.cloudflare.dev already exists in this zone."
 />`;
-  const customContentCode = `<Banner
-  icon={<Icon name="info" />}
-  title="Custom content supported"
-  description={customDescription}
-/>`;
+
+  const customContentCode = `<Banner title="Custom content supported">
+  {#snippet icon()}<Icon name="info" />{/snippet}
+  {#snippet description()}
+    <Text class="text-inherit">
+      This banner supports <strong>custom content</strong> with Text.
+    </Text>
+  {/snippet}
+</Banner>`;
 </script>
 
 <h1>Banner</h1>
@@ -277,4 +283,3 @@
 
 <h2>API Reference</h2>
 <PropsTable component="Banner" />
-<PropsTable component="Banner.Action" />
