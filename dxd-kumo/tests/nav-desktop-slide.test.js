@@ -214,9 +214,9 @@ describe('shell markup classes are all actually styled', () => {
     expect(topbar).toContain('background: var(--color-kumo-canvas)');
   });
 
-  it('the theme toggle sits in the 48px right column at lg', () => {
-    expect(rule(DESKTOP, '.topbar-actions')).toContain('width: 48px');
-    expect(rule(DESKTOP, '.topbar-actions')).toContain('flex-basis: 48px');
+  it('the theme toggle sits in a padded right area at lg', () => {
+    // Was a fixed 48px column; now padded symmetrically (see the padding suite).
+    expect(rule(DESKTOP, '.topbar-actions')).toContain('padding: 0 16px');
     // upstream puts the divider on the left area: `lg:border-r`
     expect(rule(DESKTOP, '.topbar-main')).toContain('border-right');
   });
@@ -291,5 +291,38 @@ describe('no duplicate logo/brand at desktop', () => {
     const SIDEBAR = readFileSync(join(ROOT, 'src/lib/docs/SidebarNav.svelte'), 'utf8');
     expect(rule(DESKTOP, '.rail-brand')).toContain('z-index: 50');
     expect(SIDEBAR).toMatch(/@media \(min-width: 1024px\)[\s\S]*\.brand\s*\{\s*display:\s*none/);
+  });
+});
+
+describe('header padding is symmetric at every breakpoint', () => {
+  /**
+   * The theme toggle looked "cut off" on tablet and PC because the right side was
+   * always tighter than the left:
+   *   mobile   left 12 / right 12  (fine)
+   *   tablet   left 24 / right 12  <- cramped
+   *   desktop  left 16 / right  8  <- cramped
+   * The fix makes the actions area carry the same padding as the main area.
+   */
+  const TABLET = mediaBlock('min-width: 768px) and (max-width: 1023px');
+
+  it('mobile keeps 12px on both sides', () => {
+    const base = APP_CSS.slice(0, APP_CSS.indexOf('@media (min-width: 1024px)'));
+    expect(rule(base, '.topbar-main')).toContain('padding: 0 12px');
+    expect(rule(base, '.topbar-actions')).toContain('padding-right: 12px');
+  });
+
+  it('tablet uses 24px on both sides', () => {
+    expect(TABLET.length).toBeGreaterThan(20);
+    expect(rule(TABLET, '.topbar-main')).toContain('padding: 0 24px');
+    expect(rule(TABLET, '.topbar-actions')).toContain('padding-right: 24px');
+  });
+
+  it('desktop uses 16px on both sides, not a fixed 48px column', () => {
+    const actions = rule(DESKTOP, '.topbar-actions');
+    expect(actions).toContain('padding: 0 16px');
+    // the old rule pinned width/flex-basis to 48px and centred the 32px toggle,
+    // leaving only 8px on the right
+    expect(actions).not.toContain('width: 48px');
+    expect(rule(DESKTOP, '.topbar-main')).toContain('padding: 0 16px');
   });
 });

@@ -370,7 +370,11 @@ h2 { font-size: var(--text-lg); font-weight: 600; margin-top: 24px; }
 }
 
 @media (min-width: 768px) and (max-width: 1023px) {
+  /* Symmetric header padding. The left side is 24px here (upstream `md:px-6`),
+     so the theme toggle needs the same 24px on the right; at 12px it read as
+     cramped/cut against the edge. */
   .topbar-main { padding: 0 24px; }
+  .topbar-actions { padding-right: 24px; }
 }
 
 /* ── Desktop shell (>= 1024px = Tailwind `lg`) ───────────────────────────────
@@ -477,10 +481,13 @@ h2 { font-size: var(--text-lg); font-weight: 600; margin-top: 24px; }
      the icon is hidden here; it stays available below `lg` where it is the only
      way home. */
   .app-icon { display: none; }
+  /* Was a fixed 48px column with `justify-content: center`, which left the
+     toggle only 8px from the viewport edge while the left side had 16px — the
+     asymmetry that looked cut off. Padding both sides instead: 16 + 32 + 16. */
   .topbar-actions {
-    width: 48px;
-    flex-basis: 48px;
-    padding-right: 0;
+    width: auto;
+    flex-basis: auto;
+    padding: 0 16px;
   }
 
   .drawer-btn { display: none; }
