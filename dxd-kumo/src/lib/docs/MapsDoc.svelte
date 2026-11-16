@@ -14,6 +14,9 @@
   import ComponentExample from './ComponentExample.svelte';
   import PropsTable from './PropsTable.svelte';
   import Snippet from './Snippet.svelte';
+  import { useIsDarkMode } from './use-is-dark-mode.svelte.js';
+
+  const isDarkMode = useIsDarkMode();
 
   echarts.use([
     MapChart,
@@ -145,71 +148,291 @@
     `${n >= 1000 ? `${(n / 1000).toLocaleString()}k` : n.toString()} requests`;
 
   // ── Code snippets ────────────────────────────────────────────────────────
-  const introCode = `const cloudflareLocations = [
-  { city: "San Francisco", iata: "SFO", lat: 37.77, lon: -122.42 },
-  { city: "London", iata: "LHR", lat: 51.51, lon: -0.13 },
-  { city: "Singapore", iata: "SIN", lat: 1.35, lon: 103.82 },
+  const introCode = `<script>
+import { BubbleMap } from '@dxd/kumo';
+import * as echarts from 'echarts/core';
+import { MapChart, ScatterChart } from 'echarts/charts';
+import { TooltipComponent } from 'echarts/components';
+import { CanvasRenderer } from 'echarts/renderers';
+
+echarts.use([MapChart, ScatterChart, TooltipComponent, CanvasRenderer]);
+
+// Theme state: point this at your own dark-mode source.
+let isDarkMode = $state(false);
+
+const cloudflareLocations = [
+  { city: 'San Francisco', iata: 'SFO', lat: 37.77, lon: -122.42 },
+  { city: 'London', iata: 'LHR', lat: 51.51, lon: -0.13 },
+  { city: 'Singapore', iata: 'SIN', lat: 1.35, lon: 103.82 },
   // ...more locations
 ];
 
-<BubbleMap
-  echarts={echarts}
-  geoJson={geoJson}
-  data={cloudflareLocations}
-  lng="lon"
-  lat="lat"
-  name="city"
-  value={() => 1}
-  bubbleColor="#F6821F"
-  minRadius={8}
-  maxRadius={8}
-  tooltipFormatter={(row) =>
-    "<strong>" + row.city + "</strong> " + row.iata
-  }
-/>`;
+// Load the GeoJSON in your app and pass it in.
+let geoJson = $state(null);
+$effect(() => {
+  let cancelled = false;
+  fetch('https://cdn.jsdelivr.net/gh/johan/world.geo.json@master/countries.geo.json')
+    .then((response) => (response.ok ? response.json() : null))
+    .then((json) => {
+      if (!cancelled) geoJson = json;
+    })
+    .catch(() => {});
+  return () => { cancelled = true; };
+});
+<\/script>
 
-  const bubbleCode = `<BubbleMap
-  echarts={echarts}
-  geoJson={geoJson}
-  data={colos}
-  lng="lon"
-  lat="lat"
-  name="city"
-  value="requests"
-  minRadius={8}
-/>`;
+{#if geoJson}
+  <BubbleMap
+    echarts={echarts}
+    {geoJson}
+    data={cloudflareLocations}
+    lng="lon"
+    lat="lat"
+    name="city"
+    value={() => 1}
+    bubbleColor="#F6821F"
+    minRadius={8}
+    maxRadius={8}
+    tooltipFormatter={(row) =>
+      \`<span style="font-size:12px"><strong>\${row.city}</strong><span style="color:var(--text-color-kumo-subtle);margin-left:8px">\${row.iata}</span></span>\`}
+    isDarkMode={isDarkMode}
+  />
+{/if}`;
 
-  const choroplethCode = `<ChoroplethMap
-  echarts={echarts}
-  geoJson={geoJson}
-  data={countries}
-  name="country"
-  value="requests"
-/>`;
+  const bubbleCode = `<script>
+import { BubbleMap } from '@dxd/kumo';
+import * as echarts from 'echarts/core';
+import { MapChart, ScatterChart } from 'echarts/charts';
+import { TooltipComponent } from 'echarts/components';
+import { CanvasRenderer } from 'echarts/renderers';
 
-  const globeCode = `<GlobeMap
-  markers={cloudflareAvailabilityLocations}
-  landColor="var(--text-color-kumo-inactive)"
-  landHatchSpacing={8}
-  oceanColor="transparent"
-  showGraticule
-  markerColor="var(--color-kumo-brand)"
-  markerRadius={8}
-  autoRotate
-/>`;
+echarts.use([MapChart, ScatterChart, TooltipComponent, CanvasRenderer]);
 
-  const customTooltipsCode = `<BubbleMap
-  echarts={echarts}
-  geoJson={geoJson}
-  data={colos}
-  lng="lon"
-  lat="lat"
-  name="city"
-  value="requests"
-  tooltipFormatter={(row) =>
-    "<strong>" + row.city + "</strong><br />" + row.requests.toLocaleString()
-  }
-/>`;
+// Theme state: point this at your own dark-mode source.
+let isDarkMode = $state(false);
+
+const colos = [
+  { iata: 'SFO', city: 'San Francisco', lat: 37.77, lon: -122.42, requests: 1600 },
+  { iata: 'EWR', city: 'New York', lat: 40.71, lon: -74.0, requests: 980 },
+  { iata: 'GRU', city: 'Sao Paulo', lat: -23.55, lon: -46.63, requests: 540 },
+  { iata: 'LHR', city: 'London', lat: 51.5, lon: -0.12, requests: 1500 },
+  { iata: 'LOS', city: 'Lagos', lat: 6.52, lon: 3.38, requests: 320 },
+  { iata: 'FRA', city: 'Frankfurt', lat: 50.11, lon: 8.68, requests: 760 },
+  { iata: 'BOM', city: 'Mumbai', lat: 19.07, lon: 72.87, requests: 640 },
+  { iata: 'SIN', city: 'Singapore', lat: 1.35, lon: 103.82, requests: 880 },
+  { iata: 'NRT', city: 'Tokyo', lat: 35.68, lon: 139.69, requests: 1100 },
+  { iata: 'SYD', city: 'Sydney', lat: -33.86, lon: 151.21, requests: 410 },
+];
+
+// Load the GeoJSON in your app and pass it in.
+let geoJson = $state(null);
+$effect(() => {
+  let cancelled = false;
+  fetch('https://cdn.jsdelivr.net/gh/johan/world.geo.json@master/countries.geo.json')
+    .then((response) => (response.ok ? response.json() : null))
+    .then((json) => {
+      if (!cancelled) geoJson = json;
+    })
+    .catch(() => {});
+  return () => { cancelled = true; };
+});
+
+const fmt = (n) =>
+  \`\${n >= 1000 ? \`\${(n / 1000).toLocaleString()}k\` : n.toString()} requests\`;
+<\/script>
+
+{#if geoJson}
+  <BubbleMap
+    echarts={echarts}
+    {geoJson}
+    data={colos}
+    lng="lon"
+    lat="lat"
+    name="city"
+    value="requests"
+    valueFormat={fmt}
+    minRadius={8}
+    isDarkMode={isDarkMode}
+  />
+{/if}`;
+
+  const choroplethCode = `<script>
+import { ChoroplethMap } from '@dxd/kumo';
+import * as echarts from 'echarts/core';
+import { MapChart } from 'echarts/charts';
+import { VisualMapComponent, TooltipComponent } from 'echarts/components';
+import { CanvasRenderer } from 'echarts/renderers';
+
+echarts.use([MapChart, VisualMapComponent, TooltipComponent, CanvasRenderer]);
+
+// Theme state: point this at your own dark-mode source.
+let isDarkMode = $state(false);
+
+const countries = [
+  { country: 'United States of America', requests: 4200 },
+  { country: 'Germany', requests: 3100 },
+  { country: 'United Kingdom', requests: 2800 },
+  { country: 'Japan', requests: 2500 },
+  { country: 'France', requests: 2200 },
+  { country: 'Brazil', requests: 1700 },
+  { country: 'India', requests: 1500 },
+  { country: 'Canada', requests: 1300 },
+  { country: 'Australia', requests: 1100 },
+  { country: 'Spain', requests: 900 },
+];
+
+// Load the GeoJSON in your app and pass it in.
+let geoJson = $state(null);
+$effect(() => {
+  let cancelled = false;
+  fetch('https://cdn.jsdelivr.net/gh/johan/world.geo.json@master/countries.geo.json')
+    .then((response) => (response.ok ? response.json() : null))
+    .then((json) => {
+      if (!cancelled) geoJson = json;
+    })
+    .catch(() => {});
+  return () => { cancelled = true; };
+});
+
+const fmt = (n) =>
+  \`\${n >= 1000 ? \`\${(n / 1000).toLocaleString()}k\` : n.toString()} requests\`;
+<\/script>
+
+{#if geoJson}
+  <ChoroplethMap
+    echarts={echarts}
+    {geoJson}
+    data={countries}
+    name="country"
+    value="requests"
+    valueFormat={fmt}
+    isDarkMode={isDarkMode}
+  />
+{/if}`;
+
+  const globeCode = `<script>
+import { GlobeMap } from '@dxd/kumo';
+
+// Theme state: point this at your own dark-mode source.
+let isDarkMode = $state(false);
+
+const cloudflareAvailabilityLocations = [
+  { name: 'SFO', description: 'San Francisco', latitude: 37.77, longitude: -122.42 },
+  { name: 'LHR', description: 'London', latitude: 51.51, longitude: -0.13 },
+  { name: 'CDG', description: 'Paris', latitude: 48.86, longitude: 2.35 },
+  { name: 'SIN', description: 'Singapore', latitude: 1.35, longitude: 103.82 },
+  { name: 'NRT', description: 'Tokyo', latitude: 35.68, longitude: 139.69 },
+  // ...more locations
+];
+<\/script>
+
+<div class="mx-auto max-w-xl">
+  <GlobeMap
+    markers={cloudflareAvailabilityLocations}
+    landColor="var(--text-color-kumo-inactive)"
+    landHatchSpacing={8}
+    oceanColor="transparent"
+    showGraticule
+    markerColor="var(--color-kumo-brand)"
+    markerRadius={8}
+    autoRotate
+    isDarkMode={isDarkMode}
+  />
+</div>`;
+
+  const customTooltipsCode = `<script>
+import { BubbleMap } from '@dxd/kumo';
+import * as echarts from 'echarts/core';
+import { MapChart, ScatterChart } from 'echarts/charts';
+import { TooltipComponent } from 'echarts/components';
+import { CanvasRenderer } from 'echarts/renderers';
+
+echarts.use([MapChart, ScatterChart, TooltipComponent, CanvasRenderer]);
+
+// Theme state: point this at your own dark-mode source.
+let isDarkMode = $state(false);
+
+const colos = [
+  { iata: 'SFO', city: 'San Francisco', lat: 37.77, lon: -122.42, requests: 1200 },
+  { iata: 'LHR', city: 'London', lat: 51.5, lon: -0.12, requests: 1500 },
+];
+
+// Load the GeoJSON in your app and pass it in.
+let geoJson = $state(null);
+$effect(() => {
+  let cancelled = false;
+  fetch('https://cdn.jsdelivr.net/gh/johan/world.geo.json@master/countries.geo.json')
+    .then((response) => (response.ok ? response.json() : null))
+    .then((json) => {
+      if (!cancelled) geoJson = json;
+    })
+    .catch(() => {});
+  return () => { cancelled = true; };
+});
+<\/script>
+
+{#if geoJson}
+  <BubbleMap
+    echarts={echarts}
+    {geoJson}
+    data={colos}
+    lng="lon"
+    lat="lat"
+    name="city"
+    value="requests"
+    tooltipFormatter={(row) =>
+      \`<strong>\${row.city}</strong><br />\${row.requests.toLocaleString()}\`}
+  />
+{/if}`;
+
+  const usageCode = `<script>
+  import { BubbleMap, ChoroplethMap } from '@dxd/kumo';
+  import * as echarts from 'echarts/core';
+  import { MapChart, ScatterChart } from 'echarts/charts';
+  import { TooltipComponent, VisualMapComponent } from 'echarts/components';
+  import { CanvasRenderer } from 'echarts/renderers';
+
+  echarts.use([
+    MapChart,
+    ScatterChart,
+    TooltipComponent,
+    VisualMapComponent,
+    CanvasRenderer,
+  ]);
+
+  // Load GeoJSON in your app and pass it to the map components.
+  let { geoJson } = $props();
+
+  const colos = [
+    { iata: 'SFO', city: 'San Francisco', lat: 37.77, lon: -122.42, requests: 1200 },
+    { iata: 'LHR', city: 'London', lat: 51.5, lon: -0.12, requests: 1500 },
+  ];
+
+  const countries = [
+    { country: 'United States of America', requests: 4200 },
+    { country: 'Germany', requests: 3100 },
+  ];
+<\/script>
+
+{#if geoJson}
+  <BubbleMap
+    echarts={echarts}
+    {geoJson}
+    data={colos}
+    lng="lon"
+    lat="lat"
+    name="city"
+    value="requests"
+  />
+
+  <ChoroplethMap
+    echarts={echarts}
+    {geoJson}
+    data={countries}
+    name="country"
+    value="requests"
+  />
+{/if}`;
 </script>
 
 <h1>Maps</h1>
@@ -228,6 +451,7 @@
       bubbleColor="#F6821F"
       minRadius={8}
       maxRadius={8}
+      isDarkMode={isDarkMode()}
       tooltipFormatter={(row) =>
         `<span style="font-size:12px"><strong>${row.city}</strong><span style="color:var(--text-color-kumo-subtle);margin-left:8px">${row.iata}</span></span>`}
     />
@@ -259,59 +483,7 @@
 />
 
 <h2>Usage</h2>
-<Snippet
-  code={`import { BubbleMap, ChoroplethMap, type MapGeoJson } from "@dxd/kumo";
-import * as echarts from "echarts/core";
-import { MapChart, ScatterChart } from "echarts/charts";
-import { TooltipComponent, VisualMapComponent } from "echarts/components";
-import { CanvasRenderer } from "echarts/renderers";
-
-echarts.use([
-  MapChart,
-  ScatterChart,
-  TooltipComponent,
-  VisualMapComponent,
-  CanvasRenderer,
-]);
-
-// Load GeoJSON in your app and pass it to map components.
-const geoJson = world as MapGeoJson;
-
-const colos = [
-  { iata: "SFO", city: "San Francisco", lat: 37.77, lon: -122.42, requests: 1200 },
-  { iata: "LHR", city: "London", lat: 51.5, lon: -0.12, requests: 1500 },
-];
-
-const countries = [
-  { country: "United States of America", requests: 4200 },
-  { country: "Germany", requests: 3100 },
-];
-
-export default function Example() {
-  return (
-    <>
-      <BubbleMap
-        echarts={echarts}
-        geoJson={geoJson}
-        data={colos}
-        lng="lon"
-        lat="lat"
-        name="city"
-        value="requests"
-      />
-
-      <ChoroplethMap
-        echarts={echarts}
-        geoJson={geoJson}
-        data={countries}
-        name="country"
-        value="requests"
-      />
-    </>
-  );
-}`}
-  lang="tsx"
-/>
+<Snippet code={usageCode} lang="svelte" />
 
 <h2>Examples</h2>
 
@@ -333,6 +505,7 @@ export default function Example() {
       value="requests"
       valueFormat={fmt}
       minRadius={8}
+      isDarkMode={isDarkMode()}
     />
   {/if}
 </ComponentExample>
@@ -353,6 +526,7 @@ export default function Example() {
       name="country"
       value="requests"
       valueFormat={fmt}
+      isDarkMode={isDarkMode()}
     />
   {/if}
 </ComponentExample>
@@ -378,6 +552,7 @@ export default function Example() {
       markerRadius={8}
       autoRotate={true}
       aria-label="Cloudflare availability locations"
+      isDarkMode={isDarkMode()}
     />
   </div>
 </ComponentExample>
@@ -388,7 +563,7 @@ export default function Example() {
   default name/value tooltip is not enough. The formatter returns HTML rendered
   by ECharts, so escape user-provided values.
 </p>
-<Snippet code={customTooltipsCode} lang="tsx" />
+<Snippet code={customTooltipsCode} lang="svelte" />
 
 <h2 id="maps-api">API Reference</h2>
 <h3 class="mb-2 mt-6 text-lg">BubbleMap</h3>

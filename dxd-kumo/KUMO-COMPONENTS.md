@@ -1515,6 +1515,57 @@ import { Maps } from '@dxd/kumo';
 import Maps from '@dxd/kumo/components/maps';
 ```
 
+```svelte
+<script>
+  import { BubbleMap, ChoroplethMap } from '@dxd/kumo';
+  import * as echarts from 'echarts/core';
+  import { MapChart, ScatterChart } from 'echarts/charts';
+  import { TooltipComponent, VisualMapComponent } from 'echarts/components';
+  import { CanvasRenderer } from 'echarts/renderers';
+
+  echarts.use([
+    MapChart,
+    ScatterChart,
+    TooltipComponent,
+    VisualMapComponent,
+    CanvasRenderer,
+  ]);
+
+  // Load GeoJSON in your app and pass it to the map components.
+  let { geoJson } = $props();
+
+  const colos = [
+    { iata: 'SFO', city: 'San Francisco', lat: 37.77, lon: -122.42, requests: 1200 },
+    { iata: 'LHR', city: 'London', lat: 51.5, lon: -0.12, requests: 1500 },
+  ];
+
+  const countries = [
+    { country: 'United States of America', requests: 4200 },
+    { country: 'Germany', requests: 3100 },
+  ];
+</script>
+
+{#if geoJson}
+  <BubbleMap
+    echarts={echarts}
+    {geoJson}
+    data={colos}
+    lng="lon"
+    lat="lat"
+    name="city"
+    value="requests"
+  />
+
+  <ChoroplethMap
+    echarts={echarts}
+    {geoJson}
+    data={countries}
+    name="country"
+    value="requests"
+  />
+{/if}
+```
+
 ---
 
 ## Sankey
