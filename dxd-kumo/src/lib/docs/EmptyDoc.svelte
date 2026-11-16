@@ -15,7 +15,7 @@
 {/snippet}
 
 {#snippet emptyContents()}
-  <div class="flex items-center gap-2">
+  <div class="flex flex-wrap items-center justify-center gap-2">
     <Button icon={codeIcon}>See examples</Button>
     <Button icon={globeIcon} variant="primary">View documentation</Button>
   </div>
@@ -191,7 +191,7 @@
 {/snippet}
 
 {#snippet emptyContents()}
-  <div class="flex items-center gap-2">
+  <div class="flex flex-wrap items-center justify-center gap-2">
     <Button icon={codeIcon}>See examples</Button>
     <Button icon={globeIcon} variant="primary">View documentation</Button>
   </div>
@@ -235,10 +235,12 @@
 
 <h3>Basic</h3>
 <ComponentExample code={basicCode}>
-  <Empty
-    title="No results found"
-    description="Try adjusting your search or filter to find what you're looking for."
-  />
+  <div class="w-full max-w-full overflow-x-auto">
+    <Empty
+      title="No results found"
+      description="Try adjusting your search or filter to find what you're looking for."
+    />
+  </div>
 </ComponentExample>
 
 <h2>Sizes</h2>

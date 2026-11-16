@@ -113,7 +113,7 @@ const className = cn("base-class", condition && "conditional-class");`;
   you actually use.
 </p>
 
-<div class="my-6 border-l-2 border-kumo-recessed pl-4 text-kumo-subtle">
+<div class="my-6 border-l-2 border-kumo-recessed pl-4 text-kumo-subtle break-words">
   <strong>Available Primitives:</strong> Layout · Accordion, Collapsible, Separator,
   ScrollArea, Toolbar — Overlays · AlertDialog, Dialog, Popover, PreviewCard,
   Tooltip, Toast — Menus · Menu, Menubar, ContextMenu, NavigationMenu — Form
@@ -122,7 +122,7 @@ const className = cn("base-class", condition && "conditional-class");`;
   Structure · Field, Fieldset, Form — Display · Avatar, Meter, Progress, Tabs
 </div>
 
-<div class="my-6 border-l-2 border-kumo-recessed pl-4 text-kumo-subtle">
+<div class="my-6 border-l-2 border-kumo-recessed pl-4 text-kumo-subtle break-words">
   <strong>Note:</strong> Prefer using styled Kumo components when available.
   Primitives are intended for building custom components that aren't yet available in
   Kumo, or for cases requiring fine-grained control over styling and behavior.
@@ -139,7 +139,7 @@ const className = cn("base-class", condition && "conditional-class");`;
   tokens are registered first:
 </p>
 
-<div class="my-6 border-l-2 border-kumo-recessed pl-4 text-kumo-subtle">
+<div class="my-6 border-l-2 border-kumo-recessed pl-4 text-kumo-subtle break-words">
   <strong>Important:</strong> Tailwind CSS v4 does not scan
   <code>node_modules/</code> by default. You must add a <code>@source</code>
   directive so Tailwind can discover the utility classes used by Kumo components.
@@ -149,7 +149,7 @@ const className = cn("base-class", condition && "conditional-class");`;
 
 <Snippet code={tailwindCssCode} lang="css" />
 
-<div class="my-6 border-l-2 border-kumo-recessed pl-4 text-kumo-subtle">
+<div class="my-6 border-l-2 border-kumo-recessed pl-4 text-kumo-subtle break-words">
   The <code>@source</code> path is relative to your CSS file. Adjust it based on your
   project structure — e.g. if your CSS is in <code>src/styles/</code>, you may need
   <code>../../node_modules/@dxd/kumo/dist/**/*.&#123;js,svelte&#125;</code>.
@@ -198,7 +198,7 @@ const className = cn("base-class", condition && "conditional-class");`;
   same stacking context and defeat the purpose.
 </p>
 
-<div class="my-6 border-l-2 border-kumo-recessed pl-4 text-kumo-subtle">
+<div class="my-6 border-l-2 border-kumo-recessed pl-4 text-kumo-subtle break-words">
   If you find yourself reaching for <code>z-index</code> to get a Kumo popup to show
   above your own UI, that's a sign something is off. The fix is almost always
   isolating your app root as shown above, not raising the popup's
@@ -248,7 +248,7 @@ const className = cn("base-class", condition && "conditional-class");`;
 </p>
 <Snippet code={blockImportCode} lang="js" />
 
-<div class="my-6 border-l-2 border-kumo-recessed pl-4 text-kumo-subtle">
+<div class="my-6 border-l-2 border-kumo-recessed pl-4 text-kumo-subtle break-words">
   <strong>When to use blocks:</strong>
   <ul class="mt-2 space-y-1 text-sm">
     <li>You need to customize the component beyond props</li>

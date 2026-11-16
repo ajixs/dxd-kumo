@@ -180,7 +180,7 @@
 <h3>Single Date Selection</h3>
 <p>Select a single date. The most common use case for date pickers.</p>
 <ComponentExample code={singleCode}>
-  <div class="flex flex-col gap-4">
+  <div class="flex max-w-full flex-col gap-4 overflow-x-auto">
     <DatePicker
       class="p-3"
       mode="single"
@@ -193,7 +193,7 @@
 <h3>Multiple Date Selection</h3>
 <p>Select multiple individual dates. Use <code>max</code> to limit the number of selections.</p>
 <ComponentExample code={multipleCode}>
-  <div class="flex flex-col gap-4">
+  <div class="flex max-w-full flex-col gap-4 overflow-x-auto">
     <DatePicker
       class="p-3"
       mode="multiple"
