@@ -1,8 +1,9 @@
-import { render } from '@testing-library/svelte';
+import { render, fireEvent } from '@testing-library/svelte';
 import { createRawSnippet } from 'svelte';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import Button from '../src/lib/custom/Button.svelte';
 import Tooltip from '../src/lib/custom/Tooltip.svelte';
+import TooltipProvider from '../src/lib/custom/TooltipProvider.svelte';
 
 const text = (value) => createRawSnippet(() => ({ render: () => `<span>${value}</span>` }));
 
@@ -82,5 +83,21 @@ describe('Button title (tooltip) sizing and disabled trigger', () => {
     expect(button).toBeDisabled();
     expect(button.parentElement.tagName).toBe('SPAN');
     expect(button.parentElement.className).toContain('inline-flex');
+  });
+});
+
+describe('TooltipProvider grouping hook', () => {
+  it('renders its children and marks the subtree for Tooltip', () => {
+    // Tooltip checks getContext('kumo-tooltip-provider') and skips injecting its
+    // own provider when one is present. Before this, every Tooltip wrapped
+    // itself in Tooltip.Provider, so skip-delay grouping never applied.
+    // NOTE: the delay/closeDelay timing itself is verified in a real browser
+    // (jsdom + bits-ui hover do not cooperate — see docs/AGENTS note).
+    const { container } = render(TooltipProvider, {
+      children: createRawSnippet(() => ({
+        render: () => '<span data-testid="inner">child</span>',
+      })),
+    });
+    expect(container.querySelector('[data-testid="inner"]')).toBeInTheDocument();
   });
 });

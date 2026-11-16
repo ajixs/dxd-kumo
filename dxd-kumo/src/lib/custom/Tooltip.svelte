@@ -1,5 +1,6 @@
 <script>
   import { Tooltip } from 'bits-ui';
+  import { getContext, onDestroy } from 'svelte';
   import { cn } from '../../utils/cn.js';
   import { tooltipVariants, KUMO_TOOLTIP_DEFAULT_VARIANTS } from './tooltip-variants.js';
 
@@ -26,9 +27,17 @@
   // pattern as Collapsible.svelte): when the `open` prop is defined the
   // parent owns the state and only `onOpenChange` is called; otherwise an
   // internal state is used.
-  let innerOpen = $state(false);
+  // bits-ui writes the open state through its bindable `open`, so the tooltip
+  // needs to own it locally to be able to delay the close. `open` (the public
+  // prop) stays a one-way contract for parent-controlled usage.
+  let rootOpen = $state(false);
 
-  const isOpen = $derived(open !== undefined ? open : innerOpen);
+  const isOpen = $derived(rootOpen);
+
+  // Parent-controlled mode: mirror the incoming prop into the local state.
+  $effect(() => {
+    if (open !== undefined) rootOpen = open;
+  });
 
   // Upstream applies these defensive resets only when the trigger is the default
   // <button>; a custom `child`/`render` element keeps its own styles. Otherwise
@@ -38,22 +47,49 @@
     'm-0 inline-flex h-auto min-h-0 cursor-default items-center border-none bg-transparent p-0 shadow-none';
   const triggerClass = $derived(childProp ? 'cursor-default' : TRIGGER_RESETS);
 
+  // `TooltipProvider` marks its subtree; when one exists the tooltip must NOT
+  // inject its own provider, otherwise every tooltip gets a private provider and
+  // the shared skip-delay grouping can never kick in.
+  const hasOuterProvider = getContext('kumo-tooltip-provider') === true;
+
+  let closeTimer = null;
+
+  function cancelClose() {
+    if (closeTimer !== null) {
+      clearTimeout(closeTimer);
+      closeTimer = null;
+    }
+  }
+
+  function commitOpen(next) {
+    rootOpen = next;
+    if (onOpenChange) onOpenChange(next);
+  }
+
   function handleOpenChange(next) {
-    if (open !== undefined && onOpenChange !== undefined) {
-      onOpenChange(next);
+    if (next) {
+      cancelClose();
+      commitOpen(true);
       return;
     }
-    if (open !== undefined) {
-      open = next;
-    } else {
-      innerOpen = next;
-      // A bound parent may intentionally start at `undefined`; assigning
-      // here propagates the first interaction without changing plain
-      // uncontrolled rendering semantics.
-      open = next;
+
+    // bits-ui has no `closeDelay` prop (Base UI has it on the Trigger), so the
+    // delay is implemented here: hold the tooltip open for `closeDelay` ms and
+    // cancel the pending close if the pointer returns.
+    if (closeDelay > 0) {
+      rootOpen = true; // revert the write bits-ui just made
+      cancelClose();
+      closeTimer = setTimeout(() => {
+        closeTimer = null;
+        commitOpen(false);
+      }, closeDelay);
+      return;
     }
-    onOpenChange?.(next);
+
+    commitOpen(false);
   }
+
+  onDestroy(cancelClose);
 
   function handleTouchStart(event) {
     // Tooltip is hover-based on desktop; touch devices need an explicit toggle.
@@ -78,18 +114,34 @@
   {@render childProp({ props: { ...iProps.props, class: cn('cursor-default', iProps.props?.class) } })}
 {/snippet}
 
-{#if disabled}
-  {@render disabledTrigger()}
-{:else}
-  <Tooltip.Provider {closeDelay} delayDuration={delay}>
-    <Tooltip.Root {...rest} open={isOpen} onOpenChange={handleOpenChange}>
+{#snippet tooltipRoot()}
+  <Tooltip.Root
+    {...rest}
+    bind:open={rootOpen}
+    onOpenChange={handleOpenChange}
+    delayDuration={delay}
+  >
       <Tooltip.Trigger
         class={triggerClass}
         ontouchstart={handleTouchStart}
         child={childProp ? customChild : defaultChild}
       />
       <Tooltip.Portal {container}>
-        <Tooltip.Content {side} {align} sideOffset={10} class={cn(tooltipVariants({ side }), 'kumo-tooltip-popup max-w-[var(--available-width)]', klass, className)}>
+        <Tooltip.Content
+          {side}
+          {align}
+          sideOffset={10}
+          class={cn(
+            tooltipVariants({ side }),
+            // Upstream constrains this to Base UI's `--available-width`. bits-ui
+            // exposes the same measurement as `--bits-tooltip-content-available-width`,
+            // so the Base UI variable resolved to `none` and long content ran off
+            // the viewport instead of wrapping.
+            'kumo-tooltip-popup max-w-[var(--bits-tooltip-content-available-width)]',
+            klass,
+            className,
+          )}
+        >
           <Tooltip.Arrow>
             {#snippet child({ props })}
               <span {...props}>
@@ -104,6 +156,17 @@
           {content}
         </Tooltip.Content>
       </Tooltip.Portal>
-    </Tooltip.Root>
+  </Tooltip.Root>
+{/snippet}
+
+{#if disabled}
+  {@render disabledTrigger()}
+{:else if hasOuterProvider}
+  <!-- An outer TooltipProvider already groups this tooltip; wrapping again
+       would give it a private provider and defeat skip-delay sharing. -->
+  {@render tooltipRoot()}
+{:else}
+  <Tooltip.Provider delayDuration={delay}>
+    {@render tooltipRoot()}
   </Tooltip.Provider>
 {/if}

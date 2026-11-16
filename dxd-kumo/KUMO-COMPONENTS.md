@@ -1425,10 +1425,12 @@ import Tooltip from '@dxd/kumo/components/tooltip';
 ```
 
 ```svelte
-<Tooltip content="Add new item">
-  {#snippet child({ props })}
-    <Button {...props} variant="secondary">Hover me</Button>
-  {/snippet}
+{#snippet child({ props })}
+  <Button {...props} />
+{/snippet}
+
+<Tooltip content="Tooltip text" {child}>
+  Hover me
 </Tooltip>
 ```
 

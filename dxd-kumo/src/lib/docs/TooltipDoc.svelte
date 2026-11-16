@@ -2,51 +2,70 @@
   import Tooltip from '../custom/Tooltip.svelte';
   import TooltipProvider from '../custom/TooltipProvider.svelte';
   import Button from '../custom/Button.svelte';
+  import Icon from '../custom/Icon.svelte';
   import Snippet from './Snippet.svelte';
   import PropsTable from './PropsTable.svelte';
   import ComponentExample from './ComponentExample.svelte';
 
-  const barrelCode = `import { Tooltip } from '@dxd/kumo';`;
-  const granularCode = `import { Tooltip } from '@dxd/kumo/components/tooltip';`;
+  const barrelCode = `import { Tooltip, TooltipProvider } from '@dxd/kumo';`;
+  const granularCode = `import { Tooltip, TooltipProvider } from '@dxd/kumo/components/tooltip';`;
 
   // The trigger element must BE the interactive element. Passing `child` lets
   // Tooltip merge its trigger props into that element instead of wrapping it in
   // a second <button> (which would nest interactive content and leave the outer
   // button without an accessible name).
-  const usageCode = `<Tooltip content="Add new item">
-  {#snippet child({ props })}
-    <Button {...props} variant="secondary">Hover me</Button>
-  {/snippet}
+  const usageCode = `{#snippet child({ props })}
+  <Button {...props} />
+{/snippet}
+
+<Tooltip content="Tooltip text" {child}>
+  Hover me
 </Tooltip>`;
 
-  const basicCode = `<Tooltip content="Add">
-  {#snippet child({ props })}
-    <Button {...props} shape="square" icon="+" aria-label="Add" />
-  {/snippet}
-</Tooltip>`;
+  const basicCode = `{#snippet child({ props })}
+  <Button {...props} shape="square" icon={plusIcon} aria-label="Add" />
+{/snippet}
 
-  const multipleCode = `<Tooltip content="Add">
-  {#snippet child({ props })}
-    <Button {...props} shape="square" icon="+" aria-label="Add" />
-  {/snippet}
-</Tooltip>
-<Tooltip content="Change language">
-  {#snippet child({ props })}
-    <Button {...props} shape="square" aria-label="Change language">…</Button>
-  {/snippet}
-</Tooltip>`;
+<Tooltip content="Add" {child} />`;
 
-  const longContentCode = `<Tooltip content={longContent} side="bottom">
-  {#snippet child({ props })}
-    <Button {...props} variant="secondary">Near left edge</Button>
-  {/snippet}
-</Tooltip>`;
+  const multipleCode = `{#snippet addChild({ props })}
+  <Button {...props} shape="square" icon={plusIcon} aria-label="Add" />
+{/snippet}
 
-  const delayCode = `<Tooltip content="Opens after 1 second" delay={1000}>
-  {#snippet child({ props })}
-    <Button {...props} variant="secondary">1s open delay</Button>
-  {/snippet}
-</Tooltip>`;
+{#snippet languageChild({ props })}
+  <Button {...props} shape="square" icon={translateIcon} aria-label="Change language" />
+{/snippet}
+
+<div class="flex gap-2">
+  <Tooltip content="Add" child={addChild} />
+  <Tooltip content="Change language" child={languageChild} />
+</div>`;
+
+  const longContentCode = `{#snippet child({ props })}
+  <Button {...props} variant="secondary" />
+{/snippet}
+
+<div class="flex w-full justify-between">
+  <Tooltip content={longContent} side="bottom" {child}>Near left edge</Tooltip>
+  <Tooltip content={longContent} side="bottom" {child}>Centered</Tooltip>
+  <Tooltip content={longContent} side="bottom" {child}>Near right edge</Tooltip>
+</div>`;
+
+  const delayCode = `{#snippet child({ props })}
+  <Button {...props} variant="secondary" />
+{/snippet}
+
+<div class="flex gap-4">
+  <Tooltip content="Opens after 1 second" delay={1000} {child}>
+    1s open delay
+  </Tooltip>
+  <Tooltip content="Stays open 500ms after leaving" closeDelay={500} {child}>
+    500ms close delay
+  </Tooltip>
+  <Tooltip content="Instant open, stays 1s" delay={0} closeDelay={1000} {child}>
+    Instant + 1s close
+  </Tooltip>
+</div>`;
 
   const providerCode = `<!-- Wrap your app or layout once -->
 <TooltipProvider>
@@ -56,13 +75,17 @@
 <!-- Then use Tooltip anywhere inside -->
 <Tooltip content="Add">
   {#snippet child({ props })}
-    <Button {...props} shape="square" icon="+" aria-label="Add" />
+    <Button {...props} shape="square" icon={plusIcon} aria-label="Add" />
   {/snippet}
 </Tooltip>`;
 
   const longContent =
     'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco.';
 </script>
+
+{#snippet plusIcon()}
+  <Icon name="plus" size={16} />
+{/snippet}
 
 {#snippet translateIcon()}
   <!-- Phosphor Translate regular icon (multi-element, not in ICON_PATHS) -->
@@ -90,11 +113,11 @@
 <h1>Tooltip</h1>
 <p>A popup that displays information related to an element when it receives keyboard focus or hover.</p>
 
-<ComponentExample code={basicCode} controlled>
+<ComponentExample code={basicCode}>
   <TooltipProvider>
-    <Tooltip content="Add">
+    <Tooltip content="Add new item">
       {#snippet child({ props })}
-        <Button {...props} shape="square" icon="+" aria-label="Add" />
+        <Button {...props} shape="square" icon={plusIcon} aria-label="Add new item" />
       {/snippet}
     </Tooltip>
   </TooltipProvider>
@@ -111,33 +134,36 @@
 <h2>Usage</h2>
 <Snippet code={usageCode} lang="svelte" />
 
+<p>
+  For delay grouping across multiple tooltips, see
+  <a href="#/tooltip#tooltipprovider">TooltipProvider</a>.
+</p>
+
 <h2>Examples</h2>
 
 <h3>Basic Tooltip</h3>
-<ComponentExample code={basicCode} controlled>
+<ComponentExample code={basicCode}>
   <TooltipProvider>
     <Tooltip content="Add">
       {#snippet child({ props })}
-        <Button {...props} shape="square" icon="+" aria-label="Add" />
+        <Button {...props} shape="square" icon={plusIcon} aria-label="Add" />
       {/snippet}
     </Tooltip>
   </TooltipProvider>
 </ComponentExample>
 
 <h3>Multiple Tooltips</h3>
-<ComponentExample code={multipleCode} controlled>
+<ComponentExample code={multipleCode}>
   <TooltipProvider>
     <div class="flex gap-2">
       <Tooltip content="Add">
         {#snippet child({ props })}
-          <Button {...props} shape="square" icon="+" aria-label="Add" />
+          <Button {...props} shape="square" icon={plusIcon} aria-label="Add" />
         {/snippet}
       </Tooltip>
       <Tooltip content="Change language">
         {#snippet child({ props })}
-          <Button {...props} shape="square" aria-label="Change language">
-            {@render translateIcon()}
-          </Button>
+          <Button {...props} shape="square" icon={translateIcon} aria-label="Change language" />
         {/snippet}
       </Tooltip>
     </div>
@@ -147,10 +173,10 @@
 <h3>Long Content / Overflow</h3>
 <p>
   Tooltips with long content automatically constrain their width to the available
-  viewport space using `--available-width`. Hover over the edge buttons to see
-  the tooltip wrap instead of overflowing the viewport.
+  viewport space using the positioner's available-width value. Hover over the
+  edge buttons to see the tooltip wrap instead of overflowing the viewport.
 </p>
-<ComponentExample code={longContentCode} controlled>
+<ComponentExample code={longContentCode}>
   <TooltipProvider>
     <div class="flex w-full justify-between">
       <Tooltip content={longContent} side="bottom">
@@ -174,10 +200,11 @@
 
 <h3>Delay Control</h3>
 <p>
-  Use `delay` to control how long to wait before opening (default: 600ms) and
-  `closeDelay` to control how long to wait before closing (default: 0ms).
+  Use <code>delay</code> to control how long to wait before opening (default:
+  600ms) and <code>closeDelay</code> to control how long to wait before closing
+  (default: 0ms).
 </p>
-<ComponentExample code={delayCode} controlled>
+<ComponentExample code={delayCode}>
   <TooltipProvider>
     <div class="flex gap-4">
       <Tooltip content="Opens after 1 second" delay={1000}>
@@ -199,11 +226,12 @@
   </TooltipProvider>
 </ComponentExample>
 
-<h2>TooltipProvider</h2>
+<h2 id="tooltipprovider">TooltipProvider</h2>
 <p>
-  `TooltipProvider` groups multiple tooltips so that after the first tooltip has
-  been shown, switching to another skips the open delay. Place it once at your
-  app root or layout — not around each individual `Tooltip`.
+  <code>TooltipProvider</code> groups multiple tooltips so that after the first
+  tooltip has been shown, switching to another skips the open delay. Place it
+  once at your app root or layout — not around each individual
+  <code>Tooltip</code>.
 </p>
 <Snippet code={providerCode} lang="svelte" />
 
