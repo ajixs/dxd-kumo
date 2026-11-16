@@ -162,3 +162,71 @@ describe('Badge — page structure and demo contents match upstream', () => {
     }
   });
 });
+
+describe('Badge — snippets are runnable, not just valid syntax', () => {
+  /**
+   * Compiling proves syntax. It does not prove the imports resolve or that the
+   * props exist. These assertions close that gap:
+   *   - the specifier used in the snippet must resolve through the package
+   *     exports map,
+   *   - the named binding must exist on the resolved module,
+   *   - the live demo must use the same markup the snippet shows.
+   */
+  it('every specifier used in the snippets resolves via package exports', () => {
+    const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
+    const specs = [...DOC.matchAll(/from '(@dxd\/kumo[^']*)'/g)].map((m) => m[1]);
+    expect(specs.length).toBeGreaterThan(0);
+
+    // `@dxd/kumo/components/badge` maps to the exports key `./components/badge`;
+    // the bare package name maps to `.`.
+    const toExportKey = (spec) =>
+      '.' + spec.slice(pkg.name.length).replace(/^$/, '');
+
+    const resolves = (spec) => {
+      const key = toExportKey(spec);
+      if (pkg.exports[key]) return true;
+      // wildcard patterns like "./components/*"
+      return Object.keys(pkg.exports).some((pattern) => {
+        if (!pattern.includes('*')) return false;
+        const [prefix, suffix = ''] = pattern.split('*');
+        return key.startsWith(prefix) && key.endsWith(suffix);
+      });
+    };
+
+    const unresolved = specs.filter((s) => !resolves(s));
+    expect(unresolved, `not exported: ${unresolved.join(', ')}`).toEqual([]);
+  });
+
+  it('the barrel snippet imports something the barrel actually exports', async () => {
+    const barrel = await import('../src/lib/custom/index.js');
+    expect(barrel.Badge).toBeTruthy();
+    // the linked-badge demo also imports Link from the barrel
+    expect(barrel.Link).toBeTruthy();
+    expect(DOC).toContain("import { Badge } from '@dxd/kumo'");
+  });
+
+  it('the granular snippet binding exists on the granular entry', async () => {
+    const mod = await import('../src/lib/components/badge.js');
+    const snippet = DOC.match(/const granularCode = `([^`]*)`/)[1];
+    const named = snippet.match(/import \{ (\w+) \}/)?.[1];
+    expect(named, 'granular snippet should use a named import').toBeTruthy();
+    expect(mod[named], `${named} missing from components/badge`).toBeTruthy();
+  });
+
+  it('props used in snippets exist on the component', () => {
+    const src = readFileSync(join(ROOT, 'src/lib/custom/Badge.svelte'), 'utf8');
+    const declared = src.slice(src.indexOf('let {'), src.indexOf('} = $props()'));
+    for (const prop of ['variant', 'appearance', 'icon']) {
+      expect(declared, `Badge must accept ${prop}`).toContain(prop);
+    }
+  });
+
+  it('the live "In a sentence" demo uses the classes its snippet shows', () => {
+    // The demo used a scoped `.sentence-demo` class while the snippet showed
+    // `class="flex items-center gap-2"`, so the code on screen was not the code
+    // that ran. Both now match upstream's className.
+    const live = DOC.slice(DOC.indexOf('<h3>In a sentence</h3>'), DOC.indexOf('<h3>With an icon</h3>'));
+    expect(live).toContain('class="flex items-center gap-2"');
+    expect(DOC).not.toContain('sentence-demo');
+  });
+});

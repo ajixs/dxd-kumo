@@ -105,7 +105,7 @@
 
 <h3>In a sentence</h3>
 <ComponentExample code={sentenceCode}>
-  <p class="sentence-demo">Workers <Badge variant="secondary">New</Badge></p>
+  <p class="flex items-center gap-2">Workers <Badge variant="secondary">New</Badge></p>
 </ComponentExample>
 
 <h3>With an icon</h3>
@@ -122,7 +122,3 @@
 
 <h2 id="badge-api">API Reference</h2>
 <PropsTable component="Badge" />
-
-<style>
-  .sentence-demo { display: flex; align-items: center; gap: 0.5rem; margin: 0; }
-</style>
