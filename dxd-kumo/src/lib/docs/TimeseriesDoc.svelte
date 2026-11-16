@@ -186,71 +186,103 @@
 
   const loadingLineCode = `<TimeseriesChart echarts={echarts} data={[]} loading xAxisName="Time (UTC)" yAxisName="Count" />`;
 
-  const legendClickCode = `<LayerCard>
-  <LayerCardSecondary>Read latency</LayerCardSecondary>
-  <LayerCardPrimary>
-    <div class="mb-2 flex divide-x divide-kumo-line px-2">
-      {#each legendSeries as s (s.name)}
-        <ChartLegend
-          variant="large"
-          name={s.name}
-          color={s.color}
-          value={s.value}
-          unit={s.unit}
-          class="not-first:pl-4"
-          inactive={hiddenSeries[s.name] ?? false}
-          onClick={() => handleLegendClick(s.name)}
-        />
-      {/each}
-    </div>
-    <TimeseriesChart
-      bind:this={clickChart}
-      echarts={echarts}
-      data={legendData}
-      height={300}
-      xAxisName="Time (UTC)"
-      enableLegendSelection
-    />
-  </LayerCardPrimary>
-</LayerCard>`;
+  const legendClickCode = `<script>
+  let chart;
+  let hidden = {};
 
-  const legendHighlightCode = `<LayerCard>
-  <LayerCardSecondary>Read latency</LayerCardSecondary>
-  <LayerCardPrimary>
-    <div class="mb-2 flex divide-x divide-kumo-line px-2">
-      {#each legendSeries as s (s.name)}
-        <ChartLegend
-          variant="large"
-          name={s.name}
-          color={s.color}
-          value={s.value}
-          unit={s.unit}
-          class="not-first:pl-4"
-          inactive={hoveredSeries !== null && hoveredSeries !== s.name}
-          onPointerEnter={() => {
-            hoveredSeries = s.name;
-            highlightChart
-              ?.getChart()
-              ?.dispatchAction({ type: 'highlight', seriesName: s.name });
-          }}
-          onPointerLeave={() => {
-            hoveredSeries = null;
-            highlightChart
-              ?.getChart()
-              ?.dispatchAction({ type: 'downplay', seriesName: s.name });
-          }}
-        />
-      {/each}
-    </div>
-    <TimeseriesChart
-      bind:this={highlightChart}
-      echarts={echarts}
-      data={legendData}
-      height={300}
-      xAxisName="Time (UTC)"
+  const series = [
+    { name: 'P99', color: '#FC574A', value: '124', unit: 'ms' },
+    { name: 'P95', color: '#F8A054', value: '76', unit: 'ms' },
+  ];
+
+  function toggle(name) {
+    const chartInstance = chart?.getChart();
+    if (!chartInstance) return;
+
+    // Clicking the already-isolated series restores every series.
+    const alreadyIsolated = series.every((s) =>
+      s.name === name ? !hidden[s.name] : hidden[s.name],
+    );
+
+    for (const s of series) {
+      const shouldHide = alreadyIsolated ? false : s.name !== name;
+      hidden[s.name] = shouldHide;
+      chartInstance.dispatchAction({
+        type: shouldHide ? 'legendUnSelect' : 'legendSelect',
+        name: s.name,
+      });
+    }
+    hidden = { ...hidden };
+  }
+<\/script>
+
+<div class="mb-2 flex divide-x divide-kumo-line px-2">
+  {#each series as s (s.name)}
+    <ChartLegend
+      variant="large"
+      name={s.name}
+      color={s.color}
+      value={s.value}
+      unit={s.unit}
+      class="not-first:pl-4"
+      inactive={hidden[s.name] ?? false}
+      onClick={() => toggle(s.name)}
     />
-  </LayerCardPrimary>
-</LayerCard>`;
+  {/each}
+</div>
+
+<TimeseriesChart
+  bind:this={chart}
+  {echarts}
+  data={data}
+  height={300}
+  xAxisName="Time (UTC)"
+  enableLegendSelection
+/>`;
+
+  const legendHighlightCode = `<script>
+  let chart;
+  let hovered = null;
+
+  const series = [
+    { name: 'P99', color: '#FC574A', value: '124', unit: 'ms' },
+    { name: 'P95', color: '#F8A054', value: '76', unit: 'ms' },
+  ];
+
+  function highlight(name) {
+    hovered = name;
+    chart?.getChart()?.dispatchAction({ type: 'highlight', seriesName: name });
+  }
+
+  function clear(name) {
+    hovered = null;
+    chart?.getChart()?.dispatchAction({ type: 'downplay', seriesName: name });
+  }
+<\/script>
+
+<div class="mb-2 flex divide-x divide-kumo-line px-2">
+  {#each series as s (s.name)}
+    <ChartLegend
+      variant="large"
+      name={s.name}
+      color={s.color}
+      value={s.value}
+      unit={s.unit}
+      class="not-first:pl-4"
+      inactive={hovered !== null && hovered !== s.name}
+      onPointerEnter={() => highlight(s.name)}
+      onPointerLeave={() => clear(s.name)}
+    />
+  {/each}
+</div>
+
+<TimeseriesChart
+  bind:this={chart}
+  {echarts}
+  data={data}
+  height={300}
+  xAxisName="Time (UTC)"
+/>`;
 
   function buildSeriesData(seed = 0, points = 50, stepMs = 60_000, timeScale = 1) {
     const end = Date.now();
