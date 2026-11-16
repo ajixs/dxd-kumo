@@ -58,7 +58,7 @@ Internal conventions: see `AGENTS.md`.
 | [SkeletonLine](#skeletonline) | 0 | Component |  |
 | [Slider](#slider) | 0 | Component | Numeric slider for picking a single value or a range within a bounded track. |
 | [Switch](#switch) | 3 | Component | Two-state toggle with a built-in label. Squircle track + sliding thumb, default (blue) ... |
-| [Table](#table) | 9 | Component | Semantic HTML table with alternating row backgrounds, compact and sticky headers, and s... |
+| [Table](#table) | 8 | Component | Semantic HTML table with alternating row backgrounds, compact and sticky headers, and s... |
 | [TableOfContents](#tableofcontents) | 4 | Component | Presentational compound component for section navigation with an active indicator bar. |
 | [Tabs](#tabs) | 0 | Component | Tab navigation with segmented or underline style, built on bits-ui Tabs with an animate... |
 | [TagInput](#taginput) | 0 | Component | Creatable multi-value input for values that do not come from a predefined option list. |
@@ -1221,7 +1221,7 @@ import Table from '@dxd/kumo/components/table';
 
 **Props:** layout: "auto" | "fixed" = "auto" · class: string = '' · children: Snippet
 
-**Parts:** Table.Header, Table.Body, Table.Head, Table.Row, Table.Cell, Table.Footer, Table.CheckHead, Table.CheckCell, Table.ResizeHandle
+**Parts:** Table.Header, Table.Body, Table.Head, Table.Row, Table.Cell, Table.CheckHead, Table.CheckCell, Table.ResizeHandle
 
 <details><summary>Part props</summary>
 
@@ -1235,8 +1235,6 @@ import Table from '@dxd/kumo/components/table';
   - variant: "default" | "selected" = "default" · class: string = '' · children: Snippet
 - **`Table.Cell`** — Data cell (<td>) with optional edge pinning.
   - sticky: "left" | "right" · class: string = '' · children: Snippet
-- **`Table.Footer`** — Footer section (<tfoot>) grouping summary or footer rows.
-  - class: string = '' · children: Snippet
 - **`Table.CheckHead`** — Header cell whose checkbox covers the entire cell area ("Select all rows").
   - checked: boolean = false · indeterminate: boolean = false · onCheckedChange: (checked, eventDetails) => void · onValueChange: (checked: boolean) => void · label: string = "Select all rows" · disabled: boolean = false
 - **`Table.CheckCell`** — Body cell whose checkbox covers the entire cell area ("Select row").

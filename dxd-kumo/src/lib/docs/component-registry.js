@@ -1523,13 +1523,6 @@ export const COMPONENT_REGISTRY = {
       { name: 'children', type: 'Snippet', default: '—', description: 'Cell content.' },
     ],
   },
-  'Table.Footer': {
-    description: 'Footer section (<tfoot>) grouping summary or footer rows.',
-    props: [
-      { name: 'class', type: 'string', default: "''", description: 'Additional CSS classes.' },
-      { name: 'children', type: 'Snippet', default: '—', description: 'Footer rows.' },
-    ],
-  },
   'Table.CheckHead': {
     description: 'Header cell whose checkbox covers the entire cell area ("Select all rows").',
     props: [

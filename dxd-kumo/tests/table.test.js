@@ -159,10 +159,11 @@ describe('Table.ResizeHandle', () => {
 });
 
 describe('Table registry and entry points', () => {
-  it('documents Table.Footer so its PropsTable is not empty', () => {
-    const data = getComponentData('Table.Footer');
-    expect(data).toBeTruthy();
-    expect(data.props.map((p) => p.name)).toEqual(['class', 'children']);
+  it('does not document Table.Footer (upstream has no such section)', () => {
+    // The component exists and is exported, but upstream table.mdx has no
+    // `### Table.Footer` heading, so the doc page renders no PropsTable for it.
+    // A registry key here would be orphaned documentation — keep it out.
+    expect(getComponentData('Table.Footer')).toBeNull();
   });
 
   it('serves the same namespace from the granular entry point', () => {
