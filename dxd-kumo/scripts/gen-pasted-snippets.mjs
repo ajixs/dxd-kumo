@@ -22,6 +22,7 @@ const TARGETS = [
   { doc: 'CheckboxDoc.svelte' },
   { doc: 'ClipboardTextDoc.svelte' },
   { doc: 'CodeHighlightedDoc.svelte' },
+  { doc: 'CollapsibleDoc.svelte' },
 ];
 
 /** Pull `const <name>Code = \`...\`;` out of a doc file. */

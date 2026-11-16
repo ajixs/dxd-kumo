@@ -28,13 +28,28 @@
     observer?.disconnect();
     observer = new ResizeObserver(() => {
       const style = getComputedStyle(contentEl);
-      panelEl.style.setProperty(
-        '--collapsible-panel-height',
-        `${contentEl.offsetHeight + parseFloat(style.marginTop) + parseFloat(style.marginBottom)}px`,
-      );
+      const height =
+        contentEl.offsetHeight + parseFloat(style.marginTop) + parseFloat(style.marginBottom);
+      // While the panel is hidden it measures 0. Keeping the last real value
+      // means the next open still animates from 0 to the right height.
+      if (height > 0) panelEl.style.setProperty('--collapsible-panel-height', `${height}px`);
     });
     observer.observe(contentEl);
   });
+
+  /**
+   * A closed panel has to be hidden. bits-ui leaves `hidden` undefined when
+   * `forceMount` is on, so a `keepMounted` panel stayed visible at full height
+   * after collapsing — only `aria-hidden`/`inert` were set. Hide it ourselves,
+   * but wait for the exit transition (`data-ending-style`) to finish so the
+   * collapse still animates.
+   */
+  function panelHidden(iProps) {
+    if (iProps.open) return undefined;
+    const transitioning =
+      'data-ending-style' in (iProps.props ?? {}) || 'data-starting-style' in (iProps.props ?? {});
+    return transitioning ? undefined : true;
+  }
 </script>
 
 {#snippet panelChild(iProps)}
@@ -42,6 +57,7 @@
     {...mergeProps(rest, iProps.props)}
     aria-hidden={iProps.open ? undefined : 'true'}
     inert={iProps.open ? undefined : true}
+    hidden={panelHidden(iProps)}
     data-kumo-component="Collapsible"
     data-kumo-part="default-panel"
     bind:this={panelEl}

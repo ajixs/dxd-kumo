@@ -114,21 +114,28 @@ describe("Collapsible doc interactivity", () => {
 
     const panels = container.querySelectorAll('[data-kumo-part="default-panel"]');
     for (const panel of panels) {
-      expect(panel).not.toHaveAttribute("hidden");
-      expect(panel?.getAttribute("class")).toContain("duration-100");
-      expect(panel?.getAttribute("class")).toContain("ease-out");
+      // A closed panel must be hidden, not merely aria-hidden. This assertion
+      // used to demand the opposite and was locking in a real bug: keepMounted
+      // panels stayed fully visible after collapsing.
       if (panel.getAttribute("data-state") === "closed") {
+        expect(panel).toHaveAttribute("hidden");
         expect(panel).toHaveAttribute("aria-hidden", "true");
         expect(panel).toHaveAttribute("inert");
+      } else {
+        expect(panel).not.toHaveAttribute("hidden");
       }
+      expect(panel?.getAttribute("class")).toContain("duration-100");
+      expect(panel?.getAttribute("class")).toContain("ease-out");
     }
     const customPanel = container.querySelector('[data-kumo-part="panel"]');
-    expect(customPanel).not.toHaveAttribute("hidden");
     expect(customPanel?.getAttribute("class")).toContain("duration-100");
     expect(customPanel?.getAttribute("class")).toContain("ease-out");
     if (customPanel.getAttribute("data-state") === "closed") {
+      expect(customPanel).toHaveAttribute("hidden");
       expect(customPanel).toHaveAttribute("aria-hidden", "true");
       expect(customPanel).toHaveAttribute("inert");
+    } else {
+      expect(customPanel).not.toHaveAttribute("hidden");
     }
 
     const textBlocks = container.querySelectorAll(

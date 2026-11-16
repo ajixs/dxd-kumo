@@ -50,17 +50,33 @@
 
   const barrelCode = `import { Collapsible } from '@dxd/kumo';`;
   const granularCode = `import { Collapsible } from '@dxd/kumo/components/collapsible';`;
-  const usageCode = `<Collapsible.Root>
+  const usageCode = `<script>
+  import { Collapsible } from '@dxd/kumo';
+<\/script>
+
+<Collapsible.Root>
   <Collapsible.Trigger>Show details</Collapsible.Trigger>
   <Collapsible.Panel>Content here</Collapsible.Panel>
 </Collapsible.Root>`;
-  const defaultCode = `<Collapsible.Root bind:open>
+  const defaultCode = `<script>
+  import { Collapsible } from '@dxd/kumo';
+
+  let open = $state(false);
+<\/script>
+
+<Collapsible.Root bind:open={open}>
   <Collapsible.DefaultTrigger>Show details</Collapsible.DefaultTrigger>
   <Collapsible.DefaultPanel>
     Content with border-left accent styling.
   </Collapsible.DefaultPanel>
 </Collapsible.Root>`;
-  const customTriggerCode = `<Collapsible.Root bind:open>
+  const customTriggerCode = `<script>
+  import { Button, Collapsible } from '@dxd/kumo';
+
+  let open = $state(false);
+<\/script>
+
+<Collapsible.Root bind:open={open}>
   <Collapsible.Trigger>
     {#snippet render(props)}
       <Button variant="secondary" size="sm" {...props}>
@@ -72,25 +88,52 @@
     Custom styled panel content.
   </Collapsible.Panel>
 </Collapsible.Root>`;
-  const basicCode = `<Collapsible.Root bind:open>
+  const basicCode = `<script>
+  import { Collapsible } from '@dxd/kumo';
+
+  let open = $state(false);
+<\/script>
+
+<Collapsible.Root bind:open={open}>
   <Collapsible.DefaultTrigger>What is Kumo?</Collapsible.DefaultTrigger>
   <Collapsible.DefaultPanel>
     <p>Kumo is Cloudflare's new design system.</p>
   </Collapsible.DefaultPanel>
 </Collapsible.Root>`;
-  const multipleCode = `{#each items as item}
+  const multipleCode = `<script>
+  import { Collapsible } from '@dxd/kumo';
+
+  let items = $state([
+    { open: false, title: 'What is Kumo?', content: "Kumo is Cloudflare's new design system." },
+    { open: false, title: 'How do I use it?', content: 'Install the components and import them.' },
+  ]);
+<\/script>
+
+{#each items as item}
   <Collapsible.Root bind:open={item.open}>
     <Collapsible.DefaultTrigger>{item.title}</Collapsible.DefaultTrigger>
     <Collapsible.DefaultPanel>{item.content}</Collapsible.DefaultPanel>
   </Collapsible.Root>
 {/each}`;
-  const keepMountedCode = `<Collapsible.Root bind:open>
+  const keepMountedCode = `<script>
+  import { Collapsible, Input } from '@dxd/kumo';
+
+  let open = $state(false);
+<\/script>
+
+<Collapsible.Root bind:open={open}>
   <Collapsible.DefaultTrigger>Edit details</Collapsible.DefaultTrigger>
   <Collapsible.DefaultPanel keepMounted>
     <Input label="Name" placeholder="Type here…" />
   </Collapsible.DefaultPanel>
 </Collapsible.Root>`;
-  const formCode = `<Collapsible.Root bind:open>
+  const formCode = `<script>
+  import { Button, Collapsible, Input } from '@dxd/kumo';
+
+  let open = $state(false);
+<\/script>
+
+<Collapsible.Root bind:open={open}>
   <Collapsible.DefaultTrigger>Contact settings</Collapsible.DefaultTrigger>
   <Collapsible.DefaultPanel>
     <form class="flex max-w-sm flex-col gap-4">
@@ -100,7 +143,17 @@
     </form>
   </Collapsible.DefaultPanel>
 </Collapsible.Root>`;
-  const accordionCode = `{#each accordionItems as item, i}
+  const accordionCode = `<script>
+  import { Collapsible } from '@dxd/kumo';
+
+  const accordionItems = [
+    { title: 'What is Kumo?', content: "Cloudflare's design system." },
+    { title: 'How do I install it?', content: 'npm install @dxd/kumo' },
+  ];
+  let active = $state(0);
+<\/script>
+
+{#each accordionItems as item, i}
   <Collapsible.Root open={active === i} onOpenChange={(o) => active = o ? i : -1}>
     <Collapsible.DefaultTrigger>{item.title}</Collapsible.DefaultTrigger>
     <Collapsible.DefaultPanel>{item.content}</Collapsible.DefaultPanel>

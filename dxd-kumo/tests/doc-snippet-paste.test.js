@@ -73,6 +73,18 @@ const CODEHIGHLIGHTED_FIXTURES = [
   'codehighlighted-customhighlightdemo.svelte',
 ];
 
+/** Collapsible snippets: each must render a disclosure with a real trigger. */
+const COLLAPSIBLE_FIXTURES = [
+  'collapsible-usage.svelte',
+  'collapsible-default.svelte',
+  'collapsible-customtrigger.svelte',
+  'collapsible-basic.svelte',
+  'collapsible-multiple.svelte',
+  'collapsible-keepmounted.svelte',
+  'collapsible-form.svelte',
+  'collapsible-accordion.svelte',
+];
+
 describe('ButtonGroup — a pasted snippet actually renders', () => {
   it('has fixtures for every runnable snippet', () => {
     const files = readdirSync(DIR).filter((f) => f.endsWith('.svelte'));
@@ -81,6 +93,7 @@ describe('ButtonGroup — a pasted snippet actually renders', () => {
       ...CHECKBOX_FIXTURES,
       ...CLIPBOARD_FIXTURES,
       ...CODEHIGHLIGHTED_FIXTURES.map((file) => ({ file })),
+      ...COLLAPSIBLE_FIXTURES.map((file) => ({ file })),
     ]
       .map((f) => f.file)
       .sort();
@@ -90,7 +103,7 @@ describe('ButtonGroup — a pasted snippet actually renders', () => {
   it('fixtures are in sync with the docs source', () => {
     // Cheap freshness guard: the generated files must still carry the imports
     // the docs show. Regenerate with `node scripts/gen-pasted-snippets.mjs`.
-    for (const { file } of [...FIXTURES, ...CHECKBOX_FIXTURES, ...CLIPBOARD_FIXTURES, ...CODEHIGHLIGHTED_FIXTURES.map((file) => ({ file }))]) {
+    for (const { file } of [...FIXTURES, ...CHECKBOX_FIXTURES, ...CLIPBOARD_FIXTURES, ...CODEHIGHLIGHTED_FIXTURES.map((file) => ({ file })), ...COLLAPSIBLE_FIXTURES.map((file) => ({ file }))]) {
       const src = readFileSync(join(DIR, file), 'utf8');
       expect(src, `${file} lost its script block`).toContain('<script>');
       expect(src, `${file} lost its barrel import`).toContain("from '@dxd/kumo'");
@@ -240,5 +253,37 @@ describe('CodeHighlighted — a pasted snippet actually renders', () => {
         expect(src, `${file} uses ${absent}`).not.toContain(absent);
       }
     }
+  });
+});
+
+describe('Collapsible — a pasted snippet actually renders', () => {
+  it.each(COLLAPSIBLE_FIXTURES)('%s renders a working disclosure', async (file) => {
+    const mod = await import(`./fixtures/pasted/${file}`);
+    const { container } = render(mod.default);
+    const trigger = container.querySelector('[aria-expanded]');
+    expect(trigger, `${file}: no trigger`).toBeTruthy();
+    const panel = container.querySelector(
+      `#${CSS.escape(trigger.getAttribute('aria-controls'))}`
+    );
+    expect(panel, `${file}: aria-controls points at nothing`).toBeTruthy();
+    // Closed panels must be hidden, not just aria-hidden.
+    if (trigger.getAttribute('aria-expanded') === 'false') {
+      expect(panel.hasAttribute('hidden'), `${file}: closed panel visible`).toBe(true);
+    }
+  });
+
+  it('a pasted snippet toggles open on click', async () => {
+    const { fireEvent } = await import('@testing-library/svelte');
+    const mod = await import('./fixtures/pasted/collapsible-basic.svelte');
+    const { container } = render(mod.default);
+    const trigger = container.querySelector('[aria-expanded]');
+    const panel = container.querySelector(
+      `#${CSS.escape(trigger.getAttribute('aria-controls'))}`
+    );
+    expect(panel.hasAttribute('hidden')).toBe(true);
+    await fireEvent.click(trigger);
+    await new Promise((r) => setTimeout(r, 60));
+    expect(trigger.getAttribute('aria-expanded')).toBe('true');
+    expect(panel.hasAttribute('hidden')).toBe(false);
   });
 });

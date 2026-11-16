@@ -138,7 +138,10 @@ describe("Collapsible disclosure behaviour", () => {
     const panel = container.querySelector('[data-kumo-part="default-panel"]');
     expect(panel).toBeInTheDocument();
     expect(panel).toHaveAttribute("data-state", "closed");
-    expect(panel).not.toHaveAttribute("hidden");
+    // Mounted does not mean visible: bits-ui leaves `hidden` undefined when
+    // forceMount is on, so the panel used to stay at full height after
+    // collapsing. It is hidden now, and stays in the DOM.
+    expect(panel).toHaveAttribute("hidden");
     expect(panel).toHaveAttribute("aria-hidden", "true");
     expect(panel).toHaveAttribute("inert");
     // Mounted panels collapse through the same height/opacity transition as the nav.
