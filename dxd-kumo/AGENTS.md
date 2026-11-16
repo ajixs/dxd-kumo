@@ -42,8 +42,8 @@ Komponen UI Svelte 5 (runes) di atas bits-ui, dipaketkan sebagai `@dxd/kumo`.
 | Halaman dokumen (hash route) | `src/lib/docs/*Doc.svelte` (69 file) |
 | Komponen pendukung dokumen | `src/lib/docs/*.svelte` (ComponentExample, Snippet, PropsTable, ColorTokenReference, …) |
 | Sumber props tiap halaman | `src/lib/docs/component-registry.js` (166 key) |
-| Test | `tests/*.test.js` (95 file) |
-| Snippet hasil tempel (fixture) | `tests/fixtures/pasted/*.svelte` (16, hasil generate) |
+| Test | `tests/*.test.js` (96 file) |
+| Snippet hasil tempel (fixture) | `tests/fixtures/pasted/*.svelte` (24, hasil generate) |
 | Token warna | `src/tokens.css` |
 | Daftar token (hasil generate) | `src/lib/docs/color-tokens.js` |
 | CSS shell dokumen | `src/app.css` |
@@ -517,6 +517,70 @@ Satu opsi di dalam grup.
 | `class` | string | — |
 
 `description` hanya tampil pada `appearance="card"`.
+
+## ClipboardText
+
+Teks read-only dengan tombol salin. Bisa menyembunyikan nilai sensitif dan
+menyalin teks lain dari yang ditampilkan.
+
+```svelte
+<script>
+  import { ClipboardText } from '@dxd/kumo';
+</script>
+
+<ClipboardText text="0c239dd2" />
+<ClipboardText text="sk_live_51H8_abc123" masked />
+<ClipboardText text="sk_live_***********" textToCopy="sk_live_51H8_abc123" />
+```
+
+| Prop | Nilai | Default |
+| --- | --- | --- |
+| `text` | string | — |
+| `textToCopy` | string | — |
+| `masked` | boolean | `false` |
+| `size` | `sm`, `base`, `lg` | `lg` |
+| `tooltip` | `{ text, copiedText, side }` | — |
+| `labels` | `{ copyAction, revealAction, hideAction }` | — |
+| `onCopy` | function | — |
+| `class` | string | `''` |
+
+Perilaku:
+
+- `textToCopy` menggantikan isi clipboard, bukan isi yang terlihat. Ini yang
+  dipakai untuk menampilkan nilai bertopeng tapi menyalin nilai aslinya.
+- `masked` menampilkan `••••••••` dan menambah tombol reveal. Tombol itu punya
+  `aria-pressed` dan `aria-label` yang berganti antara `Reveal value` dan
+  `Hide value`. **Salin tetap menyalin nilai asli**, baik sedang tersembunyi
+  maupun sudah dibuka.
+- Tombol salin ber-`aria-label` `Copy to clipboard`. Ikonnya crossfade dari
+  salin ke centang.
+- Ada live region `aria-live="polite"` yang mengumumkan "Copied", lalu kosong
+  lagi setelah **1500ms** (`COPIED_FEEDBACK_MS`).
+- `labels` untuk i18n. Default-nya bahasa Inggris.
+- `class` adalah atribut Svelte-nya. `className` masih diterima, tapi jangan
+  dipakai di snippet.
+
+### Mode tooltip
+
+```svelte
+<ClipboardText
+  text="npx kumo add button"
+  tooltip={{ text: 'Copy', copiedText: 'Copied!', side: 'top' }}
+/>
+```
+
+- Hover menampilkan tooltip `Copy`.
+- Klik menampilkan toast `Copied!` yang diposisikan di atas tombol, bukan di
+  dalam field. Toast-nya `fixed` di `z-50` dan ditempel ke `<body>`, karena field
+  memotong overflow-nya sendiri.
+- Klik ulang memutar ulang animasi toast.
+
+Satu hal yang perlu diingat saat membuat demo: komponen ini `flex` dengan label
+`grow`, jadi tanpa pembungkus lebarnya mengikuti kontainer dan teksnya tidak
+pernah terpotong. Demo di dokumen membungkusnya dengan `class="w-80"` atau
+`class="w-full max-w-md"` supaya bentuknya masuk akal. Kalau kamu menulis demo
+baru, lakukan hal yang sama, dan pastikan snippet menampilkan pembungkus yang
+sama.
 
 ## AutoComplete
 
