@@ -410,6 +410,7 @@
   </LayerCardPrimary>
 </LayerCard>
 
+<div class="mt-6"></div>
 <LayerCard>
   <LayerCardSecondary>Bar chart — cache status by day (semantic tokens)</LayerCardSecondary>
   <LayerCardPrimary class="overflow-visible">
@@ -515,6 +516,7 @@
   </LayerCardPrimary>
 </LayerCard>
 
+<div class="mt-6"></div>
 <LayerCard>
   <LayerCardSecondary>Donut chart — traffic by country</LayerCardSecondary>
   <LayerCardPrimary class="overflow-visible">
@@ -522,6 +524,7 @@
   </LayerCardPrimary>
 </LayerCard>
 
+<div class="mt-6"></div>
 <LayerCard>
   <LayerCardSecondary>Line chart — requests by region</LayerCardSecondary>
   <LayerCardPrimary class="overflow-visible">
@@ -592,9 +595,11 @@
     </Table>
   </LayerCardPrimary>
 </LayerCard>
-<LayerCard>
-  <LayerCardSecondary>Heatmap — request density by day and hour (sequential scale)</LayerCardSecondary>
-  <LayerCardPrimary class="overflow-visible">
-    <EChart {echarts} options={heatmapOption} height={300} isDarkMode={isDarkMode()} />
-  </LayerCardPrimary>
-</LayerCard>
+<div class="mt-6">
+  <LayerCard>
+    <LayerCardSecondary>Heatmap — request density by day and hour (sequential scale)</LayerCardSecondary>
+    <LayerCardPrimary class="overflow-visible">
+      <EChart {echarts} options={heatmapOption} height={300} isDarkMode={isDarkMode()} />
+    </LayerCardPrimary>
+  </LayerCard>
+</div>
