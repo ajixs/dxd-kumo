@@ -44,7 +44,7 @@ Internal conventions: see `AGENTS.md`.
 | [Input](#input) | 1 | Component | Text input with optional Field wrapper (label, description, error). |
 | [InputArea](#inputarea) | 0 | Component | Multi-line text input with optional Field wrapper (label, description, error) and auto-... |
 | [InputGroup](#inputgroup) | 4 | Component | Compound input component for building inputs with icons, addons, inline suffixes, and a... |
-| [Label](#label) | 0 | Component | Label for form fields. |
+| [Label](#label) | 1 | Component | Label for form fields. |
 | [LayerCard](#layercard) | 2 | Component | Card container for both simple surfaces and layered layouts. |
 | [LayerDialog](#layerdialog) | 10 | Component |  |
 | [Pagination](#pagination) | 4 | Component | Page navigation controls with page count display. Supports both compound and legacy pat... |
@@ -765,6 +765,15 @@ import Label from '@dxd/kumo/components/label';
 ```
 
 **Props:** children: ReactNode · showOptional: boolean = false · optionalLabel: ReactNode = "(optional)" · tooltip: ReactNode · tooltipAriaLabel: string = "More information" · className: string · htmlFor: string · asContent: boolean = false
+
+**Parts:** Label.FormLabel
+
+<details><summary>Part props</summary>
+
+- **`Label.FormLabel`** — Label-related props forwarded by form components (Input, InputArea, Select, Checkbox, Switch, SensitiveInput, Combobox) through the Field wrapper.
+  - label: ReactNode · required: boolean · labelTooltip: ReactNode
+
+</details>
 
 ---
 

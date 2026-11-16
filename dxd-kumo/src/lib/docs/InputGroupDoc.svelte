@@ -333,8 +333,7 @@
   </InputGroup>
 </ComponentExample>
 
-<h3>Svelte implementation note</h3>
-<p>The reference implementation uses React child-list introspection to move hybrid children into a separate container zone. Svelte snippets are opaque until rendered, so this port uses the supported Svelte approach: it observes rendered direct children with an attached <code>MutationObserver</code>, publishes the detected mode through context, and applies the equivalent border, radius, overlap, and focus classes to each part. The resulting DOM is intentionally not identical to the React implementation, but the interaction and visual behavior are preserved.</p>
+<p><strong>Svelte implementation note.</strong> The reference implementation uses React child-list introspection to move hybrid children into a separate container zone. Svelte snippets are opaque until rendered, so this port uses the supported Svelte approach: it observes rendered direct children with an attached <code>MutationObserver</code>, publishes the detected mode through context, and applies the equivalent border, radius, overlap, and focus classes to each part. The resulting DOM is intentionally not identical to the React implementation, but the interaction and visual behavior are preserved.</p>
 
 <h2>API Reference</h2>
 <h3><code>InputGroup</code></h3>
@@ -358,7 +357,7 @@
 
 <h2>Accessibility</h2>
 <h3>Label Requirement</h3>
-<p>Give the group an accessible name with one of:</p>
+<p>InputGroup requires an accessible name via one of:</p>
 <ul>
   <li><code>label</code> prop on InputGroup (recommended)</li>
   <li><code>aria-label</code> on InputGroupInput for bare layouts</li>
@@ -366,9 +365,11 @@
 </ul>
 <p>When <code>label</code> is set, the visible Field label targets the group input directly, so clicking it focuses the input. Error and description text are linked through matching <code>aria-describedby</code> IDs.</p>
 <h3>Group Role</h3>
-<p>InputGroup renders with <code>role="group"</code>, which associates the input with its addons for assistive technologies.</p>
-<h3>Focus Modes</h3>
-<p>Focus mode is detected from the direct children, matching the reference implementation:</p>
+<p>
+  InputGroup automatically renders with <code>role="group"</code>, which
+  semantically associates the input with its addons for assistive technologies.
+</p>
+<p><strong>Focus modes.</strong> Focus mode is detected from the direct children, matching the reference implementation:</p>
 <ul>
   <li><code>container</code> — only ghost buttons: the group owns one shared focus ring</li>
   <li><code>individual</code> — a direct non-ghost button without an addon: each element paints its own border</li>

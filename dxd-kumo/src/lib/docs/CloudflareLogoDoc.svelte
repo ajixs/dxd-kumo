@@ -182,4 +182,9 @@ await navigator.clipboard.writeText(svg);`;
 
 <h2>API Reference</h2>
 <PropsTable component="CloudflareLogo" />
+
+<h3>PoweredByCloudflare</h3>
+<p>
+  Extends <code>HTMLAnchorElement</code> and accepts all standard anchor attributes.
+</p>
 <PropsTable component="PoweredByCloudflare" />

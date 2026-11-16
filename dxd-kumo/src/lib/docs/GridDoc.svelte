@@ -4,18 +4,16 @@
   import LayerCard from '../custom/LayerCard.svelte';
   import ComponentExample from './ComponentExample.svelte';
   import PropsTable from './PropsTable.svelte';
+  import Snippet from './Snippet.svelte';
+
+  const installCode = `import { Grid, GridItem } from '@dxd/kumo';
+// granular entry point
+import { Grid, GridItem } from '@dxd/kumo/components/grid';`;
 </script>
 
 <h1>Grid</h1>
 <p>A responsive grid layout component for organizing content into columns.</p>
 
-<h2>Installation</h2>
-<h3>Barrel</h3>
-<ComponentExample code={`import { Grid } from '@dxd/kumo';`} lang="js" editable={false} preview={false} />
-<h3>Granular</h3>
-<ComponentExample code={`import { Grid } from '@dxd/kumo/components/grid';`} lang="js" editable={false} preview={false} />
-
-<h2>Usage</h2>
 <ComponentExample
   code={`<Grid variant="2up" gap="base">
   <Grid item variant="2up">
@@ -48,10 +46,13 @@
   </Grid>
 </ComponentExample>
 
+<h2>Installation</h2>
+<Snippet code={installCode} lang="js" />
+
 <h2>Grid Variants</h2>
 <p>The Grid component supports multiple column layouts that adapt responsively across breakpoints.</p>
 
-<h3>variant="2up"</h3>
+<h4>variant="2up"</h4>
 <ComponentExample
   code={`<Grid variant="2up" gap="sm">
   <Grid item variant="2up"><LayerCard className="rounded-lg p-4 text-center overflow-visible"><Text>1</Text></LayerCard></Grid>
@@ -64,7 +65,7 @@
   </Grid>
 </ComponentExample>
 
-<h3>variant="3up"</h3>
+<h4>variant="3up"</h4>
 <ComponentExample code={`<Grid variant="3up" gap="sm">
   <Grid item variant="3up"><LayerCard className="rounded-lg p-4 text-center"><Text>1</Text></LayerCard></Grid>
   <Grid item variant="3up"><LayerCard className="rounded-lg p-4 text-center"><Text>2</Text></LayerCard></Grid>
@@ -77,7 +78,7 @@
   </Grid>
 </ComponentExample>
 
-<h3>variant="4up"</h3>
+<h4>variant="4up"</h4>
 <ComponentExample code={`<Grid variant="4up" gap="sm">
   <Grid item variant="4up"><LayerCard className="rounded-lg p-4 text-center"><Text>1</Text></LayerCard></Grid>
   <Grid item variant="4up"><LayerCard className="rounded-lg p-4 text-center"><Text>2</Text></LayerCard></Grid>
@@ -93,8 +94,9 @@
 </ComponentExample>
 
 <h2>Asymmetric Layouts</h2>
+<p>Use asymmetric variants for sidebar/main content layouts.</p>
 
-<h3>variant="2-1"</h3>
+<h4>variant="2-1"</h4>
 <ComponentExample code={`<Grid variant="2-1" gap="base">
   <Grid item variant="2-1"><LayerCard className="rounded-lg p-4"><Text bold>Two-thirds</Text><Text variant="secondary">66% width</Text></LayerCard></Grid>
   <Grid item variant="2-1"><LayerCard className="rounded-lg p-4"><Text bold>One-third</Text><Text variant="secondary">33% width</Text></LayerCard></Grid>
@@ -105,7 +107,7 @@
   </Grid>
 </ComponentExample>
 
-<h3>variant="1-2"</h3>
+<h4>variant="1-2"</h4>
 <ComponentExample code={`<Grid variant="1-2" gap="base">
   <Grid item variant="1-2"><LayerCard className="rounded-lg p-4"><Text bold>One-third</Text><Text variant="secondary">33% width</Text></LayerCard></Grid>
   <Grid item variant="1-2"><LayerCard className="rounded-lg p-4"><Text bold>Two-thirds</Text><Text variant="secondary">66% width</Text></LayerCard></Grid>
@@ -117,8 +119,9 @@
 </ComponentExample>
 
 <h2>Gap Sizes</h2>
+<p>Control the spacing between grid items with the gap prop.</p>
 
-<h3>gap="none"</h3>
+<h4>gap="none"</h4>
 <ComponentExample code={`<Grid variant="2up" gap="none">
   <Grid item variant="2up"><LayerCard className="rounded-lg p-4 text-center"><Text>none</Text></LayerCard></Grid>
   <Grid item variant="2up"><LayerCard className="rounded-lg p-4 text-center"><Text>gap-0</Text></LayerCard></Grid>
@@ -129,7 +132,7 @@
   </Grid>
 </ComponentExample>
 
-<h3>gap="sm"</h3>
+<h4>gap="sm"</h4>
 <ComponentExample code={`<Grid variant="2up" gap="sm">
   <Grid item variant="2up"><LayerCard className="rounded-lg p-4 text-center"><Text>sm</Text></LayerCard></Grid>
   <Grid item variant="2up"><LayerCard className="rounded-lg p-4 text-center"><Text>gap-3</Text></LayerCard></Grid>
@@ -140,7 +143,7 @@
   </Grid>
 </ComponentExample>
 
-<h3>gap="base"</h3>
+<h4>gap="base"</h4>
 <ComponentExample code={`<Grid variant="2up" gap="base">
   <Grid item variant="2up"><LayerCard className="rounded-lg p-4 text-center"><Text>base</Text></LayerCard></Grid>
   <Grid item variant="2up"><LayerCard className="rounded-lg p-4 text-center"><Text>default</Text></LayerCard></Grid>
@@ -151,7 +154,7 @@
   </Grid>
 </ComponentExample>
 
-<h3>gap="lg"</h3>
+<h4>gap="lg"</h4>
 <ComponentExample code={`<Grid variant="2up" gap="lg">
   <Grid item variant="2up"><LayerCard className="rounded-lg p-4 text-center"><Text>lg</Text></LayerCard></Grid>
   <Grid item variant="2up"><LayerCard className="rounded-lg p-4 text-center"><Text>gap-8</Text></LayerCard></Grid>
@@ -163,7 +166,7 @@
 </ComponentExample>
 
 <h2>Mobile Dividers</h2>
-<p>When <code>mobileDivider</code> is set to <code>true</code>, items show a bottom border on mobile for <code>4up</code> layouts.</p>
+<p>Add dividers between items on mobile with the <code>mobileDivider</code> prop (only works with the <code>4up</code> variant).</p>
 <ComponentExample
   code={`<Grid variant="4up" gap="sm" mobileDivider>
   <Grid item variant="4up"><LayerCard className="rounded-lg p-4 text-center"><Text>1</Text></LayerCard></Grid>
@@ -180,6 +183,7 @@
 </ComponentExample>
 
 <h2>All Variants</h2>
+<p>Reference for all available grid variants:</p>
 <table class="w-full text-sm border-collapse">
   <thead>
     <tr class="border-b border-kumo-hairline text-kumo-strong text-left">
@@ -201,4 +205,9 @@
 </table>
 
 <h2>API Reference</h2>
+
+<h3>Grid</h3>
 <PropsTable component="Grid" />
+
+<h3>GridItem</h3>
+<p>GridItem is a wrapper component for grid children. It accepts standard div props including <code>class</code> and children. The port also exposes the equivalent <code>&lt;Grid item&gt;</code> form used in the examples above.</p>

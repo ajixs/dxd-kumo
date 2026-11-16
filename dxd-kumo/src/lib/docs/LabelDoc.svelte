@@ -127,4 +127,40 @@
 </ComponentExample>
 
 <h2>API Reference</h2>
+
+<h3>Label Props</h3>
+<p>Props for the standalone <code>Label</code> component:</p>
 <PropsTable component="Label" />
+
+<h3>Form Component Label Props</h3>
+<p>
+  These props are available on Input, InputArea, Select, Checkbox, Switch, SensitiveInput, and
+  Combobox:
+</p>
+<PropsTable component="Label.FormLabel" />
+
+<h2>Design Guidelines</h2>
+
+<h3>When to Use Optional Indicators</h3>
+<ul>
+  <li>Use "(optional)" for optional fields when most fields are required</li>
+  <li>Be consistent within a form</li>
+  <li>Default fields (no indicator) are assumed required by users</li>
+</ul>
+
+<h3>When to Use Tooltips</h3>
+<ul>
+  <li>Provide additional context that doesn't fit in the label</li>
+  <li>Explain format requirements or validation rules</li>
+  <li>Link to help documentation for complex fields</li>
+  <li>Keep tooltip content concise - 1-2 sentences max</li>
+</ul>
+
+<h3>Accessibility</h3>
+<ul>
+  <li>
+    Optional indicators are purely visual - use the <code>required</code> attribute for validation
+  </li>
+  <li>Tooltips are accessible via keyboard focus on the info icon</li>
+  <li>Screen readers will announce tooltip content when focused</li>
+</ul>

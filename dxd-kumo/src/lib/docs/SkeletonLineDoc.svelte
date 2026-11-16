@@ -49,8 +49,6 @@
 </ComponentExample>
 
 <h2>Installation</h2>
-
-<h3>Barrel</h3>
 <Snippet code={barrelCode} lang="js" />
 
 <h2>Custom Widths</h2>

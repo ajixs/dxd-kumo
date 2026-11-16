@@ -177,7 +177,7 @@
   <Input label="API Key" labelTooltip="Find this in your dashboard under Settings > API Keys" placeholder="sk_live_..." />
 </ComponentExample>
 
-<h3>Rich Content Label</h3>
+<h3>ReactNode Label</h3>
 <p>The <code>label</code> prop accepts a text string or a snippet for rich formatting.</p>
 <ComponentExample code={reactNodeLabelCode} controlled>
   <Input placeholder="billing@company.com" type="email" required>
@@ -187,7 +187,7 @@
   </Input>
 </ComponentExample>
 
-<h3>Controlled with oninput</h3>
+<h3>Controlled with onChange</h3>
 <p>The standard Svelte <code>oninput</code> handler receives the full event object. Use <code>e.target.value</code> to get the value.</p>
 <ComponentExample code={onChangeCode} controlled>
   <Input label="With oninput" placeholder="Type something..." description={controlledValue ? `Value: ${controlledValue}` : 'Uses e.target.value'} value={controlledValue} oninput={(e) => (controlledValue = e.target.value)} />

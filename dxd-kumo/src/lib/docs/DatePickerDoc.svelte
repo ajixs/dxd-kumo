@@ -166,9 +166,9 @@
 <p>A date selection calendar supporting single, multiple, and range selection modes.</p>
 
 <h2>Installation</h2>
-<p>Barrel:</p>
+<h3>Barrel</h3>
 <Snippet code={barrelCode} lang="js" />
-<p>Granular:</p>
+<h3>Granular</h3>
 <Snippet code={granularCode} lang="js" />
 
 <h2>Usage</h2>

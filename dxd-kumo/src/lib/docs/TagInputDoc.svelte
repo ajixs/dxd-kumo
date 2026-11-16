@@ -13,7 +13,8 @@
   const limitedCode = `<TagInput\n  defaultValue={['alpha']}\n  label="Access groups"\n  maxValues={3}\n  description="A maximum of three groups."\n  placeholder="Type a group name"\n/>`;
   const formCode = `<form onsubmit={handleSubmit}>\n  <TagInput name="topics" value={topics} onValueChange={setTopics} label="Topics" />\n  <button type="submit">Submit</button>\n</form>`;
   const readOnlyCode = `<TagInput\n  readOnly\n  defaultValue={['billing', 'dns', 'workers']}\n  label="Assigned teams"\n/>`;
-  const localizationCode = `<TagInput\n  label="Etiquetas"\n  labels={{\n    input: 'Agregar etiqueta',\n    removeValue: (value) => \`Eliminar \${value}\`,\n    invalidValue: (value) => \`\${value} no es valido.\`,\n  }}\n/>`;
+  const localizationExampleCode = `<TagInput\n  defaultValue={['uno']}\n  label="Etiquetas"\n  labels={{\n    input: 'Agregar etiqueta',\n    removeValue: (value) => \`Eliminar \${value}\`,\n    invalidValue: (value) => \`\${value} no es valido.\`,\n    maxValuesReached: (maxValues) => \`Maximo de \${maxValues} etiquetas.\`,\n  }}\n  maxValues={3}\n  placeholder="Agregar una etiqueta"\n/>`;
+  const localizationCode = `<TagInput\n  label="Etiquetas"\n  labels={{\n    input: 'Agregar etiqueta',\n    removeValue: (value) => \`Eliminar \${value}\`,\n    invalidValue: (value) => \`\${value} no es valido.\`,\n    maxValuesReached: (maxValues) => \`Maximo de \${maxValues} etiquetas.\`,\n  }}\n/>`;
 
   function submitForm(event) {
     event.preventDefault();
@@ -85,6 +86,24 @@
 </ComponentExample>
 
 
+
+<h3>Localization</h3>
+<ComponentExample code={localizationExampleCode}>
+  <div class="w-full max-w-md">
+    <TagInput
+      defaultValue={['uno']}
+      label="Etiquetas"
+      labels={{
+        input: 'Agregar etiqueta',
+        removeValue: (value) => `Eliminar ${value}`,
+        invalidValue: (value) => `${value} no es valido.`,
+        maxValuesReached: (maxValues) => `Maximo de ${maxValues} etiquetas.`,
+      }}
+      maxValues={3}
+      placeholder="Agregar una etiqueta"
+    />
+  </div>
+</ComponentExample>
 
 <h2>Behavior</h2>
 <p>

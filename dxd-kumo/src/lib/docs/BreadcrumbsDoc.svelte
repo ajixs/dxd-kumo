@@ -9,7 +9,6 @@
   import Snippet from './Snippet.svelte';
 
   const barrelCode = `import { Breadcrumbs } from '@dxd/kumo';`;
-  const granularCode = `import { Breadcrumbs } from '@dxd/kumo/components/breadcrumbs';`;
   const usageCode = `<Breadcrumbs>
   <Breadcrumbs.Link href="/">Home</Breadcrumbs.Link>
   <Breadcrumbs.Separator />
@@ -68,10 +67,7 @@
 </ComponentExample>
 
 <h2>Installation</h2>
-<h3>Barrel</h3>
 <Snippet code={barrelCode} lang="js" />
-<h3>Granular</h3>
-<Snippet code={granularCode} lang="js" />
 
 <h2>Usage</h2>
 <Snippet code={usageCode} lang="svelte" />
@@ -124,8 +120,18 @@
 </ComponentExample>
 
 <h2>API Reference</h2>
+
+<h3>Breadcrumbs</h3>
 <PropsTable component="Breadcrumbs" />
+
+<h3>Breadcrumbs.Link</h3>
 <PropsTable component="Breadcrumbs.Link" />
+
+<h3>Breadcrumbs.Current</h3>
 <PropsTable component="Breadcrumbs.Current" />
+
+<h3>Breadcrumbs.Separator</h3>
 <PropsTable component="Breadcrumbs.Separator" />
+
+<h3>Breadcrumbs.Clipboard</h3>
 <PropsTable component="Breadcrumbs.Clipboard" />

@@ -153,7 +153,7 @@
 </button>`;
 </script>
 
-<h2>Tabs</h2>
+<h1>Tabs</h1>
 <p>
   A set of layered sections of content, known as tab panels, displayed one at a
   time.
@@ -277,7 +277,6 @@
 
 <h2>API Reference</h2>
 
-<h3>Tabs Props</h3>
 <PropsTable component="Tabs" />
 
 <h3>TabsItem</h3>

@@ -239,6 +239,19 @@ const fruits = Combobox.createItems<Fruit>(
   </Combobox.Content>
 </Combobox>`;
 
+  const collectionsCode = `import { Combobox } from '@dxd/kumo';
+
+// Module scope: derive stable values and labels from application objects
+const fruits = Combobox.createItems(
+  [
+    { id: 'apple', label: 'Apple' },
+    { id: 'banana', label: 'Banana' },
+  ],
+  { getValue: (fruit) => fruit.id, getLabel: (fruit) => fruit.label },
+);
+
+// Runtime data: memoize createItems() with the source data as its dependency.`;
+
   const customTriggerCode = `<Combobox items={languages} bind:value={customTriggerValue}>
   <Combobox.Trigger class="h-8 gap-2 rounded-md px-2.5 text-sm hover:bg-kumo-tint">
     <Combobox.Value />
@@ -346,7 +359,6 @@ const filter = (item, query) => contains(item.label, query);
   </div>
 </ComponentExample>
 
-<h3>Sizes with search inside</h3>
 <p>The same size variants with <code>TriggerValue</code> and a search input inside the popup.</p>
 <ComponentExample>
   <div class="flex flex-wrap items-center gap-4">
@@ -377,7 +389,7 @@ const filter = (item, query) => contains(item.label, query);
   </div>
 </ComponentExample>
 
-<h3>Search inside</h3>
+<h3>Searchable Item (Inside)</h3>
 <p>Use <code>TriggerValue</code> for the closed trigger and <code>Combobox.Input</code> for the search field inside the popup.</p>
 <ComponentExample code={searchableInsideCode}>
   <div class="w-full max-w-xs">
@@ -396,7 +408,7 @@ const filter = (item, query) => contains(item.label, query);
   </div>
 </ComponentExample>
 
-<h3>Searchable select</h3>
+<h3>Searchable Select with Placeholder</h3>
 <p><code>TriggerValue</code> with a <code>placeholder</code> behaves like a searchable Select: the placeholder stays until a value is chosen.</p>
 <ComponentExample code={searchableSelectCode}>
   <div class="w-full max-w-xs">
@@ -415,31 +427,7 @@ const filter = (item, query) => contains(item.label, query);
   </div>
 </ComponentExample>
 
-<h3>Object values</h3>
-<p>Items can be objects; values round-trip as the original object when <code>isItemEqualToValue</code> matches.</p>
-<ComponentExample code={objectCode}>
-  <div class="w-full max-w-xs">
-    <Combobox
-      items={databases}
-      bind:value={dbValue}
-      label="Database"
-      description="Select your preferred database"
-    >
-      <Combobox.TriggerInput placeholder="Select database" />
-      <Combobox.Content>
-        <Combobox.Empty />
-        <Combobox.List>
-          {#snippet children(item)}<Combobox.Item value={item}>{item.label}</Combobox.Item>{/snippet}
-        </Combobox.List>
-      </Combobox.Content>
-    </Combobox>
-    {#if dbValue}
-      <p class="mt-2 text-xs text-kumo-subtle">value: {JSON.stringify(dbValue)}</p>
-    {/if}
-  </div>
-</ComponentExample>
-
-<h3>Object item collections</h3>
+<h3>Object Item Collections</h3>
 <p><code>Combobox.createItems()</code> derives stable selection values and labels from application objects while keeping the source object available to the row renderer.</p>
 <ComponentExample code={createItemsCode}>
   <div class="w-full max-w-xs">
@@ -460,7 +448,7 @@ const filter = (item, query) => contains(item.label, query);
   </div>
 </ComponentExample>
 
-<h3>Custom trigger</h3>
+<h3>Custom Trigger</h3>
 <p>Use <code>Combobox.Trigger</code> to replace the input-like trigger with your own element. Pair it with <code>Combobox.Value</code> for the label and <code>Combobox.Icon</code> for the caret.</p>
 <ComponentExample code={customTriggerCode}>
   <div class="w-full max-w-xs">
@@ -482,7 +470,7 @@ const filter = (item, query) => contains(item.label, query);
   </div>
 </ComponentExample>
 
-<h3>Grouped items</h3>
+<h3>Grouped</h3>
 <p>Group rows with <code>Combobox.Group</code>, <code>GroupLabel</code>, and <code>Collection</code>. Filtering applies inside each group.</p>
 <ComponentExample code={groupedCode}>
   <div class="w-full max-w-xs">
@@ -505,7 +493,7 @@ const filter = (item, query) => contains(item.label, query);
   </div>
 </ComponentExample>
 
-<h3>Multiple with chips</h3>
+<h3>Multiple</h3>
 <p>Set <code>multiple</code> to select several values. Chips render inside the trigger and each has a remove button.</p>
 <ComponentExample code={multipleCode}>
   <div class="w-full max-w-md">
@@ -540,14 +528,15 @@ const filter = (item, query) => contains(item.label, query);
   </div>
 </ComponentExample>
 
-<h3>Error state</h3>
-<ComponentExample>
+<h3>With Field</h3>
+<p>Add label and description using the built-in Field wrapper.</p>
+<ComponentExample code={objectCode}>
   <div class="w-full max-w-xs">
     <Combobox
       items={databases}
-      bind:value={errorValue}
+      bind:value={dbValue}
       label="Database"
-      error={{ message: 'Please select a database', match: true }}
+      description="Select your preferred database"
     >
       <Combobox.TriggerInput placeholder="Select database" />
       <Combobox.Content>
@@ -557,6 +546,9 @@ const filter = (item, query) => contains(item.label, query);
         </Combobox.List>
       </Combobox.Content>
     </Combobox>
+    {#if dbValue}
+      <p class="mt-2 text-xs text-kumo-subtle">value: {JSON.stringify(dbValue)}</p>
+    {/if}
   </div>
 </ComponentExample>
 
@@ -576,7 +568,7 @@ const filter = (item, query) => contains(item.label, query);
   </div>
 </ComponentExample>
 
-<h3>Disabled items</h3>
+<h3>Disabled Items</h3>
 <p>Pass <code>disabled</code> to an individual <code>Combobox.Item</code> to make it non-selectable. Disabled rows are muted and skipped during keyboard navigation.</p>
 <ComponentExample code={disabledItemsCode}>
   <div class="w-full max-w-xs">
@@ -601,19 +593,58 @@ const filter = (item, query) => contains(item.label, query);
   </div>
 </ComponentExample>
 
+<h3>Error State</h3>
+<p>Display validation errors with the <code>error</code> prop.</p>
+<ComponentExample>
+  <div class="w-full max-w-xs">
+    <Combobox
+      items={databases}
+      bind:value={errorValue}
+      label="Database"
+      error={{ message: 'Please select a database', match: true }}
+    >
+      <Combobox.TriggerInput placeholder="Select database" />
+      <Combobox.Content>
+        <Combobox.Empty />
+        <Combobox.List>
+          {#snippet children(item)}<Combobox.Item value={item}>{item.label}</Combobox.Item>{/snippet}
+        </Combobox.List>
+      </Combobox.Content>
+    </Combobox>
+  </div>
+</ComponentExample>
+
 <h2>Filtering</h2>
 <p>Filtering is case- and accent-insensitive by default. String items need no custom <code>filter</code>.</p>
 <p>When filtering on a property of object items, use <code>Combobox.useFilter()</code> to keep the same accent-insensitive matching:</p>
 <Snippet code={filterCode} lang="js" />
 <p>To disable filtering entirely (e.g. when results come from a server), pass <code>filter={null}</code>:</p>
 <Snippet code={noFilterCode} lang="svelte" />
+<p>Arrow keys move the highlight, Enter selects, and Escape closes the popup. Clicking the caret or the input opens it.</p>
 
-<h2>Customizing dropdown height</h2>
+<h2>Object Item Collections</h2>
+<p>Use <code>Combobox.createItems()</code> when items are application objects rather than primitive values. It derives stable selection values and labels while keeping the source object available to the list renderer.</p>
+<Snippet code={collectionsCode} lang="js" />
+
+<h2>Customizing Dropdown Height</h2>
 <p>By default <code>Combobox.Content</code> is capped at <code>24rem</code> (384px) or the available viewport space, whichever is smaller, and scrolls past that.</p>
 <p>Pass a class to change the cap:</p>
 <Snippet code={heightCode} lang="svelte" />
 
-<h2>Parts</h2>
+<h2>API Reference</h2>
+<h3>Combobox</h3>
+<p>Root component for the searchable select.</p>
+<PropsTable component="Combobox" />
+
+<h3>Combobox.Content</h3>
+<p>Dropdown container for the list.</p>
+<PropsTable component="Combobox.Content" />
+
+<h3>Combobox.Item</h3>
+<p>Individual selectable option.</p>
+<PropsTable component="Combobox.Item" />
+
+<h3>Additional Sub-components</h3>
 <ul>
   <li><code>TriggerInput</code> — input with clear button and dropdown caret (search outside the popup).</li>
   <li><code>TriggerValue</code> — button trigger showing the selected value (search inside the popup).</li>
@@ -628,21 +659,3 @@ const filter = (item, query) => contains(item.label, query);
   <li><code>Chip</code> — selected chip with a remove button.</li>
   <li><code>createItems</code> / <code>useFilter</code> — collection helper and filter matchers.</li>
 </ul>
-
-<h2>Behavior</h2>
-<p>
-  Typing filters the list with a case- and accent-insensitive substring match by default; pass <code>filter</code> to change it or <code>filter={null}</code> to disable filtering. Arrow keys move the highlight, Enter selects, Escape closes. Clicking the caret or the input opens the popup.
-</p>
-
-<h2>API Reference</h2>
-<h3>Combobox</h3>
-<p>Root component for the searchable select.</p>
-<PropsTable component="Combobox" />
-
-<h3>Combobox.Content</h3>
-<p>Dropdown container for the list.</p>
-<PropsTable component="Combobox.Content" />
-
-<h3>Combobox.Item</h3>
-<p>Individual selectable option.</p>
-<PropsTable component="Combobox.Item" />

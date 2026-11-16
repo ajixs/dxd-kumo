@@ -446,10 +446,11 @@
   </Flow>
 </ComponentExample>
 
-<h2>Compound Components</h2>
+<h2>Components</h2>
 <p>Flow is a compound component. The root is <code>Flow</code> (a.k.a. <code>Flow.Root</code>); the parts are <code>Flow.Node</code>, <code>Flow.Parallel</code>, <code>Flow.List</code>, and <code>Flow.Anchor</code>. Nested <code>Flow.List</code> inside <code>Flow.Parallel</code> produces sequential branches.</p>
 
-<h2 id="flow-api">API Reference</h2>
+<h3>Flow</h3>
+<p>The root container for flow diagrams. Provides panning and scrolling for large diagrams.</p>
 <PropsTable component="Flow" />
 
 <h3>Flow.Node</h3>

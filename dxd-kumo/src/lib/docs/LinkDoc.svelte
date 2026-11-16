@@ -2,7 +2,7 @@
   import ComponentExample from './ComponentExample.svelte';
   import PropsTable from './PropsTable.svelte';
   import Snippet from './Snippet.svelte';
-  import Link from '../custom/Link.svelte';
+  import Link from '../custom/link-compound.js';
 
   const barrelCode = `import { Link } from '@dxd/kumo';`;
   const granularCode = `import { Link } from '@dxd/kumo/components/link';`;
@@ -76,14 +76,15 @@
 <Snippet code={granularCode} lang="js" />
 
 <h2>Usage</h2>
+
+<h3>Basic Link</h3>
 <p>
   The default <code>Link</code> renders an underlined anchor with primary color styling. Pass
-  <code>href</code> for the destination — for internal routing, configure a
-  <code>LinkProvider</code> at the app root so every <code>Link</code> bridges to your router.
+  <code>href</code> for the destination.
 </p>
 <Snippet code={usageCode} lang="svelte" />
 
-<h3>External links</h3>
+<h3>External Links</h3>
 <p>
   Use the <code>Link.ExternalIcon</code> subcomponent to indicate links that open in a new tab.
 </p>
@@ -93,14 +94,15 @@
   </Link>
 </ComponentExample>
 
-<h3>Framework integration (LinkProvider)</h3>
+<h3>Framework Integration (LinkProvider)</h3>
 <p>
-  For app-wide routing, configure a <code>LinkProvider</code> at your app root. Your wrapper
-  component receives <code>href</code> and is responsible for bridging to your router's API.
+  For app-wide routing, configure a <code>LinkProvider</code> at your app root so every
+  <code>Link href</code> bridges to your router. Your wrapper component receives <code>href</code>
+  and is responsible for bridging to your router's API.
 </p>
 <Snippet code={providerCode} lang="svelte" />
 
-<h3>Composition with the render snippet</h3>
+<h3>Composition with render prop</h3>
 <p>
   For exceptional cases where you need direct control over the rendered element, pass a
   <code>render</code> snippet. This bypasses the <code>LinkProvider</code> entirely — all other
@@ -111,7 +113,7 @@
 
 <h2>Examples</h2>
 
-<h3>Inline in paragraph</h3>
+<h3>Inline in Paragraph</h3>
 <p>Links flow naturally within paragraph text with proper underline offset.</p>
 <ComponentExample code={paragraphCode} controlled={false}>
   <p class="mx-auto max-w-md text-base leading-relaxed text-kumo-default">
@@ -131,7 +133,7 @@
   </Link>
 </ComponentExample>
 
-<h3>Current variant (color inheritance)</h3>
+<h3>Current Variant (Color Inheritance)</h3>
 <p>
   The <code>current</code> variant inherits color from its parent, useful for links within colored
   contexts like alerts.
@@ -149,8 +151,10 @@
   integration with framework routing components.
 </p>
 <ComponentExample code={renderCode} controlled={false}>
-  <Link href="#" render="article">
-    This whole article acts as a link
+  <Link href="#" variant="inline">
+    {#snippet render(props)}
+      <a {...props} data-router-link>Dashboard (via render)</a>
+    {/snippet}
   </Link>
 </ComponentExample>
 
@@ -210,6 +214,27 @@
   <li>Always use <code>Link.ExternalIcon</code> for links that open in new tabs</li>
   <li>Set <code>target="_blank"</code> and <code>rel="noopener noreferrer"</code> for security</li>
   <li>The icon provides a visual cue that users will leave the current site</li>
+</ul>
+
+<h3>Framework Integration</h3>
+<ul>
+  <li>
+    Configure a <code>LinkProvider</code> at your app root to integrate with your
+    client-side router
+  </li>
+  <li>
+    Your wrapper receives <code>href</code> and maps it to your router's
+    navigation prop
+  </li>
+  <li>
+    The wrapper should handle external URLs by rendering a plain
+    <code>&lt;a&gt;</code> instead of routing them
+  </li>
+  <li>
+    Use the <code>render</code> prop as an escape hatch for exceptional cases that
+    need direct control over the rendered element
+  </li>
+  <li>The <code>to</code> prop is deprecated — use <code>href</code> for all link destinations</li>
 </ul>
 
 <h3>Accessibility</h3>

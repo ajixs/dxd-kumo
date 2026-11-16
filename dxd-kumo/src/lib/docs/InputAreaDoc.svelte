@@ -126,7 +126,7 @@
   <InputArea label="Token" labelTooltip="Keep this value private" placeholder="sk-..." />
 </ComponentExample>
 
-<h3>Rich Content Label</h3>
+<h3>React Node Label</h3>
 <p>The <code>label</code> prop also accepts a Svelte snippet for rich formatting.</p>
 <ComponentExample code={richLabelCode}>
   <InputArea>

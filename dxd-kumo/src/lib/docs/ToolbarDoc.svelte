@@ -105,6 +105,25 @@
   <Toolbar.Button icon="magnifying-glass" aria-label="Search" />
 </Toolbar>`;
 
+  const selectCompositionCode = `<Toolbar>
+  <Select
+    aria-label="Sort records"
+    disabled
+    items={{ name: "Name" }}
+    class={TOOLBAR_CONTROL_STYLES}
+  />
+</Toolbar>`;
+
+  const comboboxCompositionCode = `<Toolbar>
+  <Combobox items={items}>
+    <Combobox.TriggerInput
+      aria-label="Filter records"
+      class={TOOLBAR_CONTROL_STYLES}
+    />
+    <Combobox.Content>...</Combobox.Content>
+  </Combobox>
+</Toolbar>`;
+
   const toolbarSizes = ['xs', 'sm', 'base', 'lg'];
   const comboboxItems = ['All records', 'Active', 'Paused', 'Failed'];
 </script>
@@ -342,3 +361,26 @@
 
 <h2>API Reference</h2>
 <PropsTable component="Toolbar" />
+
+<h3>Select composition</h3>
+<p>
+  Give Select the toolbar control classes so its trigger joins the toolbar. The port has no
+  <code>render</code> prop, so Select keeps its own root and trigger;
+  <code>TOOLBAR_CONTROL_STYLES</code> drops the trigger's border, shadow, and ring so the
+  Toolbar root stays the one grouped card. Configure disabled-focus behavior on the rendered
+  toolbar control with <code>focusableWhenDisabled</code>.
+</p>
+<Snippet code={selectCompositionCode} lang="svelte" />
+
+<h3>Combobox composition</h3>
+<p>
+  Give <code>Combobox.TriggerInput</code> the toolbar control classes for an editable toolbar
+  combobox, or give <code>Combobox.TriggerValue</code> the same classes for a button-style
+  one. Continue to compose the popup from regular <code>Combobox.*</code> components.
+</p>
+<Snippet code={comboboxCompositionCode} lang="svelte" />
+<p>
+  <code>Toolbar.Button</code> and <code>Toolbar.Input</code> accept
+  <code>focusableWhenDisabled</code> (default <code>true</code>) to control whether a disabled
+  trigger remains in the toolbar's roving focus order.
+</p>

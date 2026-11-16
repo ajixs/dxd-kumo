@@ -26,7 +26,7 @@ describe('InputArea docs page', () => {
       'Bare InputArea',
       'Optional Field',
       'Label with Tooltip',
-      'Rich Content Label',
+      'React Node Label',
       'API Reference',
       'Accessibility',
       'Label Requirement',

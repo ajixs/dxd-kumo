@@ -75,6 +75,17 @@
   const longListCode = `{#each Array.from({ length: 30 }, (_, i) => \`Option \${i + 1}\`) as item}
   <DropdownMenu.Item>{item}</DropdownMenu.Item>
 {/each}`;
+  // Portal / Positioner / Popup composed by hand (upstream documents this trio
+  // under one API heading; Content is the shorthand for the same tree).
+  const partsCode = `<DropdownMenu.Portal>
+  <DropdownMenu.Positioner sideOffset={8}>
+    {#snippet child({ props })}
+      <DropdownMenu.Popup {...props} class="min-w-56">
+        <DropdownMenu.Item>Edit</DropdownMenu.Item>
+      </DropdownMenu.Popup>
+    {/snippet}
+  </DropdownMenu.Positioner>
+</DropdownMenu.Portal>`;
 
   const languages = [
     ['de', 'Deutsch'], ['en', 'English'], ['es', 'Español'], ['fr', 'Français'],
@@ -268,22 +279,62 @@
 </ComponentExample>
 
 <h2>API Reference</h2>
-<h3>DropdownMenu.Root</h3><PropsTable component="DropdownMenu" />
-<h3>DropdownMenu.Trigger</h3><PropsTable component="DropdownMenuTrigger" />
-<h3>DropdownMenu.Content</h3><PropsTable component="DropdownMenuContent" />
-<h3>DropdownMenu.Item</h3><PropsTable component="DropdownMenuItem" />
-<h3>DropdownMenu.LinkItem</h3><PropsTable component="DropdownMenuLinkItem" />
-<h3>DropdownMenu.CheckboxItem</h3><PropsTable component="DropdownMenuCheckboxItem" />
-<h3>DropdownMenu.Sub</h3><PropsTable component="DropdownMenuSub" />
-<h3>DropdownMenu.SubTrigger</h3><PropsTable component="DropdownMenuSubTrigger" />
-<h3>DropdownMenu.SubContent</h3><PropsTable component="DropdownMenuSubContent" />
-<h3>DropdownMenu.Separator</h3><PropsTable component="DropdownMenuSeparator" />
-<h3>DropdownMenu.Group</h3><PropsTable component="DropdownMenuGroup" />
-<h3>DropdownMenu.Label</h3><PropsTable component="DropdownMenuLabel" />
-<h3>DropdownMenu.RadioGroup</h3><PropsTable component="DropdownMenuRadioGroup" />
-<h3>DropdownMenu.RadioItem</h3><PropsTable component="DropdownMenuRadioItem" />
-<h3>DropdownMenu.RadioItemIndicator</h3><PropsTable component="DropdownMenuRadioItemIndicator" />
-<h3>DropdownMenu.Shortcut</h3><PropsTable component="DropdownMenuShortcut" />
-<h3>DropdownMenu.Portal</h3><PropsTable component="DropdownMenuPortal" />
-<h3>DropdownMenu.Positioner</h3><PropsTable component="DropdownMenuPositioner" />
-<h3>DropdownMenu.Popup</h3><PropsTable component="DropdownMenuPopup" />
+
+<h3>DropdownMenu</h3>
+<p>Root component that manages the dropdown state.</p>
+<PropsTable component="DropdownMenu" />
+
+<h3>DropdownMenu.Trigger</h3>
+<p>Button that opens the dropdown when clicked.</p>
+<PropsTable component="DropdownMenuTrigger" />
+
+<h3>DropdownMenu.Content</h3>
+<p>The menu popup. Combines <code>Portal</code>, <code>Positioner</code> and <code>Popup</code>: positioning props such as <code>side</code>, <code>align</code>, <code>sideOffset</code> and <code>alignOffset</code> go to the Positioner, and <code>class</code> goes to the Popup.</p>
+<PropsTable component="DropdownMenuContent" />
+
+<h3>DropdownMenu.Portal, Positioner and Popup</h3>
+<p>The parts <code>Content</code> is built from. Compose them directly when you need to style or configure the Positioner and Popup separately. <code>Portal</code> mounts the menu outside the trigger's DOM subtree, and <code>Popup</code> carries the menu surface styles and open/close animation.</p>
+<Snippet code={partsCode} lang="svelte" />
+<PropsTable component="DropdownMenuPortal" />
+<PropsTable component="DropdownMenuPositioner" />
+<PropsTable component="DropdownMenuPopup" />
+
+<h3>DropdownMenu.Item</h3>
+<p>Individual menu item for actions.</p>
+<PropsTable component="DropdownMenuItem" />
+
+<h3>DropdownMenu.LinkItem</h3>
+<p>A menu item that navigates to a URL. Renders a semantic <code>&lt;a&gt;</code> element. Use this instead of <code>Item</code> for navigation links.</p>
+<PropsTable component="DropdownMenuLinkItem" />
+
+<h3>DropdownMenu.CheckboxItem</h3>
+<p>A menu item that can be toggled on or off. Use for independent boolean options.</p>
+<PropsTable component="DropdownMenuCheckboxItem" />
+
+<h3>DropdownMenu.Sub</h3>
+<p>Root component for a nested submenu. Wrap SubTrigger and SubContent inside this.</p>
+<PropsTable component="DropdownMenuSub" />
+
+<h3>DropdownMenu.SubTrigger</h3>
+<p>Menu item that opens a nested submenu when hovered or clicked. Displays a caret icon automatically and stays highlighted while its submenu is open. Like <code>Item</code>, its <code>icon</code> prop accepts a Phosphor icon component or a rendered element.</p>
+<PropsTable component="DropdownMenuSubTrigger" />
+
+<h3>DropdownMenu.SubContent</h3>
+<p>Container for submenu items, positioned relative to the SubTrigger. Pass <code>sideOffset</code> or <code>alignOffset</code> to override the default spacing.</p>
+<PropsTable component="DropdownMenuSubContent" />
+
+<h3>DropdownMenu.Separator</h3>
+<p>A visual divider between menu items.</p>
+<PropsTable component="DropdownMenuSeparator" />
+
+<h3>DropdownMenu.RadioGroup</h3>
+<p>Groups radio items for single-selection behavior. Only one item can be selected at a time.</p>
+<PropsTable component="DropdownMenuRadioGroup" />
+
+<h3>DropdownMenu.RadioItem</h3>
+<p>A menu item that works like a radio button. Must be used inside a RadioGroup.</p>
+<PropsTable component="DropdownMenuRadioItem" />
+
+<h3>DropdownMenu.RadioItemIndicator</h3>
+<p>Shows the selected state for a RadioItem. Displays a checkmark by default.</p>
+<PropsTable component="DropdownMenuRadioItemIndicator" />

@@ -24,7 +24,6 @@
   import LayerCardSecondary from '../custom/LayerCardSecondary.svelte';
   import Select from '../custom/Select.svelte';
   import ComponentExample from './ComponentExample.svelte';
-  import PropsTable from './PropsTable.svelte';
   import Snippet from './Snippet.svelte';
 
   echarts.use([
@@ -1226,5 +1225,3 @@
   />
 </ComponentExample>
 
-<h2>API Reference</h2>
-<PropsTable component="TimeseriesChart" />

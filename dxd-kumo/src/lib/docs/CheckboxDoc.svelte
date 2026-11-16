@@ -106,7 +106,7 @@
 </Checkbox.Group>`;
 </script>
 
-<h2 id="checkbox">Checkbox</h2>
+<h1 id="checkbox">Checkbox</h1>
 
 <ComponentExample code={usageCode} controlled>
   <Checkbox label="Accept terms and conditions" bind:checked={basicChecked} />

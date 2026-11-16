@@ -37,7 +37,6 @@
   contents={emptyContents}
 />`;
   const barrelCode = `import { Empty } from '@dxd/kumo';`;
-  const granularCode = `import { Empty } from '@dxd/kumo/components/empty';`;
   const usageCode = `<script>
   import { Empty, Icon } from '@dxd/kumo';
 <\/script>
@@ -227,10 +226,7 @@
 </ComponentExample>
 
 <h2>Installation</h2>
-<h3>Barrel</h3>
 <Snippet code={barrelCode} lang="js" />
-<h3>Granular</h3>
-<Snippet code={granularCode} lang="js" />
 
 <h2>Usage</h2>
 <Snippet code={usageCode} lang="svelte" />

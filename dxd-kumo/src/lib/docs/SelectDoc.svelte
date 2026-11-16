@@ -91,7 +91,7 @@
 />`;
 
   const customRenderingDocCode = `<Select
-  class="w-[200px]"
+  class="w-full max-w-[200px]"
   placeholder="Select a language..."
   renderValue={(v) => \`\${v.emoji} \${v.label}\`}
   value={value}
@@ -152,7 +152,7 @@
   label="Author"
   description="Select the primary author for this document"
   placeholder="Select an author"
-  class="w-[200px]"
+  class="w-full max-w-[200px]"
   onValueChange={(v) => (value = v)}
   value={value}
   isItemEqualToValue={(item, value) => item?.id === value?.id}
@@ -353,7 +353,7 @@
   <div class="select-demo">
     <Select
       label="Favorite Fruit"
-      class="w-[200px]"
+      class="w-full max-w-[200px]"
       value={basicValue}
       onValueChange={(v) => (basicValue = v ?? 'apple')}
       items={{ apple: 'Apple', banana: 'Banana', cherry: 'Cherry' }}
@@ -381,7 +381,7 @@
   <div class="select-demo">
     <Select
       label="Favorite Fruit"
-      class="w-[200px]"
+      class="w-full max-w-[200px]"
       value={basicValue}
       onValueChange={(v) => (basicValue = v ?? 'apple')}
       items={{ apple: 'Apple', banana: 'Banana', cherry: 'Cherry' }}
@@ -398,7 +398,7 @@
       <Select
         aria-label="Select size xs"
         size="xs"
-        class="w-[200px]"
+        class="w-full max-w-[200px]"
         placeholder="Choose..."
         items={{ a: 'Option A', b: 'Option B' }}
       />
@@ -408,7 +408,7 @@
       <Select
         aria-label="Select size sm"
         size="sm"
-        class="w-[200px]"
+        class="w-full max-w-[200px]"
         placeholder="Choose..."
         items={{ a: 'Option A', b: 'Option B' }}
       />
@@ -418,7 +418,7 @@
       <Select
         aria-label="Select size base"
         size="base"
-        class="w-[200px]"
+        class="w-full max-w-[200px]"
         placeholder="Choose..."
         items={{ a: 'Option A', b: 'Option B' }}
       />
@@ -428,7 +428,7 @@
       <Select
         aria-label="Select size lg"
         size="lg"
-        class="w-[200px]"
+        class="w-full max-w-[200px]"
         placeholder="Choose..."
         items={{ a: 'Option A', b: 'Option B' }}
       />
@@ -444,10 +444,10 @@
 </p>
 <ComponentExample code={placementCode}>
   <div class="select-demo select-demo-2col">
-    <Select label="side=bottom (default)" class="w-[200px]" defaultValue="earth" items={planets} />
-    <Select label="side=top" side="top" class="w-[200px]" defaultValue="earth" items={planets} />
-    <Select label="align=end" align="end" class="w-[200px]" defaultValue="earth" items={planets} />
-    <Select label="sideOffset=12" sideOffset={12} class="w-[200px]" defaultValue="earth" items={planets} />
+    <Select label="side=bottom (default)" class="w-full max-w-[200px]" defaultValue="earth" items={planets} />
+    <Select label="side=top" side="top" class="w-full max-w-[200px]" defaultValue="earth" items={planets} />
+    <Select label="align=end" align="end" class="w-full max-w-[200px]" defaultValue="earth" items={planets} />
+    <Select label="sideOffset=12" sideOffset={12} class="w-full max-w-[200px]" defaultValue="earth" items={planets} />
   </div>
 </ComponentExample>
 
@@ -467,14 +467,14 @@
     <Select
       label="Anchored (default)"
       description="Opens below the trigger"
-      class="w-[200px]"
+      class="w-full max-w-[200px]"
       defaultValue="mars"
       items={planets}
     />
     <Select
       label="Aligned to selection"
       description="Selected option lands on the trigger"
-      class="w-[200px]"
+      class="w-full max-w-[200px]"
       defaultValue="mars"
       items={planets}
     />
@@ -490,7 +490,7 @@
   <div class="select-demo">
     <Select
       aria-label="Select a fruit"
-      class="w-[200px]"
+      class="w-full max-w-[200px]"
       value={withoutLabelValue}
       onValueChange={(v) => (withoutLabelValue = v ?? 'apple')}
       items={{ apple: 'Apple', banana: 'Banana', cherry: 'Cherry' }}
@@ -505,7 +505,7 @@
     <Select
       label="Issue Type"
       description="Choose the category that best describes your issue"
-      class="w-[280px]"
+      class="w-full max-w-[280px]"
       value={descriptionValue}
       onValueChange={(v) => (descriptionValue = v)}
       items={{ bug: 'Bug', documentation: 'Documentation', feature: 'Feature' }}
@@ -523,7 +523,7 @@
     <Select
       label="Issue Type"
       error="Please select an issue type"
-      class="w-[280px]"
+      class="w-full max-w-[280px]"
       value={null}
       items={{ bug: 'Bug', documentation: 'Documentation', feature: 'Feature' }}
     />
@@ -542,7 +542,7 @@
     <Select
       label="Category"
       placeholder="Choose a category..."
-      class="w-[200px]"
+      class="w-full max-w-[200px]"
       value={placeholderValue}
       onValueChange={(v) => (placeholderValue = v)}
       items={{ bug: 'Bug', documentation: 'Documentation', feature: 'Feature' }}
@@ -561,7 +561,7 @@
       label="Priority"
       labelTooltip="Higher priority issues are addressed first"
       placeholder="Select priority"
-      class="w-[200px]"
+      class="w-full max-w-[200px]"
       value={tooltipValue}
       onValueChange={(v) => (tooltipValue = v)}
       items={{ low: 'Low', medium: 'Medium', high: 'High', critical: 'Critical' }}
@@ -579,7 +579,7 @@
   <div class="select-demo">
     <Select
       label="Language"
-      class="w-[200px]"
+      class="w-full max-w-[200px]"
       renderValue={(v) => `${v.emoji} ${v.label}`}
       value={customRenderingValue}
       onValueChange={(v) => (customRenderingValue = v)}
@@ -610,11 +610,11 @@
 <ComponentExample code={loadingCode}>
   <div class="select-demo">
     <p class="text-kumo-default">Loading State</p>
-    <Select aria-label="Loading select" class="w-[200px]" loading />
+    <Select aria-label="Loading select" class="w-full max-w-[200px]" loading />
     <p class="text-kumo-default">Loading From Server (simulated 2s delay)</p>
     <Select
       label="Assignee"
-      class="w-[200px]"
+      class="w-full max-w-[200px]"
       loading={loadingData}
       value={loadingDataValue}
       onValueChange={(v) => (loadingDataValue = v)}
@@ -635,7 +635,7 @@
   <div class="select-demo">
     <Select
       label="Visible Columns"
-      class="w-[250px]"
+      class="w-full max-w-[250px]"
       multiple
       renderValue={(value) => {
         if (value.length > 3) {
@@ -663,7 +663,7 @@
       label="Author"
       description="Select the primary author for this document"
       placeholder="Select an author"
-      class="w-[200px]"
+      class="w-full max-w-[200px]"
       onValueChange={(v) => (complexValue = v)}
       value={complexValue}
       isItemEqualToValue={(item, value) => item?.id === value?.id}
@@ -691,7 +691,7 @@
     <Select
       label="Deployment Region"
       placeholder="Choose a region..."
-      class="w-[250px]"
+      class="w-full max-w-[250px]"
       value={disabledOptionsValue}
       onValueChange={(v) => (disabledOptionsValue = v)}
       isItemEqualToValue={(item, val) => item.value === val.value}
@@ -714,7 +714,7 @@
   <div class="select-demo">
     <Select
       label="Plan"
-      class="w-[200px]"
+      class="w-full max-w-[200px]"
       value={disabledItemsValue}
       onValueChange={(v) => (disabledItemsValue = v)}
       items={{
@@ -738,7 +738,7 @@
     <Select
       label="Food"
       placeholder="Pick a food..."
-      class="w-[220px]"
+      class="w-full max-w-[220px]"
       value={groupedValue}
       onValueChange={(v) => (groupedValue = v)}
       isItemEqualToValue={(item, val) => item.value === val.value}
@@ -770,7 +770,7 @@
     <Select
       label="Server Region"
       placeholder="Select a region..."
-      class="w-[260px]"
+      class="w-full max-w-[260px]"
       value={groupedWithDisabledValue}
       onValueChange={(v) => (groupedWithDisabledValue = v)}
       isItemEqualToValue={(item, val) => item.value === val.value}
@@ -803,7 +803,7 @@
       label="Long List Select"
       description="Tests scrolling behavior with many options"
       placeholder="Choose an option..."
-      class="w-[220px]"
+      class="w-full max-w-[220px]"
       value={longListValue}
       onValueChange={(v) => (longListValue = v)}
       isItemEqualToValue={(item, val) => item.value === val.value}
@@ -843,6 +843,10 @@
   .select-demo {
     /* Demo wrapper: Vertical and 2-column grids for side-by-side select examples. */
     display: grid;
+    /* minmax(0, 1fr) instead of the implicit `auto` track: an auto track sizes to
+       the widest child (a Select demo sets a fixed width), which overflowed the
+       preview on phone-width viewports. */
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.25rem;
   }
 

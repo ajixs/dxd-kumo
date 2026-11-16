@@ -360,6 +360,14 @@ export const COMPONENT_REGISTRY = {
       { name: 'asContent', type: 'boolean', default: 'false', description: 'When true, renders the inline content without the outer label element.' },
     ],
   },
+  'Label.FormLabel': {
+    description: 'Label-related props forwarded by form components (Input, InputArea, Select, Checkbox, Switch, SensitiveInput, Combobox) through the Field wrapper.',
+    props: [
+      { name: 'label', type: 'ReactNode', default: '—', description: 'Label content (enables the Field wrapper).' },
+      { name: 'required', type: 'boolean', default: '—', description: 'When false: shows "(optional)" text. Also sets the HTML required attribute.' },
+      { name: 'labelTooltip', type: 'ReactNode', default: '—', description: 'Tooltip content shown via an info icon next to the label.' },
+    ],
+  },
   LinkButton: {
     description: 'Anchor element styled as a button.',
     props: [

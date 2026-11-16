@@ -210,7 +210,7 @@
 </Radio.Group>`;
 </script>
 
-<h2 id="radio">Radio</h2>
+<h1 id="radio">Radio</h1>
 
 <p>
   Radio groups let users select a single option from a set of mutually exclusive
@@ -548,11 +548,11 @@
 <h3>Semantic HTML</h3>
 <p>
   Radio uses a semantic <code>fieldset</code> and <code>legend</code> so the
-  group has an accessible name. Each individual option is a <code>role="radio"</code>
-  button, improving compatibility with assistive technologies. When relying on the
-  component for visual representation, use the <code>sr-only</code> class on
-  <code>Radio.Legend</code> to visually hide the label while keeping it available
-  to screen readers.
+  group has an accessible name. Each individual option is a
+  <code>role="radio"</code> button, improving compatibility with assistive
+  technologies. When relying on the component for visual representation, use the
+  <code>sr-only</code> class on <code>Radio.Legend</code> to visually hide the
+  label while keeping it available to screen readers.
 </p>
 
 <h3>Keyboard Navigation</h3>

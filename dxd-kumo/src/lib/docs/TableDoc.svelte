@@ -659,15 +659,41 @@ function DataTable({ data, columns }) {
 </ComponentExample>
 
 <h2 id="table-api">API Reference</h2>
+
+<h3>Table</h3>
+<p>Root table component. Renders a semantic <code>&lt;table&gt;</code> element.</p>
 <PropsTable component="Table" />
+
+<h3>Table.Header</h3>
+<p>Table header section. Renders <code>&lt;thead&gt;</code>. Set <code>sticky</code> to pin the header row to the top of the scroll container.</p>
 <PropsTable component="Table.Header" />
+
+<h3>Table.Body</h3>
+<p>Table body section. Renders <code>&lt;tbody&gt;</code>.</p>
 <PropsTable component="Table.Body" />
+
+<h3>Table.Row</h3>
+<p>Table row. Supports <code>variant="selected"</code> for highlighting.</p>
 <PropsTable component="Table.Row" />
+
+<h3>Table.Head</h3>
+<p>Header cell. Renders <code>&lt;th&gt;</code>. Accepts <code>sticky="left"</code> or <code>sticky="right"</code> to pin the column.</p>
 <PropsTable component="Table.Head" />
+
+<h3>Table.Cell</h3>
+<p>Body cell. Renders <code>&lt;td&gt;</code>. Accepts <code>sticky="left"</code> or <code>sticky="right"</code> to pin the column.</p>
 <PropsTable component="Table.Cell" />
-<PropsTable component="Table.Footer" />
+
+<h3>Table.CheckHead</h3>
+<p>Header cell with checkbox for "select all" functionality.</p>
 <PropsTable component="Table.CheckHead" />
+
+<h3>Table.CheckCell</h3>
+<p>Body cell with checkbox for row selection.</p>
 <PropsTable component="Table.CheckCell" />
+
+<h3>Table.ResizeHandle</h3>
+<p>Draggable handle for column resizing. Use with TanStack Table or custom resize logic.</p>
 <PropsTable component="Table.ResizeHandle" />
 
 <h2>TanStack Table Integration</h2>
