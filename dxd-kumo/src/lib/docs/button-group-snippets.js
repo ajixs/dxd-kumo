@@ -5,7 +5,11 @@
  * the copied snippet can never drift away from the rendered demo — both read
  * the same string. Upstream parity: button-group.tsx @example + ButtonGroupDemo.tsx.
  */
-export const demoSnippet = `<ButtonGroup aria-label="Deploy">
+export const demoSnippet = `<script>
+  import { Button, ButtonGroup, DropdownMenu, Icon } from '@dxd/kumo';
+<\/script>
+
+<ButtonGroup aria-label="Deploy">
   <Button variant="primary">Deploy</Button>
   <DropdownMenu.Root>
     <DropdownMenu.Trigger>

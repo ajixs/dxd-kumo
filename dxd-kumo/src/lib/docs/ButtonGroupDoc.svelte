@@ -17,7 +17,11 @@
   const usageCode = demoSnippet;
   const splitCode = demoSnippet;
 
-  const secondaryCode = `<ButtonGroup aria-label="Save">
+  const secondaryCode = `<script>
+  import { Button, ButtonGroup, DropdownMenu, Icon } from '@dxd/kumo';
+<\/script>
+
+<ButtonGroup aria-label="Save">
   <Button variant="secondary">Save</Button>
   <DropdownMenu.Root>
     <DropdownMenu.Trigger>
@@ -35,7 +39,11 @@
   </DropdownMenu.Root>
 </ButtonGroup>`;
 
-  const sizesCode = `<div class="flex flex-wrap items-center gap-4">
+  const sizesCode = `<script>
+  import { Button, ButtonGroup, DropdownMenu, Icon } from '@dxd/kumo';
+<\/script>
+
+<div class="flex flex-wrap items-center gap-4">
   <ButtonGroup aria-label="Deploy">
     <Button size="sm" variant="primary">Deploy</Button>
     <DropdownMenu.Root>
@@ -117,7 +125,7 @@
   dropdown trigger for related, secondary actions.
 </p>
 <p>
-  <strong>Grouping multiple independent buttons or inputs?</strong> Use <code>Toolbar</code>
+  <strong>Grouping multiple independent buttons or inputs?</strong> Use <a href="#toolbar">Toolbar</a>
   instead. A toolbar (for example a formatting bar or a page-level set of actions) needs
   roaming-focus keyboard semantics that <code>ButtonGroup</code> intentionally does not provide.
 </p>
@@ -133,9 +141,7 @@
   <code>ButtonGroup</code> is a layout wrapper. Its children keep their own <code>variant</code>,
   <code>size</code>, and <code>shape</code> — the group only flattens the inner corners and
   overlaps borders so the buttons share a single seam. Give the group an <code>aria-label</code>
-  describing the action, and give the icon-only trigger its own <code>aria-label</code>. The
-  group always renders with <code>role="group"</code> so assistive technology treats the
-  children as a related set.
+  describing the action, and give the dropdown trigger its own <code>aria-label</code>.
 </p>
 <Snippet code={usageCode} lang="svelte" />
 
