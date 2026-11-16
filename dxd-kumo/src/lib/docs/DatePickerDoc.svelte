@@ -131,7 +131,7 @@
     {/snippet}
   </Popover.Trigger>
   <Popover.Portal>
-    <Popover.Content className="p-3">
+    <Popover.Content class="p-3">
       <DatePicker mode="single" bind:selected={date} />
     </Popover.Content>
   </Popover.Portal>
@@ -151,7 +151,7 @@
     {/snippet}
   </Popover.Trigger>
   <Popover.Portal>
-    <Popover.Content className="p-3">
+    <Popover.Content class="p-3">
       <DatePicker mode="single" bind:selected={date} />
     </Popover.Content>
   </Popover.Portal>
@@ -270,7 +270,7 @@
       {/snippet}
     </Popover.Trigger>
     <Popover.Portal>
-      <Popover.Content className="p-3">
+      <Popover.Content class="p-3">
         <DatePicker mode="single" bind:selected={popoverDate} />
       </Popover.Content>
     </Popover.Portal>
@@ -289,7 +289,7 @@
       {/snippet}
     </Popover.Trigger>
     <Popover.Portal>
-      <Popover.Content className="p-3">
+      <Popover.Content class="p-3">
         <DatePicker
           mode="range"
           bind:selected={rangePopover}
@@ -312,7 +312,7 @@
       {/snippet}
     </Popover.Trigger>
     <Popover.Portal>
-      <Popover.Content className="p-0">
+      <Popover.Content class="p-0">
         <div class="flex overflow-x-auto">
           <div class="flex flex-col gap-1 border-r border-kumo-hairline p-2 text-sm">
             {#each presets as preset (preset.label)}

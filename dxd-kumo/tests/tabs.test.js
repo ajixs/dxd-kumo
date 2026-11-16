@@ -201,7 +201,7 @@ describe('tabs contract (upstream parity)', () => {
     const entry = COMPONENT_REGISTRY.Tabs;
     expect(entry).toBeDefined();
     const names = entry.props.map((p) => p.name);
-    for (const p of ['tabs', 'value', 'selectedValue', 'onValueChange', 'activateOnFocus', 'variant', 'size', 'className', 'listClassName', 'indicatorClassName', 'labels']) {
+    for (const p of ['tabs', 'value', 'selectedValue', 'onValueChange', 'activateOnFocus', 'variant', 'size', 'class', 'listClassName', 'indicatorClassName', 'labels']) {
       expect(names, `missing prop: ${p}`).toContain(p);
     }
     // tabs items are plain objects with a Snippet label — no ReactNode

@@ -34,7 +34,8 @@
     onUserRotationChange,
     'aria-label': ariaLabel = 'Interactive globe map',
     height,
-    className,
+    className = '',
+    class: klass = '',
     isDarkMode = false,
   } = $props();
 
@@ -329,7 +330,7 @@
 </script>
 
 <div
-  class={cn('relative w-full overflow-hidden', className)}
+  class={cn('relative w-full overflow-hidden', className, klass)}
   style={height === undefined ? { aspectRatio: '1' } : { height }}
   onfocusin={() => {
     isFocusedRef = true;

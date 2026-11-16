@@ -36,10 +36,13 @@ describe('Meter parity', () => {
     expect(container).not.toHaveTextContent('75%');
   });
 
-  it('documents upstream prop names (className/trackClassName/indicatorClassName)', () => {
+  it('documents the class-related props (class/trackClassName/indicatorClassName)', () => {
     const names = COMPONENT_REGISTRY.Meter.props.map((prop) => prop.name);
 
-    expect(names).toContain('className');
+    // Svelte attribute name: `class`. `className` is accepted for compatibility
+    // but must not be what the registry teaches.
+    expect(names).toContain('class');
+    expect(names).not.toContain('className');
     expect(names).toContain('trackClassName');
     expect(names).toContain('indicatorClassName');
     expect(names).not.toContain('variant');

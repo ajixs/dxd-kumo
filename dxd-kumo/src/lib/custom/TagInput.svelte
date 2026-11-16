@@ -36,6 +36,7 @@
     form = undefined,
     required = undefined,
     className = '',
+    class: klass = '',
     placeholder = undefined,
     id = undefined,
     autoComplete = 'off',
@@ -178,6 +179,7 @@
       inputVariants({ variant: inputVariant, parentFocusIndicator: true }),
       'flex h-auto min-h-9 flex-wrap items-center gap-x-2 gap-y-1.5 px-2 py-1.5',
       className,
+      klass,
     ),
   );
 

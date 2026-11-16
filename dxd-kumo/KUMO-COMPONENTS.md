@@ -123,7 +123,7 @@ import Badge from '@dxd/kumo/components/badge';
 <Badge variant="secondary">New</Badge>
 ```
 
-**Props:** variant: "primary" | "secondary" | "error" | "warning" | "success" | "info" | "red" | "green" | "neutral" | "orange" | "purple" | "teal" | "blue" | "outline" | "beta" | "destructive" | "teal-subtle" = "primary" · appearance: "filled" | "dot" = "filled" · icon: Snippet · children: Snippet · className: string
+**Props:** variant: "primary" | "secondary" | "error" | "warning" | "success" | "info" | "red" | "green" | "neutral" | "orange" | "purple" | "teal" | "blue" | "outline" | "beta" | "destructive" | "teal-subtle" = "primary" · appearance: "filled" | "dot" = "filled" · icon: Snippet · children: Snippet · class: string
 
 ---
 
@@ -242,18 +242,18 @@ import Checkbox from '@dxd/kumo/components/checkbox';
 <Checkbox label="Accept terms" />
 ```
 
-**Props:** label: string | Snippet · labelTooltip: string · controlFirst: boolean = true · checked: boolean = false · indeterminate: boolean = false · disabled: boolean = false · onCheckedChange: (checked: boolean) => void · name: string · required: boolean = false · variant: "default" | "error" = "default" · className: string · class: string
+**Props:** label: string | Snippet · labelTooltip: string · controlFirst: boolean = true · checked: boolean = false · indeterminate: boolean = false · disabled: boolean = false · onCheckedChange: (checked: boolean) => void · name: string · required: boolean = false · variant: "default" | "error" = "default" · class: string
 
 **Parts:** Checkbox.Group, Checkbox.Legend, Checkbox.Item
 
 <details><summary>Part props</summary>
 
 - **`Checkbox.Group`** — Wrapper for multiple checkboxes with legend, description, and error support.
-  - legend: string · children (required): Snippet · error: string · description: string | Snippet · defaultValue: string[] · value: string[] = controlled · onValueChange: (value: string[]) => void · allValues: string[] · disabled: boolean = false · orientation: "vertical" | "horizontal" = "vertical" · appearance: "default" | "card" = "default" · controlFirst: boolean = true (default) | false (card) · className: string · class: string
+  - legend: string · children (required): Snippet · error: string · description: string | Snippet · defaultValue: string[] · value: string[] = controlled · onValueChange: (value: string[]) => void · allValues: string[] · disabled: boolean = false · orientation: "vertical" | "horizontal" = "vertical" · appearance: "default" | "card" = "default" · controlFirst: boolean = true (default) | false (card) · class: string
 - **`Checkbox.Legend`** — Composable legend sub-component for Checkbox.Group. Use instead of the legend string prop when you need custom legend styling.
-  - children (required): Snippet · className: string · class: string
+  - children (required): Snippet · class: string
 - **`Checkbox.Item`** — Individual checkbox within Checkbox.Group.
-  - label: string · description: string | Snippet · value: string · checked: boolean = false · indeterminate: boolean = false · disabled: boolean = false · onCheckedChange: (checked: boolean) => void · name: string · variant: "default" | "error" = "default" · appearance: "default" | "card" = inherits group · className: string · class: string
+  - label: string · description: string | Snippet · value: string · checked: boolean = false · indeterminate: boolean = false · disabled: boolean = false · onCheckedChange: (checked: boolean) => void · name: string · variant: "default" | "error" = "default" · appearance: "default" | "card" = inherits group · class: string
 
 </details>
 
@@ -654,7 +654,7 @@ import { Grid } from '@dxd/kumo';
 import Grid from '@dxd/kumo/components/grid';
 ```
 
-**Props:** variant: "2up" | "side-by-side" | "2-1" | "1-2" | "1-3up" | "3up" | "4up" | "6up" | "1-2-4up" = "2up" · gap: "none" | "sm" | "base" | "lg" = "base" · mobileDivider: boolean = false · item: boolean = false · children: Snippet · className: string
+**Props:** variant: "2up" | "side-by-side" | "2-1" | "1-2" | "1-3up" | "3up" | "4up" | "6up" | "1-2-4up" = "2up" · gap: "none" | "sm" | "base" | "lg" = "base" · mobileDivider: boolean = false · item: boolean = false · children: Snippet · class: string
 
 ---
 
@@ -780,7 +780,7 @@ import Label from '@dxd/kumo/components/label';
 <Label tooltip="This field is mandatory">Username</Label>
 ```
 
-**Props:** children: ReactNode · showOptional: boolean = false · optionalLabel: ReactNode = "(optional)" · tooltip: ReactNode · tooltipAriaLabel: string = "More information" · className: string · htmlFor: string · asContent: boolean = false
+**Props:** children: ReactNode · showOptional: boolean = false · optionalLabel: ReactNode = "(optional)" · tooltip: ReactNode · tooltipAriaLabel: string = "More information" · class: string · htmlFor: string · asContent: boolean = false
 
 **Parts:** Label.FormLabel
 
@@ -809,16 +809,16 @@ import LayerCard from '@dxd/kumo/components/layer-card';
 </LayerCard>
 ```
 
-**Props:** layered: boolean = auto-detect · children: Snippet · className: string = ''
+**Props:** layered: boolean = auto-detect · children: Snippet · class: string = ''
 
 **Parts:** LayerCard.Primary, LayerCard.Secondary
 
 <details><summary>Part props</summary>
 
 - **`LayerCard.Primary`** — Main content area of a layered card.
-  - children: Snippet · className: string = ''
+  - children: Snippet · class: string = ''
 - **`LayerCard.Secondary`** — Header row of a layered card.
-  - children: Snippet · className: string = ''
+  - children: Snippet · class: string = ''
 
 </details>
 
@@ -940,7 +940,7 @@ import Link from '@dxd/kumo/components/link';
 <details><summary>Part props</summary>
 
 - **`Link.Button`** — Anchor element styled as a button.
-  - children: ReactNode · className: string · href: string · external: boolean · disabled: boolean = false · icon: Icon | ReactNode · shape: "base" | "square" | "circle" = "base" · size: "xs" | "sm" | "base" | "lg" = "base" · variant: "primary" | "secondary" | "ghost" | "destructive" | "secondary-destructive" | "outline" = "ghost" · title: ReactNode
+  - children: ReactNode · class: string · href: string · external: boolean · disabled: boolean = false · icon: Icon | ReactNode · shape: "base" | "square" | "circle" = "base" · size: "xs" | "sm" | "base" | "lg" = "base" · variant: "primary" | "secondary" | "ghost" | "destructive" | "secondary-destructive" | "outline" = "ghost" · title: ReactNode
 - **`Link.ExternalIcon`** — Arrow-out-of-box SVG marking links that open outside the current site. aria-hidden and sized 1em to sit inline with text.
   - class: string = '' · ...props: SVGProps<SVGSVGElement>
 
@@ -961,7 +961,7 @@ import Loader from '@dxd/kumo/components/loader';
 <Loader />
 ```
 
-**Props:** className: string · size: "sm" | "base" | "lg" | number = "base" · aria-label: string = "Loading"
+**Props:** class: string · size: "sm" | "base" | "lg" | number = "base" · aria-label: string = "Loading"
 
 ---
 
@@ -978,7 +978,7 @@ import Meter from '@dxd/kumo/components/meter';
 <Meter label="Storage used" value={65} />
 ```
 
-**Props:** value: number · label (required): string · customValue: string · showValue: boolean = true · className: string · trackClassName: string · indicatorClassName: string
+**Props:** value: number · label (required): string · customValue: string · showValue: boolean = true · class: string · trackClassName: string · indicatorClassName: string
 
 ---
 
@@ -1069,18 +1069,18 @@ import Radio from '@dxd/kumo/components/radio';
 </Radio.Group>
 ```
 
-**Props:** legend: string | Snippet · children (required): Snippet · orientation: "vertical" | "horizontal" = "vertical" · appearance: "default" | "card" | "segmented" = "default" · error: string · description: string · value (required): any = controlled · defaultValue: any · disabled: boolean = false · controlPosition: "start" | "end" = "end" (card) | "start" (segmented) | "start" (default) · name: string · onValueChange: (value: any) => void · className: string · class: string
+**Props:** legend: string | Snippet · children (required): Snippet · orientation: "vertical" | "horizontal" = "vertical" · appearance: "default" | "card" | "segmented" = "default" · error: string · description: string · value (required): any = controlled · defaultValue: any · disabled: boolean = false · controlPosition: "start" | "end" = "end" (card) | "start" (segmented) | "start" (default) · name: string · onValueChange: (value: any) => void · class: string
 
 **Parts:** Radio.Group, Radio.Legend, Radio.Item
 
 <details><summary>Part props</summary>
 
 - **`Radio.Group`** — <fieldset> root. Wraps Radio.Legend (if used as child) and the items container; body-level label rendered as a styled <div>.
-  - legend: string | Snippet · children (required): Snippet · orientation: "vertical" | "horizontal" = "vertical" · appearance: "default" | "card" | "segmented" = "default" · error: string · description: string · value: any = controlled · defaultValue: any · disabled: boolean = false · controlPosition: "start" | "end" = "end" (card) | "start" (segmented) | "start" (default) · name: string · onValueChange: (value: any) => void · size: "sm" | "base" | "lg" = "base" · className: string · class: string
+  - legend: string | Snippet · children (required): Snippet · orientation: "vertical" | "horizontal" = "vertical" · appearance: "default" | "card" | "segmented" = "default" · error: string · description: string · value: any = controlled · defaultValue: any · disabled: boolean = false · controlPosition: "start" | "end" = "end" (card) | "start" (segmented) | "start" (default) · name: string · onValueChange: (value: any) => void · size: "sm" | "base" | "lg" = "base" · class: string
 - **`Radio.Legend`** — Accessible label for the group. Inside Radio.Group it registers itself and renders above the items; standalone it renders in place.
-  - children (required): Snippet · className: string · class: string
+  - children (required): Snippet · class: string
 - **`Radio.Item`** — Individual radio option. Builds on bits-ui RadioGroup.Item (role="radio" button). Control dot always mounted (keepMounted parity).
-  - label: string | Snippet · description: string · value: any = required · variant: "default" | "error" = "default" · appearance: "default" | "card" | "segmented" = inherits group · className: string · class: string · disabled: boolean = false · size: "sm" | "base" | "lg" = inherits group
+  - label: string | Snippet · description: string · value: any = required · variant: "default" | "error" = "default" · appearance: "default" | "card" | "segmented" = inherits group · class: string · disabled: boolean = false · size: "sm" | "base" | "lg" = inherits group
 
 </details>
 
@@ -1176,18 +1176,18 @@ import Sidebar from '@dxd/kumo/components/sidebar';
 </Sidebar.Provider>
 ```
 
-**Props:** children: Snippet · className: string · contentClassName: string · fullScreenOnMobile: boolean = false
+**Props:** children: Snippet · class: string · contentClassName: string · fullScreenOnMobile: boolean = false
 
 **Parts:** Sidebar.Provider, Sidebar.SubButton, Sidebar.Button
 
 <details><summary>Part props</summary>
 
 - **`Sidebar.Provider`** — Manages expand/collapse state and mobile detection; renders the flex wrapper with the width custom properties.
-  - defaultOpen: boolean = true · open: boolean · onOpenChange: function · onOpenChangeComplete: function · variant: "sidebar" | "floating" | "inset" = "sidebar" · side: "left" | "right" = "left" · collapsible: "icon" | "offcanvas" | "none" = "icon" · resizable: boolean = false · defaultWidth: number = 256 · minWidth: number = 200 · maxWidth: number = 480 · onWidthChange: function · contained: boolean = false · peekable: boolean = false · animationDuration: number = 250 · mobileBreakpoint: number = 768 · className: string · style: string
+  - defaultOpen: boolean = true · open: boolean · onOpenChange: function · onOpenChangeComplete: function · variant: "sidebar" | "floating" | "inset" = "sidebar" · side: "left" | "right" = "left" · collapsible: "icon" | "offcanvas" | "none" = "icon" · resizable: boolean = false · defaultWidth: number = 256 · minWidth: number = 200 · maxWidth: number = 480 · onWidthChange: function · contained: boolean = false · peekable: boolean = false · animationDuration: number = 250 · mobileBreakpoint: number = 768 · class: string · style: string
 - **`Sidebar.SubButton`** — Button inside a sub-menu for nested navigation; auto-wraps in an <li>.
-  - active: boolean = false · href: string · target: string · className: string · children: Snippet
+  - active: boolean = false · href: string · target: string · class: string · children: Snippet
 - **`Sidebar.Button`** — Primary interactive element inside a menu item; renders as a button or link, auto-wrapped in an <li>.
-  - icon: Component | Snippet | string · active: boolean = false · size: "base" | "sm" = "base" · href: string · target: string · tooltip: string · itemId: string · className: string · children: Snippet
+  - icon: Component | Snippet | string · active: boolean = false · size: "base" | "sm" = "base" · href: string · target: string · tooltip: string · itemId: string · class: string · children: Snippet
 
 </details>
 
@@ -1329,18 +1329,18 @@ import { TableOfContents } from "@dxd/kumo";
 </TableOfContents>
 ```
 
-**Props:** children: Snippet · className: string · aria-label: string = "Table of contents"
+**Props:** children: Snippet · class: string · aria-label: string = "Table of contents"
 
 **Parts:** TableOfContents.Title, TableOfContents.List, TableOfContents.Item, TableOfContents.Group
 
 <details><summary>Part props</summary>
 
 - **`TableOfContents.Title`** — Optional uppercase heading displayed above the list (renders a <p>).
-  - children: Snippet · className: string
+  - children: Snippet · class: string
 - **`TableOfContents.List`** — List container with a left border rail (renders a <ul>).
-  - children: Snippet · className: string
+  - children: Snippet · class: string
 - **`TableOfContents.Item`** — Individual navigation link. Set `active` for the current section. Use the `render` snippet to swap the anchor for a router link or button.
-  - active: boolean = false · href: string · render: Snippet · onclick: (e: MouseEvent) => void · className: string
+  - active: boolean = false · href: string · render: Snippet · onclick: (e: MouseEvent) => void · class: string
 - **`TableOfContents.Group`** — Groups items under a labeled section with indented children. Pass `href` to make the label a clickable link, or omit for a plain title.
   - label (required): string = required · href: string · active: boolean = false · children: Snippet
 
@@ -1369,7 +1369,7 @@ import { Tabs } from "@dxd/kumo";
 />
 ```
 
-**Props:** tabs: TabsItem[] · value: string · selectedValue: string = first tab · onValueChange: (value: string) => void · activateOnFocus: boolean = false · variant: "segmented" | "underline" = "segmented" · size: "base" | "sm" = "base" · className: string · listClassName: string · indicatorClassName: string · labels: { scrollStart?: string, scrollEnd?: string }
+**Props:** tabs: TabsItem[] · value: string · selectedValue: string = first tab · onValueChange: (value: string) => void · activateOnFocus: boolean = false · variant: "segmented" | "underline" = "segmented" · size: "base" | "sm" = "base" · class: string · listClassName: string · indicatorClassName: string · labels: { scrollStart?: string, scrollEnd?: string }
 
 ---
 
@@ -1386,7 +1386,7 @@ import TagInput from '@dxd/kumo/components/tag-input';
 <TagInput\n  label="Labels"\n  value={tags}\n  onValueChange={setTags}\n  placeholder="Add a label"\n/>
 ```
 
-**Props:** value: string[] · defaultValue: string[] = [] · onValueChange: (value: string[]) => void · validateValue: (value, acceptedValues) => boolean · maxValues: number · labels: TagInputLabels = English defaults · label: string | Snippet · labelTooltip: string | Snippet · description: string | Snippet · error: string | { message, match } · variant: "default" | "error" = "default" · disabled: boolean = false · readOnly: boolean = false · name: string · required: boolean = false · placeholder: string · id: string = generated · autoComplete: string = "off" · className: string = ''
+**Props:** value: string[] · defaultValue: string[] = [] · onValueChange: (value: string[]) => void · validateValue: (value, acceptedValues) => boolean · maxValues: number · labels: TagInputLabels = English defaults · label: string | Snippet · labelTooltip: string | Snippet · description: string | Snippet · error: string | { message, match } · variant: "default" | "error" = "default" · disabled: boolean = false · readOnly: boolean = false · name: string · required: boolean = false · placeholder: string · id: string = generated · autoComplete: string = "off" · class: string = ''
 
 ---
 
@@ -1503,7 +1503,7 @@ import Tooltip from '@dxd/kumo/components/tooltip';
 </Tooltip>
 ```
 
-**Props:** content: ReactNode · children: ReactNode · className: string · side: "top" | "bottom" | "left" | "right" = "top" · align: "start" | "center" | "end" = "center" · delay: number = 600 · closeDelay: number = 0 · disabled: boolean
+**Props:** content: ReactNode · children: ReactNode · class: string · side: "top" | "bottom" | "left" | "right" = "top" · align: "start" | "center" | "end" = "center" · delay: number = 600 · closeDelay: number = 0 · disabled: boolean
 
 **Parts:** Tooltip.Provider
 
@@ -1548,7 +1548,7 @@ import { Charts } from '@dxd/kumo';
 import Charts from '@dxd/kumo/components/charts';
 ```
 
-**Props:** echarts: typeof echarts · options: KumoChartOption · optionUpdateBehavior: SetOptionOpts = { notMerge: false, lazyUpdate: true } · className: string · isDarkMode: boolean = false · height: number = 350 · aspectRatio: number | string · onEvents: Partial<ChartEvents>
+**Props:** echarts: typeof echarts · options: KumoChartOption · optionUpdateBehavior: SetOptionOpts = { notMerge: false, lazyUpdate: true } · class: string · isDarkMode: boolean = false · height: number = 350 · aspectRatio: number | string · onEvents: Partial<ChartEvents>
 
 ---
 
@@ -1679,7 +1679,7 @@ import Sankey from '@dxd/kumo/components/sankey';
 <details><summary>Part props</summary>
 
 - **`Sankey.Chart`** — A Sankey diagram component for visualizing flow data between nodes using ECharts.
-  - echarts: typeof echarts · nodes: SankeyNodeData[] · links: SankeyLinkData[] · height: number = 400 · showNodeValues: boolean = true if any node has a value · nodeLabelLayout: "stacked" | "inline" = "stacked" · formatValue: (value: number) => string = toLocaleString · tooltipFormatter: (params: SankeyTooltipParams) => string · nodeWidth: number = 8 · nodePadding: number = 10 · showTooltip: boolean = true · defaultNodeColor: string · left: number | string · right: number | string · linkColor: "gradient" | "gray" = "gradient" · linkOpacity: number = 0.5 · className: string · isDarkMode: boolean · onNodeClick: (node: SankeyNodeData) => void · onLinkClick: (link: SankeyLinkData) => void
+  - echarts: typeof echarts · nodes: SankeyNodeData[] · links: SankeyLinkData[] · height: number = 400 · showNodeValues: boolean = true if any node has a value · nodeLabelLayout: "stacked" | "inline" = "stacked" · formatValue: (value: number) => string = toLocaleString · tooltipFormatter: (params: SankeyTooltipParams) => string · nodeWidth: number = 8 · nodePadding: number = 10 · showTooltip: boolean = true · defaultNodeColor: string · left: number | string · right: number | string · linkColor: "gradient" | "gray" = "gradient" · linkOpacity: number = 0.5 · class: string · isDarkMode: boolean · onNodeClick: (node: SankeyNodeData) => void · onLinkClick: (link: SankeyLinkData) => void
 
 </details>
 
@@ -1729,7 +1729,7 @@ import PageHeader from '@dxd/kumo/components/page-header';
 />
 ```
 
-**Props:** breadcrumbs: Snippet · title: string = undefined · description: string = undefined · tabs: TabsItem[] = undefined · defaultTab: string = undefined · onValueChange: (value: string) => void = undefined · spacing: "compact" | "base" | "relaxed" = "base" · className: string = "" · children: Snippet = undefined
+**Props:** breadcrumbs: Snippet · title: string = undefined · description: string = undefined · tabs: TabsItem[] = undefined · defaultTab: string = undefined · onValueChange: (value: string) => void = undefined · spacing: "compact" | "base" | "relaxed" = "base" · class: string = "" · children: Snippet = undefined
 
 ---
 
@@ -1752,7 +1752,7 @@ import ResourceList from '@dxd/kumo/components/resource-list';
 </ResourceList>
 ```
 
-**Props:** title: string = '' · description: string = '' · icon: Snippet · usage: Snippet · additionalContent: Snippet · children: Snippet · className: string
+**Props:** title: string = '' · description: string = '' · icon: Snippet · usage: Snippet · additionalContent: Snippet · children: Snippet · class: string
 
 ---
 
@@ -1817,12 +1817,12 @@ chart internals. Import from the barrel with the exact name below.
 - **`Surface`** — Surface container. Deprecated — use LayerCard instead. Compatibility wrapper that keeps the Surface API.
   - color: "primary" | "secondary" = "primary" · render: Snippet · children: Snippet · class: string = ''
 - **`ChartLegend`** — Pre-built legend item for use alongside a chart. Large variant is a stacked layout with a large value; small variant is a compact inline row.
-  - variant: "small" | "large" = "small" · name: string · color: string · value: string · unit: string · inactive: boolean = false · loading: boolean = false · onPointerEnter: function · onPointerLeave: function · onClick: function · className: string
+  - variant: "small" | "large" = "small" · name: string · color: string · value: string · unit: string · inactive: boolean = false · loading: boolean = false · onPointerEnter: function · onPointerLeave: function · onClick: function · class: string
 - **`BubbleMap`** — Geographic bubble map. Bubbles are positioned by longitude/latitude over a GeoJSON land base and scaled between minRadius and maxRadius by value.
-  - echarts: typeof echarts · geoJson: MapGeoJson · mapName: string · data: T[] · lng: string | (row) => number · lat: string | (row) => number · value: string | (row) => number · name: string | (row) => string · minRadius: number = 6 · maxRadius: number = 26 · bubbleSize: (value) => number · bubbleColor: string | (row) => string · bubbleBorderColor: string | (row) => string = "transparent" · bubbleBorderWidth: number | (row) => number = 0 · center: [number, number] · zoom: number = 1.25 · roam: boolean = false · projection: MapProjection | null · showTooltip: boolean = true · valueFormat: (value) => string = toLocaleString() · tooltipFormatter: (row) => string · onBubbleHover: (row | undefined) => void · onBubbleClick: (row) => void · aspectRatio: number | string · height: number · className: string · isDarkMode: boolean = false
+  - echarts: typeof echarts · geoJson: MapGeoJson · mapName: string · data: T[] · lng: string | (row) => number · lat: string | (row) => number · value: string | (row) => number · name: string | (row) => string · minRadius: number = 6 · maxRadius: number = 26 · bubbleSize: (value) => number · bubbleColor: string | (row) => string · bubbleBorderColor: string | (row) => string = "transparent" · bubbleBorderWidth: number | (row) => number = 0 · center: [number, number] · zoom: number = 1.25 · roam: boolean = false · projection: MapProjection | null · showTooltip: boolean = true · valueFormat: (value) => string = toLocaleString() · tooltipFormatter: (row) => string · onBubbleHover: (row | undefined) => void · onBubbleClick: (row) => void · aspectRatio: number | string · height: number · class: string · isDarkMode: boolean = false
 - **`ChoroplethMap`** — Geographic choropleth map. Regions of a GeoJSON land base are shaded by value using a continuous colour scale, joined by name.
-  - echarts: typeof echarts · geoJson: MapGeoJson · mapName: string · data: T[] · name: string | (row) => string · value: string | (row) => number · nameProperty: string = "name" · colorRange: string[] · min: number = data minimum · max: number = data maximum · noDataColor: string · showLegend: boolean = false · showTooltip: boolean = true · valueFormat: (value) => string = toLocaleString() · tooltipFormatter: (row) => string · onRegionHover: (row | undefined) => void · onRegionClick: (row) => void · center: [number, number] · zoom: number = 1.25 · roam: boolean = false · projection: MapProjection | null · aspectRatio: number | string · height: number · className: string · isDarkMode: boolean = false
+  - echarts: typeof echarts · geoJson: MapGeoJson · mapName: string · data: T[] · name: string | (row) => string · value: string | (row) => number · nameProperty: string = "name" · colorRange: string[] · min: number = data minimum · max: number = data maximum · noDataColor: string · showLegend: boolean = false · showTooltip: boolean = true · valueFormat: (value) => string = toLocaleString() · tooltipFormatter: (row) => string · onRegionHover: (row | undefined) => void · onRegionClick: (row) => void · center: [number, number] · zoom: number = 1.25 · roam: boolean = false · projection: MapProjection | null · aspectRatio: number | string · height: number · class: string · isDarkMode: boolean = false
 - **`GlobeMap`** — Interactive SVG orthographic globe with hatched land and geographic markers. Drag or use arrow keys to rotate; markers fade at the horizon.
-  - landColor: string · landHatchSpacing: number = 10 · oceanColor: string = var(--color-kumo-base) · markers: GlobeMapMarker[] · markerColor: string · markerRadius: number = 7 · onMarkerClick: (marker) => void · defaultRotation: [number, number, number] · draggable: boolean = true · autoRotate: boolean = false · autoRotateSpeed: number = 4 · showGraticule: boolean = false · showTooltip: boolean = true · onUserRotationChange: (rotation) => void · ariaLabel: string = "Interactive globe map" · height: number · className: string · isDarkMode: boolean = false
+  - landColor: string · landHatchSpacing: number = 10 · oceanColor: string = var(--color-kumo-base) · markers: GlobeMapMarker[] · markerColor: string · markerRadius: number = 7 · onMarkerClick: (marker) => void · defaultRotation: [number, number, number] · draggable: boolean = true · autoRotate: boolean = false · autoRotateSpeed: number = 4 · showGraticule: boolean = false · showTooltip: boolean = true · onUserRotationChange: (rotation) => void · ariaLabel: string = "Interactive globe map" · height: number · class: string · isDarkMode: boolean = false
 
 ---

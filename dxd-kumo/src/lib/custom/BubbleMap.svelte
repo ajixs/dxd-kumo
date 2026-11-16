@@ -16,6 +16,7 @@
   //                                              React child-before-parent)
   //   hoverRef (latest hover callback)         -> plain var assigned in $effect
   import EChart from './EChart.svelte';
+  import { cn } from '../../utils/cn.js';
   import { ChartPalette, defaultValueFormat, escapeHtml } from './Color.js';
   import {
     resolve,
@@ -53,7 +54,8 @@
     onBubbleClick,
     aspectRatio,
     height,
-    className,
+    className = '',
+    class: klass = '',
     isDarkMode = false,
     ...rest
   } = $props();
@@ -235,7 +237,7 @@
 <EChart
   {echarts}
   {options}
-  className={className}
+  className={cn(className, klass)}
   {isDarkMode}
   {height}
   aspectRatio={resolvedAspect}

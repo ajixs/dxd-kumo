@@ -124,7 +124,7 @@ setTimeout(() => {
   const customContentCode = `toastManager.add({
   content: (
     <div>
-      <div className="flex items-center gap-2">
+      <div class="flex items-center gap-2">
         <CheckCircleIcon />
         <Link href="/">my-first-worker</Link> created!
       </div>

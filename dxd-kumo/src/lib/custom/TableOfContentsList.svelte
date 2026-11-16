@@ -8,11 +8,12 @@
   let {
     children,
     className = undefined,
+    class: klass = undefined,
     ...rest
   } = $props();
 </script>
 
-<ul class={cn("flex flex-col gap-2 border-l-2 border-kumo-hairline", className)} {...rest}>
+<ul class={cn("flex flex-col gap-2 border-l-2 border-kumo-hairline", className, klass)} {...rest}>
   {#if children}
     {@render children()}
   {/if}

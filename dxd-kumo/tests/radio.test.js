@@ -304,14 +304,14 @@ describe('radio contract (upstream parity)', () => {
       'disabled',
       'controlPosition',
       'name',
-      'className',
+      'class',
       'defaultValue',
       'onValueChange',
     ]) {
       expect(names).toContain(required);
     }
     expect(COMPONENT_REGISTRY['Radio.Item'].props.map((p) => p.name)).toEqual(
-      expect.arrayContaining(['variant', 'appearance', 'label', 'description', 'value', 'className', 'disabled']),
+      expect.arrayContaining(['variant', 'appearance', 'label', 'description', 'value', 'class', 'disabled']),
     );
   });
 

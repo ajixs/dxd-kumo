@@ -7,6 +7,7 @@
     label,
     showValue = true,
     className = '',
+    class: klass = '',
     trackClassName = '',
     indicatorClassName = '',
     ...rest
@@ -17,7 +18,7 @@
 </script>
 
 <div
-  class={cn('flex w-full flex-col gap-2', className)}
+  class={cn('flex w-full flex-col gap-2', className, klass)}
   role="meter"
   aria-label={label}
   aria-valuemin={0}

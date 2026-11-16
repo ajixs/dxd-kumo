@@ -8,11 +8,12 @@
   let {
     children,
     className = undefined,
+    class: klass = undefined,
     ...rest
   } = $props();
 </script>
 
-<p class={cn("mb-3 text-xs font-semibold tracking-wide text-kumo-subtle uppercase", className)} {...rest}>
+<p class={cn("mb-3 text-xs font-semibold tracking-wide text-kumo-subtle uppercase", className, klass)} {...rest}>
   {#if children}
     {@render children()}
   {/if}
