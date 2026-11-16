@@ -214,11 +214,12 @@ describe('shell markup classes are all actually styled', () => {
     expect(topbar).toContain('background: var(--color-kumo-canvas)');
   });
 
-  it('the theme toggle sits in a padded right area at lg', () => {
-    // Was a fixed 48px column; now padded symmetrically (see the padding suite).
-    expect(rule(DESKTOP, '.topbar-actions')).toContain('padding: 0 16px');
-    // upstream puts the divider on the left area: `lg:border-r`
-    expect(rule(DESKTOP, '.topbar-main')).toContain('border-right');
+  it('the theme toggle is part of one continuous bar at lg', () => {
+    // Was a fixed 48px column, then a padded column with a vertical divider.
+    // The divider made the toggle read as a separate panel bolted on, so it is
+    // gone: the header is one bar at every width.
+    expect(rule(DESKTOP, '.topbar-actions')).toContain('padding: 0 16px 0 0');
+    expect(rule(DESKTOP, '.topbar-main')).not.toContain('border-right');
   });
 
   it('the theme toggle is still reachable below lg', () => {

@@ -478,7 +478,9 @@ h2 { font-size: var(--text-lg); font-weight: 600; margin-top: 24px; }
   .sidebar-wrap.collapsed .sidenav { border-right: 0; }
 
   /* Upstream: left area gets `lg:border-r`, right column is `w-12` centred. */
-  .topbar-main { padding: 0 16px; border-right: 1px solid var(--color-kumo-hairline); }
+  /* No vertical divider: it made the theme toggle read as a separate panel
+     bolted onto the header. The header is one continuous bar at every width. */
+  .topbar-main { padding: 0 16px; }
 
   /* At desktop the "Kumo" brand label already sits at the top-left, and when the
      sidebar is COLLAPSED the content moves to margin-left:48px, which put the
@@ -489,11 +491,13 @@ h2 { font-size: var(--text-lg); font-weight: 600; margin-top: 24px; }
   .app-icon { display: none; }
   /* Was a fixed 48px column with `justify-content: center`, which left the
      toggle only 8px from the viewport edge while the left side had 16px — the
-     asymmetry that looked cut off. Padding both sides instead: 16 + 32 + 16. */
+     asymmetry that looked cut off. Now it is a plain flex item: the 16px from
+     `.topbar-main`'s right padding is the gap to the build badge, and this
+     padding only keeps the toggle 16px off the viewport edge. */
   .topbar-actions {
     width: auto;
     flex-basis: auto;
-    padding: 0 16px;
+    padding: 0 16px 0 0;
   }
 
   .drawer-btn { display: none; }
