@@ -44,17 +44,31 @@ const CHECKBOX_FIXTURES = [
   { file: 'checkbox-customlegend.svelte', checkboxes: 3, fieldsets: 1 },
 ];
 
+/** ClipboardText snippets. Each must render the field plus its copy button. */
+const CLIPBOARD_FIXTURES = [
+  { file: 'clipboardtext-basic.svelte', buttons: 1, text: '0c239dd2' },
+  { file: 'clipboardtext-usage.svelte', buttons: 1, text: 'Copy this text' },
+  { file: 'clipboardtext-short.svelte', buttons: 1, text: 'abc123' },
+  { file: 'clipboardtext-apikey.svelte', buttons: 1, text: 'sk_live_51H8...' },
+  { file: 'clipboardtext-mask.svelte', buttons: 2, text: '••••••••' },
+  { file: 'clipboardtext-alternate.svelte', buttons: 1, text: 'sk_live_***********' },
+  { file: 'clipboardtext-long.svelte', buttons: 1, text: 'https://example.com/very/long/url/path' },
+  { file: 'clipboardtext-tooltip.svelte', buttons: 1, text: 'npx kumo add button' },
+];
+
 describe('ButtonGroup — a pasted snippet actually renders', () => {
   it('has fixtures for every runnable snippet', () => {
     const files = readdirSync(DIR).filter((f) => f.endsWith('.svelte'));
-    const expected = [...FIXTURES, ...CHECKBOX_FIXTURES].map((f) => f.file).sort();
+    const expected = [...FIXTURES, ...CHECKBOX_FIXTURES, ...CLIPBOARD_FIXTURES]
+      .map((f) => f.file)
+      .sort();
     expect(files.sort()).toEqual(expected);
   });
 
   it('fixtures are in sync with the docs source', () => {
     // Cheap freshness guard: the generated files must still carry the imports
     // the docs show. Regenerate with `node scripts/gen-pasted-snippets.mjs`.
-    for (const { file } of [...FIXTURES, ...CHECKBOX_FIXTURES]) {
+    for (const { file } of [...FIXTURES, ...CHECKBOX_FIXTURES, ...CLIPBOARD_FIXTURES]) {
       const src = readFileSync(join(DIR, file), 'utf8');
       expect(src, `${file} lost its script block`).toMatch(/^<script>/);
       expect(src, `${file} lost its barrel import`).toContain("from '@dxd/kumo'");
@@ -165,5 +179,26 @@ describe('Checkbox — a pasted snippet actually renders', () => {
     expect(legend).toBeTruthy();
     expect(legend.className).toContain('sr-only');
     expect(legend.textContent.trim()).toBe('Notification preferences');
+  });
+});
+
+describe('ClipboardText — a pasted snippet actually renders', () => {
+  it.each(CLIPBOARD_FIXTURES)('$file renders the field', async ({ file, buttons, text }) => {
+    const mod = await import(`./fixtures/pasted/${file}`);
+    const { container } = render(mod.default);
+    expect(container.textContent, `${file}: visible text`).toContain(text);
+    expect(container.querySelectorAll('button').length, `${file}: button count`).toBe(buttons);
+    const copy = container.querySelector('button[aria-label="Copy to clipboard"]');
+    expect(copy, `${file}: no copy button`).toBeTruthy();
+  });
+
+  it('the masked snippet reveals its value on click', async () => {
+    const { fireEvent } = await import('@testing-library/svelte');
+    const mod = await import('./fixtures/pasted/clipboardtext-mask.svelte');
+    const { container } = render(mod.default);
+    const toggle = container.querySelector('button[aria-pressed]');
+    expect(toggle).toBeTruthy();
+    await fireEvent.click(toggle);
+    expect(container.textContent).toContain('sk_live_51H8_abc123');
   });
 });

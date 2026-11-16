@@ -23,7 +23,7 @@
 <\/script>
 
 <div class="w-full max-w-xs">
-  <ClipboardText className="w-full" text="sk_live_51H8_abc123" masked />
+  <ClipboardText class="w-full" text="sk_live_51H8_abc123" masked />
 </div>`;
 
   const alternateCode = `<script>
@@ -108,7 +108,7 @@
 <h3>Masked Value</h3>
 <ComponentExample code={maskCode}>
   <div class="w-full max-w-xs">
-    <ClipboardText className="w-full" text="sk_live_51H8_abc123" masked />
+    <ClipboardText class="w-full" text="sk_live_51H8_abc123" masked />
   </div>
 </ComponentExample>
 

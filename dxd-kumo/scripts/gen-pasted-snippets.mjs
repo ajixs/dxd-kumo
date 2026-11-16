@@ -20,6 +20,7 @@ const OUT = join(ROOT, 'tests/fixtures/pasted');
 const TARGETS = [
   { doc: 'ButtonGroupDoc.svelte', snippets: 'button-group-snippets.js' },
   { doc: 'CheckboxDoc.svelte' },
+  { doc: 'ClipboardTextDoc.svelte' },
 ];
 
 /** Pull `const <name>Code = \`...\`;` out of a doc file. */

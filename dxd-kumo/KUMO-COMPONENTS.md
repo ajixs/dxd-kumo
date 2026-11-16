@@ -276,7 +276,7 @@ import ClipboardText from '@dxd/kumo/components/clipboard-text';
 <ClipboardText text="Copy this text" />
 ```
 
-**Props:** text: string · textToCopy: string · masked: boolean = false · size: "sm" | "base" | "lg" = "lg" · className: string · onCopy: function · tooltip: { text, copiedText, side } · labels: { copyAction, revealAction, hideAction }
+**Props:** text: string · textToCopy: string · masked: boolean = false · size: "sm" | "base" | "lg" = "lg" · class: string · onCopy: function · tooltip: { text, copiedText, side } · labels: { copyAction, revealAction, hideAction }
 
 ---
 
