@@ -44,35 +44,192 @@
   ]);
 
 
-  const basicCode = `<TimeseriesChart echarts={echarts} data={basicData} xAxisName="Time (UTC)" yAxisName="Count" />`;
+  const basicCode = `
+<script>
+  import { TimeseriesChart } from '@dxd/kumo';
+  import * as echarts from 'echarts/core';
+  import { LineChart } from 'echarts/charts';
+  import {
+    AriaComponent, AxisPointerComponent, BrushComponent, GridComponent, MarkLineComponent,
+    ToolboxComponent, TooltipComponent,
+  } from 'echarts/components';
+  import { CanvasRenderer } from 'echarts/renderers';
 
-  const discreteCode = `<TimeseriesChart
+  echarts.use([
+    LineChart, AriaComponent, AxisPointerComponent, BrushComponent, GridComponent,
+    MarkLineComponent, ToolboxComponent, TooltipComponent, CanvasRenderer,
+  ]);
+
+  const requestsData = buildSeriesData(0);
+  const errorsData = buildSeriesData(1, 20, 0.3);
+
+  function buildSeriesData(seed = 0, points = 20, scale = 1) {
+    const end = Date.now();
+    return Array.from({ length: points }, (_, i) => {
+      const ts = end - (points - 1 - i) * 60_000;
+      const value = Math.round((30 + seed * 15 + i * 0.5 + ((i * 37) % 5)) * 100) / 100;
+      return [ts, value * scale];
+    });
+  }
+
+<\/script>
+
+<TimeseriesChart
   echarts={echarts}
-  data={discreteData}
+  data={[
+    { name: 'Requests', data: requestsData, color: '#B9D6FF' },
+    { name: 'Errors', data: errorsData, color: '#FC574A' },
+  ]}
+  xAxisName="Time (UTC)"
+  yAxisName="Count"
+/>`;
+
+  const discreteCode = `
+<script>
+  import { TimeseriesChart } from '@dxd/kumo';
+  import * as echarts from 'echarts/core';
+  import { LineChart } from 'echarts/charts';
+  import {
+    AriaComponent, AxisPointerComponent, BrushComponent, GridComponent, MarkLineComponent,
+    ToolboxComponent, TooltipComponent,
+  } from 'echarts/components';
+  import { CanvasRenderer } from 'echarts/renderers';
+
+  echarts.use([
+    LineChart, AriaComponent, AxisPointerComponent, BrushComponent, GridComponent,
+    MarkLineComponent, ToolboxComponent, TooltipComponent, CanvasRenderer,
+  ]);
+
+  const values = [0, 1, 3, 2, 5, 4, 7, 3, 6, 2, 4, 1];
+  const end = Date.now();
+  const data = [
+    {
+      name: 'Requests',
+      color: '#B9D6FF',
+      data: values.map((value, index) => [end - (values.length - index - 1) * 60_000, value]),
+    },
+  ];
+<\/script>
+
+<TimeseriesChart
+  echarts={echarts}
+  {data}
   xAxisName="Time (UTC)"
   yAxisName="Requests"
   yAxisMinInterval={1}
 />`;
 
-  const markersCode = `<TimeseriesChart
+  const markersCode = `
+<script>
+  import { TimeseriesChart } from '@dxd/kumo';
+  import * as echarts from 'echarts/core';
+  import { LineChart } from 'echarts/charts';
+  import {
+    AriaComponent, AxisPointerComponent, BrushComponent, GridComponent, MarkLineComponent,
+    ToolboxComponent, TooltipComponent,
+  } from 'echarts/components';
+  import { CanvasRenderer } from 'echarts/renderers';
+
+  echarts.use([
+    LineChart, AriaComponent, AxisPointerComponent, BrushComponent, GridComponent,
+    MarkLineComponent, ToolboxComponent, TooltipComponent, CanvasRenderer,
+  ]);
+
+  const end = Date.now();
+  const data = [
+    { name: 'Requests', color: '#B9D6FF', data: buildSeriesData(0) },
+    { name: 'Errors', color: '#FC574A', data: buildSeriesData(1, 20, 0.3) },
+  ];
+  const markers = [
+    { timestamp: end - 15 * 60_000, label: 'change a1b2c3d4', description: 'Configuration change applied' },
+    { timestamp: end - 14 * 60_000, label: 'change b2c3d4e5', description: 'Routing rule updated' },
+    { timestamp: end - 13 * 60_000, label: 'change c3d4e5f6', description: 'Limit adjusted' },
+    { timestamp: end - 4 * 60_000, label: 'change e5f6g7h8', description: 'New version released', lineStyle: 'dotted' },
+  ];
+
+  function buildSeriesData(seed = 0, points = 20, scale = 1) {
+    const end = Date.now();
+    return Array.from({ length: points }, (_, i) => {
+      const ts = end - (points - 1 - i) * 60_000;
+      const value = Math.round((30 + seed * 15 + i * 0.5 + ((i * 37) % 5)) * 100) / 100;
+      return [ts, value * scale];
+    });
+  }
+
+<\/script>
+
+<TimeseriesChart
   echarts={echarts}
-  data={markerSeries}
-  markers={demoMarkers}
+  {data}
+  {markers}
   xAxisName="Time (UTC)"
   yAxisName="Count"
 />`;
 
-  const thresholdsCode = `<TimeseriesChart
+  const thresholdsCode = `
+<script>
+  import { TimeseriesChart } from '@dxd/kumo';
+  import * as echarts from 'echarts/core';
+  import { LineChart } from 'echarts/charts';
+  import {
+    AriaComponent, AxisPointerComponent, BrushComponent, GridComponent, MarkLineComponent,
+    ToolboxComponent, TooltipComponent,
+  } from 'echarts/components';
+  import { CanvasRenderer } from 'echarts/renderers';
+
+  echarts.use([
+    LineChart, AriaComponent, AxisPointerComponent, BrushComponent, GridComponent,
+    MarkLineComponent, ToolboxComponent, TooltipComponent, CanvasRenderer,
+  ]);
+
+  const data = [
+    { name: 'Memory used', color: '#B9D6FF', data: buildSeriesData(0) },
+  ];
+
+  function buildSeriesData(seed = 0, points = 20, scale = 1) {
+    const end = Date.now();
+    return Array.from({ length: points }, (_, i) => {
+      const ts = end - (points - 1 - i) * 60_000;
+      const value = Math.round((30 + seed * 15 + i * 0.5 + ((i * 37) % 5)) * 100) / 100;
+      return [ts, value * scale];
+    });
+  }
+
+<\/script>
+
+<TimeseriesChart
   echarts={echarts}
-  data={thresholdSeries}
-  thresholds={[{ value: 55, label: 'Memory limit', color: ChartPalette.semantic('Attention') }]}
+  {data}
+  thresholds={[{ value: 55, label: 'Memory limit', color: '#FC574A' }]}
   xAxisName="Time (UTC)"
   yAxisName="Memory (MB)"
 />`;
 
-  const customFormatCode = `<TimeseriesChart
+  const customFormatCode = `<script>
+  import { TimeseriesChart } from '@dxd/kumo';
+  import * as echarts from 'echarts/core';
+  import { LineChart } from 'echarts/charts';
+  import {
+    AriaComponent, AxisPointerComponent, BrushComponent, GridComponent, MarkLineComponent,
+    ToolboxComponent, TooltipComponent,
+  } from 'echarts/components';
+  import { CanvasRenderer } from 'echarts/renderers';
+
+  echarts.use([
+    LineChart, AriaComponent, AxisPointerComponent, BrushComponent,
+    GridComponent, ToolboxComponent, TooltipComponent, CanvasRenderer,
+  ]);
+
+  const end = Date.now();
+  const data = [
+    { name: 'Requests', color: '#B9D6FF',
+      data: Array.from({ length: 20 }, (_, i) => [end - (19 - i) * 60_000, 8_000 + i * 350]) },
+  ];
+<\/script>
+
+<TimeseriesChart
   echarts={echarts}
-  data={customFormatData}
+  {data}
   xAxisName="Time (UTC)"
   yAxisName="Requests"
   xAxisTickFormat={(ts) =>
@@ -91,37 +248,170 @@
     }).format(ts)}
 />`;
 
-  const gradientCode = `<TimeseriesChart echarts={echarts} data={basicData} xAxisName="Time (UTC)" yAxisName="Count" gradient />`;
+  const gradientCode = `
+<script>
+  import { TimeseriesChart } from '@dxd/kumo';
+  import * as echarts from 'echarts/core';
+  import { LineChart } from 'echarts/charts';
+  import {
+    AriaComponent, AxisPointerComponent, BrushComponent, GridComponent, MarkLineComponent,
+    ToolboxComponent, TooltipComponent,
+  } from 'echarts/components';
+  import { CanvasRenderer } from 'echarts/renderers';
 
-  const incompleteCode = `<TimeseriesChart
+  echarts.use([
+    LineChart, AriaComponent, AxisPointerComponent, BrushComponent, GridComponent,
+    MarkLineComponent, ToolboxComponent, TooltipComponent, CanvasRenderer,
+  ]);
+
+  const data = [
+    { name: 'Requests', color: '#B9D6FF', data: buildSeriesData(0) },
+    { name: 'Errors', color: '#FC574A', data: buildSeriesData(1, 20, 0.3) },
+  ];
+
+  function buildSeriesData(seed = 0, points = 20, scale = 1) {
+    const end = Date.now();
+    return Array.from({ length: points }, (_, i) => {
+      const ts = end - (points - 1 - i) * 60_000;
+      const value = Math.round((30 + seed * 15 + i * 0.5 + ((i * 37) % 5)) * 100) / 100;
+      return [ts, value * scale];
+    });
+  }
+
+<\/script>
+
+<TimeseriesChart
   echarts={echarts}
-  data={incompleteData}
+  {data}
+  xAxisName="Time (UTC)"
+  yAxisName="Count"
+  gradient
+/>`;
+
+  const incompleteCode = `
+<script>
+  import { TimeseriesChart } from '@dxd/kumo';
+  import * as echarts from 'echarts/core';
+  import { LineChart } from 'echarts/charts';
+  import {
+    AriaComponent, AxisPointerComponent, BrushComponent, GridComponent, MarkLineComponent,
+    ToolboxComponent, TooltipComponent,
+  } from 'echarts/components';
+  import { CanvasRenderer } from 'echarts/renderers';
+
+  echarts.use([
+    LineChart, AriaComponent, AxisPointerComponent, BrushComponent, GridComponent,
+    MarkLineComponent, ToolboxComponent, TooltipComponent, CanvasRenderer,
+  ]);
+
+  const end = Date.now();
+  const data = [
+    { name: 'Bandwidth', color: '#4290F0', data: buildSeriesData(0) },
+  ];
+  const incompleteTimestamp = end - 5 * 60_000;
+
+  function buildSeriesData(seed = 0, points = 20, scale = 1) {
+    const end = Date.now();
+    return Array.from({ length: points }, (_, i) => {
+      const ts = end - (points - 1 - i) * 60_000;
+      const value = Math.round((30 + seed * 15 + i * 0.5 + ((i * 37) % 5)) * 100) / 100;
+      return [ts, value * scale];
+    });
+  }
+
+<\/script>
+
+<TimeseriesChart
+  echarts={echarts}
+  {data}
   xAxisName="Time (UTC)"
   yAxisName="Mbps"
   incomplete={{ after: incompleteTimestamp }}
 />`;
 
-  const timeRangeCode = `<p class="text-sm text-kumo-subtle">{timeRangeReadout}</p>
+  const timeRangeCode = `<script>
+  import { TimeseriesChart } from '@dxd/kumo';
+  import * as echarts from 'echarts/core';
+  import { LineChart } from 'echarts/charts';
+  import {
+    AriaComponent, AxisPointerComponent, BrushComponent, GridComponent, MarkLineComponent,
+    ToolboxComponent, TooltipComponent,
+  } from 'echarts/components';
+  import { CanvasRenderer } from 'echarts/renderers';
+
+  echarts.use([
+    LineChart, AriaComponent, AxisPointerComponent, BrushComponent,
+    GridComponent, ToolboxComponent, TooltipComponent, CanvasRenderer,
+  ]);
+
+  const end = Date.now();
+  const data = [
+    { name: 'CPU Usage', color: '#4290F0',
+      data: Array.from({ length: 20 }, (_, i) => [end - (19 - i) * 60_000, 30 + i * 2]) },
+  ];
+  let timeRangeReadout = $state('');
+
+  function handleTimeRangeChange(from, to) {
+    timeRangeReadout = \`From: \${new Date(from).toLocaleString()} — To: \${new Date(to).toLocaleString()}\`;
+  }
+<\/script>
+
+<p class="text-sm text-kumo-subtle">{timeRangeReadout}</p>
+
 <TimeseriesChart
   echarts={echarts}
-  data={timeRangeData}
+  {data}
   xAxisName="Time (UTC)"
   yAxisName="%"
   onTimeRangeChange={handleTimeRangeChange}
 />`;
 
-  const footerCode = `<LayerCard>
+  const footerCode = `
+<script>
+  import { TimeseriesChart, ChartLegend, LayerCard, LayerCardPrimary, LayerCardSecondary } from '@dxd/kumo';
+  import * as echarts from 'echarts/core';
+  import { LineChart } from 'echarts/charts';
+  import {
+    AriaComponent, AxisPointerComponent, BrushComponent, GridComponent, MarkLineComponent,
+    ToolboxComponent, TooltipComponent,
+  } from 'echarts/components';
+  import { CanvasRenderer } from 'echarts/renderers';
+
+  echarts.use([
+    LineChart, AriaComponent, AxisPointerComponent, BrushComponent, GridComponent,
+    MarkLineComponent, ToolboxComponent, TooltipComponent, CanvasRenderer,
+  ]);
+
+  const data = [
+    { name: 'P99', color: '#FC574A', data: buildSeriesData(3) },
+    { name: 'P95', color: '#F8A054', data: buildSeriesData(2, 20, 0.6) },
+    { name: 'P75', color: '#94A3B8', data: buildSeriesData(1, 20, 0.4) },
+    { name: 'P50', color: '#94A3B8', data: buildSeriesData(0, 20, 0.2) },
+  ];
+
+  function buildSeriesData(seed = 0, points = 20, scale = 1) {
+    const end = Date.now();
+    return Array.from({ length: points }, (_, i) => {
+      const ts = end - (points - 1 - i) * 60_000;
+      const value = Math.round((30 + seed * 15 + i * 0.5 + ((i * 37) % 5)) * 100) / 100;
+      return [ts, value * scale];
+    });
+  }
+
+<\/script>
+
+<LayerCard>
   <LayerCardSecondary>Read latency</LayerCardSecondary>
   <LayerCardPrimary>
     <div class="mb-2 flex gap-4 divide-x divide-kumo-hairline px-2">
-      <ChartLegend variant="large" name="P99" color={ChartPalette.semantic('Attention')} value="124" unit="ms" />
-      <ChartLegend variant="large" name="P95" color={ChartPalette.semantic('Warning')} value="76" unit="ms" />
-      <ChartLegend variant="large" name="P75" color={ChartPalette.semantic('Neutral')} value="32" unit="ms" />
-      <ChartLegend variant="large" name="P50" color={ChartPalette.semantic('Neutral')} value="10" unit="ms" />
+      <ChartLegend variant="large" name="P99" color="#FC574A" value="124" unit="ms" />
+      <ChartLegend variant="large" name="P95" color="#F8A054" value="76" unit="ms" />
+      <ChartLegend variant="large" name="P75" color="#94A3B8" value="32" unit="ms" />
+      <ChartLegend variant="large" name="P50" color="#94A3B8" value="10" unit="ms" />
     </div>
     <TimeseriesChart
       echarts={echarts}
-      data={footerData}
+      {data}
       height={300}
       xAxisName="Time (UTC)"
       tooltipFooter="Percentiles use a five-minute rolling window."
@@ -129,7 +419,41 @@
   </LayerCardPrimary>
 </LayerCard>`;
 
-  const followCursorCode = `<div class="flex w-full flex-col gap-4">
+  const followCursorCode = `
+<script>
+  import { TimeseriesChart, Select } from '@dxd/kumo';
+  import * as echarts from 'echarts/core';
+  import { LineChart } from 'echarts/charts';
+  import {
+    AriaComponent, AxisPointerComponent, BrushComponent, GridComponent, MarkLineComponent,
+    ToolboxComponent, TooltipComponent,
+  } from 'echarts/components';
+  import { CanvasRenderer } from 'echarts/renderers';
+
+  echarts.use([
+    LineChart, AriaComponent, AxisPointerComponent, BrushComponent, GridComponent,
+    MarkLineComponent, ToolboxComponent, TooltipComponent, CanvasRenderer,
+  ]);
+
+  const data = [
+    { name: 'P99', color: '#FC574A', data: buildSeriesData(0) },
+    { name: 'P50', color: '#94A3B8', data: buildSeriesData(1, 20, 0.4) },
+  ];
+  let followCursor = $state('both');
+  const followCursorItems = { both: 'Both axes', x: 'X-axis only' };
+
+  function buildSeriesData(seed = 0, points = 20, scale = 1) {
+    const end = Date.now();
+    return Array.from({ length: points }, (_, i) => {
+      const ts = end - (points - 1 - i) * 60_000;
+      const value = Math.round((30 + seed * 15 + i * 0.5 + ((i * 37) % 5)) * 100) / 100;
+      return [ts, value * scale];
+    });
+  }
+
+<\/script>
+
+<div class="flex w-full flex-col gap-4">
   <Select
     label="Tooltip follow cursor"
     items={followCursorItems}
@@ -140,21 +464,54 @@
   />
   <TimeseriesChart
     echarts={echarts}
-    data={followCursorData}
+    {data}
     xAxisName="Time (UTC)"
     yAxisName="Latency (ms)"
     tooltipFollowCursor={followCursor}
   />
 </div>`;
 
-  const boundaryCode = `<div
+  const boundaryCode = `
+<script>
+  import { TimeseriesChart } from '@dxd/kumo';
+  import * as echarts from 'echarts/core';
+  import { LineChart } from 'echarts/charts';
+  import {
+    AriaComponent, AxisPointerComponent, BrushComponent, GridComponent, MarkLineComponent,
+    ToolboxComponent, TooltipComponent,
+  } from 'echarts/components';
+  import { CanvasRenderer } from 'echarts/renderers';
+
+  echarts.use([
+    LineChart, AriaComponent, AxisPointerComponent, BrushComponent, GridComponent,
+    MarkLineComponent, ToolboxComponent, TooltipComponent, CanvasRenderer,
+  ]);
+
+  const data = [
+    { name: 'Requests', color: '#B9D6FF', data: buildSeriesData(0) },
+    { name: 'Errors', color: '#FC574A', data: buildSeriesData(1, 20, 0.3) },
+  ];
+  let boundaryElement = $state(null);
+
+  function buildSeriesData(seed = 0, points = 20, scale = 1) {
+    const end = Date.now();
+    return Array.from({ length: points }, (_, i) => {
+      const ts = end - (points - 1 - i) * 60_000;
+      const value = Math.round((30 + seed * 15 + i * 0.5 + ((i * 37) % 5)) * 100) / 100;
+      return [ts, value * scale];
+    });
+  }
+
+<\/script>
+
+<div
   bind:this={boundaryElement}
   class="w-full overflow-auto rounded-lg border border-kumo-line"
   style="height: 300px"
 >
   <TimeseriesChart
     echarts={echarts}
-    data={boundaryData}
+    {data}
     xAxisName="Time (UTC)"
     yAxisName="Count"
     height={280}
@@ -162,10 +519,42 @@
   />
 </div>`;
 
-  const barCode = `<TimeseriesChart
+  const barCode = `
+<script>
+  import { TimeseriesChart } from '@dxd/kumo';
+  import * as echarts from 'echarts/core';
+  import { BarChart } from 'echarts/charts';
+  import {
+    AriaComponent, AxisPointerComponent, BrushComponent, GridComponent, MarkLineComponent,
+    ToolboxComponent, TooltipComponent,
+  } from 'echarts/components';
+  import { CanvasRenderer } from 'echarts/renderers';
+
+  echarts.use([
+    BarChart, AriaComponent, AxisPointerComponent, BrushComponent, GridComponent,
+    ToolboxComponent, TooltipComponent, CanvasRenderer,
+  ]);
+
+  const data = [
+    { name: 'Requests where age > 10', color: '#B9D6FF', data: buildSeriesData(0, 20) },
+    { name: 'Errors', color: '#FC574A', data: buildSeriesData(1, 20, 0.3) },
+  ];
+
+  function buildSeriesData(seed = 0, points = 20, scale = 1) {
+    const end = Date.now();
+    return Array.from({ length: points }, (_, i) => {
+      const ts = end - (points - 1 - i) * 60_000;
+      const value = Math.round((30 + seed * 15 + i * 0.5 + ((i * 37) % 5)) * 100) / 100;
+      return [ts, value * scale];
+    });
+  }
+
+<\/script>
+
+<TimeseriesChart
   echarts={echarts}
   type="bar"
-  data={barData}
+  {data}
   xAxisName="Time (UTC)"
   yAxisName="Count"
   tooltipValueFormat={(r) => r.toFixed(2)}
@@ -175,7 +564,25 @@
 
 
 
-  const loadingBarCode = `<TimeseriesChart
+  const loadingBarCode = `
+<script>
+  import { TimeseriesChart } from '@dxd/kumo';
+  import * as echarts from 'echarts/core';
+  import { BarChart } from 'echarts/charts';
+  import {
+    AriaComponent, AxisPointerComponent, BrushComponent, GridComponent, MarkLineComponent,
+    ToolboxComponent, TooltipComponent,
+  } from 'echarts/components';
+  import { CanvasRenderer } from 'echarts/renderers';
+
+  echarts.use([
+    BarChart, AriaComponent, AxisPointerComponent, BrushComponent, GridComponent,
+    ToolboxComponent, TooltipComponent, CanvasRenderer,
+  ]);
+
+<\/script>
+
+<TimeseriesChart
   echarts={echarts}
   type="bar"
   data={[]}
@@ -184,7 +591,25 @@
   yAxisName="Count"
 />`;
 
-  const loadingLineCode = `<TimeseriesChart echarts={echarts} data={[]} loading xAxisName="Time (UTC)" yAxisName="Count" />`;
+  const loadingLineCode = `
+<script>
+  import { TimeseriesChart } from '@dxd/kumo';
+  import * as echarts from 'echarts/core';
+  import { LineChart } from 'echarts/charts';
+  import {
+    AriaComponent, AxisPointerComponent, BrushComponent, GridComponent, MarkLineComponent,
+    ToolboxComponent, TooltipComponent,
+  } from 'echarts/components';
+  import { CanvasRenderer } from 'echarts/renderers';
+
+  echarts.use([
+    LineChart, AriaComponent, AxisPointerComponent, BrushComponent, GridComponent,
+    MarkLineComponent, ToolboxComponent, TooltipComponent, CanvasRenderer,
+  ]);
+
+<\/script>
+
+<TimeseriesChart echarts={echarts} data={[]} loading xAxisName="Time (UTC)" yAxisName="Count" />`;
 
   const legendClickCode = `<script>
   import { TimeseriesChart, ChartLegend } from '@dxd/kumo';
