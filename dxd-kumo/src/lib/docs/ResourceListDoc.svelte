@@ -15,6 +15,7 @@
 
   // --- Complete demo (hero) ---
   const completeCode = `<ResourceList
+  class="min-h-[400px]"
   title="KV Namespaces"
   description="Store key-value data globally with low-latency access"
   icon={databaseIcon}
@@ -33,6 +34,7 @@
   </div>
 </ResourceList>`;
   const basicCode = `<ResourceList
+  class="min-h-[400px]"
   title="Databases"
   description="Manage your database instances and configurations"
   icon={databaseIcon}
@@ -42,6 +44,7 @@
   </Surface>
 </ResourceList>`;
   const withUsageCode = `<ResourceList
+  class="min-h-[400px]"
   title="API Keys"
   description="Create and manage API keys for your applications"
   usage={quickStartSnippet}
@@ -141,6 +144,7 @@ await KV.put('key', 'value');`}
 
 <ComponentExample code={completeCode}>
   <ResourceList
+    class="min-h-[400px]"
     title="KV Namespaces"
     description="Store key-value data globally with low-latency access"
     icon={databaseIcon}
@@ -180,6 +184,7 @@ await KV.put('key', 'value');`}
 <p>A minimal resource list page with title, description, and icon.</p>
 <ComponentExample code={basicCode}>
   <ResourceList
+    class="min-h-[400px]"
     title="Databases"
     description="Manage your database instances and configurations"
     icon={databaseIcon}
@@ -192,6 +197,7 @@ await KV.put('key', 'value');`}
 <p>Include a sidebar with usage examples or quick start guides.</p>
 <ComponentExample code={withUsageCode}>
   <ResourceList
+    class="min-h-[400px]"
     title="API Keys"
     description="Create and manage API keys for your applications"
     usage={quickStartSnippet}
