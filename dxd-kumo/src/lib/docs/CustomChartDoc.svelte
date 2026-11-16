@@ -7,7 +7,6 @@
   import EChart from '../custom/EChart.svelte';
   import ComponentExample from './ComponentExample.svelte';
   import PropsTable from './PropsTable.svelte';
-  import Snippet from './Snippet.svelte';
   import { useIsDarkMode } from './use-is-dark-mode.svelte.js';
 
   // ECharts: use the core + specific modules to match upstream tree-shaking.
@@ -97,12 +96,6 @@
   height={400}
   isDarkMode={isDarkMode}
 />`;
-  const importCode = `import * as echarts from 'echarts/core';
-import { PieChart } from 'echarts/charts';
-import { GridComponent, TooltipComponent, LegendComponent } from 'echarts/components';
-import { CanvasRenderer } from 'echarts/renderers';
-
-echarts.use([PieChart, GridComponent, TooltipComponent, LegendComponent, CanvasRenderer]);`;
   const tooltipCode = `<script>
   import { Chart } from '@dxd/kumo';
   import * as echarts from 'echarts/core';
@@ -164,8 +157,6 @@ echarts.use([PieChart, GridComponent, TooltipComponent, LegendComponent, CanvasR
 <ComponentExample code={introCode}>
   <EChart {echarts} options={pieChartOption} height={400} isDarkMode={isDarkMode()} />
 </ComponentExample>
-<Snippet code={importCode} lang="js" />
-
 <h2>Custom Tooltip with HTML</h2>
 <p>
   For tooltips that require custom HTML formatting, use the
