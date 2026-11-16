@@ -18,7 +18,8 @@
     "prebuild": "node scripts/bump-build.js",
     "dev": "vite --host 0.0.0.0 --port 5173 --strictPort",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test:layout": "node scripts/check-layout-overflow.mjs"
   },
   "dependencies": {
     "bits-ui": "^2.13.0",

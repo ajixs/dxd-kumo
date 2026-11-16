@@ -14,7 +14,7 @@
 <h1>Loader</h1>
 <p>Animated circular spinner for indicating loading states.</p>
 
-<ComponentExample code={defaultCode} controlled>
+<ComponentExample code={defaultSizeCode} controlled>
   <Loader />
 </ComponentExample>
 

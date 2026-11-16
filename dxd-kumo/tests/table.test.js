@@ -159,10 +159,15 @@ describe('Table.ResizeHandle', () => {
 });
 
 describe('Table registry and entry points', () => {
-  it('does not document Table.Footer (upstream has no such section)', () => {
-    // The component exists and is exported, but upstream table.mdx has no
-    // `### Table.Footer` heading, so the doc page renders no PropsTable for it.
-    // A registry key here would be orphaned documentation — keep it out.
+  it('ships Table.Footer but documents no PropsTable for it', () => {
+    // Upstream `table.tsx` DOES export `Footer` on the Table namespace
+    // (Object.assign at the bottom of the file), so the component must exist
+    // and be exported here. But upstream `table.mdx` has no `### Table.Footer`
+    // heading, so the doc page renders no PropsTable for it — a registry key
+    // would be orphaned documentation. Lock both halves of that decision:
+    // component present, registry entry absent.
+    expect(Table.Footer, 'Table.Footer component must stay exported').toBeTruthy();
+    expect(granularTable.Footer, 'granular Table.Footer must stay exported').toBeTruthy();
     expect(getComponentData('Table.Footer')).toBeNull();
   });
 
@@ -189,5 +194,16 @@ describe('Table compound namespace', () => {
     ]) {
       expect(typeof Table[part], `Table.${part} missing`).toBe('function');
     }
+  });
+});
+
+describe('Table.Footer documentation contract', () => {
+  it('has no Table.Footer heading on the docs page', async () => {
+    // Guards the same decision from the doc side: the page must not grow a
+    // `### Table.Footer` section, because upstream table.mdx has none.
+    const { readFileSync } = await import('node:fs');
+    const src = readFileSync(`${process.cwd()}/src/lib/docs/TableDoc.svelte`, 'utf8');
+    expect(src).not.toMatch(/<h[23][^>]*>\s*Table\.Footer\s*<\/h[23]>/);
+    expect(src).not.toContain('component="Table.Footer"');
   });
 });

@@ -39,11 +39,32 @@ Upstream also exists at `/home/dian/project/kumo2/original/`. Same content, also
 Run from `dxd-kumo/`, not the repo root.
 
 ```bash
-npx vitest run            # full suite: 76 files, 873 tests. This is the baseline.
+npx vitest run            # full suite. jsdom only — no layout, no CSS.
 npx vitest run tests/x.test.js
 npm run build             # must succeed before you call anything done
 npm run dev               # http://192.168.229.4:5144/  (hash routes: /#meter, /#popover, ...)
+npm run test:layout       # REAL BROWSER: 66 routes × 320/390/1280px, fails on
+                          # horizontal overflow or any runtime page error.
 ```
+
+### `npm run test:layout` — when to run it
+
+jsdom runs no layout, so it can never catch "the page is wider than the phone".
+`test:layout` boots Vite, drives real Chromium, and fails when a page's
+`scrollWidth` exceeds `clientWidth`. It also fails on any uncaught page error,
+because a page that throws renders nothing and would otherwise "pass".
+
+- Run it after **any doc/demo edit** — especially changes to flex rows, tables,
+  fixed widths (`w-[280px]`), or code blocks inside prose.
+- It names the widest leaking element, so the failure is actionable.
+- Faster loop: `ROUTES=button,tooltip WIDTHS=320 npm run test:layout`.
+- Browser resolution: `CHROME_PATH` → known system Chrome → Playwright's bundled
+  Chromium → an already-running Chrome via `CDP_URL` (default
+  `http://127.0.0.1:9222`). The bundled download needs `libasound.so.2`, which
+  minimal containers lack, so the CDP fallback is what usually runs.
+- It takes several minutes (each route is a full document load, because the hash
+  router does not remount on `#hash` change). Run it in the background while you
+  do other work rather than blocking on it.
 
 ## ACCEPTED DEVIATIONS — DO NOT "FIX"
 
