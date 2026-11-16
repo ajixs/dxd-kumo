@@ -133,11 +133,28 @@ import ResourceListDoc from './lib/docs/ResourceListDoc.svelte';
     <button type="button" class="scrim" aria-label="Close navigation" onclick={() => (drawerOpen = false)}></button>
     <SidebarNav {current} onNavigate={navigate} onSearch={() => (searchOpen = true)} />
   </div>
-  <div class="content">
-    <header class="topbar">
-      <button type="button" class="drawer-btn-inline" onclick={() => (sidebarCollapsed = !sidebarCollapsed)} aria-label="Toggle navigation">
+  <!-- Desktop rail: always visible, holds the sidebar toggle (upstream
+       `fixed inset-y-0 left-0 w-12 z-50`, shown at lg+). -->
+  <div class="rail">
+    <div class="rail-top">
+      <button
+        type="button"
+        class="rail-btn"
+        aria-pressed={!sidebarCollapsed}
+        aria-label="Toggle navigation"
+        onclick={() => (sidebarCollapsed = !sidebarCollapsed)}
+      >
         <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2 4h12v1.5H2zm0 3.5h12V9H2zm0 3.5h12v1.5H2z"/></svg>
       </button>
+    </div>
+  </div>
+
+  <!-- Desktop brand label: sits above the sliding panel (z-50 vs z-40), so the
+       panel slides behind it, exactly like upstream. -->
+  <div class="rail-brand"><h1 class="rail-title">Kumo</h1></div>
+
+  <div class="content">
+    <header class="topbar">
       <button type="button" class="app-icon" onclick={() => navigate('loader')} aria-label="Kumo home">
         <span class="app-mark">⬢</span>
       </button>

@@ -207,196 +207,180 @@ h2 { font-size: var(--text-lg); font-weight: 600; margin-top: 24px; }
    Kept in the global stylesheet so the responsive drawer rules are not subject
    to Svelte's component scoping. */
 
-.shell { display: flex; min-height: 100vh; width: 100%; }
-.content { flex: 1 1 auto; min-width: 0; }
+.shell { min-height: 100vh; width: 100%; }
 
-/* Base (mobile-first) sidebar wrapper. Desktop positioning lives in the
-   `min-width: 768px` block above. */
+/* Content offset is driven by an animated `margin-left`, exactly like upstream
+   `.main-content { transition-[margin] duration-300 }`. The sidebar itself is
+   `position: fixed`, so it never takes part in layout flow. */
+/* No margin transition below `lg`: the drawer overlays there, so nothing moves.
+   Leaving it on meant resizing the window animated 304 -> 0 and the page
+   overflowed horizontally for ~120ms mid-transition. */
+.content { min-width: 0; margin-left: 0; transition: none; }
+
+/* Mobile-first: rail and brand label only exist on desktop. */
+.rail, .rail-brand { display: none; }
+
 .sidebar-wrap {
-  flex-shrink: 0;
-  width: 240px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0;
   height: 100vh;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 90;
 }
+
 .sidebar-wrap .sidenav {
-  width: 240px;
+  display: block;
+  width: 288px;
   height: 100vh;
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  transform: translateX(-100%);
+  transition: transform 0.3s ease-out;
+  z-index: 90;
 }
 
-/* ── Desktop shell (>= 768px) ────────────────────────────────────────────────
-   1:1 with upstream MainLayout.astro + SidebarNav.tsx:
-   the panel is `fixed` and slides with `translate-x`, and the content is offset
-   with an animated `margin-left` (upstream: 304px ↔ 48px, 300ms ease-out).
-   The panel must NOT be squeezed by its wrapper: collapsing `width` under
-   `overflow: hidden` clips the nav text mid-animation (visible width went
-   203 → 102 → 40 → 18 → 2px) instead of sliding the panel as one layer. */
-@media (min-width: 768px) {
-  .content {
-    margin-left: 240px;
-    transition: margin 0.3s ease-out;
-  }
-  .shell:has(.sidebar-wrap.collapsed) .content { margin-left: 0; }
+.sidebar-wrap.open { pointer-events: auto; }
+.sidebar-wrap.open .sidenav { transform: translateX(0); }
 
-  .sidebar-wrap {
-    position: fixed;
-    inset-block: 0;
-    left: 0;
-    width: 240px;
-    height: 100vh;
-    overflow: visible;
-    z-index: 40;
-    transition: transform 0.3s ease-out;
-    will-change: transform;
-  }
-  /* Upstream: the panel is `fixed inset-y-0 left-12 w-64`. Here the fixed
-     container is `.sidebar-wrap`, so the panel just fills it — `sticky` would
-     fight the transform that drives the slide. */
-  .sidebar-wrap .sidenav {
-    width: 240px;
-    height: 100vh;
-    position: relative;
-    top: auto;
-  }
-  .sidebar-wrap.collapsed { transform: translateX(-100%); opacity: 1; margin: 0; }
+.sidebar-wrap .scrim {
+  display: block;
+  position: fixed;
+  inset: 0;
+  border: 0;
+  padding: 0;
+  background: rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+  z-index: 85;
 }
+.sidebar-wrap.open .scrim { opacity: 1; pointer-events: auto; }
 
-.topbar {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 12px 24px;
-  border-bottom: 1px solid var(--color-kumo-hairline);
-  background: var(--color-kumo-base);
-  position: sticky;
-  top: 0;
-  z-index: 10;
-}
-
-.app-icon {
+.drawer-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: none;
-  border: none;
-  cursor: pointer;
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  /* Below the drawer (90) so it covers the hamburger when open; above the
+     topbar (10), and the scrim (85) covers it too. */
+  z-index: 60;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: var(--color-kumo-base);
   color: var(--text-color-kumo-default);
-  padding: 4px;
-  border-radius: 6px;
-}
-.app-icon:hover { background: var(--color-kumo-fill); }
-.app-mark { color: var(--text-color-kumo-brand); font-size: 22px; line-height: 1; }
-
-/* Pushed to the far right regardless of how many siblings the topbar has. */
-.topbar-right {
-  display: flex;
-  align-items: flex-end;
-  gap: 8px;
-  margin-left: auto;
-  flex-shrink: 0;
-}
-
-.build-badge {
-  font-size: 9px;
-  font-weight: 600;
-  font-family: ui-monospace, monospace;
-  color: var(--text-color-kumo-subtle);
   border: 1px solid var(--color-kumo-hairline);
-  border-radius: 4px;
-  padding: 1px 6px;
-  white-space: nowrap;
-  background: var(--color-kumo-base);
-  flex-shrink: 0;
-}
-
-.drawer-btn-inline {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: none;
-  border: none;
   cursor: pointer;
-  color: var(--text-color-kumo-default);
-  padding: 6px;
-  border-radius: 6px;
 }
-.drawer-btn-inline:hover { background: var(--color-kumo-fill); }
 
-.drawer-btn { display: none; }
-.scrim { display: none; border: 0; padding: 0; }
-
-@media (max-width: 767px) {
-  /* Sidebar wrapper leaves the flow entirely so .content fills the viewport. */
-  .content { margin-left: 0; transition: none; }
-  .sidebar-wrap {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 0;
-    height: 100vh;
-    overflow: visible;
-    opacity: 1;
-    transform: none;
-    margin: 0;
-    pointer-events: none;
-    z-index: 90;
-    transition: none;
-  }
-  .sidebar-wrap.collapsed { width: 0; opacity: 1; margin: 0; transform: none; }
-  .sidebar-wrap.open { pointer-events: auto; }
-
-  .sidebar-wrap .sidenav {
-    display: block;
-    width: 280px;
-    height: 100vh;
-    position: fixed;
-    top: 0;
-    left: 0;
-    transform: translateX(-100%);
-    transition: transform 0.25s ease;
-    z-index: 90;
-  }
-  .sidebar-wrap.open .sidenav { transform: translateX(0); }
-
-  .sidebar-wrap .scrim {
-    display: block;
-    position: fixed;
-    inset: 0;
-    border: 0;
-    padding: 0;
-    background: rgba(0, 0, 0, 0.4);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.25s ease;
-    z-index: 85;
-  }
-  .sidebar-wrap.open .scrim { opacity: 1; pointer-events: auto; }
-
-  .drawer-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    position: fixed;
-    top: 8px;
-    left: 8px;
-    /* Below the sidenav (90) so the drawer covers the hamburger when open;
-       still above the topbar (10), and the scrim (85) covers it too. */
-    z-index: 60;
-    width: 36px;
-    height: 36px;
-    border-radius: 8px;
-    background: var(--color-kumo-base);
-    color: var(--text-color-kumo-default);
-    border: 1px solid var(--color-kumo-hairline);
-    cursor: pointer;
-  }
-  .drawer-btn-inline { display: none; }
-
+/* Below `lg` the shell has no rail, so the page needs its own breathing room.
+   Restored after the shell rewrite: without this the desktop `main` padding
+   (24px) and `max-width: 960px` applied at 320px and code blocks leaked. */
+@media (max-width: 1023px) {
   .topbar { padding: 10px 12px; }
   main { padding: 16px; max-width: 100%; }
 }
 
-@media (min-width: 768px) {
+/* ── Desktop shell (>= 1024px = Tailwind `lg`) ───────────────────────────────
+   1:1 with upstream SidebarNav.tsx + MainLayout.astro:
+
+     rail (always)   fixed inset-y-0 left-0 w-12 (48px)   z-50
+     brand label     fixed top-0 left-12 h-12            z-50
+     sliding panel   fixed inset-y-0 left-12 w-64 (256)  z-40
+     content offset  margin-left 304px <-> 48px          300ms
+
+   The panel is `fixed`, so it never pushes anything by itself; the content is
+   moved with an animated margin. Collapsing a wrapper's `width` under
+   `overflow: hidden` clips the nav in place instead of sliding it — measured
+   203 -> 102 -> 40 -> 18 -> 2px visible width — which is why that is gone. */
+@media (min-width: 1024px) {
+  .content { margin-left: 304px; transition: margin 0.3s ease-out; }
+  .shell:has(.sidebar-wrap.collapsed) .content { margin-left: 48px; }
+
+  .rail {
+    display: block;
+    position: fixed;
+    inset-block: 0;
+    left: 0;
+    width: 48px;
+    background: var(--color-kumo-canvas);
+    border-right: 1px solid var(--color-kumo-hairline);
+    z-index: 50;
+  }
+
+  .rail-top {
+    display: grid;
+    place-items: center;
+    height: 48px;
+    border-bottom: 1px solid var(--color-kumo-hairline);
+  }
+
+  .rail-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    color: var(--text-color-kumo-default);
+    cursor: pointer;
+  }
+  .rail-btn:hover { background: var(--color-kumo-fill); }
+
+  .rail-brand {
+    display: flex;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 48px;
+    height: 48px;
+    padding: 0 12px;
+    font-weight: 500;
+    z-index: 50;
+    pointer-events: none;
+    user-select: none;
+  }
+  .rail-brand .rail-title { font-size: 16px; font-weight: 500; }
+
+  .sidebar-wrap {
+    top: 0;
+    left: 48px;
+    width: 256px;
+    height: 100vh;
+    pointer-events: auto;
+    z-index: 40;
+    background: var(--color-kumo-canvas);
+    transition: transform 0.3s ease-out;
+    will-change: transform;
+  }
+
+  .sidebar-wrap .sidenav {
+    width: 256px;
+    height: 100vh;
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    transition: none;
+    z-index: auto;
+    border-right: 1px solid var(--color-kumo-hairline);
+  }
+
+  .sidebar-wrap.collapsed {
+    transform: translateX(-100%);
+    opacity: 1;
+    margin: 0;
+  }
+  .sidebar-wrap.collapsed .sidenav { border-right: 0; }
+
   .drawer-btn { display: none; }
-  .drawer-btn-inline { display: inline-flex; }
+  .sidebar-wrap .scrim { display: none; }
 }
