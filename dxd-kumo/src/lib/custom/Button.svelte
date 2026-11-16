@@ -126,8 +126,22 @@
   </button>
 {/snippet}
 
+{#snippet disabledTitleTrigger({ props } = {})}
+  <span {...props} class={cn('inline-flex', props?.class)}>
+    {@render buttonEl()}
+  </span>
+{/snippet}
+
 {#if titleLabel}
-  <Tooltip content={titleLabel} disabled={false} child={buttonEl} />
+  {#if isDisabled}
+    <!-- Upstream: `title && (disabled || loading)` renders the tooltip trigger as
+         a span wrapper. A disabled <button> does not dispatch pointer events in
+         every browser, so hovering it could never open the tooltip. The span
+         takes the hover instead while the button keeps its own semantics. -->
+    <Tooltip content={titleLabel} child={disabledTitleTrigger} />
+  {:else}
+    <Tooltip content={titleLabel} disabled={false} child={buttonEl} />
+  {/if}
 {:else}
   {@render buttonEl()}
 {/if}

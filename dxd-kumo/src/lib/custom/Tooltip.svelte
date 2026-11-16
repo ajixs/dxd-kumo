@@ -30,6 +30,14 @@
 
   const isOpen = $derived(open !== undefined ? open : innerOpen);
 
+  // Upstream applies these defensive resets only when the trigger is the default
+  // <button>; a custom `child`/`render` element keeps its own styles. Otherwise
+  // `h-auto min-h-0 p-0 bg-transparent` would flatten a Button trigger to its
+  // content height. Mirrors tooltip.tsx `!shouldUseRender`.
+  const TRIGGER_RESETS =
+    'm-0 inline-flex h-auto min-h-0 cursor-default items-center border-none bg-transparent p-0 shadow-none';
+  const triggerClass = $derived(childProp ? 'cursor-default' : TRIGGER_RESETS);
+
   function handleOpenChange(next) {
     if (open !== undefined && onOpenChange !== undefined) {
       onOpenChange(next);
@@ -61,7 +69,7 @@
 {/snippet}
 
 {#snippet defaultChild({ props })}
-  <button {...props} class="m-0 inline-flex h-auto min-h-0 cursor-default items-center border-none bg-transparent p-0 shadow-none" aria-label={triggerAriaLabel}>
+  <button {...props} class={cn(TRIGGER_RESETS, props?.class)} aria-label={triggerAriaLabel}>
     {#if render}{@render render()}{:else}{@render children?.()}{/if}
   </button>
 {/snippet}
@@ -76,7 +84,7 @@
   <Tooltip.Provider {closeDelay} delayDuration={delay}>
     <Tooltip.Root {...rest} open={isOpen} onOpenChange={handleOpenChange}>
       <Tooltip.Trigger
-        class="m-0 inline-flex h-auto min-h-0 cursor-default items-center border-none bg-transparent p-0 shadow-none"
+        class={triggerClass}
         ontouchstart={handleTouchStart}
         child={childProp ? customChild : defaultChild}
       />
