@@ -188,6 +188,26 @@ describe('Colors page — upstream structure preserved', () => {
     expect(src).toMatch(/token\.replace\(\/\^\(text\|bg\)-\//);
   });
 
+  it('wraps the status demo in ComponentExample (upstream does)', () => {
+    // Upstream: <ComponentExample demo="StatusBannerDemo">. Without the wrapper
+    // the demo renders as a bare div with no framed preview box, which is what
+    // "the box is missing" looked like.
+    const src = DOC;
+    expect(src).toMatch(/<ComponentExample code=\{statusBannerCode\}>/);
+    // and the demo content must sit INSIDE it
+    const block = src.slice(src.indexOf('<ComponentExample code={statusBannerCode}>'));
+    expect(block).toContain('bg-kumo-danger-tint/70');
+    expect(block).toContain('Something went wrong.');
+  });
+
+  it('status demo uses the Icon component at 1em, not a hand-rolled svg', () => {
+    // Upstream: <WarningIcon weight="fill" className="fill-kumo-danger" />.
+    // Phosphor defaults to size="1em"; a hardcoded 20px does not match.
+    expect(DOC).toContain('<Icon name="warning-fill" size="1em" class="fill-kumo-danger" />');
+    const block = DOC.slice(DOC.indexOf('statusBannerCode'));
+    expect(block.slice(0, 400)).not.toContain('<svg');
+  });
+
   it('renders the token reference from the generated list, not a hand-written table', () => {
     expect(DOC).toContain('<ColorTokenReference />');
     // A hard-coded swatch table is what this replaced; make sure it cannot

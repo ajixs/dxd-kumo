@@ -1,5 +1,7 @@
 <script>
+  import Icon from '../custom/Icon.svelte';
   import Snippet from './Snippet.svelte';
+  import ComponentExample from './ComponentExample.svelte';
   import ColorTokenReference from './ColorTokenReference.svelte';
 
   const correctCode = `<div class="bg-kumo-base text-kumo-default border-kumo-hairline">
@@ -55,6 +57,12 @@ export const THEME_CONFIG: ThemeConfig = {
 
 // Add to available themes
 export const AVAILABLE_THEMES = ["kumo", "fedramp", "myTheme"] as const;`;
+  // Upstream ColorsDemo.tsx `StatusBannerDemo`.
+  const statusBannerCode = `<div class="flex items-center gap-2 rounded-lg bg-kumo-danger-tint/70 p-4">
+  <Icon name="warning-fill" size="1em" class="fill-kumo-danger" />
+  <span class="text-sm text-kumo-danger">Something went wrong.</span>
+</div>`;
+
   const surfaces = [
     ['bg-kumo-canvas', 'The outermost page background — sits behind everything'],
     ['bg-kumo-base', 'Default component background'],
@@ -210,18 +218,14 @@ export const AVAILABLE_THEMES = ["kumo", "fedramp", "myTheme"] as const;`;
   values.
 </p>
 
-<!-- 1:1 with upstream ColorsDemo.tsx `StatusBannerDemo`: one danger banner
-     using the -tint background, the solid fill for the icon, and the solid
-     text color. -->
-<div class="my-6 flex items-center gap-2 rounded-lg bg-kumo-danger-tint/70 p-4">
-  <span class="shrink-0 text-kumo-danger" aria-hidden="true">
-    <svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor">
-      <!-- Phosphor Warning, weight="fill" -->
-      <path d="M236.8,188.09,149.35,36.22a24.76,24.76,0,0,0-42.7,0L19.2,188.09a23.51,23.51,0,0,0,0,23.72A24.35,24.35,0,0,0,40.55,224h174.9a24.35,24.35,0,0,0,21.33-12.19A23.51,23.51,0,0,0,236.8,188.09ZM120,104a8,8,0,0,1,16,0v40a8,8,0,0,1-16,0Zm8,88a12,12,0,1,1,12-12A12,12,0,0,1,128,192Z"/>
-    </svg>
-  </span>
-  <span class="text-sm text-kumo-danger">Something went wrong.</span>
-</div>
+<!-- Upstream wraps this demo in <ComponentExample demo="StatusBannerDemo">,
+     which is what gives it the framed preview box. -->
+<ComponentExample code={statusBannerCode}>
+  <div class="flex items-center gap-2 rounded-lg bg-kumo-danger-tint/70 p-4">
+    <Icon name="warning-fill" size="1em" class="fill-kumo-danger" />
+    <span class="text-sm text-kumo-danger">Something went wrong.</span>
+  </div>
+</ComponentExample>
 
 <h3>Text Colors</h3>
 {@render tokenTable(texts)}
