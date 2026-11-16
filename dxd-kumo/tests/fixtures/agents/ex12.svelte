@@ -1,15 +1,20 @@
 <script>
-  import { Button, Dialog } from '@dxd/kumo';
+  import { DropdownMenu } from '@dxd/kumo';
+
+  let language = $state('en');
 </script>
 
-<Dialog.Root>
-  <Dialog.Trigger>
-    {#snippet render({ props })}<Button {...props}>Open</Button>{/snippet}
-  </Dialog.Trigger>
-  <Dialog>
-    <Dialog.Title>Title</Dialog.Title>
-    <Dialog.Close>
-      {#snippet render({ props })}<Button {...props}>Close</Button>{/snippet}
-    </Dialog.Close>
-  </Dialog>
-</Dialog.Root>
+<DropdownMenu.Root>
+  <DropdownMenu.Trigger>Language</DropdownMenu.Trigger>
+  <DropdownMenu.Content>
+    <DropdownMenu.Sub>
+      <DropdownMenu.SubTrigger>Language</DropdownMenu.SubTrigger>
+      <DropdownMenu.SubContent>
+        <DropdownMenu.RadioGroup bind:value={language}>
+          <DropdownMenu.RadioItem value="en">English</DropdownMenu.RadioItem>
+          <DropdownMenu.RadioItem value="de">Deutsch</DropdownMenu.RadioItem>
+        </DropdownMenu.RadioGroup>
+      </DropdownMenu.SubContent>
+    </DropdownMenu.Sub>
+  </DropdownMenu.Content>
+</DropdownMenu.Root>

@@ -18,8 +18,8 @@
   let side = $state(undefined);
 
   const popupClass = $derived(cn(
-    'group/menu max-h-[var(--bits-menu-content-available-height)] min-w-36 overflow-y-auto rounded-lg bg-kumo-control p-1.5 text-kumo-default shadow-lg ring ring-kumo-line outline-hidden',
-    'origin-[var(--bits-menu-content-transform-origin)] transition-[transform,scale,opacity] duration-150 motion-reduce:transition-none',
+    'group/menu max-h-[var(--bits-dropdown-menu-content-available-height,var(--bits-menu-content-available-height,var(--bits-floating-available-height)))] min-w-36 overflow-y-auto rounded-lg bg-kumo-control p-1.5 text-kumo-default shadow-lg ring ring-kumo-line outline-hidden',
+    'origin-[var(--bits-dropdown-menu-content-transform-origin,var(--bits-menu-content-transform-origin,var(--bits-floating-transform-origin)))] transition-[transform,scale,opacity] duration-150 motion-reduce:transition-none',
     'data-[state=closed]:scale-95 data-[state=closed]:opacity-0',
     klass,
   ));

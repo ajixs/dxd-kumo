@@ -1,7 +1,16 @@
 <script>
-  import { DatePicker } from '@dxd/kumo';
-
-  let date = $state(undefined);
+  import { DropdownMenu } from '@dxd/kumo';
 </script>
 
-<DatePicker mode="single" bind:selected={date} />
+<DropdownMenu.Root>
+  <DropdownMenu.Trigger>Open</DropdownMenu.Trigger>
+  <DropdownMenu.Portal>
+    <DropdownMenu.Positioner sideOffset={8}>
+      {#snippet child({ props })}
+        <DropdownMenu.Popup {...props} class="min-w-56">
+          <DropdownMenu.Item>Edit</DropdownMenu.Item>
+        </DropdownMenu.Popup>
+      {/snippet}
+    </DropdownMenu.Positioner>
+  </DropdownMenu.Portal>
+</DropdownMenu.Root>

@@ -1,9 +1,7 @@
 <script>
-  import { Button, Icon } from '@dxd/kumo';
+  import { CodeHighlighted } from '@dxd/kumo';
+
+  const code = ['const a = 1;', 'const b = 2;'].join('\n');
 </script>
 
-{#snippet plusIcon()}
-  <Icon name="plus" size={16} />
-{/snippet}
-
-<Button variant="secondary" icon={plusIcon}>Create Worker</Button>
+<CodeHighlighted {code} lang="ts" showLineNumbers showCopyButton />

@@ -1,14 +1,12 @@
 <script>
-  import { Autocomplete } from '@dxd/kumo';
+  import { Collapsible } from '@dxd/kumo';
 
-  const fruits = ['Apple', 'Banana', 'Cherry'];
-  let value = $state('');
+  let open = $state(false);
 </script>
 
-<Autocomplete items={fruits} bind:value>
-  <Autocomplete.InputGroup placeholder="Search fruit…" />
-  <Autocomplete.Content>
-    <Autocomplete.Empty>No results</Autocomplete.Empty>
-    <Autocomplete.List />
-  </Autocomplete.Content>
-</Autocomplete>
+<Collapsible.Root bind:open>
+  <Collapsible.DefaultTrigger>Show details</Collapsible.DefaultTrigger>
+  <Collapsible.DefaultPanel>
+    Content with border-left accent styling.
+  </Collapsible.DefaultPanel>
+</Collapsible.Root>

@@ -45,7 +45,7 @@ Komponen UI Svelte 5 (runes) di atas bits-ui, dipaketkan sebagai `@dxd/kumo`.
 | Halaman dokumen (hash route) | `src/lib/docs/*Doc.svelte` (69 file) |
 | Komponen pendukung dokumen | `src/lib/docs/*.svelte` (ComponentExample, Snippet, PropsTable, ColorTokenReference, …) |
 | Sumber props tiap halaman | `src/lib/docs/component-registry.js` (166 key) |
-| Test | `tests/*.test.js` (104 file) |
+| Test | `tests/*.test.js` (105 file) |
 | Snippet hasil tempel (fixture) | `tests/fixtures/pasted/*.svelte` (56, hasil generate) |
 | Token warna | `src/tokens.css` |
 | Daftar token (hasil generate) | `src/lib/docs/color-tokens.js` |
@@ -591,6 +591,141 @@ pernah terpotong. Demo di dokumen membungkusnya dengan `class="w-80"` atau
 `class="w-full max-w-md"` supaya bentuknya masuk akal. Kalau kamu menulis demo
 baru, lakukan hal yang sama, dan pastikan snippet menampilkan pembungkus yang
 sama.
+
+## DropdownMenu
+
+Menu konteks dengan item, checkbox, radio, submenu, dan link.
+
+```svelte
+<script>
+  import { Button, DropdownMenu } from '@dxd/kumo';
+</script>
+
+<DropdownMenu.Root>
+  <DropdownMenu.Trigger>
+    {#snippet render(props)}<Button {...props}>Open</Button>{/snippet}
+  </DropdownMenu.Trigger>
+  <DropdownMenu.Content>
+    <DropdownMenu.Item onclick={() => console.log('edit')}>Edit</DropdownMenu.Item>
+    <DropdownMenu.Item>Duplicate</DropdownMenu.Item>
+    <DropdownMenu.Separator />
+    <DropdownMenu.LinkItem href="/settings">Settings</DropdownMenu.LinkItem>
+  </DropdownMenu.Content>
+</DropdownMenu.Root>
+```
+
+Bagian: `Root`, `Trigger`, `Content`, `Portal`, `Positioner`, `Popup`, `Item`,
+`LinkItem`, `CheckboxItem`, `Sub`, `SubTrigger`, `SubContent`, `Separator`,
+`RadioGroup`, `RadioItem`, `RadioItemIndicator`, `Shortcut`.
+
+### Trigger
+
+| Prop | Nilai | Default |
+| --- | --- | --- |
+| `render` | snippet | — |
+| `class` | string | `''` |
+
+Snippet `render` menerima props **langsung**, jadi tulis `render(props)` lalu
+`{...props}`. Bentuk `render({ props })` juga diterima, untuk keseragaman dengan
+komponen lain.
+
+### Content
+
+| Prop | Nilai | Default |
+| --- | --- | --- |
+| `sideOffset` | number | `8` |
+| `container` | HTMLElement | `document.body` |
+| `class` | string | `''` |
+
+- Daftar panjang otomatis dibatasi setinggi ruang yang tersedia dan bisa
+  di-scroll, jadi tidak pernah keluar layar.
+- `Content` adalah singkatan untuk `Portal` + `Positioner` + `Popup`. Kalau perlu
+  mengatur posisi sendiri, susun ketiganya manual (lihat bagian Popup).
+
+### Item
+
+| Bagian | Prop |
+| --- | --- |
+| `Item` | `onclick`, `disabled`, `variant` (`default`, `danger`), `class` |
+| `LinkItem` | `href`, `external`, `icon`, `class` |
+| `CheckboxItem` | `checked` (`bind:`), `onCheckedChange`, `disabled`, `class` |
+| `RadioItem` | `value`, `disabled`, `class` |
+| `Shortcut` | `children`, `class` |
+
+- `Item` memakai `onclick` (huruf kecil), bukan `onClick`.
+- `LinkItem` merender `<a href>` sungguhan, jadi bisa dibuka di tab baru dan
+  dibaca screen reader sebagai tautan. Untuk `href` eksternal, `target="_blank"`
+  dan `rel` otomatis dipasang; bisa ditimpa pemanggil.
+- `CheckboxItem` butuh `bind:checked` supaya centangnya ikut berubah.
+- `RadioItem` harus berada di dalam `RadioGroup` yang punya `bind:value`.
+  `RadioItemIndicator` menampilkan tanda centang hanya untuk item terpilih.
+- `variant="danger"` untuk aksi destruktif.
+
+### Submenu
+
+```svelte
+<script>
+  import { DropdownMenu } from '@dxd/kumo';
+
+  let language = $state('en');
+</script>
+
+<DropdownMenu.Root>
+  <DropdownMenu.Trigger>Language</DropdownMenu.Trigger>
+  <DropdownMenu.Content>
+    <DropdownMenu.Sub>
+      <DropdownMenu.SubTrigger>Language</DropdownMenu.SubTrigger>
+      <DropdownMenu.SubContent>
+        <DropdownMenu.RadioGroup bind:value={language}>
+          <DropdownMenu.RadioItem value="en">English</DropdownMenu.RadioItem>
+          <DropdownMenu.RadioItem value="de">Deutsch</DropdownMenu.RadioItem>
+        </DropdownMenu.RadioGroup>
+      </DropdownMenu.SubContent>
+    </DropdownMenu.Sub>
+  </DropdownMenu.Content>
+</DropdownMenu.Root>
+```
+
+Submenu terbuka saat trigger di-hover, saat diklik, dan saat ArrowRight ditekan.
+
+### Portal, Positioner, dan Popup
+
+`Content` sudah membungkus ketiganya. Kalau perlu kendali penuh:
+
+```svelte
+<script>
+  import { DropdownMenu } from '@dxd/kumo';
+</script>
+
+<DropdownMenu.Root>
+  <DropdownMenu.Trigger>Open</DropdownMenu.Trigger>
+  <DropdownMenu.Portal>
+    <DropdownMenu.Positioner sideOffset={8}>
+      {#snippet child({ props })}
+        <DropdownMenu.Popup {...props} class="min-w-56">
+          <DropdownMenu.Item>Edit</DropdownMenu.Item>
+        </DropdownMenu.Popup>
+      {/snippet}
+    </DropdownMenu.Positioner>
+  </DropdownMenu.Portal>
+</DropdownMenu.Root>
+```
+
+Snippet `child` di `Positioner` menerima `{ props }` (dari bits-ui), berbeda dari
+`render` di `Trigger`. Jangan tertukar.
+
+### Perilaku
+
+- Escape menutup menu. Panah atas/bawah memindah highlight. Enter memilih.
+- Klik item menutup menu, kecuali item checkbox/radio di dalam submenu.
+- `aria-haspopup="menu"` dan `aria-expanded` dipasang otomatis di trigger.
+- Menu di-portal ke `document.body`. Test harus query `document`, bukan
+  `container`.
+- Tinggi maksimum memakai rantai fallback
+  `--bits-dropdown-menu-content-available-height` →
+  `--bits-menu-content-available-height` → `--bits-floating-available-height`.
+  bits-ui menamai variabel menurut primitive-nya, dan `Content` serta `SubContent`
+  memakai nama berbeda. Jangan disederhanakan jadi satu nama saja.
 
 ## Dialog
 

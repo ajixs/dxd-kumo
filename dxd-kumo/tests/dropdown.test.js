@@ -158,9 +158,18 @@ describe("DropdownMenu compound behaviour", () => {
     await settle();
 
     const content = document.querySelector('[data-testid="dropdown-content"]');
+    // The max-height must resolve through the prefix the ROOT menu actually
+    // publishes (`--bits-dropdown-menu-content-*`), with the short `menu` name
+    // (used by SubContent) and the floating wrapper as fallbacks. Asserting only
+    // the short name locked in a bug where max-height computed to `none` and long
+    // lists ran off screen with no scrollbar.
     expect(content.className).toContain(
-      "max-h-[var(--bits-menu-content-available-height)]",
+      "max-h-[var(--bits-dropdown-menu-content-available-height,",
     );
+    expect(content.className).toContain(
+      "var(--bits-menu-content-available-height,",
+    );
+    expect(content.className).toContain("var(--bits-floating-available-height)");
     expect(
       document.querySelector('[data-testid="settings-link"]'),
     ).toHaveAttribute("href", "/settings");
