@@ -4,6 +4,7 @@ import TabsDefaultFixture from './fixtures/TabsDefaultFixture.svelte';
 import TabsControlledFixture from './fixtures/TabsControlledFixture.svelte';
 import TabsControlledStaticFixture from './fixtures/TabsControlledStaticFixture.svelte';
 import TabsManyFixture from './fixtures/TabsManyFixture.svelte';
+import TabsCompoundFixture from './fixtures/TabsCompoundFixture.svelte';
 import TabsDoc from '../src/lib/docs/TabsDoc.svelte';
 import { COMPONENT_REGISTRY } from '../src/lib/docs/component-registry.js';
 import { AVAILABLE_SLUGS } from '../src/lib/docs/nav-data.js';
@@ -216,6 +217,15 @@ describe('tabs contract (upstream parity)', () => {
     expect(granularTabs.Root).toBeDefined();
     expect(barrelTabs).toBeDefined();
     expect(barrelTabs.Root).toBeDefined();
+  });
+
+  it('compound Tabs.Content still renders a tabpanel (port-only surface)', () => {
+    // The `tabs`-prop API draws triggers only (upstream parity). Explicit
+    // <Tabs.Content> children are the supported way to render panel bodies.
+    const { getAllByRole, container } = render(TabsCompoundFixture);
+    expect(getAllByRole('tab')).toHaveLength(2);
+    expect(getAllByRole('tabpanel', { hidden: true }).length).toBeGreaterThanOrEqual(1);
+    expect(container.textContent).toContain('Panel one body');
   });
 
   it('uncontrolled tabs keep switching back and forth without reverting to a previous tab', async () => {
