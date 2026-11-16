@@ -138,8 +138,8 @@ import Banner from '@dxd/kumo/components/banner';
 
 ```svelte
 <script>
-  import { Banner } from '@dxd/kumo';
-  import { Icon } from '@dxd/kumo';
+  ${IMPORT_BANNER}
+  ${IMPORT_ICON}
 </script>
 
 <Banner title="Update available" description="A new version is ready to install.">

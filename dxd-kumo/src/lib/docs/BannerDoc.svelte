@@ -9,16 +9,29 @@
 
   const barrelCode = `import { Banner } from '@dxd/kumo';`;
   const granularCode = `import { Banner } from '@dxd/kumo/components/banner';`;
+  // Upstream `extract-demo-snippet.ts` prepends only the imports a demo uses, so
+  // every displayed snippet is copy-paste runnable. These snippets must do the
+  // same: a bare `<Banner>` with no import is not runnable code.
+  const IMPORT_BANNER = `import { Banner } from '@dxd/kumo';`;
+  const IMPORT_ICON = `import { Icon } from '@dxd/kumo';`;
+  const IMPORT_LINK = `import { Link } from '@dxd/kumo';`;
+  const IMPORT_TEXT = `import { Text } from '@dxd/kumo';`;
+
   const usageCode = `<script>
-  import { Banner } from '@dxd/kumo';
-  import { Icon } from '@dxd/kumo';
+  ${IMPORT_BANNER}
+  ${IMPORT_ICON}
 <\/script>
 
 <Banner title="Update available" description="A new version is ready to install.">
   {#snippet icon()}<Icon name="info" />{/snippet}
 </Banner>`;
 
-  const variantsCode = `<Banner title="Update available" description="A new version is ready to install.">
+  const variantsCode = `<script>
+  ${IMPORT_BANNER}
+  ${IMPORT_ICON}
+<\/script>
+
+<Banner title="Update available" description="A new version is ready to install.">
   {#snippet icon()}<Icon name="info" />{/snippet}
 </Banner>
 <Banner variant="alert" title="Session expiring" description="Your session will expire in 5 minutes.">
@@ -31,23 +44,48 @@
   {#snippet icon()}<Icon name="info" />{/snippet}
 </Banner>`;
 
-  const alertCode = `<Banner variant="alert" title="Session expiring" description="Your session will expire in 5 minutes.">
+  const alertCode = `<script>
+  ${IMPORT_BANNER}
+  ${IMPORT_ICON}
+<\/script>
+
+<Banner variant="alert" title="Session expiring" description="Your session will expire in 5 minutes.">
   {#snippet icon()}<Icon name="warning" />{/snippet}
 </Banner>`;
 
-  const errorCode = `<Banner variant="error" title="Save failed" description="We couldn't save your changes. Please try again.">
+  const errorCode = `<script>
+  ${IMPORT_BANNER}
+  ${IMPORT_ICON}
+<\/script>
+
+<Banner variant="error" title="Save failed" description="We couldn't save your changes. Please try again.">
   {#snippet icon()}<Icon name="warning-circle" />{/snippet}
 </Banner>`;
 
-  const secondaryCode = `<Banner variant="secondary" title="Maintenance scheduled" description="This service will be unavailable for 10 minutes.">
+  const secondaryCode = `<script>
+  ${IMPORT_BANNER}
+  ${IMPORT_ICON}
+<\/script>
+
+<Banner variant="secondary" title="Maintenance scheduled" description="This service will be unavailable for 10 minutes.">
   {#snippet icon()}<Icon name="info" />{/snippet}
 </Banner>`;
 
-  const withIconCode = `<Banner variant="alert" title="Review required" description="Please review your billing information before proceeding.">
+  const withIconCode = `<script>
+  ${IMPORT_BANNER}
+  ${IMPORT_ICON}
+<\/script>
+
+<Banner variant="alert" title="Review required" description="Please review your billing information before proceeding.">
   {#snippet icon()}<Icon name="warning" />{/snippet}
 </Banner>`;
 
-  const withActionCode = `<Banner title="Update available" description="A new version is ready to install.">
+  const withActionCode = `<script>
+  ${IMPORT_BANNER}
+  ${IMPORT_ICON}
+<\/script>
+
+<Banner title="Update available" description="A new version is ready to install.">
   {#snippet icon()}<Icon name="info" />{/snippet}
   {#snippet action()}
     <Banner.Action>Update</Banner.Action>
@@ -57,7 +95,12 @@
   {/snippet}
 </Banner>`;
 
-  const withActionsCode = `<Banner variant="error" title="Your account is 90 days past due." description="Pay now to avoid interruption.">
+  const withActionsCode = `<script>
+  ${IMPORT_BANNER}
+  ${IMPORT_ICON}
+<\/script>
+
+<Banner variant="error" title="Your account is 90 days past due." description="Pay now to avoid interruption.">
   {#snippet icon()}<Icon name="warning" />{/snippet}
   {#snippet action()}
     <Banner.Action>Pay now</Banner.Action>
@@ -65,7 +108,12 @@
   {/snippet}
 </Banner>`;
 
-  const compactCode = `<Banner
+  const compactCode = `<script>
+  ${IMPORT_BANNER}
+  ${IMPORT_LINK}
+<\/script>
+
+<Banner
   size="sm"
   description="A DNS record for puppies.cloudflare.dev already exists in this zone."
 >
@@ -74,7 +122,12 @@
   {/snippet}
 </Banner>`;
 
-  const compactWithCtaCode = `<Banner
+  const compactWithCtaCode = `<script>
+  ${IMPORT_BANNER}
+  ${IMPORT_ICON}
+<\/script>
+
+<Banner
   size="sm"
   description="A DNS record for puppies.cloudflare.dev already exists in this zone."
 >
@@ -86,12 +139,22 @@
   {/snippet}
 </Banner>`;
 
-  const compactWithoutActionCode = `<Banner
+  const compactWithoutActionCode = `<script>
+  ${IMPORT_BANNER}
+<\/script>
+
+<Banner
   size="sm"
   description="A DNS record for puppies.cloudflare.dev already exists in this zone."
 />`;
 
-  const customContentCode = `<Banner title="Custom content supported">
+  const customContentCode = `<script>
+  ${IMPORT_BANNER}
+  ${IMPORT_ICON}
+  ${IMPORT_TEXT}
+<\/script>
+
+<Banner title="Custom content supported">
   {#snippet icon()}<Icon name="info" />{/snippet}
   {#snippet description()}
     <Text class="text-inherit">

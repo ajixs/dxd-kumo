@@ -54,16 +54,23 @@ describe('Banner — every snippet compiles as Svelte', () => {
     }
   });
 
-  it('every snippet compiles', () => {
+  it('every rendered snippet compiles as Svelte, as-is', async () => {
+    // Compile the code exactly as the user sees it on the page. Reading the
+    // source file would only yield `${IMPORT_BANNER}` placeholders.
+    const { render } = await import('@testing-library/svelte');
+    const { default: Doc } = await import('../src/lib/docs/BannerDoc.svelte');
+    const { container } = render(Doc);
+    const blocks = [...container.querySelectorAll('.component-example-code pre')];
+    expect(blocks.length).toBeGreaterThan(10);
+
     const broken = [];
-    for (const [name, code] of Object.entries(SNIPPETS)) {
-      // a bare import line is not a component
-      if (/^\s*import\s/.test(code.trim()) && code.trim().split('\n').length === 1) continue;
-      const body = /<script>/.test(code) ? code : PRELUDE + code;
+    for (const [i, block] of blocks.entries()) {
+      const code = (block.textContent ?? '').trim();
+      if (!code) continue;
       try {
-        compile(body, { generate: 'client' });
+        compile(code, { generate: 'client' });
       } catch (e) {
-        broken.push(`${name}: ${e.message.split('\n')[0]}`);
+        broken.push(`#${i}: ${e.message.split('\n')[0]}`);
       }
     }
     expect(broken, broken.join('\n')).toEqual([]);
@@ -137,5 +144,63 @@ describe('Banner — page structure matches upstream', () => {
     expect(snippet).toContain('{#snippet description()}');
     const live = MARKUP.slice(MARKUP.indexOf('<h3>Custom content</h3>'), MARKUP.indexOf('<h2>API Reference</h2>'));
     expect(live).toContain('{#snippet description()}');
+  });
+});
+
+describe('Banner — snippets are self-contained and runnable', () => {
+  /**
+   * Upstream `extract-demo-snippet.ts` rebuilds each snippet with the imports it
+   * actually uses, so the code on screen can be copied and run as-is. The port's
+   * snippets had NO imports at all: 11 of 12 were a bare `<Banner>` that cannot
+   * run in a fresh file.
+   *
+   * These assertions read the RENDERED page rather than the source file, because
+   * the snippets are template literals that interpolate shared import constants —
+   * a source-level regex would see `${IMPORT_BANNER}` instead of the real text.
+   */
+  it('every snippet declares <script> with the imports it uses', async () => {
+    const { render } = await import('@testing-library/svelte');
+    const { default: Doc } = await import('../src/lib/docs/BannerDoc.svelte');
+    const { container } = render(Doc);
+    const blocks = [...container.querySelectorAll('.component-example-code pre')];
+    expect(blocks.length).toBeGreaterThan(10);
+
+    const problems = [];
+    for (const [i, block] of blocks.entries()) {
+      const code = block.textContent ?? '';
+      const used = [...code.matchAll(/<([A-Z][\w]*)/g)].map((m) => m[1]);
+      const imported = [...code.matchAll(/import\s+\{([^}]*)\}\s+from/g)].flatMap((m) =>
+        m[1].split(',').map((x) => x.trim()).filter(Boolean)
+      );
+      if (!/<script>/.test(code)) problems.push(`#${i}: no <script> block`);
+      const missing = [...new Set(used)].filter((u) => !imported.includes(u));
+      if (missing.length) problems.push(`#${i}: missing import ${missing.join(', ')}`);
+    }
+    expect(problems, problems.join('; ')).toEqual([]);
+  });
+
+  it('every name the snippets import actually exists in the barrel', async () => {
+    const barrel = await import('../src/lib/custom/index.js');
+    for (const name of ['Banner', 'Icon', 'Link', 'Text']) {
+      expect(barrel[name], `${name} not exported from @dxd/kumo`).toBeTruthy();
+    }
+    expect(barrel.Banner.Action, 'Banner.Action missing').toBeTruthy();
+  });
+
+  it('every specifier used resolves through package exports', () => {
+    const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
+    const specs = [...DOC.matchAll(/from '(@dxd\/kumo[^']*)'/g)].map((m) => m[1]);
+    const key = (spec) => '.' + spec.slice(pkg.name.length);
+    const resolves = (spec) => {
+      const k = key(spec);
+      if (pkg.exports[k]) return true;
+      return Object.keys(pkg.exports).some((pattern) => {
+        if (!pattern.includes('*')) return false;
+        const [prefix, suffix = ''] = pattern.split('*');
+        return k.startsWith(prefix) && k.endsWith(suffix);
+      });
+    };
+    const unresolved = [...new Set(specs)].filter((s) => !resolves(s));
+    expect(unresolved, `not exported: ${unresolved.join(', ')}`).toEqual([]);
   });
 });
