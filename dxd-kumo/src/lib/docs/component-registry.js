@@ -209,13 +209,6 @@ export const COMPONENT_REGISTRY = {
       { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes merged via cn().' },
     ],
   },
-  'Autocomplete.Empty': {
-    description: 'Shown inside Content when no item matches the current input. Renders "No results found." by default; pass children to customise the message.',
-    props: [
-      { name: 'children', type: 'Snippet', default: '"No results found."', description: 'Custom empty-state content. Omit to use the built-in message.' },
-      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes merged via cn().' },
-    ],
-  },
   'Autocomplete.Content': {
     description: 'Dropdown container (Portal + Content). Default max height is min(available height, 24rem); min-width matches the anchor.',
     props: [

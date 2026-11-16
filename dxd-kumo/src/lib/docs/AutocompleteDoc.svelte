@@ -88,7 +88,6 @@
   const basicCode = `<Autocomplete items={fruits}>
   <Autocomplete.InputGroup placeholder="Search fruits…" />
   <Autocomplete.Content>
-    <Autocomplete.Empty />
     <Autocomplete.List />
   </Autocomplete.Content>
 </Autocomplete>`;
@@ -100,7 +99,6 @@
 <Autocomplete items={fruits} bind:value>
   <Autocomplete.InputGroup placeholder="Type a fruit…" />
   <Autocomplete.Content>
-    <Autocomplete.Empty />
     <Autocomplete.List />
   </Autocomplete.Content>
 </Autocomplete>`;
@@ -118,7 +116,6 @@
 >
   <Autocomplete.InputGroup placeholder="Search a language…" />
   <Autocomplete.Content>
-    <Autocomplete.Empty />
     <Autocomplete.List>
       {#snippet render(item)}
         <Autocomplete.Item value={item}>{item.emoji} {item.label}</Autocomplete.Item>
@@ -135,7 +132,6 @@
 >
   <Autocomplete.InputGroup placeholder="Search countries…" />
   <Autocomplete.Content>
-    <Autocomplete.Empty />
     <Autocomplete.List>
       {#snippet render(item)}
         <Autocomplete.Item value={item}>{item.label}</Autocomplete.Item>
@@ -147,7 +143,6 @@
   const groupedCode = `<Autocomplete items={servers}>
   <Autocomplete.InputGroup placeholder="Select region…" />
   <Autocomplete.Content>
-    <Autocomplete.Empty />
     <Autocomplete.List>
       {#each servers as group (group.value)}
         <Autocomplete.Group items={group.items}>
@@ -166,28 +161,24 @@
   const sizesCode = `<Autocomplete items={fruits.slice(0, 10)}>
   <Autocomplete.InputGroup size="xs" placeholder="xs" />
   <Autocomplete.Content>
-    <Autocomplete.Empty />
     <Autocomplete.List />
   </Autocomplete.Content>
 </Autocomplete>
 <Autocomplete items={fruits.slice(0, 10)}>
   <Autocomplete.InputGroup size="sm" placeholder="sm" />
   <Autocomplete.Content>
-    <Autocomplete.Empty />
     <Autocomplete.List />
   </Autocomplete.Content>
 </Autocomplete>
 <Autocomplete items={fruits.slice(0, 10)}>
   <Autocomplete.InputGroup size="base" placeholder="base (default)" />
   <Autocomplete.Content>
-    <Autocomplete.Empty />
     <Autocomplete.List />
   </Autocomplete.Content>
 </Autocomplete>
 <Autocomplete items={fruits.slice(0, 10)}>
   <Autocomplete.InputGroup size="lg" placeholder="lg" />
   <Autocomplete.Content>
-    <Autocomplete.Empty />
     <Autocomplete.List />
   </Autocomplete.Content>
 </Autocomplete>`;
@@ -200,7 +191,6 @@
 <Autocomplete items={languages} {filter}>
   <Autocomplete.InputGroup placeholder="Search a language…" />
   <Autocomplete.Content>
-    <Autocomplete.Empty />
     <Autocomplete.List>
       {#snippet render(item)}
         <Autocomplete.Item value={item}>{item.emoji} {item.label}</Autocomplete.Item>
@@ -240,7 +230,6 @@
   <Autocomplete items={fruits}>
     <Autocomplete.InputGroup placeholder="Search fruits…" />
     <Autocomplete.Content>
-      <Autocomplete.Empty />
       <Autocomplete.List />
     </Autocomplete.Content>
   </Autocomplete>
@@ -269,7 +258,6 @@
     >
       <Autocomplete.InputGroup placeholder="Type a fruit…" />
       <Autocomplete.Content>
-        <Autocomplete.Empty />
         <Autocomplete.List />
       </Autocomplete.Content>
     </Autocomplete>
@@ -294,7 +282,6 @@
     >
       <Autocomplete.InputGroup placeholder="Search a language…" />
       <Autocomplete.Content>
-        <Autocomplete.Empty />
         <Autocomplete.List>
           {#snippet render(item)}
             <Autocomplete.Item value={item}>{item.emoji} {item.label}</Autocomplete.Item>
@@ -318,7 +305,6 @@
     >
       <Autocomplete.InputGroup placeholder="Search countries…" />
       <Autocomplete.Content>
-        <Autocomplete.Empty />
         <Autocomplete.List>
           {#snippet render(item)}
             <Autocomplete.Item value={item}>{item.label}</Autocomplete.Item>
@@ -335,7 +321,6 @@
   <Autocomplete items={servers} bind:value={groupedValue}>
     <Autocomplete.InputGroup placeholder="Select region…" />
     <Autocomplete.Content>
-      <Autocomplete.Empty />
       <Autocomplete.List>
         {#each servers as group (group.value)}
           <Autocomplete.Group items={group.items}>
@@ -363,28 +348,24 @@
     <Autocomplete bind:value={sizeValueXs} items={fruits.slice(0, 10)}>
       <Autocomplete.InputGroup size="xs" placeholder="xs" />
       <Autocomplete.Content>
-        <Autocomplete.Empty />
         <Autocomplete.List />
       </Autocomplete.Content>
     </Autocomplete>
     <Autocomplete bind:value={sizeValueSm} items={fruits.slice(0, 10)}>
       <Autocomplete.InputGroup size="sm" placeholder="sm" />
       <Autocomplete.Content>
-        <Autocomplete.Empty />
         <Autocomplete.List />
       </Autocomplete.Content>
     </Autocomplete>
     <Autocomplete bind:value={sizeValueBase} items={fruits.slice(0, 10)}>
       <Autocomplete.InputGroup size="base" placeholder="base (default)" />
       <Autocomplete.Content>
-        <Autocomplete.Empty />
         <Autocomplete.List />
       </Autocomplete.Content>
     </Autocomplete>
     <Autocomplete bind:value={sizeValueLg} items={fruits.slice(0, 10)}>
       <Autocomplete.InputGroup size="lg" placeholder="lg" />
       <Autocomplete.Content>
-        <Autocomplete.Empty />
         <Autocomplete.List />
       </Autocomplete.Content>
     </Autocomplete>
@@ -428,13 +409,6 @@
 <h3>Autocomplete.Item</h3>
 <p>Individual suggestion item in the list.</p>
 <PropsTable component="Autocomplete.Item" />
-
-<h3>Autocomplete.Empty</h3>
-<p>
-  Rendered inside <code>Autocomplete.Content</code> when the current input matches no
-  item. Shows <code>No results found.</code> by default; pass a snippet to replace it.
-</p>
-<PropsTable component="Autocomplete.Empty" />
 
 <h3>Additional Sub-components</h3>
 <ul>
