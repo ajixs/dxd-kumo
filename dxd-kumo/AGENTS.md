@@ -45,7 +45,30 @@ npm run build             # must succeed before you call anything done
 npm run dev               # http://192.168.229.4:5144/  (hash routes: /#meter, /#popover, ...)
 npm run test:layout       # REAL BROWSER: 66 routes × 320/390/1280px, fails on
                           # horizontal overflow or any runtime page error.
+npm run build:styles      # compile dist/styles/standalone.css (pre-compiled sheet)
+npm run check:styles      # fail if that artifact is stale (CI)
 ```
+
+### Styles: two entry points, one source of truth
+
+| Export | File | Who it is for |
+| --- | --- | --- |
+| `@dxd/kumo/styles` / `styles/tailwind` | `src/lib/styles/tailwind.css` | Tailwind users. Tokens + binding, does **not** import Tailwind — the app does. |
+| `@dxd/kumo/styles/standalone` | `dist/styles/standalone.css` (**built**) | No-Tailwind users. Pre-compiled: utilities + tokens + binding, all resolved. |
+
+- Component CSS that is **not** a utility (keyframes, `.skeleton-line`,
+  `.animate-refresh`, `.no-scrollbar`, `.kumo-popover-arrow`, `[data-kumo-*]`
+  state rules) lives in `src/lib/styles/binding.css`. `app.css` imports it, so
+  the docs app and consumers share one copy. Never re-declare those classes
+  inside a component's scoped `<style>` — Svelte scopes them, so any other
+  component using the same class silently gets nothing (this is exactly how
+  `.no-scrollbar` was broken for Empty and SidebarContent).
+- Docs-shell CSS (`.kumo-prose`, `main { … }`) stays in `app.css`, never in
+  `binding.css`.
+- `dist/` is gitignored, so `npm run build` must run before publishing and
+  `tests/standalone-styles.test.js` builds on demand from a clean tree.
+- `vite build` empties `dist/`, which is why `npm run build` runs
+  `vite build && node scripts/build-styles.mjs` in that order.
 
 ### `npm run test:layout` — when to run it
 
