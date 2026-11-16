@@ -1,9 +1,12 @@
 <script>
-  import { Button, Icon } from '@dxd/kumo';
+  import { Collapsible } from '@dxd/kumo';
+
+  let open = $state(false);
 </script>
 
-{#snippet plusIcon()}
-  <Icon name="plus" size={16} />
-{/snippet}
-
-<Button variant="secondary" icon={plusIcon}>Create Worker</Button>
+<Collapsible.Root bind:open>
+  <Collapsible.DefaultTrigger>Show details</Collapsible.DefaultTrigger>
+  <Collapsible.DefaultPanel>
+    Content with border-left accent styling.
+  </Collapsible.DefaultPanel>
+</Collapsible.Root>

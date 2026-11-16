@@ -45,8 +45,8 @@ Komponen UI Svelte 5 (runes) di atas bits-ui, dipaketkan sebagai `@dxd/kumo`.
 | Halaman dokumen (hash route) | `src/lib/docs/*Doc.svelte` (69 file) |
 | Komponen pendukung dokumen | `src/lib/docs/*.svelte` (ComponentExample, Snippet, PropsTable, ColorTokenReference, …) |
 | Sumber props tiap halaman | `src/lib/docs/component-registry.js` (166 key) |
-| Test | `tests/*.test.js` (99 file) |
-| Snippet hasil tempel (fixture) | `tests/fixtures/pasted/*.svelte` (40, hasil generate) |
+| Test | `tests/*.test.js` (100 file) |
+| Snippet hasil tempel (fixture) | `tests/fixtures/pasted/*.svelte` (46, hasil generate) |
 | Token warna | `src/tokens.css` |
 | Daftar token (hasil generate) | `src/lib/docs/color-tokens.js` |
 | CSS shell dokumen | `src/app.css` |
@@ -591,6 +591,230 @@ pernah terpotong. Demo di dokumen membungkusnya dengan `class="w-80"` atau
 `class="w-full max-w-md"` supaya bentuknya masuk akal. Kalau kamu menulis demo
 baru, lakukan hal yang sama, dan pastikan snippet menampilkan pembungkus yang
 sama.
+
+## CommandPalette
+
+Dialog pencarian dengan navigasi keyboard, dibangun di atas primitive Autocomplete.
+
+```svelte
+<script>
+  import { CommandPalette } from '@dxd/kumo';
+
+  const items = [
+    { id: '1', title: 'Create Project' },
+    { id: '2', title: 'Open Settings' },
+  ];
+
+  let open = $state(false);
+  let search = $state('');
+</script>
+
+<button onclick={() => (open = true)}>Open</button>
+
+<CommandPalette.Root
+  bind:open
+  {items}
+  bind:value={search}
+  itemToStringValue={(item) => item.title}
+  getSelectableItems={(items) => items}
+>
+  <CommandPalette.Input placeholder="Search..." />
+  <CommandPalette.List>
+    <CommandPalette.Results>
+      {#snippet render(item)}
+        <CommandPalette.Item value={item} onClick={() => (open = false)}>
+          {item.title}
+        </CommandPalette.Item>
+      {/snippet}
+    </CommandPalette.Results>
+    <CommandPalette.Empty>No results</CommandPalette.Empty>
+  </CommandPalette.List>
+</CommandPalette.Root>
+```
+
+Bagian: `Root`, `Dialog`, `Panel`, `Input`, `List`, `Results`, `Items`, `Group`,
+`GroupLabel`, `Item`, `ResultItem`, `HighlightedText`, `Empty`, `Loading`,
+`Footer`.
+
+### Root
+
+| Prop | Nilai | Default |
+| --- | --- | --- |
+| `open` | boolean (`bind:open`) | — |
+| `onOpenChange` | `(open: boolean) => void` | — |
+| `items` | array, flat atau bergrup | `[]` |
+| `value` | string (`bind:value`) | — |
+| `onValueChange` | `(value: string) => void` | — |
+| `itemToStringValue` | `(item) => string` | — |
+| `filter` | `(item, query) => boolean` | `() => true` |
+| `onItemHighlighted` | `(item, { reason, index }) => void` | — |
+| `onSelect` | `(item, { newTab }) => void` | — |
+| `getSelectableItems` | `(items) => item[]` | — |
+| `onBackdropClick` | `(event) => void` | — |
+| `container` | HTMLElement | — |
+
+`filter` default-nya **tidak memfilter apa pun**. Palet ini mengharapkan kamu
+memfilter sendiri daftar `items` sebelum dioper, seperti demo di dokumen yang
+memakai `filterGroupsWithItems(groups, search)`.
+
+Perilaku:
+
+- `onSelect` **hanya** dipanggil untuk Ctrl/Cmd+Enter, dengan `newTab: true`.
+  Enter biasa dan klik mouse memanggil `onClick` milik item, bukan `onSelect`.
+  Ini mengikuti upstream, tapi mudah salah kira, jadi tulis handler di keduanya
+  kalau butuh satu jalur seleksi.
+- Item pertama otomatis ter-highlight saat palet dibuka, jadi Enter langsung
+  memilih tanpa perlu ArrowDown dulu.
+- `itemToStringValue` dipakai untuk kunci item. Kalau fungsinya hanya paham
+  grup (misalnya `(group) => group.label`), item di dalamnya tetap dapat kunci
+  sendiri, tidak menumpuk jadi satu.
+- Input otomatis fokus saat dibuka. Escape menutup dialog.
+- Saat `items` kosong dan `<CommandPalette.Empty>` dipasang, popup tetap
+  dirender dan menampilkan empty state. Tanpa `Empty`, popup disembunyikan.
+
+### Item dan ResultItem
+
+| Bagian | Prop |
+| --- | --- |
+| `Item` | `value`, `label`, `disabled`, `onClick`, `class` |
+| `ResultItem` | `value`, `title`, `breadcrumbs`, `titleHighlights`, `breadcrumbHighlights`, `description`, `icon` (snippet), `onClick`, `showArrow`, `external`, `nonInteractive`, `class` |
+
+- `onClick` di kedua bagian dipanggil untuk klik mouse, tap, aktivasi screen
+  reader, dan Enter. **Jangan** ganti dengan `onclick` biasa di elemen anak:
+  bits-ui memanggil `preventDefault()` di `pointerdown`, yang membatalkan event
+  `click` susulan. Komponen ini memasang listener `pointerup` native supaya
+  klik tetap sampai.
+- `ResultItem` menampilkan breadcrumb dengan pemisah caret, ikon opsional, dan
+  panah kanan yang **hanya muncul saat item ter-highlight** (`showArrow`,
+  default `true`). Set `showArrow={false}` atau `external` untuk mematikannya.
+- `nonInteractive` mematikan perilaku seleksi, untuk baris yang hanya informasi.
+
+### Grup
+
+```svelte
+<script>
+  import { CommandPalette } from '@dxd/kumo';
+
+  const groups = [
+    {
+      label: 'Commands',
+      items: [
+        { id: 'new', title: 'Create New Project' },
+        { id: 'settings', title: 'Open Settings' },
+      ],
+    },
+  ];
+
+  let open = $state(false);
+  let search = $state('');
+</script>
+
+<button onclick={() => (open = true)}>Open</button>
+
+<CommandPalette.Root
+  bind:open
+  items={groups}
+  bind:value={search}
+  itemToStringValue={(group) => group.label}
+  getSelectableItems={(items) => items.flatMap((group) => group.items)}
+>
+  <CommandPalette.Input placeholder="Search..." />
+  <CommandPalette.List>
+    <CommandPalette.Results>
+      {#snippet render(group)}
+        <CommandPalette.Group items={group.items}>
+          <CommandPalette.GroupLabel>{group.label}</CommandPalette.GroupLabel>
+          <CommandPalette.Items>
+            {#snippet render(item)}
+              <CommandPalette.Item value={item} onClick={() => (open = false)}>
+                {item.title}
+              </CommandPalette.Item>
+            {/snippet}
+          </CommandPalette.Items>
+        </CommandPalette.Group>
+      {/snippet}
+    </CommandPalette.Results>
+    <CommandPalette.Empty>No results found</CommandPalette.Empty>
+  </CommandPalette.List>
+</CommandPalette.Root>
+```
+
+`Results` mengiterasi `items`, `Items` mengiterasi isi grup. Keduanya memakai
+`{#snippet render(...)}`, bukan render prop. `Group` meneruskan `items` yang
+sudah difilter ke `Items` lewat context.
+
+### Loading dan Footer
+
+```svelte
+<script>
+  import { CommandPalette } from '@dxd/kumo';
+
+  const items = [{ id: '1', title: 'Create Project' }];
+
+  let open = $state(false);
+  let search = $state('');
+  let loading = $state(false);
+
+  async function openAndFetch() {
+    open = true;
+    loading = true;
+    await new Promise((r) => setTimeout(r, 1500)); // ganti dengan fetch-mu
+    loading = false;
+  }
+</script>
+
+<button onclick={openAndFetch}>Open</button>
+
+<CommandPalette.Root
+  bind:open
+  items={loading ? [] : items}
+  bind:value={search}
+  itemToStringValue={(item) => item.title}
+  getSelectableItems={(items) => items}
+>
+  <CommandPalette.Input placeholder="Search..." />
+  <CommandPalette.List>
+    {#if loading}
+      <CommandPalette.Loading />
+    {:else}
+      <CommandPalette.Results>
+        {#snippet render(item)}
+          <CommandPalette.Item value={item} onClick={() => (open = false)}>
+            {item.title}
+          </CommandPalette.Item>
+        {/snippet}
+      </CommandPalette.Results>
+      <CommandPalette.Empty>No results found</CommandPalette.Empty>
+    {/if}
+  </CommandPalette.List>
+</CommandPalette.Root>
+```
+
+`Loading` merender `role="status"` dengan spinner. Saat loading, oper `items`
+kosong supaya tidak ada opsi yang bisa dipilih.
+
+`Footer` untuk petunjuk tombol. Ia hanya wadah, isinya bebas.
+
+### Input
+
+`Input` meneruskan atribut HTML apa pun ke `<input>` di dalamnya, termasuk
+`autoComplete`, `autoCorrect`, `autoCapitalize`, `spellCheck`, dan `data-*`.
+Untuk mematikan overlay autofill browser dan password manager:
+
+```svelte
+<CommandPalette.Input
+  placeholder="Search commands..."
+  autoComplete="off"
+  autoCorrect="off"
+  autoCapitalize="none"
+  spellCheck={false}
+  data-1p-ignore="true"
+  data-lpignore="true"
+/>
+```
+
+`autoFocus` default `true`. `leading` dan `trailing` menerima snippet untuk
+mengganti ikon kiri atau menambah elemen kanan.
 
 ## Collapsible
 
