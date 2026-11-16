@@ -652,8 +652,14 @@
   them to compare. This mode disables itself and falls back to normal anchored placement
   when there is not enough room.
 </p>
-<!-- Note: The bits-ui Select used by this port has no alignItemWithTrigger
-     (always anchored placement); both selects render with default anchoring. -->
+<!-- Port note: bits-ui 2.20 has no alignItemWithTrigger, so both selects below
+     use anchored placement and cannot actually be compared. The prose above is
+     upstream verbatim, so it needs a visible correction underneath. -->
+<p>
+  <strong>Note for this port:</strong> <code>alignItemWithTrigger</code> is not available
+  here. bits-ui always uses anchored placement, so both selects below behave identically
+  and the comparison above does not apply. Everything else on this page works as described.
+</p>
 <ComponentExample code={alignedCode}>
   <div class="select-demo select-demo-flex">
     <Select

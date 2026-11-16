@@ -370,7 +370,12 @@
         {alignOffset}
         class={cn(
           'flex flex-col',
-          'max-h-[var(--available-height)] bg-kumo-base text-kumo-default',
+          // Upstream writes `max-h-[var(--available-height)]`, which is Base UI's
+          // variable name. bits-ui publishes `--bits-floating-available-height`
+          // instead, so the upstream string resolved to nothing here and the
+          // popup had no height limit at all. Keep the upstream name as a
+          // fallback for anyone who sets it, then the bits-ui name.
+          'max-h-[var(--available-height,var(--bits-floating-available-height))] bg-kumo-base text-kumo-default',
           'rounded-lg shadow-lg ring ring-kumo-line',
           // bits-ui FloatingLayer wrapper sets minWidth="max-content" (override class),
           // we need to match anchor width. Upstream sets min-w-[--anchor-width]

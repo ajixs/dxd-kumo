@@ -1,9 +1,14 @@
 <script>
-  import { Button, Icon } from '@dxd/kumo';
+  import { Autocomplete } from '@dxd/kumo';
+
+  const fruits = ['Apple', 'Banana', 'Cherry'];
+  let value = $state('');
 </script>
 
-{#snippet plusIcon()}
-  <Icon name="plus" size={16} />
-{/snippet}
-
-<Button variant="secondary" icon={plusIcon}>Create Worker</Button>
+<Autocomplete items={fruits} bind:value>
+  <Autocomplete.InputGroup placeholder="Search fruit…" />
+  <Autocomplete.Content>
+    <Autocomplete.Empty>No results</Autocomplete.Empty>
+    <Autocomplete.List />
+  </Autocomplete.Content>
+</Autocomplete>

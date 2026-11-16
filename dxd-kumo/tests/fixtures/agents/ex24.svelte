@@ -1,7 +1,12 @@
 <script>
-  import { CodeHighlighted } from '@dxd/kumo';
+  import { Collapsible } from '@dxd/kumo';
 
-  const code = ['const a = 1;', 'const b = 2;'].join('\n');
+  let open = $state(false);
 </script>
 
-<CodeHighlighted {code} lang="ts" showLineNumbers showCopyButton />
+<Collapsible.Root bind:open>
+  <Collapsible.DefaultTrigger>Show details</Collapsible.DefaultTrigger>
+  <Collapsible.DefaultPanel>
+    Content with border-left accent styling.
+  </Collapsible.DefaultPanel>
+</Collapsible.Root>

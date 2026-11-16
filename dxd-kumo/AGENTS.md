@@ -45,7 +45,7 @@ Komponen UI Svelte 5 (runes) di atas bits-ui, dipaketkan sebagai `@dxd/kumo`.
 | Halaman dokumen (hash route) | `src/lib/docs/*Doc.svelte` (69 file) |
 | Komponen pendukung dokumen | `src/lib/docs/*.svelte` (ComponentExample, Snippet, PropsTable, ColorTokenReference, …) |
 | Sumber props tiap halaman | `src/lib/docs/component-registry.js` (166 key) |
-| Test | `tests/*.test.js` (105 file) |
+| Test | `tests/*.test.js` (106 file) |
 | Snippet hasil tempel (fixture) | `tests/fixtures/pasted/*.svelte` (56, hasil generate) |
 | Token warna | `src/tokens.css` |
 | Daftar token (hasil generate) | `src/lib/docs/color-tokens.js` |
@@ -591,6 +591,106 @@ pernah terpotong. Demo di dokumen membungkusnya dengan `class="w-80"` atau
 `class="w-full max-w-md"` supaya bentuknya masuk akal. Kalau kamu menulis demo
 baru, lakukan hal yang sama, dan pastikan snippet menampilkan pembungkus yang
 sama.
+
+## Select
+
+Dropdown pilihan tunggal atau ganda, dengan label, deskripsi, dan error bawaan.
+
+```svelte
+<script>
+  import { Select } from '@dxd/kumo';
+
+  const fruits = [
+    { value: 'apple', label: 'Apple' },
+    { value: 'banana', label: 'Banana' },
+  ];
+
+  let value = $state('apple');
+</script>
+
+<Select label="Fruit" items={fruits} bind:value />
+```
+
+| Prop | Nilai | Default |
+| --- | --- | --- |
+| `items` | array `{ value, label, disabled }` atau objek `{ key: label }` | — |
+| `value` | string, atau string[] saat `multiple` (`bind:value`) | — |
+| `defaultValue` | sama seperti `value` | — |
+| `onValueChange` | `(value) => void` | — |
+| `multiple` | boolean | `false` |
+| `label` | string | — |
+| `description` | string | — |
+| `error` | string | — |
+| `placeholder` | string | — |
+| `required` | boolean | `false` |
+| `disabled` | boolean | `false` |
+| `loading` | boolean | `false` |
+| `size` | `xs`, `sm`, `base`, `lg` | `base` |
+| `renderValue` | `(value) => string` | — |
+| `labelTooltip` | string | — |
+| `side` / `align` | posisi popup | — |
+| `sideOffset` / `alignOffset` | number | — |
+| `container` | HTMLElement | `document.body` |
+| `class` | string | `''` |
+
+Bagian: `Select` sendiri sebagai root, lalu `Select.Option`, `Select.Group`,
+`Select.GroupLabel`, `Select.Separator`.
+
+Perilaku:
+
+- `label` dirender sebagai label yang benar-benar terhubung ke trigger. Kalau
+  tidak ada label terlihat, **wajib** beri `aria-label` pada `Select`.
+- `error` menggantikan `description` dan memberi trigger ring merah.
+- `size` mengubah tinggi trigger: `xs` 20px, `sm` 26px, `base` 36px, `lg` 40px.
+- `loading` menonaktifkan trigger dan menampilkan spinner.
+- `multiple` membuat `value` menjadi array. Popup **tetap terbuka** setelah
+  memilih, jadi pengguna bisa memilih beberapa sekaligus.
+- `renderValue` mengubah teks di trigger. Saat `value` kosong, `placeholder`
+  yang tampil, bukan hasil `renderValue`.
+- Popup dibatasi setinggi ruang tersedia lalu di-scroll. Daftar 50 opsi pun tidak
+  keluar layar.
+
+### Option dan Group
+
+```svelte
+<script>
+  import { Select } from '@dxd/kumo';
+
+  const foods = [
+    { value: 'apple', label: 'Apple' },
+    { value: 'carrot', label: 'Carrot' },
+  ];
+
+  let value = $state('apple');
+</script>
+
+<Select label="Food" items={foods} bind:value>
+  <Select.Group>
+    <Select.GroupLabel>Fruits</Select.GroupLabel>
+    <Select.Option value="apple">Apple</Select.Option>
+    <Select.Option value="banana">Banana</Select.Option>
+  </Select.Group>
+  <Select.Separator />
+  <Select.Group>
+    <Select.GroupLabel>Vegetables</Select.GroupLabel>
+    <Select.Option value="carrot">Carrot</Select.Option>
+  </Select.Group>
+</Select>
+```
+
+- `Select.Group` merender `role="group"` yang terhubung ke `Select.GroupLabel`
+  lewat `aria-labelledby`, jadi screen reader mengumumkan nama grup.
+- `Select.Option` menerima `disabled`. Opsi yang dinonaktifkan ber-`aria-disabled`
+  dan tidak bisa dipilih, baik dengan klik maupun keyboard.
+- `Select.Separator` merender garis 1px dengan **`role="presentation"`**, bukan
+  `role="separator"`. Ini mengikuti Base UI; jangan "perbaiki" jadi `separator`.
+
+### Yang tidak ada di port ini
+
+`alignItemWithTrigger` tidak tersedia. bits-ui selalu memakai anchored placement,
+jadi popup selalu terbuka di bawah (atau di atas) trigger, tidak pernah menimpa
+trigger dengan opsi terpilih pas di atasnya. Halaman dokumen tetap memuat prosa
+upstream tentang fitur ini, ditambah catatan port yang terlihat.
 
 ## DropdownMenu
 
