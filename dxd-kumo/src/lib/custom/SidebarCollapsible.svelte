@@ -1,6 +1,7 @@
 <script>
   import { cn } from '../../utils/cn.js';
   import { useSidebar } from './sidebar-context.svelte.js';
+  import { prefersReducedMotion } from '../../utils/media-query.js';
   import {
     setSidebarCollapse,
     isCollapsibleContentShown,
@@ -100,9 +101,7 @@
     if (!wasActive || !changed) return;
 
     pendingOpen = shown;
-    const reduced =
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduced = prefersReducedMotion();
     if (animationDuration === 0 || reduced) {
       complete();
       return;

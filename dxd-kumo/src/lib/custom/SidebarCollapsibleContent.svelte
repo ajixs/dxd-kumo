@@ -5,6 +5,7 @@
     isCollapsibleContentShown,
   } from './sidebar-collapse-context.svelte.js';
   import { useSidebar } from './sidebar-context.svelte.js';
+  import { prefersReducedMotion } from '../../utils/media-query.js';
 
   /**
    * Animated collapsible content panel. Uses CSS grid-rows for smooth height
@@ -41,7 +42,7 @@
   $effect(() => {
     if (!isContentShown || !collapse.autoScrollOnOpen) return;
     const timeout = window.setTimeout(() => {
-      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const reduced = prefersReducedMotion();
       contentEl?.scrollIntoView({
         block: 'nearest',
         behavior: reduced ? 'auto' : 'smooth',

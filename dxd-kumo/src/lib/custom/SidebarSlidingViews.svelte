@@ -2,6 +2,7 @@
   import { untrack } from 'svelte';
   import { cn } from '../../utils/cn.js';
   import { setSlidingViewsContext } from './sidebar-context.svelte.js';
+  import { prefersReducedMotion } from '../../utils/media-query.js';
 
   /**
    * Container for animated horizontal transitions between navigation surfaces
@@ -53,14 +54,11 @@
   });
   const translateX = $derived(activeIndex > 0 ? `-${activeIndex * 100}%` : '0%');
 
-  const prefersReducedMotion = $derived(
-    typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  );
+  const reducedMotion = $derived(prefersReducedMotion());
 
   const rowStyle = $derived(
     `transform: translateX(${translateX}); transition: ${
-      prefersReducedMotion
+      reducedMotion
         ? 'none'
         : 'transform var(--sidebar-animation-duration) var(--sidebar-easing)'
     };`

@@ -14,6 +14,7 @@
     MAX_WIDTH_PX,
   } from './sidebar-variants.js';
   import { SIDEBAR_CONTEXT_KEY } from './sidebar-context.svelte.js';
+  import { prefersReducedMotion } from '../../utils/media-query.js';
 
   /**
    * Sidebar context provider. Manages expand/collapse state and mobile
@@ -203,9 +204,7 @@
       0,
       Math.min(desired, viewport.scrollHeight - viewport.clientHeight)
     );
-    const reducedMotion =
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reducedMotion = prefersReducedMotion();
     viewport.scrollTo({
       top: clamped,
       behavior: reducedMotion ? 'auto' : behavior,
@@ -268,9 +267,7 @@
     if (!wasActive || !changed) return;
 
     pendingOpen = current;
-    const reduced =
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduced = prefersReducedMotion();
     if (animationDuration === 0 || reduced) {
       complete();
       return;
