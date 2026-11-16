@@ -92,31 +92,65 @@
 
 <DatePicker mode="single" bind:selected={date} />`;
 
-  const singleCode = `<DatePicker
+  const singleCode = `<script>
+  import { DatePicker } from '@dxd/kumo';
+
+  let date = $state(undefined);
+<\/script>
+
+<DatePicker
   mode="single"
   bind:selected={date}
 />`;
 
-  const multipleCode = `<DatePicker
+  const multipleCode = `<script>
+  import { DatePicker } from '@dxd/kumo';
+
+  let dates = $state(undefined);
+<\/script>
+
+<DatePicker
   mode="multiple"
   bind:selected={dates}
   max={5}
 />`;
 
-  const rangeCode = `<DatePicker
+  const rangeCode = `<script>
+  import { DatePicker } from '@dxd/kumo';
+
+  let range = $state(undefined);
+<\/script>
+
+<DatePicker
   mode="range"
   bind:selected={range}
   numberOfMonths={2}
 />`;
 
-  const rangeMinMaxCode = `<DatePicker
+  const rangeMinMaxCode = `<script>
+  import { DatePicker } from '@dxd/kumo';
+
+  let range = $state(undefined);
+<\/script>
+
+<DatePicker
   mode="range"
   bind:selected={range}
   min={3}
   max={7}
-/>`;
+>
+  {#snippet footer()}
+    <span class="text-xs text-kumo-subtle">Select 3-7 nights</span>
+  {/snippet}
+</DatePicker>`;
 
-  const dropdownCode = `<DatePicker
+  const dropdownCode = `<script>
+  import { DatePicker } from '@dxd/kumo';
+
+  let date = $state(undefined);
+<\/script>
+
+<DatePicker
   mode="single"
   bind:selected={date}
   captionLayout="dropdown"
@@ -124,21 +158,9 @@
   endMonth={new Date(2030, 11)}
 />`;
 
-  const popoverCode = `<Popover.Root>
-  <Popover.Trigger>
-    {#snippet render({ props })}
-      <Button {...props} variant="outline" icon={calendarIcon}>Pick a date</Button>
-    {/snippet}
-  </Popover.Trigger>
-  <Popover.Portal>
-    <Popover.Content class="p-3">
-      <DatePicker mode="single" bind:selected={date} />
-    </Popover.Content>
-  </Popover.Portal>
-</Popover.Root>`;
+  const popoverCode = `<script>
+  import { Button, DatePicker, Icon, Popover } from '@dxd/kumo';
 
-  const fullPopoverCode = `<script>
-  import { DatePicker, Popover, Button } from '@dxd/kumo';
   let date = $state(undefined);
 <\/script>
 
@@ -146,6 +168,9 @@
   <Popover.Trigger>
     {#snippet render({ props })}
       <Button {...props} variant="outline">
+        {#snippet icon()}
+          <Icon name="calendar" size={16} />
+        {/snippet}
         {date ? date.toLocaleDateString() : 'Pick a date'}
       </Button>
     {/snippet}
@@ -156,6 +181,155 @@
     </Popover.Content>
   </Popover.Portal>
 </Popover.Root>`;
+
+  const fullPopoverCode = `<script>
+  import { Button, DatePicker, Icon, Popover } from '@dxd/kumo';
+
+  let date = $state(undefined);
+<\/script>
+
+<Popover.Root>
+  <Popover.Trigger>
+    {#snippet render({ props })}
+      <Button {...props} variant="outline">
+        {#snippet icon()}
+          <Icon name="calendar" size={16} />
+        {/snippet}
+        {date ? date.toLocaleDateString() : 'Pick a date'}
+      </Button>
+    {/snippet}
+  </Popover.Trigger>
+  <Popover.Portal>
+    <Popover.Content class="p-3">
+      <DatePicker mode="single" bind:selected={date} />
+    </Popover.Content>
+  </Popover.Portal>
+</Popover.Root>`;
+  const rangePopoverCode = `<script>
+  import { Button, DatePicker, Popover } from '@dxd/kumo';
+
+  let range = $state(undefined);
+
+  const formatRange = (r) => {
+    if (!r?.from) return 'Select dates';
+    if (!r.to) return r.from.toLocaleDateString();
+    return r.from.toLocaleDateString() + ' - ' + r.to.toLocaleDateString();
+  };
+<\/script>
+
+<Popover.Root>
+  <Popover.Trigger>
+    {#snippet render({ props })}
+      <Button {...props} variant="outline">{formatRange(range)}</Button>
+    {/snippet}
+  </Popover.Trigger>
+  <Popover.Portal>
+    <Popover.Content class="p-3">
+      <DatePicker mode="range" bind:selected={range} numberOfMonths={2} />
+    </Popover.Content>
+  </Popover.Portal>
+</Popover.Root>`;
+
+  const presetsCode = `<script>
+  import { Button, DatePicker, Popover } from '@dxd/kumo';
+
+  const today = new Date();
+  const presets = [
+    { label: 'Today', range: { from: today, to: today } },
+    {
+      label: 'Last 7 days',
+      range: { from: new Date(today.getTime() - 6 * 86400000), to: today },
+    },
+    {
+      label: 'This month',
+      range: {
+        from: new Date(today.getFullYear(), today.getMonth(), 1),
+        to: new Date(today.getFullYear(), today.getMonth() + 1, 0),
+      },
+    },
+  ];
+
+  let range = $state(undefined);
+  let month = $state(new Date());
+
+  const formatRange = (r) => {
+    if (!r?.from) return 'Select dates';
+    if (!r.to) return r.from.toLocaleDateString();
+    return r.from.toLocaleDateString() + ' - ' + r.to.toLocaleDateString();
+  };
+
+  function applyPreset(preset) {
+    range = preset.range;
+    if (preset.range.from) month = preset.range.from;
+  }
+
+  const isActive = (preset) =>
+    range?.from?.toDateString() === preset.range.from?.toDateString() &&
+    range?.to?.toDateString() === preset.range.to?.toDateString();
+<\/script>
+
+<Popover.Root>
+  <Popover.Trigger>
+    {#snippet render({ props })}
+      <Button {...props} variant="outline">{formatRange(range)}</Button>
+    {/snippet}
+  </Popover.Trigger>
+  <Popover.Portal>
+    <Popover.Content class="p-0">
+      <div class="flex overflow-x-auto">
+        <div class="flex flex-col gap-1 border-r border-kumo-hairline p-2 text-sm">
+          {#each presets as preset (preset.label)}
+            <button
+              type="button"
+              class="rounded-md px-3 py-1.5 text-left whitespace-nowrap"
+              onclick={() => applyPreset(preset)}
+            >
+              {preset.label}
+            </button>
+          {/each}
+        </div>
+        <div class="p-3">
+          <DatePicker
+            mode="range"
+            bind:selected={range}
+            month={month}
+            onMonthChange={(m) => (month = m)}
+            numberOfMonths={2}
+          />
+        </div>
+      </div>
+    </Popover.Content>
+  </Popover.Portal>
+</Popover.Root>`;
+
+  const disabledCode = `<script>
+  import { DatePicker } from '@dxd/kumo';
+
+  const today = new Date();
+  const unavailable = [
+    new Date(today.getFullYear(), today.getMonth(), 5),
+    new Date(today.getFullYear(), today.getMonth(), 12),
+    new Date(today.getFullYear(), today.getMonth(), 18),
+    new Date(today.getFullYear(), today.getMonth(), 25),
+  ];
+
+  let dates = $state(undefined);
+<\/script>
+
+<DatePicker
+  mode="multiple"
+  bind:selected={dates}
+  max={5}
+  disabled={unavailable}
+  fixedWeeks
+>
+  {#snippet footer()}
+    <p class="w-full pt-2 text-xs text-kumo-subtle">
+      {dates?.length ?? 0}/5 days selected. Grayed dates are unavailable.
+    </p>
+  {/snippet}
+</DatePicker>`;
+
 </script>
 
 {#snippet calendarIcon()}
@@ -164,6 +338,13 @@
 
 <h1>Date Picker</h1>
 <p>A date selection calendar supporting single, multiple, and range selection modes.</p>
+
+<ComponentExample code={singleCode}>
+  <div class="flex max-w-full flex-col gap-4 overflow-x-auto">
+    <DatePicker class="p-3" mode="single" bind:selected={singleDate} />
+    <p class="text-sm text-kumo-subtle">Selected: {toLocale(singleDate)}</p>
+  </div>
+</ComponentExample>
 
 <h2>Installation</h2>
 <h3>Barrel</h3>
@@ -279,7 +460,7 @@
 
 <h3>Date Range with Popover</h3>
 <p>A date range picker in a popover with two months displayed.</p>
-<ComponentExample code={popoverCode}>
+<ComponentExample code={rangePopoverCode}>
   <Popover.Root>
     <Popover.Trigger>
       {#snippet render({ props })}
@@ -302,7 +483,7 @@
 
 <h3>Date Range with Presets</h3>
 <p>Combine the date picker with preset options for quick selection.</p>
-<ComponentExample code={popoverCode}>
+<ComponentExample code={presetsCode}>
   <Popover.Root>
     <Popover.Trigger>
       {#snippet render({ props })}
@@ -344,7 +525,7 @@
 
 <h3>Disabled Dates with Usage Limits</h3>
 <p>Use the <code>disabled</code> prop to make certain dates unselectable, and <code>footer</code> to display usage information.</p>
-<ComponentExample code={popoverCode}>
+<ComponentExample code={disabledCode}>
   <DatePicker
     class="p-3"
     mode="multiple"

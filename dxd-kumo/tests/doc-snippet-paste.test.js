@@ -95,6 +95,20 @@ const COMMANDPALETTE_FIXTURES = [
   'commandpalette-resultitem.svelte',
 ];
 
+/** DatePicker snippets: each must render a calendar (or an opener). */
+const DATEPICKER_FIXTURES = [
+  'datepicker-usage.svelte',
+  'datepicker-single.svelte',
+  'datepicker-multiple.svelte',
+  'datepicker-range.svelte',
+  'datepicker-rangeminmax.svelte',
+  'datepicker-dropdown.svelte',
+  'datepicker-popover.svelte',
+  'datepicker-rangepopover.svelte',
+  'datepicker-presets.svelte',
+  'datepicker-disabled.svelte',
+];
+
 describe('ButtonGroup — a pasted snippet actually renders', () => {
   it('has fixtures for every runnable snippet', () => {
     const files = readdirSync(DIR).filter((f) => f.endsWith('.svelte'));
@@ -105,6 +119,7 @@ describe('ButtonGroup — a pasted snippet actually renders', () => {
       ...CODEHIGHLIGHTED_FIXTURES.map((file) => ({ file })),
       ...COLLAPSIBLE_FIXTURES.map((file) => ({ file })),
       ...COMMANDPALETTE_FIXTURES.map((file) => ({ file })),
+      ...DATEPICKER_FIXTURES.map((file) => ({ file })),
     ]
       .map((f) => f.file)
       .sort();
@@ -114,7 +129,7 @@ describe('ButtonGroup — a pasted snippet actually renders', () => {
   it('fixtures are in sync with the docs source', () => {
     // Cheap freshness guard: the generated files must still carry the imports
     // the docs show. Regenerate with `node scripts/gen-pasted-snippets.mjs`.
-    for (const { file } of [...FIXTURES, ...CHECKBOX_FIXTURES, ...CLIPBOARD_FIXTURES, ...CODEHIGHLIGHTED_FIXTURES.map((file) => ({ file })), ...COLLAPSIBLE_FIXTURES.map((file) => ({ file })), ...COMMANDPALETTE_FIXTURES.map((file) => ({ file }))]) {
+    for (const { file } of [...FIXTURES, ...CHECKBOX_FIXTURES, ...CLIPBOARD_FIXTURES, ...CODEHIGHLIGHTED_FIXTURES.map((file) => ({ file })), ...COLLAPSIBLE_FIXTURES.map((file) => ({ file })), ...COMMANDPALETTE_FIXTURES.map((file) => ({ file })), ...DATEPICKER_FIXTURES.map((file) => ({ file }))]) {
       const src = readFileSync(join(DIR, file), 'utf8');
       expect(src, `${file} lost its script block`).toContain('<script>');
       expect(src, `${file} lost its barrel import`).toContain("from '@dxd/kumo'");
@@ -326,5 +341,40 @@ describe('CommandPalette — a pasted snippet actually renders', () => {
     await new Promise((r) => setTimeout(r, 200));
     expect(document.querySelector('input[role="combobox"]')).toBeTruthy();
     expect(document.querySelector('[role="listbox"]')).toBeTruthy();
+  });
+});
+
+describe('DatePicker — a pasted snippet actually renders', () => {
+  it.each(DATEPICKER_FIXTURES)('%s renders a calendar or an opener', async (file) => {
+    const mod = await import(`./fixtures/pasted/${file}`);
+    const { container } = render(mod.default);
+    const tables = container.querySelectorAll('table').length;
+    const buttons = container.querySelectorAll('button').length;
+    // Popover examples render only an opener until clicked; the rest render a
+    // calendar straight away.
+    expect(tables + buttons, `${file} rendered nothing usable`).toBeGreaterThan(0);
+  });
+
+  it('the single-mode snippet shows a calendar with day cells', async () => {
+    const mod = await import('./fixtures/pasted/datepicker-single.svelte');
+    const { container } = render(mod.default);
+    expect(container.querySelectorAll('table').length).toBe(1);
+    expect(container.querySelectorAll('table button').length).toBeGreaterThan(20);
+  });
+
+  it('the disabled snippet marks its dates unavailable', async () => {
+    const mod = await import('./fixtures/pasted/datepicker-disabled.svelte');
+    const { container } = render(mod.default);
+    const disabled = [...container.querySelectorAll('table button')].filter(
+      (b) => b.getAttribute('aria-disabled') === 'true'
+    );
+    expect(disabled.length, 'no disabled dates rendered').toBeGreaterThan(0);
+  });
+
+  it('no fixture contains React syntax', () => {
+    for (const file of DATEPICKER_FIXTURES) {
+      const src = readFileSync(join(DIR, file), 'utf8');
+      expect(src, `${file} uses React syntax`).not.toMatch(/\buseState\b|\bReact\.|className=/);
+    }
   });
 });

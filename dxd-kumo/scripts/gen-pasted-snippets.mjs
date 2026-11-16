@@ -24,6 +24,7 @@ const TARGETS = [
   { doc: 'CodeHighlightedDoc.svelte' },
   { doc: 'CollapsibleDoc.svelte' },
   { doc: 'CommandPaletteDoc.svelte' },
+  { doc: 'DatePickerDoc.svelte' },
 ];
 
 /** Pull `const <name>Code = \`...\`;` out of a doc file. */
