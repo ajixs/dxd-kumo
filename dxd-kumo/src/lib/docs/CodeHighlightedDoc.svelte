@@ -16,16 +16,86 @@
 
   // Custom Highlight Color demo: the inline var on the wrapper cascades into
   // `.kumo-shiki` via the doc-level rule below, overriding the component default.
-  const customHighlightDemo = `<div style="--kumo-code-highlight-bg: #8b5cf6">\n  <CodeHighlighted code={code} lang="ts" highlightLines={[3]} />\n</div>`;
+  const customHighlightDemo = `<script>
+  import { CodeHighlighted } from '@dxd/kumo';
+
+  const code = ['const a = 1;', 'const b = 2;', 'const c = 3;'].join('\\n');
+<\/script>
+
+<div style="--kumo-code-highlight-bg: #8b5cf6">
+  <CodeHighlighted {code} lang="ts" highlightLines={[3]} />
+</div>`;
 
   // Upstream React/TSX snippets, kept verbatim (port of code-highlighted.mdx).
-  const serverOneOffCode = `// Next.js RSC or Astro\nimport { highlightCode } from "@cloudflare/kumo/code/server";\n\nexport default async function Page() {\n  const html = await highlightCode(\`const x = 1;\`, "typescript");\n\n  return <pre dangerouslySetInnerHTML={{ __html: html }} />;\n}`;
-  const serverReusableCode = `// For multiple highlights, reuse the highlighter\nimport { createServerHighlighter } from "@cloudflare/kumo/code/server";\n\nconst highlighter = await createServerHighlighter({\n  languages: ["tsx", "bash", "json"],\n});\n\nconst html1 = highlighter.highlight(code1, "tsx");\nconst html2 = highlighter.highlight(code2, "bash");\n\nhighlighter.dispose(); // Clean up when done`;
-  const customHookCode = `import { useShikiHighlighter } from "@cloudflare/kumo/code";\n\nfunction CustomCodeBlock({ code, lang }) {\n  const { highlight, isLoading, isReady, error } = useShikiHighlighter();\n\n  if (error) {\n    return <div className="text-red-500">Failed to load highlighter</div>;\n  }\n\n  if (isLoading) {\n    return (\n      <pre className="animate-pulse">\n        <code>{code}</code>\n      </pre>\n    );\n  }\n\n  const html = highlight(code, lang);\n\n  // null means highlighting failed — render plain text\n  if (html === null) {\n    return (\n      <pre>\n        <code>{code}</code>\n      </pre>\n    );\n  }\n\n  return <pre dangerouslySetInnerHTML={{ __html: html }} />;\n}`;
-  const i18nCode = `// Set labels at the provider level for all code blocks\n<ShikiProvider\n  engine="javascript"\n  languages={["tsx", "bash"]}\n  labels={{ copy: "Copier", copied: "Copié!" }}\n>\n  <App />\n</ShikiProvider>\n\n// Or override at the component level\n<CodeHighlighted\n  code={code}\n  lang="tsx"\n  showCopyButton\n  labels={{ copy: "Copy code", copied: "Done!" }}\n/>`;
-  const nextJsCode = `// app/providers.tsx\n"use client";\n\nimport { ShikiProvider } from "@cloudflare/kumo/code";\n\nexport function Providers({ children }) {\n  return (\n    <ShikiProvider engine="javascript" languages={["tsx", "bash", "json"]}>\n      {children}\n    </ShikiProvider>\n  );\n}\n\n// app/layout.tsx\nimport { Providers } from "./providers";\n\nexport default function RootLayout({ children }) {\n  return (\n    <html>\n      <body>\n        <Providers>{children}</Providers>\n      </body>\n    </html>\n  );\n}`;
-  const astroCode = `---\n// src/components/CodeBlock.astro\nimport { highlightCode } from "@cloudflare/kumo/code/server";\n\nconst { code, lang } = Astro.props;\nconst html = await highlightCode(code, lang);\n---\n\n<div class="code-block" set:html={html} />`;
-  const migrationCode = `// Before (deprecated)\nimport { Code, CodeBlock } from "@cloudflare/kumo";\n<CodeBlock code="const x = 1;" lang="ts" />\n\n// After\nimport { ShikiProvider, CodeHighlighted } from "@cloudflare/kumo/code";\n\n// Once at app root\n<ShikiProvider engine="javascript" languages={["tsx"]}>\n  <App />\n</ShikiProvider>\n\n// In components\n<CodeHighlighted code="const x = 1;" lang="tsx" />`;
+  const serverOneOffCode = `<!-- Prerendered by SvelteKit at build time. The highlighter is
+     shared and lazy, so the block renders highlighted without shipping
+     Shiki to the client beyond the first use. -->
+<script>
+  import { CodeHighlighted } from '@dxd/kumo';
+<\/script>
+
+<CodeHighlighted code="const x = 1;" lang="ts" />`;
+  const serverReusableCode = `<script>
+  import { CodeHighlighted } from '@dxd/kumo';
+
+  const component = 'export const Answer = 42;';
+  const command = 'npm run build';
+<\/script>
+
+<!-- Every instance shares the same highlighter, so repeated blocks cost
+     one Shiki load, not one per block. -->
+<CodeHighlighted code={component} lang="tsx" />
+<CodeHighlighted code={command} lang="bash" />`;
+  const customHookCode = `<script>
+  import { CodeHighlighted } from '@dxd/kumo';
+
+  let { code, lang = 'ts' } = $props();
+<\/script>
+
+<!-- Wrap the component when you need your own shell. It already renders
+     plain text while Shiki loads, then swaps in the highlighted output. -->
+<div class="my-code-shell">
+  <CodeHighlighted {code} {lang} variant="plain" />
+</div>`;
+  const i18nCode = `<script>
+  import { CodeHighlighted } from '@dxd/kumo';
+
+  const code = 'const ready = true;';
+<\/script>
+
+<!-- There is no provider in this port, so pass the labels per instance.
+     Defaults are copy: 'Copy code' and copied: 'Copied!'. -->
+<CodeHighlighted
+  code={code}
+  lang="tsx"
+  showCopyButton
+  labels={{ copy: 'Copier', copied: 'Copié !' }}
+/>`;
+  const nextJsCode = `<script>
+  import { CodeHighlighted } from '@dxd/kumo';
+
+  let { source } = $props();
+<\/script>
+
+<!-- No provider, no app-root wiring: Shiki loads on first mount and the
+     instance is shared for the rest of the session. -->
+<CodeHighlighted code={source} lang="ts" showLineNumbers />`;
+  const astroCode = `<script>
+  import { CodeHighlighted } from '@dxd/kumo';
+
+  let { code, lang = 'ts' } = $props();
+<\/script>
+
+<CodeHighlighted {code} {lang} showCopyButton />`;
+  const migrationCode = `<script>
+  // Before — CodeBlock renders unhighlighted text.
+  import { CodeBlock } from '@dxd/kumo';
+  // After — CodeHighlighted adds Shiki highlighting.
+  import { CodeHighlighted } from '@dxd/kumo';
+<\/script>
+
+<CodeBlock code="const x = 1;" lang="ts" />
+<CodeHighlighted code="const x = 1;" lang="ts" />`;
 </script>
 
 <h1>CodeHighlighted</h1>
@@ -44,6 +114,11 @@
 <p class="text-kumo-subtle">The highlighter is loaded lazily and shared by highlighted code and documentation snippets.</p>
 
 <h2>Basic Usage</h2>
+<p>
+  Shiki is loaded lazily the first time a <code>CodeHighlighted</code> mounts, and the
+  instance is shared, so every block on the page reuses it. There is no provider to wrap
+  your app in: render the component wherever you need it.
+</p>
 <ComponentExample code={`<CodeHighlighted code={code} lang="ts" showLineNumbers showCopyButton />`} controlled>
   <CodeHighlighted code={basicCode} lang="ts" showLineNumbers showCopyButton />
 </ComponentExample>
@@ -135,15 +210,21 @@
 </ComponentExample>
 
 <h2>Themes</h2>
-<p>
-  The component uses <code>github-light</code> in light mode and <code>vesper</code> in dark mode.
-  The generated Shiki token colors are shared with <code>Snippet</code> so the live preview and
-  code source below it do not drift.
+<p>The component uses fixed themes so every code block in an app looks the same:</p>
+<ul>
+  <li><strong>Light mode:</strong> <code>github-light</code></li>
+  <li><strong>Dark mode:</strong> <code>vesper</code></li>
+</ul>
+<p class="text-sm text-kumo-subtle">
+  Theme customization is not supported. The generated token colors are shared with
+  <code>Snippet</code>, so a live preview and the code shown below it never drift.
 </p>
 
 <h2>Server-Side Usage</h2>
 <p>
-  For SSR frameworks (Next.js RSC, Astro, Remix), use the server utilities to highlight at build time.
+  This port has no separate server entry point. <code>CodeHighlighted</code> renders the
+  plain source first and swaps in the highlighted output once Shiki resolves, so it is safe
+  to prerender: the markup is correct before hydration and no highlighting is lost.
 </p>
 
 <h4>One-off highlighting</h4>
@@ -154,38 +235,33 @@
 
 <h2>Custom Hook</h2>
 <p>
-  Use <code>useShikiHighlighter</code> for custom implementations.
-  <span class="text-kumo-subtle">(Upstream React API; the Svelte port has no equivalent hook,
-  the shared lazy highlighter in <code>code-highlighter.js</code> covers this role.)</span>
+  There is no hook to call. When you need your own shell, wrap
+  <code>CodeHighlighted</code> with <code>variant="plain"</code> so it drops the surface and
+  inherits yours.
 </p>
 <Snippet code={customHookCode} lang="js" />
 
 <h2>Internationalization</h2>
 <p>
-  Customize button labels at the provider level for all code blocks, or override per-component.
-  In the Svelte port there is no provider; pass the <code>labels</code> prop directly to
-  <code>CodeHighlighted</code> (defaults: <code>copy: 'Copy code'</code>,
-  <code>copied: 'Copied!'</code>).
+  Pass <code>labels</code> to each instance. Defaults are
+  <code>copy: 'Copy code'</code> and <code>copied: 'Copied!'</code>.
 </p>
 <Snippet code={i18nCode} lang="js" />
 
 <h2>Framework Integration</h2>
 <h3>Next.js App Router</h3>
-<Snippet code={nextJsCode} lang="js" />
-<p class="text-kumo-subtle">
-  Svelte note: the port has no <code>ShikiProvider</code>. <code>CodeHighlighted</code> loads
-  Shiki lazily on mount and is shared process-wide, so no app-level wiring is needed.
+<p>
+  Nothing to wire at the app root. In SvelteKit the root layout stays untouched;
+  <code>CodeHighlighted</code> loads Shiki itself on first mount and shares the instance.
 </p>
+<Snippet code={nextJsCode} lang="svelte" />
 
 <h3>Astro (Static)</h3>
 <p>
-  For static sites, use server-side highlighting for zero client-side JavaScript.
+  For a static build, prerender the block. The plain source is in the HTML, so the code is
+  readable even before the highlighter runs.
 </p>
-<Snippet code={astroCode} lang="js" />
-<p class="text-kumo-subtle">
-  Svelte note: for a SvelteKit static build, run the same <code>highlightCode</code> from the
-  server entry during prerendering, or keep the client-side lazy highlighter for simplicity.
-</p>
+<Snippet code={astroCode} lang="svelte" />
 
 <h2>Bundle Size</h2>
 <p>
@@ -224,7 +300,8 @@
   </table>
 </div>
 <p class="mt-4 text-sm text-kumo-subtle">
-  Teams that don't import from <code>@cloudflare/kumo/code</code> pay 0 KB.
+  Shiki is only fetched when a <code>CodeHighlighted</code> actually mounts. Apps that never
+  render one pay 0 KB.
 </p>
 
 <h2>Migration from Code/CodeBlock</h2>
@@ -237,14 +314,14 @@
 <h2>API Reference</h2>
 <h3>ShikiProvider Props</h3>
 <p>
-  Upstream React concept. The Svelte port has no <code>ShikiProvider</code>; these props are listed
-  for reference of the upstream API surface.
+  This port has no <code>ShikiProvider</code>. The equivalent configuration is baked in, so
+  there is nothing to set at the app root:
 </p>
 <ul>
-  <li><code>engine</code>: <code>"javascript" | "wasm"</code> (required). JS is smaller (~50KB), WASM is more accurate (~180KB)</li>
-  <li><code>languages</code>: <code>string[]</code> (required). Languages to support (e.g., <code>["tsx", "bash"]</code>)</li>
-  <li><code>labels</code>: <code>&#123; copy?: string, copied?: string &#125;</code> (optional). Localized labels for copy button</li>
-  <li><code>children</code>: <code>ReactNode</code> (required). App content</li>
+  <li><strong>Engine:</strong> the JavaScript regex engine (<code>createJavaScriptRegexEngine</code>), no WASM download.</li>
+  <li><strong>Languages:</strong> <code>svelte</code>, <code>js</code>, <code>ts</code>, <code>tsx</code>, <code>bash</code>, <code>css</code>, <code>json</code>, <code>jsonc</code>. Anything else falls back to <code>typescript</code>.</li>
+  <li><strong>Labels:</strong> per instance through the <code>labels</code> prop.</li>
+  <li><strong>Sharing:</strong> one highlighter instance per process, created on first use.</li>
 </ul>
 
 <h3>CodeHighlighted Props</h3>
@@ -252,8 +329,9 @@
 
 <h3>useShikiHighlighter Return Value</h3>
 <p>
-  Upstream React hook return shape. The Svelte port exposes the equivalent state through the shared
-  lazy highlighter in <code>code-highlighter.js</code> rather than a hook.
+  There is no hook. <code>CodeHighlighted</code> owns the whole lifecycle: it renders the plain
+  source while Shiki loads, then replaces it with the highlighted output, and logs to the console
+  if Shiki fails so the code is still readable.
 </p>
 <ul>
   <li><code>highlight</code>: <code>(code, lang, options?) =&gt; string | null</code>. Returns highlighted HTML, or null if not ready</li>

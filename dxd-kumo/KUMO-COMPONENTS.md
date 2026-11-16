@@ -306,7 +306,7 @@ import { CodeHighlighted } from '@dxd/kumo';
 import CodeHighlighted from '@dxd/kumo/components/code-highlighted';
 ```
 
-**Props:** code: string · lang: "svelte" | "js" | "ts" | "tsx" | "bash" | "css" | "json" | "jsonc" = "ts" · variant: "surface" | "plain" = "surface" · highlightLines: number[] = [] · showLineNumbers: boolean = false · showCopyButton: boolean = false · class: string = ''
+**Props:** code: string · lang: "svelte" | "js" | "ts" | "tsx" | "bash" | "css" | "json" | "jsonc" = "ts" · variant: "default" | "plain" = "default" · highlightLines: number[] = [] · showLineNumbers: boolean = false · showCopyButton: boolean = false · class: string = ''
 
 ---
 

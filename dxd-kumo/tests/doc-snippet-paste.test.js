@@ -56,10 +56,32 @@ const CLIPBOARD_FIXTURES = [
   { file: 'clipboardtext-tooltip.svelte', buttons: 1, text: 'npx kumo add button' },
 ];
 
+/**
+ * CodeHighlighted snippets. These previously imported ShikiProvider,
+ * useShikiHighlighter, highlightCode and createServerHighlighter from
+ * `@cloudflare/kumo/code` — an entry that does not exist in this package. Each
+ * must now render using only what ships here.
+ */
+const CODEHIGHLIGHTED_FIXTURES = [
+  'codehighlighted-serveroneoff.svelte',
+  'codehighlighted-serverreusable.svelte',
+  'codehighlighted-customhook.svelte',
+  'codehighlighted-i18n.svelte',
+  'codehighlighted-nextjs.svelte',
+  'codehighlighted-astro.svelte',
+  'codehighlighted-migration.svelte',
+  'codehighlighted-customhighlightdemo.svelte',
+];
+
 describe('ButtonGroup — a pasted snippet actually renders', () => {
   it('has fixtures for every runnable snippet', () => {
     const files = readdirSync(DIR).filter((f) => f.endsWith('.svelte'));
-    const expected = [...FIXTURES, ...CHECKBOX_FIXTURES, ...CLIPBOARD_FIXTURES]
+    const expected = [
+      ...FIXTURES,
+      ...CHECKBOX_FIXTURES,
+      ...CLIPBOARD_FIXTURES,
+      ...CODEHIGHLIGHTED_FIXTURES.map((file) => ({ file })),
+    ]
       .map((f) => f.file)
       .sort();
     expect(files.sort()).toEqual(expected);
@@ -68,9 +90,9 @@ describe('ButtonGroup — a pasted snippet actually renders', () => {
   it('fixtures are in sync with the docs source', () => {
     // Cheap freshness guard: the generated files must still carry the imports
     // the docs show. Regenerate with `node scripts/gen-pasted-snippets.mjs`.
-    for (const { file } of [...FIXTURES, ...CHECKBOX_FIXTURES, ...CLIPBOARD_FIXTURES]) {
+    for (const { file } of [...FIXTURES, ...CHECKBOX_FIXTURES, ...CLIPBOARD_FIXTURES, ...CODEHIGHLIGHTED_FIXTURES.map((file) => ({ file }))]) {
       const src = readFileSync(join(DIR, file), 'utf8');
-      expect(src, `${file} lost its script block`).toMatch(/^<script>/);
+      expect(src, `${file} lost its script block`).toContain('<script>');
       expect(src, `${file} lost its barrel import`).toContain("from '@dxd/kumo'");
       expect(() => compile(src, { generate: 'client' })).not.toThrow();
     }
@@ -200,5 +222,23 @@ describe('ClipboardText — a pasted snippet actually renders', () => {
     expect(toggle).toBeTruthy();
     await fireEvent.click(toggle);
     expect(container.textContent).toContain('sk_live_51H8_abc123');
+  });
+});
+
+describe('CodeHighlighted — a pasted snippet actually renders', () => {
+  it.each(CODEHIGHLIGHTED_FIXTURES)('%s renders', async (file) => {
+    const mod = await import(`./fixtures/pasted/${file}`);
+    const { container } = render(mod.default);
+    expect(container.querySelectorAll('*').length, `${file} rendered nothing`).toBeGreaterThan(0);
+  });
+
+  it('no fixture imports from the upstream package', () => {
+    for (const file of CODEHIGHLIGHTED_FIXTURES) {
+      const src = readFileSync(join(DIR, file), 'utf8');
+      expect(src, `${file} imports @cloudflare/kumo`).not.toContain('@cloudflare/kumo');
+      for (const absent of ['ShikiProvider', 'useShikiHighlighter', 'highlightCode', 'createServerHighlighter']) {
+        expect(src, `${file} uses ${absent}`).not.toContain(absent);
+      }
+    }
   });
 });

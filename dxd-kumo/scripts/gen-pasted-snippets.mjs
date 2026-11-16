@@ -21,12 +21,16 @@ const TARGETS = [
   { doc: 'ButtonGroupDoc.svelte', snippets: 'button-group-snippets.js' },
   { doc: 'CheckboxDoc.svelte' },
   { doc: 'ClipboardTextDoc.svelte' },
+  { doc: 'CodeHighlightedDoc.svelte' },
 ];
 
 /** Pull `const <name>Code = \`...\`;` out of a doc file. */
 function constSnippets(source) {
   const out = {};
-  const re = /const (\w+Code) = `([\s\S]*?)`;/g;
+  // Any `const NAME = \`...\`` — snippets are not always suffixed with `Code`
+  // (e.g. `customHighlightDemo`), and the `<script>` check below decides what is
+  // actually runnable.
+  const re = /const (\w+) = `([\s\S]*?)`;/g;
   for (const m of source.matchAll(re)) out[m[1]] = m[2];
   return out;
 }
