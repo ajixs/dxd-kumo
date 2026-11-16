@@ -50,20 +50,29 @@
   controls="simple"
 />`;
 
-  const unknownTotalCode = `const [page, setPage] = useState(1);
-const { data } = useQuery({
-  queryKey: ["events", page],
-  queryFn: () => getEvents({ cursor: cursors[page - 1] }),
-});
+  const unknownTotalCode = `<script>
+  import { Pagination } from '@dxd/kumo';
 
-return (
-  <Pagination
-    page={page}
-    setPage={setPage}
-    hasNextPage={data.hasMore}
-    text={() => \`Page \${page}\`}
-  />
-);`;
+  let page = $state(1);
+  let hasMore = $state(true);
+
+  // Ganti dengan fetch-mu: muat halaman \`page\`, lalu perbarui \`hasMore\`.
+  async function load(p) {
+    const res = await fetch('/api/events?cursor=' + p);
+    const data = await res.json();
+    hasMore = data.hasMore;
+  }
+<\/script>
+
+<Pagination
+  {page}
+  setPage={(p) => {
+    page = p;
+    load(p);
+  }}
+  hasNextPage={hasMore}
+  text={({ page: current }) => 'Page ' + current}
+/>`;
 
   const midPageCode = `<Pagination page={page} setPage={(p) => (page = p)} perPage={10} totalCount={100} />`;
 

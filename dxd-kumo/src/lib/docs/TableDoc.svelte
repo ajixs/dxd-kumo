@@ -27,7 +27,7 @@
   </Table.Body>
 </Table>`;
   const barrelCode = `import { Table } from '@dxd/kumo';`;
-  const granularCode = `import Table from '@dxd/kumo/components/table';`;
+  const granularCode = `import { Table } from '@dxd/kumo/components/table';`;
   const tanstackCode = `import {
   flexRender,
   getCoreRowModel,

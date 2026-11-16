@@ -5,7 +5,7 @@
   import Snippet from './Snippet.svelte';
 
   const barrelCode = `import { Surface } from '@dxd/kumo';`;
-  const granularCode = `import Surface from '@dxd/kumo/components/surface';`;
+  const granularCode = `import { Surface } from '@dxd/kumo/components/surface';`;
   const usageCode = `<Surface class="rounded-lg p-4">Card content</Surface>`;
   const colorsCode = `<Surface color="primary" class="rounded-lg p-4">Primary</Surface>
 <Surface color="secondary" class="rounded-lg p-4">Secondary</Surface>`;

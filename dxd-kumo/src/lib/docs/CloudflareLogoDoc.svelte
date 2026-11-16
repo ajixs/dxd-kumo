@@ -10,7 +10,7 @@
   let copied = $state(false);
 
   const barrelCode = `import { CloudflareLogo } from '@dxd/kumo';`;
-  const granularCode = `import CloudflareLogo from '@dxd/kumo/components/cloudflare-logo';`;
+  const granularCode = `import { CloudflareLogo } from '@dxd/kumo/components/cloudflare-logo';`;
   const usageCode = `<CloudflareLogo class="w-36" />`;
   const glyphCode = `<CloudflareLogo variant="glyph" class="w-24" />`;
   const colorsCode = `<div class="flex flex-wrap items-center gap-8">

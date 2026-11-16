@@ -5,7 +5,7 @@
   import Snippet from './Snippet.svelte';
 
   const barrelCode = `import { Code } from '@dxd/kumo';`;
-  const granularCode = `import Code from '@dxd/kumo/components/code';`;
+  const granularCode = `import { Code } from '@dxd/kumo/components/code';`;
   const usageCode = `<Code code="const x = 1;" lang="ts" />`;
   const blockCode = `<Code.Block code="const greeting = 'Hello!';" lang="tsx" />`;
   const jsonCode = `{ name: 'kumo', version: '1.0' }`;
