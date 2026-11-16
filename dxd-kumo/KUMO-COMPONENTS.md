@@ -55,6 +55,7 @@ Internal conventions: see `AGENTS.md`.
 | [Radio](#radio) | 3 | Component | Exclusive single selection with semantic <fieldset>/<legend> grouping, built on bits-ui... |
 | [Select](#select) | 4 | Component | Select input for picking a value from a list of options. |
 | [SensitiveInput](#sensitiveinput) | 0 | Component | Password/secret input that masks its value by default, reveals on click, and copies to ... |
+| [Sidebar](#sidebar) | 3 | Component | Responsive navigation panel with expand/collapse, resize, mobile sheet, and collapsible... |
 | [SkeletonLine](#skeletonline) | 0 | Component |  |
 | [Slider](#slider) | 0 | Component | Numeric slider for picking a single value or a range within a bounded track. |
 | [Switch](#switch) | 3 | Component | Two-state toggle with a built-in label. Squircle track + sliding thumb, default (blue) ... |
@@ -1131,6 +1132,52 @@ import { SensitiveInput } from '@dxd/kumo';
 
 ---
 
+## Sidebar
+
+Responsive navigation panel with expand/collapse, resize, mobile sheet, and collapsible sections.
+
+```js
+import { Sidebar } from '@dxd/kumo';
+import Sidebar from '@dxd/kumo/components/sidebar';
+```
+
+```svelte
+<Sidebar.Provider>
+  <Sidebar>
+    <Sidebar.Content>
+      <Sidebar.Group>
+        <Sidebar.GroupLabel>Overview</Sidebar.GroupLabel>
+        <Sidebar.Menu>
+          <Sidebar.MenuButton icon={houseIcon} active>Home</Sidebar.MenuButton>
+          <Sidebar.MenuButton icon={globeIcon}>Domains</Sidebar.MenuButton>
+        </Sidebar.Menu>
+      </Sidebar.Group>
+    </Sidebar.Content>
+    <Sidebar.Footer>
+      <Sidebar.Trigger />
+    </Sidebar.Footer>
+  </Sidebar>
+  <main class="flex-1">Content</main>
+</Sidebar.Provider>
+```
+
+**Props:** children: Snippet · className: string · contentClassName: string · fullScreenOnMobile: boolean = false
+
+**Parts:** Sidebar.Provider, Sidebar.SubButton, Sidebar.Button
+
+<details><summary>Part props</summary>
+
+- **`Sidebar.Provider`** — Manages expand/collapse state and mobile detection; renders the flex wrapper with the width custom properties.
+  - defaultOpen: boolean = true · open: boolean · onOpenChange: function · onOpenChangeComplete: function · variant: "sidebar" | "floating" | "inset" = "sidebar" · side: "left" | "right" = "left" · collapsible: "icon" | "offcanvas" | "none" = "icon" · resizable: boolean = false · defaultWidth: number = 256 · minWidth: number = 200 · maxWidth: number = 480 · onWidthChange: function · contained: boolean = false · peekable: boolean = false · animationDuration: number = 250 · mobileBreakpoint: number = 768 · className: string · style: string
+- **`Sidebar.SubButton`** — Button inside a sub-menu for nested navigation; auto-wraps in an <li>.
+  - active: boolean = false · href: string · target: string · className: string · children: Snippet
+- **`Sidebar.Button`** — Primary interactive element inside a menu item; renders as a button or link, auto-wrapped in an <li>.
+  - icon: Component | Snippet | string · active: boolean = false · size: "base" | "sm" = "base" · href: string · target: string · tooltip: string · itemId: string · className: string · children: Snippet
+
+</details>
+
+---
+
 ## SkeletonLine
 
 ```js
@@ -1744,14 +1791,6 @@ import DeleteResource from '@dxd/kumo/components/delete-resource';
 Registry keys that are not a top-level nav component. Mostly deprecated or
 chart internals. Import from the barrel with the exact name below.
 
-- **`Sidebar`** — Responsive navigation panel with expand/collapse, resize, mobile sheet, and collapsible sections.
-  - children: Snippet · className: string · contentClassName: string · fullScreenOnMobile: boolean = false
-- **`Sidebar.Provider`** — Manages expand/collapse state and mobile detection; renders the flex wrapper with the width custom properties.
-  - defaultOpen: boolean = true · open: boolean · onOpenChange: function · onOpenChangeComplete: function · variant: "sidebar" | "floating" | "inset" = "sidebar" · side: "left" | "right" = "left" · collapsible: "icon" | "offcanvas" | "none" = "icon" · resizable: boolean = false · defaultWidth: number = 256 · minWidth: number = 200 · maxWidth: number = 480 · onWidthChange: function · contained: boolean = false · peekable: boolean = false · animationDuration: number = 250 · mobileBreakpoint: number = 768 · className: string · style: string
-- **`Sidebar.MenuSubButton`** — Button inside a sub-menu for nested navigation; auto-wraps in an <li>.
-  - active: boolean = false · href: string · target: string · className: string · children: Snippet
-- **`Sidebar.MenuButton`** — Primary interactive element inside a menu item; renders as a button or link, auto-wrapped in an <li>.
-  - icon: Component | Snippet | string · active: boolean = false · size: "base" | "sm" = "base" · href: string · target: string · tooltip: string · itemId: string · className: string · children: Snippet
 - **`RefreshButton`** — Icon-only refresh button with spinning animation while loading.
   - aria-label: string = "Refresh" · loading: boolean · size: "xs" | "sm" | "base" | "lg" = "base"
 - **`Code`** — Simple code display without syntax highlighting. Deprecated — use CodeHighlighted for highlighted code.

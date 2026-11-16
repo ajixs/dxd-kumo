@@ -47,6 +47,7 @@ export const NAV_COMPONENTS = [
   'radio',
   'select',
   'sensitive-input',
+  'sidebar',
   'skeleton-line',
   'slider',
   'switch',
@@ -79,6 +80,16 @@ export const NAV_BLOCKS = [
 ].map((slug) => ({ slug: 'blocks/' + slug, label: labelOf(slug) }));
 
 export const AVAILABLE_SLUGS = [
+  // Static / guide pages (ported — must be clickable).
+  'installation',
+  'contributing',
+  'colors',
+  'accessibility',
+  'figma',
+  'cli',
+  'registry',
+  'components-vs-blocks',
+  // Component pages.
   'autocomplete',
   'checkbox',
   'loader',
@@ -110,6 +121,7 @@ export const AVAILABLE_SLUGS = [
   'slider',
   'select',
   'sensitive-input',
+  'sidebar',
   'tag-input',
   'combobox',
   'date-picker',
