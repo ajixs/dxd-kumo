@@ -1,14 +1,7 @@
 <script>
-  import { Autocomplete } from '@dxd/kumo';
-
-  const fruits = ['Apple', 'Banana', 'Cherry'];
-  let value = $state('');
+  import { Checkbox } from '@dxd/kumo';
 </script>
 
-<Autocomplete items={fruits} bind:value>
-  <Autocomplete.InputGroup placeholder="Search fruit…" />
-  <Autocomplete.Content>
-    <Autocomplete.Empty>No results</Autocomplete.Empty>
-    <Autocomplete.List />
-  </Autocomplete.Content>
-</Autocomplete>
+<Checkbox label="Accept terms" />
+<Checkbox label="I agree" checked />
+<Checkbox label="Select all" indeterminate />

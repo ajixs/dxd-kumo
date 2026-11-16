@@ -42,8 +42,8 @@ Komponen UI Svelte 5 (runes) di atas bits-ui, dipaketkan sebagai `@dxd/kumo`.
 | Halaman dokumen (hash route) | `src/lib/docs/*Doc.svelte` (69 file) |
 | Komponen pendukung dokumen | `src/lib/docs/*.svelte` (ComponentExample, Snippet, PropsTable, ColorTokenReference, …) |
 | Sumber props tiap halaman | `src/lib/docs/component-registry.js` (166 key) |
-| Test | `tests/*.test.js` (94 file) |
-| Snippet hasil tempel (fixture) | `tests/fixtures/pasted/*.svelte` (hasil generate) |
+| Test | `tests/*.test.js` (95 file) |
+| Snippet hasil tempel (fixture) | `tests/fixtures/pasted/*.svelte` (16, hasil generate) |
 | Token warna | `src/tokens.css` |
 | Daftar token (hasil generate) | `src/lib/docs/color-tokens.js` |
 | CSS shell dokumen | `src/app.css` |
@@ -388,6 +388,135 @@ Perilaku:
 Untuk menggabungkan tombol yang **independen** (bar format, deretan aksi
 halaman), pakai `Toolbar`, bukan `ButtonGroup`. Toolbar punya semantik
 roaming-focus yang sengaja tidak dimiliki `ButtonGroup`.
+
+## Checkbox
+
+Kotak centang dengan label bawaan. Untuk kumpulan opsi, pakai
+`Checkbox.Group` + `Checkbox.Item`.
+
+```svelte
+<script>
+  import { Checkbox } from '@dxd/kumo';
+</script>
+
+<Checkbox label="Accept terms" />
+<Checkbox label="I agree" checked />
+<Checkbox label="Select all" indeterminate />
+```
+
+| Prop | Nilai | Default |
+| --- | --- | --- |
+| `variant` | `default`, `error` | `default` |
+| `label` | string | — |
+| `labelTooltip` | string | — |
+| `controlFirst` | boolean | `true` |
+| `checked` | boolean (`bind:`) | `false` |
+| `indeterminate` | boolean (`bind:`) | `false` |
+| `disabled` | boolean | `false` |
+| `name` | string | — |
+| `required` | boolean | `false` |
+| `class` | string | — |
+| `onCheckedChange` | function | — |
+
+Perilaku:
+
+- `label` dirender dalam satu `<label>`, jadi klik teksnya ikut mengubah nilai.
+- `controlFirst={false}` menaruh label di kiri, kotak centang di kanan
+  (`flex-row-reverse`, bukan mengubah urutan DOM).
+- `indeterminate` memberi `aria-checked="mixed"`, untuk pola "pilih semua".
+- `variant="error"` mengganti ring jadi merah. Untuk pesan error, pakai
+  `Checkbox.Group`.
+- Tanpa `label` dan tanpa `aria-label`, komponen memperingatkan di console.
+- Kotak centang memakai `role="checkbox"` + `aria-checked`, bukan `<input>`.
+
+### Checkbox.Group
+
+```svelte
+<script>
+  import { Checkbox } from '@dxd/kumo';
+
+  let preferences = $state(['email']);
+</script>
+
+<Checkbox.Group
+  legend="Email preferences"
+  description="Choose how you'd like to receive updates"
+  bind:value={preferences}
+>
+  <Checkbox.Item value="email" label="Email notifications" />
+  <Checkbox.Item value="sms" label="SMS notifications" />
+</Checkbox.Group>
+```
+
+| Prop | Nilai | Default |
+| --- | --- | --- |
+| `legend` | string | — |
+| `description` | string | — |
+| `error` | string | — |
+| `value` | string[] (`bind:`) | — |
+| `defaultValue` | string[] | — |
+| `onValueChange` | function | — |
+| `allValues` | string[] | — |
+| `appearance` | `default`, `card` | `default` |
+| `orientation` | `vertical`, `horizontal` | `vertical` |
+| `controlFirst` | boolean | per appearance |
+| `disabled` | boolean | `false` |
+| `class` | string | — |
+
+**`bind:value` wajib punya state.** Menulis `bind:value` tanpa variabel membuat
+snippet gagal compile dengan `Can only bind to state or props`. Deklarasikan
+`let nilai = $state([...])` dulu.
+
+Perilaku:
+
+- Merender `<fieldset>` sungguhan dengan **tepat satu `<legend>`**. Screen reader
+  mengumumkan nama grup dari situ.
+- `error` menggantikan `description` saat keduanya diisi.
+- `appearance="card"` menyatukan item jadi satu kartu, dengan divider 1px antar
+  baris dan tanpa divider di baris terakhir.
+- `appearance="card"` + `orientation="horizontal"` menyusun dua kolom di dalam
+  kartu yang sama; kolom kiri dapat divider kanan.
+- Item kartu menaruh kotak centang di kanan kecuali `controlFirst` diisi.
+
+### Checkbox.Legend
+
+Legend yang bisa diatur sendiri, untuk menggantikan prop `legend`.
+
+```svelte
+<script>
+  import { Checkbox } from '@dxd/kumo';
+
+  let preferences = $state(['email']);
+</script>
+
+<Checkbox.Group bind:value={preferences}>
+  <Checkbox.Legend class="sr-only">Notification preferences</Checkbox.Legend>
+  <Checkbox.Item value="email" label="Email notifications" />
+</Checkbox.Group>
+```
+
+- Merender `<legend>`, sama seperti prop `legend`.
+- `class="sr-only"` menyembunyikan secara visual tapi tetap terbaca screen
+  reader. Pakai kalau induknya (`Field` atau heading) sudah memberi label.
+- `class` bebas dipakai untuk tipografi atau warna sendiri.
+
+### Checkbox.Item
+
+Satu opsi di dalam grup.
+
+| Prop | Nilai | Default |
+| --- | --- | --- |
+| `value` | string | — |
+| `label` | string | — |
+| `description` | string | — |
+| `variant` | `default`, `error` | `default` |
+| `appearance` | mewarisi grup | — |
+| `checked` | boolean (`bind:`) | `false` |
+| `indeterminate` | boolean (`bind:`) | `false` |
+| `disabled` | boolean | `false` |
+| `class` | string | — |
+
+`description` hanya tampil pada `appearance="card"`.
 
 ## AutoComplete
 
