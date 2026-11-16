@@ -188,49 +188,45 @@ echarts.use([
 
 <h2>Available Charts</h2>
 <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-  <a
-    href="#charts/timeseries"
-    class="block rounded-lg border border-kumo-hairline bg-kumo-base transition-colors hover:bg-kumo-overlay"
-  >
+  <div class="block rounded-lg border border-kumo-hairline bg-kumo-base transition-colors hover:bg-kumo-overlay">
     <div class="p-4">
       <div class="text-kumo-default">Timeseries Chart</div>
       <div class="mt-1 text-sm text-kumo-subtle">A specialized chart for displaying time-based data.</div>
 
       <div class="mt-4">
-        <span
+        <a
+          href="#charts/timeseries"
           class="inline-flex items-center justify-center rounded-md border border-kumo-hairline bg-kumo-control px-3 py-1.5 text-sm font-medium text-kumo-default transition-colors hover:bg-kumo-recessed"
         >
           Learn more
-        </span>
+        </a>
       </div>
     </div>
 
     <div class="border-t border-kumo-hairline bg-kumo-base p-2">
       <TimeseriesChart yAxisTickCount={2} {echarts} isDarkMode={isDarkMode()} data={timeseriesPreviewData} height={160} />
     </div>
-  </a>
+  </div>
 
-  <a
-    href="#charts/custom"
-    class="block rounded-lg border border-kumo-hairline bg-kumo-base transition-colors hover:bg-kumo-overlay"
-  >
+  <div class="block rounded-lg border border-kumo-hairline bg-kumo-base transition-colors hover:bg-kumo-overlay">
     <div class="p-4">
       <div class="text-kumo-default">Custom Chart</div>
       <div class="mt-1 text-sm text-kumo-subtle">Examples like pie charts.</div>
 
       <div class="mt-4">
-        <span
+        <a
+          href="#charts/custom"
           class="inline-flex items-center justify-center rounded-md border border-kumo-hairline bg-kumo-control px-3 py-1.5 text-sm font-medium text-kumo-default transition-colors hover:bg-kumo-recessed"
         >
           Learn more
-        </span>
+        </a>
       </div>
     </div>
 
     <div class="border-t border-kumo-hairline bg-kumo-base p-2">
       <EChart {echarts} options={piePreviewOption} height={160} isDarkMode={isDarkMode()} />
     </div>
-  </a>
+  </div>
 </div>
 
 <h2>Color System</h2>
