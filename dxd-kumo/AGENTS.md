@@ -45,8 +45,8 @@ Komponen UI Svelte 5 (runes) di atas bits-ui, dipaketkan sebagai `@dxd/kumo`.
 | Halaman dokumen (hash route) | `src/lib/docs/*Doc.svelte` (69 file) |
 | Komponen pendukung dokumen | `src/lib/docs/*.svelte` (ComponentExample, Snippet, PropsTable, ColorTokenReference, …) |
 | Sumber props tiap halaman | `src/lib/docs/component-registry.js` (166 key) |
-| Test | `tests/*.test.js` (100 file) |
-| Snippet hasil tempel (fixture) | `tests/fixtures/pasted/*.svelte` (46, hasil generate) |
+| Test | `tests/*.test.js` (101 file) |
+| Snippet hasil tempel (fixture) | `tests/fixtures/pasted/*.svelte` (56, hasil generate) |
 | Token warna | `src/tokens.css` |
 | Daftar token (hasil generate) | `src/lib/docs/color-tokens.js` |
 | CSS shell dokumen | `src/app.css` |
@@ -591,6 +591,102 @@ pernah terpotong. Demo di dokumen membungkusnya dengan `class="w-80"` atau
 `class="w-full max-w-md"` supaya bentuknya masuk akal. Kalau kamu menulis demo
 baru, lakukan hal yang sama, dan pastikan snippet menampilkan pembungkus yang
 sama.
+
+## DatePicker
+
+Kalender pemilih tanggal: mode satu tanggal, banyak tanggal, dan rentang.
+
+```svelte
+<script>
+  import { DatePicker } from '@dxd/kumo';
+
+  let date = $state(undefined);
+</script>
+
+<DatePicker mode="single" bind:selected={date} />
+```
+
+| Prop | Nilai | Default |
+| --- | --- | --- |
+| `mode` | `single`, `multiple`, `range` | — (**wajib**) |
+| `selected` | `Date`, `Date[]`, atau `{ from, to }` (`bind:selected`) | — |
+| `onChange` | `(selected) => void` | — |
+| `numberOfMonths` | number | `1` |
+| `disabled` | `Date`, `{ before }`, `{ after }`, `{ dayOfWeek }`, fungsi, atau array | — |
+| `min` | number | — |
+| `max` | number | — |
+| `month` | `Date` (`bind:month`) | — |
+| `onMonthChange` | `(month: Date) => void` | — |
+| `defaultMonth` | `Date` | bulan berjalan |
+| `captionLayout` | `label`, `dropdown` | `label` |
+| `navLayout` | `around`, `after` | — |
+| `showOutsideDays` | boolean | `numberOfMonths === 1` |
+| `fixedWeeks` | boolean | `false` |
+| `startMonth` / `endMonth` | `Date` | — |
+| `weekStartsOn` | `0`–`6` | `0` (Minggu) |
+| `locale` | string, mis. `'id'` atau `'en-US'` | locale runtime |
+| `footer` | snippet | — |
+| `class` | string | `''` |
+
+`onChange` mengikuti penamaan Kumo, bukan `onSelect` milik react-day-picker.
+Bentuk `selected` mengikuti `mode`: satu `Date`, array `Date`, atau objek
+`{ from, to }`.
+
+Perilaku:
+
+- `min` dan `max` berarti **jumlah hari dalam rentang**, hanya berlaku untuk
+  `mode="range"`. Pada `mode="multiple"`, `max` berarti jumlah tanggal maksimum,
+  dan `min` menjadi alias dari `max`.
+- Saat batas `max` tercapai, tanggal yang tersisa otomatis menjadi
+  `aria-disabled="true"`, bukan diam-diam mengabaikan klik.
+- `disabled` menerima satu matcher atau array matcher. Tanggal yang cocok
+  dirender `aria-disabled` dan tidak bisa dipilih.
+- `numberOfMonths={2}` merender dua tabel berdampingan. Tanggal di luar bulan
+  disembunyikan agar tidak muncul dua kali; set `showOutsideDays` untuk
+  menampilkannya.
+- `captionLayout="dropdown"` menambahkan `<select>` bulan (dan tahun bila
+  `startMonth`/`endMonth` diisi). Select-nya ber-`aria-label="Select month"`.
+- `footer` adalah snippet di bawah kalender, untuk info batas pemakaian.
+- `month` + `onMonthChange` untuk mengendalikan bulan yang ditampilkan, dipakai
+  oleh demo preset agar kalender melompat ke rentang yang dipilih.
+
+### Dipadukan dengan Popover
+
+Pola dropdown date picker. Trigger memakai `render` snippet yang menerima
+`props`, lalu `props` itu diteruskan ke `Button`:
+
+```svelte
+<script>
+  import { Button, DatePicker, Icon, Popover } from '@dxd/kumo';
+
+  let date = $state(undefined);
+</script>
+
+<Popover.Root>
+  <Popover.Trigger>
+    {#snippet render({ props })}
+      <Button {...props} variant="outline">
+        {#snippet icon()}
+          <Icon name="calendar" size={16} />
+        {/snippet}
+        {date ? date.toLocaleDateString() : 'Pick a date'}
+      </Button>
+    {/snippet}
+  </Popover.Trigger>
+  <Popover.Portal>
+    <Popover.Content class="p-3">
+      <DatePicker mode="single" bind:selected={date} />
+    </Popover.Content>
+  </Popover.Portal>
+</Popover.Root>
+```
+
+- Snippet `render` menerima objek dengan key `props`. **Destructure sebagai
+  `render({ props })`**, bukan `render(props)`: yang dioper adalah objek, bukan
+  props langsung.
+- `props` wajib di-spread ke elemen trigger (`{...props}`), kalau tidak popover
+  tidak akan pernah terbuka.
+- Untuk rentang, ganti ke `mode="range"` dan `numberOfMonths={2}`.
 
 ## CommandPalette
 
