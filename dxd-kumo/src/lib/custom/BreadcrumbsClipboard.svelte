@@ -8,12 +8,12 @@
 
   let { text = '' } = $props();
 
-  const { copied: isCopied, runCopy } = useCopyFeedback();
+  const copyFeedback = useCopyFeedback();
 
   async function handleCopyDeeplink() {
     if (!text) return;
 
-    await runCopy(
+    await copyFeedback.runCopy(
       () => navigator.clipboard.writeText(text),
       (error) => console.error('Failed to copy deeplink', error)
     );
@@ -29,7 +29,7 @@
   title="Click to copy"
   aria-label="Copy"
 >
-  {#if isCopied}
+  {#if copyFeedback.copied}
     <Icon name="check" class="text-kumo-success" />
   {:else}
     <Icon name="copy" />

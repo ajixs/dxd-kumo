@@ -3,6 +3,16 @@
 // Runs the copy operation and holds the success feedback of the LAST
 // successful attempt. Stale async attempts must not clobber the result
 // of a newer attempt.
+//
+// IMPORTANT: read `copied` as a PROPERTY (`feedback.copied`), never by
+// destructuring:
+//
+//   const feedback = useCopyFeedback();   // ok, `feedback.copied` is reactive
+//   const { copied } = useCopyFeedback();  // BROKEN, snapshots `false` once
+//
+// `copied` is a getter over a `$state` signal. Destructuring invokes the
+// getter exactly once and stores a plain value, so the template never sees
+// the update and the "Copied!" feedback never appears.
 import { onMount } from 'svelte';
 
 export function useCopyFeedback(duration = 2000) {
@@ -10,22 +20,23 @@ export function useCopyFeedback(duration = 2000) {
   let resetTimeout = null;
   let attempt = 0;
 
+  function clearResetTimer() {
+    if (resetTimeout !== null) {
+      clearTimeout(resetTimeout);
+      resetTimeout = null;
+    }
+  }
+
   onMount(() => {
     return () => {
       attempt += 1;
-      if (resetTimeout !== null) {
-        clearTimeout(resetTimeout);
-        resetTimeout = null;
-      }
+      clearResetTimer();
     };
   });
 
   async function runCopy(operation, onError) {
     const currentAttempt = ++attempt;
-    if (resetTimeout !== null) {
-      clearTimeout(resetTimeout);
-      resetTimeout = null;
-    }
+    clearResetTimer();
 
     try {
       const isCurrent = () => attempt === currentAttempt;
@@ -47,10 +58,19 @@ export function useCopyFeedback(duration = 2000) {
     }
   }
 
+  // Invalidate any in-flight attempt and drop the feedback — upstream uses
+  // this when a dialog reopens so a stale "Copied!" state cannot survive.
+  function reset() {
+    attempt += 1;
+    clearResetTimer();
+    copied = false;
+  }
+
   return {
     get copied() {
       return copied;
     },
     runCopy,
+    reset,
   };
 }

@@ -29,14 +29,15 @@
   } = $props();
 
   let confirmationInput = $state('');
-  const { copied, runCopy } = useCopyFeedback(1500);
+  const copyFeedback = useCopyFeedback(1500);
 
-  // Clear the confirmation text when the dialog closes (parity with the
-  // upstream effect; the copy-feedback state is left to expire on its own
-  // 1.5s timer because the ported hook has no reset).
+  // Clear the confirmation text when the dialog closes, and drop any copy
+  // feedback so a stale "Copied!" tick cannot survive a reopen (upstream runs
+  // the same reset in its `[open]` effect).
   $effect(() => {
     if (!open) {
       confirmationInput = '';
+      copyFeedback.reset();
     }
   });
 
@@ -56,7 +57,7 @@
 
   async function handleCopy() {
     if (!open) return;
-    await runCopy(
+    await copyFeedback.runCopy(
       () => navigator.clipboard.writeText(resourceName),
       (error) => console.warn('Clipboard copy failed', error)
     );
@@ -115,7 +116,7 @@
             >
               {resourceName}
 
-              {#if copied}
+              {#if copyFeedback.copied}
                 <Icon
                   name="check"
                   size={12}

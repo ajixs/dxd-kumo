@@ -14,7 +14,7 @@
   const labels = $derived({ ...DEFAULT_LABELS, ...labelOverrides });
 
   const isPlain = $derived(variant === 'plain');
-  const { copied, runCopy } = useCopyFeedback();
+  const copyFeedback = useCopyFeedback();
   let html = $state('');
   const lines = $derived(code.split('\n'));
   const lineCount = $derived(lines.length);
@@ -48,7 +48,7 @@
   }
 
   async function copy() {
-    await runCopy(async () => {
+    await copyFeedback.runCopy(async () => {
       try {
         await navigator.clipboard.writeText(code);
         return true;
@@ -93,9 +93,9 @@
     <pre class={cn('!m-0 min-w-0 overflow-x-auto !rounded-none !border-0 !bg-transparent font-mono text-sm leading-relaxed text-kumo-subtle', isPlain ? '!p-0' : '!p-4')}><code class="!m-0 !border-0 !bg-transparent !p-0">{#each lines as line, index (index)}<span class="block whitespace-pre" data-line={index + 1} data-highlighted={highlighted.has(index + 1) ? 'true' : undefined}>{line}</span>{/each}</code></pre>
   {/if}
   {#if showCopyButton}
-    <div class={cn(isSingleLine ? 'shrink-0 px-2' : isPlain ? 'absolute top-0 right-0' : 'absolute top-2 right-2', !copied && 'opacity-0 transition-opacity group-hover:opacity-100')}>
-      <Button variant="secondary" size="sm" type="button" onclick={copy} aria-label={copied ? labels.copied : labels.copy}>
-        {copied ? labels.copied : labels.copy}
+    <div class={cn(isSingleLine ? 'shrink-0 px-2' : isPlain ? 'absolute top-0 right-0' : 'absolute top-2 right-2', !copyFeedback.copied && 'opacity-0 transition-opacity group-hover:opacity-100')}>
+      <Button variant="secondary" size="sm" type="button" onclick={copy} aria-label={copyFeedback.copied ? labels.copied : labels.copy}>
+        {copyFeedback.copied ? labels.copied : labels.copy}
       </Button>
     </div>
   {/if}

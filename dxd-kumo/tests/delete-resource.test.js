@@ -47,6 +47,35 @@ describe('DeleteResource', () => {
     expect(copy.textContent).toContain('example.com');
   });
 
+  it('swaps the copy icon for a check mark after a successful copy', async () => {
+    // Regression: `useCopyFeedback` returns `copied` as a getter over $state.
+    // Destructuring it (`const { copied } = ...`) snapshots `false` and the
+    // feedback never renders, even though the clipboard write succeeds.
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: { writeText },
+    });
+
+    render(DeleteResource, baseProps);
+    await tick();
+
+    // Copy icon path vs check-mark path (Phosphor regular).
+    const copyIconPath = 'M216,32H88a8,8,0,0,0-8,8V80H40';
+    const checkIconPath = 'M229.66,77.66l-128,128';
+
+    const iconPath = () => copyButton().querySelector('path')?.getAttribute('d') ?? '';
+    expect(iconPath().startsWith(copyIconPath)).toBe(true);
+
+    await fireEvent.click(copyButton());
+    await tick();
+    await Promise.resolve();
+    await Promise.resolve();
+
+    expect(writeText).toHaveBeenCalledWith('example.com');
+    expect(iconPath().startsWith(checkIconPath)).toBe(true);
+  });
+
   it('renders the title and the cannot-be-undone copy', async () => {
     render(DeleteResource, baseProps);
     await tick();

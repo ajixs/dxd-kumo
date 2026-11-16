@@ -1,5 +1,6 @@
-import { render, cleanup } from '@testing-library/svelte';
-import { describe, expect, it, afterEach } from 'vitest';
+import { render, cleanup, fireEvent } from '@testing-library/svelte';
+import { describe, expect, it, afterEach, vi } from 'vitest';
+import { tick } from 'svelte';
 import Code from '../src/lib/custom/code-compound.js';
 import CodeBlock from '../src/lib/custom/CodeBlock.svelte';
 import CodeHighlighted from '../src/lib/custom/CodeHighlighted.svelte';
@@ -68,6 +69,35 @@ describe('Code web parity', () => {
 
     rerender({ code: 'const x = 1;', lang: 'ts', showCopyButton: false });
     expect(container.querySelector('button[aria-label="Copy code"]')).not.toBeInTheDocument();
+  });
+
+  it('shows the copied label after a successful copy', async () => {
+    // Regression: `copied` is a getter over $state; destructuring it freezes
+    // the value at `false`, so the label never changes even though the copy runs.
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: { writeText },
+    });
+
+    const { container } = render(CodeHighlighted, {
+      code: 'const x = 1;',
+      lang: 'ts',
+      showCopyButton: true,
+    });
+
+    const button = container.querySelector('button[aria-label="Copy code"]');
+    expect(button).toHaveTextContent('Copy code');
+
+    await fireEvent.click(button);
+    await tick();
+    await Promise.resolve();
+    await Promise.resolve();
+
+    expect(writeText).toHaveBeenCalledWith('const x = 1;');
+    const copiedButton = container.querySelector('button[aria-label="Copied!"]');
+    expect(copiedButton).toBeTruthy();
+    expect(copiedButton).toHaveTextContent('Copied!');
   });
 
   it('documents CodeHighlighted in the nav and registry', async () => {

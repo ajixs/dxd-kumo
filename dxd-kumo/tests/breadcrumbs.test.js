@@ -1,5 +1,5 @@
-import { render, cleanup } from '@testing-library/svelte';
-import { describe, expect, it, afterEach } from 'vitest';
+import { render, cleanup, fireEvent } from '@testing-library/svelte';
+import { describe, expect, it, afterEach, vi } from 'vitest';
 import BreadcrumbsFixture from './fixtures/BreadcrumbsFixture.svelte';
 import {
   breadcrumbsVariants,
@@ -94,6 +94,33 @@ describe('Breadcrumbs web parity', () => {
     expect(clip).toBeInTheDocument();
     expect(clip.getAttribute('aria-label')).toBe('Copy');
     expect(clip.className).toContain('opacity-0');
+  });
+
+  it('swaps to the check icon after copying the deeplink', async () => {
+    // Regression: `copied` is a getter over $state; destructuring freezes it.
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: { writeText },
+    });
+
+    const { container } = render(BreadcrumbsFixture);
+    await tick();
+
+    const clip = (scope) => scope.querySelector('[data-testid="clipboard"] nav button');
+    const copyIcon = 'M216,32H88a8,8,0,0,0-8,8V80H40';
+    const checkIcon = 'M229.66,77.66l-128,128';
+    const path = (scope) => clip(scope).querySelector('path')?.getAttribute('d') ?? '';
+
+    expect(path(container).startsWith(copyIcon)).toBe(true);
+
+    await fireEvent.click(clip(container));
+    await tick();
+    await Promise.resolve();
+    await Promise.resolve();
+
+    expect(writeText).toHaveBeenCalled();
+    expect(path(container).startsWith(checkIcon)).toBe(true);
   });
 
   it('condenses the mobile trail to ellipsis + parent + current', async () => {
