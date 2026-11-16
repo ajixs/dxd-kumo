@@ -45,7 +45,7 @@ Komponen UI Svelte 5 (runes) di atas bits-ui, dipaketkan sebagai `@dxd/kumo`.
 | Halaman dokumen (hash route) | `src/lib/docs/*Doc.svelte` (69 file) |
 | Komponen pendukung dokumen | `src/lib/docs/*.svelte` (ComponentExample, Snippet, PropsTable, ColorTokenReference, …) |
 | Sumber props tiap halaman | `src/lib/docs/component-registry.js` (166 key) |
-| Test | `tests/*.test.js` (101 file) |
+| Test | `tests/*.test.js` (104 file) |
 | Snippet hasil tempel (fixture) | `tests/fixtures/pasted/*.svelte` (56, hasil generate) |
 | Token warna | `src/tokens.css` |
 | Daftar token (hasil generate) | `src/lib/docs/color-tokens.js` |
@@ -591,6 +591,116 @@ pernah terpotong. Demo di dokumen membungkusnya dengan `class="w-80"` atau
 `class="w-full max-w-md"` supaya bentuknya masuk akal. Kalau kamu menulis demo
 baru, lakukan hal yang sama, dan pastikan snippet menampilkan pembungkus yang
 sama.
+
+## Dialog
+
+Modal dialog dengan backdrop, focus trap, dan tutup lewat Escape.
+
+```svelte
+<script>
+  import { Button, Dialog } from '@dxd/kumo';
+</script>
+
+<Dialog.Root>
+  <Dialog.Trigger>
+    {#snippet render({ props })}<Button {...props}>Open</Button>{/snippet}
+  </Dialog.Trigger>
+  <Dialog class="p-6">
+    <Dialog.Title>Confirm Action</Dialog.Title>
+    <Dialog.Description>This cannot be undone.</Dialog.Description>
+    <Dialog.Close>
+      {#snippet render({ props })}<Button variant="secondary" {...props}>Close</Button>{/snippet}
+    </Dialog.Close>
+  </Dialog>
+</Dialog.Root>
+```
+
+Bagian: `Root`, `Trigger`, `Title`, `Description`, `Close`, dan `Dialog` sendiri
+sebagai kontainer popup. Perhatikan: kontainernya adalah `<Dialog>`, bukan
+`<Dialog.Content>`.
+
+### Root
+
+| Prop | Nilai | Default |
+| --- | --- | --- |
+| `role` | `dialog`, `alertdialog` | `dialog` |
+| `disablePointerDismissal` | boolean | `false` |
+| `open` | boolean (`bind:open`) | `false` |
+| `onOpenChange` | `(open: boolean) => void` | — |
+| `onOpenChangeComplete` | `(open: boolean) => void` | — |
+
+- `role="alertdialog"` untuk aksi destruktif atau konfirmasi. `Dialog.Title` dan
+  `Dialog.Description` otomatis memakai primitive AlertDialog yang sesuai.
+- `disablePointerDismissal` membuat klik di luar dialog **tidak** menutupnya.
+  Gabungkan dengan `role="alertdialog"` untuk konfirmasi yang mengikat.
+
+### Dialog (kontainer)
+
+| Prop | Nilai | Default |
+| --- | --- | --- |
+| `size` | `sm`, `base`, `lg`, `xl` | `base` |
+| `class` | string | — |
+| `style` | string | — |
+| `container` | HTMLElement | `document.body` |
+
+Lebar per size: `sm` 288px, `base` 384px, `lg` 512px, `xl` 768px. `class` bisa
+menimpanya, misalnya `class="max-w-lg"` untuk membatasi di 512px.
+
+### Trigger dan Close
+
+Keduanya menerima snippet `render`. Snippet itu menerima objek dengan key
+`props`:
+
+```svelte
+<script>
+  import { Button, Dialog } from '@dxd/kumo';
+</script>
+
+<Dialog.Root>
+  <Dialog.Trigger>
+    {#snippet render({ props })}<Button {...props}>Open</Button>{/snippet}
+  </Dialog.Trigger>
+  <Dialog>
+    <Dialog.Title>Title</Dialog.Title>
+    <Dialog.Close>
+      {#snippet render({ props })}<Button {...props}>Close</Button>{/snippet}
+    </Dialog.Close>
+  </Dialog>
+</Dialog.Root>
+```
+
+- **`props` wajib di-spread** ke elemenmu, kalau tidak dialog tidak akan terbuka.
+- `Dialog.Trigger` menambahkan `aria-haspopup="dialog"` dan `aria-expanded`.
+- `Dialog.Close` menutup dialog. Boleh lebih dari satu dalam satu dialog.
+
+### Title dan Description
+
+`Dialog.Title` **bukan** `<h2>`. Ia merender `<div role="heading" aria-level="2">`
+dan otomatis dihubungkan ke dialog lewat `aria-labelledby`. Jadi jangan mencari
+`h2` di dalam dialog, dan jangan menambahkan `aria-labelledby` sendiri.
+
+`Dialog.Description` menjadi `aria-describedby`.
+
+Isi keduanya seperti ini, di dalam `<Dialog>`:
+
+    <Dialog.Title>Confirm Action</Dialog.Title>
+    <Dialog.Description>This cannot be undone.</Dialog.Description>
+
+Itu potongan, bukan file utuh — `Dialog.Title` tidak bisa render di luar dialog.
+Contoh lengkap yang bisa ditempel ada di awal bagian ini.
+
+Keduanya opsional secara teknis, tapi dialog tanpa `Title` tidak punya nama
+aksesibel. Selalu pasang.
+
+### Perilaku
+
+- Escape menutup dialog, kecuali `disablePointerDismissal` dipasang.
+- Fokus terkunci di dalam dialog; Tab berulang tidak keluar.
+- Klik backdrop menutup dialog, kecuali `disablePointerDismissal`.
+- Popup di-portal ke `document.body` secara default. Test harus query
+  `document`, bukan `container`.
+- Dialog bisa berisi Select, Combobox, atau DropdownMenu. Semuanya berfungsi di
+  dalam dialog.
 
 ## DatePicker
 

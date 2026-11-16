@@ -2,6 +2,7 @@
   import { Collapsible as BitsCollapsible } from 'bits-ui';
   import { cn } from '../../utils/cn.js';
   import { mergeProps } from 'svelte-toolbelt';
+  import { asRenderArg } from '../../utils/render-arg.js';
 
   let {
     children,
@@ -38,7 +39,7 @@
 
 {#snippet triggerChild(iProps)}
   {#if render}
-    {@render render(resolveProps(iProps))}
+    {@render render(asRenderArg(resolveProps(iProps)))}
   {:else}
     <button {...resolveProps(iProps)}>
       {@render children?.()}
