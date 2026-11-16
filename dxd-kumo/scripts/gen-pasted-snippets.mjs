@@ -69,6 +69,21 @@ function main() {
     }
   }
 
+  // AGENTS.md examples: an agent copies these, so they must render too.
+  const agents = readFileSync(join(ROOT, 'AGENTS.md'), 'utf8');
+  const blocks = [...agents.matchAll(/```svelte\n([\s\S]*?)```/g)].map((m) => m[1]);
+  const agentsOut = join(ROOT, 'tests/fixtures/agents');
+  mkdirSync(agentsOut, { recursive: true });
+  let n = 0;
+  for (const [i, code] of blocks.entries()) {
+    // Skip fragments: no script block, or no component to render.
+    if (!code.includes('<script>')) continue;
+    if (!/<[A-Z]/.test(code)) continue;
+    writeFileSync(join(agentsOut, `ex${i}.svelte`), code.trimEnd() + '\n');
+    written.push(`agents/ex${i}.svelte`);
+    n++;
+  }
+
   console.log(`pasted snippets written: ${written.length}`);
   for (const f of written) console.log('  ' + f);
 }

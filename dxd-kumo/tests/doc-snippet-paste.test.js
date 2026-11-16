@@ -79,3 +79,40 @@ describe('ButtonGroup — interaction contract', () => {
     expect(primary.hasAttribute('aria-haspopup')).toBe(false);
   });
 });
+
+describe('AGENTS.md — every example renders, not just compiles', () => {
+  /**
+   * An agent reads AGENTS.md and copies its examples. A wrong example teaches
+   * the wrong API silently: `<Autocomplete.Root>` compiles fine, resolves to
+   * undefined, and renders nothing. Compiling is not enough — these must render.
+   */
+  const AGENTS = readdirSync(join(ROOT, 'tests/fixtures/agents')).filter((f) =>
+    f.endsWith('.svelte')
+  );
+
+  it('has fixtures for the AGENTS.md examples', () => {
+    expect(AGENTS.length).toBeGreaterThan(5);
+  });
+
+  it.each(AGENTS)('agents/%s renders actual DOM', async (file) => {
+    const mod = await import(`./fixtures/agents/${file}`);
+    const { container } = render(mod.default);
+    // A component that resolves to undefined renders only a comment node.
+    expect(
+      container.querySelectorAll('*').length,
+      `${file} rendered nothing — check the component names in the example`
+    ).toBeGreaterThan(0);
+  });
+
+  it('the Autocomplete example uses the component itself, not a .Root', async () => {
+    const { Autocomplete } = await import('../src/lib/custom/autocomplete-compound.js');
+    // Parity with upstream: the namespace has no `Root` key.
+    expect(Autocomplete.Root).toBeUndefined();
+    // Only the code blocks matter; the prose mentions `.Root` on purpose to
+    // warn that it does not exist.
+    const src = readFileSync(join(ROOT, 'AGENTS.md'), 'utf8');
+    const svelteBlocks = [...src.matchAll(/```svelte\n([\s\S]*?)```/g)].map((m) => m[1]);
+    const offenders = svelteBlocks.filter((b) => b.includes('<Autocomplete.Root'));
+    expect(offenders, 'a code example uses the nonexistent .Root').toEqual([]);
+  });
+});

@@ -42,7 +42,8 @@ Komponen UI Svelte 5 (runes) di atas bits-ui, dipaketkan sebagai `@dxd/kumo`.
 | Halaman dokumen (hash route) | `src/lib/docs/*Doc.svelte` (69 file) |
 | Komponen pendukung dokumen | `src/lib/docs/*.svelte` (ComponentExample, Snippet, PropsTable, ColorTokenReference, …) |
 | Sumber props tiap halaman | `src/lib/docs/component-registry.js` (166 key) |
-| Test | `tests/*.test.js` (91 file) |
+| Test | `tests/*.test.js` (94 file) |
+| Snippet hasil tempel (fixture) | `tests/fixtures/pasted/*.svelte` (hasil generate) |
 | Token warna | `src/tokens.css` |
 | Daftar token (hasil generate) | `src/lib/docs/color-tokens.js` |
 | CSS shell dokumen | `src/app.css` |
@@ -61,6 +62,7 @@ npm run dev               # http://192.168.229.4:5144/  (hash route: /#button)
 npm run test:layout       # browser nyata: route × 320/390/1023/1024/1280px
 npm run catalog           # regenerate KUMO-COMPONENTS.md
 npm run catalog:tokens    # regenerate src/lib/docs/color-tokens.js
+npm run catalog:snippets  # regenerate tests/fixtures/pasted/*.svelte
 npm run check:tokens      # gagal kalau daftar token basi
 npm run build:styles      # compile dist/styles/standalone.css
 npm run check:styles      # gagal kalau bundle style basi
@@ -338,6 +340,55 @@ Tampil seperti tombol, tapi bernavigasi.
 - `disabled` merender `<button disabled>`, bukan `<a>`. Jadi tautannya benar-benar
   tidak bisa diklik.
 
+## ButtonGroup
+
+Pembungkus layout yang menggabungkan beberapa tombol menjadi satu kontrol —
+paling sering **split button**: aksi utama di samping trigger dropdown.
+
+```svelte
+<script>
+  import { Button, ButtonGroup, DropdownMenu, Icon } from '@dxd/kumo';
+</script>
+
+<ButtonGroup aria-label="Deploy">
+  <Button variant="primary">Deploy</Button>
+  <DropdownMenu.Root>
+    <DropdownMenu.Trigger>
+      {#snippet render(props)}
+        <Button {...props} variant="primary" shape="square" aria-label="More deploy options">
+          <Icon name="caret-down" size={18} />
+        </Button>
+      {/snippet}
+    </DropdownMenu.Trigger>
+    <DropdownMenu.Content align="start" alignOffset={-69}>
+      <DropdownMenu.Item>Deploy to staging</DropdownMenu.Item>
+      <DropdownMenu.Item>Schedule deploy…</DropdownMenu.Item>
+    </DropdownMenu.Content>
+  </DropdownMenu.Root>
+</ButtonGroup>
+```
+
+| Prop | Nilai | Default |
+| --- | --- | --- |
+| `class` | string | `''` |
+| `aria-label` | string | — |
+| `children` | snippet | — |
+
+Tidak ada variant, size, atau shape. Anak-anaknya yang membawa sendiri.
+
+Perilaku:
+
+- Selalu `role="group"`, dan pemanggil **tidak bisa** menimpanya.
+- Hanya mengatur layout: sudut dalam diratakan, border ditumpuk `-1px` supaya
+  dua tombol berbagi satu seam.
+- Shadow per tombol dihapus, jadi pasangan terbaca sebagai satu kontrol.
+- Sudut luar tetap membulat sesuai `shape` anak.
+- `aria-label` di grup wajib, dan trigger ikon wajib punya `aria-label` sendiri.
+
+Untuk menggabungkan tombol yang **independen** (bar format, deretan aksi
+halaman), pakai `Toolbar`, bukan `ButtonGroup`. Toolbar punya semantik
+roaming-focus yang sengaja tidak dimiliki `ButtonGroup`.
+
 ## AutoComplete
 
 Input dengan daftar saran. Memakai compound namespace.
@@ -350,21 +401,25 @@ Input dengan daftar saran. Memakai compound namespace.
   let value = $state('');
 </script>
 
-<Autocomplete.Root items={fruits} bind:value>
+<Autocomplete items={fruits} bind:value>
   <Autocomplete.InputGroup placeholder="Search fruit…" />
   <Autocomplete.Content>
     <Autocomplete.Empty>No results</Autocomplete.Empty>
-    <Autocomplete.List>
-      {#each fruits as fruit (fruit)}
-        <Autocomplete.Item value={fruit}>{fruit}</Autocomplete.Item>
-      {/each}
-    </Autocomplete.List>
+    <Autocomplete.List />
   </Autocomplete.Content>
-</Autocomplete.Root>
+</Autocomplete>
 ```
 
-Bagian: `Root`, `InputGroup`, `Content`, `List`, `Item`, `Group`,
-`GroupLabel`, `Separator`, `Empty`, `Collection`.
+**Root-nya adalah `Autocomplete` itu sendiri, bukan `Autocomplete.Root`.** Namespace
+tidak punya key `Root`, jadi `<Autocomplete.Root>` bernilai `undefined` dan
+merender kosong tanpa error.
+
+Bagian: `InputGroup`, `Content`, `List`, `Item`, `Group`, `GroupLabel`,
+`Separator`, `Empty`, `Collection`, dan `useFilter`.
+
+`<Autocomplete.List />` boleh kosong: ia membaca `items` dari context Root dan
+merender tiap item sendiri. Isi dengan children hanya kalau kamu mau menyusun
+`Group`/`Item` manual.
 
 Filter:
 
@@ -468,16 +523,39 @@ Contoh snippet yang benar:
 <Button variant="secondary" icon={plusIcon}>Create Worker</Button>
 ```
 
-Cara menguji:
+Cara menguji, dari yang paling lemah ke paling kuat:
 
-- Assertion harus membaca **halaman yang dirender**, bukan file sumber. Snippet
-  adalah template literal yang menginterpolasi konstanta bersama, jadi regex
-  tingkat sumber hanya melihat `${IMPORT_BUTTON}`. Render dengan
-  `@testing-library/svelte` lalu baca `textContent` dari
-  `.component-example-code pre`.
-- Test acuan yang sudah memeriksa semua ini:
-  `tests/{badge,banner,breadcrumbs,button}-audit.test.js` dan
-  `tests/autocomplete-interaction.test.js`.
+1. **Baca halaman yang dirender**, bukan file sumber. Snippet adalah template
+   literal yang menginterpolasi konstanta bersama, jadi regex tingkat sumber
+   hanya melihat `${IMPORT_BUTTON}`. Render dokumen dengan
+   `@testing-library/svelte`, lalu baca `textContent` dari
+   `.component-example-code pre`.
+
+2. **Compile tiap snippet.** Menangkap sintaks yang salah, tapi **tidak**
+   menangkap import yang hilang: snippet tanpa blok `<script>` tetap compile,
+   lalu gagal saat render dengan `X is not defined`.
+
+3. **Tempel lalu render.** Ini satu-satunya cara yang membuktikan klaim
+   "bisa di-copy-paste". Ambil string persis dari panel kode, tulis ke file
+   `.svelte` kosong, import, render.
+
+```bash
+npm run catalog:snippets   # regenerate tests/fixtures/pasted/*.svelte
+```
+
+`scripts/gen-pasted-snippets.mjs` mengekstrak snippet dari dokumen (termasuk
+modul snippet bersama dan alias seperti `const heroCode = demoSnippet`) lalu
+menuliskannya sebagai file nyata. `tests/doc-snippet-paste.test.js` mengimpor
+file itu dan merender-nya, memeriksa jumlah elemen, `role`, `aria-label`, dan
+nama aksesibel tiap kontrol.
+
+Jalankan ulang `npm run catalog:snippets` setiap kali snippet dokumen berubah;
+test-nya gagal kalau fixture basi.
+
+Test acuan yang sudah memakai ketiga lapis:
+`tests/doc-snippet-paste.test.js`, `tests/button-group-audit.test.js`,
+`tests/{badge,banner,breadcrumbs,button}-audit.test.js`, dan
+`tests/autocomplete-interaction.test.js`.
 
 # ATURAN PARITAS HALAMAN
 
