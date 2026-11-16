@@ -1576,28 +1576,31 @@ import Sankey from '@dxd/kumo/components/sankey';
 ```
 
 ```svelte
-import { SankeyChart, ChartPalette } from '@dxd/kumo';
-import * as echarts from 'echarts/core';
-import { SankeyChart as SankeyChartType } from 'echarts/charts';
-import { TooltipComponent } from 'echarts/components';
-import { CanvasRenderer } from 'echarts/renderers';
+<script>
+  import { SankeyChart, ChartPalette } from '@dxd/kumo';
+  import * as echarts from 'echarts/core';
+  import { SankeyChart as SankeyChartType } from 'echarts/charts';
+  import { TooltipComponent } from 'echarts/components';
+  import { CanvasRenderer } from 'echarts/renderers';
 
-// Register required ECharts modules
-echarts.use([SankeyChartType, TooltipComponent, CanvasRenderer]);
+  echarts.use([SankeyChartType, TooltipComponent, CanvasRenderer]);
 
-const nodes = [
-  { name: 'Users', value: 103600, color: ChartPalette.categorical(0) },
-  { name: 'Devices', value: 50800, color: ChartPalette.categorical(1) },
-  { name: 'Apps', value: 122600, color: ChartPalette.categorical(2) },
-  { name: 'Tunnels', value: 31800, color: ChartPalette.categorical(3) },
-];
+  const nodes = [
+    { name: 'Users', value: 103600, color: ChartPalette.categorical(0) },
+    { name: 'Devices', value: 50800, color: ChartPalette.categorical(1) },
+    { name: 'Apps', value: 122600, color: ChartPalette.categorical(2) },
+    { name: 'Tunnels', value: 31800, color: ChartPalette.categorical(3) },
+  ];
 
-const links = [
-  { source: 0, target: 2, value: 80000 },
-  { source: 0, target: 3, value: 23600 },
-  { source: 1, target: 2, value: 42600 },
-  { source: 1, target: 3, value: 8200 },
-];
+  const links = [
+    { source: 0, target: 2, value: 80000 },
+    { source: 0, target: 3, value: 23600 },
+    { source: 1, target: 2, value: 42600 },
+    { source: 1, target: 3, value: 8200 },
+  ];
+</script>
+
+<SankeyChart echarts={echarts} nodes={nodes} links={links} height={300} />
 ```
 
 **Parts:** Sankey.Chart
