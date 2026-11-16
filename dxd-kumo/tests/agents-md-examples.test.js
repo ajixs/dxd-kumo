@@ -4,14 +4,22 @@ import { join } from 'node:path';
 import { compile } from 'svelte/compiler';
 
 /**
- * Every code example in AGENTS.md must actually work.
+ * Every code example in the agent docs must actually work.
  *
  * AGENTS.md is the first thing an agent reads, so a wrong example there teaches
  * the wrong API. These tests compile each `svelte` block and check that every
  * imported name really exists on the module it claims to come from.
+ *
+ * Both AGENTS.md and AGENTS-KOMPONEN.md are covered.
  */
 const ROOT = process.cwd();
-const DOC = readFileSync(join(ROOT, 'AGENTS.md'), 'utf8');
+
+// The per-component API moved to AGENTS-KOMPONEN.md once AGENTS.md outgrew the
+// 64 KB workspace-instruction budget and started being truncated when loaded —
+// a truncated file means agents never saw the later sections. Both files are
+// checked here so the split cannot hide a broken example.
+const SOURCES = ['AGENTS.md', 'AGENTS-KOMPONEN.md'];
+const DOC = SOURCES.map((f) => readFileSync(join(ROOT, f), 'utf8')).join('\n');
 
 const blocks = (lang) =>
   [...DOC.matchAll(new RegExp('```' + lang + '\\n(.*?)```', 'gs'))].map((m) => m[1]);

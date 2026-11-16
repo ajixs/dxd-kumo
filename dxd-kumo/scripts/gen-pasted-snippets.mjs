@@ -10,7 +10,7 @@
  * Run: node scripts/gen-pasted-snippets.mjs
  * The test fails if these files are stale, so run it after editing a doc snippet.
  */
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 
 const ROOT = join(import.meta.dirname, '..');
@@ -88,19 +88,25 @@ function main() {
     }
   }
 
-  // AGENTS.md examples: an agent copies these, so they must render too.
-  const agents = readFileSync(join(ROOT, 'AGENTS.md'), 'utf8');
-  const blocks = [...agents.matchAll(/```svelte\n([\s\S]*?)```/g)].map((m) => m[1]);
+  // Agent docs examples: an agent copies these, so they must render too.
+  // Per-component API lives in AGENTS-KOMPONEN.md (AGENTS.md got too big for the
+  // workspace instruction budget and was truncated), so both are scanned.
   const agentsOut = join(ROOT, 'tests/fixtures/agents');
+  rmSync(agentsOut, { recursive: true, force: true });
   mkdirSync(agentsOut, { recursive: true });
   let n = 0;
-  for (const [i, code] of blocks.entries()) {
-    // Skip fragments: no script block, or no component to render.
-    if (!code.includes('<script>')) continue;
-    if (!/<[A-Z]/.test(code)) continue;
-    writeFileSync(join(agentsOut, `ex${i}.svelte`), code.trimEnd() + '\n');
-    written.push(`agents/ex${i}.svelte`);
-    n++;
+  for (const file of ['AGENTS.md', 'AGENTS-KOMPONEN.md']) {
+    const src = readFileSync(join(ROOT, file), 'utf8');
+    const blocks = [...src.matchAll(/```svelte\n([\s\S]*?)```/g)].map((m) => m[1]);
+    for (const [i, code] of blocks.entries()) {
+      // Skip fragments: no script block, or no component to render.
+      if (!code.includes('<script>')) continue;
+      if (!/<[A-Z]/.test(code)) continue;
+      const name = `${file === 'AGENTS.md' ? 'agents' : 'komponen'}-ex${i}.svelte`;
+      writeFileSync(join(agentsOut, name), code.trimEnd() + '\n');
+      written.push(`agents/${name}`);
+      n++;
+    }
   }
 
   console.log(`pasted snippets written: ${written.length}`);

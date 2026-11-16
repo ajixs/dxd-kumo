@@ -22,12 +22,22 @@
     align = 'center',
     alignOffset = 0,
     strategy = 'absolute',
+    avoidCollisions = true,
+    collisionPadding = 8,
     anchor = undefined,
     customAnchor = undefined,
     ...rest
   } = $props();
 
   const classes = $derived(cn(klass));
+
+  // Upstream calls this prop `anchor`; bits-ui calls it `customAnchor`. Passing it
+  // straight through spread `anchor="[object Object]"` onto the DOM element and
+  // left the floating layer anchored to the trigger, so a virtual anchor (a
+  // DOMRect-shaped object, used when the trigger lives elsewhere) was ignored and
+  // the popup rendered far off screen. Map it, and let an explicit `customAnchor`
+  // win if both are given.
+  const resolvedAnchor = $derived(customAnchor ?? anchor ?? null);
 </script>
 
 <BitsPopover.Content
@@ -36,8 +46,9 @@
   {align}
   {alignOffset}
   strategy={strategy}
-  {anchor}
-  {customAnchor}
+  customAnchor={resolvedAnchor}
+  {avoidCollisions}
+  {collisionPadding}
   class={classes}
   {...rest}
 >

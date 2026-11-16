@@ -237,6 +237,19 @@ h2 { font-size: var(--text-lg); font-weight: 600; margin-top: 24px; }
   z-index: 90;
 }
 
+/* Portaled Kumo floating layers mount as direct children of <body> with
+   `position: absolute` and `z-index: auto`. The docs chrome above uses z-index
+   85-90, so a popover that overlaps the sidebar or topbar painted UNDERNEATH it
+   and could not be clicked at all — a hit test on its own close button returned
+   the nav button. Lift the portal wrappers above the chrome.
+   The wrapper is identified by the floating-layer CSS variable bits-ui writes
+   inline; nothing else in the shell carries it.
+   `!important` is required: bits-ui writes `z-index: auto` into the same inline
+   style attribute, and inline styles beat a plain rule. */
+body > div[style*='--bits-floating-transform-origin'] {
+  z-index: 95 !important;
+}
+
 .sidebar-wrap .sidenav {
   display: block;
   width: 288px;

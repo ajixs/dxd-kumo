@@ -339,7 +339,7 @@
         side="left"
         anchor={anchorRect ? { getBoundingClientRect: () => anchorRect } : undefined}
       >
-        <Popover.Popup>
+        <Popover.Popup class="w-72">
           <Popover.Arrow />
           <Popover.Title>Edit {selectedRow}</Popover.Title>
           <Popover.Description>
@@ -388,10 +388,14 @@
     { id: '3', name: 'worker-prod', status: 'Paused' },
   ];
 
-  function registerRow(row) {
+  // A Svelte action only runs `update` when its parameter CHANGES, so the first
+  // render never populated the map and `handleEdit` found no row — the popover
+  // simply never opened. Register inside the action body too.
+  function registerRow(row, id) {
+    rowRefs.set(id, row);
     return {
-      update(id) {
-        rowRefs.set(id, row);
+      update(nextId) {
+        rowRefs.set(nextId, row);
       },
     };
   }
@@ -815,7 +819,7 @@
           side="left"
           anchor={anchorRect ? { getBoundingClientRect: () => anchorRect } : undefined}
         >
-          <Popover.Popup>
+          <Popover.Popup class="w-72">
             <Popover.Arrow />
             <Popover.Title>
               Edit {rows.find((row) => row.id === selectedRow)?.name}
