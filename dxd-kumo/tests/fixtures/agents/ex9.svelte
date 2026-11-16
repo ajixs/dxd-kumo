@@ -1,14 +1,7 @@
 <script>
-  import { Autocomplete } from '@dxd/kumo';
-
-  const fruits = ['Apple', 'Banana', 'Cherry'];
-  let value = $state('');
+  import { ClipboardText } from '@dxd/kumo';
 </script>
 
-<Autocomplete items={fruits} bind:value>
-  <Autocomplete.InputGroup placeholder="Search fruit…" />
-  <Autocomplete.Content>
-    <Autocomplete.Empty>No results</Autocomplete.Empty>
-    <Autocomplete.List />
-  </Autocomplete.Content>
-</Autocomplete>
+<ClipboardText text="0c239dd2" />
+<ClipboardText text="sk_live_51H8_abc123" masked />
+<ClipboardText text="sk_live_***********" textToCopy="sk_live_51H8_abc123" />

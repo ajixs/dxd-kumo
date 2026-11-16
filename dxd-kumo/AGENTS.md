@@ -45,8 +45,8 @@ Komponen UI Svelte 5 (runes) di atas bits-ui, dipaketkan sebagai `@dxd/kumo`.
 | Halaman dokumen (hash route) | `src/lib/docs/*Doc.svelte` (69 file) |
 | Komponen pendukung dokumen | `src/lib/docs/*.svelte` (ComponentExample, Snippet, PropsTable, ColorTokenReference, …) |
 | Sumber props tiap halaman | `src/lib/docs/component-registry.js` (166 key) |
-| Test | `tests/*.test.js` (97 file) |
-| Snippet hasil tempel (fixture) | `tests/fixtures/pasted/*.svelte` (24, hasil generate) |
+| Test | `tests/*.test.js` (98 file) |
+| Snippet hasil tempel (fixture) | `tests/fixtures/pasted/*.svelte` (32, hasil generate) |
 | Token warna | `src/tokens.css` |
 | Daftar token (hasil generate) | `src/lib/docs/color-tokens.js` |
 | CSS shell dokumen | `src/app.css` |
@@ -591,6 +591,62 @@ pernah terpotong. Demo di dokumen membungkusnya dengan `class="w-80"` atau
 `class="w-full max-w-md"` supaya bentuknya masuk akal. Kalau kamu menulis demo
 baru, lakukan hal yang sama, dan pastikan snippet menampilkan pembungkus yang
 sama.
+
+## CodeHighlighted
+
+Blok kode dengan syntax highlighting Shiki. Shiki dimuat malas dan dipakai
+bersama, jadi tidak ada provider yang perlu dipasang.
+
+```svelte
+<script>
+  import { CodeHighlighted } from '@dxd/kumo';
+
+  const code = ['const a = 1;', 'const b = 2;'].join('\n');
+</script>
+
+<CodeHighlighted {code} lang="ts" showLineNumbers showCopyButton />
+```
+
+| Prop | Nilai | Default |
+| --- | --- | --- |
+| `code` | string | `''` |
+| `lang` | `svelte`, `js`, `ts`, `tsx`, `bash`, `css`, `json`, `jsonc` | `'ts'` |
+| `variant` | `default`, `plain` | `default` |
+| `highlightLines` | number[] (satu-basis) | `[]` |
+| `showLineNumbers` | boolean | `false` |
+| `showCopyButton` | boolean | `false` |
+| `labels` | `{ copy, copied }` | `{ copy: 'Copy code', copied: 'Copied!' }` |
+| `class` | string | `''` |
+
+Perilaku:
+
+- `variant="default"` merender permukaan bergaris (`rounded-md`, `border`,
+  `bg-kumo-base`). `variant="plain"` menghapus semuanya untuk ditanam di
+  kontainer lain.
+- Bahasa di luar daftar jatuh ke `typescript`, tidak error.
+- Tema tetap: `github-light` di mode terang, `vesper` di mode gelap. Tidak bisa
+  diganti, supaya semua blok kode di satu app seragam.
+- `highlightLines` memakai nomor baris mulai dari 1 dan menghasilkan
+  `.line-highlighted`. Warnanya bisa ditimpa lewat variabel CSS
+  `--kumo-code-highlight-bg` di elemen pembungkus.
+- `showLineNumbers` merender satu `[data-line-number]` per baris, dengan
+  `aria-hidden` supaya tidak dibacakan screen reader.
+- Selama Shiki belum siap, komponen merender teks polos lebih dulu, lalu
+  menggantinya dengan hasil highlight. Kalau Shiki gagal, kode tetap terbaca.
+- `showCopyButton` menaruh tombol ber-`aria-label` yang bisa diganti lewat
+  `labels`.
+
+Yang **tidak ada** di port ini, jangan ditulis di snippet:
+
+| Upstream | Di sini |
+| --- | --- |
+| `@cloudflare/kumo/code` sebagai entry terpisah | tidak ada. Impor dari `@dxd/kumo` atau `@dxd/kumo/components/code`. |
+| `ShikiProvider` | tidak ada. Shiki dimuat sendiri dan dipakai bersama. |
+| `useShikiHighlighter` | tidak ada. Bungkus `CodeHighlighted` dengan `variant="plain"`. |
+| `highlightCode` / `createServerHighlighter` dari `/code/server` | tidak ada. Prerender tetap aman karena teks polos dirender lebih dulu. |
+
+`CodeBlock` (tanpa highlighting) dan `Code` masih ada. `CodeHighlighted`
+menambahkan highlighting di atasnya.
 
 ## AutoComplete
 
