@@ -1,0 +1,201 @@
+<script>
+  import Snippet from './Snippet.svelte';
+
+  const importCode = `import { Button, Input, Dialog, Badge } from '@dxd/kumo';
+
+// Or use granular imports for better tree-shaking
+import { Button } from '@dxd/kumo/components/button';`;
+  const installCode = `# Initialize config (first time only)
+npx @cloudflare/kumo init
+
+# List available blocks
+npx @cloudflare/kumo blocks
+
+# Install a block to your project
+npx @cloudflare/kumo add PageHeader`;
+  const importBlockCode = `// Path depends on your kumo.json blocksDir setting
+// Default: src/components/kumo/
+import { PageHeader } from './components/kumo/page-header/page-header';`;
+  const exampleCode = `// This is a "block" or "recipe" - a specific composition
+// of design system components for a particular pattern
+
+<Surface class="rounded-lg p-4">
+  <img src={imgSrc} alt={imgAlt} class="rounded-md" />
+  <div class="mt-3">
+    <Text size="lg" weight="semibold">
+      {title}
+    </Text>
+    <Text class="text-kumo-subtle">{description}</Text>
+    <StarRating rating={rating} />
+  </div>
+  <div class="mt-4">
+    <Button variant="primary">Add to cart</Button>
+  </div>
+</Surface>`;
+</script>
+
+<h1>Components vs Blocks</h1>
+<p>
+  Understanding how Kumo delivers different types of building blocks: versioned
+  components you import, and copy-paste blocks you own.
+</p>
+
+<h2>The Building Block Spectrum</h2>
+<p>
+  Not everything belongs in a design system library. Kumo distinguishes between
+  <strong>components</strong> (shared, versioned primitives) and
+  <strong>blocks</strong> (patterns you copy and own). Understanding this
+  distinction helps you build applications faster while maintaining the right level
+  of ownership.
+</p>
+<p>
+  This isn't just organizational preference — it's about responsibility. Components
+  are primitives we maintain, test, and version. Blocks are helpful starting points
+  that you extend and adapt to your needs.
+</p>
+
+<h2>Components</h2>
+<p>
+  Components are the atomic, reusable UI elements that form the foundation of your
+  application. Button, Input, Dialog, Badge — these are content-agnostic,
+  context-agnostic building blocks designed for maximum reuse across any product.
+</p>
+
+<h4>Characteristics</h4>
+<ul>
+  <li><strong>Versioned &amp; maintained</strong> — We own the API, fix bugs, and ship updates</li>
+  <li><strong>Tree-shakeable</strong> — Import only what you use, no bloat</li>
+  <li>
+    <strong>Accessible by default</strong> — Built on Base UI primitives (bits-ui in
+    this port) with proper ARIA support
+  </li>
+  <li>
+    <strong>Design-system compliant</strong> — Semantic tokens, consistent variants,
+    predictable APIs
+  </li>
+  <li><strong>Agnostic</strong> — No business logic, no product-specific assumptions</li>
+</ul>
+
+<h3>How to Use</h3>
+<p>Import directly from the package:</p>
+<Snippet code={importCode} lang="js" />
+<p>
+  When Kumo ships a new version, you get bug fixes and improvements automatically.
+  Your code doesn't change — just bump the version.
+</p>
+
+<h2>Blocks</h2>
+<p>
+  Blocks are compositions of components that solve common patterns, but aren't
+  agnostic enough to live in the core library. <code>PageHeader</code>,
+  <code>ResourceList</code> — these are valuable, reusable patterns, but they may
+  only apply to certain products or need product-specific customization.
+</p>
+
+<h4>Characteristics</h4>
+<ul>
+  <li><strong>You own it</strong> — Code lives in your project, you control the implementation</li>
+  <li><strong>Fully customizable</strong> — Modify anything beyond what props allow</li>
+  <li><strong>Composition-first</strong> — Built from Kumo components, not raw HTML</li>
+  <li><strong>Starting points</strong> — Patterns to extend, not constraints to work around</li>
+  <li>
+    <strong>Product-aware</strong> — Can include business logic, layout assumptions,
+    specific compositions
+  </li>
+</ul>
+
+<h3>How to Use</h3>
+<p>Install via CLI, then import from your project:</p>
+<Snippet code={installCode} lang="bash" />
+<p>After installation, import from your local path:</p>
+<Snippet code={importBlockCode} lang="js" />
+<p>
+  The block code is now yours. Customize it, extend it, break it apart — whatever
+  your product needs.
+</p>
+
+<h2>A Practical Example</h2>
+<p>
+  Consider a <code>ProductCard</code>. It's a specific arrangement of components for
+  a specific use case:
+</p>
+<Snippet code={exampleCode} lang="svelte" />
+<p>
+  All those components (<code>Surface</code>, <code>Text</code>,
+  <code>Button</code>) come from Kumo. But the specific arrangement? That's a
+  pattern you own and customize.
+</p>
+
+<h2>Decision Framework</h2>
+<p>
+  Asking "is this a component or a block?" really means asking about ownership and
+  reuse:
+</p>
+
+<h4>Use a Component when...</h4>
+<ul>
+  <li>It's content-agnostic (works with any data)</li>
+  <li>It's context-agnostic (works in any layout)</li>
+  <li>Multiple products need the exact same thing</li>
+  <li>Accessibility and consistency matter most</li>
+  <li>You want automatic updates and maintenance</li>
+</ul>
+
+<h4>Use a Block when...</h4>
+<ul>
+  <li>You need to customize beyond props</li>
+  <li>The pattern is product-specific</li>
+  <li>It includes business logic or layout assumptions</li>
+  <li>You want full control over implementation</li>
+  <li>You prefer copy-paste over package dependency</li>
+</ul>
+
+<div class="my-6 border-l-2 border-kumo-recessed pl-4 text-kumo-subtle">
+  <strong>Default to thinking "component first."</strong> Even when building something
+  specific, ask yourself: "Can I build this from existing components?" The answer is
+  usually yes. Components compose into blocks, and blocks can always be broken apart
+  again.
+</div>
+
+<h2>Movement Between Levels</h2>
+<p>
+  Things can move between these categories. A pattern that starts as a one-off in
+  your application might become widely used enough to warrant extraction into a
+  block. A block that proves universally useful might graduate to a full component.
+</p>
+<p>
+  <strong>The key principle:</strong> Things should move <em>down</em> into the design
+  system rather than cluttering it with too-specific patterns that need to be weeded
+  out later. Wait for reuse to prove itself before promoting something to a shared
+  component.
+</p>
+<p>
+  This is why blocks exist as a middle ground. They're patterns worth sharing, but
+  without the commitment of maintaining a versioned API. You get the starting point;
+  you own the evolution.
+</p>
+
+<h2>Summary</h2>
+<table class="w-full text-sm border-collapse">
+  <thead>
+    <tr class="border-b border-kumo-hairline text-left text-kumo-strong">
+      <th class="px-3 py-2 font-semibold"></th>
+      <th class="px-3 py-2 font-semibold">Components</th>
+      <th class="px-3 py-2 font-semibold">Blocks</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr class="border-b border-kumo-hairline"><td class="px-3 py-2 font-semibold">Delivery</td><td class="px-3 py-2">NPM package import</td><td class="px-3 py-2">CLI copy to your project</td></tr>
+    <tr class="border-b border-kumo-hairline"><td class="px-3 py-2 font-semibold">Ownership</td><td class="px-3 py-2">Kumo maintains</td><td class="px-3 py-2">You own &amp; customize</td></tr>
+    <tr class="border-b border-kumo-hairline"><td class="px-3 py-2 font-semibold">Updates</td><td class="px-3 py-2">Automatic via version bump</td><td class="px-3 py-2">Manual (re-install or merge)</td></tr>
+    <tr class="border-b border-kumo-hairline"><td class="px-3 py-2 font-semibold">Customization</td><td class="px-3 py-2">Props &amp; className only</td><td class="px-3 py-2">Full source code access</td></tr>
+    <tr class="last:border-0"><td class="px-3 py-2 font-semibold">Examples</td><td class="px-3 py-2">Button, Input, Dialog, Badge</td><td class="px-3 py-2">PageHeader, ResourceList</td></tr>
+  </tbody>
+</table>
+
+<h2>Related</h2>
+<ul>
+  <li><a href="#/installation">Installation</a> — Get started with Kumo</li>
+  <li><a href="#/cli">CLI</a> — Install blocks and access documentation</li>
+  <li><a href="#/contributing">Contributing</a> — Add new components and blocks</li>
+</ul>
