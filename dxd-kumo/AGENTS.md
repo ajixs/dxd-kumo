@@ -1,30 +1,35 @@
-# AGENTS.md — Kumo Svelte Port
+# AGENTS.md — Kumo Svelte
 
-Port of Cloudflare Kumo (React + Base UI) ke **Svelte 5 runes + bits-ui**.
+Panduan untuk agent yang bekerja di repo ini. Isinya: apa saja yang ada, cara
+memakainya, dan cara memverifikasi bahwa semuanya benar.
 
-- `dxd-kumo/` — port-nya, package `@dxd/kumo`. Hanya ini yang diedit.
-- `original/` — salinan verbatim upstream. **READ-ONLY.** Gitignored, jadi tidak
-  ada baseline git untuk membandingkannya; anggap sebagai konvensi.
+Dokumen ini **hanya memuat yang sudah final**. Bagian per komponen di bawah
+adalah API yang sudah terpasang dan diuji; pakai apa adanya.
 
-Dokumen ini **diisi parsial**, hanya untuk halaman yang sudah diaudit. Setiap
-bagian di bawah sudah diverifikasi terhadap kode, bukan hasil ingatan.
+## APA ISI REPO INI
 
-Versi lengkap sebelumnya (129 baris) ada di git: `git show f8cf8f6:./AGENTS.md`.
+Komponen UI Svelte 5 (runes) di atas bits-ui, dipaketkan sebagai `@dxd/kumo`.
 
-## ATURAN WAJIB
+| Folder | Isi |
+| --- | --- |
+| `dxd-kumo/` | Paketnya. Ini satu-satunya yang diedit. |
+| `original/` | Salinan dokumen acuan untuk perbandingan tampilan. **READ-ONLY.** |
+
+`original/` di-gitignore, jadi tidak ada baseline git untuknya. Anggap
+"jangan diubah" sebagai konvensi, bukan sesuatu yang ditegakkan repo.
+
+## ATURAN KERJA
 
 1. **Jangan pernah mengubah `original/`.** Bukan perbaikan typo, bukan rapikan
-   format. Itu referensi yang dipakai untuk membandingkan port.
-2. **Jangan "memperbaiki" deviasi yang sah.** Lihat tabel deviasi; beberapa hal
-   memang sengaja beda dari upstream.
-3. **Setiap perubahan komponen memperbarui `component-registry.js`.** Key yang
-   hilang membuat `PropsTable` merender kotak kosong, tanpa error.
-4. **Verifikasi di browser, bukan hanya vitest.** jsdom tidak menjalankan CSS
+   format. Itu acuan pembanding.
+2. **Setiap komponen harus punya entri di `component-registry.js`.** Key yang
+   hilang membuat `PropsTable` merender kotak kosong tanpa error apa pun.
+3. **Verifikasi di browser, bukan hanya vitest.** jsdom tidak menjalankan CSS
    dan tidak menangkap kegagalan render yang senyap.
-5. **Setiap snippet di dokumen harus bisa di-copy-paste dan jalan.** Lihat
-   bagian "Aturan snippet" — ini aturan yang paling sering dilanggar.
-6. **Jangan menyebut sesuatu "selesai" hanya karena test hijau.** Beberapa bug
-   di repo ini justru lolos dari test (lihat bagian Gotchas).
+4. **Setiap snippet di dokumen harus bisa di-copy-paste dan langsung jalan.**
+   Ini aturan yang paling sering dilanggar. Lihat "Aturan snippet".
+5. **Jangan sebut sesuatu selesai hanya karena test hijau.** Beberapa bug di repo
+   ini lolos dari test. Lihat "Jebakan".
 
 ## DI MANA SESUATU BERADA
 
@@ -35,23 +40,24 @@ Versi lengkap sebelumnya (129 baris) ada di git: `git show f8cf8f6:./AGENTS.md`.
 | Helper variant | `src/lib/custom/<name>-variants.js` |
 | Barrel + entry point per komponen | `src/lib/components/*.js` (53 file) |
 | Halaman dokumen (hash route) | `src/lib/docs/*Doc.svelte` (69 file) |
-| Komponen pendukung dokumen | `src/lib/docs/*.svelte` (ComponentExample, Snippet, PropsTable, …) |
+| Komponen pendukung dokumen | `src/lib/docs/*.svelte` (ComponentExample, Snippet, PropsTable, ColorTokenReference, …) |
 | Sumber props tiap halaman | `src/lib/docs/component-registry.js` (166 key) |
 | Test | `tests/*.test.js` (91 file) |
+| Token warna | `src/tokens.css` |
+| Daftar token (hasil generate) | `src/lib/docs/color-tokens.js` |
 | CSS shell dokumen | `src/app.css` |
 | CSS binding komponen | `src/lib/styles/binding.css` |
-| Sumber komponen upstream | `original/packages/kumo/src/components/<name>/` |
-| Doc `.mdx` upstream | `original/packages/kumo-docs-astro/src/pages/components/<name>.mdx` |
-| Demo upstream | `original/packages/kumo-docs-astro/src/components/demos/<Name>Demo.tsx` |
-| Ekstraktor snippet upstream | `original/packages/kumo-docs-astro/src/lib/extract-demo-snippet.ts` |
 
-## Perintah
+## PERINTAH
+
+Jalankan dari `dxd-kumo/`, bukan dari root repo.
 
 ```bash
 npx vitest run            # suite penuh. jsdom saja — tanpa layout, tanpa CSS.
 npx vitest run --changed  # hanya test yang terpengaruh edit-mu (~13s vs ~60s)
+npx vitest run tests/x.test.js
 npm run build             # wajib lulus sebelum menyebut selesai
-npm run dev               # http://192.168.229.4:5144/
+npm run dev               # http://192.168.229.4:5144/  (hash route: /#button)
 npm run test:layout       # browser nyata: route × 320/390/1023/1024/1280px
 npm run catalog           # regenerate KUMO-COMPONENTS.md
 npm run catalog:tokens    # regenerate src/lib/docs/color-tokens.js
@@ -62,298 +68,477 @@ npm run check:styles      # gagal kalau bundle style basi
 
 ---
 
-## INSTALLATION
+# CARA MEMAKAI PAKET
 
-Halaman `Installation` mendokumentasikan cara memakai paket. Tiga hal yang harus
-benar, semuanya dijaga `tests/installation-doc-imports.test.js` dan
-`tests/standalone-styles.test.js`.
+## Pasang
 
-### Dua entry point style
+```bash
+npm install @dxd/kumo
+```
+
+## Impor
+
+Dua bentuk, keduanya sah:
+
+```js
+// Barrel — satu impor untuk banyak komponen
+import { Button, Badge, Banner } from '@dxd/kumo';
+
+// Granular — hanya mengambil yang dipakai
+import { Button } from '@dxd/kumo/components/button';
+```
+
+**Entry point mengekspor named binding, bukan default.** Menulis
+`import Badge from '@dxd/kumo/components/badge'` menghasilkan `undefined`.
+Selalu pakai `{ Badge }`.
+
+## Style
+
+Ada dua entry point. Pilih sesuai toolchain-mu.
 
 | Export | File | Untuk siapa |
 | --- | --- | --- |
 | `@dxd/kumo/styles` / `styles/tailwind` | `src/lib/styles/tailwind.css` | Pengguna Tailwind. Token + binding. **Tidak** mengimpor Tailwind — app yang mengimpor. |
 | `@dxd/kumo/styles/standalone` | `dist/styles/standalone.css` (**hasil build**) | Tanpa Tailwind. Pre-compiled: utilities + token + binding, semua resolved. |
 
-- `tailwind.css` hanya berisi dua `@import`: `../../tokens.css` dan
-  `./binding.css`. Urutan penting — Tailwind dulu, lalu Kumo, supaya token
-  terdaftar sebagai theme value sebelum utility di-generate.
+**Dengan Tailwind.** Urutannya penting: Tailwind dulu, lalu Kumo, supaya token
+terdaftar sebagai theme value sebelum utility di-generate.
+
+```css
+@import "tailwindcss";
+@import "@dxd/kumo/styles/tailwind";
+```
+
+**Tanpa Tailwind.**
+
+```css
+@import "@dxd/kumo/styles/standalone";
+```
+
+Catatan build:
+
 - `standalone.css` mengimpor `tailwindcss` sendiri, lalu token, lalu binding,
   ditambah `@source` untuk `src/lib/custom/**/*.svelte` dan `**/*.js`. Tanpa
-  `@source` hasil compile hanya berisi token, tanpa satu pun utility.
+  `@source`, hasil compile hanya berisi token tanpa satu pun utility.
 - `scripts/build-styles.mjs` mengompilasi `standalone.css` →
-  `dist/styles/standalone.css`. `compile()` saja **tidak cukup**: ia hanya
+  `dist/styles/standalone.css`. `compile()` saja tidak cukup: ia hanya
   memperluas CSS dan tidak memindai kandidat. Harus ditambah
-  `new Scanner(...).scan()` dari `@tailwindcss/oxide`, lalu kandidatnya dioper ke
-  `compile()`. Percobaan pertama menghasilkan 15.5 kB berisi token saja.
+  `new Scanner(...).scan()` dari `@tailwindcss/oxide`, lalu kandidatnya dioper
+  ke `compile()`.
 - `vite build` mengosongkan `dist/`, karena itu urutan `npm run build` adalah
-  `vite build && node scripts/build-styles.mjs`. Dibalik urutannya, CSS-nya
-  terhapus.
-- `dist/` gitignored, jadi `tests/standalone-styles.test.js` membangun sendiri
+  `vite build && node scripts/build-styles.mjs`. Dibalik, CSS-nya terhapus.
+- `dist/` di-gitignore, jadi `tests/standalone-styles.test.js` membangun sendiri
   kalau file belum ada — clone bersih tetap bisa jalan.
 
-### Aturan isi dokumentasi
+## Aturan penulisan impor di dokumen
 
-- **Setiap specifier `@dxd/kumo…` di dokumen harus benar-benar resolve** lewat
+- Setiap specifier `@dxd/kumo…` di dokumen harus benar-benar resolve lewat
   `package.json` exports plus filesystem. Dijaga
   `tests/installation-doc-imports.test.js`.
-- **Jangan pernah menulis `@source … @dxd/kumo/dist`.** Paket ini mengekspor
-  `src/`; `dist/` adalah hasil build docs app (berisi `index.html` + asset
-  ber-hash), bukan sumber komponen.
-- Snippet import harus memakai bentuk yang benar-benar ada. Contoh nyata yang
-  pernah salah: `import Badge from '@dxd/kumo/components/badge'` (default) padahal
-  entry-nya mengekspor **named** `{ Badge }`.
-- `cn` dan `safeRandomId` diekspor dari barrel (`src/lib/custom/index.js`),
-  meniru `export { cn, safeRandomId } from "./utils/cn"` upstream. Dijaga
-  `tests/utilities-export.test.js`.
+- Jangan menulis `@source … @dxd/kumo/dist`. Paket ini mengekspor `src/`.
+- `cn` dan `safeRandomId` diekspor dari barrel, jadi bisa diimpor langsung:
 
-### Deviasi di halaman ini
-
-Dua deviasi berlaku untuk Installation, keduanya ada di tabel
-**DEVIASI YANG SAH** di bawah:
-
-- h3 `Blocks (CLI Installation)` → `Blocks (Package Installation)`
-- Block dipasang lewat paket, bukan `npx @cloudflare/kumo init` + `add <Block>`
-
-`Blocks (Package Installation)` adalah **satu-satunya** deviasi heading di
-seluruh 64 halaman upstream.
+```js
+import { cn, safeRandomId } from '@dxd/kumo';
+```
 
 ---
 
-## COLOR
+# KOMPONEN
 
-Halaman `Colors` menampilkan token dan mengajari cara memakainya. Dijaga
-`tests/colors-doc.test.js` (21 test).
+Semua komponen menerima `class` untuk styling tambahan dan meneruskan atribut
+lain lewat `...rest`. Konten memakai `children` (snippet default). Ikon dan
+render slot memakai `{#snippet}`.
 
-### Token
+## Badge
 
-- Sumber tunggal: `src/tokens.css`. Jumlah terverifikasi: **64 token** —
-  16 text, 24 core, 10 primitive, 14 component (arrow/badge/banner/shadow).
-- `@theme static` pada blok primitive **wajib**. Tailwind v4 membuang variabel
+Label status kecil. 17 variant, 2 appearance.
+
+```svelte
+<script>
+  import { Badge } from '@dxd/kumo';
+</script>
+
+<Badge>Default</Badge>
+<Badge variant="success">Active</Badge>
+<Badge variant="red" appearance="dot">Offline</Badge>
+```
+
+| Prop | Nilai | Default |
+| --- | --- | --- |
+| `variant` | `primary`, `secondary`, `error`, `warning`, `success`, `destructive`, `info`, `beta`, `outline`, `red`, `green`, `neutral`, `orange`, `purple`, `teal`, `teal-subtle`, `blue` | `primary` |
+| `appearance` | `filled`, `dot` | `filled` |
+| `icon` | snippet | — |
+| `class` | string | `''` |
+| `children` | snippet | — |
+
+`appearance="dot"` merender titik berwarna, bukan latar penuh. Untuk deretan
+badge, bungkus dengan `class="flex items-center gap-2"`.
+
+Konstanta style diekspor dari **entry granular badge**, bukan dari barrel:
+
+```js
+import {
+  KUMO_BADGE_BASE_STYLES,
+  KUMO_BADGE_VARIANTS,
+  KUMO_BADGE_DOT_COLORS,
+  KUMO_BADGE_DEFAULT_VARIANTS,
+} from '@dxd/kumo/components/badge';
+```
+
+Komponen membaca konstanta itu dari modul yang sama, jadi yang diekspor tidak
+bisa menyimpang dari yang dirender.
+
+## Banner
+
+Kotak pesan dengan ikon, judul, deskripsi, dan aksi.
+
+```svelte
+<script>
+  import { Banner, Icon } from '@dxd/kumo';
+</script>
+
+{#snippet description()}
+  Your changes are saved and will be live in a few minutes.
+{/snippet}
+
+{#snippet action()}
+  <a href="/settings">Review settings</a>
+{/snippet}
+
+<Banner
+  variant="default"
+  title="Changes saved"
+  {description}
+  {action}
+/>
+```
+
+| Prop | Nilai | Default |
+| --- | --- | --- |
+| `variant` | `default`, `alert`, `error`, `secondary` | `default` |
+| `size` | `base`, `sm` | `base` |
+| `icon` | snippet | — |
+| `title` | string | — |
+| `description` | snippet | — |
+| `action` | snippet | — |
+| `text` | string | — |
+| `class` | string | `''` |
+| `children` | snippet | — |
+
+Bagian granular tersedia sebagai `Banner.Root` dan `Banner.Action`.
+
+Banner tidak memasang `data-kumo-component` di root-nya. Ini disengaja; jangan
+menambahkannya.
+
+## Breadcrumbs
+
+Jejak navigasi. Bisa menampilkan ikon, dan tombol salin opsional.
+
+```svelte
+<script>
+  import { Breadcrumbs } from '@dxd/kumo';
+</script>
+
+<Breadcrumbs size="base">
+  <Breadcrumbs.Link href="/">Home</Breadcrumbs.Link>
+  <Breadcrumbs.Separator />
+  <Breadcrumbs.Link href="/workers">Workers</Breadcrumbs.Link>
+  <Breadcrumbs.Separator />
+  <Breadcrumbs.Current>my-worker</Breadcrumbs.Current>
+</Breadcrumbs>
+```
+
+| Prop | Nilai | Default |
+| --- | --- | --- |
+| `size` | `sm`, `base` | `base` |
+| `class` | string | `''` |
+| `children` | snippet | — |
+
+Bagian: `Breadcrumbs.Root`, `.Link`, `.Current`, `.Separator`, `.Clipboard`.
+
+`Breadcrumbs.Clipboard` menerima prop `text` dan menyalinnya ke clipboard.
+
+**Trail dirender dua kali** — satu versi `contents sm:hidden`, satu
+`hidden sm:contents` — supaya separator menyesuaikan layar. Jadi dua tombol Copy
+di DOM itu benar, bukan bug. Jangan "rapikan".
+
+## Button
+
+Tombol aksi. 6 variant, 3 shape, 4 size.
+
+```svelte
+<script>
+  import { Button, Icon } from '@dxd/kumo';
+</script>
+
+{#snippet plusIcon()}
+  <Icon name="plus" size={16} />
+{/snippet}
+
+<Button variant="primary">Save</Button>
+<Button variant="secondary" icon={plusIcon}>Create Worker</Button>
+<Button variant="secondary" shape="square" icon={plusIcon} aria-label="Add item" />
+```
+
+| Prop | Nilai | Default |
+| --- | --- | --- |
+| `variant` | `primary`, `secondary`, `ghost`, `destructive`, `secondary-destructive`, `outline` | `secondary` |
+| `shape` | `base`, `square`, `circle` | `base` |
+| `size` | `xs`, `sm`, `base`, `lg` | `base` |
+| `icon` | snippet | — |
+| `loading` | boolean | `false` |
+| `disabled` | boolean | `false` |
+| `title` | string | — |
+| `type` | `submit`, `reset`, `button` | `button` |
+| `class` | string | `''` |
+| `onclick` | function | — |
+
+Tinggi per size: `xs` 20px, `sm` 26px, `base` 36px, `lg` 40px.
+
+Perilaku:
+
+- `loading` menampilkan spinner dan menonaktifkan tombol.
+- `shape="square"` dan `shape="circle"` untuk tombol ikon saja. Keduanya 36×36;
+  `square` beradius 8px, `circle` penuh.
+- **Tombol ikon wajib punya `aria-label`.** Tanpa teks terlihat, screen reader
+  tidak tahu fungsinya.
+- `title` membungkus tombol dengan tooltip. Kalau tombolnya `disabled`, trigger
+  tooltip-nya `<span class="inline-flex">` yang membungkus tombol, karena tombol
+  disabled tidak mengirim event pointer di semua browser.
+
+### LinkButton
+
+Tampil seperti tombol, tapi bernavigasi.
+
+```svelte
+<script>
+  import { LinkButton, Icon } from '@dxd/kumo';
+</script>
+
+{#snippet externalIcon()}
+  <Icon name="arrow-square-out" size={16} />
+{/snippet}
+
+<LinkButton href="/components/link" variant="secondary">Read docs</LinkButton>
+<LinkButton href="https://developers.cloudflare.com" variant="ghost"
+  icon={externalIcon} external>
+  Cloudflare Docs
+</LinkButton>
+```
+
+| Prop tambahan | Nilai | Default |
+| --- | --- | --- |
+| `href` | string | — |
+| `external` | boolean | `false` |
+| `variant` | sama seperti Button | `ghost` |
+| `shape` | `base`, `square`, `circle` | `base` |
+
+- `external` menambahkan `target="_blank"` dan `rel="noopener noreferrer"`.
+- `disabled` merender `<button disabled>`, bukan `<a>`. Jadi tautannya benar-benar
+  tidak bisa diklik.
+
+## AutoComplete
+
+Input dengan daftar saran. Memakai compound namespace.
+
+```svelte
+<script>
+  import { Autocomplete } from '@dxd/kumo';
+
+  const fruits = ['Apple', 'Banana', 'Cherry'];
+  let value = $state('');
+</script>
+
+<Autocomplete.Root items={fruits} bind:value>
+  <Autocomplete.InputGroup placeholder="Search fruit…" />
+  <Autocomplete.Content>
+    <Autocomplete.Empty>No results</Autocomplete.Empty>
+    <Autocomplete.List>
+      {#each fruits as fruit (fruit)}
+        <Autocomplete.Item value={fruit}>{fruit}</Autocomplete.Item>
+      {/each}
+    </Autocomplete.List>
+  </Autocomplete.Content>
+</Autocomplete.Root>
+```
+
+Bagian: `Root`, `InputGroup`, `Content`, `List`, `Item`, `Group`,
+`GroupLabel`, `Separator`, `Empty`, `Collection`.
+
+Filter:
+
+```svelte
+<script>
+  import { Autocomplete } from '@dxd/kumo';
+  const { contains } = Autocomplete.useFilter();
+</script>
+```
+
+`contains` sudah accent-insensitive, jadi "cestina" menemukan "Čeština". Jangan
+menulis `toLowerCase().includes()` sendiri.
+
+`size` diletakkan di **`Autocomplete.InputGroup`**, bukan di `Root`:
+
+```svelte
+<Autocomplete.InputGroup size="sm" placeholder="Search…" />
+```
+
+Popup tidak dirender saat tidak ada hasil. Ini ditangani lewat atribut
+`data-kumo-empty` plus aturan `display: none !important` di `binding.css`.
+Jangan pakai class `hidden`: bits-ui menulis `display` sebagai inline style, dan
+inline style mengalahkan class.
+
+---
+
+# TOKEN WARNA
+
+Sumber tunggal: `src/tokens.css`. Total **64 token** — 16 text, 24 core,
+10 primitive, 14 component.
+
+Pakai lewat utility biasa:
+
+```svelte
+<div class="bg-kumo-base text-kumo-default ring-kumo-line">…</div>
+```
+
+Aturan:
+
+- **`@theme static` pada blok primitive wajib.** Tailwind v4 membuang variabel
   `@theme` yang tidak direferensikan utility mana pun. Tanpa `static`,
   `--color-kumo-neutral-450` resolve ke kosong dan `bg-kumo-neutral-450` mati.
-  Ini yang merusak halaman Colors sebelumnya.
-- `color-scheme: light` di `:root`, `dark` hanya di `[data-mode='dark']`.
-  Upstream begitu (kumo-binding.css:41-47). Menulis `light dark` membuat browser
-  mengikuti preferensi OS, sehingga scrollbar native jadi gelap di atas kanvas
-  hampir putih. `app.css` dan `tokens.css` harus sama.
+- **`color-scheme: light` di `:root`, `dark` hanya di `[data-mode='dark']`.**
+  Menulis `light dark` membuat browser mengikuti preferensi OS, sehingga
+  scrollbar native jadi gelap di atas kanvas hampir putih. `app.css` dan
+  `tokens.css` harus sama.
+- **Jangan mereferensikan token yang tidak dideklarasikan.**
+  `var(--text-color-kumo-muted, #666)` tampak aman, tapi token itu tidak ada,
+  jadi fallback-nya yang diam-diam terpakai.
 - Daftar token di `src/lib/docs/color-tokens.js` **digenerate** oleh
-  `scripts/generate-color-tokens.mjs` dari `tokens.css`. Jangan edit manual;
-  jalankan `npm run catalog:tokens`.
+  `scripts/generate-color-tokens.mjs`. Jangan edit manual; jalankan
+  `npm run catalog:tokens`.
 
-### Menampilkan token
+## Menampilkan token di dokumen
 
-- Nilai token dibaca **saat runtime** dengan `getComputedStyle`, bukan
-  hard-coded, supaya swatch ikut mode dan override tema.
+- Nilai dibaca saat runtime dengan `getComputedStyle`, bukan hard-coded, supaya
+  swatch ikut mode dan override tema.
 - `ColorTokenReference.svelte` menyampel dua mode dengan menulis `data-mode`,
   membaca, lalu mengembalikannya. **Wajib `observer.disconnect()` selama
   sampling** — observer memantau `data-mode`, jadi tanpa disconnect ia memicu
   dirinya sendiri tanpa henti dan route-nya menggantung.
-- Nama token dibentuk `text-kumo-<x>` / `bg-kumo-<x>`. Menulis `text-<x>` membuat
-  semua lookup kosong dan halaman merender 0 token.
-- Deteksi grup komponen harus bekerja pada nama tanpa prefix:
-  `bg-kumo-badge-red` → grup `badge`. Memecah nama utility mentah menghasilkan
-  `bg` dan semua grup hilang.
-
-### Yang dilarang
-
-- **Jangan mereferensikan token yang tidak dideklarasikan.**
-  `var(--text-color-kumo-muted, #666)` tampak aman, tapi token itu tidak ada,
-  jadi fallback-nya yang diam-diam terpakai. Dijaga test.
-- **Jangan menulis tabel swatch manual.** Dulu hanya 11 token yang tampil
-  padahal ada 64. Sekarang dirender dari daftar hasil generate.
-
-### Struktur yang harus sama dengan upstream
-
-- Tabel token: Surface Hierarchy (6), Brand (2), Semantic Status Colors (4),
-  Text Colors (11), Borders & Rings (2) — sudah diverifikasi baris per baris.
-- `TokenGrid` merender **kartu per token berisi Light DAN Dark**, grid 2 kolom
-  (`grid-cols-1 md:grid-cols-2 lg:grid-cols-2`). Bukan satu swatch mode aktif.
-- `StatusBannerDemo` adalah **satu banner danger**, bukan beberapa banner+badge,
-  dan dibungkus `ComponentExample` supaya punya kotak preview.
-- Ikon memakai `<Icon name="warning-fill" size="1em" />`; Phosphor default-nya
-  `1em`, bukan 20px.
+- Nama utility dibentuk `text-kumo-<x>` / `bg-kumo-<x>`. Menulis `text-<x>`
+  membuat semua lookup kosong dan halaman merender 0 token.
+- Deteksi grup komponen bekerja pada nama tanpa prefix: `bg-kumo-badge-red` →
+  grup `badge`. Memecah nama utility mentah menghasilkan `bg` dan grup hilang.
+- `TokenGrid` merender **kartu per token berisi Light DAN Dark**, grid 2 kolom.
+  Bukan satu swatch mode aktif.
+- Ikon memakai `<Icon name="warning-fill" size="1em" />`.
 
 ---
 
-## HALAMAN YANG SUDAH DIAUDIT
+# ATURAN SNIPPET
 
-Ringkasan per halaman. Nomor commit berguna kalau perlu melihat diff-nya.
+Setiap snippet di halaman dokumen harus bisa di-copy-paste ke file `.svelte`
+baru dan langsung jalan. Snippet baru benar kalau **keempatnya** terpenuhi:
 
-### Badge — `ef0cc26`, `f100095`
-
-- `@dxd/kumo/components/badge` mengekspor **named** `{ Badge, KUMO_BADGE_BASE_STYLES }`,
-  meniru `badge/index.ts`. Sebelumnya hanya default, sehingga
-  `import Badge from …` menghasilkan `undefined`.
-- `KUMO_BADGE_BASE_STYLES` tidak ada; sekarang diekspor dari
-  `src/lib/custom/badge-variants.js` dan **komponen membacanya dari sana**, supaya
-  konstanta yang diekspor tidak bisa menyimpang dari yang dirender.
-- 17/17 variant class string identik dengan `badge.tsx`.
-- Demo "Other color variants" upstream menampilkan **7** badge
-  (neutral/red/green/orange/teal/blue/purple). `teal-subtle` dan `destructive`
-  variant asli tapi **tidak** ada di demo itu.
-- Test: `tests/badge-audit.test.js`.
-
-### Banner — `df0ee27`, `f281e51`
-
-- 11 dari 14 snippet tadinya React/JSX (`icon={<Icon/>}`, `action={<>…</>}`,
-  `description={var}`) dan tidak bisa dijalankan. Sekarang 14/14 Svelte dan
-  compile.
-- `<PropsTable component="Banner.Action" />` merender **kosong** karena
-  `Banner.Action` tidak ada di registry. Upstream hanya satu PropsTable (Banner).
-- Snippet Custom content tadinya `description={customDescription}` sementara demo
-  live memakai `{#snippet description()}` — kode di layar bukan kode yang jalan.
-- Banner **tidak** punya `data-kumo-component` di root; upstream juga tidak.
-- Test: `tests/banner-audit.test.js`.
-
-### Breadcrumbs — `40c98db`
-
-- Section `Usage` tadinya hanya `<Snippet>`. Upstream merender **demo live**
-  (`<ComponentExample demo="BreadcrumbsDemo">`), jadi port kurang satu
-  ComponentExample (5 vs 6).
-- 5 snippet tanpa import. Sekarang tiap snippet punya `<script>` dengan import
-  yang dipakai (`Breadcrumbs`, plus `Icon` bila merender ikon).
-- Snippet `withIcons` / `loading` / `root` tidak menampilkan `{#snippet icon()}`
-  padahal demo live-nya merender ikon.
-- `Installation` hanya satu barrel import — upstream tidak punya split
-  Barrel/Granular di halaman ini.
-- Duplikasi markup responsif (`contents sm:hidden` + `hidden sm:contents`) adalah
-  perilaku upstream (breadcrumbs.tsx:222-223). Dua tombol Copy di DOM itu paritas.
-- Clipboard benar-benar menyalin `text` (diverifikasi dengan clipboard asli).
-- Test: `tests/breadcrumbs-audit.test.js`.
-
-### Button — `d8f0e4a`, `7cb83b6`
-
-- 17 dari 19 snippet tanpa import.
-- Empat section kehilangan prosa upstream sepenuhnya: **Title**, **Link as
-  Button**, **Link with Tooltip**, **Disabled Link**.
-- Paragraf Icon Only dipotong; upstream juga menebalkan
-  **Always include `aria-label`** dan menjelaskan alasannya (screen reader).
-- Registry masih berbahasa React: `ReactNode`, "React element",
-  `@phosphor-icons/react`, `className`. Sekarang `Snippet`, `class`.
-- 6/6 variant, 3/3 shape, 4/4 size class string identik dengan `button.tsx`.
-- Perilaku terverifikasi di browser: size 20/26/36/40px, icon-only 36×36
-  (square radius 8px, circle penuh), loading = disabled + spinner,
-  `external` → `target=_blank` + `rel="noopener noreferrer"`, disabled
-  LinkButton merender `<button disabled>` bukan `<a>`, dan semua `title`
-  tooltip terbuka.
-- Test: `tests/button-audit.test.js`.
-
-### AutoComplete
-
-- `Autocomplete.useFilter` tidak ada padahal dokumen mengajarkannya.
-  `Autocomplete.Collection` juga tidak ada, padahal disebut di daftar
-  sub-komponen dan dipakai demo upstream. Keduanya sudah ditambahkan.
-- `size` ada di komponen yang salah. Upstream menaruh `size` di
-  **`Autocomplete.InputGroup`**; `Combobox` justru di root. Ini per-komponen,
-  bukan pola seragam. Sebelumnya `InputGroup size="xs"` merender base size
-  **dan** membocorkan `size="xs"` sebagai atribut HTML tidak valid.
-- Filter demo memakai `toLowerCase().includes()`, sehingga "cestina" tidak
-  menemukan "Čeština" walau dokumen menjanjikan accent-insensitive. Sekarang
-  memakai `Autocomplete.useFilter()`.
-- Popup tidak pernah benar-benar tersembunyi saat tidak ada hasil: bits-ui
-  menulis `display: flex` sebagai **inline style**, yang mengalahkan class
-  `hidden`. Diperbaiki dengan atribut `data-kumo-empty` +
-  `display: none !important` di `binding.css`.
-- Test: `tests/autocomplete-interaction.test.js`.
-
----
-
-## DEVIASI YANG SAH — JANGAN "DIPERBAIKI"
-
-Ini beda dari upstream dengan sengaja. Mengembalikannya ke bentuk upstream
-merusak port.
-
-| Upstream (React) | Port (Svelte) | Alasan |
-| --- | --- | --- |
-| `forwardRef` | `bind:this` | Svelte tidak punya ref forwarding |
-| Base UI primitives | bits-ui 2.x | padanan Svelte-nya |
-| `className` | `class` | atribut Svelte |
-| `cn()` dari paket util | `cn()` lokal | tanpa dependency |
-| `useId()` | counter module-scope | `useId` tidak ada |
-| `motion/react` | transisi CSS | tanpa dependency motion |
-| `onValueChange` pada checkbox | `onCheckedChange` | mengikuti nama prop bits-ui |
-| Ikon Phosphor multi-elemen | SVG inline di titik pakai | menghindari dependency 3 file per ikon |
-| Render props `{(x) => <El/>}` | snippet `{#snippet render(x)}` | idiom Svelte |
-| `focus:outline-none` | `focus:outline-hidden` | rename Tailwind v4 |
-| `data-[highlighted]:` | `data-highlighted:` | shorthand Tailwind v4, setara |
-| `has-[[data-checked]]` | `has-data-checked` | shorthand Tailwind v4 |
-| Split h3 Barrel / Granular di docs | tetap dipisah | mengikuti struktur doc upstream |
-| Mesin date-picker React | kalender vanilla internal | tanpa dependency; penamaan `onChange` dipertahankan |
-| `@cloudflare/kumo` di contoh | `@dxd/kumo` | rename paket; snippet bash/CLI tetap verbatim upstream |
-| Tipe registry `ReactNode` / "React element" | `Snippet` / "Icon snippet" | ini port Svelte; props table harus mendokumentasikan tipe Svelte |
-| h3 `Blocks (CLI Installation)` | `Blocks (Package Installation)` | block ikut di dalam paket, tidak ada langkah copy CLI |
-| Block via CLI ke `./components/kumo/...` | `npm install @dxd/kumo` + import Barrel/Granular | sama seperti di atas |
-| `dist/styles/standalone.css` tidak ada sebagai file | dibangun oleh `scripts/build-styles.mjs` | port mengirim sheet terkompilasi supaya klaim docs benar |
-
-## ATURAN SNIPPET — yang paling sering dilanggar
-
-Upstream memakai `extract-demo-snippet.ts`: menelusuri AST demo, mengambil
-identifier yang benar-benar dipakai, lalu **membangun ulang blok import** dan
-menempelkannya di depan. Hasilnya setiap snippet di docs upstream bisa
-di-copy-paste dan langsung jalan.
-
-Snippet baru benar kalau **keempatnya** terpenuhi:
-
-1. **Svelte, bukan React.** Tidak boleh `icon={<Icon/>}`, `action={<>…</>}`,
-   `description={var}`, `{(item) => <Item/>}`, `onValueChange={…}`, `useCallback`.
-   Pakai `{#snippet icon()}`, `{#snippet action()}`, `bind:value`.
+1. **Svelte yang valid dan idiomatik.** Konten dan slot memakai
+   `{#snippet nama()}…{/snippet}`, binding dua arah memakai `bind:value`, kelas
+   memakai `class`, bukan `className`. Jangan menuliskan fungsi sebagai nilai
+   atribut.
 2. **Membawa import yang dipakai.** `<Banner>` tanpa import bukan kode yang bisa
-   dijalankan.
+   dijalankan. Bungkus dalam blok `<script>` berisi persis yang dipakai.
 3. **Semua specifier resolve** lewat `package.json` exports, dan binding
    named-nya ada di modul hasil resolve.
 4. **Kode yang tampil = kode yang jalan.** Kalau demo live memakai
-   `{#snippet description()}`, snippet tidak boleh menampilkan
-   `description={fn}`. Kalau demo live memakai `class="flex items-center gap-2"`,
-   snippet tidak boleh memakai class scoped `.sentence-demo`.
+   `{#snippet description()}`, snippet tidak boleh menampilkan bentuk lain. Kalau
+   demo live memakai `class="flex items-center gap-2"`, snippet tidak boleh
+   memakai class scoped seperti `.sentence-demo`.
+
+Contoh snippet yang benar:
+
+```svelte
+<script>
+  import { Button, Icon } from '@dxd/kumo';
+</script>
+
+{#snippet plusIcon()}
+  <Icon name="plus" size={16} />
+{/snippet}
+
+<Button variant="secondary" icon={plusIcon}>Create Worker</Button>
+```
 
 Cara menguji:
 
 - Assertion harus membaca **halaman yang dirender**, bukan file sumber. Snippet
   adalah template literal yang menginterpolasi konstanta bersama, jadi regex
-  tingkat sumber hanya melihat `${IMPORT_BANNER}`. Render dengan
+  tingkat sumber hanya melihat `${IMPORT_BUTTON}`. Render dengan
   `@testing-library/svelte` lalu baca `textContent` dari
   `.component-example-code pre`.
-- Referensi implementasi: `tests/{badge,banner,breadcrumbs,button}-audit.test.js`
-  dan `tests/autocomplete-interaction.test.js`.
+- Test acuan yang sudah memeriksa semua ini:
+  `tests/{badge,banner,breadcrumbs,button}-audit.test.js` dan
+  `tests/autocomplete-interaction.test.js`.
 
-## ATURAN PARITAS HALAMAN
+# ATURAN PARITAS HALAMAN
+
+Saat membandingkan halaman dokumen dengan acuan di `original/`:
 
 | Aspek | Aturan |
 | --- | --- |
-| Urutan `<h2>`/`<h3>` | persis, termasuk kapitalisasi. `<h4>` ikut dihitung kalau upstream memakai `####` |
+| Urutan `<h2>`/`<h3>` | persis, termasuk kapitalisasi. `<h4>` ikut dihitung |
 | Jumlah ComponentExample | sama (hero + Usage + Examples) |
 | Jumlah PropsTable | sama, **dan setiap target harus ada di registry** |
-| Isi demo | judul, teks, dan jumlah kontrol identik dengan `.tsx` upstream |
-| Prosa | dikembalikan verbatim, bukan diparafrase |
+| Isi demo | judul, teks, dan jumlah kontrol identik |
+| Prosa | disalin apa adanya, bukan diparafrase |
 | Snippet | keempat aturan snippet di atas |
 
 Jebakan yang sudah pernah menggigit:
 
-- **Heading terindentasi.** Upstream kadang menulis `      ### Label Requirement`.
-  Regex yang di-anchor di `^##` akan melewatkannya; tiga heading pernah terhapus
-  karena ini. Izinkan spasi di depan.
+- **Heading terindentasi.** Acuan kadang menulis `      ### Label Requirement`
+  dengan spasi di depan. Regex yang di-anchor di `^##` akan melewatkannya.
+  Izinkan spasi di depan.
 - **`<Banner\b` juga cocok dengan `<Banner.Action>`** — `\b` berada antara `r`
   dan `.`. Pakai `/<Banner[\s>]/`.
 - **Slice markup, bukan seluruh file.** Blok `<script>` memuat konstanta kode yang
   juga berisi `<Banner>`, jadi menghitung tag di seluruh file jadi dobel. Mulai
   dari `</script>`.
-- **Tidak semua section punya PropsTable.** Cek upstream dulu; PropsTable untuk
-  key yang tidak ada di registry merender **tidak ada apa-apa**.
-- **Duplikasi responsif itu disengaja** (lihat Breadcrumbs).
+- **Tidak semua section punya PropsTable.** Cek acuan dulu; PropsTable untuk key
+  yang tidak ada di registry merender **tidak ada apa-apa**.
 
-## GOTCHAS
+---
 
-- **HMR basi**: setelah edit struktural, hard-reload dulu sebelum menyimpulkan.
-- **State ganda**: sebagian doc mendeklarasikan state demo dua kali — di dalam
+# JEBAKAN
+
+## Svelte
+
+- **HMR basi.** Setelah edit struktural, hard-reload dulu sebelum menyimpulkan.
+- **State ganda.** Sebagian doc mendeklarasikan state demo dua kali — di dalam
   `` const code = `...` `` dan di markup live. `replace()` polos mengenai
   keduanya. Cek nomor baris dulu.
 - **`bind:this={map[key]}` tidak reaktif.** Pakai `use:` action yang mengisi entry
   di `update()`.
+- **CSS scoped mengalahkan `app.css`.** Jangan pernah menaruh `width` / `height` /
+  `position` di `<style>` komponen untuk bagian shell. Ini juga yang membuat
+  `.no-scrollbar` mati untuk Empty dan SidebarContent, dan drawer macet di 240px.
+- **Jangan menulis ulang file CSS dengan memotong dari satu anchor.** Memotong
+  dari `.shell {` sampai EOF pernah menghapus `.topbar`, `.app-icon`,
+  `.app-mark`, `.topbar-right`, `.build-badge`, `.drawer-btn-inline` sekaligus.
+  Pakai edit bertarget.
+
+## bits-ui
+
 - **Popup ter-portal ke `document.body`.** Test harus query `document`, bukan
   `container`. Tambahkan `afterEach(cleanup)`, kalau tidak popup dari test yang
   sudah unmount bocor ke test berikutnya.
 - **Seleksi butuh `pointerdown` lalu `pointerup`**, bukan `click`.
+- **`data-selected` hanya dirender saat true** (`undefined` saat false), karena
+  varian Tailwind mencocokkan keberadaan atribut.
+- **bits-ui menulis inline style pada popup** (`display: flex`,
+  `min-width: max-content`). Inline style mengalahkan class, jadi `hidden` tidak
+  berpengaruh. Pakai atribut data plus aturan `!important` di `binding.css`.
+
+## Verifikasi di browser
+
 - **Hash router tidak me-reload dokumen.** `goto('#lain')` tetap memasang halaman
   SEBELUMNYA, jadi pengukuran setelahnya adalah halaman lama. Panggil
   `goto('about:blank')` dulu.
@@ -364,25 +549,23 @@ Jebakan yang sudah pernah menggigit:
   `/home/dian/.local/chromium-sysroot/root/usr/lib/x86_64-linux-gnu/`; prefix
   perintah dengan
   `LD_LIBRARY_PATH=/home/dian/.local/chromium-sysroot/root/usr/lib/x86_64-linux-gnu:$LD_LIBRARY_PATH`.
-- **Jangan menulis ulang file CSS dengan memotong dari satu anchor.** Memotong
-  dari `.shell {` sampai EOF pernah menghapus `.topbar`, `.app-icon`,
-  `.app-mark`, `.topbar-right`, `.build-badge`, `.drawer-btn-inline` sekaligus.
-  Pakai edit bertarget.
+
+## Dokumen
+
 - **`npm run catalog` setelah mengubah registry atau doc.**
   `catalog-freshness.test.js` membandingkan `KUMO-COMPONENTS.md` dengan hasil
   generate baru.
-- **CSS scoped mengalahkan `app.css`.** Jangan pernah menaruh `width` / `height` /
-  `position` di `<style>` komponen untuk bagian shell. Ini yang membuat
-  `.no-scrollbar` mati untuk Empty/SidebarContent dan drawer macet di 240px.
+- **`npm run catalog:tokens` setelah mengubah `src/tokens.css`.**
+  `tests/colors-doc.test.js` gagal kalau daftarnya basi.
 
-## `npm run test:layout` — kapan dijalankan
+## `npm run test:layout`
 
-jsdom tidak menjalankan layout, jadi tidak akan pernah menangkap "halaman lebih
-lebar dari HP". Skrip ini menyalakan Vite, mengemudikan Chromium nyata, dan gagal
-kalau `scrollWidth` melebihi `clientWidth`. Ia juga gagal pada error runtime,
-karena halaman yang throw merender kosong dan kalau tidak akan "lulus".
+jsdom tidak menjalankan layout, jadi tidak akan menangkap "halaman lebih lebar
+dari HP". Skrip ini menyalakan Vite, mengemudikan Chromium nyata, dan gagal kalau
+`scrollWidth` melebihi `clientWidth`. Ia juga gagal pada error runtime, karena
+halaman yang throw merender kosong dan kalau tidak akan "lulus".
 
-- Jalankan setelah **setiap edit doc/demo** — terutama perubahan pada baris flex,
+- Jalankan setelah setiap edit doc/demo — terutama perubahan pada baris flex,
   tabel, lebar tetap (`w-[280px]`), atau blok kode di dalam prosa.
 - Ia menyebut elemen mana yang bocor, jadi kegagalannya bisa ditindaklanjuti.
 - Loop lebih cepat: `ROUTES=button,tooltip WIDTHS=320 npm run test:layout`.
@@ -391,13 +574,14 @@ karena halaman yang throw merender kosong dan kalau tidak akan "lulus".
 - Lambat (tiap route satu document load penuh, karena hash router tidak remount).
   Jalankan di background sambil mengerjakan hal lain.
 
-## DOKUMEN LAIN
+---
+
+# DOKUMEN LAIN
 
 - `KUMO-COMPONENTS.md` — katalog komponen **hasil generate** (semua komponen,
   bentuk import, parts, props, satu contoh). Regenerate dengan `npm run catalog`
   setelah mengubah komponen, doc, atau registry. Jangan diedit manual.
-- `KUMO-PORT.md` — **untuk konsumen**: peta API Kumo React → `@dxd/kumo` Svelte.
-  Arahkan agent yang *memakai* library ini ke file itu, bukan ke file ini.
+- `KUMO-PORT.md` — peta API untuk konsumen yang memakai library ini.
 - `PORTING-PLAYBOOK.md` — alur porting per komponen, tabel pemetaan bits-ui,
   checklist test, batasan jsdom.
 - `src/lib/custom/AGENTS.md` — konvensi komponen (penamaan file, pola compound,
