@@ -399,12 +399,24 @@ import CommandPalette from '@dxd/kumo/components/command-palette';
 ```
 
 ```svelte
+<script>
+  import { CommandPalette } from '@dxd/kumo';
+
+  const items = [
+    { id: '1', title: 'Create Project' },
+    { id: '2', title: 'Open Settings' },
+  ];
+
+  let open = $state(false);
+  let search = $state('');
+</script>
+
+<button onclick={() => (open = true)}>Open</button>
+
 <CommandPalette.Root
-  open={open}
-  onOpenChange={setOpen}
-  items={items}
-  value={search}
-  onValueChange={setSearch}
+  bind:open
+  {items}
+  bind:value={search}
   itemToStringValue={(item) => item.title}
   getSelectableItems={(items) => items}
 >
@@ -412,7 +424,7 @@ import CommandPalette from '@dxd/kumo/components/command-palette';
   <CommandPalette.List>
     <CommandPalette.Results>
       {#snippet render(item)}
-        <CommandPalette.Item value={item} onClick={() => setOpen(false)}>
+        <CommandPalette.Item value={item} onClick={() => (open = false)}>
           {item.title}
         </CommandPalette.Item>
       {/snippet}

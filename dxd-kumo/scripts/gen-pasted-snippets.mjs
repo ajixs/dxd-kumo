@@ -23,6 +23,7 @@ const TARGETS = [
   { doc: 'ClipboardTextDoc.svelte' },
   { doc: 'CodeHighlightedDoc.svelte' },
   { doc: 'CollapsibleDoc.svelte' },
+  { doc: 'CommandPaletteDoc.svelte' },
 ];
 
 /** Pull `const <name>Code = \`...\`;` out of a doc file. */

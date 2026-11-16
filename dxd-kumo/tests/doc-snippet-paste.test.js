@@ -85,6 +85,16 @@ const COLLAPSIBLE_FIXTURES = [
   'collapsible-accordion.svelte',
 ];
 
+/** CommandPalette snippets: each must render a closed palette + an opener. */
+const COMMANDPALETTE_FIXTURES = [
+  'commandpalette-usage.svelte',
+  'commandpalette-grouped.svelte',
+  'commandpalette-simple.svelte',
+  'commandpalette-loading.svelte',
+  'commandpalette-noautocomplete.svelte',
+  'commandpalette-resultitem.svelte',
+];
+
 describe('ButtonGroup — a pasted snippet actually renders', () => {
   it('has fixtures for every runnable snippet', () => {
     const files = readdirSync(DIR).filter((f) => f.endsWith('.svelte'));
@@ -94,6 +104,7 @@ describe('ButtonGroup — a pasted snippet actually renders', () => {
       ...CLIPBOARD_FIXTURES,
       ...CODEHIGHLIGHTED_FIXTURES.map((file) => ({ file })),
       ...COLLAPSIBLE_FIXTURES.map((file) => ({ file })),
+      ...COMMANDPALETTE_FIXTURES.map((file) => ({ file })),
     ]
       .map((f) => f.file)
       .sort();
@@ -103,7 +114,7 @@ describe('ButtonGroup — a pasted snippet actually renders', () => {
   it('fixtures are in sync with the docs source', () => {
     // Cheap freshness guard: the generated files must still carry the imports
     // the docs show. Regenerate with `node scripts/gen-pasted-snippets.mjs`.
-    for (const { file } of [...FIXTURES, ...CHECKBOX_FIXTURES, ...CLIPBOARD_FIXTURES, ...CODEHIGHLIGHTED_FIXTURES.map((file) => ({ file })), ...COLLAPSIBLE_FIXTURES.map((file) => ({ file }))]) {
+    for (const { file } of [...FIXTURES, ...CHECKBOX_FIXTURES, ...CLIPBOARD_FIXTURES, ...CODEHIGHLIGHTED_FIXTURES.map((file) => ({ file })), ...COLLAPSIBLE_FIXTURES.map((file) => ({ file })), ...COMMANDPALETTE_FIXTURES.map((file) => ({ file }))]) {
       const src = readFileSync(join(DIR, file), 'utf8');
       expect(src, `${file} lost its script block`).toContain('<script>');
       expect(src, `${file} lost its barrel import`).toContain("from '@dxd/kumo'");
@@ -285,5 +296,35 @@ describe('Collapsible — a pasted snippet actually renders', () => {
     await new Promise((r) => setTimeout(r, 60));
     expect(trigger.getAttribute('aria-expanded')).toBe('true');
     expect(panel.hasAttribute('hidden')).toBe(false);
+  });
+});
+
+describe('CommandPalette — a pasted snippet actually renders', () => {
+  it.each(COMMANDPALETTE_FIXTURES)('%s renders an opener button', async (file) => {
+    const mod = await import(`./fixtures/pasted/${file}`);
+    const { container } = render(mod.default);
+    const opener = container.querySelector('button');
+    expect(opener, `${file}: no opener button`).toBeTruthy();
+  });
+
+  it('no fixture uses a default import', () => {
+    for (const file of COMMANDPALETTE_FIXTURES) {
+      const src = readFileSync(join(DIR, file), 'utf8');
+      // The granular entry exports named bindings only; a default import is
+      // undefined and the palette never renders.
+      expect(src, `${file} uses a default import`).not.toMatch(
+        /import\s+(CommandPalette|Button|Icon)\s+from/
+      );
+    }
+  });
+
+  it('a pasted snippet opens the palette', async () => {
+    const { fireEvent } = await import('@testing-library/svelte');
+    const mod = await import('./fixtures/pasted/commandpalette-simple.svelte');
+    const { container } = render(mod.default);
+    await fireEvent.click(container.querySelector('button'));
+    await new Promise((r) => setTimeout(r, 200));
+    expect(document.querySelector('input[role="combobox"]')).toBeTruthy();
+    expect(document.querySelector('[role="listbox"]')).toBeTruthy();
   });
 });
