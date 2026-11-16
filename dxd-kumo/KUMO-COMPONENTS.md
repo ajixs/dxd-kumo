@@ -20,7 +20,7 @@ Internal conventions: see `AGENTS.md`.
 
 | Component | Parts | Type | Description |
 | --- | --- | --- | --- |
-| [Autocomplete](#autocomplete) | 3 | Component | Free-form text input with an optional filtered suggestion list. Unlike Combobox, the va... |
+| [Autocomplete](#autocomplete) | 4 | Component | Free-form text input with an optional filtered suggestion list. Unlike Combobox, the va... |
 | [Badge](#badge) | 0 | Component | Small status label for categorizing or highlighting content. |
 | [Banner](#banner) | 0 | Component | Full-width message bar for informational, warning, or error notices. |
 | [Breadcrumbs](#breadcrumbs) | 4 | Component | Navigation breadcrumb trail showing the current page's location in a hierarchy. |
@@ -91,12 +91,14 @@ import Autocomplete from '@dxd/kumo/components/autocomplete';
 
 **Props:** items (required): string[] | object[] = [] · value: string | number | string[] · defaultValue: string | number | string[] · onValueChange: function · open: boolean · onOpenChange: function · filter: (item, inputValue) => boolean | null = contains · label: ReactNode · labelTooltip: ReactNode · description: ReactNode · error: string | { message, match } · required: boolean = false · size: "xs" | "sm" | "base" | "lg" = "base" · side: "top" | "bottom" | "left" | "right" = "bottom" · sideOffset: number = 4 · align: "start" | "center" | "end" = "start" · alignOffset: number · container: HTMLElement · disabled: boolean = false · placeholder: string · class: string · children (required): Snippet
 
-**Parts:** Autocomplete.InputGroup, Autocomplete.Content, Autocomplete.Item
+**Parts:** Autocomplete.InputGroup, Autocomplete.Empty, Autocomplete.Content, Autocomplete.Item
 
 <details><summary>Part props</summary>
 
 - **`Autocomplete.InputGroup`** — Text input trigger of the autocomplete. Registers itself as the floating-layer anchor.
   - placeholder: string · size: "xs" | "sm" | "base" | "lg" = "base" · disabled: boolean · class: string
+- **`Autocomplete.Empty`** — Shown inside Content when no item matches the current input. Renders "No results found." by default; pass children to customise the message.
+  - children: Snippet = "No results found." · class: string
 - **`Autocomplete.Content`** — Dropdown container (Portal + Content). Default max height is min(available height, 24rem); min-width matches the anchor.
   - children (required): Snippet · align: "start" | "center" | "end" = "start" · alignOffset: number · side: "top" | "bottom" | "left" | "right" = "bottom" · sideOffset: number = 4 · container: HTMLElement · class: string
 - **`Autocomplete.Item`** — Individual selectable suggestion row. Shows a check icon when selected.

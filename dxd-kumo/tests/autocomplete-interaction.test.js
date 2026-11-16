@@ -1,12 +1,18 @@
-import { describe, it, expect } from 'vitest';
-import { render, fireEvent } from '@testing-library/svelte';
+import { describe, it, expect, afterEach } from 'vitest';
+import { render, fireEvent, cleanup } from '@testing-library/svelte';
 import Autocomplete from '../src/lib/custom/Autocomplete.svelte';
 import EmptyHost from './AutocompleteEmptyHost.svelte';
 import Host from './AutocompleteSizeHost.svelte';
+import EmptyCustomHost from './AutocompleteEmptyCustomHost.svelte';
+import EmptyDefaultHost from './AutocompleteEmptyDefaultHost.svelte';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const fruits = ['Apple', 'Apricot', 'Avocado', 'Banana', 'Blackberry'];
+
+// Popups are portaled to document.body, so an unmounted suite leaks its Empty /
+// option nodes into the next test. Clean up after every case.
+afterEach(cleanup);
 
 // Autocomplete sits on top of the bits-ui Combobox Root — parts (InputGroup/
 // Content/Item) require the bits-ui context, so they are always rendered
@@ -367,5 +373,68 @@ describe('Autocomplete — every documented part exists and is exported', () => 
       }
     }
     expect(broken, broken.join('\n')).toEqual([]);
+  });
+});
+
+describe('Autocomplete — empty state ("no results")', () => {
+  const DOC = readFileSync(
+    join(process.cwd(), 'src/lib/docs/AutocompleteDoc.svelte'),
+    'utf8'
+  );
+
+  it('every demo renders Autocomplete.Empty inside Content', () => {
+    // Without Empty, Content auto-hides when nothing matches (see
+    // AutocompleteContent: `isEmpty && !ctxRoot.hasEmpty`), so the user gets no
+    // feedback at all. Every Content block must carry it.
+    const contents = DOC.match(/<Autocomplete\.Content>/g)?.length ?? 0;
+    const empties = DOC.match(/<Autocomplete\.Empty \/>/g)?.length ?? 0;
+    expect(contents).toBeGreaterThan(5);
+    expect(empties).toBe(contents);
+  });
+
+  it('Empty is listed in the API reference with a props table', () => {
+    expect(DOC).toContain('<h3>Autocomplete.Empty</h3>');
+    expect(DOC).toContain('<PropsTable component="Autocomplete.Empty" />');
+  });
+
+  it('Empty is in the registry, so PropsTable is not an empty box', async () => {
+    const { getComponentData } = await import('../src/lib/docs/component-registry.js');
+    const entry = getComponentData('Autocomplete.Empty');
+    expect(entry).not.toBeNull();
+    const names = entry.props.map((p) => p.name);
+    expect(names).toContain('children');
+    expect(names).toContain('class');
+  });
+
+  it('Empty renders the built-in message when no item matches', async () => {
+    const { container } = render(EmptyDefaultHost);
+    const input = container.querySelector('input');
+    setInputValue(input, 'zzzz');
+    await new Promise((r) => setTimeout(r, 120));
+    const empty = document.querySelector('[data-kumo-part="empty"]');
+    expect(empty).toBeTruthy();
+    expect(empty.textContent.trim()).toBe('No results found.');
+  });
+
+  it('Empty accepts custom content', async () => {
+    const { container } = render(EmptyCustomHost);
+    const input = container.querySelector('input');
+    setInputValue(input, 'zzzz');
+    await new Promise((r) => setTimeout(r, 120));
+    const empty = document.querySelector('[data-kumo-part="empty"]');
+    expect(empty).toBeTruthy();
+    expect(empty.textContent.trim()).toBe('Nothing matches that.');
+  });
+
+  it('Empty disappears once an item matches again', async () => {
+    const { container } = render(EmptyDefaultHost);
+    const input = container.querySelector('input');
+    setInputValue(input, 'zzzz');
+    await new Promise((r) => setTimeout(r, 120));
+    expect(document.querySelector('[data-kumo-part="empty"]')).toBeTruthy();
+
+    setInputValue(input, 'App');
+    await new Promise((r) => setTimeout(r, 120));
+    expect(document.querySelector('[data-kumo-part="empty"]')).toBeNull();
   });
 });
