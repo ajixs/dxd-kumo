@@ -19,6 +19,7 @@ const OUT = join(ROOT, 'tests/fixtures/pasted');
 /** Docs whose displayed snippets must be renderable on their own. */
 const TARGETS = [
   { doc: 'ButtonGroupDoc.svelte', snippets: 'button-group-snippets.js' },
+  { doc: 'CheckboxDoc.svelte' },
 ];
 
 /** Pull `const <name>Code = \`...\`;` out of a doc file. */

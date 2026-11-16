@@ -20,43 +20,87 @@
   const granularCode = `import { Checkbox } from "@dxd/kumo/components/checkbox";`;
 
   const usageCode = `<script>
-  import { Checkbox } from "@dxd/kumo";
+  import { Checkbox } from '@dxd/kumo';
 <\/script>
 
 <Checkbox label="Accept terms" />`;
 
-  const defaultCode = `<Checkbox label="Enable notifications" />`;
+  const defaultCode = `<script>
+  import { Checkbox } from '@dxd/kumo';
+<\/script>
 
-  const checkedCode = `<Checkbox label="I agree" defaultChecked />`;
+<Checkbox label="Enable notifications" />`;
 
-  const indeterminateCode = `<Checkbox label="Select all" indeterminate />`;
+  const checkedCode = `<script>
+  import { Checkbox } from '@dxd/kumo';
+<\/script>
 
-  const labelFirstCode = `<Checkbox label="Remember me" controlFirst={false} />`;
+<Checkbox label="I agree" defaultChecked />`;
 
-  const disabledCode = `<Checkbox label="Disabled option" disabled />`;
+  const indeterminateCode = `<script>
+  import { Checkbox } from '@dxd/kumo';
+<\/script>
 
-  const errorCode = `<Checkbox label="Invalid option" variant="error" />`;
+<Checkbox label="Select all" indeterminate />`;
 
-  const groupCode = `<Checkbox.Group
+  const labelFirstCode = `<script>
+  import { Checkbox } from '@dxd/kumo';
+<\/script>
+
+<Checkbox label="Remember me" controlFirst={false} />`;
+
+  const disabledCode = `<script>
+  import { Checkbox } from '@dxd/kumo';
+<\/script>
+
+<Checkbox label="Disabled option" disabled />`;
+
+  const errorCode = `<script>
+  import { Checkbox } from '@dxd/kumo';
+<\/script>
+
+<Checkbox label="Invalid option" variant="error" />`;
+
+  const groupCode = `<script>
+  import { Checkbox } from '@dxd/kumo';
+
+  let preferences = $state(['email']);
+<\/script>
+
+<Checkbox.Group
   legend="Email preferences"
   description="Choose how you'd like to receive updates"
-  bind:value
+  bind:value={preferences}
 >
   <Checkbox.Item value="email" label="Email notifications" />
   <Checkbox.Item value="sms" label="SMS notifications" />
   <Checkbox.Item value="push" label="Push notifications" />
 </Checkbox.Group>`;
 
-  const groupErrorCode = `<Checkbox.Group
+  const groupErrorCode = `<script>
+  import { Checkbox } from '@dxd/kumo';
+<\/script>
+
+<Checkbox.Group
   legend="Required preferences"
   error="Please select at least one notification method"
-  defaultValue={[]}
+  value={[]}
 >
   <Checkbox.Item value="email" label="Email" variant="error" />
   <Checkbox.Item value="sms" label="SMS" variant="error" />
 </Checkbox.Group>`;
 
-  const cardCode = `<Checkbox.Group legend="Where should this profile scan?" appearance="card" bind:value>
+  const cardCode = `<script>
+  import { Checkbox } from '@dxd/kumo';
+
+  let scanTargets = $state(['gateway']);
+<\/script>
+
+<Checkbox.Group
+  legend="Where should this profile scan?"
+  appearance="card"
+  bind:value={scanTargets}
+>
   <Checkbox.Item
     value="gateway"
     label="Web traffic"
@@ -79,11 +123,17 @@
   />
 </Checkbox.Group>`;
 
-  const cardHorizontalCode = `<Checkbox.Group
+  const cardHorizontalCode = `<script>
+  import { Checkbox } from '@dxd/kumo';
+
+  let scanTargets = $state(['gateway']);
+<\/script>
+
+<Checkbox.Group
   legend="Where should this profile scan?"
   appearance="card"
   orientation="horizontal"
-  bind:value
+  bind:value={scanTargets}
 >
   <Checkbox.Item value="gateway" label="Web traffic" description="Uploads and downloads through Gateway HTTP policies." />
   <Checkbox.Item value="ai" label="AI prompts" description="Prompts sent to AI apps, and the responses they return." />
@@ -91,14 +141,26 @@
   <Checkbox.Item value="email" label="Outbound email" description="Email leaving your organization." />
 </Checkbox.Group>`;
 
-  const srOnlyCode = `<Checkbox.Group bind:value>
+  const srOnlyCode = `<script>
+  import { Checkbox } from '@dxd/kumo';
+
+  let preferences = $state(['email']);
+<\/script>
+
+<Checkbox.Group bind:value={preferences}>
   <Checkbox.Legend class="sr-only">Notification preferences</Checkbox.Legend>
   <Checkbox.Item value="email" label="Email notifications" />
   <Checkbox.Item value="sms" label="SMS notifications" />
   <Checkbox.Item value="push" label="Push notifications" />
 </Checkbox.Group>`;
 
-  const customLegendCode = `<Checkbox.Group bind:value>
+  const customLegendCode = `<script>
+  import { Checkbox } from '@dxd/kumo';
+
+  let preferences = $state(['email']);
+<\/script>
+
+<Checkbox.Group bind:value={preferences}>
   <Checkbox.Legend class="text-sm font-normal text-kumo-subtle">Notification preferences</Checkbox.Legend>
   <Checkbox.Item value="email" label="Email notifications" />
   <Checkbox.Item value="sms" label="SMS notifications" />
@@ -122,17 +184,13 @@
 
 <h2>Usage</h2>
 
-<p>
-  A control that allows the user to toggle between checked and not checked.
-  Single checkboxes take a <code>label</code> prop and render it in a horizontal
-  layout; groups compose <code>Checkbox.Item</code> children under a shared
-  legend so the fieldset has an accessible name.
-</p>
-
 <h2>Examples</h2>
 
 <h3>Default</h3>
-<p>Checkbox with built-in label. The label automatically displays in a horizontal layout.</p>
+<p>
+  Checkbox with built-in label. The label automatically displays in a horizontal
+  layout (checkbox before label).
+</p>
 <ComponentExample code={defaultCode} controlled>
   <Checkbox label="Enable notifications" bind:checked={defaultChecked} />
 </ComponentExample>
@@ -143,11 +201,13 @@
 </ComponentExample>
 
 <h3>Indeterminate</h3>
+<p>Used for "select all" patterns when some but not all items are selected.</p>
 <ComponentExample code={indeterminateCode} controlled>
   <Checkbox label="Select all" bind:indeterminate={indeterminateDemo} />
 </ComponentExample>
 
 <h3>Label First Layout</h3>
+<p>Use <code>controlFirst={false}</code> to place the label before the checkbox.</p>
 <ComponentExample code={labelFirstCode} controlled>
   <Checkbox label="Remember me" controlFirst={false} bind:checked={labelFirstChecked} />
 </ComponentExample>
@@ -158,11 +218,19 @@
 </ComponentExample>
 
 <h3>Error</h3>
+<p>
+  Error variant provides visual styling (red ring). For error messages, use
+  Checkbox.Group.
+</p>
 <ComponentExample code={errorCode} controlled>
   <Checkbox label="Invalid option" variant="error" />
 </ComponentExample>
 
 <h3>Checkbox Group</h3>
+<p>
+  Group multiple checkboxes with a legend, description, and shared error
+  messages. Uses Checkbox.Group and Checkbox.Item.
+</p>
 <ComponentExample code={groupCode} controlled>
   <Checkbox.Group
     legend="Email preferences"
@@ -176,12 +244,15 @@
 </ComponentExample>
 
 <h3>Checkbox Group with Error</h3>
+<p>
+  Show validation errors at the group level. Error replaces description when
+  present.
+</p>
 <ComponentExample code={groupErrorCode} controlled>
   <Checkbox.Group
     legend="Required preferences"
     error="Please select at least one notification method"
     value={[]}
-    onValueChange={() => {}}
   >
     <Checkbox.Item value="email" label="Email" variant="error" />
     <Checkbox.Item value="sms" label="SMS" variant="error" />
@@ -189,6 +260,12 @@
 </ComponentExample>
 
 <h3>Checkbox Card</h3>
+<p>
+  Use <code>appearance="card"</code> on the group to display each option as a
+  selectable row of a single card, separated by dividers. Combine with the
+  <code>description</code> prop on each item for richer content. Card items place
+  the checkbox after the label unless <code>controlFirst</code> is set.
+</p>
 <ComponentExample code={cardCode} controlled>
   <Checkbox.Group legend="Where should this profile scan?" appearance="card" bind:value={cardPrefs}>
     <Checkbox.Item
@@ -215,6 +292,10 @@
 </ComponentExample>
 
 <h3>Checkbox Card (Horizontal)</h3>
+<p>
+  Combine <code>appearance="card"</code> with <code>orientation="horizontal"</code>
+  to lay the options out in two columns within the same card.
+</p>
 <ComponentExample code={cardHorizontalCode} controlled>
   <Checkbox.Group
     legend="Where should this profile scan?"
@@ -246,6 +327,12 @@
 </ComponentExample>
 
 <h3>Visually Hidden Legend</h3>
+<p>
+  Use <code>Checkbox.Legend</code> with <code>class="sr-only"</code> to keep the
+  legend accessible to screen readers while hiding it visually. This is useful
+  when the group is already labeled by a parent <code>Field</code> or heading, and
+  showing the legend would create a redundant label.
+</p>
 <ComponentExample code={srOnlyCode} controlled>
   <Checkbox.Group bind:value={srOnlyPrefs}>
     <Checkbox.Legend class="sr-only">Notification preferences</Checkbox.Legend>
@@ -256,6 +343,11 @@
 </ComponentExample>
 
 <h3>Custom Legend Styling</h3>
+<p>
+  <code>Checkbox.Legend</code> accepts <code>class</code> for full control over
+  legend presentation. Use it instead of the <code>legend</code> string prop when
+  you need custom typography, colors, or layout.
+</p>
 <ComponentExample code={customLegendCode} controlled>
   <Checkbox.Group bind:value={customLegendPrefs}>
     <Checkbox.Legend class="text-sm font-normal text-kumo-subtle">Notification preferences</Checkbox.Legend>
@@ -305,6 +397,6 @@
 
 <h3>Screen Readers</h3>
 <p>
-  Checkbox.Group uses semantic <code>fieldset</code> and <code>legend</code>
-  elements for proper grouping announcement.
+  Checkbox.Group uses semantic <code>&lt;fieldset&gt;</code> and
+  <code>&lt;legend&gt;</code> elements for proper grouping announcement.
 </p>

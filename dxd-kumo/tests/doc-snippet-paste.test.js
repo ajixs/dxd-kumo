@@ -23,16 +23,38 @@ const FIXTURES = [
   { file: 'buttongroup-sizes.svelte', groups: 3, buttons: 6, label: 'Deploy' },
 ];
 
+/**
+ * Checkbox snippets. Each must render on its own; `bind:value` snippets also
+ * prove they declare the state they bind (a copy-pasted snippet with only an
+ * import fails to compile: "Can only bind to state or props").
+ */
+const CHECKBOX_FIXTURES = [
+  { file: 'checkbox-usage.svelte', checkboxes: 1, fieldsets: 0 },
+  { file: 'checkbox-default.svelte', checkboxes: 1, fieldsets: 0 },
+  { file: 'checkbox-checked.svelte', checkboxes: 1, fieldsets: 0 },
+  { file: 'checkbox-indeterminate.svelte', checkboxes: 1, fieldsets: 0 },
+  { file: 'checkbox-labelfirst.svelte', checkboxes: 1, fieldsets: 0 },
+  { file: 'checkbox-disabled.svelte', checkboxes: 1, fieldsets: 0 },
+  { file: 'checkbox-error.svelte', checkboxes: 1, fieldsets: 0 },
+  { file: 'checkbox-group.svelte', checkboxes: 3, fieldsets: 1 },
+  { file: 'checkbox-grouperror.svelte', checkboxes: 2, fieldsets: 1 },
+  { file: 'checkbox-card.svelte', checkboxes: 4, fieldsets: 1 },
+  { file: 'checkbox-cardhorizontal.svelte', checkboxes: 4, fieldsets: 1 },
+  { file: 'checkbox-sronly.svelte', checkboxes: 3, fieldsets: 1 },
+  { file: 'checkbox-customlegend.svelte', checkboxes: 3, fieldsets: 1 },
+];
+
 describe('ButtonGroup — a pasted snippet actually renders', () => {
   it('has fixtures for every runnable snippet', () => {
     const files = readdirSync(DIR).filter((f) => f.endsWith('.svelte'));
-    expect(files.sort()).toEqual(FIXTURES.map((f) => f.file).sort());
+    const expected = [...FIXTURES, ...CHECKBOX_FIXTURES].map((f) => f.file).sort();
+    expect(files.sort()).toEqual(expected);
   });
 
   it('fixtures are in sync with the docs source', () => {
     // Cheap freshness guard: the generated files must still carry the imports
     // the docs show. Regenerate with `node scripts/gen-pasted-snippets.mjs`.
-    for (const { file } of FIXTURES) {
+    for (const { file } of [...FIXTURES, ...CHECKBOX_FIXTURES]) {
       const src = readFileSync(join(DIR, file), 'utf8');
       expect(src, `${file} lost its script block`).toMatch(/^<script>/);
       expect(src, `${file} lost its barrel import`).toContain("from '@dxd/kumo'");
@@ -114,5 +136,34 @@ describe('AGENTS.md — every example renders, not just compiles', () => {
     const svelteBlocks = [...src.matchAll(/```svelte\n([\s\S]*?)```/g)].map((m) => m[1]);
     const offenders = svelteBlocks.filter((b) => b.includes('<Autocomplete.Root'));
     expect(offenders, 'a code example uses the nonexistent .Root').toEqual([]);
+  });
+});
+
+describe('Checkbox — a pasted snippet actually renders', () => {
+  it.each(CHECKBOX_FIXTURES)('$file renders', async ({ file, checkboxes, fieldsets }) => {
+    const mod = await import(`./fixtures/pasted/${file}`);
+    const { container } = render(mod.default);
+    expect(
+      container.querySelectorAll('[role="checkbox"]').length,
+      `${file}: checkbox count`
+    ).toBe(checkboxes);
+    expect(container.querySelectorAll('fieldset').length, `${file}: fieldset count`).toBe(fieldsets);
+  });
+
+  it('a pasted group snippet renders a real legend', async () => {
+    const mod = await import('./fixtures/pasted/checkbox-group.svelte');
+    const { container } = render(mod.default);
+    const legends = container.querySelectorAll('fieldset > legend');
+    expect(legends.length).toBe(1);
+    expect(legends[0].textContent.trim()).toBe('Email preferences');
+  });
+
+  it('a pasted sr-only legend stays in the accessibility tree', async () => {
+    const mod = await import('./fixtures/pasted/checkbox-sronly.svelte');
+    const { container } = render(mod.default);
+    const legend = container.querySelector('fieldset > legend');
+    expect(legend).toBeTruthy();
+    expect(legend.className).toContain('sr-only');
+    expect(legend.textContent.trim()).toBe('Notification preferences');
   });
 });

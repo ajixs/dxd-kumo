@@ -28,7 +28,7 @@
 </script>
 
 {#if !ctx}
-  <div class={cn('text-base font-medium text-kumo-default', className, klass)}>
+  <legend class={cn('text-base font-medium text-kumo-default', className, klass)}>
     {@render children?.()}
-  </div>
+  </legend>
 {/if}

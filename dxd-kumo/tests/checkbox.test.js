@@ -168,7 +168,10 @@ describe('checkbox contract (upstream parity)', () => {
 
   it('supports sr-only legends through Checkbox.Legend', () => {
     const { container } = render(LegendSrOnlyFixture);
-    const legend = container.querySelector('fieldset div');
+    // A real <legend> inside the fieldset, not a styled <div> — the docs promise
+    // semantic grouping elements, and screen readers only announce a legend.
+    const legend = container.querySelector('fieldset > legend');
+    expect(legend, 'legend must be a <legend> element').toBeTruthy();
     expect(legend.className).toContain('sr-only');
     expect(legend.textContent).toContain('Notification preferences');
   });

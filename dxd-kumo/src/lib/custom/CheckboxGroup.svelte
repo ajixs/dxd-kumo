@@ -123,12 +123,12 @@
 
 <fieldset class={fieldsetClasses} {disabled} aria-labelledby={legend ? legendId : undefined} {...rest}>
   {#if legend}
-    <div id={legendId} class="text-base font-medium text-kumo-default">{legend}</div>
+    <legend id={legendId} class="text-base font-medium text-kumo-default">{legend}</legend>
   {/if}
   {#each legends as entry (entry.id)}
-    <div class={cn('text-base font-medium text-kumo-default', entry.klass)}>
+    <legend class={cn('text-base font-medium text-kumo-default', entry.klass)}>
       {@render entry.children?.()}
-    </div>
+    </legend>
   {/each}
   <BitsCheckbox.Group
     bind:value={primitiveValue}

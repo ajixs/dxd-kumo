@@ -236,7 +236,7 @@ import Checkbox from '@dxd/kumo/components/checkbox';
 
 ```svelte
 <script>
-  import { Checkbox } from "@dxd/kumo";
+  import { Checkbox } from '@dxd/kumo';
 </script>
 
 <Checkbox label="Accept terms" />
