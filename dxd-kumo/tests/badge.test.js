@@ -57,7 +57,18 @@ describe('Badge web parity', () => {
     ]) {
       expect(source).toContain(`>${heading}<`);
     }
-    expect(source).toContain('variant="teal-subtle"');
-    expect(source).toContain('variant="destructive"');
+    // NOTE: teal-subtle and destructive ARE real variants upstream, but
+    // upstream's BadgeColorVariantsDemo does not show them (it lists 7:
+    // neutral/red/green/orange/teal/blue/purple). The demo used to include both,
+    // which was a port-only addition; they are asserted against the variant
+    // table instead of the page.
+    expect(source).not.toContain('variant="teal-subtle"');
+    expect(source).not.toContain('variant="destructive"');
+  });
+
+  it('keeps teal-subtle and destructive available as variants', async () => {
+    const { KUMO_BADGE_VARIANTS } = await import('../src/lib/custom/badge-variants.js');
+    expect(KUMO_BADGE_VARIANTS.variant['teal-subtle']).toBeTruthy();
+    expect(KUMO_BADGE_VARIANTS.variant.destructive).toBeTruthy();
   });
 });

@@ -116,6 +116,10 @@ import Badge from '@dxd/kumo/components/badge';
 ```
 
 ```svelte
+<script>
+  import { Badge } from '@dxd/kumo';
+</script>
+
 <Badge variant="secondary">New</Badge>
 ```
 

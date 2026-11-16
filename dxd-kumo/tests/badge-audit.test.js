@@ -1,0 +1,164 @@
+import { describe, it, expect } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import Badge from '../src/lib/custom/Badge.svelte';
+import {
+  KUMO_BADGE_BASE_STYLES,
+  KUMO_BADGE_VARIANTS,
+  KUMO_BADGE_DOT_COLORS,
+} from '../src/lib/custom/badge-variants.js';
+
+/**
+ * Badge audit against upstream.
+ *
+ * Upstream sources:
+ *   packages/kumo/src/components/badge/badge.tsx   (variants, base styles)
+ *   packages/kumo/src/components/badge/index.ts    (export shape)
+ *   packages/kumo-docs-astro/src/pages/components/badge.mdx
+ *   packages/kumo-docs-astro/src/components/demos/BadgeDemo.tsx
+ *
+ * Findings fixed in this pass:
+ *   1. `components/badge` exported only a default, but upstream (and the docs
+ *      after the fix) use a NAMED export. `import Badge from
+ *      '@dxd/kumo/components/badge'` resolved to undefined.
+ *   2. `KUMO_BADGE_BASE_STYLES` was not exported at all.
+ *   3. The "Other color variants" demo showed 9 badges (added teal-subtle and
+ *      destructive); upstream's demo shows 7.
+ *   4. Prose had been paraphrased away from upstream's wording.
+ */
+const ROOT = process.cwd();
+const DOC = readFileSync(join(ROOT, 'src/lib/docs/BadgeDoc.svelte'), 'utf8');
+
+/** Upstream variant class strings, transcribed from badge.tsx. */
+const UPSTREAM_VARIANTS = {
+  primary: 'bg-kumo-badge-inverted text-kumo-badge-inverted',
+  secondary: 'bg-kumo-fill text-kumo-badge-neutral-subtle',
+  error: 'bg-kumo-danger-tint text-kumo-danger',
+  warning: 'bg-kumo-warning-tint text-kumo-warning',
+  success: 'bg-kumo-success-tint text-kumo-success',
+  destructive: 'bg-kumo-badge-red text-white',
+  info: 'bg-kumo-info-tint text-kumo-info',
+  beta: 'border border-dashed border-kumo-brand bg-transparent text-kumo-link',
+  outline: 'border border-kumo-fill bg-kumo-base text-kumo-default',
+  red: 'bg-kumo-badge-red text-white',
+  green: 'bg-kumo-badge-green text-white',
+  neutral: 'bg-kumo-badge-neutral text-white',
+  orange: 'bg-kumo-badge-orange text-black',
+  purple: 'bg-kumo-badge-purple text-white',
+  teal: 'bg-kumo-badge-teal text-white',
+  'teal-subtle': 'bg-kumo-badge-teal-subtle text-kumo-badge-teal-subtle',
+  blue: 'bg-kumo-badge-blue text-white',
+};
+
+describe('Badge — variants match upstream exactly', () => {
+  it('has exactly the upstream variant set (no missing, no extras)', () => {
+    expect(Object.keys(KUMO_BADGE_VARIANTS.variant).sort()).toEqual(
+      Object.keys(UPSTREAM_VARIANTS).sort()
+    );
+  });
+
+  it('every variant carries the upstream class string', () => {
+    for (const [name, classes] of Object.entries(UPSTREAM_VARIANTS)) {
+      expect(KUMO_BADGE_VARIANTS.variant[name].classes, name).toBe(classes);
+    }
+  });
+
+  it('has the upstream appearance variants', () => {
+    expect(Object.keys(KUMO_BADGE_VARIANTS.appearance).sort()).toEqual(['dot', 'filled']);
+    expect(KUMO_BADGE_VARIANTS.appearance.dot.classes).toBe(
+      'gap-1.5 bg-transparent text-kumo-default ring ring-kumo-hairline'
+    );
+    expect(KUMO_BADGE_VARIANTS.appearance.filled.classes).toBe('');
+  });
+
+  it('exposes KUMO_BADGE_BASE_STYLES verbatim', () => {
+    expect(KUMO_BADGE_BASE_STYLES).toBe(
+      'inline-flex w-fit flex-none shrink-0 items-center justify-self-start gap-1 rounded-full px-2 py-0.5 text-xs font-medium whitespace-nowrap [a:hover_&]:ring [a:hover_&]:ring-current'
+    );
+  });
+
+  it('dot colours cover the four documented variants', () => {
+    expect(Object.keys(KUMO_BADGE_DOT_COLORS).sort()).toEqual([
+      'error',
+      'neutral',
+      'success',
+      'warning',
+    ]);
+  });
+
+  it('the component renders the base styles from the shared module', () => {
+    // Guards against the component drifting from the exported constants.
+    const src = readFileSync(join(ROOT, 'src/lib/custom/Badge.svelte'), 'utf8');
+    expect(src).toContain('KUMO_BADGE_BASE_STYLES');
+    expect(src).toContain('KUMO_BADGE_VARIANTS');
+    // the old hard-coded class blob must not come back
+    expect(src).not.toContain('inline-flex w-fit flex-none shrink-0 items-center');
+  });
+});
+
+describe('Badge — granular export shape matches upstream', () => {
+  it('exports Badge as a NAMED export, like upstream index.ts', async () => {
+    // upstream: export { Badge, KUMO_BADGE_BASE_STYLES, type BadgeVariant }
+    const mod = await import('../src/lib/components/badge.js');
+    expect(mod.Badge).toBeTruthy();
+    expect(typeof mod.KUMO_BADGE_BASE_STYLES).toBe('string');
+  });
+
+  it('the docs teach the named import, not a default one', () => {
+    expect(DOC).toContain("import { Badge } from '@dxd/kumo/components/badge'");
+    expect(DOC).not.toContain("import Badge from '@dxd/kumo/components/badge'");
+  });
+});
+
+describe('Badge — page structure and demo contents match upstream', () => {
+  it('keeps the upstream heading sequence', () => {
+    const up = [
+      'Installation', 'Barrel', 'Granular', 'Usage', 'Examples',
+      'Primary Badges', 'Other color variants', 'Dot badges',
+      'In a sentence', 'With an icon', 'Linked badge', 'API Reference',
+    ];
+    const port = [...DOC.matchAll(/<h([23])[^>]*>(.*?)<\/h\1>/g)].map((m) =>
+      m[2].replace(/<[^>]+>/g, '').trim()
+    );
+    expect(port).toEqual(up);
+  });
+
+  it('has 7 ComponentExamples like upstream', () => {
+    expect((DOC.match(/<ComponentExample/g) ?? []).length).toBe(7);
+  });
+
+  it('the colour demo lists upstream\'s 7 variants in order', () => {
+    // Upstream BadgeColorVariantsDemo: neutral, red, green, orange, teal, blue, purple
+    const live = DOC.slice(DOC.indexOf('<h3>Other color variants</h3>'), DOC.indexOf('<h3>Dot badges</h3>'));
+    const variants = [...live.matchAll(/<Badge variant="([a-z-]+)">/g)].map((m) => m[1]);
+    expect(variants).toEqual(['neutral', 'red', 'green', 'orange', 'teal', 'blue', 'purple']);
+  });
+
+  it('the semantic demo lists upstream\'s 8 variants in order', () => {
+    const live = DOC.slice(DOC.indexOf('<h3>Primary Badges</h3>'), DOC.indexOf('<h3>Other color variants</h3>'));
+    const variants = [...live.matchAll(/<Badge variant="([a-z-]+)">/g)].map((m) => m[1]);
+    expect(variants).toEqual([
+      'primary', 'secondary', 'error', 'success', 'warning', 'info', 'outline', 'beta',
+    ]);
+  });
+
+  it('the dot demo lists the four supported variants', () => {
+    const live = DOC.slice(DOC.indexOf('<h3>Dot badges</h3>'), DOC.indexOf('<h3>In a sentence</h3>'));
+    const variants = [...live.matchAll(/<Badge variant="([a-z-]+)" appearance="dot">/g)].map((m) => m[1]);
+    expect(variants).toEqual(['success', 'warning', 'error', 'neutral']);
+  });
+
+  it('keeps upstream prose for the sections that explain behaviour', () => {
+    expect(DOC).toContain(
+      "Other color variants for specific products/use cases where the semantic badges aren't enough to convey intended meaning or status."
+    );
+    expect(DOC).toContain('Supported with <code>success</code>, <code>warning</code>, <code>error</code>, and <code>neutral</code> variants.');
+    expect(DOC).toContain('Wrap a badge in <code>Link</code> to make it navigable.');
+  });
+
+  it('shows no React-only wording or syntax', () => {
+    for (const bad of ['React element', 'className', '{(item) =>', 'onValueChange']) {
+      expect(DOC, `still mentions ${bad}`).not.toContain(bad);
+    }
+  });
+});
