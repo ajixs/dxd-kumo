@@ -188,3 +188,84 @@ describe('Button — registry is written for Svelte, not React', () => {
     expect(types).not.toContain('@phosphor-icons/react');
   });
 });
+
+describe('Button — behaviour matches the documented props', () => {
+  /**
+   * Verified in a real browser too (sizes render 20/26/36/40px, icon-only is
+   * 36x36 with 8px vs fully-round radius, every `title` tooltip opens on hover).
+   * These jsdom assertions keep the contract from drifting.
+   */
+  it.each([
+    ['xs', 'h-5'],
+    ['sm', 'h-6.5'],
+    ['base', 'h-9'],
+    ['lg', 'h-10'],
+  ])('size=%s applies %s', async (size, cls) => {
+    const { render } = await import('@testing-library/svelte');
+    const { default: Button } = await import('../src/lib/custom/Button.svelte');
+    const { container } = render(Button, { props: { size, variant: 'secondary' } });
+    expect(container.querySelector('button').className).toContain(cls);
+  });
+
+  it('loading disables the button and renders a spinner', async () => {
+    const { render } = await import('@testing-library/svelte');
+    const { default: Button } = await import('../src/lib/custom/Button.svelte');
+    const { container } = render(Button, { props: { loading: true } });
+    const btn = container.querySelector('button');
+    expect(btn.disabled).toBe(true);
+    expect(btn.querySelectorAll('svg').length).toBeGreaterThan(0);
+  });
+
+  it('disabled renders a disabled button', async () => {
+    const { render } = await import('@testing-library/svelte');
+    const { default: Button } = await import('../src/lib/custom/Button.svelte');
+    const { container } = render(Button, { props: { disabled: true } });
+    expect(container.querySelector('button').disabled).toBe(true);
+  });
+
+  it('shape=square and shape=circle differ only in radius', async () => {
+    const { render } = await import('@testing-library/svelte');
+    const { default: Button } = await import('../src/lib/custom/Button.svelte');
+    const square = render(Button, { props: { shape: 'square', variant: 'secondary' } });
+    const squareCls = square.container.querySelector('button').className;
+    expect(squareCls).toContain('p-0');
+    expect(squareCls).not.toContain('rounded-full');
+
+    const circle = render(Button, { props: { shape: 'circle', variant: 'secondary' } });
+    const circleCls = circle.container.querySelector('button').className;
+    expect(circleCls).toContain('p-0');
+    expect(circleCls).toContain('rounded-full');
+  });
+
+  it('LinkButton renders an anchor and handles `external`', async () => {
+    const { render } = await import('@testing-library/svelte');
+    const { default: LinkButton } = await import('../src/lib/custom/LinkButton.svelte');
+    const { container } = render(LinkButton, {
+      props: { href: 'https://developers.cloudflare.com', external: true },
+    });
+    const a = container.querySelector('a');
+    expect(a.getAttribute('href')).toBe('https://developers.cloudflare.com');
+    expect(a.getAttribute('target')).toBe('_blank');
+    expect(a.getAttribute('rel')).toContain('noopener');
+  });
+
+  it('a disabled LinkButton renders a non-interactive button, not an anchor', async () => {
+    const { render } = await import('@testing-library/svelte');
+    const { default: LinkButton } = await import('../src/lib/custom/LinkButton.svelte');
+    const { container } = render(LinkButton, { props: { href: '/components/link', disabled: true } });
+    expect(container.querySelector('a')).toBeNull();
+    const btn = container.querySelector('button');
+    expect(btn).toBeTruthy();
+    expect(btn.disabled).toBe(true);
+  });
+
+  it('the title prop makes the button itself the tooltip trigger', async () => {
+    const { render } = await import('@testing-library/svelte');
+    const { default: Button } = await import('../src/lib/custom/Button.svelte');
+    const { container } = render(Button, { props: { title: 'Create a new Worker' } });
+    // no nested button: the trigger IS the button (verified in-browser that the
+    // tooltip opens with the title text)
+    expect(container.querySelectorAll('button').length).toBe(1);
+    expect(container.querySelector('button').hasAttribute('data-tooltip-trigger')).toBe(true);
+  });
+});
