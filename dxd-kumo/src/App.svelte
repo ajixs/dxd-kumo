@@ -11,6 +11,7 @@ import ToastDoc from './lib/docs/ToastDoc.svelte';
   import TooltipDoc from './lib/docs/TooltipDoc.svelte';
   import ButtonDoc from './lib/docs/ButtonDoc.svelte';
   import StubDoc from './lib/docs/StubDoc.svelte';
+  import SidebarDoc from './lib/docs/SidebarDoc.svelte';
   import InstallationDoc from './lib/docs/InstallationDoc.svelte';
   import ColorsSemanticDoc from './lib/docs/SemanticColorsDoc.svelte';
   import AccessibilityDoc from './lib/docs/AccessibilityDoc.svelte';
@@ -77,7 +78,7 @@ import ResourceListDoc from './lib/docs/ResourceListDoc.svelte';
   const PAGES = { loader: LoaderDoc, tooltip: TooltipDoc, button: ButtonDoc, label: LabelDoc, field: FieldDoc, input: InputDoc, 'input-area': InputAreaDoc, 'input-group': InputGroupDoc, text: TextDoc, 'layer-card': LayerCardDoc, icon: IconDoc, badge: BadgeDoc, grid: GridDoc, meter: MeterDoc, collapsible: CollapsibleDoc, code: CodeDoc, 'code-highlighted': CodeHighlightedDoc, 'cloudflare-logo': CloudflareLogoDoc, surface: SurfaceDoc, link: LinkDoc, 'button-group': ButtonGroupDoc, dropdown: DropdownDoc, popover: PopoverDoc, radio: RadioDoc, switch: SwitchDoc,  checkbox: CheckboxDoc, slider: SliderDoc, select: SelectDoc, 'sensitive-input': SensitiveInputDoc, 'tag-input': TagInputDoc, 'date-picker': DatePickerDoc, combobox: ComboboxDoc, tabs: TabsDoc, 'table-of-contents': TableOfContentsDoc, autocomplete: AutocompleteDoc, 'command-palette': CommandPaletteDoc, 'skeleton-line': SkeletonLineDoc, banner: BannerDoc, dialog: DialogDoc, breadcrumbs: BreadcrumbsDoc, pagination: PaginationDoc, toolbar: ToolbarDoc, 'layer-dialog': LayerDialogDoc, toast: ToastDoc, empty: EmptyDoc, 'clipboard-text': ClipboardTextDoc, 'inline-copy-text': InlineCopyTextDoc, table: TableDoc, flow: FlowDoc, 'charts': ChartsDoc, 'charts/timeseries': TimeseriesDoc, 'charts/custom': CustomChartDoc, 'charts/maps': MapsDoc, 'charts/sankey': SankeyDoc, 'charts/colors': ColorsDoc, 'blocks/page-header': PageHeaderDoc, 'blocks/delete-resource': DeleteResourceDoc, 'blocks/resource-list': ResourceListDoc,
     installation: InstallationDoc, colors: ColorsSemanticDoc, accessibility: AccessibilityDoc,
     cli: CliDoc, contributing: ContributingDoc, registry: RegistryDoc, streaming: StreamingDoc,
-    figma: FigmaDoc, 'components-vs-blocks': ComponentsVsBlocksDoc } ;
+    figma: FigmaDoc, 'components-vs-blocks': ComponentsVsBlocksDoc, sidebar: SidebarDoc } ;
 
   let current = $state(
     typeof location !== 'undefined' && location.hash ? location.hash.slice(1) : 'loader'

@@ -1737,6 +1737,14 @@ import DeleteResource from '@dxd/kumo/components/delete-resource';
 Registry keys that are not a top-level nav component. Mostly deprecated or
 chart internals. Import from the barrel with the exact name below.
 
+- **`Sidebar`** — Responsive navigation panel with expand/collapse, resize, mobile sheet, and collapsible sections.
+  - children: Snippet · className: string · contentClassName: string · fullScreenOnMobile: boolean = false
+- **`Sidebar.Provider`** — Manages expand/collapse state and mobile detection; renders the flex wrapper with the width custom properties.
+  - defaultOpen: boolean = true · open: boolean · onOpenChange: function · onOpenChangeComplete: function · variant: "sidebar" | "floating" | "inset" = "sidebar" · side: "left" | "right" = "left" · collapsible: "icon" | "offcanvas" | "none" = "icon" · resizable: boolean = false · defaultWidth: number = 256 · minWidth: number = 200 · maxWidth: number = 480 · onWidthChange: function · contained: boolean = false · peekable: boolean = false · animationDuration: number = 250 · mobileBreakpoint: number = 768 · className: string · style: string
+- **`Sidebar.MenuSubButton`** — Button inside a sub-menu for nested navigation; auto-wraps in an <li>.
+  - active: boolean = false · href: string · target: string · className: string · children: Snippet
+- **`Sidebar.MenuButton`** — Primary interactive element inside a menu item; renders as a button or link, auto-wrapped in an <li>.
+  - icon: Component | Snippet | string · active: boolean = false · size: "base" | "sm" = "base" · href: string · target: string · tooltip: string · itemId: string · className: string · children: Snippet
 - **`RefreshButton`** — Icon-only refresh button with spinning animation while loading.
   - aria-label: string = "Refresh" · loading: boolean · size: "xs" | "sm" | "base" | "lg" = "base"
 - **`Code`** — Simple code display without syntax highlighting. Deprecated — use CodeHighlighted for highlighted code.

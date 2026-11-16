@@ -402,3 +402,42 @@ export {
   KUMO_DELETE_RESOURCE_DEFAULT_VARIANTS,
 } from './delete-resource-variants.js';
 export { default as ResourceList } from './ResourceList.svelte';
+
+// Compound (namespace) export: `<Sidebar.Provider|Root|Header|Content|Footer|…>`.
+import Sidebar from './sidebar-compound.js';
+export { Sidebar };
+export {
+  SidebarRoot,
+  SidebarProvider,
+  SidebarHeader,
+  SidebarContent,
+  SidebarFooter,
+  SidebarLoading,
+  SidebarGroup,
+  SidebarGroupLabel,
+  SidebarMenu,
+  SidebarMenuItem,
+  SidebarMenuButton,
+  SidebarMenuBadge,
+  SidebarMenuSub,
+  SidebarMenuSubItem,
+  SidebarMenuSubButton,
+  SidebarSeparator,
+  SidebarTrigger,
+  SidebarClose,
+  SidebarRail,
+  SidebarResizeHandle,
+  SidebarPanelIcon,
+  SidebarMenuChevron,
+  SidebarCollapsible,
+  SidebarCollapsibleTrigger,
+  SidebarCollapsibleContent,
+  SidebarSlidingViews,
+  SidebarSlidingView,
+  useSidebar,
+} from './sidebar-compound.js';
+export {
+  KUMO_SIDEBAR_VARIANTS,
+  KUMO_SIDEBAR_DEFAULT_VARIANTS,
+  KUMO_SIDEBAR_STYLING,
+} from './sidebar-variants.js';
