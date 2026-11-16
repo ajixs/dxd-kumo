@@ -45,8 +45,8 @@ Komponen UI Svelte 5 (runes) di atas bits-ui, dipaketkan sebagai `@dxd/kumo`.
 | Halaman dokumen (hash route) | `src/lib/docs/*Doc.svelte` (69 file) |
 | Komponen pendukung dokumen | `src/lib/docs/*.svelte` (ComponentExample, Snippet, PropsTable, ColorTokenReference, …) |
 | Sumber props tiap halaman | `src/lib/docs/component-registry.js` (166 key) |
-| Test | `tests/*.test.js` (98 file) |
-| Snippet hasil tempel (fixture) | `tests/fixtures/pasted/*.svelte` (32, hasil generate) |
+| Test | `tests/*.test.js` (99 file) |
+| Snippet hasil tempel (fixture) | `tests/fixtures/pasted/*.svelte` (40, hasil generate) |
 | Token warna | `src/tokens.css` |
 | Daftar token (hasil generate) | `src/lib/docs/color-tokens.js` |
 | CSS shell dokumen | `src/app.css` |
@@ -591,6 +591,94 @@ pernah terpotong. Demo di dokumen membungkusnya dengan `class="w-80"` atau
 `class="w-full max-w-md"` supaya bentuknya masuk akal. Kalau kamu menulis demo
 baru, lakukan hal yang sama, dan pastikan snippet menampilkan pembungkus yang
 sama.
+
+## Collapsible
+
+Disclosure: tombol yang membuka dan menutup satu bagian konten, dengan animasi
+tinggi.
+
+```svelte
+<script>
+  import { Collapsible } from '@dxd/kumo';
+
+  let open = $state(false);
+</script>
+
+<Collapsible.Root bind:open>
+  <Collapsible.DefaultTrigger>Show details</Collapsible.DefaultTrigger>
+  <Collapsible.DefaultPanel>
+    Content with border-left accent styling.
+  </Collapsible.DefaultPanel>
+</Collapsible.Root>
+```
+
+Bagian: `Root`, `Trigger`, `Panel`, `DefaultTrigger`, `DefaultPanel`.
+
+### Root
+
+| Prop | Nilai | Default |
+| --- | --- | --- |
+| `open` | boolean (`bind:open`) | — |
+| `defaultOpen` | boolean | `false` |
+| `onOpenChange` | `(open: boolean) => void` | — |
+| `disabled` | boolean | `false` |
+| `class` | string | `''` |
+
+### Trigger dan Panel
+
+| Bagian | Prop |
+| --- | --- |
+| `Trigger` | `render` (snippet yang menerima props primitif), `class` |
+| `Panel` | `keepMounted`, `forceMount`, `class` |
+| `DefaultTrigger` | `children`, `class` |
+| `DefaultPanel` | `children`, `keepMounted`, `class` |
+
+`DefaultTrigger` sudah membawa label teks plus ikon caret yang berputar 180°
+saat terbuka. `DefaultPanel` menambahkan aksen border kiri dan spasi standar.
+
+Perilaku yang perlu diketahui:
+
+- **Panel yang tertutup benar-benar disembunyikan.** Ini yang tadinya bug:
+  dengan `keepMounted`, bits-ui membiarkan atribut `hidden` kosong, jadi panel
+  tetap terlihat penuh setelah ditutup. Sekarang kedua panel menulis `hidden`
+  sendiri, dan baru melakukannya setelah transisi keluar selesai supaya animasi
+  tutupnya tetap jalan.
+- `keepMounted` menyimpan panel di DOM sehingga isinya tidak hilang: nilai input,
+  posisi scroll, state komponen anak. Panelnya tetap `hidden` saat tertutup.
+- Transisi tinggi memakai
+  `var(--collapsible-panel-height, var(--bits-collapsible-content-height, auto))`.
+  Nama pertama diisi `DefaultPanel` (sudah termasuk margin pembungkus), nama
+  kedua disediakan bits-ui. Kalau hanya memakai nama Base UI, `Panel` polos tidak
+  punya nilainya dan tidak ada transisi sama sekali.
+- Trigger memakai `<button>` dengan `aria-expanded` dan `aria-controls`. Enter
+  dan Space sama-sama men-toggle.
+- Panel tertutup juga `aria-hidden="true"` dan `inert`, jadi isinya tidak bisa
+  di-Tab.
+- `render` di `Trigger` adalah padanan Svelte dari prop `render` upstream:
+
+```svelte
+<script>
+  import { Button, Collapsible } from '@dxd/kumo';
+
+  let open = $state(false);
+</script>
+
+<Collapsible.Root bind:open>
+  <Collapsible.Trigger>
+    {#snippet render(props)}
+      <Button variant="secondary" size="sm" {...props}>
+        {open ? 'Hide details' : 'Show details'}
+      </Button>
+    {/snippet}
+  </Collapsible.Trigger>
+  <Collapsible.Panel class="mt-3 rounded-lg bg-kumo-tint p-4">
+    Custom styled panel content.
+  </Collapsible.Panel>
+</Collapsible.Root>
+```
+
+Untuk pola accordion, pegang satu nilai `active` dan buka hanya item yang cocok.
+Jangan pakai `bind:open` per item, karena itu membiarkan banyak item terbuka.
 
 ## CodeHighlighted
 
