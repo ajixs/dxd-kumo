@@ -187,8 +187,28 @@
   const loadingLineCode = `<TimeseriesChart echarts={echarts} data={[]} loading xAxisName="Time (UTC)" yAxisName="Count" />`;
 
   const legendClickCode = `<script>
-  let chart;
-  let hidden = {};
+  import { TimeseriesChart, ChartLegend } from '@dxd/kumo';
+  import * as echarts from 'echarts/core';
+  import { LineChart } from 'echarts/charts';
+  import {
+    AxisPointerComponent, GridComponent, LegendComponent,
+    MarkLineComponent, ToolboxComponent, TooltipComponent,
+  } from 'echarts/components';
+  import { CanvasRenderer } from 'echarts/renderers';
+
+  echarts.use([
+    LineChart, AxisPointerComponent, GridComponent, LegendComponent,
+    MarkLineComponent, ToolboxComponent, TooltipComponent, CanvasRenderer,
+  ]);
+
+  const start = Date.UTC(2026, 0, 1);
+  const data = [
+    { name: 'P99', color: '#FC574A', data: [124, 110, 132, 118].map((value, i) => [start + i * 60000, value]) },
+    { name: 'P95', color: '#F8A054', data: [76, 68, 82, 72].map((value, i) => [start + i * 60000, value]) },
+  ];
+
+  let chart = $state(null);
+  let hidden = $state({});
 
   const series = [
     { name: 'P99', color: '#FC574A', value: '124', unit: 'ms' },
@@ -241,8 +261,28 @@
 />`;
 
   const legendHighlightCode = `<script>
-  let chart;
-  let hovered = null;
+  import { TimeseriesChart, ChartLegend } from '@dxd/kumo';
+  import * as echarts from 'echarts/core';
+  import { LineChart } from 'echarts/charts';
+  import {
+    AxisPointerComponent, GridComponent, LegendComponent,
+    MarkLineComponent, ToolboxComponent, TooltipComponent,
+  } from 'echarts/components';
+  import { CanvasRenderer } from 'echarts/renderers';
+
+  echarts.use([
+    LineChart, AxisPointerComponent, GridComponent, LegendComponent,
+    MarkLineComponent, ToolboxComponent, TooltipComponent, CanvasRenderer,
+  ]);
+
+  const start = Date.UTC(2026, 0, 1);
+  const data = [
+    { name: 'P99', color: '#FC574A', data: [124, 110, 132, 118].map((value, i) => [start + i * 60000, value]) },
+    { name: 'P95', color: '#F8A054', data: [76, 68, 82, 72].map((value, i) => [start + i * 60000, value]) },
+  ];
+
+  let chart = $state(null);
+  let hovered = $state(null);
 
   const series = [
     { name: 'P99', color: '#FC574A', value: '124', unit: 'ms' },
