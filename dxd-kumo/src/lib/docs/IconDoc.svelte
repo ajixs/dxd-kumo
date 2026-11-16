@@ -1,5 +1,6 @@
 <script>
   import Icon from '../custom/Icon.svelte';
+  import { copyText } from '../custom/clipboard.js';
   import { ICON_PATHS } from '../custom/icon-paths.js';
   import Snippet from './Snippet.svelte';
   import PropsTable from './PropsTable.svelte';
@@ -36,14 +37,9 @@
 
   async function copyName(name) {
     try {
-      await navigator.clipboard.writeText(name);
+      await copyText(name);
     } catch {
-      const ta = document.createElement('textarea');
-      ta.value = name;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      ta.remove();
+      // Nothing to copy into — leave the grid silent.
     }
     copied = name;
     clearTimeout(timer);

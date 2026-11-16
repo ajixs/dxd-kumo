@@ -1,5 +1,6 @@
 <script>
   import Icon from '../custom/Icon.svelte';
+  import { copyText } from '../custom/clipboard.js';
   let { align = 'end' } = $props();
 
   const COPIED_FEEDBACK_MS = 2000;
@@ -22,14 +23,10 @@
   async function copyPage() {
     const url = getMarkdownUrl();
     try {
-      await navigator.clipboard.writeText(url);
+      await copyText(url);
     } catch {
-      const ta = document.createElement('textarea');
-      ta.value = url;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      ta.remove();
+      // Nothing to copy into — skip the feedback.
+      return;
     }
     copied = true;
     clearTimeout(timer);

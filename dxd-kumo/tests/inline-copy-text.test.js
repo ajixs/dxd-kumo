@@ -190,11 +190,23 @@ describe('InlineCopyText', () => {
   });
 
   it.each([true, false])('handles HTTP clipboard fallback success=%s', async (success) => {
+    // Non-secure origin: `navigator.clipboard` is gone, so `copyText` goes
+    // through `document.execCommand('copy')`. The shared util writes the payload
+    // through the `copy` event (a modal focus trap makes textarea.select()
+    // unreliable), so the mock has to fire that event like a browser would.
     Object.defineProperty(navigator, 'clipboard', { configurable: true, value: undefined });
     const original = Object.getOwnPropertyDescriptor(document, 'execCommand');
-    let selectedValue;
+    let deliveredValue;
     Object.defineProperty(document, 'execCommand', { configurable: true, value: vi.fn(() => {
-      selectedValue = document.querySelector('textarea').value;
+      if (success) {
+        document.dispatchEvent(
+          Object.assign(new Event('copy', { bubbles: true }), {
+            clipboardData: {
+              setData: (_type, value) => { deliveredValue = value; },
+            },
+          }),
+        );
+      }
       return success;
     }) });
     const warning = vi.spyOn(console, 'warn').mockImplementation(() => {});
@@ -204,8 +216,12 @@ describe('InlineCopyText', () => {
       button.focus();
       await fireEvent.click(button);
       await tick();
-      expect(selectedValue).toBe('database-123');
+      await Promise.resolve();
+      await Promise.resolve();
+      if (success) expect(deliveredValue).toBe('database-123');
       expect(button.getAttribute('aria-label')).toBe(success ? 'Copied' : 'Copy to clipboard');
+      // The fallback writes through the copy event, so it never steals focus
+      // and never injects a helper textarea.
       expect(document.activeElement).toBe(button);
       expect(document.querySelector('textarea')).toBeNull();
     } finally {

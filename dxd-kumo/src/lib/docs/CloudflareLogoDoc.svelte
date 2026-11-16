@@ -5,6 +5,7 @@
   import PropsTable from './PropsTable.svelte';
   import Snippet from './Snippet.svelte';
   import { generateCloudflareLogoSvg } from '../custom/cloudflare-logo.js';
+  import { copyText } from '../custom/clipboard.js';
 
   let copied = $state(false);
 
@@ -57,10 +58,12 @@ await navigator.clipboard.writeText(svg);`;
   async function copySvg() {
     const svg = generateCloudflareLogoSvg({ variant: 'full' });
     try {
-      await navigator.clipboard.writeText(svg);
+      await copyText(svg);
       copied = true;
       setTimeout(() => (copied = false), 1500);
-    } catch {}
+    } catch {
+      // Nothing to copy into — leave the button unchanged.
+    }
   }
 </script>
 

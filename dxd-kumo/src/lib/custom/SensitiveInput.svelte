@@ -14,6 +14,7 @@
   import { inputVariants } from './input-variants.js';
   import { normalizeFieldError, uniqueId } from './field-variants.js';
   import { useCopyFeedback } from './use-copy-feedback.svelte.js';
+  import { copyText } from './clipboard.js';
   import Field from './Field.svelte';
   import Icon from './Icon.svelte';
 
@@ -96,45 +97,8 @@
     const text = currentValue;
     const didCopy = await runCopy(
       async (isCurrent) => {
-        try {
-          if (
-            typeof navigator !== 'undefined' &&
-            navigator.clipboard &&
-            typeof navigator.clipboard.writeText === 'function'
-          ) {
-            await navigator.clipboard.writeText(text);
-            return;
-          }
-        } catch {
-          // Fall through to the manual fallback.
-        }
-
         if (!isCurrent()) return;
-
-        if (typeof document === 'undefined') {
-          throw new Error('Clipboard API is unavailable');
-        }
-
-        const textarea = document.createElement('textarea');
-        textarea.value = text;
-        textarea.setAttribute('readonly', '');
-        textarea.style.position = 'absolute';
-        textarea.style.left = '-9999px';
-        document.body.appendChild(textarea);
-        const selection = document.getSelection();
-        const previousRange = selection?.rangeCount ? selection.getRangeAt(0) : null;
-        textarea.select();
-        try {
-          if (!document.execCommand('copy')) {
-            throw new Error('Copy command was not accepted');
-          }
-        } finally {
-          document.body.removeChild(textarea);
-          if (previousRange) {
-            selection?.removeAllRanges();
-            selection?.addRange(previousRange);
-          }
-        }
+        await copyText(text);
       },
       (err) => console.warn('Clipboard copy failed', err),
     );

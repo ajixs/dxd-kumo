@@ -5,6 +5,7 @@
   import Button from './Button.svelte';
   import Icon from './Icon.svelte';
   import { useCopyFeedback } from './use-copy-feedback.svelte.js';
+  import { copyText } from './clipboard.js';
 
   let { text = '' } = $props();
 
@@ -14,7 +15,7 @@
     if (!text) return;
 
     await copyFeedback.runCopy(
-      () => navigator.clipboard.writeText(text),
+      () => copyText(text),
       (error) => console.error('Failed to copy deeplink', error)
     );
   }

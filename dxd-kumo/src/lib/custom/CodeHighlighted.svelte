@@ -2,6 +2,7 @@
   import { cn } from '../../utils/cn.js';
   import Button from './Button.svelte';
   import { useCopyFeedback } from './use-copy-feedback.svelte.js';
+  import { copyText } from './clipboard.js';
   import { CODE_LANG_MAP, getCodeHighlighter } from '../docs/code-highlighter.js';
 
   let {
@@ -48,20 +49,7 @@
   }
 
   async function copy() {
-    await copyFeedback.runCopy(async () => {
-      try {
-        await navigator.clipboard.writeText(code);
-        return true;
-      } catch {
-        const textarea = document.createElement('textarea');
-        textarea.value = code;
-        document.body.appendChild(textarea);
-        textarea.select();
-        document.execCommand('copy');
-        textarea.remove();
-        return true;
-      }
-    });
+    await copyFeedback.runCopy(() => copyText(code));
   }
 </script>
 

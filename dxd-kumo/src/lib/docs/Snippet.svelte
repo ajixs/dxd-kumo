@@ -1,5 +1,6 @@
 <script>
   import Icon from '../custom/Icon.svelte';
+  import { copyText } from '../custom/clipboard.js';
   import { CODE_LANG_MAP, getCodeHighlighter } from './code-highlighter.js';
 
   let { code = '', lang = 'svelte', editable = false, onDraftChange = null } = $props();
@@ -46,14 +47,10 @@
 
   async function copy() {
     try {
-      await navigator.clipboard.writeText(editing ? editDraft : code);
+      await copyText(editing ? editDraft : code);
     } catch {
-      const ta = document.createElement('textarea');
-      ta.value = editing ? editDraft : code;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      ta.remove();
+      // Nothing to copy into — skip the feedback.
+      return;
     }
     copied = true;
     clearTimeout(timer);

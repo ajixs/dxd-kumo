@@ -22,6 +22,7 @@
     COPIED_FEEDBACK_MS,
   } from './clipboard-text-variants.js';
   import { resolveVariant } from '../../utils/resolve-variant.js';
+  import { copyText } from './clipboard.js';
 
   let {
     text,
@@ -122,36 +123,7 @@
 
   async function copyToClipboard() {
     try {
-      const value = textToCopy ?? text;
-      if (
-        typeof navigator !== 'undefined' &&
-        navigator.clipboard &&
-        typeof navigator.clipboard.writeText === 'function'
-      ) {
-        await navigator.clipboard.writeText(value);
-      } else if (typeof document !== 'undefined') {
-        // Fallback for older browsers
-        const textarea = document.createElement('textarea');
-        textarea.value = value;
-        textarea.setAttribute('readonly', '');
-        textarea.style.position = 'absolute';
-        textarea.style.left = '-9999px';
-        document.body.appendChild(textarea);
-        const selection = document.getSelection();
-        const previousRange = selection?.rangeCount
-          ? selection.getRangeAt(0)
-          : null;
-        textarea.select();
-        try {
-          document.execCommand('copy');
-        } finally {
-          document.body.removeChild(textarea);
-          if (previousRange) {
-            selection?.removeAllRanges();
-            selection?.addRange(previousRange);
-          }
-        }
-      }
+      await copyText(textToCopy ?? text);
 
       copied = true;
 

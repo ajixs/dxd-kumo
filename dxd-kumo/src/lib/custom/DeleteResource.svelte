@@ -6,6 +6,7 @@
   import Icon from './Icon.svelte';
   import { cn } from '../../utils/cn.js';
   import { useCopyFeedback } from './use-copy-feedback.svelte.js';
+  import { copyText } from './clipboard.js';
   import { KUMO_DELETE_RESOURCE_DEFAULT_VARIANTS } from './delete-resource-variants.js';
 
   /**
@@ -58,7 +59,7 @@
   async function handleCopy() {
     if (!open) return;
     await copyFeedback.runCopy(
-      () => navigator.clipboard.writeText(resourceName),
+      () => copyText(resourceName),
       (error) => console.warn('Clipboard copy failed', error)
     );
   }

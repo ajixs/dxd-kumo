@@ -4,6 +4,7 @@
   import Icon from './Icon.svelte';
   import Text from './Text.svelte';
   import { useCopyFeedback } from './use-copy-feedback.svelte.js';
+  import { copyText } from './clipboard.js';
   import { emptyVariants } from './empty-variants.js';
 
   let {
@@ -22,7 +23,7 @@
     if (!commandLine) return;
 
     await copyFeedback.runCopy(
-      () => navigator.clipboard.writeText(commandLine),
+      () => copyText(commandLine),
       (error) => console.warn('Clipboard copy failed', error),
     );
   }
