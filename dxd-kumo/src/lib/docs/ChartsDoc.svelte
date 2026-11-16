@@ -59,7 +59,9 @@ import {
   AxisPointerComponent,
   BrushComponent,
   GridComponent,
+  LegendComponent,
   MarkLineComponent,
+  ToolboxComponent,
   TooltipComponent,
 } from "echarts/components";
 import { CanvasRenderer } from "echarts/renderers";
@@ -71,7 +73,9 @@ echarts.use([
   AxisPointerComponent,
   BrushComponent,
   GridComponent,
+  LegendComponent,
   MarkLineComponent,
+  ToolboxComponent,
   TooltipComponent,
   CanvasRenderer,
   AriaComponent,
@@ -113,8 +117,66 @@ echarts.use([
 
   // ── Legend demos (upstream LegendDefaultDemo / LegendCompactDemo) ──
 
-  const legendLargeCode = `<ChartLegend.LargeItem name="Requests" color={ChartPalette.semantic("Neutral", isDarkMode)} value="1,234" unit="req/s" />`;
-  const legendSmallCode = `<ChartLegend.SmallItem name="Requests" color={ChartPalette.semantic("Neutral", isDarkMode)} value="1,234" unit="req/s" />`;
+  const legendLargeCode = `<script>
+  import { ChartLegend, ChartPalette } from '@dxd/kumo';
+
+  const legendItems = [
+    { name: 'Requests', color: ChartPalette.semantic('Neutral'), value: '1,234', unit: 'req/s' },
+    { name: 'Storage', color: ChartPalette.semantic('Attention'), value: '56', unit: 'GB' },
+    { name: 'Warnings', color: ChartPalette.semantic('Warning'), value: '128' },
+  ];
+<\/script>
+
+<div class="space-y-4">
+    <h3 class="text-sm font-medium">Active State</h3>
+    <div class="flex flex-wrap gap-4 divide-x divide-kumo-hairline">
+      {#each legendItems as item (item.name)}
+      <ChartLegend variant="large" name={item.name} color={item.color} value={item.value} unit={item.unit} />
+      {/each}
+    </div>
+
+    <h3 class="mt-12 text-sm font-medium">Inactive State</h3>
+    <div class="flex flex-wrap gap-4 divide-x divide-kumo-hairline">
+      {#each legendItems as item (item.name)}
+      <ChartLegend variant="large" name={item.name} color={item.color} value={item.value} unit={item.unit} inactive />
+      {/each}
+    </div>
+
+    <h3 class="mt-12 text-sm font-medium">Loading state</h3>
+    <div class="flex flex-wrap gap-4 divide-x divide-kumo-hairline">
+      <ChartLegend variant="large" loading />
+    </div>
+  </div>`;
+  const legendSmallCode = `<script>
+  import { ChartLegend, ChartPalette } from '@dxd/kumo';
+
+  const legendItems = [
+    { name: 'Requests', color: ChartPalette.semantic('Neutral'), value: '1,234', unit: 'req/s' },
+    { name: 'Storage', color: ChartPalette.semantic('Attention'), value: '56', unit: 'GB' },
+    { name: 'Warnings', color: ChartPalette.semantic('Warning'), value: '128' },
+  ];
+<\/script>
+
+<div class="space-y-4">
+    <h3 class="text-sm font-medium">Active State</h3>
+    <div class="flex flex-wrap gap-4">
+      {#each legendItems as item (item.name)}
+      <ChartLegend variant="small" name={item.name} color={item.color} value={item.value} unit={item.unit} />
+      {/each}
+    </div>
+
+    <h3 class="mt-12 text-sm font-medium">Inactive State</h3>
+    <div class="flex flex-wrap gap-4">
+      {#each legendItems as item (item.name)}
+      <ChartLegend variant="small" name={item.name} color={item.color} value={item.value} unit={item.unit} inactive />
+      {/each}
+    </div>
+
+    <h3 class="mt-12 text-sm font-medium">Loading state</h3>
+    <div class="flex flex-wrap gap-4">
+      <ChartLegend variant="small" loading />
+    </div>
+  </div>`;
 
   const legendItems = $derived([
     { name: 'Requests', color: ChartPalette.semantic('Neutral', isDarkMode()), value: '1,234', unit: 'req/s' },
@@ -188,7 +250,7 @@ echarts.use([
 
 <h2>Available Charts</h2>
 <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-  <div class="block rounded-lg border border-kumo-hairline bg-kumo-base transition-colors hover:bg-kumo-overlay">
+  <div class="rounded-lg border border-kumo-hairline bg-kumo-elevated">
     <div class="p-4">
       <div class="text-kumo-default">Timeseries Chart</div>
       <div class="mt-1 text-sm text-kumo-subtle">A specialized chart for displaying time-based data.</div>
@@ -208,7 +270,7 @@ echarts.use([
     </div>
   </div>
 
-  <div class="block rounded-lg border border-kumo-hairline bg-kumo-base transition-colors hover:bg-kumo-overlay">
+  <div class="rounded-lg border border-kumo-hairline bg-kumo-elevated">
     <div class="p-4">
       <div class="text-kumo-default">Custom Chart</div>
       <div class="mt-1 text-sm text-kumo-subtle">Examples like pie charts.</div>
@@ -230,13 +292,15 @@ echarts.use([
 </div>
 
 <h2>Color System</h2>
-<a
-  href="#charts/colors"
-  class="block rounded-lg border border-kumo-hairline bg-kumo-base p-4 transition-colors hover:bg-kumo-overlay"
->
-  <div class="mb-1 font-semibold text-kumo-strong">Color Palette</div>
-  <p class="text-sm text-kumo-subtle">Information about our color system.</p>
-</a>
+<div class="rounded-lg border border-kumo-hairline bg-kumo-elevated">
+  <div class="p-4">
+    <div class="text-kumo-default">Color Palette</div>
+    <div class="mt-1 text-sm text-kumo-subtle">Information about our color system.</div>
+    <div class="mt-4">
+      <a href="#charts/colors" class="inline-flex items-center justify-center rounded-md border border-kumo-hairline bg-kumo-control px-3 py-1.5 text-sm font-medium text-kumo-default transition-colors hover:bg-kumo-recessed">Learn more</a>
+    </div>
+  </div>
+</div>
 
 <h2>Legend</h2>
 <p class="mb-6">
