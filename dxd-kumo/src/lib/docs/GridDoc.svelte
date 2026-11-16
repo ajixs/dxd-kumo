@@ -52,7 +52,7 @@ import { Grid, GridItem } from '@dxd/kumo/components/grid';`;
 <h2>Grid Variants</h2>
 <p>The Grid component supports multiple column layouts that adapt responsively across breakpoints.</p>
 
-<h4>variant="2up"</h4>
+<p class="mt-6 mb-2 font-mono text-sm font-semibold text-kumo-strong"><code>variant="2up"</code></p>
 <ComponentExample
   code={`<Grid variant="2up" gap="sm">
   <Grid item variant="2up"><LayerCard class="rounded-lg p-4 text-center overflow-visible"><Text>1</Text></LayerCard></Grid>
@@ -65,7 +65,7 @@ import { Grid, GridItem } from '@dxd/kumo/components/grid';`;
   </Grid>
 </ComponentExample>
 
-<h4>variant="3up"</h4>
+<p class="mt-6 mb-2 font-mono text-sm font-semibold text-kumo-strong"><code>variant="3up"</code></p>
 <ComponentExample code={`<Grid variant="3up" gap="sm">
   <Grid item variant="3up"><LayerCard class="rounded-lg p-4 text-center"><Text>1</Text></LayerCard></Grid>
   <Grid item variant="3up"><LayerCard class="rounded-lg p-4 text-center"><Text>2</Text></LayerCard></Grid>
@@ -78,7 +78,7 @@ import { Grid, GridItem } from '@dxd/kumo/components/grid';`;
   </Grid>
 </ComponentExample>
 
-<h4>variant="4up"</h4>
+<p class="mt-6 mb-2 font-mono text-sm font-semibold text-kumo-strong"><code>variant="4up"</code></p>
 <ComponentExample code={`<Grid variant="4up" gap="sm">
   <Grid item variant="4up"><LayerCard class="rounded-lg p-4 text-center"><Text>1</Text></LayerCard></Grid>
   <Grid item variant="4up"><LayerCard class="rounded-lg p-4 text-center"><Text>2</Text></LayerCard></Grid>
@@ -96,7 +96,7 @@ import { Grid, GridItem } from '@dxd/kumo/components/grid';`;
 <h2>Asymmetric Layouts</h2>
 <p>Use asymmetric variants for sidebar/main content layouts.</p>
 
-<h4>variant="2-1"</h4>
+<p class="mt-6 mb-2 font-mono text-sm font-semibold text-kumo-strong"><code>variant="2-1"</code></p>
 <ComponentExample code={`<Grid variant="2-1" gap="base">
   <Grid item variant="2-1"><LayerCard class="rounded-lg p-4"><Text bold>Two-thirds</Text><Text variant="secondary">66% width</Text></LayerCard></Grid>
   <Grid item variant="2-1"><LayerCard class="rounded-lg p-4"><Text bold>One-third</Text><Text variant="secondary">33% width</Text></LayerCard></Grid>
@@ -107,7 +107,7 @@ import { Grid, GridItem } from '@dxd/kumo/components/grid';`;
   </Grid>
 </ComponentExample>
 
-<h4>variant="1-2"</h4>
+<p class="mt-6 mb-2 font-mono text-sm font-semibold text-kumo-strong"><code>variant="1-2"</code></p>
 <ComponentExample code={`<Grid variant="1-2" gap="base">
   <Grid item variant="1-2"><LayerCard class="rounded-lg p-4"><Text bold>One-third</Text><Text variant="secondary">33% width</Text></LayerCard></Grid>
   <Grid item variant="1-2"><LayerCard class="rounded-lg p-4"><Text bold>Two-thirds</Text><Text variant="secondary">66% width</Text></LayerCard></Grid>
@@ -121,7 +121,7 @@ import { Grid, GridItem } from '@dxd/kumo/components/grid';`;
 <h2>Gap Sizes</h2>
 <p>Control the spacing between grid items with the gap prop.</p>
 
-<h4>gap="none"</h4>
+<p class="mt-6 mb-2 font-mono text-sm font-semibold text-kumo-strong"><code>gap="none"</code></p>
 <ComponentExample code={`<Grid variant="2up" gap="none">
   <Grid item variant="2up"><LayerCard class="rounded-lg p-4 text-center"><Text>none</Text></LayerCard></Grid>
   <Grid item variant="2up"><LayerCard class="rounded-lg p-4 text-center"><Text>gap-0</Text></LayerCard></Grid>
@@ -132,7 +132,7 @@ import { Grid, GridItem } from '@dxd/kumo/components/grid';`;
   </Grid>
 </ComponentExample>
 
-<h4>gap="sm"</h4>
+<p class="mt-6 mb-2 font-mono text-sm font-semibold text-kumo-strong"><code>gap="sm"</code></p>
 <ComponentExample code={`<Grid variant="2up" gap="sm">
   <Grid item variant="2up"><LayerCard class="rounded-lg p-4 text-center"><Text>sm</Text></LayerCard></Grid>
   <Grid item variant="2up"><LayerCard class="rounded-lg p-4 text-center"><Text>gap-3</Text></LayerCard></Grid>
@@ -143,7 +143,7 @@ import { Grid, GridItem } from '@dxd/kumo/components/grid';`;
   </Grid>
 </ComponentExample>
 
-<h4>gap="base"</h4>
+<p class="mt-6 mb-2 font-mono text-sm font-semibold text-kumo-strong"><code>gap="base"</code></p>
 <ComponentExample code={`<Grid variant="2up" gap="base">
   <Grid item variant="2up"><LayerCard class="rounded-lg p-4 text-center"><Text>base</Text></LayerCard></Grid>
   <Grid item variant="2up"><LayerCard class="rounded-lg p-4 text-center"><Text>default</Text></LayerCard></Grid>
@@ -154,7 +154,7 @@ import { Grid, GridItem } from '@dxd/kumo/components/grid';`;
   </Grid>
 </ComponentExample>
 
-<h4>gap="lg"</h4>
+<p class="mt-6 mb-2 font-mono text-sm font-semibold text-kumo-strong"><code>gap="lg"</code></p>
 <ComponentExample code={`<Grid variant="2up" gap="lg">
   <Grid item variant="2up"><LayerCard class="rounded-lg p-4 text-center"><Text>lg</Text></LayerCard></Grid>
   <Grid item variant="2up"><LayerCard class="rounded-lg p-4 text-center"><Text>gap-8</Text></LayerCard></Grid>

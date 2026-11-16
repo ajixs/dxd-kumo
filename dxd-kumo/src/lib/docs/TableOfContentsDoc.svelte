@@ -97,6 +97,64 @@
     <button {...props} type="button">{@render children?.()}</button>
   {/snippet}
 </TableOfContents.Item>`;
+
+  const reactRouterCode = `<script>
+  import { TableOfContents } from '@dxd/kumo';
+<\/script>
+
+<!-- SvelteKit: ganti <a> dengan komponen link-mu lewat snippet render. -->
+<TableOfContents>
+  <TableOfContents.List>
+    <TableOfContents.Item active>
+      {#snippet render({ props, children })}
+        <a {...props} href="/intro">{@render children?.()}</a>
+      {/snippet}
+      Introduction
+    </TableOfContents.Item>
+  </TableOfContents.List>
+</TableOfContents>`;
+
+  const nextJsCode = `<script>
+  import { TableOfContents } from '@dxd/kumo';
+<\/script>
+
+<!-- Router apa pun: yang penting props dari snippet diteruskan ke link-mu,
+     termasuk href, aria-current, dan handler klik. -->
+<TableOfContents>
+  <TableOfContents.List>
+    <TableOfContents.Item active>
+      {#snippet render({ props, children })}
+        <a {...props} href="/intro">{@render children?.()}</a>
+      {/snippet}
+      Introduction
+    </TableOfContents.Item>
+  </TableOfContents.List>
+</TableOfContents>`;
+
+  const buttonNavCode = `<script>
+  import { TableOfContents } from '@dxd/kumo';
+
+  let clicked = $state('');
+
+  function handleClick() {
+    clicked = 'Introduction';
+  }
+<\/script>
+
+<TableOfContents>
+  <TableOfContents.List>
+    <TableOfContents.Item onclick={handleClick}>
+      {#snippet render({ props, children })}
+        <button {...props} type="button">{@render children?.()}</button>
+      {/snippet}
+      Introduction
+    </TableOfContents.Item>
+  </TableOfContents.List>
+</TableOfContents>
+
+{#if clicked}
+  <p class="text-xs text-kumo-subtle">Clicked: {clicked}</p>
+{/if}`;
 </script>
 
 <h1>Table of Contents</h1>
@@ -330,6 +388,28 @@
     </div>
   </div>
 </div>
+
+<h4>React Router</h4>
+<p>
+  Teruskan <code>props</code> dari snippet <code>render</code> ke link router-mu,
+  supaya <code>href</code>, <code>aria-current</code>, dan handler klik tetap
+  bekerja.
+</p>
+<Snippet code={reactRouterCode} lang="svelte" />
+
+<h4>Next.js</h4>
+<p>
+  Polanya sama untuk framework apa pun, termasuk SvelteKit: yang diganti hanya
+  elemen di dalam <code>render</code>.
+</p>
+<Snippet code={nextJsCode} lang="svelte" />
+
+<h4>Button (no navigation)</h4>
+<p>
+  Tanpa navigasi, ganti anchor dengan <code>&lt;button&gt;</code> dan tangani
+  klik sendiri.
+</p>
+<Snippet code={buttonNavCode} lang="svelte" />
 
 <h2 id="api-reference">API Reference</h2>
 

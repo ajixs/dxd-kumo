@@ -387,6 +387,17 @@
   </Radio.Group>
 </ComponentExample>
 
+<h4>Should this be segmented?</h4>
+<p>
+  Use the segmented appearance only when the group is small, labels are short,
+  and the control fits on one line. Use the default appearance for longer labels,
+  descriptive choices, large option sets, or narrow layouts.
+</p>
+<p>
+  Use the <a href="#tabs">Tabs</a> component when selection changes which content
+  panel is displayed.
+</p>
+
 <h3>Default and segmented</h3>
 <ComponentExample code={defaultAndSegmentedCode} controlled>
   <div class="flex flex-wrap gap-8">
