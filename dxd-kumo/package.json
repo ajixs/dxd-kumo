@@ -27,7 +27,8 @@
     "check:styles": "node scripts/build-styles.mjs --check",
     "prebuild": "node scripts/bump-build.js",
     "catalog:tokens": "node scripts/generate-color-tokens.mjs",
-    "check:tokens": "node scripts/generate-color-tokens.mjs --check"
+    "check:tokens": "node scripts/generate-color-tokens.mjs --check",
+    "catalog:snippets": "node scripts/gen-pasted-snippets.mjs"
   },
   "dependencies": {
     "bits-ui": "^2.13.0",
