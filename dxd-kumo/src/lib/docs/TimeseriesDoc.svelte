@@ -562,7 +562,7 @@
   <code>onPointerLeave</code> on <code>ChartLegend</code> items together with
   <code>dispatchAction</code> on the chart instance.
 </p>
-<ComponentExample code={legendCode} preview={false}>
+<ComponentExample code={legendCode}>
   <LayerCard>
     <LayerCardSecondary>Read latency</LayerCardSecondary>
     <LayerCardPrimary>
@@ -574,6 +574,7 @@
             color={s.color}
             value={s.value}
             unit={s.unit}
+            class="not-first:pl-4"
             inactive={hoveredSeries !== null && hoveredSeries !== s.name}
             onPointerEnter={() => {
               hoveredSeries = s.name;
@@ -607,7 +608,7 @@
   it and hiding the rest. Clicking the already-isolated series restores them
   all.
 </p>
-<ComponentExample code={legendCode} preview={false}>
+<ComponentExample code={legendCode}>
   <LayerCard>
     <LayerCardSecondary>Read latency</LayerCardSecondary>
     <LayerCardPrimary>
@@ -619,6 +620,7 @@
             color={s.color}
             value={s.value}
             unit={s.unit}
+            class="not-first:pl-4"
             inactive={hiddenSeries[s.name] ?? false}
             onClick={() => handleLegendClick(s.name)}
           />
