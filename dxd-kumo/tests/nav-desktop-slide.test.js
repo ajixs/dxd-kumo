@@ -274,3 +274,22 @@ describe('native UI follows the app theme, not the OS', () => {
     expect(TOKENS).toMatch(/\[data-theme='kumo'\] \[data-mode='dark'\][\s\S]{0,200}color-scheme:\s*dark/);
   });
 });
+
+describe('no duplicate logo/brand at desktop', () => {
+  it('the topbar logo is hidden at desktop', () => {
+    // With the sidebar COLLAPSED the content moves to margin-left:48px, which put
+    // the ⬢ app-icon at x=64 directly on top of the fixed "Kumo" label
+    // (label 48..117, icon 64..91, both y 0..48). Measured overlap: true.
+    // Upstream's desktop doc header has no logo — the brand label is the only
+    // mark — so hiding it here is parity, not a workaround.
+    expect(rule(DESKTOP, '.app-icon')).toContain('display: none');
+  });
+
+  it('the brand label and the panel never both show a brand', () => {
+    // .rail-brand (fixed label) is shown at >=1024; .sidenav .brand is hidden
+    // there. Below 1024 it is the reverse.
+    const SIDEBAR = readFileSync(join(ROOT, 'src/lib/docs/SidebarNav.svelte'), 'utf8');
+    expect(rule(DESKTOP, '.rail-brand')).toContain('z-index: 50');
+    expect(SIDEBAR).toMatch(/@media \(min-width: 1024px\)[\s\S]*\.brand\s*\{\s*display:\s*none/);
+  });
+});

@@ -469,6 +469,14 @@ h2 { font-size: var(--text-lg); font-weight: 600; margin-top: 24px; }
 
   /* Upstream: left area gets `lg:border-r`, right column is `w-12` centred. */
   .topbar-main { padding: 0 16px; border-right: 1px solid var(--color-kumo-hairline); }
+
+  /* At desktop the "Kumo" brand label already sits at the top-left, and when the
+     sidebar is COLLAPSED the content moves to margin-left:48px, which put the
+     ⬢ app-icon at x=64 straight on top of that label (label 48..117, icon
+     64..91, both y 0..48). Upstream has no logo in the desktop doc header, so
+     the icon is hidden here; it stays available below `lg` where it is the only
+     way home. */
+  .app-icon { display: none; }
   .topbar-actions {
     width: 48px;
     flex-basis: 48px;
