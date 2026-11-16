@@ -96,10 +96,15 @@ describe('tabs contract (upstream parity)', () => {
     expect(tabs[1]).toHaveAttribute('data-state', 'inactive');
     expect(tabs[0]).toHaveAttribute('data-kumo-component', 'Tabs');
     expect(tabs[0]).toHaveAttribute('data-kumo-part', 'tab');
-    // tabpanel roles exist through the compound surface (controlled fixture)
+    // Upstream's `tabs`-prop API renders triggers only — no content panels.
+    // Rendering one per item leaked the label as panel text, which showed up
+    // as stray duplicate text under the tab bar (and, inside PageHeader, pushed
+    // the actions row out of alignment).
     const controlled = render(TabsControlledFixture);
-    const panels = controlled.getAllByRole('tabpanel', { hidden: true });
-    expect(panels.length).toBeGreaterThanOrEqual(1);
+    expect(controlled.queryAllByRole('tabpanel', { hidden: true })).toHaveLength(0);
+    for (const label of ['Tab 1', 'Tab 2', 'Tab 3']) {
+      expect(controlled.container.textContent.split(label).length - 1).toBe(1);
+    }
   });
 
   it('clicking a tab activates it and fires onValueChange with a string', async () => {

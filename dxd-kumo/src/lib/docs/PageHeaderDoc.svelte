@@ -326,7 +326,7 @@
 
 {#snippet heroActions()}
   <Button icon={heroCodeIcon} class="h-8">Edit code</Button>
-  <Button icon={heroGlobeIcon} variant="primary" className="h-8">Visit</Button>
+  <Button icon={heroGlobeIcon} variant="primary" class="h-8">Visit</Button>
 {/snippet}
 
 {#snippet heroCodeIcon()}

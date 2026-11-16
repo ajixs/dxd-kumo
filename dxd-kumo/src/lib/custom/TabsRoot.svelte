@@ -3,7 +3,6 @@
   import { Tabs as BitsTabs } from 'bits-ui';
   import { cn } from '../../utils/cn.js';
   import TabsIndicator from './TabsIndicator.svelte';
-  import TabsContent from './TabsContent.svelte';
   import { tabsVariants, KUMO_TABS_DEFAULT_VARIANTS } from './tabs-variants.js';
 
   /**
@@ -326,18 +325,5 @@
         </button>
       {/each}
     {/if}
-  {/if}
-  {#if !children}
-    {#each items as tab (tab.value)}
-      <TabsContent value={tab.value}>
-        {#if tab.render}
-          {@render tab.render()}
-        {:else if typeof tab.label === 'function'}
-          {@render tab.label()}
-        {:else}
-          {tab.label}
-        {/if}
-      </TabsContent>
-    {/each}
   {/if}
 </BitsTabs.Root>
