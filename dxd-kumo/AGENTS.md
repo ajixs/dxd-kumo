@@ -30,6 +30,9 @@ Komponen UI Svelte 5 (runes) di atas bits-ui, dipaketkan sebagai `@dxd/kumo`.
    Ini aturan yang paling sering dilanggar. Lihat "Aturan snippet".
 5. **Jangan sebut sesuatu selesai hanya karena test hijau.** Beberapa bug di repo
    ini lolos dari test. Lihat "Jebakan".
+6. **Atribut styling adalah `class`, bukan `className`.** Registry dan snippet
+   harus konsisten. Menambah komponen baru berarti menambah dukungan `class`,
+   lalu memasukkannya ke `tests/class-prop.test.js`.
 
 ## DI MANA SESUATU BERADA
 
@@ -42,7 +45,7 @@ Komponen UI Svelte 5 (runes) di atas bits-ui, dipaketkan sebagai `@dxd/kumo`.
 | Halaman dokumen (hash route) | `src/lib/docs/*Doc.svelte` (69 file) |
 | Komponen pendukung dokumen | `src/lib/docs/*.svelte` (ComponentExample, Snippet, PropsTable, ColorTokenReference, …) |
 | Sumber props tiap halaman | `src/lib/docs/component-registry.js` (166 key) |
-| Test | `tests/*.test.js` (96 file) |
+| Test | `tests/*.test.js` (97 file) |
 | Snippet hasil tempel (fixture) | `tests/fixtures/pasted/*.svelte` (24, hasil generate) |
 | Token warna | `src/tokens.css` |
 | Daftar token (hasil generate) | `src/lib/docs/color-tokens.js` |
@@ -151,6 +154,13 @@ import { cn, safeRandomId } from '@dxd/kumo';
 Semua komponen menerima `class` untuk styling tambahan dan meneruskan atribut
 lain lewat `...rest`. Konten memakai `children` (snippet default). Ikon dan
 render slot memakai `{#snippet}`.
+
+**Selalu pakai `class`, jangan `className`.** Sebagian besar komponen masih
+menerima `className` demi kompatibilitas, tapi jangan pernah menuliskannya di
+snippet. Kalau `className` jatuh ke `...rest`, ia berubah jadi atribut HTML
+literal `classname` dan CSS-nya tidak pernah dipakai. Dijaga
+`tests/class-prop.test.js`, yang merender tiap komponen dengan class penanda dan
+memastikan penanda itu benar-benar masuk ke DOM.
 
 ## Badge
 
