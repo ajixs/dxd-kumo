@@ -45,7 +45,7 @@ Komponen UI Svelte 5 (runes) di atas bits-ui, dipaketkan sebagai `@dxd/kumo`.
 | Halaman dokumen (hash route) | `src/lib/docs/*Doc.svelte` (69 file) |
 | Komponen pendukung dokumen | `src/lib/docs/*.svelte` (ComponentExample, Snippet, PropsTable, ColorTokenReference, …) |
 | Sumber props tiap halaman | `src/lib/docs/component-registry.js` (166 key) |
-| Test | `tests/*.test.js` (106 file) |
+| Test | `tests/*.test.js` (107 file) |
 | Snippet hasil tempel (fixture) | `tests/fixtures/pasted/*.svelte` (56, hasil generate) |
 | Token warna | `src/tokens.css` |
 | Daftar token (hasil generate) | `src/lib/docs/color-tokens.js` |
@@ -591,6 +591,101 @@ pernah terpotong. Demo di dokumen membungkusnya dengan `class="w-80"` atau
 `class="w-full max-w-md"` supaya bentuknya masuk akal. Kalau kamu menulis demo
 baru, lakukan hal yang sama, dan pastikan snippet menampilkan pembungkus yang
 sama.
+
+## Combobox
+
+Dropdown yang bisa dicari. Pilihan tunggal atau ganda, dengan chip untuk yang
+ganda.
+
+```svelte
+<script>
+  import { Combobox } from '@dxd/kumo';
+
+  const fruits = ['Apple', 'Apricot', 'Banana', 'Blackberry'];
+
+  let value = $state('');
+</script>
+
+<Combobox items={fruits} bind:value>
+  <Combobox.TriggerInput placeholder="Pick a fruit" />
+  <Combobox.Content>
+    <Combobox.Empty />
+    <Combobox.List>
+      {#snippet children(item)}
+        <Combobox.Item value={item}>{item}</Combobox.Item>
+      {/snippet}
+    </Combobox.List>
+  </Combobox.Content>
+</Combobox>
+```
+
+| Prop | Nilai | Default |
+| --- | --- | --- |
+| `items` | array string, array `{ value, label }`, atau `Combobox.createItems(...)` | `[]` |
+| `value` | string, atau array saat `multiple` (`bind:value`) | — |
+| `onValueChange` | `(value) => void` | — |
+| `multiple` | boolean | `false` |
+| `filter` | `(item, query) => boolean` | filter bawaan |
+| `isItemEqualToValue` | `(a, b) => boolean` | — |
+| `label` / `description` / `error` / `required` | seperti `Field` | — |
+| `size` | `xs`, `sm`, `base`, `lg` | `base` |
+| `side` / `sideOffset` / `align` / `alignOffset` | posisi popup | `bottom` / `4` / `start` |
+| `container` | HTMLElement | `document.body` |
+| `disabled` | boolean | `false` |
+| `class` | string | `''` |
+
+Bagian: `TriggerInput`, `TriggerMultipleWithInput`, `Trigger`, `TriggerValue`,
+`Content`, `List`, `Item`, `Group`, `GroupLabel`, `Separator`, `Empty`, `Chip`,
+`Collection`, dan `createItems`.
+
+**Root-nya adalah `<Combobox>` itu sendiri**, bukan `Combobox.Root`.
+
+### Trigger
+
+| Bagian | Untuk |
+| --- | --- |
+| `TriggerInput` | Pilihan tunggal dengan kotak pencarian |
+| `TriggerMultipleWithInput` | Pilihan ganda dengan chip + kotak pencarian |
+| `TriggerValue` | Pilihan tunggal tanpa kotak pencarian |
+| `Trigger` | Trigger polos, isinya bebas |
+
+- `TriggerInput` menerima `placeholder`, `clearLabel`, `showOptionsLabel`.
+  Mengklik kotaknya membuka daftar, dan mengetik langsung memfilter.
+- `TriggerMultipleWithInput` menerima `placeholder`, `inputSide`
+  (`right` default, atau `top`), dan snippet `renderItem(selected)` untuk
+  menggambar tiap chip. Snippet itu **wajib** kalau kamu mau chip muncul.
+- `TriggerMultipleWithInput` juga membuka daftar saat diklik dan memfilter saat
+  diketik, sama seperti `TriggerInput`. Setelah satu item dipilih, kotak
+  pencarian otomatis dikosongkan dan daftar penuh kembali, jadi kamu bisa
+  langsung memilih item berikutnya tanpa menutup popup.
+
+### Item dan Empty
+
+| Bagian | Prop |
+| --- | --- |
+| `Item` | `value`, `disabled`, `class` |
+| `Empty` | `children`, `class` |
+| `Group` | `items`, `class` |
+| `GroupLabel` | `children`, `class` |
+| `Separator` | `class` |
+| `Chip` | `value`, `children`, `class` |
+
+- `List` mengiterasi `items` sendiri. Isi dengan `{#snippet children(item)}` untuk
+  menentukan bentuk tiap baris.
+- `Empty` menampilkan pesan saat filter tidak menemukan apa pun.
+- `Chip` dipakai di dalam `renderItem` milik `TriggerMultipleWithInput`. Tombol
+  hapusnya otomatis dan ber-`data-kumo-part="chip-remove"`.
+
+### Perilaku
+
+- Filter bawaan sudah accent-insensitive. Jangan menulis `toLowerCase()` sendiri.
+- Panah atas/bawah memindah highlight, Enter memilih, Escape menutup.
+- Pilihan tunggal menutup popup setelah memilih dan menaruh label di kotak.
+  Pilihan ganda **tidak** menutup popup.
+- Popup dibatasi setinggi `min(available-height, 24rem)` lalu di-scroll.
+- Popup disembunyikan total saat tidak ada hasil, lewat `data-kumo-empty` plus
+  aturan `!important` di `binding.css`. Jangan pakai class `hidden`: bits-ui
+  menulis `display` sebagai inline style.
 
 ## Select
 

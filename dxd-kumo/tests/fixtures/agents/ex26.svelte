@@ -1,7 +1,18 @@
 <script>
-  import { CodeHighlighted } from '@dxd/kumo';
+  import { Button, Collapsible } from '@dxd/kumo';
 
-  const code = ['const a = 1;', 'const b = 2;'].join('\n');
+  let open = $state(false);
 </script>
 
-<CodeHighlighted {code} lang="ts" showLineNumbers showCopyButton />
+<Collapsible.Root bind:open>
+  <Collapsible.Trigger>
+    {#snippet render(props)}
+      <Button variant="secondary" size="sm" {...props}>
+        {open ? 'Hide details' : 'Show details'}
+      </Button>
+    {/snippet}
+  </Collapsible.Trigger>
+  <Collapsible.Panel class="mt-3 rounded-lg bg-kumo-tint p-4">
+    Custom styled panel content.
+  </Collapsible.Panel>
+</Collapsible.Root>

@@ -69,11 +69,29 @@
     const v = controlledValue !== undefined ? controlledValue : ctx.selectedValues;
     return Array.isArray(v) ? v : v != null ? [v] : [];
   });
+
+  // bits-ui does not open the popup when its combobox input is clicked, and its
+  // `inputValue` binding does not reach this layer, so both behaviours are
+  // bridged through the root context. TriggerInput does the same; without it,
+  // clicking this field does nothing and typing never filters the list.
+  function handleInputClick() {
+    if (!ctx.open) ctx.setOpen?.(true);
+  }
+
+  function handleInput(event) {
+    ctx.setInputValue?.(event.currentTarget.value);
+  }
 </script>
 
 <div class={classes} data-kumo-component="Combobox" data-kumo-part="trigger-multiple" data-kumo-cb-root={ctx.id ?? ''} data-input-side={inputSide} {...rest}>
   {#if inputSide === 'top'}
-    <BitsCombobox.Input {placeholder} class={inputClasses} {...inputAriaProps} />
+    <BitsCombobox.Input
+      {placeholder}
+      class={inputClasses}
+      onclick={handleInputClick}
+      oninput={handleInput}
+      {...inputAriaProps}
+    />
   {/if}
   <div class="flex flex-1 flex-wrap items-center gap-1.5">
     {#each selected as item, index (item?.value ?? item ?? index)}
@@ -84,7 +102,13 @@
       {/if}
     {/each}
     {#if inputSide === 'right'}
-      <BitsCombobox.Input {placeholder} class={inputClasses} {...inputAriaProps} />
+      <BitsCombobox.Input
+        {placeholder}
+        class={inputClasses}
+        onclick={handleInputClick}
+        oninput={handleInput}
+        {...inputAriaProps}
+      />
     {/if}
   </div>
 </div>

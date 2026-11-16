@@ -1,33 +1,23 @@
 <script>
-  import { CommandPalette } from '@dxd/kumo';
+  import { Button, DatePicker, Icon, Popover } from '@dxd/kumo';
 
-  const items = [
-    { id: '1', title: 'Create Project' },
-    { id: '2', title: 'Open Settings' },
-  ];
-
-  let open = $state(false);
-  let search = $state('');
+  let date = $state(undefined);
 </script>
 
-<button onclick={() => (open = true)}>Open</button>
-
-<CommandPalette.Root
-  bind:open
-  {items}
-  bind:value={search}
-  itemToStringValue={(item) => item.title}
-  getSelectableItems={(items) => items}
->
-  <CommandPalette.Input placeholder="Search..." />
-  <CommandPalette.List>
-    <CommandPalette.Results>
-      {#snippet render(item)}
-        <CommandPalette.Item value={item} onClick={() => (open = false)}>
-          {item.title}
-        </CommandPalette.Item>
-      {/snippet}
-    </CommandPalette.Results>
-    <CommandPalette.Empty>No results</CommandPalette.Empty>
-  </CommandPalette.List>
-</CommandPalette.Root>
+<Popover.Root>
+  <Popover.Trigger>
+    {#snippet render({ props })}
+      <Button {...props} variant="outline">
+        {#snippet icon()}
+          <Icon name="calendar" size={16} />
+        {/snippet}
+        {date ? date.toLocaleDateString() : 'Pick a date'}
+      </Button>
+    {/snippet}
+  </Popover.Trigger>
+  <Popover.Portal>
+    <Popover.Content class="p-3">
+      <DatePicker mode="single" bind:selected={date} />
+    </Popover.Content>
+  </Popover.Portal>
+</Popover.Root>

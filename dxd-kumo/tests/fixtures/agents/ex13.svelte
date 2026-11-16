@@ -1,15 +1,23 @@
 <script>
-  import { Button, DropdownMenu } from '@dxd/kumo';
+  import { Select } from '@dxd/kumo';
+
+  const foods = [
+    { value: 'apple', label: 'Apple' },
+    { value: 'carrot', label: 'Carrot' },
+  ];
+
+  let value = $state('apple');
 </script>
 
-<DropdownMenu.Root>
-  <DropdownMenu.Trigger>
-    {#snippet render(props)}<Button {...props}>Open</Button>{/snippet}
-  </DropdownMenu.Trigger>
-  <DropdownMenu.Content>
-    <DropdownMenu.Item onclick={() => console.log('edit')}>Edit</DropdownMenu.Item>
-    <DropdownMenu.Item>Duplicate</DropdownMenu.Item>
-    <DropdownMenu.Separator />
-    <DropdownMenu.LinkItem href="/settings">Settings</DropdownMenu.LinkItem>
-  </DropdownMenu.Content>
-</DropdownMenu.Root>
+<Select label="Food" items={foods} bind:value>
+  <Select.Group>
+    <Select.GroupLabel>Fruits</Select.GroupLabel>
+    <Select.Option value="apple">Apple</Select.Option>
+    <Select.Option value="banana">Banana</Select.Option>
+  </Select.Group>
+  <Select.Separator />
+  <Select.Group>
+    <Select.GroupLabel>Vegetables</Select.GroupLabel>
+    <Select.Option value="carrot">Carrot</Select.Option>
+  </Select.Group>
+</Select>

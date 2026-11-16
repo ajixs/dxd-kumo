@@ -1,14 +1,7 @@
 <script>
-  import { Autocomplete } from '@dxd/kumo';
+  import { CodeHighlighted } from '@dxd/kumo';
 
-  const fruits = ['Apple', 'Banana', 'Cherry'];
-  let value = $state('');
+  const code = ['const a = 1;', 'const b = 2;'].join('\n');
 </script>
 
-<Autocomplete items={fruits} bind:value>
-  <Autocomplete.InputGroup placeholder="Search fruit…" />
-  <Autocomplete.Content>
-    <Autocomplete.Empty>No results</Autocomplete.Empty>
-    <Autocomplete.List />
-  </Autocomplete.Content>
-</Autocomplete>
+<CodeHighlighted {code} lang="ts" showLineNumbers showCopyButton />

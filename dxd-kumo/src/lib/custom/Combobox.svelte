@@ -353,6 +353,25 @@
     await tick();
     const want = multiple ? selectedKeys : (selectedKeys[0] ?? '');
     if (JSON.stringify(want) !== JSON.stringify(primitiveValue)) primitiveValue = want;
+
+    // Multiple mode keeps the popup open, so the typed query must be cleared here
+    // or the list stays filtered to whatever the user typed before picking. Base UI
+    // does the same (`input-clear` with `isItemPress`). Single mode instead shows
+    // the selected label, so it is left alone.
+    if (multiple) {
+      bitsInputValue = '';
+      await tick();
+      const el = document.querySelector('[data-kumo-part="trigger-multiple"] input');
+      if (el && el.value) {
+        // Write through the native setter + a real input event so bits-ui's own
+        // inputValue follows. Setting `el.value` alone is undone on the next
+        // render, and controlling `inputValue` from here would blank the input in
+        // single mode, where bits-ui is the one that fills in the selected label.
+        const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set;
+        setter.call(el, '');
+        el.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+    }
   }
 
   async function handleOpenChange(open) {
