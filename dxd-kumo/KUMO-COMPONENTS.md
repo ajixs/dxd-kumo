@@ -201,10 +201,14 @@ import Button from '@dxd/kumo/components/button';
 ```
 
 ```svelte
+<script>
+  ${IMPORT_BUTTON}
+</script>
+
 <Button variant="secondary">Click me</Button>
 ```
 
-**Props:** children: ReactNode · className: string · icon: Icon | ReactNode · loading: boolean · title: ReactNode · shape: "base" | "square" | "circle" = "base" · size: "xs" | "sm" | "base" | "lg" = "base" · variant: "primary" | "secondary" | "ghost" | "destructive" | "secondary-destructive" | "outline" = "secondary" · disabled: boolean · type: "submit" | "reset" | "button" = "button"
+**Props:** children: Snippet · class: string = '' · icon: Snippet · loading: boolean · title: string · shape: "base" | "square" | "circle" = "base" · size: "xs" | "sm" | "base" | "lg" = "base" · variant: "primary" | "secondary" | "ghost" | "destructive" | "secondary-destructive" | "outline" = "secondary" · disabled: boolean · type: "submit" | "reset" | "button" = "button"
 
 ---
 
