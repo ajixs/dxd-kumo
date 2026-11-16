@@ -66,6 +66,7 @@ These differ from upstream deliberately. Changing them back breaks the port.
 | Separate Barrel / Granular docs h3s | same, kept split | matches upstream doc structure |
 | React date-picker engine | in-house vanilla calendar | no dependency; `onChange` naming preserved |
 | `@cloudflare/kumo` imports in examples | `@dxd/kumo` | package rename; CLI/bash snippets stay upstream verbatim |
+| Blocks installed by CLI (`npx @cloudflare/kumo init` + `add <Block>`) into `./components/kumo/...` | `npm install @dxd/kumo` + `import { X } from '@dxd/kumo'` (Barrel) or `@dxd/kumo/components/<slug>` (Granular) | blocks ship inside this package; there is no CLI copy step here, so block Installation sections document the package, not upstream's CLI flow |
 
 ## GOTCHAS
 

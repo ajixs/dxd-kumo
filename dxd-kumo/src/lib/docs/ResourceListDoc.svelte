@@ -5,21 +5,16 @@
   import ComponentExample from './ComponentExample.svelte';
   import Snippet from './Snippet.svelte';
 
-  const initCode = 'npx @cloudflare/kumo init';
-  const installCode = 'npx @cloudflare/kumo add ResourceListPage';
-  const importCode = `// The path depends on your kumo.json blocksDir setting
-// Default: src/components/kumo/
-import { ResourceListPage } from "./components/kumo/resource-list/resource-list";`;
-  const usageCode = `<ResourceListPage
+  const usageCode = `<ResourceList
   title="Databases"
   description="Manage your database instances and configurations"
   icon={databaseIcon}
 >
   <Surface class="p-6">{/* Your resource list content */}</Surface>
-</ResourceListPage>`;
+</ResourceList>`;
 
   // --- Complete demo (hero) ---
-  const completeCode = `<ResourceListPage
+  const completeCode = `<ResourceList
   title="KV Namespaces"
   description="Store key-value data globally with low-latency access"
   icon={databaseIcon}
@@ -36,8 +31,8 @@ import { ResourceListPage } from "./components/kumo/resource-list/resource-list"
       <p class="text-sm text-kumo-subtle">Created 1 week ago</p>
     </Surface>
   </div>
-</ResourceListPage>`;
-  const basicCode = `<ResourceListPage
+</ResourceList>`;
+  const basicCode = `<ResourceList
   title="Databases"
   description="Manage your database instances and configurations"
   icon={databaseIcon}
@@ -45,8 +40,8 @@ import { ResourceListPage } from "./components/kumo/resource-list/resource-list"
   <Surface class="p-6">
     <p>Main content area - your resource list would go here</p>
   </Surface>
-</ResourceListPage>`;
-  const withUsageCode = `<ResourceListPage
+</ResourceList>`;
+  const withUsageCode = `<ResourceList
   title="API Keys"
   description="Create and manage API keys for your applications"
   usage={quickStartSnippet}
@@ -54,7 +49,7 @@ import { ResourceListPage } from "./components/kumo/resource-list/resource-list"
   <Surface class="p-6">
     <p>API keys list would appear here</p>
   </Surface>
-</ResourceListPage>`;
+</ResourceList>`;
 </script>
 
 {#snippet databaseIcon()}
@@ -158,25 +153,23 @@ await KV.put('key', 'value');`}
 
 <h2>Installation</h2>
 <p>
-  ResourceListPage is a <strong>block</strong> — a CLI-installed component that
-  you own and can customize. Unlike regular components, blocks are copied into
-  your project so you have full control over the code.
+  <code>ResourceList</code> is a <strong>block</strong>: a page-layout composition
+  that ships inside <code>@dxd/kumo</code>. There is no CLI copy step, so
+  installing the package is all it takes. The block source lives in
+  <code>src/lib/custom/ResourceList.svelte</code> if you need to fork it.
 </p>
+<Snippet code={`npm install @dxd/kumo`} lang="bash" />
 
-<p><strong>1. Initialize Kumo config (first time only)</strong></p>
-<Snippet code={initCode} lang="bash" />
+<p><strong>Barrel</strong></p>
+<Snippet code={`import { ResourceList } from '@dxd/kumo';`} lang="js" />
 
-<p><strong>2. Install the block</strong></p>
-<Snippet code={installCode} lang="bash" />
-
-<p><strong>3. Import from your local path</strong></p>
-<Snippet code={importCode} lang="js" />
-
-<p class="callout">
-  <strong>Why blocks?</strong> Blocks give you full ownership of the code,
-  allowing you to customize layouts to fit your specific needs. They're ideal
-  for page-level patterns that often need project-specific modifications.
-</p>
+<p><strong>Granular</strong></p>
+<Snippet code={`import { ResourceList } from '@dxd/kumo/components/resource-list';`} lang="js" />
+  <p class="callout">
+    <strong>Why blocks?</strong> Blocks give you full ownership of the code,
+    allowing you to customize layouts to fit your specific needs. They're ideal
+    for page-level patterns that often need project-specific modifications.
+  </p>
 
 <h2>Usage</h2>
 <Snippet code={usageCode} lang="svelte" />

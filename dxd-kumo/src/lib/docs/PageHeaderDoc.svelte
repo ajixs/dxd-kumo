@@ -365,24 +365,18 @@
 
 <h2>Installation</h2>
 <p>
-  PageHeader is a <strong>block</strong> — a CLI-installed component that you
-  own and can customize. Unlike regular components, blocks are copied into
-  your project so you have full control over the code.
+  <code>PageHeader</code> is a <strong>block</strong>: a page-navigation composition
+  that ships inside <code>@dxd/kumo</code>. There is no CLI copy step, so
+  installing the package is all it takes. The block source lives in
+  <code>src/lib/custom/PageHeader.svelte</code> if you need to fork it.
 </p>
+<Snippet code={`npm install @dxd/kumo`} lang="bash" />
 
-<p><strong>1. Initialize Kumo config (first time only)</strong></p>
-<Snippet code={`npx @cloudflare/kumo init`} lang="bash" />
+<p><strong>Barrel</strong></p>
+<Snippet code={`import { PageHeader } from '@dxd/kumo';`} lang="js" />
 
-<p><strong>2. Install the block</strong></p>
-<Snippet code={`npx @cloudflare/kumo add PageHeader`} lang="bash" />
-
-<p><strong>3. Import from your local path</strong></p>
-<Snippet
-  code={`// The path depends on your kumo.json blocksDir setting
-// Default: src/components/kumo/
-import { PageHeader } from "./components/kumo/page-header/page-header";`}
-  lang="js"
-/>
+<p><strong>Granular</strong></p>
+<Snippet code={`import { PageHeader } from '@dxd/kumo/components/page-header';`} lang="js" />
 
 <h2>Usage</h2>
 <Snippet code={usageCode} lang="svelte" />

@@ -47,11 +47,6 @@
   isDeleting={isDeleting}
 />`;
 
-  const installInitCode = `npx @cloudflare/kumo init`;
-  const installAddCode = `npx @cloudflare/kumo add DeleteResource`;
-  const granularCode = `// The path depends on your kumo.json blocksDir setting
-// Default: src/components/kumo/
-import { DeleteResource } from "./components/kumo/delete-resource/delete-resource";`;
 
   const usageCode = `<script>
   import { DeleteResource, Button } from '@dxd/kumo';
@@ -121,25 +116,23 @@ import { DeleteResource } from "./components/kumo/delete-resource/delete-resourc
 
 <h2>Installation</h2>
 <p>
-  DeleteResource is a <strong>block</strong> &mdash; a CLI-installed component that
-  you own and can customize. Unlike regular components, blocks are copied into
-  your project so you have full control over the code.
+  <code>DeleteResource</code> is a <strong>block</strong>: a destructive-action composition
+  that ships inside <code>@dxd/kumo</code>. There is no CLI copy step, so
+  installing the package is all it takes. The block source lives in
+  <code>src/lib/custom/DeleteResource.svelte</code> if you need to fork it.
 </p>
+<Snippet code={`npm install @dxd/kumo`} lang="bash" />
 
-<p><strong>1. Initialize Kumo config (first time only)</strong></p>
-<Snippet code={installInitCode} lang="bash" />
+<p><strong>Barrel</strong></p>
+<Snippet code={`import { DeleteResource } from '@dxd/kumo';`} lang="js" />
 
-<p><strong>2. Install the block</strong></p>
-<Snippet code={installAddCode} lang="bash" />
-
-<p><strong>3. Import from your local path</strong></p>
-<Snippet code={granularCode} lang="js" />
-
-<p class="text-kumo-subtle">
-  <strong>Why blocks?</strong> Blocks give you full ownership of the code,
-  allowing you to customize deletion flows to fit your specific needs. They're
-  ideal for critical actions that often need project-specific modifications.
-</p>
+<p><strong>Granular</strong></p>
+<Snippet code={`import { DeleteResource } from '@dxd/kumo/components/delete-resource';`} lang="js" />
+  <p class="text-kumo-subtle">
+    <strong>Why blocks?</strong> Blocks give you full ownership of the code,
+    allowing you to customize deletion flows to fit your specific needs. They're
+    ideal for critical actions that often need project-specific modifications.
+  </p>
 
 <h2>Usage</h2>
 <Snippet code={usageCode} lang="svelte" />

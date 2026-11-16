@@ -1672,13 +1672,13 @@ import ResourceList from '@dxd/kumo/components/resource-list';
 ```
 
 ```svelte
-<ResourceListPage
+<ResourceList
   title="Databases"
   description="Manage your database instances and configurations"
   icon={databaseIcon}
 >
   <Surface class="p-6">{/* Your resource list content */}</Surface>
-</ResourceListPage>
+</ResourceList>
 ```
 
 **Props:** title: string = '' · description: string = '' · icon: Snippet · usage: Snippet · additionalContent: Snippet · children: Snippet · className: string
