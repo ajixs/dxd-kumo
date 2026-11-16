@@ -215,3 +215,45 @@ describe('Colors page — upstream structure preserved', () => {
     expect(DOC).not.toMatch(/<span[^>]*class="[^"]*bg-kumo-canvas/);
   });
 });
+
+describe('Color tokens are usable outside the Colors page', () => {
+  it('registers every token in the styles entry point consumers import', () => {
+    // `@dxd/kumo/styles/tailwind` must pull in tokens.css, otherwise a consumer's
+    // Tailwind never registers the theme values and `bg-kumo-*` generates nothing.
+    const entry = readFileSync(join(ROOT, 'src/lib/styles/tailwind.css'), 'utf8');
+    expect(entry).toContain("@import '../../tokens.css';");
+    expect(entry).toContain("@import './binding.css';");
+  });
+
+  it('keeps every declared token resolvable at runtime (no tree-shaken vars)', () => {
+    // Tailwind v4 drops @theme vars that no utility references. The primitive
+    // palette is `@theme static` for exactly this reason; a plain @theme there
+    // left bg-kumo-neutral-450 resolving to nothing.
+    const primitiveBlock = TOKENS_CSS.slice(
+      TOKENS_CSS.indexOf('@theme static'),
+      TOKENS_CSS.indexOf('@theme', TOKENS_CSS.indexOf('@theme static') + 1)
+    );
+    for (const step of ['neutral-450', 'neutral-850']) {
+      expect(primitiveBlock).toContain(`--color-kumo-${step}`);
+    }
+  });
+
+  it('never references a token that nothing declares', () => {
+    // A `var(--text-color-kumo-muted)` with a hard-coded fallback silently
+    // shipped the wrong color; catch that class of typo.
+    const appCss = readFileSync(join(ROOT, 'src/app.css'), 'utf8');
+    const declared = new Set([
+      ...[...declaredColors].map((n) => `--color-kumo-${n}`),
+      ...[...declaredTextColors].map((n) => `--text-color-kumo-${n}`),
+    ]);
+    const referenced = new Set(
+      [...appCss.matchAll(/var\((--(?:text-)?color-kumo-[a-z0-9-]+)/g)].map((m) => m[1])
+    );
+    // Neutral palette steps are referenced only as `var(--x, fallback)` guards.
+    const guarded = new Set(
+      [...appCss.matchAll(/var\((--(?:text-)?color-kumo-[a-z0-9-]+)\s*,/g)].map((m) => m[1])
+    );
+    const missing = [...referenced].filter((n) => !declared.has(n) && !guarded.has(n));
+    expect(missing, `declared nowhere: ${missing.join(', ')}`).toEqual([]);
+  });
+});
