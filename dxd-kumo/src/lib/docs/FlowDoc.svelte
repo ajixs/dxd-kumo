@@ -10,14 +10,22 @@
   const barrelCode = `import { Flow } from '@dxd/kumo';`;
   const granularCode = `import { Flow } from '@dxd/kumo/components/flow';`;
 
-  const usageCode = `<Flow>
+  const usageCode = `<script>
+    import { Flow } from '@dxd/kumo';
+  <\/script>
+
+<Flow>
   <Flow.Node>Step 1</Flow.Node>
   <Flow.Node>Step 2</Flow.Node>
   <Flow.Node>Step 3</Flow.Node>
 </Flow>`;
 
   // Hero + Parallel Branches: nested Flow.List inside Flow.Parallel.
-  const parallelCode = `<Flow>
+  const parallelCode = `<script>
+    import { Flow } from '@dxd/kumo';
+  <\/script>
+
+<Flow>
   <Flow.Node>Start</Flow.Node>
   <Flow.Parallel>
     <Flow.List>
@@ -30,13 +38,21 @@
   <Flow.Node>End</Flow.Node>
 </Flow>`;
 
-  const verticalCode = `<Flow orientation="vertical">
+  const verticalCode = `<script>
+    import { Flow } from '@dxd/kumo';
+  <\/script>
+
+<Flow orientation="vertical">
   <Flow.Node>Step 1</Flow.Node>
   <Flow.Node>Step 2</Flow.Node>
   <Flow.Node>Step 3</Flow.Node>
 </Flow>`;
 
-  const verticalParallelCode = `<Flow orientation="vertical" align="center">
+  const verticalParallelCode = `<script>
+    import { Flow } from '@dxd/kumo';
+  <\/script>
+
+<Flow orientation="vertical" align="center">
   <Flow.Node>Start</Flow.Node>
   <Flow.Parallel>
     <Flow.Node>Branch A</Flow.Node>
@@ -46,7 +62,11 @@
   <Flow.Node>End</Flow.Node>
 </Flow>`;
 
-  const customStylingCode = `<Flow>
+  const customStylingCode = `<script>
+    import { Flow } from '@dxd/kumo';
+  <\/script>
+
+<Flow>
   <Flow.Node>
     {#snippet render({ props, ref })}
       <li use:ref {...props} class="size-4 rounded-full bg-kumo-hairline"></li>
@@ -62,7 +82,11 @@
   </Flow.Node>
 </Flow>`;
 
-  const complexCode = `<Flow>
+  const complexCode = `<script>
+    import { Flow } from '@dxd/kumo';
+  <\/script>
+
+<Flow>
   <Flow.Parallel>
     <Flow.Node>HTTP Trigger</Flow.Node>
     <Flow.Node>Cron Trigger</Flow.Node>
@@ -76,7 +100,11 @@
   <Flow.Node>Complete</Flow.Node>
 </Flow>`;
 
-  const anchorCode = `<Flow>
+  const anchorCode = `<script>
+    import { Flow } from '@dxd/kumo';
+  <\/script>
+
+<Flow>
   <Flow.Node>Load balancer</Flow.Node>
   <Flow.Node>
     {#snippet render({ props, ref })}
@@ -105,7 +133,11 @@
   </Flow.Parallel>
 </Flow>`;
 
-  const centeredCode = `<Flow align="center">
+  const centeredCode = `<script>
+    import { Flow } from '@dxd/kumo';
+  <\/script>
+
+<Flow align="center">
   <Flow.Node>
     {#snippet render({ props, ref })}
       <li use:ref {...props} class="size-4 rounded-full bg-kumo-hairline"></li>
@@ -121,7 +153,11 @@
   </Flow.Node>
 </Flow>`;
 
-  const panningCode = `<Flow class="rounded-lg border border-kumo-hairline">
+  const panningCode = `<script>
+    import { Flow } from '@dxd/kumo';
+  <\/script>
+
+<Flow class="rounded-lg border border-kumo-hairline">
   <Flow.Node>Start</Flow.Node>
   <Flow.Node>Authenticate</Flow.Node>
   <Flow.Node>Validate</Flow.Node>
@@ -134,7 +170,11 @@
   <Flow.Node>End</Flow.Node>
 </Flow>`;
 
-  const disabledCode = `<Flow>
+  const disabledCode = `<script>
+    import { Flow } from '@dxd/kumo';
+  <\/script>
+
+<Flow>
   <Flow.Node>Request</Flow.Node>
   <Flow.Parallel>
     <Flow.Node>Primary Handler</Flow.Node>
@@ -143,7 +183,11 @@
   <Flow.Node>Response</Flow.Node>
 </Flow>`;
 
-  const parallelAlignCode = `<Flow>
+  const parallelAlignCode = `<script>
+    import { Flow } from '@dxd/kumo';
+  <\/script>
+
+<Flow>
   <Flow.Node>Start</Flow.Node>
   <Flow.Parallel align="end">
     <Flow.Node>Short</Flow.Node>
@@ -153,7 +197,11 @@
   <Flow.Node>End</Flow.Node>
 </Flow>`;
 
-  const nestedListCode = `<Flow>
+  const nestedListCode = `<script>
+    import { Flow } from '@dxd/kumo';
+  <\/script>
+
+<Flow>
   <Flow.Parallel>
     <Flow.List>
       <Flow.Node>Client Users</Flow.Node>

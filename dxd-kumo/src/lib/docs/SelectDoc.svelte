@@ -21,38 +21,88 @@
     items={{ apple: 'Apple', banana: 'Banana', cherry: 'Cherry' }}
   />`;
 
-  const basicCode = `<Select
+  const basicCode = `<script>
+  import { Select } from '@dxd/kumo';
+
+  let value = $state('apple');
+<\/script>
+
+<Select
   label="Favorite Fruit"
   value={value}
   onValueChange={(v) => (value = v ?? 'apple')}
   items={{ apple: 'Apple', banana: 'Banana', cherry: 'Cherry' }}
 />`;
 
-  const sizesCode = `<Select aria-label="Select size xs" size="xs" placeholder="Choose..." items={{ a: 'Option A', b: 'Option B' }} />
+  const sizesCode = `<script>
+  import { Select } from '@dxd/kumo';
+<\/script>
+
+<Select aria-label="Select size xs" size="xs" placeholder="Choose..." items={{ a: 'Option A', b: 'Option B' }} />
 <Select aria-label="Select size sm" size="sm" placeholder="Choose..." items={{ a: 'Option A', b: 'Option B' }} />
 <Select aria-label="Select size base" size="base" placeholder="Choose..." items={{ a: 'Option A', b: 'Option B' }} />
 <Select aria-label="Select size lg" size="lg" placeholder="Choose..." items={{ a: 'Option A', b: 'Option B' }} />`;
 
-  const placementCode = `<Select label="side=bottom (default)" defaultValue="earth" items={planets} />
+  const placementCode = `<script>
+  import { Select } from '@dxd/kumo';
+
+  const planets = {
+    mercury: 'Mercury',
+    venus: 'Venus',
+    earth: 'Earth',
+    mars: 'Mars',
+    jupiter: 'Jupiter',
+    saturn: 'Saturn',
+    uranus: 'Uranus',
+  };
+<\/script>
+
+<Select label="side=bottom (default)" defaultValue="earth" items={planets} />
 <Select label="side=top" side="top" defaultValue="earth" items={planets} />
 <Select label="align=end" align="end" defaultValue="earth" items={planets} />
 <Select label="sideOffset=12" sideOffset={12} defaultValue="earth" items={planets} />`;
 
-  const alignedCode = `<Select
+  const alignedCode = `<script>
+  import { Select } from '@dxd/kumo';
+
+  const planets = {
+    mercury: 'Mercury',
+    venus: 'Venus',
+    earth: 'Earth',
+    mars: 'Mars',
+    jupiter: 'Jupiter',
+    saturn: 'Saturn',
+    uranus: 'Uranus',
+  };
+<\/script>
+
+<Select
   label="Aligned to selection"
   description="Selected option lands on the trigger"
   defaultValue="mars"
   items={planets}
 />`;
 
-  const withoutLabelCode = `<Select
+  const withoutLabelCode = `<script>
+  import { Select } from '@dxd/kumo';
+
+  let value = $state('apple');
+<\/script>
+
+<Select
   aria-label="Select a fruit"
   value={value}
   onValueChange={(v) => (value = v ?? 'apple')}
   items={{ apple: 'Apple', banana: 'Banana', cherry: 'Cherry' }}
 />`;
 
-  const descriptionCode = `<Select
+  const descriptionCode = `<script>
+  import { Select } from '@dxd/kumo';
+
+  let value = $state(null);
+<\/script>
+
+<Select
   label="Issue Type"
   description="Choose the category that best describes your issue"
   value={value}
@@ -60,20 +110,36 @@
   items={{ bug: 'Bug', documentation: 'Documentation', feature: 'Feature' }}
 />`;
 
-  const errorCode = `<Select
+  const errorCode = `<script>
+  import { Select } from '@dxd/kumo';
+<\/script>
+
+<Select
   label="Issue Type"
   error="Please select an issue type"
   value={null}
   items={{ bug: 'Bug', documentation: 'Documentation', feature: 'Feature' }}
 />`;
 
-  const placeholderDocCode = `<Select
+  const placeholderDocCode = `<script>
+  import { Select } from '@dxd/kumo';
+
+  let user = $state(null);
+<\/script>
+
+<Select
   placeholder="Select a user..."
   value={user}
   renderValue={(user) => user.name} // Only called when user is not null
 />`;
 
-  const placeholderCode = `<Select
+  const placeholderCode = `<script>
+  import { Select } from '@dxd/kumo';
+
+  let value = $state(null);
+<\/script>
+
+<Select
   label="Category"
   placeholder="Choose a category..."
   value={value}
@@ -81,7 +147,13 @@
   items={{ bug: 'Bug', documentation: 'Documentation', feature: 'Feature' }}
 />`;
 
-  const labelTooltipCode = `<Select
+  const labelTooltipCode = `<script>
+  import { Select } from '@dxd/kumo';
+
+  let value = $state(null);
+<\/script>
+
+<Select
   label="Priority"
   labelTooltip="Higher priority issues are addressed first"
   placeholder="Select priority"
@@ -90,7 +162,23 @@
   items={{ low: 'Low', medium: 'Medium', high: 'High', critical: 'Critical' }}
 />`;
 
-  const customRenderingDocCode = `<Select
+  const customRenderingDocCode = `<script>
+  import { Select } from '@dxd/kumo';
+
+  const languages = [
+    { value: 'en', label: 'English', emoji: '🇬🇧' },
+    { value: 'fr', label: 'French', emoji: '🇫🇷' },
+    { value: 'de', label: 'German', emoji: '🇩🇪' },
+  ];
+
+  let value = $state(languages[0]);
+
+  function setValue(next) {
+    value = next;
+  }
+<\/script>
+
+<Select
   class="w-full max-w-[200px]"
   placeholder="Select a language..."
   renderValue={(v) => \`\${v.emoji} \${v.label}\`}
@@ -106,9 +194,22 @@
   {/each}
 </Select>`;
 
-  const loadingCode = `<Select aria-label="Loading select" loading />`;
+  const loadingCode = `<script>
+  import { Select } from '@dxd/kumo';
+<\/script>
 
-  const loadingDataCode = `<Select
+<Select aria-label="Loading select" loading />`;
+
+  const loadingDataCode = `<script>
+  import { Select } from '@dxd/kumo';
+
+  const items = ['Visal', 'John', 'Alice', 'Michael', 'Sok'];
+
+  let loading = $state(false);
+  let value = $state(null);
+<\/script>
+
+<Select
   label="Assignee"
   loading={loading}
   value={value}
@@ -117,7 +218,13 @@
   items={items}
 />`;
 
-  const multipleDocCode = `<Select
+  const multipleDocCode = `<script>
+  import { Select } from '@dxd/kumo';
+
+  let selectedColumns = $state(['name']);
+<\/script>
+
+<Select
   multiple
   placeholder="Select columns..."
   value={selectedColumns}
@@ -128,7 +235,13 @@
   <Select.Option value="email">Email</Select.Option>
 </Select>`;
 
-  const multipleCode = `<Select
+  const multipleCode = `<script>
+  import { Select } from '@dxd/kumo';
+
+  let value = $state(['Name', 'Location', 'Size']);
+<\/script>
+
+<Select
   label="Visible Columns"
   multiple
   renderValue={(value) => {
@@ -148,7 +261,19 @@
   <Select.Option value="CreatedAt">Created At</Select.Option>
 </Select>`;
 
-  const complexValueCodeSnippet = `<Select
+  const complexValueCodeSnippet = `<script>
+  import { Select } from '@dxd/kumo';
+
+  const authors = [
+    { id: 1, name: 'John Doe', title: 'Programmer' },
+    { id: 2, name: 'Alice Smith', title: 'Software Engineer' },
+    { id: 3, name: 'Michael Chan', title: 'UI/UX Designer' },
+  ];
+
+  let value = $state(null);
+<\/script>
+
+<Select
   label="Author"
   description="Select the primary author for this document"
   placeholder="Select an author"
@@ -165,7 +290,20 @@
   {/each}
 </Select>`;
 
-  const disabledOptionsCode = `<Select
+  const disabledOptionsCode = `<script>
+  import { Select } from '@dxd/kumo';
+
+  const regions = [
+    { value: 'us-east', label: 'US East' },
+    { value: 'us-west', label: 'US West' },
+    { value: 'eu-west', label: 'EU West', disabled: true },
+    { value: 'ap-south', label: 'AP South', disabled: true },
+  ];
+
+  let value = $state(null);
+<\/script>
+
+<Select
   label="Deployment Region"
   placeholder="Choose a region..."
   value={value}
@@ -179,7 +317,13 @@
   {/each}
 </Select>`;
 
-  const disabledItemsCode = `<Select
+  const disabledItemsCode = `<script>
+  import { Select } from '@dxd/kumo';
+
+  let value = $state('free');
+<\/script>
+
+<Select
   label="Plan"
   value={value}
   onValueChange={(v) => (value = v)}
@@ -191,7 +335,26 @@
   }}
 />`;
 
-  const groupedCode = `<Select
+  const groupedCode = `<script>
+  import { Select } from '@dxd/kumo';
+
+  const foods = {
+    fruits: [
+      { value: 'apple', label: 'Apple' },
+      { value: 'banana', label: 'Banana' },
+      { value: 'cherry', label: 'Cherry' },
+    ],
+    vegetables: [
+      { value: 'carrot', label: 'Carrot' },
+      { value: 'broccoli', label: 'Broccoli' },
+      { value: 'spinach', label: 'Spinach' },
+    ],
+  };
+
+  let value = $state(null);
+<\/script>
+
+<Select
   label="Food"
   placeholder="Pick a food..."
   value={value}
@@ -213,7 +376,25 @@
   </Select.Group>
 </Select>`;
 
-  const groupedWithDisabledCode = `<Select
+  const groupedWithDisabledCode = `<script>
+  import { Select } from '@dxd/kumo';
+
+  const serverRegions = {
+    available: [
+      { value: 'us-east-1', label: 'US East (N. Virginia)' },
+      { value: 'us-west-2', label: 'US West (Oregon)' },
+      { value: 'eu-west-1', label: 'EU West (Ireland)' },
+    ],
+    unavailable: [
+      { value: 'ap-south-1', label: 'AP South (Mumbai)' },
+      { value: 'sa-east-1', label: 'SA East (São Paulo)' },
+    ],
+  };
+
+  let value = $state(null);
+<\/script>
+
+<Select
   label="Server Region"
   placeholder="Select a region..."
   value={value}
@@ -235,7 +416,18 @@
   </Select.Group>
 </Select>`;
 
-  const longListCode = `<Select
+  const longListCode = `<script>
+  import { Select } from '@dxd/kumo';
+
+  const longListItems = Array.from({ length: 50 }, (_, i) => ({
+    value: \`item-\${i + 1}\`,
+    label: \`Option \${i + 1}\`,
+  }));
+
+  let value = $state(null);
+<\/script>
+
+<Select
   label="Long List Select"
   description="Tests scrolling behavior with many options"
   placeholder="Choose an option..."

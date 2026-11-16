@@ -23,7 +23,13 @@
   const installationCode = `import { Radio } from "@dxd/kumo";`;
   const granularCode = `import { Radio } from "@dxd/kumo/components/radio";`;
 
-  const basicCode = `<Radio.Group legend="Notification preference" value={value} onValueChange={(v) => (value = v)}>
+  const basicCode = `<script>
+  import { Radio } from "@dxd/kumo";
+
+  let value = $state("email");
+<\/script>
+
+<Radio.Group legend="Notification preference" value={value} onValueChange={(v) => (value = v)}>
   <Radio.Item label="Email" value="email" />
   <Radio.Item label="SMS" value="sms" />
   <Radio.Item label="Push notification" value="push" />
@@ -40,13 +46,25 @@
   <Radio.Item label="Push notification" value="push" />
 </Radio.Group>`;
 
-  const defaultCode = `<Radio.Group legend="Account type" value={value} onValueChange={(v) => (value = v)}>
+  const defaultCode = `<script>
+  import { Radio } from "@dxd/kumo";
+
+  let value = $state("personal");
+<\/script>
+
+<Radio.Group legend="Account type" value={value} onValueChange={(v) => (value = v)}>
   <Radio.Item label="Personal" value="personal" />
   <Radio.Item label="Business" value="business" />
   <Radio.Item label="Enterprise" value="enterprise" />
 </Radio.Group>`;
 
-  const horizontalCode = `<Radio.Group
+  const horizontalCode = `<script>
+  import { Radio } from "@dxd/kumo";
+
+  let value = $state("md");
+<\/script>
+
+<Radio.Group
   legend="Size"
   orientation="horizontal"
   value={value}
@@ -57,7 +75,13 @@
   <Radio.Item label="Large" value="lg" size="lg" />
 </Radio.Group>`;
 
-  const segmentedCode = `<Radio.Group
+  const segmentedCode = `<script>
+  import { Radio } from "@dxd/kumo";
+
+  let duration = $state("1");
+<\/script>
+
+<Radio.Group
   appearance="segmented"
   legend="Duration preset"
   value={duration}
@@ -68,7 +92,11 @@
   <Radio.Item label="24h" value="24" />
 </Radio.Group>`;
 
-  const defaultAndSegmentedCode = `<div class="flex flex-wrap gap-8">
+  const defaultAndSegmentedCode = `<script>
+  import { Radio } from "@dxd/kumo";
+<\/script>
+
+<div class="flex flex-wrap gap-8">
   <Radio.Group legend="Default appearance" orientation="horizontal" defaultValue="1">
     <Radio.Item label="1h" value="1" />
     <Radio.Item label="12h" value="12" />
@@ -81,7 +109,11 @@
   </Radio.Group>
 </div>`;
 
-  const disabledSegmentedCode = `<div class="flex flex-wrap gap-8">
+  const disabledSegmentedCode = `<script>
+  import { Radio } from "@dxd/kumo";
+<\/script>
+
+<div class="flex flex-wrap gap-8">
   <Radio.Group appearance="segmented" legend="Disabled group" defaultValue="12" disabled>
     <Radio.Item label="1h" value="1" />
     <Radio.Item label="12h" value="12" />
@@ -94,20 +126,34 @@
   </Radio.Group>
 </div>`;
 
-  const customLegendCode = `<Radio.Group appearance="segmented" defaultValue="automatic">
+  const customLegendCode = `<script>
+  import { Radio } from "@dxd/kumo";
+<\/script>
+
+<Radio.Group appearance="segmented" defaultValue="automatic">
   <Radio.Legend class="text-sm font-normal text-kumo-subtle">Configuration mode</Radio.Legend>
   <Radio.Item label="Automatic" value="automatic" />
   <Radio.Item label="Manual" value="manual" />
 </Radio.Group>`;
 
-  const longLabelsCode = `<div class="w-48 max-w-full">
+  const longLabelsCode = `<script>
+  import { Radio } from "@dxd/kumo";
+<\/script>
+
+<div class="w-48 max-w-full">
   <Radio.Group appearance="segmented" legend="Processing preference" defaultValue="automatic">
     <Radio.Item label="Automatic processing" value="automatic" />
     <Radio.Item label="Manual configuration" value="manual" />
   </Radio.Group>
 </div>`;
 
-  const withDescriptionCode = `<Radio.Group
+  const withDescriptionCode = `<script>
+  import { Radio } from "@dxd/kumo";
+
+  let value = $state("standard");
+<\/script>
+
+<Radio.Group
   legend="Shipping method"
   description="Choose how you'd like to receive your order"
   value={value}
@@ -118,12 +164,22 @@
   <Radio.Item label="Overnight" value="overnight" />
 </Radio.Group>`;
 
-  const controlPositionCode = `<Radio.Group legend="Preferences" controlPosition="end" defaultValue="a">
+  const controlPositionCode = `<script>
+  import { Radio } from "@dxd/kumo";
+<\/script>
+
+<Radio.Group legend="Preferences" controlPosition="end" defaultValue="a">
   <Radio.Item label="Label before radio" value="a" />
   <Radio.Item label="Another option" value="b" />
 </Radio.Group>`;
 
-  const cardCode = `<Radio.Group legend="Choose a plan" appearance="card" value={value} onValueChange={(v) => (value = v)}>
+  const cardCode = `<script>
+  import { Radio } from "@dxd/kumo";
+
+  let value = $state("free");
+<\/script>
+
+<Radio.Group legend="Choose a plan" appearance="card" value={value} onValueChange={(v) => (value = v)}>
   <Radio.Item
     label="Free"
     description="For personal or hobby projects that aren't business-critical."
@@ -142,7 +198,13 @@
   />
 </Radio.Group>`;
 
-  const cardControlLeftCode = `<Radio.Group
+  const cardControlLeftCode = `<script>
+  import { Radio } from "@dxd/kumo";
+
+  let value = $state("free");
+<\/script>
+
+<Radio.Group
   legend="Choose a plan"
   appearance="card"
   controlPosition="start"
@@ -161,13 +223,27 @@
   />
 </Radio.Group>`;
 
-  const richLabelCode = `<Radio.Item description="For personal or hobby projects." value="free">
-  {#snippet label()}
-    <span class="flex items-center gap-2">Free <Badge variant="neutral">$0</Badge></span>
-  {/snippet}
-</Radio.Item>`;
+  const richLabelCode = `<script>
+  import { Badge, Radio } from "@dxd/kumo";
 
-  const horizontalCardCode = `<Radio.Group
+  let value = $state("free");
+<\/script>
+
+<Radio.Group legend="Choose a plan" appearance="card" value={value} onValueChange={(v) => (value = v)}>
+  <Radio.Item description="For personal or hobby projects." value="free">
+    {#snippet label()}
+      <span class="flex items-center gap-2">Free <Badge variant="neutral">$0</Badge></span>
+    {/snippet}
+  </Radio.Item>
+</Radio.Group>`;
+
+  const horizontalCardCode = `<script>
+  import { Radio } from "@dxd/kumo";
+
+  let value = $state("free");
+<\/script>
+
+<Radio.Group
   legend="Choose a plan"
   appearance="card"
   orientation="horizontal"
@@ -180,30 +256,54 @@
   <Radio.Item label="Contract" description="For mission-critical applications that are core to your business." value="contract" />
 </Radio.Group>`;
 
-  const withErrorCode = `<Radio.Group legend="Payment method" error="Please select a payment method to continue">
+  const withErrorCode = `<script>
+  import { Radio } from "@dxd/kumo";
+<\/script>
+
+<Radio.Group legend="Payment method" error="Please select a payment method to continue">
   <Radio.Item label="Credit Card" value="card" variant="error" />
   <Radio.Item label="PayPal" value="paypal" variant="error" />
 </Radio.Group>`;
 
-  const disabledCode = `<Radio.Group legend="Disabled group" disabled defaultValue="a">
+  const disabledCode = `<script>
+  import { Radio } from "@dxd/kumo";
+<\/script>
+
+<Radio.Group legend="Disabled group" disabled defaultValue="a">
   <Radio.Item label="Option A" value="a" />
   <Radio.Item label="Option B" value="b" />
 </Radio.Group>`;
 
-  const srOnlyCode = `<Radio.Group defaultValue="all">
+  const srOnlyCode = `<script>
+  import { Radio } from "@dxd/kumo";
+<\/script>
+
+<Radio.Group defaultValue="all">
   <Radio.Legend class="sr-only">Paths</Radio.Legend>
   <Radio.Item label="Allow all paths" value="all" />
   <Radio.Item label="Restrict to specific paths" value="specific" />
 </Radio.Group>`;
 
-  const customLegendStylingCode = `<Radio.Group value={value} onValueChange={(v) => (value = v)}>
+  const customLegendStylingCode = `<script>
+  import { Radio } from "@dxd/kumo";
+
+  let value = $state("email");
+<\/script>
+
+<Radio.Group value={value} onValueChange={(v) => (value = v)}>
   <Radio.Legend class="text-sm font-normal text-kumo-subtle">Notification preference</Radio.Legend>
   <Radio.Item label="Email" value="email" />
   <Radio.Item label="SMS" value="sms" />
   <Radio.Item label="Push notification" value="push" />
 </Radio.Group>`;
 
-  const typedValuesCode = `<Radio.Group legend="Items per page" value={pageSize} onValueChange={(v) => (pageSize = v)}>
+  const typedValuesCode = `<script>
+  import { Radio } from "@dxd/kumo";
+
+  let pageSize = $state(10);
+<\/script>
+
+<Radio.Group legend="Items per page" value={pageSize} onValueChange={(v) => (pageSize = v)}>
   <Radio.Item label="10" value={10} />
   <Radio.Item label="25" value={25} />
   <Radio.Item label="50" value={50} />
