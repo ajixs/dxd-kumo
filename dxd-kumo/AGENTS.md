@@ -11,6 +11,40 @@ bagian di bawah sudah diverifikasi terhadap kode, bukan hasil ingatan.
 
 Versi lengkap sebelumnya (129 baris) ada di git: `git show f8cf8f6:./AGENTS.md`.
 
+## ATURAN WAJIB
+
+1. **Jangan pernah mengubah `original/`.** Bukan perbaikan typo, bukan rapikan
+   format. Itu referensi yang dipakai untuk membandingkan port.
+2. **Jangan "memperbaiki" deviasi yang sah.** Lihat tabel deviasi; beberapa hal
+   memang sengaja beda dari upstream.
+3. **Setiap perubahan komponen memperbarui `component-registry.js`.** Key yang
+   hilang membuat `PropsTable` merender kotak kosong, tanpa error.
+4. **Verifikasi di browser, bukan hanya vitest.** jsdom tidak menjalankan CSS
+   dan tidak menangkap kegagalan render yang senyap.
+5. **Setiap snippet di dokumen harus bisa di-copy-paste dan jalan.** Lihat
+   bagian "Aturan snippet" — ini aturan yang paling sering dilanggar.
+6. **Jangan menyebut sesuatu "selesai" hanya karena test hijau.** Beberapa bug
+   di repo ini justru lolos dari test (lihat bagian Gotchas).
+
+## DI MANA SESUATU BERADA
+
+| Kebutuhan | Path |
+| --- | --- |
+| Implementasi komponen | `src/lib/custom/*.svelte` (240 file) |
+| Compound namespace | `src/lib/custom/<name>-compound.js` |
+| Helper variant | `src/lib/custom/<name>-variants.js` |
+| Barrel + entry point per komponen | `src/lib/components/*.js` (53 file) |
+| Halaman dokumen (hash route) | `src/lib/docs/*Doc.svelte` (69 file) |
+| Komponen pendukung dokumen | `src/lib/docs/*.svelte` (ComponentExample, Snippet, PropsTable, …) |
+| Sumber props tiap halaman | `src/lib/docs/component-registry.js` (166 key) |
+| Test | `tests/*.test.js` (91 file) |
+| CSS shell dokumen | `src/app.css` |
+| CSS binding komponen | `src/lib/styles/binding.css` |
+| Sumber komponen upstream | `original/packages/kumo/src/components/<name>/` |
+| Doc `.mdx` upstream | `original/packages/kumo-docs-astro/src/pages/components/<name>.mdx` |
+| Demo upstream | `original/packages/kumo-docs-astro/src/components/demos/<Name>Demo.tsx` |
+| Ekstraktor snippet upstream | `original/packages/kumo-docs-astro/src/lib/extract-demo-snippet.ts` |
+
 ## Perintah
 
 ```bash
@@ -28,13 +62,13 @@ npm run check:styles      # gagal kalau bundle style basi
 
 ---
 
-# INSTALLATION
+## INSTALLATION
 
 Halaman `Installation` mendokumentasikan cara memakai paket. Tiga hal yang harus
 benar, semuanya dijaga `tests/installation-doc-imports.test.js` dan
 `tests/standalone-styles.test.js`.
 
-## Dua entry point style
+### Dua entry point style
 
 | Export | File | Untuk siapa |
 | --- | --- | --- |
@@ -58,7 +92,7 @@ benar, semuanya dijaga `tests/installation-doc-imports.test.js` dan
 - `dist/` gitignored, jadi `tests/standalone-styles.test.js` membangun sendiri
   kalau file belum ada — clone bersih tetap bisa jalan.
 
-## Aturan isi dokumentasi
+### Aturan isi dokumentasi
 
 - **Setiap specifier `@dxd/kumo…` di dokumen harus benar-benar resolve** lewat
   `package.json` exports plus filesystem. Dijaga
@@ -73,23 +107,25 @@ benar, semuanya dijaga `tests/installation-doc-imports.test.js` dan
   meniru `export { cn, safeRandomId } from "./utils/cn"` upstream. Dijaga
   `tests/utilities-export.test.js`.
 
-## Deviasi yang sah
+### Deviasi di halaman ini
 
-| Upstream | Port | Alasan |
-| --- | --- | --- |
-| h3 `Blocks (CLI Installation)` | `Blocks (Package Installation)` | Block ikut di dalam paket; tidak ada langkah copy CLI untuk didokumentasikan |
-| `npx @cloudflare/kumo init` + `add <Block>` ke `./components/kumo/...` | `npm install @dxd/kumo` + `import { X } from '@dxd/kumo'` (Barrel) atau `@dxd/kumo/components/<slug>` (Granular) | sama seperti di atas |
+Dua deviasi berlaku untuk Installation, keduanya ada di tabel
+**DEVIASI YANG SAH** di bawah:
 
-Ini satu-satunya deviasi heading di seluruh 64 halaman upstream.
+- h3 `Blocks (CLI Installation)` → `Blocks (Package Installation)`
+- Block dipasang lewat paket, bukan `npx @cloudflare/kumo init` + `add <Block>`
+
+`Blocks (Package Installation)` adalah **satu-satunya** deviasi heading di
+seluruh 64 halaman upstream.
 
 ---
 
-# COLOR
+## COLOR
 
 Halaman `Colors` menampilkan token dan mengajari cara memakainya. Dijaga
 `tests/colors-doc.test.js` (21 test).
 
-## Token
+### Token
 
 - Sumber tunggal: `src/tokens.css`. Jumlah terverifikasi: **64 token** —
   16 text, 24 core, 10 primitive, 14 component (arrow/badge/banner/shadow).
@@ -105,7 +141,7 @@ Halaman `Colors` menampilkan token dan mengajari cara memakainya. Dijaga
   `scripts/generate-color-tokens.mjs` dari `tokens.css`. Jangan edit manual;
   jalankan `npm run catalog:tokens`.
 
-## Menampilkan token
+### Menampilkan token
 
 - Nilai token dibaca **saat runtime** dengan `getComputedStyle`, bukan
   hard-coded, supaya swatch ikut mode dan override tema.
@@ -119,7 +155,7 @@ Halaman `Colors` menampilkan token dan mengajari cara memakainya. Dijaga
   `bg-kumo-badge-red` → grup `badge`. Memecah nama utility mentah menghasilkan
   `bg` dan semua grup hilang.
 
-## Yang dilarang
+### Yang dilarang
 
 - **Jangan mereferensikan token yang tidak dideklarasikan.**
   `var(--text-color-kumo-muted, #666)` tampak aman, tapi token itu tidak ada,
@@ -127,7 +163,7 @@ Halaman `Colors` menampilkan token dan mengajari cara memakainya. Dijaga
 - **Jangan menulis tabel swatch manual.** Dulu hanya 11 token yang tampil
   padahal ada 64. Sekarang dirender dari daftar hasil generate.
 
-## Struktur yang harus sama dengan upstream
+### Struktur yang harus sama dengan upstream
 
 - Tabel token: Surface Hierarchy (6), Brand (2), Semantic Status Colors (4),
   Text Colors (11), Borders & Rings (2) — sudah diverifikasi baris per baris.
@@ -140,11 +176,11 @@ Halaman `Colors` menampilkan token dan mengajari cara memakainya. Dijaga
 
 ---
 
-# HALAMAN YANG SUDAH DIAUDIT
+## HALAMAN YANG SUDAH DIAUDIT
 
 Ringkasan per halaman. Nomor commit berguna kalau perlu melihat diff-nya.
 
-## Badge — `ef0cc26`, `f100095`
+### Badge — `ef0cc26`, `f100095`
 
 - `@dxd/kumo/components/badge` mengekspor **named** `{ Badge, KUMO_BADGE_BASE_STYLES }`,
   meniru `badge/index.ts`. Sebelumnya hanya default, sehingga
@@ -158,7 +194,7 @@ Ringkasan per halaman. Nomor commit berguna kalau perlu melihat diff-nya.
   variant asli tapi **tidak** ada di demo itu.
 - Test: `tests/badge-audit.test.js`.
 
-## Banner — `df0ee27`, `f281e51`
+### Banner — `df0ee27`, `f281e51`
 
 - 11 dari 14 snippet tadinya React/JSX (`icon={<Icon/>}`, `action={<>…</>}`,
   `description={var}`) dan tidak bisa dijalankan. Sekarang 14/14 Svelte dan
@@ -170,7 +206,7 @@ Ringkasan per halaman. Nomor commit berguna kalau perlu melihat diff-nya.
 - Banner **tidak** punya `data-kumo-component` di root; upstream juga tidak.
 - Test: `tests/banner-audit.test.js`.
 
-## Breadcrumbs — `40c98db`
+### Breadcrumbs — `40c98db`
 
 - Section `Usage` tadinya hanya `<Snippet>`. Upstream merender **demo live**
   (`<ComponentExample demo="BreadcrumbsDemo">`), jadi port kurang satu
@@ -186,7 +222,7 @@ Ringkasan per halaman. Nomor commit berguna kalau perlu melihat diff-nya.
 - Clipboard benar-benar menyalin `text` (diverifikasi dengan clipboard asli).
 - Test: `tests/breadcrumbs-audit.test.js`.
 
-## Button — `d8f0e4a`, `7cb83b6`
+### Button — `d8f0e4a`, `7cb83b6`
 
 - 17 dari 19 snippet tanpa import.
 - Empat section kehilangan prosa upstream sepenuhnya: **Title**, **Link as
@@ -203,7 +239,7 @@ Ringkasan per halaman. Nomor commit berguna kalau perlu melihat diff-nya.
   tooltip terbuka.
 - Test: `tests/button-audit.test.js`.
 
-## AutoComplete
+### AutoComplete
 
 - `Autocomplete.useFilter` tidak ada padahal dokumen mengajarkannya.
   `Autocomplete.Collection` juga tidak ada, padahal disebut di daftar
@@ -223,7 +259,34 @@ Ringkasan per halaman. Nomor commit berguna kalau perlu melihat diff-nya.
 
 ---
 
-# ATURAN SNIPPET — yang paling sering dilanggar
+## DEVIASI YANG SAH — JANGAN "DIPERBAIKI"
+
+Ini beda dari upstream dengan sengaja. Mengembalikannya ke bentuk upstream
+merusak port.
+
+| Upstream (React) | Port (Svelte) | Alasan |
+| --- | --- | --- |
+| `forwardRef` | `bind:this` | Svelte tidak punya ref forwarding |
+| Base UI primitives | bits-ui 2.x | padanan Svelte-nya |
+| `className` | `class` | atribut Svelte |
+| `cn()` dari paket util | `cn()` lokal | tanpa dependency |
+| `useId()` | counter module-scope | `useId` tidak ada |
+| `motion/react` | transisi CSS | tanpa dependency motion |
+| `onValueChange` pada checkbox | `onCheckedChange` | mengikuti nama prop bits-ui |
+| Ikon Phosphor multi-elemen | SVG inline di titik pakai | menghindari dependency 3 file per ikon |
+| Render props `{(x) => <El/>}` | snippet `{#snippet render(x)}` | idiom Svelte |
+| `focus:outline-none` | `focus:outline-hidden` | rename Tailwind v4 |
+| `data-[highlighted]:` | `data-highlighted:` | shorthand Tailwind v4, setara |
+| `has-[[data-checked]]` | `has-data-checked` | shorthand Tailwind v4 |
+| Split h3 Barrel / Granular di docs | tetap dipisah | mengikuti struktur doc upstream |
+| Mesin date-picker React | kalender vanilla internal | tanpa dependency; penamaan `onChange` dipertahankan |
+| `@cloudflare/kumo` di contoh | `@dxd/kumo` | rename paket; snippet bash/CLI tetap verbatim upstream |
+| Tipe registry `ReactNode` / "React element" | `Snippet` / "Icon snippet" | ini port Svelte; props table harus mendokumentasikan tipe Svelte |
+| h3 `Blocks (CLI Installation)` | `Blocks (Package Installation)` | block ikut di dalam paket, tidak ada langkah copy CLI |
+| Block via CLI ke `./components/kumo/...` | `npm install @dxd/kumo` + import Barrel/Granular | sama seperti di atas |
+| `dist/styles/standalone.css` tidak ada sebagai file | dibangun oleh `scripts/build-styles.mjs` | port mengirim sheet terkompilasi supaya klaim docs benar |
+
+## ATURAN SNIPPET — yang paling sering dilanggar
 
 Upstream memakai `extract-demo-snippet.ts`: menelusuri AST demo, mengambil
 identifier yang benar-benar dipakai, lalu **membangun ulang blok import** dan
@@ -254,7 +317,7 @@ Cara menguji:
 - Referensi implementasi: `tests/{badge,banner,breadcrumbs,button}-audit.test.js`
   dan `tests/autocomplete-interaction.test.js`.
 
-# ATURAN PARITAS HALAMAN
+## ATURAN PARITAS HALAMAN
 
 | Aspek | Aturan |
 | --- | --- |
@@ -279,7 +342,7 @@ Jebakan yang sudah pernah menggigit:
   key yang tidak ada di registry merender **tidak ada apa-apa**.
 - **Duplikasi responsif itu disengaja** (lihat Breadcrumbs).
 
-# GOTCHAS
+## GOTCHAS
 
 - **HMR basi**: setelah edit struktural, hard-reload dulu sebelum menyimpulkan.
 - **State ganda**: sebagian doc mendeklarasikan state demo dua kali — di dalam
@@ -311,3 +374,32 @@ Jebakan yang sudah pernah menggigit:
 - **CSS scoped mengalahkan `app.css`.** Jangan pernah menaruh `width` / `height` /
   `position` di `<style>` komponen untuk bagian shell. Ini yang membuat
   `.no-scrollbar` mati untuk Empty/SidebarContent dan drawer macet di 240px.
+
+## `npm run test:layout` — kapan dijalankan
+
+jsdom tidak menjalankan layout, jadi tidak akan pernah menangkap "halaman lebih
+lebar dari HP". Skrip ini menyalakan Vite, mengemudikan Chromium nyata, dan gagal
+kalau `scrollWidth` melebihi `clientWidth`. Ia juga gagal pada error runtime,
+karena halaman yang throw merender kosong dan kalau tidak akan "lulus".
+
+- Jalankan setelah **setiap edit doc/demo** — terutama perubahan pada baris flex,
+  tabel, lebar tetap (`w-[280px]`), atau blok kode di dalam prosa.
+- Ia menyebut elemen mana yang bocor, jadi kegagalannya bisa ditindaklanjuti.
+- Loop lebih cepat: `ROUTES=button,tooltip WIDTHS=320 npm run test:layout`.
+- Resolusi browser: `CHROME_PATH` → Chrome sistem → Chromium bawaan Playwright →
+  Chrome yang sudah jalan lewat `CDP_URL` (default `http://127.0.0.1:9222`).
+- Lambat (tiap route satu document load penuh, karena hash router tidak remount).
+  Jalankan di background sambil mengerjakan hal lain.
+
+## DOKUMEN LAIN
+
+- `KUMO-COMPONENTS.md` — katalog komponen **hasil generate** (semua komponen,
+  bentuk import, parts, props, satu contoh). Regenerate dengan `npm run catalog`
+  setelah mengubah komponen, doc, atau registry. Jangan diedit manual.
+- `KUMO-PORT.md` — **untuk konsumen**: peta API Kumo React → `@dxd/kumo` Svelte.
+  Arahkan agent yang *memakai* library ini ke file itu, bukan ke file ini.
+- `PORTING-PLAYBOOK.md` — alur porting per komponen, tabel pemetaan bits-ui,
+  checklist test, batasan jsdom.
+- `src/lib/custom/AGENTS.md` — konvensi komponen (penamaan file, pola compound,
+  pola context, file variant).
+- `tests/AGENTS.md` — konvensi penulisan test.
