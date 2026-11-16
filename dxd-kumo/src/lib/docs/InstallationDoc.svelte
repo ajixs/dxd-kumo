@@ -19,9 +19,12 @@ import { Popover } from 'bits-ui';
 import { Slider } from 'bits-ui';
 import { Accordion } from 'bits-ui';`;
   const tailwindCssCode = `/* app.css or main.css */
-@source "../node_modules/@dxd/kumo/src/**/*.{js,svelte}";
-@import "@dxd/kumo/styles/tailwind";
 @import "tailwindcss";
+@import "@dxd/kumo/styles/tailwind";
+
+/* Tailwind must also scan Kumo's component sources, because the components use
+   utility classes that do not appear in your own markup. */
+@source "../node_modules/@dxd/kumo/src/lib/custom/**/*.{js,svelte}";
 
 /* Your custom styles */`;
   const standaloneCode = `// In your app entry point (e.g., main.js, main.ts)
@@ -167,16 +170,19 @@ const id = safeRandomId();`;
 
 <h3>For Non-Tailwind Users (Standalone)</h3>
 <p>
-  Upstream ships a pre-compiled bundle for projects without Tailwind. This port
-  publishes source, so there is no pre-compiled artifact yet. Instead, one entry
-  point imports the design tokens plus the component CSS that is not expressed
-  as utilities:
+  If your application doesn't use Tailwind CSS, use the standalone build which
+  includes all compiled styles:
 </p>
 <Snippet code={standaloneCode} lang="js" />
 <p>
-  That file still has to pass through Tailwind once, because the component
-  markup uses utility classes rather than shipped CSS. If you are not using
-  Tailwind at all, compile this entry point in your own build pipeline.
+  The standalone build is a pre-compiled stylesheet — all Tailwind utilities the
+  components use, plus the design tokens and component CSS, already resolved. No
+  Tailwind configuration needed.
+</p>
+<p>
+  It is generated at build time by <code>npm run build:styles</code>, which
+  compiles <code>src/lib/styles/standalone.css</code> into
+  <code>dist/styles/standalone.css</code>. Import the built file, not the source.
 </p>
 
 <h2>Isolate Your App Root</h2>

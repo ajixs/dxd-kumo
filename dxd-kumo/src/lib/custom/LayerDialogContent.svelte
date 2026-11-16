@@ -341,14 +341,7 @@
   </BitsDialog.Portal>
 {/if}
 
-<style>
-  /* Base UI's ScrollArea hides the native scrollbars via an injected
-     <style> tag; this port uses a plain scroll container instead, so hide
-     the native scrollbars here. */
-  .no-scrollbar {
-    scrollbar-width: none;
-  }
-  .no-scrollbar::-webkit-scrollbar {
-    display: none;
-  }
-</style>
+<!-- `.no-scrollbar` is GLOBAL (src/lib/styles/binding.css). It used to live here
+     as a component-scoped style, which silently did nothing for the other two
+     components that use the class (Empty, SidebarContent). -->
+

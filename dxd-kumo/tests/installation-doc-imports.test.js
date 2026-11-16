@@ -85,11 +85,12 @@ describe('Installation doc — documented imports resolve', () => {
     expect(broken, broken.join('\n')).toEqual([]);
   });
 
-  it('does not point @source at a non-existent dist build', () => {
+  it('does not tell consumers to @source the app build', () => {
     const src = readFileSync(DOC, 'utf8');
-    // `dist/` in this repo is the docs app build (index.html + hashed assets),
-    // not a published library dist — exports point at src/.
-    expect(src).not.toContain('@dxd/kumo/dist/');
+    // `dist/` holds the docs app build (index.html + hashed assets). The only
+    // published dist path is the compiled stylesheet; component sources live in
+    // src/, which is what @source must point at.
+    expect(src).not.toMatch(/@source[^\n]*@dxd\/kumo\/dist/);
   });
 
   it('documents cn and safeRandomId, which the barrel exports', async () => {

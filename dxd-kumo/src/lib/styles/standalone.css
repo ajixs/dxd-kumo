@@ -1,11 +1,18 @@
 /**
- * Kumo tokens, ready to import from a single entry point.
+ * Kumo standalone styles — the source for the pre-compiled bundle.
  *
- * Upstream `@cloudflare/kumo/styles/standalone` is a PRE-COMPILED bundle
- * (`dist/styles/kumo-standalone.css`) that works with no Tailwind toolchain.
- * This port ships source, so this file is the tokens + component CSS imported
- * together — still compiled by Tailwind once, but from one import instead of
- * two. See the Installation doc for the honest caveat.
+ * Port of upstream `kumo-standalone.css`. It pulls Tailwind in itself, so the
+ * output is a complete stylesheet that needs no Tailwind toolchain.
+ *
+ * `scripts/build-styles.mjs` compiles this file to `dist/styles/standalone.css`
+ * and that compiled artifact is what `@dxd/kumo/styles/standalone` resolves to.
+ * Never import this file directly in an app — import the built one.
  */
-@import '../../../tokens.css';
-@import '../custom/toast.css';
+@import 'tailwindcss';
+@import '../../tokens.css';
+@import './binding.css';
+
+/* Tell Tailwind which files to scan for the utility classes components use.
+   Without this the compiled bundle would contain only the tokens, no utilities. */
+@source '../../lib/custom/**/*.svelte';
+@source '../../lib/custom/**/*.js';

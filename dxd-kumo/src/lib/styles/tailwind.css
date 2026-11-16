@@ -1,14 +1,14 @@
 /**
- * Kumo design tokens for Tailwind CSS users.
+ * Kumo styles for Tailwind CSS users.
  *
  * Port of upstream `@cloudflare/kumo/styles/tailwind` (dist/styles/kumo.css).
- * Registers every semantic token as a Tailwind v4 theme value, so utilities
- * like `bg-kumo-base`, `text-kumo-default`, `ring-kumo-line` resolve.
+ * Like upstream, this file does NOT import Tailwind itself — your app does:
  *
- * Import order matters: this must come BEFORE `@import "tailwindcss"` so the
- * tokens are registered before Tailwind compiles utilities.
- *
- *   @import "@dxd/kumo/styles/tailwind";
  *   @import "tailwindcss";
+ *   @import "@dxd/kumo/styles/tailwind";
+ *
+ * Import order matters: Tailwind first, then Kumo, so the semantic tokens
+ * register as theme values before utilities are generated.
  */
-@import '../../../tokens.css';
+@import '../../tokens.css';
+@import './binding.css';

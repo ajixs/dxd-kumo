@@ -1,0 +1,227 @@
+/**
+ * Kumo component binding CSS.
+ *
+ * This is the CSS components depend on that is NOT a Tailwind utility: keyframes
+ * (`skeleton`, `shimmer`, `refresh`, `bounce-in`), custom classes
+ * (`.skeleton`, `.skeleton-line`, `.animate-refresh`, `.animate-bounce-in`,
+ * `.no-scrollbar`, `.kumo-popover-arrow`), and a few `[data-kumo-*]` state rules
+ * that utilities cannot express.
+ *
+ * Port of upstream `kumo-binding.css`. Imported by BOTH style entry points:
+ *   - `styles/tailwind.css`   (consumer brings Tailwind)
+ *   - `styles/standalone.css` (compiled to dist for non-Tailwind consumers)
+ *
+ * Never put docs-shell CSS (`.kumo-prose`, `main { … }`) in here — that belongs
+ * to app.css.
+ */
+
+/* Skeleton animation (port kumo.css) */
+@keyframes skeleton {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.05) 50%, transparent 100%);
+  background-size: 200% 100%;
+  animation: skeleton 1.5s ease-in-out infinite;
+}
+[data-mode='dark'] .skeleton {
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.05) 50%, transparent 100%);
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* SkeletonLine (port kumo-binding.css): wave is static, shimmer moves.
+   Upstream keeps these rules inside `@layer base`, so Tailwind utilities such
+   as `h-3` / `w-[8ch]` on a SkeletonLine override them. They must stay in the
+   same layer here, or `height: 0.5rem` would win over every `h-*` utility and
+   lock all skeletons to 8px. */
+@layer base {
+  .skeleton-line {
+    position: relative;
+    overflow: hidden;
+    border-radius: 2px;
+    height: 0.5rem;
+    width: var(--skeleton-width, 100%);
+    background-color: #f3f4f6; /* neutral-100 light mode */
+  }
+  .skeleton-line::after {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    animation: shimmer var(--shimmer-duration, 1.5s) var(--shimmer-delay, 0s) infinite ease-in-out;
+    content: '';
+    background: linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0) 0%,
+      rgba(0, 0, 0, 0.08) 50%,
+      rgba(0, 0, 0, 0) 100%
+    );
+  }
+  [data-mode='dark'] .skeleton-line {
+    background-color: rgba(255, 255, 255, 0.06);
+  }
+  [data-mode='dark'] .skeleton-line::after {
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.05) 50%,
+      rgba(255, 255, 255, 0) 100%
+    );
+  }
+}
+
+/* Select option check indicator parity with live upstream:
+   span[data-selected] is always in the DOM; shown when selected (item aria-selected=true).
+   Hidden when not selected. */
+[data-kumo-component='Select'][data-kumo-part='option'] [data-selected='true'] {
+  display: inline-flex;
+}
+[data-kumo-component='Select'][data-kumo-part='option'] [data-selected='false'],
+[data-kumo-component='Select'][data-kumo-part='option']:not([aria-selected='true']) [data-selected] {
+  display: none;
+}
+
+/* Combobox item check indicator — parity with Select option:
+   span[data-selected] is always in the DOM (no layout shift) and visibility
+   follows the public state via data-selected="true"/"false". */
+[data-kumo-component='Combobox'][data-kumo-part='item'] [data-selected] {
+  display: none;
+  flex: 0 0 auto;
+}
+[data-kumo-component='Combobox'][data-kumo-part='item'] [data-selected='true'] {
+  display: inline-flex;
+}
+
+/* Trigger value: nested span for multiple display (parity with upstream
+   select.tsx:503: <span><span>Name, Location, Size</span></span>) */
+[data-kumo-part='trigger'] [data-kumo-part='value'] > span {
+  display: contents;
+}
+
+/* Popup min-width: match anchor width (parity upstream select.tsx:560
+   min-w-[--anchor-width]). bits-ui Content sets minWidth="max-content"
+   via inline style; a !important override is required so the class wins. */
+[data-kumo-component='Select'][data-kumo-part='popup'],
+[data-kumo-component='Autocomplete'][data-kumo-part='popup'] {
+  min-width: var(--bits-floating-anchor-width) !important;
+}
+
+
+/* Clickable affordance (port kumo.css) */
+:where(
+    a[href],
+    button,
+    input[type='button'],
+    input[type='checkbox'],
+    input[type='radio'],
+    input[type='submit'],
+    input[type='reset'],
+    label[for],
+    select,
+    summary,
+    [role='button'],
+    [role='link'],
+    [role='menuitem'],
+    [role='menuitemcheckbox'],
+    [role='menuitemradio'],
+    [role='option'],
+    [role='tab'],
+    [role='checkbox'],
+    [role='radio'],
+    [role='switch']
+  ):where([data-kumo-component], [data-kumo-part]):where(:not(:disabled)):where(
+    :not([disabled])
+  ):where(:not([aria-disabled='true'])):where(:not([data-disabled])) {
+  cursor: pointer;
+}
+
+/* Popup outline offset (port kumo-binding.css:347) — dark mode offsets inward
+   so the outline aligns with the arrow path geometry (inner vs outer stroke).
+   Used by: Popover, Tooltip. */
+[data-mode='dark'] .kumo-tooltip-popup,
+[data-mode='dark'] .kumo-popover-popup {
+  outline-offset: -1px;
+}
+
+/* Popover arrow — 1:1 placement with upstream `PopoverArrow` (popover.tsx).
+   The arrow is a direct child of the popup, so its position is derived from
+   the parent popup's `data-side`: it stays centered on the edge facing the
+   trigger, and stays correct when floating-ui flips the placement. */
+.kumo-popover-arrow {
+  position: absolute;
+  display: flex;
+  width: 20px;
+  height: 10px;
+}
+.kumo-popover-popup[data-side='bottom'] > .kumo-popover-arrow {
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.kumo-popover-popup[data-side='top'] > .kumo-popover-arrow {
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%) rotate(180deg);
+}
+.kumo-popover-popup[data-side='left'] > .kumo-popover-arrow {
+  right: -13px;
+  top: 50%;
+  transform: translateY(-50%) rotate(90deg);
+}
+.kumo-popover-popup[data-side='right'] > .kumo-popover-arrow {
+  left: -13px;
+  top: 50%;
+  transform: translateY(-50%) rotate(-90deg);
+}
+
+/* Refresh animation for RefreshButton (port kumo.css) */
+@keyframes refresh {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-refresh {
+  animation: refresh 1s linear infinite;
+}
+
+@keyframes bounce-in {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+
+  50% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-bounce-in {
+  animation: bounce-in 0.4s ease-out;
+}
+
+/* Hide the native scrollbar while keeping the element scrollable.
+   Was previously declared inside LayerDialogContent.svelte's scoped <style>,
+   which meant Empty and SidebarContent — which also use this class — silently
+   rendered with visible scrollbars. Global on purpose. */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

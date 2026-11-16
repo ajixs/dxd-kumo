@@ -7,7 +7,7 @@
     ".": "./src/lib/custom/index.js",
     "./components/*": "./src/lib/components/*.js",
     "./styles/tailwind": "./src/lib/styles/tailwind.css",
-    "./styles/standalone": "./src/lib/styles/standalone.css",
+    "./styles/standalone": "./dist/styles/standalone.css",
     "./styles": "./src/lib/styles/tailwind.css",
     "./styles/*": "./src/lib/styles/*.css"
   },
@@ -19,11 +19,13 @@
   "scripts": {
     "catalog": "node scripts/generate-component-catalog.js",
     "predev": "node scripts/bump-build.js",
-    "prebuild": "node scripts/bump-build.js",
     "dev": "vite --host 0.0.0.0 --port 5173 --strictPort",
-    "build": "vite build",
+    "build": "vite build && node scripts/build-styles.mjs",
     "preview": "vite preview",
-    "test:layout": "node scripts/check-layout-overflow.mjs"
+    "test:layout": "node scripts/check-layout-overflow.mjs",
+    "build:styles": "node scripts/build-styles.mjs",
+    "check:styles": "node scripts/build-styles.mjs --check",
+    "prebuild": "node scripts/bump-build.js"
   },
   "dependencies": {
     "bits-ui": "^2.13.0",
