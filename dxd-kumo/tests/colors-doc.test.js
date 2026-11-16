@@ -151,6 +151,43 @@ describe('Colors page — upstream structure preserved', () => {
     expect(port).toEqual(upH2H3);
   });
 
+  it('token reference mirrors upstream TokenGrid: Light AND Dark per card', async () => {
+    // Upstream renders two ColorSwatch rows per token ("Light" / "Dark"). A
+    // single-mode swatch is the regression this guards against.
+    const src = readFileSync(
+      join(ROOT, 'src/lib/docs/ColorTokenReference.svelte'),
+      'utf8'
+    );
+    expect(src).toContain("colorSwatch('Light'");
+    expect(src).toContain("colorSwatch('Dark'");
+    // Upstream grid: grid-cols-1 md:grid-cols-2 lg:grid-cols-2
+    expect(src).toMatch(/grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-2/);
+    // Upstream card chrome
+    expect(src).toContain('rounded-md border border-kumo-fill bg-kumo-base px-3 py-2');
+    // Upstream swatch chrome: h-8 w-8 rounded border-kumo-fill
+    expect(src).toContain('h-8 w-8 shrink-0 rounded border border-kumo-fill');
+  });
+
+  it('token reference never re-enters its own theme observer', () => {
+    // Sampling both modes writes `data-mode`, which the observer watches. Without
+    // disconnecting first, the route hangs forever.
+    const src = readFileSync(
+      join(ROOT, 'src/lib/docs/ColorTokenReference.svelte'),
+      'utf8'
+    );
+    expect(src).toMatch(/observer\?\.disconnect\(\)/);
+  });
+
+  it('detects component token groups from the bare token name', () => {
+    // `bg-kumo-badge-red` must resolve to the `badge` group; splitting the raw
+    // utility name yields `bg` and silently loses every group.
+    const src = readFileSync(
+      join(ROOT, 'src/lib/docs/ColorTokenReference.svelte'),
+      'utf8'
+    );
+    expect(src).toMatch(/token\.replace\(\/\^\(text\|bg\)-\//);
+  });
+
   it('renders the token reference from the generated list, not a hand-written table', () => {
     expect(DOC).toContain('<ColorTokenReference />');
     // A hard-coded swatch table is what this replaced; make sure it cannot
