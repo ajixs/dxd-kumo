@@ -224,3 +224,32 @@ describe('shell markup classes are all actually styled', () => {
     expect(rule(base, '.topbar-actions')).toContain('display: flex');
   });
 });
+
+describe('nav header composition matches upstream', () => {
+  const SIDEBAR = readFileSync(join(ROOT, 'src/lib/docs/SidebarNav.svelte'), 'utf8');
+
+  it('the desktop panel opens with a 48px header rule, like upstream', () => {
+    // Upstream panel: <div className="h-12 flex-none border-b border-kumo-hairline" />
+    expect(SIDEBAR).toContain('class="nav-spacer"');
+    expect(SIDEBAR).toMatch(/@media \(min-width: 1024px\)[\s\S]*\.nav-spacer\s*\{[^}]*height:\s*48px/);
+    expect(SIDEBAR).toMatch(/\.nav-spacer\s*\{[^}]*border-bottom:\s*1px solid var\(--color-kumo-hairline\)/);
+  });
+
+  it('the in-panel brand is hidden on desktop (it duplicates the fixed label)', () => {
+    // Both used to render: .rail-brand "Kumo" at (48,0,69x48) and
+    // .sidenav .brand "Kumo Svelte" at (60,16,231x50) — overlapping at the same
+    // corner. Upstream shows the brand once, as a fixed label above the panel.
+    expect(SIDEBAR).toMatch(/@media \(min-width: 1024px\)[\s\S]*\.brand\s*\{\s*display:\s*none/);
+  });
+
+  it('the drawer has an explicit close button, like upstream', () => {
+    // Upstream mobile drawer header: <Button aria-label="Close menu"><XIcon /></Button>
+    expect(SIDEBAR).toContain('class="brand-close"');
+    expect(SIDEBAR).toContain('aria-label="Close menu"');
+  });
+
+  it('the close button is wired to the shell', () => {
+    const APP = readFileSync(join(ROOT, 'src/App.svelte'), 'utf8');
+    expect(APP).toContain('onClose={() => (drawerOpen = false)}');
+  });
+});

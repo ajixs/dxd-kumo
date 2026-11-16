@@ -1,7 +1,7 @@
 <script>
   import { onMount } from 'svelte';
   import { NAV_STATIC, NAV_COMPONENTS, NAV_CHARTS, NAV_BLOCKS, AVAILABLE_PAGES } from './nav-data.js';
-  let { current = 'loader', onNavigate, onSearch } = $props();
+  let { current = 'loader', onNavigate, onSearch, onClose = undefined } = $props();
 
 
 
@@ -54,9 +54,24 @@
 </script>
 
 <nav class="sidenav" onscroll={saveScroll}>
+  <!-- Desktop spacer: upstream's panel starts with an empty
+       `<div className="h-12 flex-none border-b border-kumo-hairline" />`, because
+       the "Kumo" label is a separate fixed element above the panel. Without this
+       the panel's own brand collided with that label (two brands stacked at the
+       same coordinates). -->
+  <div class="nav-spacer" aria-hidden="true"></div>
+
   <div class="brand">
     <span class="brand-mark">⬢</span>
     <span class="brand-name">Kumo Svelte</span>
+    <!-- Upstream's mobile drawer header has an explicit close button
+         (`<Button aria-label="Close menu"><XIcon /></Button>`). Without it the
+         only way out is tapping the scrim, which is not discoverable. -->
+    <button type="button" class="brand-close" aria-label="Close menu" onclick={() => onClose?.()}>
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+        <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" />
+      </svg>
+    </button>
   </div>
 
   <button type="button" class="search-btn" onclick={() => onSearch?.()}>
@@ -131,8 +146,34 @@
     overflow-y: auto;
     background: var(--color-kumo-base);
   }
+  .nav-spacer { display: none; }
   .brand { display: flex; align-items: center; gap: 8px; padding: 4px 8px 16px; font-weight: 600; }
+
+  /* Desktop (>= 1024px, same breakpoint as the shell in app.css): upstream shows
+     the brand as a fixed label above the panel, and the panel opens with a bare
+     48px header rule. Keeping the in-panel brand here would duplicate it. */
+  @media (min-width: 1024px) {
+    .sidenav { padding-top: 0; }
+    .brand { display: none; }
+    .nav-spacer {
+      display: block;
+      position: sticky;
+      top: 0;
+      height: 48px;
+      margin: 0 -12px 16px;
+      background: var(--color-kumo-canvas);
+      border-bottom: 1px solid var(--color-kumo-hairline);
+      z-index: 1;
+    }
+  }
   .brand-mark { color: var(--text-color-kumo-brand); font-size: 20px; }
+  .brand-close {
+    display: inline-flex; align-items: center; justify-content: center;
+    margin-left: auto; width: 28px; height: 28px; padding: 0;
+    background: none; border: none; border-radius: 6px; cursor: pointer;
+    color: var(--text-color-kumo-subtle);
+  }
+  .brand-close:hover { background: var(--color-kumo-fill); color: var(--text-color-kumo-default); }
   .nav-group { margin-bottom: 16px; }
   ul { list-style: none; margin: 0; padding: 0; }
   .nav-link {

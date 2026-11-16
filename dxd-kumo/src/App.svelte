@@ -131,7 +131,12 @@ import ResourceListDoc from './lib/docs/ResourceListDoc.svelte';
   <button type="button" class="drawer-btn" onclick={() => (drawerOpen = true)} aria-label="Open navigation">☰</button>
   <div class="sidebar-wrap" class:open={drawerOpen} class:collapsed={sidebarCollapsed}>
     <button type="button" class="scrim" aria-label="Close navigation" onclick={() => (drawerOpen = false)}></button>
-    <SidebarNav {current} onNavigate={navigate} onSearch={() => (searchOpen = true)} />
+    <SidebarNav
+      {current}
+      onNavigate={navigate}
+      onSearch={() => (searchOpen = true)}
+      onClose={() => (drawerOpen = false)}
+    />
   </div>
   <!-- Desktop rail: always visible, holds the sidebar toggle (upstream
        `fixed inset-y-0 left-0 w-12 z-50`, shown at lg+). -->
