@@ -1190,6 +1190,30 @@ Contoh snippet yang benar:
 <Button variant="secondary" icon={plusIcon}>Create Worker</Button>
 ```
 
+## Alat untuk mengerjakan snippet
+
+Dua skrip, dipakai sebelum menyentuh halaman:
+
+```bash
+# Apa saja yang masih fragmen, dan apa yang dibutuhkannya
+node scripts/analyse-snippet-fragments.mjs
+node scripts/analyse-snippet-fragments.mjs SelectDoc RadioDoc   # halaman tertentu
+
+# Buktikan satu halaman benar-benar bisa di-copy-paste
+DOC=SelectDoc npx vitest run tests/snippet-verify.test.js
+```
+
+`analyse-snippet-fragments.mjs` hanya membaca. Ia melaporkan, per halaman, tiap
+snippet yang masih markup telanjang, plus komponen yang perlu diimpor, variabel
+yang perlu dideklarasikan, dan identifier bebas yang perlu dicek manusia. Angka
+`fragmen` adalah backlog, bukan regresi.
+
+`snippet-verify.test.js` adalah bukti terkuat. Ia membaca teks snippet **persis
+seperti tampil di halaman**, menulisnya ke file `.svelte` nyata, lalu
+merender-nya. Lulus berarti pembaca benar-benar bisa menempelkannya. Ia menulis
+ke `tests/.snippet-tmp/<Doc>/` yang dibersihkan tiap jalan, jadi beberapa
+halaman bisa diverifikasi bersamaan.
+
 Cara menguji, dari yang paling lemah ke paling kuat:
 
 1. **Baca halaman yang dirender**, bukan file sumber. Snippet adalah template

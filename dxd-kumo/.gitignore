@@ -1,2 +1,5 @@
 # Build counter & generated version are tracked in git on purpose:
 # the version badge must reflect the same sequence on every machine/clone.
+
+# Scratch dir used by tests/snippet-verify.test.js (per-run, per-doc)
+tests/.snippet-tmp/
