@@ -8,16 +8,33 @@
   import PropsTable from './PropsTable.svelte';
   import Snippet from './Snippet.svelte';
 
+  // Upstream `extract-demo-snippet.ts` prepends only the imports each demo uses,
+  // so every snippet on the docs site is copy-paste runnable. These must match.
+  const IMPORT_BC = `import { Breadcrumbs } from '@dxd/kumo';`;
+  const IMPORT_ICON = `import { Icon } from '@dxd/kumo';`;
+
   const barrelCode = `import { Breadcrumbs } from '@dxd/kumo';`;
-  const usageCode = `<Breadcrumbs>
-  <Breadcrumbs.Link href="/">Home</Breadcrumbs.Link>
+
+  const usageCode = `<script>
+  ${IMPORT_BC}
+<\/script>
+
+<Breadcrumbs>
+  <Breadcrumbs.Link href="#">Home</Breadcrumbs.Link>
   <Breadcrumbs.Separator />
-  <Breadcrumbs.Link href="/docs">Docs</Breadcrumbs.Link>
+  <Breadcrumbs.Link href="#">Docs</Breadcrumbs.Link>
   <Breadcrumbs.Separator />
   <Breadcrumbs.Current>Breadcrumbs</Breadcrumbs.Current>
 </Breadcrumbs>`;
-  const withIconsCode = `<Breadcrumbs>
+
+  const withIconsCode = `<script>
+  ${IMPORT_BC}
+  ${IMPORT_ICON}
+<\/script>
+
+<Breadcrumbs>
   <Breadcrumbs.Link href="#">
+    {#snippet icon()}<Icon name="house" />{/snippet}
     Home
   </Breadcrumbs.Link>
   <Breadcrumbs.Separator />
@@ -25,8 +42,15 @@
   <Breadcrumbs.Separator />
   <Breadcrumbs.Current>Current Project</Breadcrumbs.Current>
 </Breadcrumbs>`;
-  const loadingCode = `<Breadcrumbs>
+
+  const loadingCode = `<script>
+  ${IMPORT_BC}
+  ${IMPORT_ICON}
+<\/script>
+
+<Breadcrumbs>
   <Breadcrumbs.Link href="#">
+    {#snippet icon()}<Icon name="house" />{/snippet}
     Home
   </Breadcrumbs.Link>
   <Breadcrumbs.Separator />
@@ -34,12 +58,24 @@
   <Breadcrumbs.Separator />
   <Breadcrumbs.Current loading />
 </Breadcrumbs>`;
-  const rootCode = `<Breadcrumbs>
+
+  const rootCode = `<script>
+  ${IMPORT_BC}
+  ${IMPORT_ICON}
+<\/script>
+
+<Breadcrumbs>
   <Breadcrumbs.Current>
+    {#snippet icon()}<Icon name="house" />{/snippet}
     Worker Analytics
   </Breadcrumbs.Current>
 </Breadcrumbs>`;
-  const clipboardCode = `<Breadcrumbs>
+
+  const clipboardCode = `<script>
+  ${IMPORT_BC}
+<\/script>
+
+<Breadcrumbs>
   <Breadcrumbs.Link href="#">Home</Breadcrumbs.Link>
   <Breadcrumbs.Separator />
   <Breadcrumbs.Current>Breadcrumbs</Breadcrumbs.Current>
@@ -70,7 +106,15 @@
 <Snippet code={barrelCode} lang="js" />
 
 <h2>Usage</h2>
-<Snippet code={usageCode} lang="svelte" />
+<ComponentExample code={usageCode} controlled>
+  <Breadcrumbs>
+    <Breadcrumbs.Link href="#">Home</Breadcrumbs.Link>
+    <Breadcrumbs.Separator />
+    <Breadcrumbs.Link href="#">Docs</Breadcrumbs.Link>
+    <Breadcrumbs.Separator />
+    <Breadcrumbs.Current>Breadcrumbs</Breadcrumbs.Current>
+  </Breadcrumbs>
+</ComponentExample>
 
 <h2>Examples</h2>
 
