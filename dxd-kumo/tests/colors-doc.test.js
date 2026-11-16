@@ -1,79 +1,160 @@
-import { render, cleanup } from '@testing-library/svelte';
-import { describe, expect, it, afterEach } from 'vitest';
-import ColorsDoc from '../src/lib/docs/ColorsDoc.svelte';
-import { ChartPalette } from '../src/lib/custom/Color.js';
+import { describe, it, expect } from 'vitest';
+import { readFileSync, existsSync } from 'node:fs';
+import { join } from 'node:path';
+import {
+  TEXT_COLOR_TOKENS,
+  CORE_COLOR_TOKENS,
+  COMPONENT_COLOR_GROUPS,
+  PRIMITIVE_COLOR_TOKENS,
+  TOTAL_TOKEN_COUNT,
+} from '../src/lib/docs/color-tokens.js';
 
-afterEach(cleanup);
+/**
+ * The Colors page has two data-driven parts that can silently rot:
+ *
+ *  1. The token tables (Surface / Brand / Status / Text / Borders) — every token
+ *     listed must actually exist in `src/tokens.css`, or the page documents a
+ *     class nobody can use.
+ *  2. The Token Reference — upstream renders EVERY token from a build plugin;
+ *     this port generates the list from tokens.css. If the generator is stale,
+ *     the reference silently under-reports.
+ *
+ * These tests compare both against tokens.css, the source of truth.
+ */
+const ROOT = process.cwd();
+const TOKENS_CSS = readFileSync(join(ROOT, 'src/tokens.css'), 'utf8');
+const DOC = readFileSync(join(ROOT, 'src/lib/docs/SemanticColorsDoc.svelte'), 'utf8');
+const UPSTREAM = join(
+  ROOT,
+  '../original/packages/kumo-docs-astro/src/pages/colors.mdx'
+);
 
-// Semantic token names (mirrors ChartSemanticColorName in upstream Color.ts).
-const semanticColorNames = [
-  'Attention',
-  'Warning',
-  'Success',
-  'Neutral',
-  'Disabled',
-  'Skeleton',
-];
+/** Every `--color-kumo-<name>` and `--text-color-kumo-<name>` declared. */
+function declared(prefix) {
+  const re = new RegExp(`--${prefix}-([a-z0-9-]+)\\s*:`, 'g');
+  const out = new Set();
+  for (const m of TOKENS_CSS.matchAll(re)) out.add(m[1]);
+  return out;
+}
 
-// Categorical palette slots 0..5.
-const categoricalColorIndices = Array.from({ length: 6 }, (_, i) => i);
+const declaredColors = declared('color-kumo');
+const declaredTextColors = declared('text-color-kumo');
 
-// Total swatches rendered by the page:
-//   6 semantic + 6 categorical + 6 CVD-simulated + 5 sequential steps.
-const expectedSwatchCount =
-  semanticColorNames.length +
-  categoricalColorIndices.length +
-  categoricalColorIndices.length +
-  ChartPalette.sequential('blues', false).length;
+describe('Colors page — token tables reference real tokens', () => {
+  /** The arrays the doc renders as tables. */
+  const arrays = (() => {
+    const out = {};
+    for (const name of ['surfaces', 'brands', 'statuses', 'texts', 'borders']) {
+      const m = DOC.match(new RegExp(`const ${name} = \\[([\\s\\S]*?)\\n  \\];`));
+      out[name] = m
+        ? [...m[1].matchAll(/\['([^']+)'/g)].map((x) => x[1])
+        : [];
+    }
+    return out;
+  })();
 
-describe('Chart Colors docs page', () => {
-  it('mounts and renders the h1 and upstream section headings', () => {
-    render(ColorsDoc);
-
-    expect(document.querySelector('h1')?.textContent.trim()).toBe(
-      'Chart Colors',
-    );
-
-    const headings = [...document.querySelectorAll('h2')].map((h) =>
-      h.textContent.trim(),
-    );
-    for (const heading of [
-      'Color systems',
-      'Semantic tokens',
-      'Categorical palette',
-      'Sequential scale',
-    ]) {
-      expect(headings).toContain(heading);
+  it('parses all five token tables (guards against a vacuous pass)', () => {
+    for (const [name, list] of Object.entries(arrays)) {
+      expect(list.length, `${name} table is empty`).toBeGreaterThan(0);
     }
   });
 
-  it('renders one swatch per palette entry', () => {
-    render(ColorsDoc);
-
-    const swatches = document.querySelectorAll('.chart-swatch');
-    expect(swatches.length).toBe(expectedSwatchCount);
-
-    // Every swatch carries a background-color from the palette.
-    for (const swatch of swatches) {
-      expect(swatch.style.backgroundColor).toMatch(
-        /^#(?:[0-9A-F]{3,4}){1,2}$|^rgba?\(/i,
-      );
-    }
+  it('every bg-* token in the tables exists in tokens.css', () => {
+    const bg = [...arrays.surfaces, ...arrays.brands, ...arrays.statuses].filter((t) =>
+      t.startsWith('bg-kumo-')
+    );
+    const missing = bg
+      .map((t) => t.replace('bg-kumo-', ''))
+      .filter((n) => !declaredColors.has(n));
+    expect(missing, `not declared in tokens.css: ${missing.join(', ')}`).toEqual([]);
   });
 
-  it('renders the categorical palette values 1:1 from ChartPalette', () => {
-    render(ColorsDoc);
+  it('every text-* token in the Text Colors table exists in tokens.css', () => {
+    const missing = arrays.texts
+      .filter((t) => t.startsWith('text-kumo-'))
+      .map((t) => t.replace('text-kumo-', ''))
+      .filter((n) => !declaredTextColors.has(n));
+    expect(missing, `not declared in tokens.css: ${missing.join(', ')}`).toEqual([]);
+  });
 
-    // The hex labels shown in the document should match ChartPalette output.
-    const text = document.body.textContent;
-    for (const idx of categoricalColorIndices) {
-      expect(text).toContain(String(ChartPalette.categorical(idx, false)));
-    }
-    for (const name of semanticColorNames) {
-      expect(text).toContain(String(ChartPalette.semantic(name, false)));
-    }
-    for (const hex of ChartPalette.sequential('blues', false)) {
-      expect(text).toContain(hex);
-    }
+  it('every border/ring token exists in tokens.css', () => {
+    const missing = arrays.borders
+      .map((t) => t.replace(/^(border|ring)-/, '').replace('kumo-', ''))
+      .filter((n) => !declaredColors.has(n));
+    expect(missing, `not declared in tokens.css: ${missing.join(', ')}`).toEqual([]);
+  });
+});
+
+describe('Colors page — Token Reference covers every token', () => {
+  it('the generated list is not empty', () => {
+    expect(TEXT_COLOR_TOKENS.length).toBeGreaterThan(10);
+    expect(CORE_COLOR_TOKENS.length).toBeGreaterThan(20);
+  });
+
+  it('covers every text color token declared in tokens.css', () => {
+    const missing = [...declaredTextColors].filter((n) => !TEXT_COLOR_TOKENS.includes(n));
+    expect(missing, `run: npm run catalog:tokens — missing ${missing.join(', ')}`).toEqual([]);
+  });
+
+  it('covers every color token declared in tokens.css', () => {
+    const generated = new Set([
+      ...CORE_COLOR_TOKENS,
+      ...Object.values(COMPONENT_COLOR_GROUPS).flat(),
+      ...PRIMITIVE_COLOR_TOKENS,
+    ]);
+    const missing = [...declaredColors].filter((n) => !generated.has(n));
+    expect(missing, `run: npm run catalog:tokens — missing ${missing.join(', ')}`).toEqual([]);
+  });
+
+  it('exposes the raw palette so the reference can show the full scale', () => {
+    expect(PRIMITIVE_COLOR_TOKENS.length).toBeGreaterThan(0);
+    for (const t of PRIMITIVE_COLOR_TOKENS) expect(t).toMatch(/^neutral-\d+$/);
+  });
+
+  it('keeps the primitive @theme block static so those vars survive tree-shaking', () => {
+    // Tailwind v4 drops theme variables no generated utility references. Without
+    // `static`, the palette steps resolve to nothing and the reference would
+    // print "not defined".
+    expect(TOKENS_CSS).toMatch(/@theme\s+static\s*\{/);
+  });
+
+  it('TOTAL_TOKEN_COUNT matches the sum of the buckets', () => {
+    const sum =
+      TEXT_COLOR_TOKENS.length +
+      CORE_COLOR_TOKENS.length +
+      Object.values(COMPONENT_COLOR_GROUPS).reduce((n, g) => n + g.length, 0) +
+      PRIMITIVE_COLOR_TOKENS.length;
+    expect(TOTAL_TOKEN_COUNT).toBe(sum);
+    expect(sum).toBe(declaredColors.size + declaredTextColors.size);
+  });
+
+  it('has no duplicate token names across buckets', () => {
+    const all = [
+      ...TEXT_COLOR_TOKENS.map((t) => `text-${t}`),
+      ...CORE_COLOR_TOKENS.map((t) => `bg-${t}`),
+      ...Object.values(COMPONENT_COLOR_GROUPS).flat().map((t) => `bg-${t}`),
+      ...PRIMITIVE_COLOR_TOKENS.map((t) => `bg-${t}`),
+    ];
+    expect(new Set(all).size).toBe(all.length);
+  });
+});
+
+describe('Colors page — upstream structure preserved', () => {
+  it('keeps the upstream heading sequence', () => {
+    const up = readFileSync(UPSTREAM, 'utf8').replace(/\r/g, '');
+    const upH2H3 = [...up.matchAll(/^[ \t]*(#{2,3})\s+(.+?)\s*$/gm)].map((m) =>
+      m[2].replace(/`/g, '').trim().toLowerCase()
+    );
+    const port = [...DOC.matchAll(/<h([23])[^>]*>(.*?)<\/h\1>/g)].map((m) =>
+      m[2].replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').trim().toLowerCase()
+    );
+    expect(port).toEqual(upH2H3);
+  });
+
+  it('renders the token reference from the generated list, not a hand-written table', () => {
+    expect(DOC).toContain('<ColorTokenReference />');
+    // A hard-coded swatch table is what this replaced; make sure it cannot
+    // creep back and silently show a subset again.
+    expect(DOC).not.toMatch(/<span[^>]*class="[^"]*bg-kumo-canvas/);
   });
 });

@@ -25,7 +25,9 @@
     "test:layout": "node scripts/check-layout-overflow.mjs",
     "build:styles": "node scripts/build-styles.mjs",
     "check:styles": "node scripts/build-styles.mjs --check",
-    "prebuild": "node scripts/bump-build.js"
+    "prebuild": "node scripts/bump-build.js",
+    "catalog:tokens": "node scripts/generate-color-tokens.mjs",
+    "check:tokens": "node scripts/generate-color-tokens.mjs --check"
   },
   "dependencies": {
     "bits-ui": "^2.13.0",

@@ -15,7 +15,11 @@
    and the fallbacks are NOT the actual upstream values (e.g. contrast light
    fallback 8.5% vs the real upstream 12%). Without this block every Kumo
    surface (recessed/overlay/contrast/line/fill-hover) renders darker than upstream. */
-@theme {
+/* `static` keeps every palette step in the emitted CSS. Tailwind v4 otherwise
+   drops theme variables that no generated utility references, which made
+   `bg-kumo-neutral-450` resolve to nothing for consumers and left the Colors
+   token reference unable to show the palette. */
+@theme static {
   --color-red-650: oklch(55% 0.238 27.4);
   --color-red-750: oklch(46% 0.195 27.2);
 

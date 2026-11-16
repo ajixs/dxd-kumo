@@ -1,7 +1,6 @@
 <script>
   import Snippet from './Snippet.svelte';
-  import Badge from '../custom/Badge.svelte';
-  import Banner from '../custom/Banner.svelte';
+  import ColorTokenReference from './ColorTokenReference.svelte';
 
   const correctCode = `<div class="bg-kumo-base text-kumo-default border-kumo-hairline">
   <button class="bg-kumo-brand text-white">Primary</button>
@@ -56,14 +55,6 @@ export const THEME_CONFIG: ThemeConfig = {
 
 // Add to available themes
 export const AVAILABLE_THEMES = ["kumo", "fedramp", "myTheme"] as const;`;
-  const statusDemoCode = `<div class="flex flex-col gap-3">
-  <Banner variant="default">Default banner</Banner>
-  <Banner variant="info">Info banner</Banner>
-  <Banner variant="success">Success banner</Banner>
-  <Banner variant="warning">Warning banner</Banner>
-  <Banner variant="error">Error banner</Banner>
-</div>`;
-
   const surfaces = [
     ['bg-kumo-canvas', 'The outermost page background — sits behind everything'],
     ['bg-kumo-base', 'Default component background'],
@@ -219,20 +210,17 @@ export const AVAILABLE_THEMES = ["kumo", "fedramp", "myTheme"] as const;`;
   values.
 </p>
 
-<!-- Live demo of the status tokens. Banner variants here are default/alert/error/
-     secondary; Badge carries the hue-named set. -->
-<div class="my-6 flex flex-col gap-3">
-  <Banner variant="default">Default banner</Banner>
-  <Banner variant="alert">Alert banner</Banner>
-  <Banner variant="error">Error banner</Banner>
-  <Banner variant="secondary">Secondary banner</Banner>
-  <div class="flex flex-wrap gap-2">
-    <Badge variant="info">Info</Badge>
-    <Badge variant="success">Success</Badge>
-    <Badge variant="warning">Warning</Badge>
-    <Badge variant="error">Error</Badge>
-    <Badge variant="neutral">Neutral</Badge>
-  </div>
+<!-- 1:1 with upstream ColorsDemo.tsx `StatusBannerDemo`: one danger banner
+     using the -tint background, the solid fill for the icon, and the solid
+     text color. -->
+<div class="my-6 flex items-center gap-2 rounded-lg bg-kumo-danger-tint/70 p-4">
+  <span class="shrink-0 text-kumo-danger" aria-hidden="true">
+    <svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor">
+      <!-- Phosphor Warning, weight="fill" -->
+      <path d="M236.8,188.09,149.35,36.22a24.76,24.76,0,0,0-42.7,0L19.2,188.09a23.51,23.51,0,0,0,0,23.72A24.35,24.35,0,0,0,40.55,224h174.9a24.35,24.35,0,0,0,21.33-12.19A23.51,23.51,0,0,0,236.8,188.09ZM120,104a8,8,0,0,1,16,0v40a8,8,0,0,1-16,0Zm8,88a12,12,0,1,1,12-12A12,12,0,0,1,128,192Z"/>
+    </svg>
+  </span>
+  <span class="text-sm text-kumo-danger">Something went wrong.</span>
 </div>
 
 <h3>Text Colors</h3>
@@ -252,59 +240,4 @@ export const AVAILABLE_THEMES = ["kumo", "fedramp", "myTheme"] as const;`;
   are explicit opt-in classes available regardless of theme.
 </p>
 
-<div class="my-6 overflow-x-auto rounded-lg ring ring-kumo-hairline">
-  <table class="w-full text-sm border-collapse">
-    <thead class="bg-kumo-elevated">
-      <tr class="border-b border-kumo-hairline text-left text-kumo-strong">
-        <th class="px-3 py-2 font-semibold">Token</th>
-        <th class="px-3 py-2 font-semibold">Sample</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr class="border-b border-kumo-hairline">
-        <td class="px-3 py-2"><code>bg-kumo-canvas</code></td>
-        <td class="px-3 py-2"><span class="inline-block h-6 w-16 rounded bg-kumo-canvas ring ring-kumo-hairline"></span></td>
-      </tr>
-      <tr class="border-b border-kumo-hairline">
-        <td class="px-3 py-2"><code>bg-kumo-base</code></td>
-        <td class="px-3 py-2"><span class="inline-block h-6 w-16 rounded bg-kumo-base ring ring-kumo-hairline"></span></td>
-      </tr>
-      <tr class="border-b border-kumo-hairline">
-        <td class="px-3 py-2"><code>bg-kumo-elevated</code></td>
-        <td class="px-3 py-2"><span class="inline-block h-6 w-16 rounded bg-kumo-elevated ring ring-kumo-hairline"></span></td>
-      </tr>
-      <tr class="border-b border-kumo-hairline">
-        <td class="px-3 py-2"><code>bg-kumo-recessed</code></td>
-        <td class="px-3 py-2"><span class="inline-block h-6 w-16 rounded bg-kumo-recessed ring ring-kumo-hairline"></span></td>
-      </tr>
-      <tr class="border-b border-kumo-hairline">
-        <td class="px-3 py-2"><code>bg-kumo-tint</code></td>
-        <td class="px-3 py-2"><span class="inline-block h-6 w-16 rounded bg-kumo-tint ring ring-kumo-hairline"></span></td>
-      </tr>
-      <tr class="border-b border-kumo-hairline">
-        <td class="px-3 py-2"><code>bg-kumo-contrast</code></td>
-        <td class="px-3 py-2"><span class="inline-block h-6 w-16 rounded bg-kumo-contrast"></span></td>
-      </tr>
-      <tr class="border-b border-kumo-hairline">
-        <td class="px-3 py-2"><code>bg-kumo-brand</code></td>
-        <td class="px-3 py-2"><span class="inline-block h-6 w-16 rounded bg-kumo-brand"></span></td>
-      </tr>
-      <tr class="border-b border-kumo-hairline">
-        <td class="px-3 py-2"><code>bg-kumo-info</code></td>
-        <td class="px-3 py-2"><span class="inline-block h-6 w-16 rounded bg-kumo-info"></span></td>
-      </tr>
-      <tr class="border-b border-kumo-hairline">
-        <td class="px-3 py-2"><code>bg-kumo-success</code></td>
-        <td class="px-3 py-2"><span class="inline-block h-6 w-16 rounded bg-kumo-success"></span></td>
-      </tr>
-      <tr class="border-b border-kumo-hairline">
-        <td class="px-3 py-2"><code>bg-kumo-warning</code></td>
-        <td class="px-3 py-2"><span class="inline-block h-6 w-16 rounded bg-kumo-warning"></span></td>
-      </tr>
-      <tr class="last:border-0">
-        <td class="px-3 py-2"><code>bg-kumo-danger</code></td>
-        <td class="px-3 py-2"><span class="inline-block h-6 w-16 rounded bg-kumo-danger"></span></td>
-      </tr>
-    </tbody>
-  </table>
-</div>
+<ColorTokenReference />
