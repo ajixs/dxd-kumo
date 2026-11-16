@@ -39,7 +39,10 @@ jq '.search.byCategory' packages/kumo/ai/component-registry.json`;
   components, their props, variants, examples, and semantic tokens. It's designed
   for AI agents, code generators, and other tooling.
 </p>
-<p><a href="#/registry">View JSON API</a></p>
+<p>
+  This port has no HTTP endpoint; the table below reads the same data straight from
+  <code>src/lib/docs/component-registry.js</code>.
+</p>
 
 <h2>Accessing the Registry</h2>
 
