@@ -44,19 +44,11 @@
   ]);
 
 
-  const basicCode = `<TimeseriesChart
-  echarts={echarts}
-  data={[
-    { name: 'Requests', data: requestsData, color: '#B9D6FF' },
-    { name: 'Errors', data: errorsData, color: '#FC574A' },
-  ]}
-  xAxisName="Time (UTC)"
-  yAxisName="Count"
-/>`;
+  const basicCode = `<TimeseriesChart echarts={echarts} data={basicData} xAxisName="Time (UTC)" yAxisName="Count" />`;
 
   const discreteCode = `<TimeseriesChart
   echarts={echarts}
-  data={data}
+  data={discreteData}
   xAxisName="Time (UTC)"
   yAxisName="Requests"
   yAxisMinInterval={1}
@@ -64,127 +56,201 @@
 
   const markersCode = `<TimeseriesChart
   echarts={echarts}
-  data={data}
-  markers={[
-    { timestamp, label: 'change a1b2c3d4', description: 'Configuration change applied' },
-    { timestamp, label: 'change b2c3d4e5', description: 'Routing rule updated' },
-  ]}
+  data={markerSeries}
+  markers={demoMarkers}
   xAxisName="Time (UTC)"
   yAxisName="Count"
 />`;
 
   const thresholdsCode = `<TimeseriesChart
   echarts={echarts}
-  data={data}
-  thresholds={[{ value: 55, label: 'Memory limit', color: '#FC574A' }]}
+  data={thresholdSeries}
+  thresholds={[{ value: 55, label: 'Memory limit', color: ChartPalette.semantic('Attention') }]}
   xAxisName="Time (UTC)"
   yAxisName="Memory (MB)"
 />`;
 
   const customFormatCode = `<TimeseriesChart
   echarts={echarts}
-  data={data}
+  data={customFormatData}
   xAxisName="Time (UTC)"
   yAxisName="Requests"
-  xAxisTickFormat={(ts) => new Intl.DateTimeFormat(undefined, {
-    timeZone: 'UTC',
-    hour: '2-digit',
-    minute: '2-digit',
-  }).format(ts)}
+  xAxisTickFormat={(ts) =>
+    new Intl.DateTimeFormat(undefined, {
+      timeZone: 'UTC',
+      hour: '2-digit',
+      minute: '2-digit',
+    }).format(ts)}
   yAxisTickFormat={(value) => (value >= 1000 ? \`\${value / 1000}k\` : value.toString())}
   tooltipValueFormat={(value) => \`\${(value / 1000).toFixed(1)}k requests\`}
-  tooltipTimestampFormat={(ts) => new Intl.DateTimeFormat(undefined, {
-    timeZone: 'UTC',
-    dateStyle: 'medium',
-    timeStyle: 'medium',
-  }).format(ts)}
+  tooltipTimestampFormat={(ts) =>
+    new Intl.DateTimeFormat(undefined, {
+      timeZone: 'UTC',
+      dateStyle: 'medium',
+      timeStyle: 'medium',
+    }).format(ts)}
 />`;
 
-  const gradientCode = `<TimeseriesChart
-  echarts={echarts}
-  data={data}
-  xAxisName="Time (UTC)"
-  yAxisName="Count"
-  gradient
-/>`;
+  const gradientCode = `<TimeseriesChart echarts={echarts} data={basicData} xAxisName="Time (UTC)" yAxisName="Count" gradient />`;
 
   const incompleteCode = `<TimeseriesChart
   echarts={echarts}
-  data={data}
+  data={incompleteData}
   xAxisName="Time (UTC)"
   yAxisName="Mbps"
   incomplete={{ after: incompleteTimestamp }}
 />`;
 
-  const timeRangeCode = `<TimeseriesChart
+  const timeRangeCode = `<p class="text-sm text-kumo-subtle">{timeRangeReadout}</p>
+<TimeseriesChart
   echarts={echarts}
-  data={data}
+  data={timeRangeData}
   xAxisName="Time (UTC)"
   yAxisName="%"
-  onTimeRangeChange={(from, to) => {
-    alert(
-      \`Selected range:\\nFrom: \${new Date(from).toLocaleString()}\\nTo: \${new Date(to).toLocaleString()}\`,
-    );
-  }}
+  onTimeRangeChange={handleTimeRangeChange}
 />`;
 
-  const footerCode = `<TimeseriesChart
-  echarts={echarts}
-  data={data}
-  height={300}
-  xAxisName="Time (UTC)"
-  tooltipFooter="Percentiles use a five-minute rolling window."
-/>`;
+  const footerCode = `<LayerCard>
+  <LayerCardSecondary>Read latency</LayerCardSecondary>
+  <LayerCardPrimary>
+    <div class="mb-2 flex gap-4 divide-x divide-kumo-hairline px-2">
+      <ChartLegend variant="large" name="P99" color={ChartPalette.semantic('Attention')} value="124" unit="ms" />
+      <ChartLegend variant="large" name="P95" color={ChartPalette.semantic('Warning')} value="76" unit="ms" />
+      <ChartLegend variant="large" name="P75" color={ChartPalette.semantic('Neutral')} value="32" unit="ms" />
+      <ChartLegend variant="large" name="P50" color={ChartPalette.semantic('Neutral')} value="10" unit="ms" />
+    </div>
+    <TimeseriesChart
+      echarts={echarts}
+      data={footerData}
+      height={300}
+      xAxisName="Time (UTC)"
+      tooltipFooter="Percentiles use a five-minute rolling window."
+    />
+  </LayerCardPrimary>
+</LayerCard>`;
 
-  const followCursorCode = `<TimeseriesChart
-  echarts={echarts}
-  data={data}
-  xAxisName="Time (UTC)"
-  yAxisName="Latency (ms)"
-  tooltipFollowCursor="x"
-/>`;
-
-  const boundaryCode = `<div class="w-full overflow-auto rounded-lg border border-kumo-line" style="height: 300px">
+  const followCursorCode = `<div class="flex w-full flex-col gap-4">
+  <Select
+    label="Tooltip follow cursor"
+    items={followCursorItems}
+    value={followCursor}
+    onValueChange={(v) => {
+      if (v) followCursor = v;
+    }}
+  />
   <TimeseriesChart
     echarts={echarts}
-    data={data}
+    data={followCursorData}
+    xAxisName="Time (UTC)"
+    yAxisName="Latency (ms)"
+    tooltipFollowCursor={followCursor}
+  />
+</div>`;
+
+  const boundaryCode = `<div
+  bind:this={boundaryElement}
+  class="w-full overflow-auto rounded-lg border border-kumo-line"
+  style="height: 300px"
+>
+  <TimeseriesChart
+    echarts={echarts}
+    data={boundaryData}
     xAxisName="Time (UTC)"
     yAxisName="Count"
     height={280}
-    tooltipBoundary={boundaryEl}
+    tooltipBoundary={boundaryElement ?? undefined}
   />
 </div>`;
 
   const barCode = `<TimeseriesChart
   echarts={echarts}
   type="bar"
-  data={data}
+  data={barData}
   xAxisName="Time (UTC)"
   yAxisName="Count"
   tooltipValueFormat={(r) => r.toFixed(2)}
 />`;
 
-  const loadingCode = `<TimeseriesChart
+
+
+
+
+  const loadingBarCode = `<TimeseriesChart
   echarts={echarts}
-  xAxisName="Time (UTC)"
-  yAxisName="Count"
+  type="bar"
   data={[]}
   loading
+  xAxisName="Time (UTC)"
+  yAxisName="Count"
 />`;
 
-  const legendCode = `<div class="mb-2 flex divide-x divide-kumo-line px-2">
-  <ChartLegend
-    variant="large"
-    name={s.name}
-    color={s.color}
-    value={s.value}
-    unit={s.unit}
-    inactive={hoveredSeries !== null && hoveredSeries !== s.name}
-    onPointerEnter={() => chartRef?.getChart()?.dispatchAction({ type: 'highlight', seriesName: s.name })}
-    onPointerLeave={() => chartRef?.getChart()?.dispatchAction({ type: 'downplay', seriesName: s.name })}
-  />
-</div>
-<TimeseriesChart bind:this={chartRef} echarts={echarts} data={data} height={300} xAxisName="Time (UTC)" />`;
+  const loadingLineCode = `<TimeseriesChart echarts={echarts} data={[]} loading xAxisName="Time (UTC)" yAxisName="Count" />`;
+
+  const legendClickCode = `<LayerCard>
+  <LayerCardSecondary>Read latency</LayerCardSecondary>
+  <LayerCardPrimary>
+    <div class="mb-2 flex divide-x divide-kumo-line px-2">
+      {#each legendSeries as s (s.name)}
+        <ChartLegend
+          variant="large"
+          name={s.name}
+          color={s.color}
+          value={s.value}
+          unit={s.unit}
+          class="not-first:pl-4"
+          inactive={hiddenSeries[s.name] ?? false}
+          onClick={() => handleLegendClick(s.name)}
+        />
+      {/each}
+    </div>
+    <TimeseriesChart
+      bind:this={clickChart}
+      echarts={echarts}
+      data={legendData}
+      height={300}
+      xAxisName="Time (UTC)"
+      enableLegendSelection
+    />
+  </LayerCardPrimary>
+</LayerCard>`;
+
+  const legendHighlightCode = `<LayerCard>
+  <LayerCardSecondary>Read latency</LayerCardSecondary>
+  <LayerCardPrimary>
+    <div class="mb-2 flex divide-x divide-kumo-line px-2">
+      {#each legendSeries as s (s.name)}
+        <ChartLegend
+          variant="large"
+          name={s.name}
+          color={s.color}
+          value={s.value}
+          unit={s.unit}
+          class="not-first:pl-4"
+          inactive={hoveredSeries !== null && hoveredSeries !== s.name}
+          onPointerEnter={() => {
+            hoveredSeries = s.name;
+            highlightChart
+              ?.getChart()
+              ?.dispatchAction({ type: 'highlight', seriesName: s.name });
+          }}
+          onPointerLeave={() => {
+            hoveredSeries = null;
+            highlightChart
+              ?.getChart()
+              ?.dispatchAction({ type: 'downplay', seriesName: s.name });
+          }}
+        />
+      {/each}
+    </div>
+    <TimeseriesChart
+      bind:this={highlightChart}
+      echarts={echarts}
+      data={legendData}
+      height={300}
+      xAxisName="Time (UTC)"
+    />
+  </LayerCardPrimary>
+</LayerCard>`;
 
   function buildSeriesData(seed = 0, points = 50, stepMs = 60_000, timeScale = 1) {
     const end = Date.now();
@@ -562,7 +628,7 @@
   <code>onPointerLeave</code> on <code>ChartLegend</code> items together with
   <code>dispatchAction</code> on the chart instance.
 </p>
-<ComponentExample code={legendCode}>
+<ComponentExample code={legendHighlightCode}>
   <LayerCard>
     <LayerCardSecondary>Read latency</LayerCardSecondary>
     <LayerCardPrimary>
@@ -608,7 +674,7 @@
   it and hiding the rest. Clicking the already-isolated series restores them
   all.
 </p>
-<ComponentExample code={legendCode}>
+<ComponentExample code={legendClickCode}>
   <LayerCard>
     <LayerCardSecondary>Read latency</LayerCardSecondary>
     <LayerCardPrimary>
@@ -645,12 +711,12 @@
 </p>
 
 <h3>Line</h3>
-<ComponentExample code={loadingCode}>
+<ComponentExample code={loadingLineCode}>
   <TimeseriesChart echarts={echarts} data={[]} loading xAxisName="Time (UTC)" yAxisName="Count" />
 </ComponentExample>
 
 <h3>Bar</h3>
-<ComponentExample code={loadingCode}>
+<ComponentExample code={loadingBarCode}>
   <TimeseriesChart
     echarts={echarts}
     type="bar"
