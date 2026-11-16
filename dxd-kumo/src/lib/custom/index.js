@@ -441,3 +441,6 @@ export {
   KUMO_SIDEBAR_DEFAULT_VARIANTS,
   KUMO_SIDEBAR_STYLING,
 } from './sidebar-variants.js';
+
+// Utility exports (upstream index.ts: `export { cn, safeRandomId } from "./utils/cn"`).
+export { cn, safeRandomId } from '../../utils/cn.js';

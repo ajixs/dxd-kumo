@@ -5,7 +5,11 @@
   "type": "module",
   "exports": {
     ".": "./src/lib/custom/index.js",
-    "./components/*": "./src/lib/components/*.js"
+    "./components/*": "./src/lib/components/*.js",
+    "./styles/tailwind": "./src/lib/styles/tailwind.css",
+    "./styles/standalone": "./src/lib/styles/standalone.css",
+    "./styles": "./src/lib/styles/tailwind.css",
+    "./styles/*": "./src/lib/styles/*.css"
   },
   "engines": {
     "node": "24.12.x",

@@ -1,0 +1,11 @@
+/**
+ * Kumo tokens, ready to import from a single entry point.
+ *
+ * Upstream `@cloudflare/kumo/styles/standalone` is a PRE-COMPILED bundle
+ * (`dist/styles/kumo-standalone.css`) that works with no Tailwind toolchain.
+ * This port ships source, so this file is the tokens + component CSS imported
+ * together — still compiled by Tailwind once, but from one import instead of
+ * two. See the Installation doc for the honest caveat.
+ */
+@import '../../../tokens.css';
+@import '../custom/toast.css';

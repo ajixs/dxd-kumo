@@ -4,9 +4,11 @@
   const npmCode = `npm install @dxd/kumo`;
   const pnpmCode = `pnpm add @dxd/kumo`;
   const yarnCode = `yarn add @dxd/kumo`;
-  const peersCode = `# Required peer dependencies
-pnpm add svelte
-pnpm add -D tailwindcss`;
+  const peersCode = `# Runtime dependencies are installed automatically:
+#   bits-ui, d3-geo, echarts, shiki, tailwind-merge, svelte-toolbelt
+
+# You provide the framework + the Tailwind toolchain:
+pnpm add -D svelte tailwindcss @tailwindcss/vite`;
   const mainImportCode = `import { Button, Input, LayerCard } from '@dxd/kumo';`;
   const granularImportCode = `import { Button } from '@dxd/kumo/components/button';
 import { Input } from '@dxd/kumo/components/input';`;
@@ -17,7 +19,7 @@ import { Popover } from 'bits-ui';
 import { Slider } from 'bits-ui';
 import { Accordion } from 'bits-ui';`;
   const tailwindCssCode = `/* app.css or main.css */
-@source "../node_modules/@dxd/kumo/dist/**/*.{js,svelte}";
+@source "../node_modules/@dxd/kumo/src/**/*.{js,svelte}";
 @import "@dxd/kumo/styles/tailwind";
 @import "tailwindcss";
 
@@ -31,7 +33,7 @@ import "@dxd/kumo/styles/standalone";`;
   const isolateTailwindCode = `<div id="root" class="isolate">
   <!-- Your app -->
 </div>`;
-  const usageCssCode = `@source "../node_modules/@dxd/kumo/dist/**/*.{js,svelte}";
+  const usageCssCode = `@source "../node_modules/@dxd/kumo/src/**/*.{js,svelte}";
 @import "@dxd/kumo/styles/tailwind";
 @import "tailwindcss";`;
   const usageAppCode = `<script>
@@ -48,10 +50,13 @@ import "@dxd/kumo/styles/standalone";`;
   const blockInstallCode = `# Install the package (blocks ship inside it)
 npm install @dxd/kumo`;
   const blockImportCode = `import { PageHeader } from '@dxd/kumo/components/page-header';`;
-  const utilitiesCode = `import { cn, LinkProvider } from '@dxd/kumo';
+  const utilitiesCode = `import { cn, safeRandomId, LinkProvider } from '@dxd/kumo';
 
 // Merge class names with Tailwind
-const className = cn("base-class", condition && "conditional-class");`;
+const className = cn('base-class', condition && 'conditional-class');
+
+// Collision-resistant id (crypto.randomUUID with a v4 fallback)
+const id = safeRandomId();`;
 </script>
 
 <h1>Installation</h1>
@@ -152,7 +157,7 @@ const className = cn("base-class", condition && "conditional-class");`;
 <div class="my-6 border-l-2 border-kumo-recessed pl-4 text-kumo-subtle break-words">
   The <code>@source</code> path is relative to your CSS file. Adjust it based on your
   project structure — e.g. if your CSS is in <code>src/styles/</code>, you may need
-  <code>../../node_modules/@dxd/kumo/dist/**/*.&#123;js,svelte&#125;</code>.
+  <code>../../node_modules/@dxd/kumo/src/**/*.&#123;js,svelte&#125;</code>.
 </div>
 
 <p>
@@ -162,13 +167,16 @@ const className = cn("base-class", condition && "conditional-class");`;
 
 <h3>For Non-Tailwind Users (Standalone)</h3>
 <p>
-  If your application doesn't use Tailwind CSS, use the standalone build which
-  includes all compiled styles:
+  Upstream ships a pre-compiled bundle for projects without Tailwind. This port
+  publishes source, so there is no pre-compiled artifact yet. Instead, one entry
+  point imports the design tokens plus the component CSS that is not expressed
+  as utilities:
 </p>
 <Snippet code={standaloneCode} lang="js" />
 <p>
-  The standalone build includes all Tailwind utilities and Kumo component styles
-  pre-compiled. No Tailwind configuration needed!
+  That file still has to pass through Tailwind once, because the component
+  markup uses utility classes rather than shipped CSS. If you are not using
+  Tailwind at all, compile this entry point in your own build pipeline.
 </p>
 
 <h2>Isolate Your App Root</h2>
