@@ -13,7 +13,11 @@
 
   const barrelCode = `import { DropdownMenu } from '@dxd/kumo';`;
   const granularCode = `import { DropdownMenu } from '@dxd/kumo/components/dropdown';`;
-  const usageCode = `<DropdownMenu.Root>
+  const usageCode = `<script>
+  import { Button, DropdownMenu } from '@dxd/kumo';
+<\/script>
+
+<DropdownMenu.Root>
   <DropdownMenu.Trigger>
     {#snippet render(props)}
       <Button {...props}>Menu</Button>
@@ -28,7 +32,11 @@
     </DropdownMenu.Item>
   </DropdownMenu.Content>
 </DropdownMenu.Root>`;
-  const basicCode = `<DropdownMenu.Root>
+  const basicCode = `<script>
+  import { Button, DropdownMenu } from '@dxd/kumo';
+<\/script>
+
+<DropdownMenu.Root>
   <DropdownMenu.Trigger>
     {#snippet render(props)}<Button {...props} icon="plus">Add</Button>{/snippet}
   </DropdownMenu.Trigger>
@@ -38,7 +46,11 @@
     <DropdownMenu.Item>KV Namespace</DropdownMenu.Item>
   </DropdownMenu.Content>
 </DropdownMenu.Root>`;
-  const insetCode = `<DropdownMenu.Root>
+  const insetCode = `<script>
+  import { DropdownMenu } from '@dxd/kumo';
+<\/script>
+
+<DropdownMenu.Root>
   <DropdownMenu.Trigger>Edit</DropdownMenu.Trigger>
   <DropdownMenu.Content>
     <DropdownMenu.Item icon="pencil">Rename</DropdownMenu.Item>
@@ -48,44 +60,114 @@
     <DropdownMenu.Item variant="danger" icon="trash">Delete</DropdownMenu.Item>
   </DropdownMenu.Content>
 </DropdownMenu.Root>`;
-  const clicksCode = `<DropdownMenu.Item onSelect={() => lastAction = 'Duplicated'}>
-  Duplicate
-</DropdownMenu.Item>`;
-  const checkboxCode = `<DropdownMenu.CheckboxItem bind:checked={showSidebar} closeOnSelect={false}>
-  Show sidebar
-</DropdownMenu.CheckboxItem>`;
-  const nestedCode = `<DropdownMenu.Sub>
-  <DropdownMenu.SubTrigger icon="globe">Language</DropdownMenu.SubTrigger>
-  <DropdownMenu.SubContent>
-    <DropdownMenu.RadioGroup bind:value={language}>
-      <DropdownMenu.RadioItem value="en">English</DropdownMenu.RadioItem>
-      <DropdownMenu.RadioItem value="fr">Français</DropdownMenu.RadioItem>
-    </DropdownMenu.RadioGroup>
-  </DropdownMenu.SubContent>
-</DropdownMenu.Sub>`;
-  const avatarCode = `<DropdownMenu.Trigger>
-  {#snippet render(props)}
-    <button {...props} class="rounded-full" aria-label="Open account menu">MR</button>
-  {/snippet}
-</DropdownMenu.Trigger>`;
-  const linksCode = `<DropdownMenu.LinkItem href="/settings" icon="gear">Settings</DropdownMenu.LinkItem>
-<DropdownMenu.LinkItem href="https://developers.cloudflare.com" target="_blank">
-  Developer Docs
-</DropdownMenu.LinkItem>`;
-  const longListCode = `{#each Array.from({ length: 30 }, (_, i) => \`Option \${i + 1}\`) as item}
-  <DropdownMenu.Item>{item}</DropdownMenu.Item>
-{/each}`;
+  const clicksCode = `<script>
+  import { DropdownMenu } from '@dxd/kumo';
+
+  let lastAction = $state('None');
+<\/script>
+
+<DropdownMenu.Root>
+  <DropdownMenu.Trigger>Actions</DropdownMenu.Trigger>
+  <DropdownMenu.Content>
+    <DropdownMenu.Item onSelect={() => (lastAction = 'Duplicated')}>Duplicate</DropdownMenu.Item>
+  </DropdownMenu.Content>
+</DropdownMenu.Root>
+
+<p>Last action: {lastAction}</p>`;
+  const checkboxCode = `<script>
+  import { DropdownMenu } from '@dxd/kumo';
+
+  let showSidebar = $state(true);
+<\/script>
+
+<DropdownMenu.Root>
+  <DropdownMenu.Trigger>View Options</DropdownMenu.Trigger>
+  <DropdownMenu.Content>
+    <DropdownMenu.CheckboxItem bind:checked={showSidebar} closeOnSelect={false}>
+      Show sidebar
+    </DropdownMenu.CheckboxItem>
+  </DropdownMenu.Content>
+</DropdownMenu.Root>`;
+  const nestedCode = `<script>
+  import { DropdownMenu } from '@dxd/kumo';
+
+  let language = $state('en');
+<\/script>
+
+<DropdownMenu.Root>
+  <DropdownMenu.Trigger>Account</DropdownMenu.Trigger>
+  <DropdownMenu.Content>
+    <DropdownMenu.Sub>
+      <DropdownMenu.SubTrigger icon="globe">Language</DropdownMenu.SubTrigger>
+      <DropdownMenu.SubContent>
+        <DropdownMenu.RadioGroup bind:value={language}>
+          <DropdownMenu.RadioItem value="en">English</DropdownMenu.RadioItem>
+          <DropdownMenu.RadioItem value="fr">Français</DropdownMenu.RadioItem>
+        </DropdownMenu.RadioGroup>
+      </DropdownMenu.SubContent>
+    </DropdownMenu.Sub>
+  </DropdownMenu.Content>
+</DropdownMenu.Root>`;
+  const avatarCode = `<script>
+  import { DropdownMenu } from '@dxd/kumo';
+<\/script>
+
+<DropdownMenu.Root>
+  <DropdownMenu.Trigger>
+    {#snippet render(props)}
+      <button {...props} class="rounded-full" aria-label="Open account menu">MR</button>
+    {/snippet}
+  </DropdownMenu.Trigger>
+  <DropdownMenu.Content>
+    <DropdownMenu.Item icon="user">Profile</DropdownMenu.Item>
+    <DropdownMenu.Item icon="gear">Settings</DropdownMenu.Item>
+    <DropdownMenu.Separator />
+    <DropdownMenu.Item icon="trash" variant="danger">Log out</DropdownMenu.Item>
+  </DropdownMenu.Content>
+</DropdownMenu.Root>`;
+  const linksCode = `<script>
+  import { DropdownMenu } from '@dxd/kumo';
+<\/script>
+
+<DropdownMenu.Root>
+  <DropdownMenu.Trigger>Resources</DropdownMenu.Trigger>
+  <DropdownMenu.Content>
+    <DropdownMenu.LinkItem href="/settings" icon="gear">Settings</DropdownMenu.LinkItem>
+    <DropdownMenu.LinkItem href="https://developers.cloudflare.com" target="_blank">
+      Developer Docs
+    </DropdownMenu.LinkItem>
+  </DropdownMenu.Content>
+</DropdownMenu.Root>`;
+  const longListCode = `<script>
+  import { DropdownMenu } from '@dxd/kumo';
+
+  const items = Array.from({ length: 30 }, (_, i) => \`Option \${i + 1}\`);
+<\/script>
+
+<DropdownMenu.Root>
+  <DropdownMenu.Trigger>Open long list</DropdownMenu.Trigger>
+  <DropdownMenu.Content>
+    {#each items as item (item)}<DropdownMenu.Item>{item}</DropdownMenu.Item>{/each}
+  </DropdownMenu.Content>
+</DropdownMenu.Root>`;
   // Portal / Positioner / Popup composed by hand (upstream documents this trio
   // under one API heading; Content is the shorthand for the same tree).
-  const partsCode = `<DropdownMenu.Portal>
-  <DropdownMenu.Positioner sideOffset={8}>
-    {#snippet child({ props })}
-      <DropdownMenu.Popup {...props} class="min-w-56">
-        <DropdownMenu.Item>Edit</DropdownMenu.Item>
-      </DropdownMenu.Popup>
-    {/snippet}
-  </DropdownMenu.Positioner>
-</DropdownMenu.Portal>`;
+  const partsCode = `<script>
+  import { DropdownMenu } from '@dxd/kumo';
+<\/script>
+
+<DropdownMenu.Root>
+  <DropdownMenu.Trigger>Open</DropdownMenu.Trigger>
+  <DropdownMenu.Portal>
+    <DropdownMenu.Positioner sideOffset={8}>
+      {#snippet child({ props })}
+        <DropdownMenu.Popup {...props} class="min-w-56">
+          <DropdownMenu.Item>Edit</DropdownMenu.Item>
+        </DropdownMenu.Popup>
+      {/snippet}
+    </DropdownMenu.Positioner>
+  </DropdownMenu.Portal>
+</DropdownMenu.Root>`;
 
   const languages = [
     ['de', 'Deutsch'], ['en', 'English'], ['es', 'Español'], ['fr', 'Français'],

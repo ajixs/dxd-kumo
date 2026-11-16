@@ -8,7 +8,17 @@
   import PropsTable from './PropsTable.svelte';
   import Snippet from './Snippet.svelte';
 
-  const introCode = `<Table>
+  const introCode = `<script>
+  import { Table } from '@dxd/kumo';
+
+  const rows = [
+    { id: '1', subject: 'Kumo v1.0.0 released', from: 'Visal In', date: '5 seconds ago' },
+    { id: '2', subject: 'New Job Offer', from: 'Cloudflare', date: '10 minutes ago' },
+    { id: '3', subject: 'Daily Email Digest', from: 'Cloudflare', date: '1 hour ago', tags: ['promotion'] },
+  ];
+<\/script>
+
+<Table>
   <Table.Header>
     <Table.Row>
       <Table.Head>Subject</Table.Head>
@@ -82,7 +92,11 @@ function DataTable({ data, columns }) {
     </Table>
   );
 }`;
-  const usageCode = `<Table layout="fixed">
+  const usageCode = `<script>
+  import { Table } from '@dxd/kumo';
+<\/script>
+
+<Table layout="fixed">
   <Table.Header>
     <Table.Row>
       <Table.Head>Name</Table.Head>
@@ -96,7 +110,32 @@ function DataTable({ data, columns }) {
     </Table.Row>
   </Table.Body>
 </Table>`;
-  const checkboxCode = `<Table.CheckHead
+  const checkboxCode = `<script>
+  import { Table } from '@dxd/kumo';
+
+  const rows = [
+    { id: '1', subject: 'Kumo v1.0.0 released', subject: 'Kumo v1.0.0 released' },
+    { id: '2', subject: 'New Job Offer', subject: 'New Job Offer' },
+    { id: '3', subject: 'Daily Email Digest', subject: 'Daily Email Digest' },
+  ];
+  let selectedIds = $state(new Set());
+
+  function toggleRow(id) {
+    const next = new Set(selectedIds);
+    if (next.has(id)) next.delete(id);
+    else next.add(id);
+    selectedIds = next;
+  }
+
+  function toggleAll() {
+    selectedIds =
+      selectedIds.size === rows.length
+        ? new Set()
+        : new Set(rows.map((row) => row.id));
+  }
+<\/script>
+
+<Table.CheckHead
   checked={selectedIds.size === rows.length}
   indeterminate={selectedIds.size > 0 && selectedIds.size < rows.length}
   onCheckedChange={toggleAll}
@@ -107,7 +146,22 @@ function DataTable({ data, columns }) {
     onCheckedChange={() => toggleRow(row.id)}
   />
 {/snippet}`;
-  const migrationCode = `// Before (deprecated)
+  const migrationCode = `<script>
+  import { Table } from '@dxd/kumo';
+
+  // The id of the row this cell belongs to.
+  const id = '1';
+  let selectedIds = $state(new Set());
+
+  function toggleRow(value) {
+    const next = new Set(selectedIds);
+    if (next.has(value)) next.delete(value);
+    else next.add(value);
+    selectedIds = next;
+  }
+<\/script>
+
+// Before (deprecated)
 <Table.CheckCell onValueChange={(checked) => toggleRow(id)} />
 
 // After
@@ -120,21 +174,62 @@ function DataTable({ data, columns }) {
     eventDetails?.event.stopPropagation();
   }}
 />`;
-  const compactHeaderCode = `<Table.Header variant="compact">
+  const compactHeaderCode = `<script>
+  import { Table } from '@dxd/kumo';
+<\/script>
+
+<Table.Header variant="compact">
   <Table.Row>
     <Table.Head>Subject</Table.Head>
     <Table.Head>From</Table.Head>
     <Table.Head>Date</Table.Head>
   </Table.Row>
 </Table.Header>`;
-  const selectedRowCode = `<Table.Row variant={selectedIds.has(row.id) ? 'selected' : 'default'}>
-  <Table.CheckCell
-    checked={selectedIds.has(row.id)}
-    onCheckedChange={() => toggleRow(row.id)}
-  />
-  <Table.Cell>{row.subject}</Table.Cell>
-</Table.Row>`;
-  const fixedLayoutCode = `<Table layout="fixed">
+  const selectedRowCode = `<script>
+  import { Table } from '@dxd/kumo';
+
+  const rows = [
+    { id: '1', subject: 'Kumo v1.0.0 released', from: 'Visal In', date: '5 seconds ago' },
+    { id: '2', subject: 'New Job Offer', from: 'Cloudflare', date: '10 minutes ago' },
+  ];
+
+  let selectedIds = $state(new Set());
+
+  function toggleRow(id) {
+    const next = new Set(selectedIds);
+    if (next.has(id)) next.delete(id);
+    else next.add(id);
+    selectedIds = next;
+  }
+<\/script>
+
+<Table>
+  <Table.Header>
+    <Table.Row>
+      <Table.Head>Subject</Table.Head>
+      <Table.Head>From</Table.Head>
+      <Table.Head>Date</Table.Head>
+    </Table.Row>
+  </Table.Header>
+  <Table.Body>
+    {#each rows as row (row.id)}
+      <Table.Row variant={selectedIds.has(row.id) ? 'selected' : 'default'}>
+        <Table.CheckCell
+          checked={selectedIds.has(row.id)}
+          onCheckedChange={() => toggleRow(row.id)}
+        />
+        <Table.Cell>{row.subject}</Table.Cell>
+        <Table.Cell>{row.from}</Table.Cell>
+        <Table.Cell>{row.date}</Table.Cell>
+      </Table.Row>
+    {/each}
+  </Table.Body>
+</Table>`;
+  const fixedLayoutCode = `<script>
+  import { Table } from '@dxd/kumo';
+<\/script>
+
+<Table layout="fixed">
   <colgroup>
     <col />
     <col class="w-[150px]" />
@@ -144,6 +239,13 @@ function DataTable({ data, columns }) {
 </Table>`;
   const stickyColumnCode = `<script>
   import { Table, Button, DropdownMenu } from '@dxd/kumo';
+
+  const rows = [
+    { id: '1', subject: 'Kumo v1.0.0 released', from: 'Visal In', date: '5 seconds ago' },
+    { id: '2', subject: 'New Job Offer', from: 'Cloudflare', date: '10 minutes ago' },
+    { id: '3', subject: 'Daily Email Digest', from: 'Cloudflare', date: '1 hour ago', tags: ['promotion'] },
+    { id: '4', subject: 'GitLab - New Comment', from: 'Rob Knecht', date: '1 day ago' },
+  ];
 <\/script>
 
 <Table>
@@ -190,6 +292,13 @@ function DataTable({ data, columns }) {
 
   const compactStickyCode = `<script>
   import { Table, Button, DropdownMenu } from '@dxd/kumo';
+
+  const rows = [
+    { id: '1', subject: 'Kumo v1.0.0 released', from: 'Visal In', date: '5 seconds ago' },
+    { id: '2', subject: 'New Job Offer', from: 'Cloudflare', date: '10 minutes ago' },
+    { id: '3', subject: 'Daily Email Digest', from: 'Cloudflare', date: '1 hour ago', tags: ['promotion'] },
+    { id: '4', subject: 'GitLab - New Comment', from: 'Rob Knecht', date: '1 day ago' },
+  ];
 <\/script>
 
 <Table>
@@ -236,6 +345,28 @@ function DataTable({ data, columns }) {
 
   const fullExampleCode = `<script>
   import { Table, Button, DropdownMenu, Badge } from '@dxd/kumo';
+
+  const rows = [
+    { id: '1', subject: 'Kumo v1.0.0 released', from: 'Visal In', date: '5 seconds ago' },
+    { id: '2', subject: 'New Job Offer', from: 'Cloudflare', date: '10 minutes ago' },
+    { id: '3', subject: 'Daily Email Digest', from: 'Cloudflare', date: '1 hour ago', tags: ['promotion'] },
+    { id: '4', subject: 'GitLab - New Comment', from: 'Rob Knecht', date: '1 day ago' },
+  ];
+  let selectedIds = $state(new Set());
+
+  function toggleRow(id) {
+    const next = new Set(selectedIds);
+    if (next.has(id)) next.delete(id);
+    else next.add(id);
+    selectedIds = next;
+  }
+
+  function toggleAll() {
+    selectedIds =
+      selectedIds.size === rows.length
+        ? new Set()
+        : new Set(rows.map((row) => row.id));
+  }
 <\/script>
 
 <Table layout="fixed">

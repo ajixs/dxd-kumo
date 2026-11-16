@@ -16,17 +16,25 @@
   const barrelCode = `import { Toolbar } from "@dxd/kumo";`;
   const granularCode = `import { Toolbar } from "@dxd/kumo/components/toolbar";`;
 
-  const usageCode = `<Toolbar>
+  const usageCode = `<script>
+  import { Icon, InputGroupAddon, InputGroupInput, Toolbar } from '@dxd/kumo';
+<\/script>
+
+<Toolbar>
   <Toolbar.InputGroup aria-label="Search DNS records">
-    <InputGroup.Addon>
+    <InputGroupAddon>
       <Icon name="magnifying-glass" />
-    </InputGroup.Addon>
-    <InputGroup.Input placeholder="Search DNS records" />
+    </InputGroupAddon>
+    <InputGroupInput placeholder="Search DNS records" />
   </Toolbar.InputGroup>
   <Toolbar.Button icon="funnel-simple" aria-label="Filter" />
 </Toolbar>`;
 
-  const selectCode = `<Toolbar>
+  const selectCode = `<script>
+  import { Select, Toolbar } from '@dxd/kumo';
+<\/script>
+
+<Toolbar>
   <Toolbar.Button icon="funnel-simple">Filter</Toolbar.Button>
   <Select
     aria-label="Sort records"
@@ -37,7 +45,11 @@
   <Toolbar.Button icon="gear-six" aria-label="View settings" />
 </Toolbar>`;
 
-  const comboboxCode = `<Toolbar class="w-full max-w-md">
+  const comboboxCode = `<script>
+  import { Combobox, Toolbar } from '@dxd/kumo';
+<\/script>
+
+<Toolbar class="w-full max-w-md">
   <Toolbar.Button icon="funnel-simple">Status</Toolbar.Button>
   <Combobox items={['All records', 'Active', 'Paused', 'Failed']}>
     <Combobox.TriggerInput
@@ -56,7 +68,11 @@
   </Combobox>
 </Toolbar>`;
 
-  const mixedControlsCode = `<Toolbar class="w-full max-w-md">
+  const mixedControlsCode = `<script>
+  import { Toolbar } from '@dxd/kumo';
+<\/script>
+
+<Toolbar class="w-full max-w-md">
   <Toolbar.Input
     aria-label="Search DNS records"
     placeholder="Search DNS records"
@@ -66,15 +82,23 @@
   <Toolbar.Button icon="gear-six" aria-label="Settings" />
 </Toolbar>`;
 
-  const inputGroupCode = `<Toolbar class="w-full max-w-lg">
+  const inputGroupCode = `<script>
+  import { InputGroupInput, InputGroupSuffix, Toolbar } from '@dxd/kumo';
+<\/script>
+
+<Toolbar class="w-full max-w-lg">
   <Toolbar.InputGroup aria-label="Worker subdomain" class="flex-1">
-    <InputGroup.Input placeholder="my-worker" />
-    <InputGroup.Suffix>.workers.dev</InputGroup.Suffix>
+    <InputGroupInput placeholder="my-worker" />
+    <InputGroupSuffix>.workers.dev</InputGroupSuffix>
   </Toolbar.InputGroup>
   <Toolbar.Button>Visit</Toolbar.Button>
 </Toolbar>`;
 
-  const sizesCode = `{#each ['xs', 'sm', 'base', 'lg'] as size}
+  const sizesCode = `<script>
+  import { Toolbar } from '@dxd/kumo';
+<\/script>
+
+{#each ['xs', 'sm', 'base', 'lg'] as size}
   <div class="flex items-center gap-3">
     <span class="w-10 text-sm text-kumo-subtle">{size}</span>
     <Toolbar {size} class="w-fit">
@@ -84,19 +108,31 @@
   </div>
 {/each}`;
 
-  const actionsCode = `<Toolbar>
+  const actionsCode = `<script>
+  import { Toolbar } from '@dxd/kumo';
+<\/script>
+
+<Toolbar>
   <Toolbar.Button icon="upload-simple">Upload</Toolbar.Button>
   <Toolbar.Button icon="download-simple">Download</Toolbar.Button>
 </Toolbar>`;
 
-  const linksCode = `<Toolbar>
+  const linksCode = `<script>
+  import { Toolbar } from '@dxd/kumo';
+<\/script>
+
+<Toolbar>
   <Toolbar.Link href="/components/button" icon="book-open">
     Button documentation
   </Toolbar.Link>
   <Toolbar.Button icon="download-simple">Download</Toolbar.Button>
 </Toolbar>`;
 
-  const labelsCode = `<Toolbar class="w-full max-w-lg">
+  const labelsCode = `<script>
+  import { Toolbar } from '@dxd/kumo';
+<\/script>
+
+<Toolbar class="w-full max-w-lg">
   <Toolbar.Input
     aria-label="Search records"
     class="flex-1"
@@ -105,22 +141,36 @@
   <Toolbar.Button icon="magnifying-glass" aria-label="Search" />
 </Toolbar>`;
 
-  const selectCompositionCode = `<Toolbar>
+  const selectCompositionCode = `<script>
+  import { Select, Toolbar } from '@dxd/kumo';
+<\/script>
+
+<Toolbar>
   <Select
     aria-label="Sort records"
     disabled
     items={{ name: "Name" }}
-    class={TOOLBAR_CONTROL_STYLES}
+    class="relative min-w-0 rounded-none border-0 bg-transparent shadow-none ring-0"
   />
 </Toolbar>`;
 
-  const comboboxCompositionCode = `<Toolbar>
+  const comboboxCompositionCode = `<script>
+  import { Combobox, Toolbar } from '@dxd/kumo';
+
+  const items = ['All records', 'Active', 'Paused', 'Failed'];
+<\/script>
+
+<Toolbar>
   <Combobox items={items}>
     <Combobox.TriggerInput
       aria-label="Filter records"
-      class={TOOLBAR_CONTROL_STYLES}
+      class="relative min-w-0 rounded-none border-0 bg-transparent shadow-none ring-0"
     />
-    <Combobox.Content>...</Combobox.Content>
+    <Combobox.Content>
+      <Combobox.List>
+        {#snippet children(item)}<Combobox.Item value={item}>{item}</Combobox.Item>{/snippet}
+      </Combobox.List>
+    </Combobox.Content>
   </Combobox>
 </Toolbar>`;
 

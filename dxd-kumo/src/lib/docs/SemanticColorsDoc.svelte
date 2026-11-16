@@ -18,14 +18,18 @@
 
 // Components automatically adapt - no dark: variants needed
 <div class="bg-kumo-base text-kumo-default" />`;
-  const themeCode = `// Apply a theme to a section or the whole app
+  const themeCode = `<script>
+  import { Button } from '@dxd/kumo';
+<\/script>
+
+<!-- Apply a theme to a section or the whole app -->
 <div data-theme="fedramp">
   <!-- All Kumo components inside use fedramp token overrides -->
   <Button>FedRAMP Styled</Button>
 </div>
 
-// Themes work with both light and dark mode
-<html data-mode="dark" data-theme="fedramp">`;
+<!-- Themes work with both light and dark mode:
+     <html data-mode="dark" data-theme="fedramp"> -->`;
   const themeGenCode = `# List all tokens and their theme overrides
 pnpm --filter @cloudflare/kumo codegen:themes --list
 
@@ -58,7 +62,11 @@ export const THEME_CONFIG: ThemeConfig = {
 // Add to available themes
 export const AVAILABLE_THEMES = ["kumo", "fedramp", "myTheme"] as const;`;
   // Upstream ColorsDemo.tsx `StatusBannerDemo`.
-  const statusBannerCode = `<div class="flex items-center gap-2 rounded-lg bg-kumo-danger-tint/70 p-4">
+  const statusBannerCode = `<script>
+  import { Icon } from '@dxd/kumo';
+<\/script>
+
+<div class="flex items-center gap-2 rounded-lg bg-kumo-danger-tint/70 p-4">
   <Icon name="warning-fill" size="1em" class="fill-kumo-danger" />
   <span class="text-sm text-kumo-danger">Something went wrong.</span>
 </div>`;

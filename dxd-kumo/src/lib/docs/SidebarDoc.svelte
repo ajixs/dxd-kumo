@@ -10,7 +10,14 @@
   const barrelCode = `import { Sidebar } from '@dxd/kumo';`;
   const granularCode = `import { Sidebar } from '@dxd/kumo/components/sidebar';`;
 
-  const usageCode = `<Sidebar.Provider>
+  const usageCode = `<script>
+  import { Icon, Sidebar } from '@dxd/kumo';
+<\/script>
+
+{#snippet houseIcon()}<Icon name="house" size={16} />{/snippet}
+{#snippet globeIcon()}<Icon name="globe" size={16} />{/snippet}
+
+<Sidebar.Provider>
   <Sidebar>
     <Sidebar.Content>
       <Sidebar.Group>
@@ -28,7 +35,11 @@
   <main class="flex-1">Content</main>
 </Sidebar.Provider>`;
 
-  const basicCode = `{#snippet houseIcon()}<Icon name="house" size={16} />{/snippet}
+  const basicCode = `<script>
+  import { Icon, Sidebar } from '@dxd/kumo';
+<\/script>
+
+{#snippet houseIcon()}<Icon name="house" size={16} />{/snippet}
 {#snippet chartIcon()}<Icon name="chart-line" size={16} />{/snippet}
 {#snippet globeIcon()}<Icon name="globe" size={16} />{/snippet}
 {#snippet codeIcon()}<Icon name="code" size={16} />{/snippet}
@@ -74,9 +85,23 @@
   <main class="flex-1">Content</main>
 </Sidebar.Provider>`;
 
-  const toggleCode = `<Sidebar.Provider contained defaultOpen>
+  const toggleCode = `<script>
+  import { Icon, Sidebar } from '@dxd/kumo';
+<\/script>
+
+{#snippet houseIcon()}<Icon name="house" size={16} />{/snippet}
+{#snippet chartIcon()}<Icon name="chart-line" size={16} />{/snippet}
+{#snippet codeIcon()}<Icon name="code" size={16} />{/snippet}
+{#snippet brandLogo()}
+  <span class="flex items-center gap-2 px-3 text-sm font-semibold text-kumo-strong">
+    <Icon name="grid-four" size={16} />
+    Company
+  </span>
+{/snippet}
+
+<Sidebar.Provider contained defaultOpen>
   <Sidebar>
-    <Sidebar.Header><BrandLogo /></Sidebar.Header>
+    <Sidebar.Header>{@render brandLogo()}</Sidebar.Header>
     <Sidebar.Content>
       <Sidebar.Group>
         <Sidebar.Menu>
@@ -90,12 +115,26 @@
       <Sidebar.Trigger />
     </Sidebar.Footer>
   </Sidebar>
-  <main class="flex-1"><ToggleButton /></main>
+  <main class="flex-1">Content</main>
 </Sidebar.Provider>`;
 
-  const loadingCode = `<Sidebar.Provider contained defaultOpen>
+  const loadingCode = `<script>
+  import { Icon, Sidebar } from '@dxd/kumo';
+
+  let loading = $state(true);
+<\/script>
+
+{#snippet houseIcon()}<Icon name="house" size={16} />{/snippet}
+{#snippet brandLogo()}
+  <span class="flex items-center gap-2 px-3 text-sm font-semibold text-kumo-strong">
+    <Icon name="grid-four" size={16} />
+    Company
+  </span>
+{/snippet}
+
+<Sidebar.Provider contained defaultOpen>
   <Sidebar>
-    <Sidebar.Header><BrandLogo /></Sidebar.Header>
+    <Sidebar.Header>{@render brandLogo()}</Sidebar.Header>
     {#if loading}
       <Sidebar.Loading />
     {:else}
@@ -111,7 +150,13 @@
   </Sidebar>
 </Sidebar.Provider>`;
 
-  const resizableCode = `<Sidebar.Provider contained defaultOpen resizable defaultWidth={280}>
+  const resizableCode = `<script>
+  import { Icon, Sidebar } from '@dxd/kumo';
+<\/script>
+
+{#snippet houseIcon()}<Icon name="house" size={16} />{/snippet}
+
+<Sidebar.Provider contained defaultOpen resizable defaultWidth={280}>
   <Sidebar>
     <Sidebar.Content>
       <Sidebar.Group>
@@ -125,7 +170,13 @@
   <main class="flex-1">Drag the sidebar edge to resize</main>
 </Sidebar.Provider>`;
 
-  const rightCode = `<Sidebar.Provider contained defaultOpen side="right">
+  const rightCode = `<script>
+  import { Icon, Sidebar } from '@dxd/kumo';
+<\/script>
+
+{#snippet gearIcon()}<Icon name="gear" size={16} />{/snippet}
+
+<Sidebar.Provider contained defaultOpen side="right">
   <main class="flex-1">Content</main>
   <Sidebar>
     <Sidebar.Content>
@@ -138,9 +189,21 @@
   </Sidebar>
 </Sidebar.Provider>`;
 
-  const peekingCode = `<Sidebar.Provider contained defaultOpen={false} peekable>
+  const peekingCode = `<script>
+  import { Icon, Sidebar } from '@dxd/kumo';
+<\/script>
+
+{#snippet houseIcon()}<Icon name="house" size={16} />{/snippet}
+{#snippet brandLogo()}
+  <span class="flex items-center gap-2 px-3 text-sm font-semibold text-kumo-strong">
+    <Icon name="grid-four" size={16} />
+    Company
+  </span>
+{/snippet}
+
+<Sidebar.Provider contained defaultOpen={false} peekable>
   <Sidebar>
-    <Sidebar.Header><BrandLogo /></Sidebar.Header>
+    <Sidebar.Header>{@render brandLogo()}</Sidebar.Header>
     <Sidebar.Content>
       <Sidebar.Group>
         <Sidebar.Menu>
@@ -153,7 +216,15 @@
   <main class="flex-1">Hover the collapsed rail to peek</main>
 </Sidebar.Provider>`;
 
-  const autoScrollCode = `<Sidebar.Provider contained defaultOpen>
+  const autoScrollCode = `<script>
+  import { Icon, Sidebar } from '@dxd/kumo';
+
+  const items = ['Overview', 'Workers', 'Pages', 'Durable Objects', 'R2 Buckets'];
+<\/script>
+
+{#snippet codeIcon()}<Icon name="code" size={16} />{/snippet}
+
+<Sidebar.Provider contained defaultOpen>
   <Sidebar>
     <Sidebar.Content>
       <Sidebar.Group>
@@ -181,7 +252,13 @@
   </Sidebar>
 </Sidebar.Provider>`;
 
-  const transitionCode = `<Sidebar.Provider
+  const transitionCode = `<script>
+  import { Sidebar } from '@dxd/kumo';
+
+  let lastChange = $state(null);
+<\/script>
+
+<Sidebar.Provider
   contained
   defaultOpen
   onOpenChangeComplete={(open) => (lastChange = open ? 'opened' : 'closed')}
@@ -216,7 +293,18 @@
 
 <ScrollToItemDemo />`;
 
-  const slidingViewsCode = `<Sidebar.Provider contained defaultOpen>
+  const slidingViewsCode = `<script>
+  import { Icon, Sidebar } from '@dxd/kumo';
+
+  let surface = $state('account');
+<\/script>
+
+{#snippet houseIcon()}<Icon name="house" size={16} />{/snippet}
+{#snippet gearIcon()}<Icon name="gear" size={16} />{/snippet}
+{#snippet globeIcon()}<Icon name="globe" size={16} />{/snippet}
+{#snippet arrowLeftIcon()}<Icon name="arrow-left" size={16} />{/snippet}
+
+<Sidebar.Provider contained defaultOpen>
   <Sidebar>
     <Sidebar.SlidingViews activeKey={surface}>
       <Sidebar.SlidingView value="account">
@@ -250,9 +338,28 @@
   </Sidebar>
 </Sidebar.Provider>`;
 
-  const mobileCode = `<Sidebar.Provider contained mobileBreakpoint={9999}>
+  const mobileCode = `<script>
+  import { Icon, Sidebar } from '@dxd/kumo';
+
+  let open = $state(false);
+<\/script>
+
+{#snippet houseIcon()}<Icon name="house" size={16} />{/snippet}
+{#snippet brandLogo()}
+  <span class="flex items-center gap-2 px-3 text-sm font-semibold text-kumo-strong">
+    <Icon name="grid-four" size={16} />
+    Company
+  </span>
+{/snippet}
+
+<Sidebar.Provider
+  contained
+  mobileBreakpoint={9999}
+  {open}
+  onOpenChange={(next) => (open = next)}
+>
   <Sidebar>
-    <Sidebar.Header><BrandLogo /></Sidebar.Header>
+    <Sidebar.Header>{@render brandLogo()}</Sidebar.Header>
     <Sidebar.Content>
       <Sidebar.Group>
         <Sidebar.GroupLabel>Overview</Sidebar.GroupLabel>
@@ -264,11 +371,24 @@
     <Sidebar.Footer class="!px-[11px]"><Sidebar.Trigger /></Sidebar.Footer>
   </Sidebar>
   <main class="flex-1">
-    <button onclick={() => sidebar.setOpenMobile(true)}>Open sidebar</button>
+    <button onclick={() => (open = true)}>Open sidebar</button>
   </main>
 </Sidebar.Provider>`;
 
-  const fullScreenMobileCode = `<Sidebar.Provider contained mobileBreakpoint={9999}>
+  const fullScreenMobileCode = `<script>
+  import { Icon, Sidebar } from '@dxd/kumo';
+
+  let open = $state(false);
+<\/script>
+
+{#snippet houseIcon()}<Icon name="house" size={16} />{/snippet}
+
+<Sidebar.Provider
+  contained
+  mobileBreakpoint={9999}
+  {open}
+  onOpenChange={(next) => (open = next)}
+>
   <Sidebar fullScreenOnMobile>
     <Sidebar.Header>
       <span class="flex-1 truncate text-sm font-semibold">Navigation</span>
@@ -282,7 +402,9 @@
       </Sidebar.Group>
     </Sidebar.Content>
   </Sidebar>
-  <main class="flex-1"><OpenButton /></main>
+  <main class="flex-1">
+    <button onclick={() => (open = true)}>Open sidebar</button>
+  </main>
 </Sidebar.Provider>`;
 
   // ---------------------------------------------------------------- demo state ---

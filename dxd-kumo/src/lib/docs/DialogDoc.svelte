@@ -7,7 +7,11 @@
   const barrelCode = `import { Dialog } from '@dxd/kumo';`;
   const granularCode = `import { Dialog } from '@dxd/kumo/components/dialog';`;
 
-  const usageCode = `<Dialog.Root>
+  const usageCode = `<script>
+  import { Button, Dialog } from '@dxd/kumo';
+<\/script>
+
+<Dialog.Root>
   <Dialog.Trigger>
     {#snippet render({ props })}
       <Button {...props}>Open</Button>
@@ -26,7 +30,11 @@
   </Dialog>
 </Dialog.Root>`;
 
-  const basicCode = `<Dialog.Root>
+  const basicCode = `<script>
+  import { Button, Dialog } from '@dxd/kumo';
+<\/script>
+
+<Dialog.Root>
   <Dialog.Trigger>
     {#snippet render({ props })}<Button {...props}>Click me</Button>{/snippet}
   </Dialog.Trigger>
@@ -46,7 +54,11 @@
   </Dialog>
 </Dialog.Root>`;
 
-  const sizesCode = `<Dialog.Root>
+  const sizesCode = `<script>
+  import { Button, Dialog } from '@dxd/kumo';
+<\/script>
+
+<Dialog.Root>
   <Dialog.Trigger>
     {#snippet render({ props })}<Button variant="secondary" {...props}>Small (288px)</Button>{/snippet}
   </Dialog.Trigger>
@@ -55,7 +67,11 @@
   </Dialog>
 </Dialog.Root>`;
 
-  const alertCode = `<Dialog.Root role="alertdialog">
+  const alertCode = `<script>
+  import { Button, Dialog, Icon } from '@dxd/kumo';
+<\/script>
+
+<Dialog.Root role="alertdialog">
   <Dialog.Trigger>
     {#snippet render({ props })}
       <Button {...props} variant="destructive">Delete Account</Button>
@@ -87,7 +103,11 @@
   </Dialog>
 </Dialog.Root>`;
 
-  const confirmationCode = `<Dialog.Root disablePointerDismissal>
+  const confirmationCode = `<script>
+  import { Button, Dialog, Icon } from '@dxd/kumo';
+<\/script>
+
+<Dialog.Root disablePointerDismissal>
   <Dialog.Trigger>
     {#snippet render({ props })}
       <Button {...props} variant="destructive">Delete Project</Button>
@@ -119,7 +139,11 @@
   </Dialog>
 </Dialog.Root>`;
 
-  const withActionsCode = `<Dialog.Root>
+  const withActionsCode = `<script>
+  import { Button, Dialog } from '@dxd/kumo';
+<\/script>
+
+<Dialog.Root>
   <Dialog.Trigger>
     {#snippet render({ props })}<Button {...props}>Delete</Button>{/snippet}
   </Dialog.Trigger>
@@ -151,7 +175,11 @@
   </Dialog>
 </Dialog.Root>`;
 
-  const maxWidthCode = `<Dialog.Root>
+  const maxWidthCode = `<script>
+  import { Button, Dialog } from '@dxd/kumo';
+<\/script>
+
+<Dialog.Root>
   <Dialog.Trigger>
     {#snippet render({ props })}<Button {...props}>Open capped dialog</Button>{/snippet}
   </Dialog.Trigger>
@@ -174,7 +202,11 @@
   </Dialog>
 </Dialog.Root>`;
 
-  const withSelectCode = `<Dialog.Root>
+  const withSelectCode = `<script>
+  import { Button, Dialog, Select } from '@dxd/kumo';
+<\/script>
+
+<Dialog.Root>
   <Dialog.Trigger>
     {#snippet render({ props })}<Button {...props}>Open Form</Button>{/snippet}
   </Dialog.Trigger>
@@ -204,7 +236,20 @@
   </Dialog>
 </Dialog.Root>`;
 
-  const withComboboxCode = `<Dialog.Root>
+  const withComboboxCode = `<script>
+  import { Button, Combobox, Dialog } from '@dxd/kumo';
+
+  const regions = [
+    { value: 'us-east', label: 'US East' },
+    { value: 'us-west', label: 'US West' },
+    { value: 'eu-west', label: 'EU West' },
+    { value: 'ap-south', label: 'AP South' },
+  ];
+
+  let value = $state(null);
+<\/script>
+
+<Dialog.Root>
   <Dialog.Trigger>
     {#snippet render({ props })}<Button {...props}>Open Form</Button>{/snippet}
   </Dialog.Trigger>
@@ -235,7 +280,11 @@
   </Dialog>
 </Dialog.Root>`;
 
-  const withDropdownCode = `<Dialog.Root>
+  const withDropdownCode = `<script>
+  import { Button, Dialog, DropdownMenu } from '@dxd/kumo';
+<\/script>
+
+<Dialog.Root>
   <Dialog.Trigger>
     {#snippet render({ props })}<Button {...props}>Open Form</Button>{/snippet}
   </Dialog.Trigger>

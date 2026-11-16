@@ -6,9 +6,21 @@
 
   const barrelCode = `import { Loader } from '@dxd/kumo';`;
   const granularCode = `import { Loader } from '@dxd/kumo/components/loader';`;
-  const usageCode = `<Loader />`;
-  const defaultSizeCode = `<Loader />`;
-  const customSizeCode = `<Loader size={24} />`;
+  const usageCode = `<script>
+  import { Loader } from '@dxd/kumo';
+<\/script>
+
+<Loader />`;
+  const defaultSizeCode = `<script>
+  import { Loader } from '@dxd/kumo';
+<\/script>
+
+<Loader />`;
+  const customSizeCode = `<script>
+  import { Loader } from '@dxd/kumo';
+<\/script>
+
+<Loader size={24} />`;
 </script>
 
 <h1>Loader</h1>

@@ -10,7 +10,13 @@
   const barrelCode = `import { Pagination } from '@dxd/kumo';`;
   const granularCode = `import { Pagination } from '@dxd/kumo/components/pagination';`;
 
-  const usageCode = `<Pagination {page} setPage={(p) => (page = p)} perPage={10} totalCount={100} />`;
+  const usageCode = `<script>
+  import { Pagination } from '@dxd/kumo';
+
+  let page = $state(1);
+<\/script>
+
+<Pagination {page} setPage={(p) => (page = p)} perPage={10} totalCount={100} />`;
 
   // ---- Demo states ----
   let basicPage = $state(1);
@@ -34,7 +40,13 @@
 
   const unknownHasNextPage = $derived(unknownPage < 3);
 
-  const fullCode = `<Pagination
+  const fullCode = `<script>
+  import { Pagination } from '@dxd/kumo';
+
+  let page = $state(1);
+<\/script>
+
+<Pagination
   page={page}
   setPage={(p) => (page = p)}
   perPage={10}
@@ -42,7 +54,13 @@
   controls="full"
 />`;
 
-  const simpleCode = `<Pagination
+  const simpleCode = `<script>
+  import { Pagination } from '@dxd/kumo';
+
+  let page = $state(1);
+<\/script>
+
+<Pagination
   page={page}
   setPage={(p) => (page = p)}
   perPage={10}
@@ -74,13 +92,37 @@
   text={({ page: current }) => 'Page ' + current}
 />`;
 
-  const midPageCode = `<Pagination page={page} setPage={(p) => (page = p)} perPage={10} totalCount={100} />`;
+  const midPageCode = `<script>
+  import { Pagination } from '@dxd/kumo';
 
-  const emptyCode = `<Pagination page={page} setPage={(p) => (page = p)} perPage={10} totalCount={0} />`;
+  let page = $state(1);
+<\/script>
 
-  const largeDatasetCode = `<Pagination page={page} setPage={(p) => (page = p)} perPage={25} totalCount={1250} />`;
+<Pagination page={page} setPage={(p) => (page = p)} perPage={10} totalCount={100} />`;
 
-  const customTextCode = `<Pagination
+  const emptyCode = `<script>
+  import { Pagination } from '@dxd/kumo';
+
+  let page = $state(1);
+<\/script>
+
+<Pagination page={page} setPage={(p) => (page = p)} perPage={10} totalCount={0} />`;
+
+  const largeDatasetCode = `<script>
+  import { Pagination } from '@dxd/kumo';
+
+  let page = $state(1);
+<\/script>
+
+<Pagination page={page} setPage={(p) => (page = p)} perPage={25} totalCount={1250} />`;
+
+  const customTextCode = `<script>
+  import { Pagination } from '@dxd/kumo';
+
+  let page = $state(1);
+<\/script>
+
+<Pagination
   text={({ perPage }) =>
     \`Page \${page} - showing \${perPage} per page\`}
   page={page}
@@ -89,7 +131,14 @@
   totalCount={100}
 />`;
 
-  const pageSizeSelectorCode = `<Pagination page={page} setPage={(p) => (page = p)} {perPage} totalCount={500}>
+  const pageSizeSelectorCode = `<script>
+  import { Pagination } from '@dxd/kumo';
+
+  let page = $state(1);
+  let perPage = $state(25);
+<\/script>
+
+<Pagination page={page} setPage={(p) => (page = p)} {perPage} totalCount={500}>
   <Pagination.Info />
   <Pagination.Separator />
   <Pagination.PageSize
@@ -102,7 +151,14 @@
   <Pagination.Controls />
 </Pagination>`;
 
-  const customPageSizeOptionsCode = `<Pagination page={page} setPage={(p) => (page = p)} {perPage} totalCount={200}>
+  const customPageSizeOptionsCode = `<script>
+  import { Pagination } from '@dxd/kumo';
+
+  let page = $state(1);
+  let perPage = $state(10);
+<\/script>
+
+<Pagination page={page} setPage={(p) => (page = p)} {perPage} totalCount={200}>
   <Pagination.Info />
   <Pagination.Separator />
   <Pagination.PageSize
@@ -116,7 +172,13 @@
   <Pagination.Controls />
 </Pagination>`;
 
-  const compoundCustomInfoCode = `<Pagination page={page} setPage={(p) => (page = p)} perPage={25} totalCount={100}>
+  const compoundCustomInfoCode = `<script>
+  import { Pagination } from '@dxd/kumo';
+
+  let page = $state(1);
+<\/script>
+
+<Pagination page={page} setPage={(p) => (page = p)} perPage={25} totalCount={100}>
   <Pagination.Info
     render={({ page, totalCount }) =>
       \`Page \${page} of \${Math.ceil((totalCount ?? 1) / 25)}\`}
@@ -124,7 +186,14 @@
   <Pagination.Controls />
 </Pagination>`;
 
-  const dropdownSelectorCode = `<Pagination page={page} setPage={(p) => (page = p)} {perPage} totalCount={500}>
+  const dropdownSelectorCode = `<script>
+  import { Pagination } from '@dxd/kumo';
+
+  let page = $state(1);
+  let perPage = $state(25);
+<\/script>
+
+<Pagination page={page} setPage={(p) => (page = p)} {perPage} totalCount={500}>
   <Pagination.Info />
   <Pagination.Separator />
   <Pagination.PageSize
@@ -137,7 +206,14 @@
   <Pagination.Controls pageSelector="dropdown" />
 </Pagination>`;
 
-  const pageSizeRightCode = `<Pagination page={page} setPage={(p) => (page = p)} {perPage} totalCount={500}>
+  const pageSizeRightCode = `<script>
+  import { Pagination } from '@dxd/kumo';
+
+  let page = $state(1);
+  let perPage = $state(25);
+<\/script>
+
+<Pagination page={page} setPage={(p) => (page = p)} {perPage} totalCount={500}>
   <Pagination.Info />
   <div class="flex shrink-0 items-center gap-2">
     <Pagination.Controls />
@@ -152,7 +228,13 @@
   </div>
 </Pagination>`;
 
-  const i18nCode = `<Pagination
+  const i18nCode = `<script>
+  import { Pagination } from '@dxd/kumo';
+
+  let page = $state(1);
+<\/script>
+
+<Pagination
   page={page}
   setPage={(p) => (page = p)}
   perPage={10}

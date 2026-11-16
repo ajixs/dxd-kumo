@@ -124,6 +124,13 @@
   let baseInsideValue = $state(languages[1]);
 
   const usageCode = `<script>
+  import { Combobox } from '@dxd/kumo';
+
+  const fruits = [
+    'Apple', 'Apricot', 'Avocado', 'Banana', 'Blackberry', 'Blueberry',
+    'Cantaloupe', 'Cherry',
+  ];
+
   let value = $state(null);
 <\/script>
 
@@ -137,7 +144,20 @@
   </Combobox.Content>
 </Combobox>`;
 
-  const objectCode = `<Combobox
+  const objectCode = `<script>
+  import { Combobox } from '@dxd/kumo';
+
+  const databases = [
+    { value: 'postgres', label: 'PostgreSQL' },
+    { value: 'mysql', label: 'MySQL' },
+    { value: 'mongodb', label: 'MongoDB' },
+    { value: 'd1', label: 'Cloudflare D1' },
+  ];
+
+  let dbValue = $state(null);
+<\/script>
+
+<Combobox
   items={databases}
   bind:value={dbValue}
   label="Database"
@@ -152,7 +172,19 @@
   </Combobox.Content>
 </Combobox>`;
 
-  const multipleCode = `<Combobox
+  const multipleCode = `<script>
+  import { Combobox } from '@dxd/kumo';
+
+  const bots = [
+    { value: 'googlebot', label: 'Googlebot', author: 'Google' },
+    { value: 'bingbot', label: 'Bingbot', author: 'Microsoft' },
+    { value: 'yandexbot', label: 'YandexBot', author: 'Yandex' },
+  ];
+
+  let botValue = $state([]);
+<\/script>
+
+<Combobox
   items={bots}
   bind:value={botValue}
   isItemEqualToValue={(a, b) => a.value === b.value}
@@ -171,7 +203,26 @@
   </Combobox.Content>
 </Combobox>`;
 
-  const groupedCode = `<Combobox items={serverItems} bind:value={serverValue}>
+  const groupedCode = `<script>
+  import { Combobox } from '@dxd/kumo';
+
+  const servers = [
+    { group: 'Asia', items: [
+      { value: 'japan', label: 'Japan' },
+      { value: 'singapore', label: 'Singapore' },
+    ]},
+    { group: 'Europe', items: [
+      { value: 'germany', label: 'Germany' },
+      { value: 'uk', label: 'United Kingdom' },
+    ]},
+  ];
+
+  const serverItems = servers.flatMap((g) => g.items);
+
+  let serverValue = $state(null);
+<\/script>
+
+<Combobox items={serverItems} bind:value={serverValue}>
   <Combobox.TriggerInput placeholder="Select server" />
   <Combobox.Content>
     <Combobox.Empty />
@@ -190,7 +241,21 @@
   </Combobox.Content>
 </Combobox>`;
 
-  const searchableInsideCode = `<Combobox items={languages} bind:value={insideValue}>
+  const searchableInsideCode = `<script>
+  import { Combobox } from '@dxd/kumo';
+
+  const languages = [
+    { value: 'en', label: 'English', emoji: '🇬🇧' },
+    { value: 'cs', label: 'Čeština', emoji: '🇨🇿' },
+    { value: 'de', label: 'Deutsch', emoji: '🇩🇪' },
+    { value: 'es', label: 'Español', emoji: '🇪🇸' },
+    { value: 'fr', label: 'Français', emoji: '🇫🇷' },
+  ];
+
+  let insideValue = $state(languages[0]);
+<\/script>
+
+<Combobox items={languages} bind:value={insideValue}>
   <Combobox.TriggerValue class="w-[200px]" />
   <Combobox.Content>
     <Combobox.Input placeholder="Search languages" />
@@ -203,7 +268,21 @@
   </Combobox.Content>
 </Combobox>`;
 
-  const searchableSelectCode = `<Combobox items={languages} bind:value={selectValue}>
+  const searchableSelectCode = `<script>
+  import { Combobox } from '@dxd/kumo';
+
+  const languages = [
+    { value: 'en', label: 'English', emoji: '🇬🇧' },
+    { value: 'cs', label: 'Čeština', emoji: '🇨🇿' },
+    { value: 'de', label: 'Deutsch', emoji: '🇩🇪' },
+    { value: 'es', label: 'Español', emoji: '🇪🇸' },
+    { value: 'fr', label: 'Français', emoji: '🇫🇷' },
+  ];
+
+  let selectValue = $state(null);
+<\/script>
+
+<Combobox items={languages} bind:value={selectValue}>
   <Combobox.TriggerValue class="w-[200px]" placeholder="Select a language" />
   <Combobox.Content>
     <Combobox.Input placeholder="Search languages" />
@@ -216,17 +295,19 @@
   </Combobox.Content>
 </Combobox>`;
 
-  const createItemsCode = `import { Combobox } from '@dxd/kumo';
+  const createItemsCode = `<script>
+  import { Combobox } from '@dxd/kumo';
 
-type Fruit = { id: string; name: string };
+  const fruits = Combobox.createItems(
+    [
+      { id: 'apple', name: 'Apple' },
+      { id: 'banana', name: 'Banana' },
+    ],
+    { getValue: (fruit) => fruit.id, getLabel: (fruit) => fruit.name },
+  );
 
-const fruits = Combobox.createItems<Fruit>(
-  [
-    { id: 'apple', name: 'Apple' },
-    { id: 'banana', name: 'Banana' },
-  ],
-  { getValue: (fruit) => fruit.id, getLabel: (fruit) => fruit.name },
-);
+  let fruitValue = $state(null);
+<\/script>
 
 <Combobox items={fruits} bind:value={fruitValue}>
   <Combobox.TriggerInput placeholder="Select a fruit" />
@@ -252,7 +333,21 @@ const fruits = Combobox.createItems(
 
 // Runtime data: memoize createItems() with the source data as its dependency.`;
 
-  const customTriggerCode = `<Combobox items={languages} bind:value={customTriggerValue}>
+  const customTriggerCode = `<script>
+  import { Combobox } from '@dxd/kumo';
+
+  const languages = [
+    { value: 'en', label: 'English', emoji: '🇬🇧' },
+    { value: 'cs', label: 'Čeština', emoji: '🇨🇿' },
+    { value: 'de', label: 'Deutsch', emoji: '🇩🇪' },
+    { value: 'es', label: 'Español', emoji: '🇪🇸' },
+    { value: 'fr', label: 'Français', emoji: '🇫🇷' },
+  ];
+
+  let customTriggerValue = $state(languages[0]);
+<\/script>
+
+<Combobox items={languages} bind:value={customTriggerValue}>
   <Combobox.Trigger class="h-8 gap-2 rounded-md px-2.5 text-sm hover:bg-kumo-tint">
     <Combobox.Value />
     <Combobox.Icon />
@@ -268,7 +363,20 @@ const fruits = Combobox.createItems(
   </Combobox.Content>
 </Combobox>`;
 
-  const disabledItemsCode = `<Combobox items={databasesWithDisabled} bind:value={disabledItemValue}>
+  const disabledItemsCode = `<script>
+  import { Combobox, Text } from '@dxd/kumo';
+
+  const databasesWithDisabled = [
+    { value: 'postgres', label: 'PostgreSQL' },
+    { value: 'mariadb', label: 'MariaDB', disabled: true, reason: 'Beta' },
+    { value: 'cassandra', label: 'Apache Cassandra', disabled: true, reason: 'Coming soon' },
+    { value: 'redis', label: 'Redis' },
+  ];
+
+  let disabledItemValue = $state(null);
+<\/script>
+
+<Combobox items={databasesWithDisabled} bind:value={disabledItemValue}>
   <Combobox.TriggerInput placeholder="Select database" />
   <Combobox.Content>
     <Combobox.Empty />
@@ -287,7 +395,18 @@ const fruits = Combobox.createItems(
   </Combobox.Content>
 </Combobox>`;
 
-  const sizesCode = `<!-- xs, sm, base (default), lg -->
+  const sizesCode = `<script>
+  import { Combobox } from '@dxd/kumo';
+
+  const fruits = [
+    'Apple', 'Apricot', 'Avocado', 'Banana', 'Blackberry', 'Blueberry',
+    'Cantaloupe', 'Cherry',
+  ];
+
+  let smValue = $state(null);
+<\/script>
+
+<!-- xs, sm, base (default), lg -->
 <Combobox size="sm" items={fruits.slice(0, 8)} bind:value={smValue}>
   <Combobox.TriggerInput placeholder="Small (sm)" />
   <Combobox.Content>
@@ -298,25 +417,72 @@ const fruits = Combobox.createItems(
   </Combobox.Content>
 </Combobox>`;
 
-  const filterCode = `// Filter on an object property, keeping the built-in accent-insensitive match
-const { contains } = Combobox.useFilter();
+  const filterCode = `<script>
+  import { Combobox } from '@dxd/kumo';
 
-const filter = (item, query) => contains(item.label, query);
+  const languages = [
+    { value: 'en', label: 'English' },
+    { value: 'cs', label: 'Čeština' },
+    { value: 'de', label: 'Deutsch' },
+  ];
 
-<Combobox items={languages} {filter}>…</Combobox>`;
+  // Filter on an object property, keeping the built-in accent-insensitive match.
+  const { contains } = Combobox.useFilter();
+  const filter = (item, query) => contains(item.label, query);
 
-  const noFilterCode = `// Disable filtering entirely (e.g. results already come from a server)
-<Combobox items={results} filter={null}>…</Combobox>`;
+  let value = $state(null);
+<\/script>
 
-  const heightCode = `<!-- Shorter dropdown (200px) -->
-<Combobox.Content class="max-h-[200px]">
+<Combobox items={languages} {filter} bind:value>
+  <Combobox.TriggerInput placeholder="Select a language" />
+  <Combobox.Content>
+    <Combobox.List>
+      {#snippet children(item)}
+        <Combobox.Item value={item}>{item.label}</Combobox.Item>
+      {/snippet}
+    </Combobox.List>
+  </Combobox.Content>
+</Combobox>`;
 
-<!-- Taller dropdown (500px) -->
-<Combobox.Content class="max-h-[500px]">
+  const noFilterCode = `<script>
+  import { Combobox } from '@dxd/kumo';
 
-<!-- Tailwind presets -->
-<Combobox.Content class="max-h-64">   <!-- 256px -->
-<Combobox.Content class="max-h-96">   <!-- 384px = default -->`;
+  // Results already come from a server, so filtering is disabled.
+  const results = ['US East', 'US West', 'EU West', 'AP South'];
+
+  let value = $state(null);
+<\/script>
+
+<Combobox items={results} filter={null} bind:value>
+  <Combobox.TriggerInput placeholder="Select region" />
+  <Combobox.Content>
+    <Combobox.List>
+      {#snippet children(item)}
+        <Combobox.Item value={item}>{item}</Combobox.Item>
+      {/snippet}
+    </Combobox.List>
+  </Combobox.Content>
+</Combobox>`;
+
+  const heightCode = `<script>
+  import { Combobox } from '@dxd/kumo';
+
+  const items = ['All records', 'Active', 'Paused', 'Failed'];
+
+  let value = $state(null);
+<\/script>
+
+<!-- Cap the popup with any max-h utility:
+     max-h-[200px] = 200px, max-h-[500px] = 500px,
+     max-h-64 = 256px, max-h-96 = 384px (default) -->
+<Combobox {items} bind:value>
+  <Combobox.TriggerInput placeholder="Select status" />
+  <Combobox.Content class="max-h-[200px]">
+    <Combobox.List>
+      {#snippet children(item)}<Combobox.Item value={item}>{item}</Combobox.Item>{/snippet}
+    </Combobox.List>
+  </Combobox.Content>
+</Combobox>`;
 </script>
 
 <h1>Combobox</h1>
@@ -617,7 +783,7 @@ const filter = (item, query) => contains(item.label, query);
 <h2>Filtering</h2>
 <p>Filtering is case- and accent-insensitive by default. String items need no custom <code>filter</code>.</p>
 <p>When filtering on a property of object items, use <code>Combobox.useFilter()</code> to keep the same accent-insensitive matching:</p>
-<Snippet code={filterCode} lang="js" />
+<Snippet code={filterCode} lang="svelte" />
 <p>To disable filtering entirely (e.g. when results come from a server), pass <code>filter={null}</code>:</p>
 <Snippet code={noFilterCode} lang="svelte" />
 <p>Arrow keys move the highlight, Enter selects, and Escape closes the popup. Clicking the caret or the input opens it.</p>

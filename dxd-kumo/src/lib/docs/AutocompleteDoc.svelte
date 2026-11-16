@@ -85,7 +85,13 @@
   const barrelCode = `import { Autocomplete } from '@dxd/kumo';`;
   const granularCode = `import { Autocomplete } from '@dxd/kumo/components/autocomplete';`;
 
-  const basicCode = `<Autocomplete items={fruits}>
+  const basicCode = `<script>
+  import { Autocomplete } from '@dxd/kumo';
+
+  const fruits = ['Apple', 'Apricot', 'Banana', 'Blueberry', 'Cherry'];
+<\/script>
+
+<Autocomplete items={fruits}>
   <Autocomplete.InputGroup placeholder="Search fruits…" />
   <Autocomplete.Content>
     <Autocomplete.List />
@@ -93,6 +99,10 @@
 </Autocomplete>`;
 
   const controlledCode = `<script>
+  import { Autocomplete } from '@dxd/kumo';
+
+  const fruits = ['Apple', 'Apricot', 'Banana', 'Blueberry', 'Cherry'];
+
   let value = $state('');
 <\/script>
 
@@ -104,8 +114,16 @@
 </Autocomplete>`;
 
   const withFieldCode = `<script>
+  import { Autocomplete } from '@dxd/kumo';
+
   const { contains } = Autocomplete.useFilter();
   const filter = (item, query) => contains(item.label, query);
+
+  const languages = [
+    { value: 'en', label: 'English', emoji: '🇬🇧' },
+    { value: 'cs', label: 'Čeština', emoji: '🇨🇿' },
+    { value: 'ja', label: '日本語', emoji: '🇯🇵' },
+  ];
 <\/script>
 
 <Autocomplete
@@ -124,7 +142,20 @@
   </Autocomplete.Content>
 </Autocomplete>`;
 
-  const errorCode = `<Autocomplete
+  const errorCode = `<script>
+  import { Autocomplete } from '@dxd/kumo';
+
+  const { contains } = Autocomplete.useFilter();
+  const filter = (item, query) => contains(item.label, query);
+
+  const countries = [
+    { code: 'us', label: 'United States' },
+    { code: 'gb', label: 'United Kingdom' },
+    { code: 'de', label: 'Germany' },
+  ];
+<\/script>
+
+<Autocomplete
   items={countries}
   label="Country"
   error={{ message: 'Please enter a valid country', match: true }}
@@ -140,7 +171,27 @@
   </Autocomplete.Content>
 </Autocomplete>`;
 
-  const groupedCode = `<Autocomplete items={servers}>
+  const groupedCode = `<script>
+  import { Autocomplete } from '@dxd/kumo';
+
+  const servers = [
+    {
+      value: 'North America',
+      items: [
+        { label: 'US East (Virginia)', value: 'us-east-1' },
+        { label: 'US West (Oregon)', value: 'us-west-2' },
+      ],
+    },
+    {
+      value: 'Europe',
+      items: [
+        { label: 'EU West (Ireland)', value: 'eu-west-1' },
+      ],
+    },
+  ];
+<\/script>
+
+<Autocomplete items={servers}>
   <Autocomplete.InputGroup placeholder="Select region…" />
   <Autocomplete.Content>
     <Autocomplete.List>
@@ -158,7 +209,13 @@
   </Autocomplete.Content>
 </Autocomplete>`;
 
-  const sizesCode = `<Autocomplete items={fruits.slice(0, 10)}>
+  const sizesCode = `<script>
+  import { Autocomplete } from '@dxd/kumo';
+
+  const fruits = ['Apple', 'Apricot', 'Banana', 'Blueberry', 'Cherry'];
+<\/script>
+
+<Autocomplete items={fruits.slice(0, 10)}>
   <Autocomplete.InputGroup size="xs" placeholder="xs" />
   <Autocomplete.Content>
     <Autocomplete.List />
@@ -184,8 +241,16 @@
 </Autocomplete>`;
 
   const filteringCode = `<script>
+  import { Autocomplete } from '@dxd/kumo';
+
   const { contains } = Autocomplete.useFilter();
   const filter = (item, query) => contains(item.label, query);
+
+  const languages = [
+    { value: 'en', label: 'English', emoji: '🇬🇧' },
+    { value: 'cs', label: 'Čeština', emoji: '🇨🇿' },
+    { value: 'ja', label: '日本語', emoji: '🇯🇵' },
+  ];
 <\/script>
 
 <Autocomplete items={languages} {filter}>
@@ -199,8 +264,20 @@
   </Autocomplete.Content>
 </Autocomplete>`;
 
-  const filteringNullCode = `<Autocomplete items={results} filter={null}>
-  ...
+  const filteringNullCode = `<script>
+  import { Autocomplete } from '@dxd/kumo';
+
+  const results = [
+    { value: 'us-east-1', label: 'US East (Virginia)' },
+    { value: 'eu-west-1', label: 'EU West (Ireland)' },
+  ];
+<\/script>
+
+<Autocomplete items={results} filter={null}>
+  <Autocomplete.InputGroup placeholder="Search regions…" />
+  <Autocomplete.Content>
+    <Autocomplete.List />
+  </Autocomplete.Content>
 </Autocomplete>`;
 
   // Per-demo state (not shared across demos).

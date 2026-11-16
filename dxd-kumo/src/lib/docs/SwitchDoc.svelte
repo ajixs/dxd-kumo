@@ -41,44 +41,99 @@
 
 <Switch checked={checked} onCheckedChange={(val) => (checked = val)} />`;
 
-  const offCode = `<Switch label="Switch" checked={false} />`;
-  const onCode = `<Switch label="Switch" checked={true} />`;
-  const disabledCode = `<Switch label="Disabled" checked={false} disabled />`;
-  const neutralCode = `<Switch label="Neutral switch" variant="neutral" checked={checked} onCheckedChange={setChecked} />`;
-  const neutralStatesCode = `<div class="flex flex-col gap-4">
+  const heroCode = `<script>
+  import { Switch } from '@dxd/kumo';
+
+  let checked = $state(false);
+<\/script>
+
+<Switch label="Switch" bind:checked />`;
+
+  const offCode = `<script>
+  import { Switch } from '@dxd/kumo';
+<\/script>
+
+<Switch label="Switch" checked={false} />`;
+  const onCode = `<script>
+  import { Switch } from '@dxd/kumo';
+<\/script>
+
+<Switch label="Switch" checked={true} />`;
+  const disabledCode = `<script>
+  import { Switch } from '@dxd/kumo';
+<\/script>
+
+<Switch label="Disabled" checked={false} disabled />`;
+  const neutralCode = `<script>
+  import { Switch } from '@dxd/kumo';
+
+  let checked = $state(false);
+<\/script>
+
+<Switch label="Neutral switch" variant="neutral" bind:checked />`;
+  const neutralStatesCode = `<script>
+  import { Switch } from '@dxd/kumo';
+<\/script>
+
+<div class="flex flex-col gap-4">
   <Switch label="Neutral off" variant="neutral" checked={false} />
   <Switch label="Neutral on" variant="neutral" checked={true} />
   <Switch label="Neutral disabled" variant="neutral" checked={false} disabled />
 </div>`;
-  const variantsCode = `<div class="grid grid-cols-2 gap-x-8 gap-y-4">
+  const variantsCode = `<script>
+  import { Switch } from '@dxd/kumo';
+<\/script>
+
+<div class="grid grid-cols-2 gap-x-8 gap-y-4">
   <Switch label="Default off" checked={false} />
   <Switch label="Default on" checked={true} />
   <Switch label="Neutral off" variant="neutral" checked={false} />
   <Switch label="Neutral on" variant="neutral" checked={true} />
 </div>`;
-  const sizesCode = `<div class="flex flex-col gap-4">
+  const sizesCode = `<script>
+  import { Switch } from '@dxd/kumo';
+<\/script>
+
+<div class="flex flex-col gap-4">
   <Switch label="Small" size="sm" checked={true} />
   <Switch label="Base (default)" size="base" checked={true} />
   <Switch label="Large" size="lg" checked={true} />
 </div>`;
-  const customIdCode = `<Switch
+  const customIdCode = `<script>
+  import { Switch } from '@dxd/kumo';
+
+  let checked = $state(false);
+<\/script>
+
+<Switch
   id="my-custom-switch"
   label="Custom ID"
-  checked={checked}
-  onCheckedChange={setChecked}
+  bind:checked
 />`;
-  const groupCode = `<Switch.Group legend="Notification settings">
+  const groupCode = `<script>
+  import { Switch } from '@dxd/kumo';
+<\/script>
+
+<Switch.Group legend="Notification settings">
   <Switch.Item label="Email notifications" />
   <Switch.Item label="SMS notifications" />
   <Switch.Item label="Push notifications" />
 </Switch.Group>`;
-  const srOnlyCode = `<Switch.Group>
+  const srOnlyCode = `<script>
+  import { Switch } from '@dxd/kumo';
+<\/script>
+
+<Switch.Group>
   <Switch.Legend class="sr-only">Notification settings</Switch.Legend>
   <Switch.Item label="Email notifications" />
   <Switch.Item label="SMS notifications" />
   <Switch.Item label="Push notifications" />
 </Switch.Group>`;
-  const legendCustomCode = `<Switch.Group>
+  const legendCustomCode = `<script>
+  import { Switch } from '@dxd/kumo';
+<\/script>
+
+<Switch.Group>
   <Switch.Legend class="text-sm font-normal text-kumo-subtle">
     Notification settings
   </Switch.Legend>
@@ -91,7 +146,7 @@
 <h1>Switch</h1>
 <p>A two-state button that can be either on or off.</p>
 
-<ComponentExample code={`<Switch label="Switch" checked={checked} onCheckedChange={setChecked} />`} controlled>
+<ComponentExample code={heroCode} controlled>
   <Switch label="Switch" bind:checked={basicOn} />
 </ComponentExample>
 

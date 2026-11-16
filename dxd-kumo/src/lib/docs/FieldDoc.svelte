@@ -20,13 +20,23 @@
 <Field label="Email" description="Used for account notifications.">
   <Input placeholder="you@example.com" />
 </Field>`;
-  const optionalCode = `<Field label="Phone" required={false}>
+  const optionalCode = `<script>
+  import { Field, Input } from '@dxd/kumo';
+<\/script>
+
+<Field label="Phone" required={false}>
   <Input placeholder="+1 555-0000" />
 </Field>`;
-  const descriptionCode = `<Field description="We'll only use this for account recovery.">
+  const descriptionCode = `<script>
+  import { Field, Input } from '@dxd/kumo';
+<\/script>
+
+<Field description="We'll only use this for account recovery.">
   <Input aria-label="Recovery phone" placeholder="+1 555-0000" />
 </Field>`;
   const structuredErrorCode = `<script>
+  import { Field, Input } from '@dxd/kumo';
+
   const error = {
     message: 'Email is required',
     match: 'valueMissing',
@@ -36,14 +46,22 @@
 <Field label="Email" {error} description="Used for notifications.">
   <Input required />
 </Field>`;
-  const layoutCode = `<Field fieldId="notifications" label="Notifications" controlFirst>
+  const layoutCode = `<script>
+  import { Field, Input } from '@dxd/kumo';
+<\/script>
+
+<Field fieldId="notifications" label="Notifications" controlFirst>
   <input id="notifications" type="checkbox" />
 </Field>
 
 <Field hideLabel description="The child supplies its own accessible label.">
   <Input aria-label="Search" />
 </Field>`;
-  const tooltipCode = `<Field label="Email" labelTooltip="We'll use this to send you updates">
+  const tooltipCode = `<script>
+  import { Field, Input } from '@dxd/kumo';
+<\/script>
+
+<Field label="Email" labelTooltip="We'll use this to send you updates">
   <Input placeholder="you@example.com" />
 </Field>`;
 </script>

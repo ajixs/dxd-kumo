@@ -9,7 +9,7 @@ import Icon from "../custom/Icon.svelte";
 import Input from "../custom/Input.svelte";
 
 const heroCode = `<script>
-  import { LayerCard, Button, Icon } from "@dxd/kumo";
+  import { LayerCard, LayerCardPrimary, LayerCardSecondary, Button, Icon } from "@dxd/kumo";
 <\/script>
 
 <LayerCard>
@@ -33,27 +33,47 @@ const granularCode = `<script>
   <LayerCardPrimary>Learn how to use Kumo components</LayerCardPrimary>
 </LayerCard>`;
 
-const usageCode = `<LayerCard class="w-[250px]">
+const usageCode = `<script>
+  import { LayerCard, LayerCardPrimary, LayerCardSecondary } from "@dxd/kumo";
+<\/script>
+
+<LayerCard class="w-[250px]">
   <LayerCardSecondary>Documentation</LayerCardSecondary>
   <LayerCardPrimary>Learn how to use Kumo components</LayerCardPrimary>
 </LayerCard>`;
 
-const surfaceCode = `<LayerCard class="w-[250px] p-4">
+const surfaceCode = `<script>
+  import { LayerCard } from "@dxd/kumo";
+<\/script>
+
+<LayerCard class="w-[250px] p-4">
   Learn how to use Kumo components
 </LayerCard>`;
 
-const surfaceRichCode = `<LayerCard class="w-[250px] p-4">
+const surfaceRichCode = `<script>
+  import { LayerCard } from "@dxd/kumo";
+<\/script>
+
+<LayerCard class="w-[250px] p-4">
   <p class="text-sm text-kumo-subtle">Quick start guide for new users</p>
 </LayerCard>`;
 
-const basicCode = `<LayerCard class="w-[250px]">
+const basicCode = `<script>
+  import { LayerCard, LayerCardPrimary, LayerCardSecondary } from "@dxd/kumo";
+<\/script>
+
+<LayerCard class="w-[250px]">
   <LayerCardSecondary>Getting Started</LayerCardSecondary>
   <LayerCardPrimary>
     <p class="text-sm text-kumo-subtle">Quick start guide for new users</p>
   </LayerCardPrimary>
 </LayerCard>`;
 
-const multipleCode = `<div class="flex flex-wrap gap-4">
+const multipleCode = `<script>
+  import { LayerCard, LayerCardPrimary, LayerCardSecondary } from "@dxd/kumo";
+<\/script>
+
+<div class="flex flex-wrap gap-4">
   <LayerCard class="w-[200px]">
     <LayerCardSecondary>Components</LayerCardSecondary>
     <LayerCardPrimary>
@@ -107,7 +127,11 @@ const filterCode = `<script>
   </LayerCardPrimary>
 </LayerCard>`;
 
-const testIdCode = `<LayerCard class="w-[250px]">
+const testIdCode = `<script>
+  import { LayerCard, LayerCardPrimary, LayerCardSecondary } from "@dxd/kumo";
+<\/script>
+
+<LayerCard class="w-[250px]">
   <LayerCardSecondary data-testid="card-header">
     Getting Started
   </LayerCardSecondary>

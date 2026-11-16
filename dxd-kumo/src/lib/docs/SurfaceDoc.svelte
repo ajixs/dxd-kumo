@@ -6,20 +6,37 @@
 
   const barrelCode = `import { Surface } from '@dxd/kumo';`;
   const granularCode = `import { Surface } from '@dxd/kumo/components/surface';`;
-  const usageCode = `<Surface class="rounded-lg p-4">Card content</Surface>`;
-  const colorsCode = `<Surface color="primary" class="rounded-lg p-4">Primary</Surface>
+  const usageCode = `<script>
+  import { Surface } from '@dxd/kumo';
+<\/script>
+
+<Surface class="rounded-lg p-4">Card content</Surface>`;
+  const colorsCode = `<script>
+  import { Surface } from '@dxd/kumo';
+<\/script>
+
+<Surface color="primary" class="rounded-lg p-4">Primary</Surface>
 <Surface color="secondary" class="rounded-lg p-4">Secondary</Surface>`;
-  const renderCode = `<Surface render={sectionSnippet} class="rounded-lg p-6">
+  const renderCode = `<script>
+  import { Surface } from '@dxd/kumo';
+<\/script>
+
+<Surface render={sectionSnippet} class="rounded-lg p-6">
   Section content
 </Surface>
 
 {#snippet sectionSnippet({ className })}
   <section class={className}>Section content</section>
 {/snippet}`;
-  const migrateCode = `// Before
+  const migrateCode = `<script>
+  // Before — Surface is the deprecated single-layer card.
+  import { Surface } from '@dxd/kumo';
+  // After — LayerCard is the replacement.
+  import { LayerCard } from '@dxd/kumo';
+<\/script>
+
 <Surface class="rounded-lg p-4">Card content</Surface>
 
-// After
 <LayerCard class="rounded-lg p-4">Card content</LayerCard>`;
 </script>
 

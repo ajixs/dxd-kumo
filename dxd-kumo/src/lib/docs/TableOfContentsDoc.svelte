@@ -44,7 +44,9 @@
 
   const granularCode = `import { TableOfContents } from "@dxd/kumo/components/table-of-contents";`;
 
-  const usageCode = `import { TableOfContents } from "@dxd/kumo";
+  const usageCode = `<script>
+  import { TableOfContents } from "@dxd/kumo";
+<\/script>
 
 <TableOfContents>
   <TableOfContents.Title>On this page</TableOfContents.Title>
@@ -54,15 +56,23 @@
   </TableOfContents.List>
 </TableOfContents>`;
 
-  const scrollTrackingCode = `import { TableOfContents, useTableOfContentsActiveId } from "@dxd/kumo";
+  const scrollTrackingCode = `<script>
+  import { TableOfContents, useTableOfContentsActiveId } from "@dxd/kumo";
 
-let container = $state(null);
+  const headings = [
+    { slug: "introduction", text: "Introduction" },
+    { slug: "usage", text: "Usage" },
+    { slug: "api-reference", text: "API Reference" },
+  ];
 
-const toc = useTableOfContentsActiveId({
-  ids: headings.map((h) => h.slug),
-  offset: 64, // fixed header height in px
-  root: () => container, // optional: track a scroll container instead of the viewport
-});
+  let container = $state(null);
+
+  const toc = useTableOfContentsActiveId({
+    ids: headings.map((h) => h.slug),
+    offset: 64, // fixed header height in px
+    root: () => container, // optional: track a scroll container instead of the viewport
+  });
+<\/script>
 
 <TableOfContents>
   <TableOfContents.Title>On this page</TableOfContents.Title>
@@ -77,7 +87,11 @@ const toc = useTableOfContentsActiveId({
   </TableOfContents.List>
 </TableOfContents>`;
 
-  const customElementCode = `<TableOfContents.Item active>
+  const customElementCode = `<script>
+  import { TableOfContents } from "@dxd/kumo";
+<\/script>
+
+<TableOfContents.Item active>
   Introduction
   {#snippet render({ props, children })}
     <button {...props} type="button">{@render children?.()}</button>

@@ -6,37 +6,73 @@
 
   const barrelCode = `import { Input } from '@dxd/kumo';`;
   const granularCode = `import { Input } from '@dxd/kumo/components/input';`;
-  const fieldUsageCode = `<Input
+  const fieldUsageCode = `<script>
+  import { Input } from '@dxd/kumo';
+<\/script>
+
+<Input
   label="Email"
   placeholder="you@example.com"
   description="We'll never share your email"
 />`;
-  const bareUsageCode = `<Input placeholder="Search..." aria-label="Search products" />`;
-  const labelDescCode = `<Input
+  const bareUsageCode = `<script>
+  import { Input } from '@dxd/kumo';
+<\/script>
+
+<Input placeholder="Search..." aria-label="Search products" />`;
+  const labelDescCode = `<script>
+  import { Input } from '@dxd/kumo';
+<\/script>
+
+<Input
   label="Username"
   placeholder="Choose a username"
   description="3-20 characters, alphanumeric only"
 />`;
-  const errorStringCode = `<Input
+  const errorStringCode = `<script>
+  import { Input } from '@dxd/kumo';
+<\/script>
+
+<Input
   label="Email"
   placeholder="you@example.com"
   value="invalid-email"
   error="Please enter a valid email address"
 />`;
-  const errorObjectCode = `<Input
+  const errorObjectCode = `<script>
+  import { Input } from '@dxd/kumo';
+<\/script>
+
+<Input
   label="Password"
   type="password"
   value="short"
   error={ { message: "Password must be at least 8 characters", match: "tooShort" }}
   minlength={8}
 />`;
-  const sizesCode = `<Input size="xs" label="Extra Small" placeholder="Extra small input" />
+  const sizesCode = `<script>
+  import { Input } from '@dxd/kumo';
+<\/script>
+
+<Input size="xs" label="Extra Small" placeholder="Extra small input" />
 <Input size="sm" label="Small" placeholder="Small input" />
 <Input label="Base" placeholder="Base input (default)" />
 <Input size="lg" label="Large" placeholder="Large input" />`;
-  const disabledCode = `<Input label="Email" placeholder="you@example.com" disabled />`;
-  const optionalCode = `<Input label="Middle Name" required={false} placeholder="Optional" />`;
-  const labelTooltipCode = `<Input
+  const disabledCode = `<script>
+  import { Input } from '@dxd/kumo';
+<\/script>
+
+<Input label="Email" placeholder="you@example.com" disabled />`;
+  const optionalCode = `<script>
+  import { Input } from '@dxd/kumo';
+<\/script>
+
+<Input label="Middle Name" required={false} placeholder="Optional" />`;
+  const labelTooltipCode = `<script>
+  import { Input } from '@dxd/kumo';
+<\/script>
+
+<Input
   label="API Key"
   labelTooltip="Find this in your dashboard under Settings > API Keys"
   placeholder="sk_live_..."
@@ -74,8 +110,16 @@
   value={controlledValue}
   onValueChange={(v) => (controlledValue = v)}
 />`;
-  const bareNoLabelCode = `<Input placeholder="Search..." aria-label="Search products" />`;
-  const errorNoLabelCode = `<Input
+  const bareNoLabelCode = `<script>
+  import { Input } from '@dxd/kumo';
+<\/script>
+
+<Input placeholder="Search..." aria-label="Search products" />`;
+  const errorNoLabelCode = `<script>
+  import { Input } from '@dxd/kumo';
+<\/script>
+
+<Input
   aria-label="Hostname"
   placeholder="example.com"
   value="not a host"
@@ -87,11 +131,19 @@
   value="missing-slash"
   error={ { message: "Path must start with /", match: true }}
 />`;
-  const typesCode = `<Input type="email" label="Email" placeholder="you@example.com" />
+  const typesCode = `<script>
+  import { Input } from '@dxd/kumo';
+<\/script>
+
+<Input type="email" label="Email" placeholder="you@example.com" />
 <Input type="password" label="Password" placeholder="••••••••" />
 <Input type="number" label="Age" placeholder="18" />
 <Input type="tel" label="Phone" placeholder="+1 (555) 000-0000" />`;
-  const passwordManagerCode = `<Input
+  const passwordManagerCode = `<script>
+  import { Input } from '@dxd/kumo';
+<\/script>
+
+<Input
   label="API Key (default)"
   type="password"
   placeholder="sk_live_..."

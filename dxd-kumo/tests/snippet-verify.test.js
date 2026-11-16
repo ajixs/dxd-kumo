@@ -81,5 +81,7 @@ describe.skipIf(!DOC)(`${DOC ?? 'no doc'} — snippets can be pasted and run`, (
     console.log(`${DOC}: ${rendered}/${blocks.length} snippet standalone & render`);
     rmSync(TMP, { recursive: true, force: true });
     expect(problems, problems.join('\n')).toEqual([]);
-  });
+    // Pages with many dialogs are slow; the default 5s cut the run short and
+    // reported a partial count, which reads like a snippet failure but is not.
+  }, 120_000);
 });

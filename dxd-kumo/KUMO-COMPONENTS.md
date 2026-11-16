@@ -290,6 +290,10 @@ import CloudflareLogo from '@dxd/kumo/components/cloudflare-logo';
 ```
 
 ```svelte
+<script>
+  import { CloudflareLogo } from '@dxd/kumo';
+</script>
+
 <CloudflareLogo class="w-36" />
 ```
 
@@ -360,6 +364,13 @@ import Combobox from '@dxd/kumo/components/combobox';
 
 ```svelte
 <script>
+  import { Combobox } from '@dxd/kumo';
+
+  const fruits = [
+    'Apple', 'Apricot', 'Avocado', 'Banana', 'Blackberry', 'Blueberry',
+    'Cantaloupe', 'Cherry',
+  ];
+
   let value = $state(null);
 </script>
 
@@ -480,6 +491,10 @@ import Dialog from '@dxd/kumo/components/dialog';
 ```
 
 ```svelte
+<script>
+  import { Button, Dialog } from '@dxd/kumo';
+</script>
+
 <Dialog.Root>
   <Dialog.Trigger>
     {#snippet render({ props })}
@@ -531,6 +546,10 @@ import Dropdown from '@dxd/kumo/components/dropdown';
 ```
 
 ```svelte
+<script>
+  import { Button, DropdownMenu } from '@dxd/kumo';
+</script>
+
 <DropdownMenu.Root>
   <DropdownMenu.Trigger>
     {#snippet render(props)}
@@ -635,6 +654,10 @@ import Flow from '@dxd/kumo/components/flow';
 ```
 
 ```svelte
+<script>
+    import { Flow } from '@dxd/kumo';
+  </script>
+
 <Flow>
   <Flow.Node>Step 1</Flow.Node>
   <Flow.Node>Step 2</Flow.Node>
@@ -793,6 +816,10 @@ import Label from '@dxd/kumo/components/label';
 ```
 
 ```svelte
+<script>
+  import { Label } from '@dxd/kumo';
+</script>
+
 <Label tooltip="This field is mandatory">Username</Label>
 ```
 
@@ -819,6 +846,10 @@ import LayerCard from '@dxd/kumo/components/layer-card';
 ```
 
 ```svelte
+<script>
+  import { LayerCard, LayerCardPrimary, LayerCardSecondary } from "@dxd/kumo";
+</script>
+
 <LayerCard class="w-[250px]">
   <LayerCardSecondary>Documentation</LayerCardSecondary>
   <LayerCardPrimary>Learn how to use Kumo components</LayerCardPrimary>
@@ -848,6 +879,14 @@ import LayerDialog from '@dxd/kumo/components/layer-dialog';
 ```
 
 ```svelte
+<script>
+  import { Button, LayerDialog } from '@dxd/kumo';
+
+  function save() {
+    // send the new hostname to your API
+  }
+</script>
+
 <LayerDialog.Root>
   <LayerDialog.Trigger>
     {#snippet render({ props })}
@@ -859,7 +898,9 @@ import LayerDialog from '@dxd/kumo/components/layer-dialog';
     <LayerDialog.Description>
       Route requests for this hostname to your Worker.
     </LayerDialog.Description>
-    <LayerDialog.Body>{/* form fields */}</LayerDialog.Body>
+    <LayerDialog.Body>
+      <p>Add your form fields here.</p>
+    </LayerDialog.Body>
     <LayerDialog.Actions>
       <LayerDialog.Action onclick={save}>
         Save hostname
@@ -908,6 +949,12 @@ import Pagination from '@dxd/kumo/components/pagination';
 ```
 
 ```svelte
+<script>
+  import { Pagination } from '@dxd/kumo';
+
+  let page = $state(1);
+</script>
+
 <Pagination {page} setPage={(p) => (page = p)} perPage={10} totalCount={100} />
 ```
 
@@ -942,7 +989,7 @@ import Link from '@dxd/kumo/components/link';
 ```svelte
 <script>
   import { Link } from "@dxd/kumo";
-<\\/script>
+</script>
 
 <p>
   Read our <Link href="/docs">documentation</Link> for more details.
@@ -974,6 +1021,10 @@ import Loader from '@dxd/kumo/components/loader';
 ```
 
 ```svelte
+<script>
+  import { Loader } from '@dxd/kumo';
+</script>
+
 <Loader />
 ```
 
@@ -991,6 +1042,10 @@ import Meter from '@dxd/kumo/components/meter';
 ```
 
 ```svelte
+<script>
+  import { Meter } from '@dxd/kumo';
+</script>
+
 <Meter label="Storage used" value={65} />
 ```
 
@@ -1009,7 +1064,7 @@ import Popover from '@dxd/kumo/components/popover';
 
 ```svelte
 <script>
-  import { Popover } from "@dxd/kumo";
+  import { Popover, Button } from "@dxd/kumo";
 </script>
 
 <Popover.Root>
@@ -1154,7 +1209,9 @@ import SensitiveInput from '@dxd/kumo/components/sensitive-input';
 ```
 
 ```svelte
-import { SensitiveInput } from '@dxd/kumo';
+<script>
+  import { SensitiveInput } from '@dxd/kumo';
+</script>
 
 <SensitiveInput label="Secret" defaultValue="my-secret-key" />
 ```
@@ -1173,6 +1230,13 @@ import Sidebar from '@dxd/kumo/components/sidebar';
 ```
 
 ```svelte
+<script>
+  import { Icon, Sidebar } from '@dxd/kumo';
+</script>
+
+{#snippet houseIcon()}<Icon name="house" size={16} />{/snippet}
+{#snippet globeIcon()}<Icon name="globe" size={16} />{/snippet}
+
 <Sidebar.Provider>
   <Sidebar>
     <Sidebar.Content>
@@ -1228,6 +1292,10 @@ import Slider from '@dxd/kumo/components/slider';
 ```
 
 ```svelte
+<script>
+  import { Slider } from '@dxd/kumo';
+</script>
+
 <Slider min={0} max={100} defaultValue={50} />
 ```
 
@@ -1281,6 +1349,10 @@ import Table from '@dxd/kumo/components/table';
 ```
 
 ```svelte
+<script>
+  import { Table } from '@dxd/kumo';
+</script>
+
 <Table layout="fixed">
   <Table.Header>
     <Table.Row>
@@ -1334,7 +1406,9 @@ import TableOfContents from '@dxd/kumo/components/table-of-contents';
 ```
 
 ```svelte
-import { TableOfContents } from "@dxd/kumo";
+<script>
+  import { TableOfContents } from "@dxd/kumo";
+</script>
 
 <TableOfContents>
   <TableOfContents.Title>On this page</TableOfContents.Title>
@@ -1374,7 +1448,9 @@ import Tabs from '@dxd/kumo/components/tabs';
 ```
 
 ```svelte
-import { Tabs } from "@dxd/kumo";
+<script>
+  import { Tabs } from "@dxd/kumo";
+</script>
 
 <Tabs
   tabs={[
@@ -1399,6 +1475,16 @@ import TagInput from '@dxd/kumo/components/tag-input';
 ```
 
 ```svelte
+<script>
+  import { TagInput } from '@dxd/kumo';
+
+  let tags = $state([]);
+
+  function setTags(next) {
+    tags = next;
+  }
+</script>
+
 <TagInput\n  label="Labels"\n  value={tags}\n  onValueChange={setTags}\n  placeholder="Add a label"\n/>
 ```
 
@@ -1435,33 +1521,25 @@ import Toast from '@dxd/kumo/components/toast';
 ```
 
 ```svelte
-import { Toasty, useKumoToastManager, Button } from "@dxd/kumo";
+<script>
+  import { Toasty, createKumoToastManager, Button } from "@dxd/kumo";
 
-function ToastTrigger() {
-  const toastManager = useKumoToastManager();
+  const toastManager = createKumoToastManager();
+</script>
 
-  return (
-    <Button
-      onClick={() =>
-        toastManager.add({
-          title: "Success!",
-          description: "Your changes have been saved.",
-        })
-      }
-    >
-      Save changes
-    </Button>
-  );
-}
-
-export default function App() {
-  return (
-    <Toasty>
-      <ToastTrigger />
-      <!-- Rest of your app -->
-    </Toasty>
-  );
-}
+<Toasty {toastManager}>
+  <Button
+    onclick={() =>
+      toastManager.add({
+        title: "Success!",
+        description: "Your changes have been saved.",
+      })
+    }
+  >
+    Save changes
+  </Button>
+  <!-- Rest of your app -->
+</Toasty>
 ```
 
 **Parts:** Toast.y
@@ -1485,12 +1563,16 @@ import Toolbar from '@dxd/kumo/components/toolbar';
 ```
 
 ```svelte
+<script>
+  import { Icon, InputGroupAddon, InputGroupInput, Toolbar } from '@dxd/kumo';
+</script>
+
 <Toolbar>
   <Toolbar.InputGroup aria-label="Search DNS records">
-    <InputGroup.Addon>
+    <InputGroupAddon>
       <Icon name="magnifying-glass" />
-    </InputGroup.Addon>
-    <InputGroup.Input placeholder="Search DNS records" />
+    </InputGroupAddon>
+    <InputGroupInput placeholder="Search DNS records" />
   </Toolbar.InputGroup>
   <Toolbar.Button icon="funnel-simple" aria-label="Filter" />
 </Toolbar>
@@ -1510,6 +1592,10 @@ import Tooltip from '@dxd/kumo/components/tooltip';
 ```
 
 ```svelte
+<script>
+  import { Button, Tooltip } from '@dxd/kumo';
+</script>
+
 {#snippet child({ props })}
   <Button {...props} />
 {/snippet}
@@ -1759,12 +1845,37 @@ import ResourceList from '@dxd/kumo/components/resource-list';
 ```
 
 ```svelte
+<script>
+  import { ResourceList, Surface } from '@dxd/kumo';
+</script>
+
+{#snippet databaseIcon()}
+  <!-- Phosphor Database regular icon (multi-element, not in ICON_PATHS) -->
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="32"
+    height="32"
+    viewBox="0 0 256 256"
+    fill="none"
+    stroke="currentColor"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    stroke-width="16"
+    aria-hidden="true"
+    class="text-kumo-subtle"
+  >
+    <ellipse cx="128" cy="80" rx="88" ry="48" />
+    <path d="M40,80v48c0,26.51,39.4,48,88,48s88-21.49,88-48V80" />
+    <path d="M40,128v48c0,26.51,39.4,48,88,48s88-21.49,88-48V128" />
+  </svg>
+{/snippet}
+
 <ResourceList
   title="Databases"
   description="Manage your database instances and configurations"
   icon={databaseIcon}
 >
-  <Surface class="p-6">{/* Your resource list content */}</Surface>
+  <Surface class="p-6"><!-- Your resource list content --></Surface>
 </ResourceList>
 ```
 

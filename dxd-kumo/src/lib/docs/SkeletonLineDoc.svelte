@@ -4,28 +4,48 @@
   import ComponentExample from './ComponentExample.svelte';
 
   const barrelCode = `import { SkeletonLine } from '@dxd/kumo';`;
-  const defaultCode = `<div class="flex w-64 flex-col gap-3">
+  const defaultCode = `<script>
+  import { SkeletonLine } from '@dxd/kumo';
+<\/script>
+
+<div class="flex w-64 flex-col gap-3">
   <SkeletonLine />
   <SkeletonLine />
   <SkeletonLine />
 </div>`;
-  const widthCode = `<div class="flex w-64 flex-col gap-3">
+  const widthCode = `<script>
+  import { SkeletonLine } from '@dxd/kumo';
+<\/script>
+
+<div class="flex w-64 flex-col gap-3">
   <SkeletonLine minWidth={80} maxWidth={100} />
   <SkeletonLine minWidth={60} maxWidth={80} />
   <SkeletonLine minWidth={40} maxWidth={60} />
 </div>`;
-  const heightCode = `<div class="flex w-64 flex-col gap-3">
+  const heightCode = `<script>
+  import { SkeletonLine } from '@dxd/kumo';
+<\/script>
+
+<div class="flex w-64 flex-col gap-3">
   <SkeletonLine class="h-2" />
   <SkeletonLine class="h-4" />
   <SkeletonLine class="h-6" />
   <SkeletonLine class="h-8" />
 </div>`;
-  const blockHeightCode = `<div class="flex w-64 flex-col gap-1">
+  const blockHeightCode = `<script>
+  import { SkeletonLine } from '@dxd/kumo';
+<\/script>
+
+<div class="flex w-64 flex-col gap-1">
   <SkeletonLine blockHeight={32} />
   <SkeletonLine blockHeight={48} />
   <SkeletonLine blockHeight={64} />
 </div>`;
-  const cardCode = `<div class="w-64 rounded-lg p-4 ring ring-kumo-hairline">
+  const cardCode = `<script>
+  import { SkeletonLine } from '@dxd/kumo';
+<\/script>
+
+<div class="w-64 rounded-lg p-4 ring ring-kumo-hairline">
   <div class="mb-4 h-4">
     <SkeletonLine minWidth={40} maxWidth={60} />
   </div>

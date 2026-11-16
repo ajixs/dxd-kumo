@@ -8,22 +8,38 @@
 
   const barrelCode = `import { SensitiveInput } from '@dxd/kumo';`;
   const granularCode = `import { SensitiveInput } from '@dxd/kumo/components/sensitive-input';`;
-  const usageCode = `import { SensitiveInput } from '@dxd/kumo';
+  const usageCode = `<script>
+  import { SensitiveInput } from '@dxd/kumo';
+<\/script>
 
 <SensitiveInput label="Secret" defaultValue="my-secret-key" />`;
 
-  const sizesCode = `<SensitiveInput size="xs" label="xs size" defaultValue="secret-api-key-123" />
+  const sizesCode = `<script>
+  import { SensitiveInput } from '@dxd/kumo';
+<\/script>
+
+<SensitiveInput size="xs" label="xs size" defaultValue="secret-api-key-123" />
 <SensitiveInput size="sm" label="sm size" defaultValue="secret-api-key-123" />
 <SensitiveInput size="base" label="base size" defaultValue="secret-api-key-123" />
 <SensitiveInput size="lg" label="lg size" defaultValue="secret-api-key-123" />`;
 
-  const controlledCode = `<SensitiveInput
+  const controlledCode = `<script>
+  import { SensitiveInput } from '@dxd/kumo';
+
+  let value = $state('');
+<\/script>
+
+<SensitiveInput
   label="Controlled Secret"
   value={value}
   onValueChange={(v) => (value = v)}
 />`;
 
-  const statesCode = `<SensitiveInput label="Error State" variant="error" defaultValue="invalid-key" error="This API key is not valid" />
+  const statesCode = `<script>
+  import { SensitiveInput } from '@dxd/kumo';
+<\/script>
+
+<SensitiveInput label="Error State" variant="error" defaultValue="invalid-key" error="This API key is not valid" />
 <SensitiveInput label="Disabled" defaultValue="cannot-edit" disabled />
 <SensitiveInput label="Read-only" defaultValue="view-only-secret-key" readOnly />
 <SensitiveInput label="With Description" defaultValue="my-secret-value" description="Keep this value secure and don't share it" />`;
@@ -41,7 +57,7 @@
 <Snippet code={granularCode} lang="js" />
 
 <h2>Usage</h2>
-<Snippet code={usageCode} lang="js" />
+<Snippet code={usageCode} lang="svelte" />
 
 <h2>Sizes</h2>
 <p>SensitiveInput supports multiple sizes to fit different contexts.</p>

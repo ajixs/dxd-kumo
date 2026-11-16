@@ -12,7 +12,7 @@
   const cssCode = `.button {\n  background: var(--color-brand);\n  border-radius: 0.5rem;\n  padding: 0.5rem 1rem;\n}`;
   const lineCode = `function processData(items: string[]) {\n  const filtered = items.filter(Boolean);\n  const transformed = filtered.map((item) => item.toUpperCase());\n  return transformed.toSorted();\n}`;
   const plainCode = `type Options = {\n  enabled: boolean;\n  target: string;\n};\n\nconst options = {\n  enabled: true,\n  target: '#preview',\n} satisfies Options;`;
-  const installCode = `import { CodeHighlighted } from '@dxd/kumo';\n\n<CodeHighlighted\n  code={source}\n  lang="ts"\n/>`;
+  const installCode = `import { CodeHighlighted } from '@dxd/kumo';\n\n<CodeHighlighted code="const answer = 42;" lang="ts" />`;
 
   // Custom Highlight Color demo: the inline var on the wrapper cascades into
   // `.kumo-shiki` via the doc-level rule below, overriding the component default.

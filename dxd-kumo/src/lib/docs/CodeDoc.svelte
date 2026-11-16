@@ -6,11 +6,26 @@
 
   const barrelCode = `import { Code } from '@dxd/kumo';`;
   const granularCode = `import { Code } from '@dxd/kumo/components/code';`;
-  const usageCode = `<Code code="const x = 1;" lang="ts" />`;
-  const blockCode = `<Code.Block code="const greeting = 'Hello!';" lang="tsx" />`;
+  const usageCode = `<script>
+  import { Code } from '@dxd/kumo';
+<\/script>
+
+<Code code="const x = 1;" lang="ts" />`;
+  const blockCode = `<script>
+  import { Code } from '@dxd/kumo';
+<\/script>
+
+<Code.Block code="const greeting = 'Hello!';" lang="tsx" />`;
   const jsonCode = `{ name: 'kumo', version: '1.0' }`;
   const cssCode = `.button { color: red; }`;
-  const langCode = `<Code code="npm install kumo" lang="bash" />
+  const langCode = `<script>
+  import { Code } from '@dxd/kumo';
+
+  const jsonCode = "{ name: 'kumo', version: '1.0' }";
+  const cssCode = '.button { color: red; }';
+<\/script>
+
+<Code code="npm install kumo" lang="bash" />
 <Code code={jsonCode} lang="jsonc" />
 <Code code={cssCode} lang="css" />`;
 </script>

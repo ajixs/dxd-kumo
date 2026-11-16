@@ -11,9 +11,21 @@
 
   const barrelCode = `import { CloudflareLogo } from '@dxd/kumo';`;
   const granularCode = `import { CloudflareLogo } from '@dxd/kumo/components/cloudflare-logo';`;
-  const usageCode = `<CloudflareLogo class="w-36" />`;
-  const glyphCode = `<CloudflareLogo variant="glyph" class="w-24" />`;
-  const colorsCode = `<div class="flex flex-wrap items-center gap-8">
+  const usageCode = `<script>
+  import { CloudflareLogo } from '@dxd/kumo';
+<\/script>
+
+<CloudflareLogo class="w-36" />`;
+  const glyphCode = `<script>
+  import { CloudflareLogo } from '@dxd/kumo';
+<\/script>
+
+<CloudflareLogo variant="glyph" class="w-24" />`;
+  const colorsCode = `<script>
+  import { CloudflareLogo } from '@dxd/kumo';
+<\/script>
+
+<div class="flex flex-wrap items-center gap-8">
   <CloudflareLogo class="w-28" color="color" />
   <div class="rounded-lg bg-white p-4">
     <CloudflareLogo class="w-28" color="black" />
@@ -22,7 +34,11 @@
     <CloudflareLogo class="w-28" color="white" />
   </div>
 </div>`;
-  const glyphColorsCode = `<div class="flex flex-wrap items-center gap-8">
+  const glyphColorsCode = `<script>
+  import { CloudflareLogo } from '@dxd/kumo';
+<\/script>
+
+<div class="flex flex-wrap items-center gap-8">
   <CloudflareLogo variant="glyph" class="w-12" color="color" />
   <div class="rounded-lg bg-white p-4">
     <CloudflareLogo variant="glyph" class="w-12" color="black" />
@@ -31,24 +47,44 @@
     <CloudflareLogo variant="glyph" class="w-12" color="white" />
   </div>
 </div>`;
-  const sizesCode = `<div class="flex flex-wrap items-end gap-6">
+  const sizesCode = `<script>
+  import { CloudflareLogo } from '@dxd/kumo';
+<\/script>
+
+<div class="flex flex-wrap items-end gap-6">
   <CloudflareLogo class="w-20" />
   <CloudflareLogo class="w-28" />
   <CloudflareLogo class="w-44" />
 </div>`;
-  const brandMenuCode = `<div class="flex items-center gap-2">
+  const brandMenuCode = `<script>
+  import { CloudflareLogo } from '@dxd/kumo';
+<\/script>
+
+<div class="flex items-center gap-2">
   <CloudflareLogo variant="glyph" color="color" class="h-5 w-auto" />
   <span>Cloudflare</span>
 </div>`;
-  const poweredByBasicCode = `<PoweredByCloudflare />`;
-  const poweredByVariantsCode = `<div class="flex flex-wrap items-center gap-4">
+  const poweredByBasicCode = `<script>
+  import { PoweredByCloudflare } from '@dxd/kumo';
+<\/script>
+
+<PoweredByCloudflare />`;
+  const poweredByVariantsCode = `<script>
+  import { PoweredByCloudflare } from '@dxd/kumo';
+<\/script>
+
+<div class="flex flex-wrap items-center gap-4">
   <PoweredByCloudflare />
   <PoweredByCloudflare color="black" />
   <div class="rounded-lg bg-black p-3">
     <PoweredByCloudflare color="white" />
   </div>
 </div>`;
-  const poweredByFooterCode = `<footer class="flex w-full items-center justify-between rounded-lg border border-kumo-hairline bg-kumo-elevated px-6 py-4">
+  const poweredByFooterCode = `<script>
+  import { PoweredByCloudflare } from '@dxd/kumo';
+<\/script>
+
+<footer class="flex w-full items-center justify-between rounded-lg border border-kumo-hairline bg-kumo-elevated px-6 py-4">
   <span class="text-sm text-kumo-subtle">© 2026 Your Company. All rights reserved.</span>
   <PoweredByCloudflare />
 </footer>`;

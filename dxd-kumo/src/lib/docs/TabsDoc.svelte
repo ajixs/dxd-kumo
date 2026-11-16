@@ -47,7 +47,9 @@
 
   const granularCode = `import { Tabs } from "@dxd/kumo/components/tabs";`;
 
-  const usageCode = `import { Tabs } from "@dxd/kumo";
+  const usageCode = `<script>
+  import { Tabs } from "@dxd/kumo";
+<\/script>
 
 <Tabs
   tabs={[
@@ -57,7 +59,11 @@
   selectedValue="overview"
 />`;
 
-  const segmentedCode = `<Tabs
+  const segmentedCode = `<script>
+  import { Tabs } from "@dxd/kumo";
+<\/script>
+
+<Tabs
   variant="segmented"
   tabs={[
     { value: "tab1", label: "Tab 1" },
@@ -67,7 +73,11 @@
   selectedValue="tab1"
 />`;
 
-  const underlineCode = `<Tabs
+  const underlineCode = `<script>
+  import { Tabs } from "@dxd/kumo";
+<\/script>
+
+<Tabs
   variant="underline"
   tabs={[
     { value: "tab1", label: "Tab 1" },
@@ -77,7 +87,11 @@
   selectedValue="tab1"
 />`;
 
-  const smCode = `<Tabs
+  const smCode = `<script>
+  import { Tabs } from "@dxd/kumo";
+<\/script>
+
+<Tabs
   variant="segmented"
   size="sm"
   tabs={[{ value: "tab1", label: "Tab 1" }, { value: "tab2", label: "Tab 2" }]}
@@ -92,6 +106,8 @@
 />`;
 
   const controlledCode = `<script>
+  import { Tabs } from "@dxd/kumo";
+
   let activeTab = $state("tab1");
 <\/script>
 
@@ -102,7 +118,11 @@
 
 <p>Active tab: <code>{activeTab}</code></p>`;
 
-  const manyCode = `<div class="w-full max-w-md">
+  const manyCode = `<script>
+  import { Tabs } from "@dxd/kumo";
+<\/script>
+
+<div class="w-full max-w-md">
   <Tabs
     tabs={[
       { value: "overview", label: "Overview" },
@@ -118,7 +138,11 @@
   />
 </div>`;
 
-  const overflowCode = `<div class="w-full max-w-xs">
+  const overflowCode = `<script>
+  import { Tabs } from "@dxd/kumo";
+<\/script>
+
+<div class="w-full max-w-xs">
   <Tabs
     tabs={[
       { value: "overview", label: "Overview" },
@@ -135,7 +159,18 @@
 </div>`;
 
   const dynamicCode = `<script>
+  import { Tabs } from "@dxd/kumo";
+
   let showExtraTabs = $state(true);
+  const productionLikeTabs = [
+    { value: "overview", label: "Overview" },
+    { value: "metrics", label: "Metrics" },
+    { value: "deployments", label: "Deployments" },
+    { value: "observability", label: "Observability" },
+    { value: "domains", label: "Domains" },
+    { value: "access", label: "Access" },
+    { value: "settings", label: "Settings" },
+  ];
   const extra = [
     { value: "analytics", label: "Analytics" },
     { value: "logs", label: "Logs" },

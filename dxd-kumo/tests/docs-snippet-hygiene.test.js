@@ -105,7 +105,7 @@ describe('docs snippets — fragment budget', () => {
       const source = readFileSync(join(DOCS_DIR, file), 'utf8');
       let docFragments = 0;
       for (const { code } of codeConsts(source)) {
-        if (!/<[A-Z]/.test(code)) continue; // pure import/CLI lines, not components
+        if (!/(?<![\w])<[A-Z]/.test(code)) continue; // imports/CLI lines/TS generics
         total += 1;
         if (!code.includes('<script>')) {
           fragments += 1;

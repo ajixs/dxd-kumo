@@ -9,13 +9,17 @@
 
   const usageCode = `<script>
   import { Link } from "@dxd/kumo";
-<\\/script>
+<\/script>
 
 <p>
   Read our <Link href="/docs">documentation</Link> for more details.
 </p>`;
 
-  const externalCode = `<Link
+  const externalCode = `<script>
+  import { Link } from '@dxd/kumo';
+<\/script>
+
+<Link
   href="https://cloudflare.com"
   target="_blank"
   rel="noopener noreferrer"
@@ -26,14 +30,18 @@
   const providerCode = `<script>
   import { Link, LinkProvider } from "@dxd/kumo";
   import AppLink from "./AppLink.svelte";
-<\\/script>
+<\/script>
 
 <!-- Once at the app root: every <Link href> inside now routes through AppLink. -->
 <LinkProvider component={AppLink}>
   <App />
 </LinkProvider>`;
 
-  const renderCode = `<Link
+  const renderCode = `<script>
+  import { Link } from '@dxd/kumo';
+<\/script>
+
+<Link
   variant="inline"
 >
   {#snippet render(props)}
@@ -41,17 +49,29 @@
   {/snippet}
 </Link>`;
 
-  const variantsCode = `<Link href="#">Default inline link</Link>
+  const variantsCode = `<script>
+  import { Link } from '@dxd/kumo';
+<\/script>
+
+<Link href="#">Default inline link</Link>
 <Link href="#" variant="current">Current color link</Link>
 <Link href="#" variant="plain">Plain inline link</Link>`;
 
-  const paragraphCode = `<p class="mx-auto max-w-md text-base leading-relaxed text-kumo-default">
+  const paragraphCode = `<script>
+  import { Link } from '@dxd/kumo';
+<\/script>
+
+<p class="mx-auto max-w-md text-base leading-relaxed text-kumo-default">
   This is a paragraph with an <Link href="#">inline link</Link> that flows
   naturally with the surrounding text. Links maintain proper underline
   offset for readability.
 </p>`;
 
-  const inheritCode = `<p class="text-base text-kumo-danger">
+  const inheritCode = `<script>
+  import { Link } from '@dxd/kumo';
+<\/script>
+
+<p class="text-base text-kumo-danger">
   This error message contains a
   <Link href="#" variant="current">link</Link>
   that inherits the red color from its parent.

@@ -4,14 +4,38 @@
   import PropsTable from './PropsTable.svelte';
   import Snippet from './Snippet.svelte';
 
-  const basicCode = `<Meter label="Storage used" value={65} />`;
+  const basicCode = `<script>
+  import { Meter } from '@dxd/kumo';
+<\/script>
+
+<Meter label="Storage used" value={65} />`;
   const barrelCode = `import { Meter } from '@dxd/kumo';`;
   const granularCode = `import { Meter } from '@dxd/kumo/components/meter';`;
-  const usageCode = `<Meter label="Storage used" value={65} />`;
-  const customValueCode = `<Meter label="API requests" value={75} customValue="750 / 1,000" />`;
-  const hiddenValueCode = `<Meter label="Progress" value={40} showValue={false} />`;
-  const fullCode = `<Meter label="Quota reached" value={100} />`;
-  const lowCode = `<Meter label="Memory usage" value={15} />`;
+  const usageCode = `<script>
+  import { Meter } from '@dxd/kumo';
+<\/script>
+
+<Meter label="Storage used" value={65} />`;
+  const customValueCode = `<script>
+  import { Meter } from '@dxd/kumo';
+<\/script>
+
+<Meter label="API requests" value={75} customValue="750 / 1,000" />`;
+  const hiddenValueCode = `<script>
+  import { Meter } from '@dxd/kumo';
+<\/script>
+
+<Meter label="Progress" value={40} showValue={false} />`;
+  const fullCode = `<script>
+  import { Meter } from '@dxd/kumo';
+<\/script>
+
+<Meter label="Quota reached" value={100} />`;
+  const lowCode = `<script>
+  import { Meter } from '@dxd/kumo';
+<\/script>
+
+<Meter label="Memory usage" value={15} />`;
 </script>
 
 <h1>Meter</h1>

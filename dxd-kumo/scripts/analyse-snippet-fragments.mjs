@@ -34,7 +34,8 @@ function codeConsts(source) {
 /** Root names of components used in markup, e.g. `Select.Item` → `Select`. */
 function usedComponents(code) {
   const roots = new Set();
-  for (const m of code.matchAll(/<([A-Z][\w]*)(?:\.\w+)?/g)) roots.add(m[1]);
+  // `(?<![\w])` so a generic like `Promise<User>` is not read as a component tag.
+  for (const m of code.matchAll(/(?<![\w])<([A-Z][\w]*)(?:\.\w+)?/g)) roots.add(m[1]);
   return [...roots].sort();
 }
 
@@ -107,8 +108,8 @@ function main() {
   for (const file of files) {
     const source = readFileSync(join(DOCS, file), 'utf8');
     const consts = codeConsts(source);
-    const frags = consts.filter((c) => /<[A-Z]/.test(c.code) && !c.code.includes('<script>'));
-    const componentSnips = consts.filter((c) => /<[A-Z]/.test(c.code));
+    const frags = consts.filter((c) => /(?<![\w])<[A-Z]/.test(c.code) && !c.code.includes('<script>'));
+    const componentSnips = consts.filter((c) => /(?<![\w])<[A-Z]/.test(c.code));
     if (!frags.length) continue;
 
     totalFrag += frags.length;

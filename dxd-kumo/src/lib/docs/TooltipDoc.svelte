@@ -14,7 +14,11 @@
   // Tooltip merge its trigger props into that element instead of wrapping it in
   // a second <button> (which would nest interactive content and leave the outer
   // button without an accessible name).
-  const usageCode = `{#snippet child({ props })}
+  const usageCode = `<script>
+  import { Button, Tooltip } from '@dxd/kumo';
+<\/script>
+
+{#snippet child({ props })}
   <Button {...props} />
 {/snippet}
 
@@ -22,13 +26,51 @@
   Hover me
 </Tooltip>`;
 
-  const basicCode = `{#snippet child({ props })}
+  const basicCode = `<script>
+  import { Button, Icon, Tooltip } from '@dxd/kumo';
+<\/script>
+
+{#snippet plusIcon()}
+  <Icon name="plus" size={16} />
+{/snippet}
+
+{#snippet child({ props })}
   <Button {...props} shape="square" icon={plusIcon} aria-label="Add" />
 {/snippet}
 
 <Tooltip content="Add" {child} />`;
 
-  const multipleCode = `{#snippet addChild({ props })}
+  const multipleCode = `<script>
+  import { Button, Icon, Tooltip } from '@dxd/kumo';
+<\/script>
+
+{#snippet plusIcon()}
+  <Icon name="plus" size={16} />
+{/snippet}
+
+{#snippet translateIcon()}
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="16"
+    height="16"
+    viewBox="0 0 256 256"
+    fill="none"
+    stroke="currentColor"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    stroke-width="16"
+    aria-hidden="true"
+  >
+    <polyline points="240 216 184 104 128 216" />
+    <line x1="144" y1="184" x2="224" y2="184" />
+    <line x1="96" y1="32" x2="96" y2="56" />
+    <line x1="32" y1="56" x2="160" y2="56" />
+    <path d="M128,56a96,96,0,0,1-96,96" />
+    <path d="M69.47,88A96,96,0,0,0,160,152" />
+  </svg>
+{/snippet}
+
+{#snippet addChild({ props })}
   <Button {...props} shape="square" icon={plusIcon} aria-label="Add" />
 {/snippet}
 
@@ -41,7 +83,14 @@
   <Tooltip content="Change language" child={languageChild} />
 </div>`;
 
-  const longContentCode = `{#snippet child({ props })}
+  const longContentCode = `<script>
+  import { Button, Tooltip } from '@dxd/kumo';
+
+  const longContent =
+    'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco.';
+<\/script>
+
+{#snippet child({ props })}
   <Button {...props} variant="secondary" />
 {/snippet}
 
@@ -51,7 +100,11 @@
   <Tooltip content={longContent} side="bottom" {child}>Near right edge</Tooltip>
 </div>`;
 
-  const delayCode = `{#snippet child({ props })}
+  const delayCode = `<script>
+  import { Button, Tooltip } from '@dxd/kumo';
+<\/script>
+
+{#snippet child({ props })}
   <Button {...props} variant="secondary" />
 {/snippet}
 
@@ -67,17 +120,25 @@
   </Tooltip>
 </div>`;
 
-  const providerCode = `<!-- Wrap your app or layout once -->
-<TooltipProvider>
-  <App />
-</TooltipProvider>
+  const providerCode = `<script>
+  import { Button, Icon, Tooltip, TooltipProvider } from '@dxd/kumo';
+<\/script>
 
-<!-- Then use Tooltip anywhere inside -->
-<Tooltip content="Add">
-  {#snippet child({ props })}
-    <Button {...props} shape="square" icon={plusIcon} aria-label="Add" />
-  {/snippet}
-</Tooltip>`;
+{#snippet plusIcon()}
+  <Icon name="plus" size={16} />
+{/snippet}
+
+<!-- Wrap your app or layout once -->
+<TooltipProvider>
+  <!-- your app goes here -->
+
+  <!-- Then use Tooltip anywhere inside -->
+  <Tooltip content="Add">
+    {#snippet child({ props })}
+      <Button {...props} shape="square" icon={plusIcon} aria-label="Add" />
+    {/snippet}
+  </Tooltip>
+</TooltipProvider>`;
 
   const longContent =
     'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco.';

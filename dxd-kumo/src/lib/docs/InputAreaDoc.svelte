@@ -6,24 +6,69 @@
 
   const barrel = `import { InputArea, Textarea } from '@dxd/kumo';`;
   const granular = `import { InputArea } from '@dxd/kumo/components/input';`;
-  const usage = `<script>\n  let notes = $state("");\n<\/script>\n\n<InputArea label="Notes" bind:value={notes} />`;
-  const bareUsage = `<InputArea aria-label="Notes" rows={3} placeholder="Add notes..." />`;
-  const rowsCode = `<InputArea label="Notes" rows={5} />`;
-  const errorStringCode = `<InputArea label="Summary" error="A summary is required" />`;
-  const errorObjectCode = `<InputArea
+  const usage = `<script>\n  import { InputArea } from '@dxd/kumo';\n\n  let notes = $state("");\n<\/script>\n\n<InputArea label="Notes" bind:value={notes} />`;
+  const bareUsage = `<script>
+  import { InputArea } from '@dxd/kumo';
+<\/script>
+
+<InputArea aria-label="Notes" rows={3} placeholder="Add notes..." />`;
+  const rowsCode = `<script>
+  import { InputArea } from '@dxd/kumo';
+<\/script>
+
+<InputArea label="Notes" rows={5} />`;
+  const errorStringCode = `<script>
+  import { InputArea } from '@dxd/kumo';
+<\/script>
+
+<InputArea label="Summary" error="A summary is required" />`;
+  const errorObjectCode = `<script>
+  import { InputArea } from '@dxd/kumo';
+<\/script>
+
+<InputArea
   label="Summary"
   required
   error={{ message: 'A summary is required', match: 'valueMissing' }}
 />`;
-  const sizesCode = `<InputArea size="xs" label="Extra small" />
+  const sizesCode = `<script>
+  import { InputArea } from '@dxd/kumo';
+<\/script>
+
+<InputArea size="xs" label="Extra small" />
 <InputArea size="sm" label="Small" />
 <InputArea label="Base" />
 <InputArea size="lg" label="Large" />`;
-  const disabledCode = `<InputArea label="Notes" placeholder="Unavailable" disabled />`;
-  const resize = `<InputArea label="Description" autoResize minRows={3} maxRows={8} />`;
-  const optionalCode = `<InputArea label="Details" placeholder="Additional context" required={false} />`;
-  const tooltipCode = `<InputArea label="Token" labelTooltip="Keep this value private" placeholder="sk-..." />`;
-  const richLabelCode = `<InputArea>
+  const disabledCode = `<script>
+  import { InputArea } from '@dxd/kumo';
+<\/script>
+
+<InputArea label="Notes" placeholder="Unavailable" disabled />`;
+  const resize = `<script>
+  import { InputArea } from '@dxd/kumo';
+<\/script>
+
+<InputArea label="Description" autoResize minRows={3} maxRows={8} />`;
+  const optionalCode = `<script>
+  import { InputArea } from '@dxd/kumo';
+<\/script>
+
+<InputArea label="Details" placeholder="Additional context" required={false} />`;
+  const tooltipCode = `<script>
+  import { InputArea } from '@dxd/kumo';
+<\/script>
+
+<InputArea label="Token" labelTooltip="Keep this value private" placeholder="sk-..." />`;
+  const withLabelCode = `<script>
+  import { InputArea } from '@dxd/kumo';
+<\/script>
+
+<InputArea label="Project description" placeholder="Describe the project..." />`;
+  const richLabelCode = `<script>
+  import { InputArea } from '@dxd/kumo';
+<\/script>
+
+<InputArea>
   {#snippet label()}
     <span>Project <strong>description</strong></span>
   {/snippet}
@@ -62,7 +107,7 @@
 <h2>Examples</h2>
 
 <h3>With Label</h3>
-<ComponentExample code={`<InputArea label="Project description" placeholder="Describe the project..." />`}>
+<ComponentExample code={withLabelCode}>
   <InputArea label="Project description" placeholder="Describe the project..." />
 </ComponentExample>
 

@@ -38,7 +38,31 @@
     errorMsg = 'Something went wrong';
   }
 
-  const introCode = `<DeleteResource
+  const introCode = `<script>
+  import { Button, DeleteResource } from '@dxd/kumo';
+
+  let open = $state(false);
+  let isDeleting = $state(false);
+
+  const setOpen = (value) => (open = value);
+
+  async function handleDelete() {
+    isDeleting = true;
+    try {
+      // Replace with your own delete request, e.g. await deleteZone('example.com').
+      await new Promise((resolve) => setTimeout(resolve, 1000));
+      open = false;
+    } finally {
+      isDeleting = false;
+    }
+  }
+<\/script>
+
+<Button variant="destructive" onclick={() => (open = true)}>
+  Delete Zone
+</Button>
+
+<DeleteResource
   open={open}
   onOpenChange={setOpen}
   resourceType="Zone"
@@ -78,7 +102,31 @@
   isDeleting={isDeleting}
 />`;
 
-  const workerCode = `<DeleteResource
+  const workerCode = `<script>
+  import { Button, DeleteResource } from '@dxd/kumo';
+
+  let open = $state(false);
+  let isDeleting = $state(false);
+
+  const setOpen = (value) => (open = value);
+
+  async function handleDelete() {
+    isDeleting = true;
+    try {
+      // Replace with your own delete request, e.g. await deleteZone('example.com').
+      await new Promise((resolve) => setTimeout(resolve, 1000));
+      open = false;
+    } finally {
+      isDeleting = false;
+    }
+  }
+<\/script>
+
+<Button variant="destructive" onclick={() => (open = true)}>
+  Delete Worker
+</Button>
+
+<DeleteResource
   open={open}
   onOpenChange={setOpen}
   resourceType="Worker"
@@ -87,7 +135,32 @@
   isDeleting={isDeleting}
 />`;
 
-  const errorCode = `<DeleteResource
+  const errorCode = `<script>
+  import { Button, DeleteResource } from '@dxd/kumo';
+
+  let open = $state(false);
+  let isDeleting = $state(false);
+  let errorMsg = $state('');
+
+  const setOpen = (value) => (open = value);
+
+  async function handleDelete() {
+    isDeleting = true;
+    try {
+      // Replace with your own delete request, e.g. await deleteZone('example.com').
+      await new Promise((resolve) => setTimeout(resolve, 1000));
+      errorMsg = 'Something went wrong';
+    } finally {
+      isDeleting = false;
+    }
+  }
+<\/script>
+
+<Button variant="destructive" onclick={() => (open = true)}>
+  Delete Zone
+</Button>
+
+<DeleteResource
   open={open}
   onOpenChange={setOpen}
   resourceType="Zone"

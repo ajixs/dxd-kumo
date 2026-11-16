@@ -8,13 +8,57 @@
   let recipients = $state(['ava@cloudflare.com']);
   let topics = $state([]);
 
-  const usageCode = `<TagInput\n  label="Labels"\n  value={tags}\n  onValueChange={setTags}\n  placeholder="Add a label"\n/>`;
-  const unrestrictedCode = `<TagInput\n  defaultValue={['frontend', 'priority']}\n  label="Labels"\n  description="Accepts any non-empty value."\n  placeholder="Add a label"\n/>`;
-  const limitedCode = `<TagInput\n  defaultValue={['alpha']}\n  label="Access groups"\n  maxValues={3}\n  description="A maximum of three groups."\n  placeholder="Type a group name"\n/>`;
-  const formCode = `<form onsubmit={handleSubmit}>\n  <TagInput name="topics" value={topics} onValueChange={setTopics} label="Topics" />\n  <button type="submit">Submit</button>\n</form>`;
-  const readOnlyCode = `<TagInput\n  readOnly\n  defaultValue={['billing', 'dns', 'workers']}\n  label="Assigned teams"\n/>`;
-  const localizationExampleCode = `<TagInput\n  defaultValue={['uno']}\n  label="Etiquetas"\n  labels={{\n    input: 'Agregar etiqueta',\n    removeValue: (value) => \`Eliminar \${value}\`,\n    invalidValue: (value) => \`\${value} no es valido.\`,\n    maxValuesReached: (maxValues) => \`Maximo de \${maxValues} etiquetas.\`,\n  }}\n  maxValues={3}\n  placeholder="Agregar una etiqueta"\n/>`;
-  const localizationCode = `<TagInput\n  label="Etiquetas"\n  labels={{\n    input: 'Agregar etiqueta',\n    removeValue: (value) => \`Eliminar \${value}\`,\n    invalidValue: (value) => \`\${value} no es valido.\`,\n    maxValuesReached: (maxValues) => \`Maximo de \${maxValues} etiquetas.\`,\n  }}\n/>`;
+  const usageCode = `<script>
+  import { TagInput } from '@dxd/kumo';
+
+  let tags = $state([]);
+
+  function setTags(next) {
+    tags = next;
+  }
+<\/script>
+
+<TagInput\n  label="Labels"\n  value={tags}\n  onValueChange={setTags}\n  placeholder="Add a label"\n/>`;
+  const unrestrictedCode = `<script>
+  import { TagInput } from '@dxd/kumo';
+<\/script>
+
+<TagInput\n  defaultValue={['frontend', 'priority']}\n  label="Labels"\n  description="Accepts any non-empty value."\n  placeholder="Add a label"\n/>`;
+  const limitedCode = `<script>
+  import { TagInput } from '@dxd/kumo';
+<\/script>
+
+<TagInput\n  defaultValue={['alpha']}\n  label="Access groups"\n  maxValues={3}\n  description="A maximum of three groups."\n  placeholder="Type a group name"\n/>`;
+  const formCode = `<script>
+  import { TagInput } from '@dxd/kumo';
+
+  let topics = $state([]);
+
+  function setTopics(next) {
+    topics = next;
+  }
+
+  function handleSubmit(event) {
+    event.preventDefault();
+  }
+<\/script>
+
+<form onsubmit={handleSubmit}>\n  <TagInput name="topics" value={topics} onValueChange={setTopics} label="Topics" />\n  <button type="submit">Submit</button>\n</form>`;
+  const readOnlyCode = `<script>
+  import { TagInput } from '@dxd/kumo';
+<\/script>
+
+<TagInput\n  readOnly\n  defaultValue={['billing', 'dns', 'workers']}\n  label="Assigned teams"\n/>`;
+  const localizationExampleCode = `<script>
+  import { TagInput } from '@dxd/kumo';
+<\/script>
+
+<TagInput\n  defaultValue={['uno']}\n  label="Etiquetas"\n  labels={{\n    input: 'Agregar etiqueta',\n    removeValue: (value) => \`Eliminar \${value}\`,\n    invalidValue: (value) => \`\${value} no es valido.\`,\n    maxValuesReached: (maxValues) => \`Maximo de \${maxValues} etiquetas.\`,\n  }}\n  maxValues={3}\n  placeholder="Agregar una etiqueta"\n/>`;
+  const localizationCode = `<script>
+  import { TagInput } from '@dxd/kumo';
+<\/script>
+
+<TagInput\n  label="Etiquetas"\n  labels={{\n    input: 'Agregar etiqueta',\n    removeValue: (value) => \`Eliminar \${value}\`,\n    invalidValue: (value) => \`\${value} no es valido.\`,\n    maxValuesReached: (maxValues) => \`Maximo de \${maxValues} etiquetas.\`,\n  }}\n/>`;
 
   function submitForm(event) {
     event.preventDefault();

@@ -8,7 +8,15 @@
   const barrelCode = `import { LayerDialog } from '@dxd/kumo';`;
   const granularCode = `import { LayerDialog } from '@dxd/kumo/components/layer-dialog';`;
 
-  const usageCode = `<LayerDialog.Root>
+  const usageCode = `<script>
+  import { Button, LayerDialog } from '@dxd/kumo';
+
+  function save() {
+    // send the new hostname to your API
+  }
+<\/script>
+
+<LayerDialog.Root>
   <LayerDialog.Trigger>
     {#snippet render({ props })}
       <Button {...props}>Open settings</Button>
@@ -19,7 +27,9 @@
     <LayerDialog.Description>
       Route requests for this hostname to your Worker.
     </LayerDialog.Description>
-    <LayerDialog.Body>{/* form fields */}</LayerDialog.Body>
+    <LayerDialog.Body>
+      <p>Add your form fields here.</p>
+    </LayerDialog.Body>
     <LayerDialog.Actions>
       <LayerDialog.Action onclick={save}>
         Save hostname
@@ -28,7 +38,11 @@
   </LayerDialog.Content>
 </LayerDialog.Root>`;
 
-  const informationalCode = `<LayerDialog.Root>
+  const informationalCode = `<script>
+  import { Button, LayerDialog, Text } from '@dxd/kumo';
+<\/script>
+
+<LayerDialog.Root>
   <LayerDialog.Trigger>
     {#snippet render({ props})}<Button {...props}>Open keyboard shortcuts</Button>{/snippet}
   </LayerDialog.Trigger>
@@ -52,7 +66,14 @@
   </LayerDialog.Content>
 </LayerDialog.Root>`;
 
-  const actionCode = `<LayerDialog.Root>
+  const actionCode = `<script>
+  import { Button, Input, LayerDialog } from '@dxd/kumo';
+
+  let hostname = $state('api.example.com');
+  let name = $state('Production API');
+<\/script>
+
+<LayerDialog.Root>
   <LayerDialog.Trigger>
     {#snippet render({ props})}<Button {...props}>Open settings</Button>{/snippet}
   </LayerDialog.Trigger>
@@ -75,7 +96,13 @@
   </LayerDialog.Content>
 </LayerDialog.Root>`;
 
-  const formCode = `<LayerDialog.Root>
+  const formCode = `<script>
+  import { Button, Input, LayerDialog } from '@dxd/kumo';
+
+  const formId = 'create-deployment-form';
+<\/script>
+
+<LayerDialog.Root>
   <LayerDialog.Trigger>
     {#snippet render({ props})}<Button {...props}>Create deployment</Button>{/snippet}
   </LayerDialog.Trigger>
@@ -96,7 +123,25 @@
   </LayerDialog.Content>
 </LayerDialog.Root>`;
 
-  const searchCode = `<LayerDialog.Root>
+  const searchCode = `<script>
+  import { Button, Input, LayerDialog, Text } from '@dxd/kumo';
+
+  const workers = [
+    'production-api',
+    'staging-api',
+    'image-resizer',
+    'auth-gateway',
+  ];
+
+  let query = $state('');
+  const matches = $derived(
+    workers.filter((worker) =>
+      worker.toLowerCase().includes(query.trim().toLowerCase()),
+    ),
+  );
+<\/script>
+
+<LayerDialog.Root>
   <LayerDialog.Trigger>
     {#snippet render({ props})}<Button {...props}>Choose a Worker</Button>{/snippet}
   </LayerDialog.Trigger>
@@ -127,7 +172,11 @@
   </LayerDialog.Content>
 </LayerDialog.Root>`;
 
-  const separatorCode = `<LayerDialog.Root>
+  const separatorCode = `<script>
+  import { Button, LayerDialog, Text } from '@dxd/kumo';
+<\/script>
+
+<LayerDialog.Root>
   <LayerDialog.Trigger>
     {#snippet render({ props})}<Button {...props}>Review deployment</Button>{/snippet}
   </LayerDialog.Trigger>
@@ -151,7 +200,15 @@
   </LayerDialog.Content>
 </LayerDialog.Root>`;
 
-  const splitActionCode = `<div class="flex flex-wrap justify-center gap-3">
+  const splitActionCode = `<script>
+  import { Button, LayerDialog, Text } from '@dxd/kumo';
+<\/script>
+
+{#snippet saveAsDraftSnippet()}
+  Save as draft
+{/snippet}
+
+<div class="flex flex-wrap justify-center gap-3">
   <LayerDialog.Root>
     <LayerDialog.Trigger>
       {#snippet render({ props})}<Button {...props}>Edit deployment</Button>{/snippet}
@@ -199,7 +256,14 @@
   </LayerDialog.Alert>
 </div>`;
 
-  const cancelCode = `<LayerDialog.Root>
+  const cancelCode = `<script>
+  import { Button, Input, LayerDialog } from '@dxd/kumo';
+
+  let name = $state('Alex Morgan');
+  let email = $state('alex@example.com');
+<\/script>
+
+<LayerDialog.Root>
   <LayerDialog.Trigger>
     {#snippet render({ props})}<Button {...props}>Edit profile</Button>{/snippet}
   </LayerDialog.Trigger>
@@ -221,7 +285,14 @@
   </LayerDialog.Content>
 </LayerDialog.Root>`;
 
-  const alertCode = `<LayerDialog.Alert>
+  const alertCode = `<script>
+  import { Button, Input, LayerDialog, Text } from '@dxd/kumo';
+
+  const workerName = 'example-worker';
+  let confirmation = $state('');
+<\/script>
+
+<LayerDialog.Alert>
     <LayerDialog.Trigger>
       {#snippet render({ props})}<Button variant="secondary-destructive" {...props}>Delete Worker</Button>{/snippet}
     </LayerDialog.Trigger>
@@ -252,7 +323,11 @@
     </LayerDialog.Content>
   </LayerDialog.Alert>`;
 
-  const nestedCode = `<LayerDialog.Root>
+  const nestedCode = `<script>
+  import { Button, LayerDialog, Text } from '@dxd/kumo';
+<\/script>
+
+<LayerDialog.Root>
   <LayerDialog.Trigger>
     {#snippet render({ props})}<Button {...props}>Edit deployment</Button>{/snippet}
   </LayerDialog.Trigger>
@@ -295,7 +370,18 @@
   </LayerDialog.Content>
 </LayerDialog.Root>`;
 
-  const pendingCode = `<LayerDialog.Root dismissDisabled={pending}>
+  const pendingCode = `<script>
+  import { Button, LayerDialog, Text } from '@dxd/kumo';
+
+  let pending = $state(false);
+
+  function save() {
+    pending = true;
+    setTimeout(() => (pending = false), 1500); // replace with your request
+  }
+<\/script>
+
+<LayerDialog.Root dismissDisabled={pending}>
   <LayerDialog.Trigger>
     {#snippet render({ props})}<Button {...props}>Save a setting</Button>{/snippet}
   </LayerDialog.Trigger>
@@ -317,7 +403,19 @@
   </LayerDialog.Content>
 </LayerDialog.Root>`;
 
-  const cleanupCode = `<LayerDialog.Root bind:open onOpenChange={handleOpenChange}>
+  const cleanupCode = `<script>
+  import { Button, LayerDialog, Text } from '@dxd/kumo';
+
+  let open = $state(false);
+  let cleanupCount = $state(0);
+
+  function handleOpenChange(nextOpen) {
+    if (!nextOpen) cleanupCount += 1;
+    open = nextOpen;
+  }
+<\/script>
+
+<LayerDialog.Root bind:open onOpenChange={handleOpenChange}>
   <LayerDialog.Trigger>
     {#snippet render({ props})}<Button {...props}>Open draft</Button>{/snippet}
   </LayerDialog.Trigger>
@@ -329,7 +427,19 @@
   </LayerDialog.Content>
 </LayerDialog.Root>`;
 
-  const sizeCode = `<div class="flex flex-wrap gap-2">
+  const sizeCode = `<script>
+  import { Button, Input, LayerDialog } from '@dxd/kumo';
+
+  let open = $state(false);
+  let size = $state('base');
+
+  function openAtSize(nextSize) {
+    size = nextSize;
+    open = true;
+  }
+<\/script>
+
+<div class="flex flex-wrap gap-2">
   <Button onclick={() => openAtSize('sm')}>Small</Button>
   <Button onclick={() => openAtSize('base')}>Default</Button>
   <Button onclick={() => openAtSize('lg')}>Large</Button>
@@ -356,7 +466,11 @@
   </LayerDialog.Content>
 </LayerDialog.Root>`;
 
-  const topAlignCode = `<LayerDialog.Root>
+  const topAlignCode = `<script>
+  import { Button, LayerDialog, Text } from '@dxd/kumo';
+<\/script>
+
+<LayerDialog.Root>
   <LayerDialog.Trigger>
     {#snippet render({ props})}<Button {...props}>Open top-aligned dialog</Button>{/snippet}
   </LayerDialog.Trigger>
@@ -368,7 +482,19 @@
   </LayerDialog.Content>
 </LayerDialog.Root>`;
 
-  const maxHeightCode = `<div class="flex flex-wrap gap-2">
+  const maxHeightCode = `<script>
+  import { Button, LayerDialog } from '@dxd/kumo';
+
+  let open = $state(false);
+  let verticalAlign = $state('center');
+
+  function openAt(align) {
+    verticalAlign = align;
+    open = true;
+  }
+<\/script>
+
+<div class="flex flex-wrap gap-2">
   <Button onclick={() => openAt('center')}>Centered, tall content</Button>
   <Button onclick={() => openAt('top')}>Top-aligned, tall content</Button>
 </div>
@@ -394,10 +520,14 @@
   </LayerDialog.Content>
 </LayerDialog.Root>`;
 
-  const localizationCode = `<KumoLocaleProvider
+  const localizationCode = `<script>
+  import { KumoLocaleProvider } from '@dxd/kumo';
+<\/script>
+
+<KumoLocaleProvider
   translations={{ layerDialog: { close: 'Schließen', cancel: 'Abbrechen' } }}
 >
-  {children}
+  <main>Your app</main>
 </KumoLocaleProvider>`;
 
   // --- Action demo state ---

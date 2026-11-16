@@ -16,9 +16,19 @@ npx @cloudflare/kumo add PageHeader`;
   const importBlockCode = `// Path depends on your kumo.json blocksDir setting
 // Default: src/components/kumo/
 import { PageHeader } from './components/kumo/page-header/page-header';`;
-  const exampleCode = `// This is a "block" or "recipe" - a specific composition
-// of design system components for a particular pattern
+  const exampleCode = `<script>
+  import { Button, Surface, Text } from '@dxd/kumo';
 
+  // Product data — the block owns this, not the design system.
+  const imgSrc = '/product.png';
+  const imgAlt = 'Stoneware mug';
+  const title = 'Stoneware Mug';
+  const description = 'Hand-thrown stoneware, dishwasher safe.';
+  const rating = 4.5;
+<\/script>
+
+<!-- This is a "block" or "recipe" — a specific composition
+     of design system components for a particular pattern. -->
 <Surface class="rounded-lg p-4">
   <img src={imgSrc} alt={imgAlt} class="rounded-md" />
   <div class="mt-3">
@@ -26,7 +36,7 @@ import { PageHeader } from './components/kumo/page-header/page-header';`;
       {title}
     </Text>
     <Text class="text-kumo-subtle">{description}</Text>
-    <StarRating rating={rating} />
+    <span class="text-sm text-kumo-subtle">★ {rating} / 5</span>
   </div>
   <div class="mt-4">
     <Button variant="primary">Add to cart</Button>

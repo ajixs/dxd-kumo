@@ -74,7 +74,11 @@
 <\/script>
 
 <Text>Your content here</Text>`;
-  const semanticCode = `<!-- Heading variants REQUIRE as — missing it triggers a warning + span fallback -->
+  const semanticCode = `<script>
+  import { Text } from "@dxd/kumo";
+<\/script>
+
+<!-- Heading variants REQUIRE as — missing it triggers a warning + span fallback -->
 <Text variant="heading1">Page Title</Text>
 
 <!-- Real section headings (contribute to the document outline) -->
@@ -86,11 +90,19 @@
 
 <!-- Visually one size, semantically another -->
 <Text variant="heading1" as="h3">Visually large, but semantically h3</Text>`;
-  const restrictionsCode = `<Text size="sm" bold>Body</Text>
+  const restrictionsCode = `<script>
+  import { Text } from "@dxd/kumo";
+<\/script>
+
+<Text size="sm" bold>Body</Text>
 <Text variant="secondary" bold>Body secondary</Text>
 <Text variant="success" size="lg">Success</Text>
 <Text variant="error">Error</Text>`;
-  const monoRestrictionsCode = `<Text variant="mono">Monospace</Text>
+  const monoRestrictionsCode = `<script>
+  import { Text } from "@dxd/kumo";
+<\/script>
+
+<Text variant="mono">Monospace</Text>
 <Text variant="mono" size="lg">Monospace</Text>
 <!-- bold doesn't compile on mono -->`;
   const truncateCode = `<script>

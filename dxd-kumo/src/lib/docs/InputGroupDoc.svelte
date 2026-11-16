@@ -81,7 +81,11 @@
   <InputGroupInput placeholder="Search..." aria-label="Search" />
 </InputGroup>`;
 
-  const textCode = `<InputGroup>
+  const textCode = `<script>
+  import { InputGroup, InputGroupAddon, InputGroupInput } from "@dxd/kumo";
+<\/script>
+
+<InputGroup>
   <InputGroupAddon>https://</InputGroupAddon>
   <InputGroupInput placeholder="example.com" aria-label="Website" />
 </InputGroup>
@@ -118,31 +122,51 @@
   let btnShow = $state(false);
   let btnSearch = $state("search");
 
-  const tooltipBtnCode = `<InputGroup>
+  const tooltipBtnCode = `<script>
+  import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@dxd/kumo";
+<\/script>
+
+<InputGroup>
   <InputGroupInput placeholder="my-worker" aria-label="Worker name" />
   <InputGroupAddon align="end">
     <InputGroupButton tooltip="Query language help" aria-label="Query language help">?</InputGroupButton>
   </InputGroupAddon>
 </InputGroup>`;
 
-  const kbdCode = `<InputGroup>
+  const kbdCode = `<script>
+  import { InputGroup, InputGroupAddon, InputGroupInput } from "@dxd/kumo";
+<\/script>
+
+<InputGroup>
   <InputGroupInput placeholder="Search..." aria-label="Search" />
   <InputGroupAddon align="end"><kbd>⌘K</kbd></InputGroupAddon>
 </InputGroup>`;
 
-  const loadingCode = `<InputGroup>
+  const loadingCode = `<script>
+  import { InputGroup, InputGroupAddon, InputGroupInput, Loader } from "@dxd/kumo";
+<\/script>
+
+<InputGroup>
   <InputGroupInput value="checking..." aria-label="Username" />
   <InputGroupAddon align="end">
     <Loader size="sm" />
   </InputGroupAddon>
 </InputGroup>`;
 
-  const suffixCode = `<InputGroup label="Subdomain">
+  const suffixCode = `<script>
+  import { InputGroup, InputGroupInput, InputGroupSuffix } from "@dxd/kumo";
+<\/script>
+
+<InputGroup label="Subdomain">
   <InputGroupInput aria-label="Subdomain" placeholder="my-site" />
   <InputGroupSuffix>.workers.dev</InputGroupSuffix>
 </InputGroup>`;
 
-  const sizesCode = `<InputGroup size="xs">
+  const sizesCode = `<script>
+  import { InputGroup, InputGroupInput } from "@dxd/kumo";
+<\/script>
+
+<InputGroup size="xs">
   <InputGroupInput placeholder="Extra small" aria-label="Extra small" />
 </InputGroup>
 <InputGroup size="sm">
@@ -155,7 +179,11 @@
   <InputGroupInput placeholder="Large" aria-label="Large" />
 </InputGroup>`;
 
-  const statesCode = `<InputGroup label="Email" error="Please enter a valid email address">
+  const statesCode = `<script>
+  import { InputGroup, InputGroupInput } from "@dxd/kumo";
+<\/script>
+
+<InputGroup label="Email" error="Please enter a valid email address">
   <InputGroupInput placeholder="you@example.com" aria-label="Email" value="invalid-email" />
 </InputGroup>
 <InputGroup label="Username" description="3-20 characters, alphanumeric only" disabled>

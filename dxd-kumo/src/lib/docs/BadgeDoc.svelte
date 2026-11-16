@@ -6,7 +6,11 @@
   import PropsTable from './PropsTable.svelte';
   import Snippet from './Snippet.svelte';
 
-  const introCode = `<Badge variant="primary">Primary</Badge>
+  const introCode = `<script>
+  import { Badge } from '@dxd/kumo';
+<\/script>
+
+<Badge variant="primary">Primary</Badge>
 <Badge variant="secondary">Secondary</Badge>
 <Badge variant="error">Error</Badge>
 <Badge variant="success">Success</Badge>
@@ -21,22 +25,46 @@
 <\/script>
 
 <Badge variant="secondary">New</Badge>`;
-  const colorCode = `<Badge variant="neutral">Neutral</Badge>
+  const colorCode = `<script>
+  import { Badge } from '@dxd/kumo';
+<\/script>
+
+<Badge variant="neutral">Neutral</Badge>
 <Badge variant="red">Red</Badge>
 <Badge variant="green">Green</Badge>
 <Badge variant="orange">Orange</Badge>
 <Badge variant="teal">Teal</Badge>
 <Badge variant="blue">Blue</Badge>
 <Badge variant="purple">Purple</Badge>`;
-  const dotCode = `<Badge variant="success" appearance="dot">Healthy</Badge>
+  const dotCode = `<script>
+  import { Badge } from '@dxd/kumo';
+<\/script>
+
+<Badge variant="success" appearance="dot">Healthy</Badge>
 <Badge variant="warning" appearance="dot">Warning</Badge>
 <Badge variant="error" appearance="dot">Error</Badge>
 <Badge variant="neutral" appearance="dot">Neutral</Badge>`;
-  const sentenceCode = `<p class="flex items-center gap-2">
+  const sentenceCode = `<script>
+  import { Badge } from '@dxd/kumo';
+<\/script>
+
+<p class="flex items-center gap-2">
   Workers <Badge variant="secondary">New</Badge>
 </p>`;
-  const iconCode = `<Badge icon={checkIcon} variant="success">Verified</Badge>`;
-  const linkCode = `<Link href="/changelog" variant="plain">
+  const iconCode = `<script>
+  import { Badge, Icon } from '@dxd/kumo';
+<\/script>
+
+{#snippet checkIcon()}
+  <Icon name="check-circle" size={12} />
+{/snippet}
+
+<Badge icon={checkIcon} variant="success">Verified</Badge>`;
+  const linkCode = `<script>
+  import { Badge, Link } from '@dxd/kumo';
+<\/script>
+
+<Link href="/changelog" variant="plain">
   <Badge variant="outline">View changelog</Badge>
 </Link>`;
 </script>

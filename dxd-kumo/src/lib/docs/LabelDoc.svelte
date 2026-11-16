@@ -9,21 +9,47 @@
 
   const barrelCode = `import { Label } from '@dxd/kumo';`;
   const granularCode = `import { Label } from '@dxd/kumo/components/label';`;
-  const usageCode = `<Label tooltip="This field is mandatory">Username</Label>`;
-  const basicCode = `<Label>Email</Label>`;
-  const formCode = `<Input label="Phone" required={false} placeholder="+1 555-0000" />
+  const usageCode = `<script>
+  import { Label } from '@dxd/kumo';
+<\/script>
+
+<Label tooltip="This field is mandatory">Username</Label>`;
+  const basicCode = `<script>
+  import { Label } from '@dxd/kumo';
+<\/script>
+
+<Label>Email</Label>`;
+  const formCode = `<script>
+  import { Input } from '@dxd/kumo';
+<\/script>
+
+<Input label="Phone" required={false} placeholder="+1 555-0000" />
 
 <Input label="API Key" labelTooltip="Find this in your dashboard settings" />`;
-  const optionalCode = `<Input label="Phone Number" required={false} placeholder="+1 555-0000" />`;
-  const tooltipCode = `<Input
+  const optionalCode = `<script>
+  import { Input } from '@dxd/kumo';
+<\/script>
+
+<Input label="Phone Number" required={false} placeholder="+1 555-0000" />`;
+  const tooltipCode = `<script>
+  import { Input } from '@dxd/kumo';
+<\/script>
+
+<Input
   label="API Key"
   labelTooltip="Find this in your dashboard settings under API > Keys"
   placeholder="sk_live_..."
 />`;
-  const reactNodeCode = `<Checkbox
-  label={<span>I agree to the <strong>Terms of Service</strong></span>}
-/>`;
-  const mixedCode = `<div class="flex max-w-md flex-col gap-4">
+  const reactNodeCode = `<script>
+  import { Checkbox } from '@dxd/kumo';
+<\/script>
+
+<Checkbox label="I agree to the Terms of Service" />`;
+  const mixedCode = `<script>
+  import { Input, Select } from '@dxd/kumo';
+<\/script>
+
+<div class="flex max-w-md flex-col gap-4">
   <Input label="Full Name" placeholder="John Doe" />
   <Input
     label="Email"
@@ -38,7 +64,11 @@
     <Select.Option value="ca">Canada</Select.Option>
   </Select>
 </div>`;
-  const standaloneCode = `<div class="flex flex-col gap-3">
+  const standaloneCode = `<script>
+  import { Label } from '@dxd/kumo';
+<\/script>
+
+<div class="flex flex-col gap-3">
   <Label>Default</Label>
   <Label showOptional>Optional</Label>
   <Label tooltip="Important field">With Tooltip</Label>

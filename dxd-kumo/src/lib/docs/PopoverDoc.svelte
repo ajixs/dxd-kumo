@@ -10,7 +10,7 @@
   const granularCode = `import { Popover } from '@dxd/kumo/components/popover';`;
 
   const usageCode = `<script>
-  import { Popover } from "@dxd/kumo";
+  import { Popover, Button } from "@dxd/kumo";
 <\/script>
 
 <Popover.Root>
@@ -30,7 +30,11 @@
   </Popover.Portal>
 </Popover.Root>`;
 
-  const basicCode = `<Popover.Root>
+  const basicCode = `<script>
+  import { Popover, Button } from "@dxd/kumo";
+<\/script>
+
+<Popover.Root>
   <Popover.Trigger>
     {#snippet render({ props })}
       <Button {...props}>Open Popover</Button>
@@ -49,7 +53,11 @@
   </Popover.Portal>
 </Popover.Root>`;
 
-  const legacyCode = `<Popover.Root>
+  const legacyCode = `<script>
+  import { Popover, Button } from "@dxd/kumo";
+<\/script>
+
+<Popover.Root>
   <Popover.Trigger>
     {#snippet render({ props })}
       <Button {...props} variant="secondary">Open legacy Content</Button>
@@ -63,7 +71,11 @@
   </Popover.Content>
 </Popover.Root>`;
 
-  const overflowCode = `<Popover.Root>
+  const overflowCode = `<script>
+  import { Popover } from "@dxd/kumo";
+<\/script>
+
+<Popover.Root>
   <Popover.Trigger>Open scrollable Popover</Popover.Trigger>
   <Popover.Portal>
     <Popover.Positioner>
@@ -83,7 +95,11 @@
   </Popover.Portal>
 </Popover.Root>`;
 
-  const cssVariablesCode = `<Popover.Root>
+  const cssVariablesCode = `<script>
+  import { Popover } from "@dxd/kumo";
+<\/script>
+
+<Popover.Root>
   <Popover.Trigger>Open tall Popover</Popover.Trigger>
   <Popover.Portal>
     <Popover.Positioner>
@@ -103,7 +119,11 @@
   </Popover.Portal>
 </Popover.Root>`;
 
-  const withCloseCode = `<Popover.Root>
+  const withCloseCode = `<script>
+  import { Popover } from "@dxd/kumo";
+<\/script>
+
+<Popover.Root>
   <Popover.Trigger>Open Settings</Popover.Trigger>
   <Popover.Portal>
     <Popover.Positioner>
@@ -121,7 +141,11 @@
   </Popover.Portal>
 </Popover.Root>`;
 
-  const positioningCode = `<div class="flex flex-wrap gap-4">
+  const positioningCode = `<script>
+  import { Popover, Button } from "@dxd/kumo";
+<\/script>
+
+<div class="flex flex-wrap gap-4">
   <Popover.Root>
     <Popover.Trigger>
       {#snippet render({ props })}
@@ -191,7 +215,11 @@
   </Popover.Root>
 </div>`;
 
-  const customContentCode = `<Popover.Root>
+  const customContentCode = `<script>
+  import { Popover, Button } from "@dxd/kumo";
+<\/script>
+
+<Popover.Root>
   <Popover.Trigger>User Profile</Popover.Trigger>
   <Popover.Portal>
     <Popover.Positioner>
@@ -213,7 +241,11 @@
   </Popover.Portal>
 </Popover.Root>`;
 
-  const openOnHoverCode = `<Popover.Root>
+  const openOnHoverCode = `<script>
+  import { Popover } from "@dxd/kumo";
+<\/script>
+
+<Popover.Root>
   <Popover.Trigger openOnHover openDelay={200}>Hover Me</Popover.Trigger>
   <Popover.Portal>
     <Popover.Positioner>
@@ -233,6 +265,8 @@
 </Popover.Root>`;
 
   const virtualAnchorCode = `<script>
+  import { Popover, Button, Icon } from "@dxd/kumo";
+
   let selectedRow = $state(null);
   let anchorRect = $state(null);
   const rowRefs = new Map();
@@ -243,6 +277,15 @@
     { id: "3", name: "worker-prod", status: "Paused" },
   ];
 
+  function registerRow(node, id) {
+    rowRefs.set(id, node);
+    return {
+      update(nextId) {
+        rowRefs.set(nextId, node);
+      },
+    };
+  }
+
   function handleEdit(id) {
     const row = rowRefs.get(id);
     if (row) {
@@ -252,18 +295,53 @@
   }
 <\/script>
 
-<Popover.Root
-  open={selectedRow !== null}
-  onOpenChange={(nextOpen) => !nextOpen && (selectedRow = null)}
->
-  <Popover.Portal>
-    <Popover.Positioner
-      side="left"
-      anchor={anchorRect ? { getBoundingClientRect: () => anchorRect } : undefined}
-    >
-      <Popover.Popup>
-        <Popover.Arrow />
-        <Popover.Title>Edit {selectedRow}</Popover.Title>
+<div class="w-full">
+  <div class="overflow-hidden rounded-lg border border-kumo-hairline">
+    <table class="w-full text-sm">
+      <thead class="bg-kumo-elevated">
+        <tr>
+          <th class="px-4 py-2 text-left font-medium">Name</th>
+          <th class="px-4 py-2 text-left font-medium">Status</th>
+          <th class="w-12 px-4 py-2"></th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-kumo-hairline">
+        {#each rows as row (row.id)}
+          <tr
+            class={selectedRow === row.id ? "bg-kumo-recessed" : "bg-kumo-base"}
+            use:registerRow={row.id}
+          >
+            <td class="px-4 py-2 font-mono">{row.name}</td>
+            <td class="px-4 py-2 text-kumo-subtle">{row.status}</td>
+            <td class="px-4 py-2">
+              <Button
+                size="xs"
+                variant="ghost"
+                shape="square"
+                aria-label="Actions for {row.name}"
+                onclick={() => handleEdit(row.id)}
+              >
+                <Icon name="dots-three" size={16} />
+              </Button>
+            </td>
+          </tr>
+        {/each}
+      </tbody>
+    </table>
+  </div>
+
+  <Popover.Root
+    open={selectedRow !== null}
+    onOpenChange={(nextOpen) => !nextOpen && (selectedRow = null)}
+  >
+    <Popover.Portal>
+      <Popover.Positioner
+        side="left"
+        anchor={anchorRect ? { getBoundingClientRect: () => anchorRect } : undefined}
+      >
+        <Popover.Popup>
+          <Popover.Arrow />
+          <Popover.Title>Edit {selectedRow}</Popover.Title>
           <Popover.Description>
             The popover anchors to the selected row, not the icon button.
           </Popover.Description>
@@ -271,6 +349,30 @@
             <Popover.Close>Close</Popover.Close>
           </div>
         </Popover.Popup>
+      </Popover.Positioner>
+    </Popover.Portal>
+  </Popover.Root>
+</div>`;
+
+  const heroCode = `<script>
+  import { Popover, Button, Icon } from "@dxd/kumo";
+<\/script>
+
+<Popover.Root>
+  <Popover.Trigger>
+    {#snippet render({ props })}
+      <Button {...props} shape="square" aria-label="Notifications">
+        <Icon name="bell" size={16} />
+      </Button>
+    {/snippet}
+  </Popover.Trigger>
+  <Popover.Portal>
+    <Popover.Positioner>
+      <Popover.Popup>
+        <Popover.Arrow />
+        <Popover.Title>Notifications</Popover.Title>
+        <Popover.Description>You are all caught up. Good job!</Popover.Description>
+      </Popover.Popup>
     </Popover.Positioner>
   </Popover.Portal>
 </Popover.Root>`;
@@ -306,26 +408,7 @@
 <h1>Popover</h1>
 
 <!-- Hero: notifications popover -->
-<ComponentExample
-  code={`<Popover.Root>
-  <Popover.Trigger>
-    {#snippet render({ props })}
-      <Button {...props} shape="square" aria-label="Notifications">
-        <Icon name="bell" size={16} />
-      </Button>
-    {/snippet}
-  </Popover.Trigger>
-  <Popover.Portal>
-    <Popover.Positioner>
-      <Popover.Popup>
-        <Popover.Arrow />
-        <Popover.Title>Notifications</Popover.Title>
-        <Popover.Description>You are all caught up. Good job!</Popover.Description>
-      </Popover.Popup>
-    </Popover.Positioner>
-  </Popover.Portal>
-</Popover.Root>`}
->
+<ComponentExample code={heroCode}>
   <Popover.Root>
     <Popover.Trigger>
       {#snippet render({ props })}

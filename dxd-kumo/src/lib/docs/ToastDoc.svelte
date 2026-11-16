@@ -19,40 +19,36 @@
   const barrelCode = `import { Toasty, useKumoToastManager } from "@dxd/kumo";`;
   const granularCode = `import { Toasty, useKumoToastManager } from "@dxd/kumo/components/toast";`;
 
-  const usageCode = `import { Toasty, useKumoToastManager, Button } from "@dxd/kumo";
+  const usageCode = `<script>
+  import { Toasty, createKumoToastManager, Button } from "@dxd/kumo";
 
-function ToastTrigger() {
-  const toastManager = useKumoToastManager();
+  const toastManager = createKumoToastManager();
+<\/script>
 
-  return (
-    <Button
-      onClick={() =>
-        toastManager.add({
-          title: "Success!",
-          description: "Your changes have been saved.",
-        })
-      }
-    >
-      Save changes
-    </Button>
-  );
-}
+<Toasty {toastManager}>
+  <Button
+    onclick={() =>
+      toastManager.add({
+        title: "Success!",
+        description: "Your changes have been saved.",
+      })
+    }
+  >
+    Save changes
+  </Button>
+  <!-- Rest of your app -->
+</Toasty>`;
 
-export default function App() {
-  return (
-    <Toasty>
-      <ToastTrigger />
-      <!-- Rest of your app -->
-    </Toasty>
-  );
-}`;
+  const setupCode = `<script>
+  // In your app root or layout
+  import { Toasty } from "@dxd/kumo";
 
-  const setupCode = `// In your app root or layout
-import { Toasty } from "@dxd/kumo";
+  let { children } = $props();
+<\/script>
 
-export function Layout({ children }) {
-  return <Toasty>{children}</Toasty>;
-}`;
+<Toasty>
+  {@render children?.()}
+</Toasty>`;
 
   const basicCode = `toastManager.add({
   title: "Toast created",
@@ -121,16 +117,31 @@ setTimeout(() => {
   description: "Kumo v4.2 includes performance improvements.",
   variant: "info",
 });`;
-  const customContentCode = `toastManager.add({
-  content: (
-    <div>
-      <div class="flex items-center gap-2">
-        <CheckCircleIcon />
-        <Link href="/">my-first-worker</Link> created!
-      </div>
-    </div>
-  ),
-});`;
+  const customContentCode = `<script>
+  import { Toasty, createKumoToastManager, Button, Icon, Link } from "@dxd/kumo";
+
+  const toastManager = createKumoToastManager();
+<\/script>
+
+{#snippet toastContent()}
+  <div class="flex items-center gap-2">
+    <Icon name="check-circle" class="h-4 w-4 text-kumo-success" />
+    <span><Link href="/">my-first-worker</Link> created!</span>
+  </div>
+{/snippet}
+
+<Toasty {toastManager}>
+  <Button
+    onclick={() =>
+      toastManager.add({
+        timeout: 0,
+        content: toastContent,
+      })
+    }
+  >
+    Show custom content
+  </Button>
+</Toasty>`;
   const actionsCode = `toastManager.add({
   title: "Need help?",
   description: "Get assistance with your deployment.",
@@ -183,14 +194,14 @@ setTimeout(() => {
   The toast system consists of two parts: the <code>Toasty</code> provider component and the
   <code>useKumoToastManager()</code> hook for triggering toasts.
 </p>
-<Snippet code={usageCode} lang="js" />
+<Snippet code={usageCode} lang="svelte" />
 
 <h2>Setup</h2>
 <p>
   Wrap your application (or a section of it) with the <code>Toasty</code> provider. This sets up
   the toast context and renders the toast viewport.
 </p>
-<Snippet code={setupCode} lang="js" />
+<Snippet code={setupCode} lang="svelte" />
 
 <h2>Examples</h2>
 

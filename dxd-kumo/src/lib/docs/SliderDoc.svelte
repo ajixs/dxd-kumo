@@ -5,13 +5,33 @@
   import PropsTable from './PropsTable.svelte';
   import Snippet from './Snippet.svelte';
 
-  const basicCode = `<Slider label="Volume" min={0} max={100} defaultValue={40} />`;
+  const basicCode = `<script>
+  import { Slider } from '@dxd/kumo';
+<\/script>
+
+<Slider label="Volume" min={0} max={100} defaultValue={40} />`;
   const barrelCode = `import { Slider } from '@dxd/kumo';`;
   const granularCode = `import { Slider } from '@dxd/kumo/components/slider';`;
-  const usageCode = `<Slider min={0} max={100} defaultValue={50} />`;
-  const rangeCode = `<Slider min={0} max={100} defaultValue={[25, 75]} />`;
-  const stepCode = `<Slider min={0} max={5} step={1} defaultValue={2} />`;
-  const formattedCode = `<Slider
+  const usageCode = `<script>
+  import { Slider } from '@dxd/kumo';
+<\/script>
+
+<Slider min={0} max={100} defaultValue={50} />`;
+  const rangeCode = `<script>
+  import { Slider } from '@dxd/kumo';
+<\/script>
+
+<Slider min={0} max={100} defaultValue={[25, 75]} />`;
+  const stepCode = `<script>
+  import { Slider } from '@dxd/kumo';
+<\/script>
+
+<Slider min={0} max={5} step={1} defaultValue={2} />`;
+  const formattedCode = `<script>
+  import { Slider } from '@dxd/kumo';
+<\/script>
+
+<Slider
   label="Sampling rate"
   min={0}
   max={1}
@@ -19,11 +39,32 @@
   defaultValue={0.25}
   format={{ style: 'percent' }}
 />`;
-  const sizesCode = `<Slider label="Small" size="sm" defaultValue={30} />
+  const sizesCode = `<script>
+  import { Slider } from '@dxd/kumo';
+<\/script>
+
+<Slider label="Small" size="sm" defaultValue={30} />
 <Slider label="Base" defaultValue={30} />`;
-  const controlledCode = `<Slider min={0} max={100} value={value} onValueChange={(v) => setValue(v)} />`;
-  const disabledCode = `<Slider label="Locked" defaultValue={70} disabled />`;
-  const apiCode = `import { Slider } from '@dxd/kumo';\n\n<Slider
+  const controlledCode = `<script>
+  import { Slider } from '@dxd/kumo';
+
+  let value = $state(50);
+  function setValue(v) {
+    value = typeof v === 'number' ? v : v[0];
+  }
+<\/script>
+
+<Slider min={0} max={100} value={value} onValueChange={(v) => setValue(v)} />`;
+  const disabledCode = `<script>
+  import { Slider } from '@dxd/kumo';
+<\/script>
+
+<Slider label="Locked" defaultValue={70} disabled />`;
+  const apiCode = `<script>
+  import { Slider } from '@dxd/kumo';
+<\/script>
+
+<Slider
   min={0}
   max={100}
   step={1}
