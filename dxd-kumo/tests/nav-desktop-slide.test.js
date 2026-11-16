@@ -153,3 +153,74 @@ describe('component scoped styles do not re-declare shell layout', () => {
     expect(sidenavRule).not.toMatch(/(^|\s)height:/);
   });
 });
+
+describe('shell markup classes are all actually styled', () => {
+  /**
+   * Regression guard for a real incident: rewriting the shell CSS block silently
+   * deleted `.topbar`, `.app-icon`, `.app-mark`, `.topbar-right`, `.build-badge`
+   * and `.drawer-btn-inline`. Nothing failed, because a class with no rule still
+   * "renders" — the header just computed to `display: block` / `position: static`
+   * and the whole top nav looked like it had vanished.
+   *
+   * So: every static class used by App.svelte must have a rule somewhere in
+   * app.css (or be a Tailwind utility / a component's own scoped class).
+   */
+  const APP = readFileSync(join(ROOT, 'src/App.svelte'), 'utf8');
+
+  /** Static class tokens from `class="..."` attributes. */
+  const used = (() => {
+    const out = new Set();
+    for (const m of APP.matchAll(/\bclass="([^"]*)"/g)) {
+      for (const token of m[1].split(/\s+/)) {
+        if (!token || token.includes('{')) continue;
+        out.add(token);
+      }
+    }
+    return [...out].sort();
+  })();
+
+  it('finds the shell classes (guards against a vacuous pass)', () => {
+    expect(used.length).toBeGreaterThan(10);
+    // `.sidenav` lives in SidebarNav.svelte, not here.
+    for (const expected of ['shell', 'topbar', 'content', 'sidebar-wrap', 'rail', 'topbar-actions']) {
+      expect(used, `App.svelte no longer uses .${expected}`).toContain(expected);
+    }
+  });
+
+  it('every class used in App.svelte has a rule in app.css', () => {
+    // Tailwind utilities are generated, not hand-written. Require the hyphen so
+    // `topbar` is not mistaken for the `top-*` utility family — that exact
+    // mistake made this guard miss a deleted `.topbar` rule.
+    const TAILWIND =
+      /^(?:(?:bg|text|ring|border|flex|grid|p|px|py|pt|pb|pl|pr|m|mx|my|mt|mb|ml|mr|w|h|min|max|gap|items|justify|self|place|order|col|row|space|divide|rounded|shadow|font|leading|tracking|overflow|absolute|relative|fixed|sticky|inset|top|left|right|bottom|z|opacity|transition|duration|ease|will|select|pointer|sr|not)-|prose$|flex$|grid$|hidden$|block$|inline$|isolate$|truncate$|uppercase$|relative$|absolute$|sticky$|fixed$)/;
+
+    const missing = used.filter((cls) => {
+      if (TAILWIND.test(cls)) return false;
+      const escaped = cls.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      return !new RegExp(`\\.${escaped}(?![\\w-])`).test(APP_CSS);
+    });
+    expect(missing, `styled nowhere in app.css: ${missing.join(', ')}`).toEqual([]);
+  });
+
+  it('the top nav keeps its upstream shape', () => {
+    const topbar = rule(APP_CSS, '.topbar');
+    expect(topbar).toContain('position: sticky');
+    expect(topbar).toContain('display: flex');
+    expect(topbar).toContain('height: 48px');
+    expect(topbar).toContain('z-index: 10');
+    expect(topbar).toContain('border-bottom: 1px solid var(--color-kumo-hairline)');
+    expect(topbar).toContain('background: var(--color-kumo-canvas)');
+  });
+
+  it('the theme toggle sits in the 48px right column at lg', () => {
+    expect(rule(DESKTOP, '.topbar-actions')).toContain('width: 48px');
+    expect(rule(DESKTOP, '.topbar-actions')).toContain('flex-basis: 48px');
+    // upstream puts the divider on the left area: `lg:border-r`
+    expect(rule(DESKTOP, '.topbar-main')).toContain('border-right');
+  });
+
+  it('the theme toggle is still reachable below lg', () => {
+    const base = APP_CSS.slice(0, APP_CSS.indexOf('@media (min-width: 1024px)'));
+    expect(rule(base, '.topbar-actions')).toContain('display: flex');
+  });
+});

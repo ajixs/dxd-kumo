@@ -279,11 +279,86 @@ h2 { font-size: var(--text-lg); font-weight: 600; margin-top: 24px; }
   cursor: pointer;
 }
 
+/* ── Top nav (upstream StickyDocHeader.tsx) ──────────────────────────────────
+   Upstream: `sticky top-0 z-10 flex h-12 border-b border-kumo-hairline
+   bg-kumo-canvas`, split into a `flex-1` left area and a `w-12` column on the
+   right that holds the theme toggle at `lg`.
+
+   NOTE: these rules were accidentally dropped when the shell block was
+   rewritten; without them the header computed to `display: block` /
+   `position: static` and the top nav visually disappeared. */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: stretch;
+  height: 48px;
+  border-bottom: 1px solid var(--color-kumo-hairline);
+  background: var(--color-kumo-canvas);
+}
+
+.topbar-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  flex: 1 1 auto;
+  padding: 0 16px;
+}
+
+.topbar-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  padding-right: 12px;
+}
+
+.app-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-color-kumo-default);
+  padding: 4px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+.app-icon:hover { background: var(--color-kumo-fill); }
+.app-mark { color: var(--text-color-kumo-brand); font-size: 22px; line-height: 1; }
+
+/* Pushed to the far right regardless of how many siblings the main area has. */
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.build-badge {
+  font-size: 9px;
+  font-weight: 600;
+  font-family: ui-monospace, monospace;
+  color: var(--text-color-kumo-subtle);
+  border: 1px solid var(--color-kumo-hairline);
+  border-radius: 4px;
+  padding: 1px 6px;
+  white-space: nowrap;
+  background: var(--color-kumo-base);
+  flex-shrink: 0;
+}
+
 /* Below `lg` the shell has no rail, so the page needs its own breathing room.
    Restored after the shell rewrite: without this the desktop `main` padding
    (24px) and `max-width: 960px` applied at 320px and code blocks leaked. */
 @media (max-width: 1023px) {
-  .topbar { padding: 10px 12px; }
+  /* The floating hamburger sits at left:8px, so the header content starts past it. */
+  .topbar-main { padding-left: 52px; }
   main { padding: 16px; max-width: 100%; }
 }
 
@@ -380,6 +455,14 @@ h2 { font-size: var(--text-lg); font-weight: 600; margin-top: 24px; }
     margin: 0;
   }
   .sidebar-wrap.collapsed .sidenav { border-right: 0; }
+
+  /* Upstream: left area gets `lg:border-r`, right column is `w-12` centred. */
+  .topbar-main { padding-left: 16px; border-right: 1px solid var(--color-kumo-hairline); }
+  .topbar-actions {
+    width: 48px;
+    flex-basis: 48px;
+    padding-right: 0;
+  }
 
   .drawer-btn { display: none; }
   .sidebar-wrap .scrim { display: none; }

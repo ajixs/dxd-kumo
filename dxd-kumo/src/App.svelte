@@ -154,12 +154,18 @@ import ResourceListDoc from './lib/docs/ResourceListDoc.svelte';
   <div class="rail-brand"><h1 class="rail-title">Kumo</h1></div>
 
   <div class="content">
+    <!-- Upstream StickyDocHeader: a flex-1 left area plus a 48px column on the
+         right that holds the theme toggle. -->
     <header class="topbar">
-      <button type="button" class="app-icon" onclick={() => navigate('loader')} aria-label="Kumo home">
-        <span class="app-mark">⬢</span>
-      </button>
-      <div class="topbar-right">
-        <span class="build-badge" title="major.minor.components.build">{BUILD_VERSION}</span>
+      <div class="topbar-main">
+        <button type="button" class="app-icon" onclick={() => navigate('loader')} aria-label="Kumo home">
+          <span class="app-mark">⬢</span>
+        </button>
+        <div class="topbar-right">
+          <span class="build-badge" title="major.minor.components.build">{BUILD_VERSION}</span>
+        </div>
+      </div>
+      <div class="topbar-actions">
         <ThemeToggle {mode} onToggle={() => (mode = mode === 'light' ? 'dark' : 'light')} />
       </div>
     </header>
