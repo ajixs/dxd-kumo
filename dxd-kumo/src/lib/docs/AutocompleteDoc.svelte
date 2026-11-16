@@ -145,11 +145,13 @@
   <Autocomplete.Content>
     <Autocomplete.List>
       {#each servers as group (group.value)}
-        <Autocomplete.Group>
+        <Autocomplete.Group items={group.items}>
           <Autocomplete.GroupLabel>{group.value}</Autocomplete.GroupLabel>
-          {#each group.items as item (item.value)}
-            <Autocomplete.Item value={item}>{item.label}</Autocomplete.Item>
-          {/each}
+          <Autocomplete.Collection>
+            {#snippet render(item)}
+              <Autocomplete.Item value={item}>{item.label}</Autocomplete.Item>
+            {/snippet}
+          </Autocomplete.Collection>
         </Autocomplete.Group>
       {/each}
     </Autocomplete.List>
@@ -317,19 +319,21 @@
 <p>Group items into categories using <code>Autocomplete.Group</code> and <code>Autocomplete.GroupLabel</code>.</p>
 <ComponentExample code={groupedCode}>
   <Autocomplete items={servers} bind:value={groupedValue}>
-      <Autocomplete.InputGroup placeholder="Select region…" />
-      <Autocomplete.Content>
-        <Autocomplete.List>
-          {#each servers as group (group.value)}
-            <Autocomplete.Group>
-              <Autocomplete.GroupLabel>{group.value}</Autocomplete.GroupLabel>
-              {#each group.items as item (item.value)}
+    <Autocomplete.InputGroup placeholder="Select region…" />
+    <Autocomplete.Content>
+      <Autocomplete.List>
+        {#each servers as group (group.value)}
+          <Autocomplete.Group items={group.items}>
+            <Autocomplete.GroupLabel>{group.value}</Autocomplete.GroupLabel>
+            <Autocomplete.Collection>
+              {#snippet render(item)}
                 <Autocomplete.Item value={item}>{item.label}</Autocomplete.Item>
-              {/each}
-            </Autocomplete.Group>
-          {/each}
-        </Autocomplete.List>
-      </Autocomplete.Content>
+              {/snippet}
+            </Autocomplete.Collection>
+          </Autocomplete.Group>
+        {/each}
+      </Autocomplete.List>
+    </Autocomplete.Content>
   </Autocomplete>
 </ComponentExample>
 

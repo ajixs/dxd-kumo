@@ -2,7 +2,7 @@
   // AutocompleteGroup — port of upstream Autocomplete.Group.
   // Iterator mode (items + label) iterates the items that pass the filter;
   // manual mode (children) renders once — the consumer provides its own GroupLabel.
-  import { getContext } from 'svelte';
+  import { getContext, setContext } from 'svelte';
   import { Combobox as BitsCombobox } from 'bits-ui';
   import { cn } from '../../utils/cn.js';
   import AutocompleteItem from './AutocompleteItem.svelte';
@@ -36,6 +36,12 @@
     if (item && typeof item === 'object') return item.value ?? item.label ?? index;
     return item ?? index;
   }
+
+  // Expose this group's items so <Autocomplete.Collection> can iterate them
+  // (parity upstream `AutocompleteBase.Collection`, which reads the parent Group).
+  setContext('kumo-autocomplete-group', {
+    get items() { return source; },
+  });
 </script>
 
 <BitsCombobox.Group

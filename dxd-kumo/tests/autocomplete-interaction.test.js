@@ -308,3 +308,64 @@ describe('Autocomplete doc — code examples are Svelte, not React', () => {
     expect(DOC).not.toContain('Please select a valid country');
   });
 });
+
+describe('Autocomplete — every documented part exists and is exported', () => {
+  const DOC = readFileSync(
+    join(process.cwd(), 'src/lib/docs/AutocompleteDoc.svelte'),
+    'utf8'
+  );
+
+  it('every Autocomplete.X named in the docs resolves on the compound', () => {
+    // The "Additional Sub-components" list names Collection, Separator, etc. If a
+    // part is documented but missing, users copy an import that is undefined.
+    const refs = new Set(
+      [...DOC.matchAll(/Autocomplete\.([A-Z]\w+|useFilter)/g)].map((m) => m[1])
+    );
+    expect(refs.size).toBeGreaterThan(5);
+    const missing = [...refs].filter((r) => Autocomplete[r] === undefined).sort();
+    expect(missing, `documented but missing: ${missing.join(', ')}`).toEqual([]);
+  });
+
+  it('Collection is exported from all three surfaces', async () => {
+    // AGENTS.md: compound file, index.js barrel, and components/<name>.js must
+    // all agree, or one import path silently yields undefined.
+    expect(Autocomplete.Collection).toBeTruthy();
+
+    const barrel = await import('../src/lib/custom/index.js');
+    expect(barrel.AutocompleteCollection).toBeTruthy();
+
+    const granular = await import('../src/lib/components/autocomplete.js');
+    expect(granular.AutocompleteCollection).toBeTruthy();
+  });
+
+  it('every code snippet compiles as Svelte', async () => {
+    const { compile } = await import('svelte/compiler');
+    const snippets = [...DOC.matchAll(/const (\w+Code) = `([\s\S]*?)`;/g)];
+    expect(snippets.length).toBeGreaterThan(5);
+
+    const PRELUDE = `<script>
+      import { Autocomplete } from '@dxd/kumo';
+      const fruits = ['Apple'];
+      const languages = [{ value: 'en', label: 'English', emoji: 'x' }];
+      const countries = [{ code: 'us', label: 'United States' }];
+      const servers = [{ value: 'NA', items: [{ value: 'a', label: 'A' }] }];
+      const results = [];
+      const filter = () => true;
+    <\/script>
+    `;
+
+    const broken = [];
+    for (const [, name, raw] of snippets) {
+      const code = raw.replace(/\\\//g, '/');
+      // A bare import line is not a component.
+      if (/^\s*import\s/.test(code.trim()) && code.trim().split('\n').length === 1) continue;
+      const body = /<script>/.test(code) ? code : PRELUDE + code;
+      try {
+        compile(body, { generate: 'client' });
+      } catch (e) {
+        broken.push(`${name}: ${e.message.split('\n')[0]}`);
+      }
+    }
+    expect(broken, broken.join('\n')).toEqual([]);
+  });
+});

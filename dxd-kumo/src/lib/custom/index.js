@@ -319,6 +319,7 @@ import AutocompleteGroupLabel from './AutocompleteGroupLabel.svelte';
 import AutocompleteGroup from './AutocompleteGroup.svelte';
 import AutocompleteSeparator from './AutocompleteSeparator.svelte';
 import AutocompleteEmpty from './AutocompleteEmpty.svelte';
+import AutocompleteCollection from './AutocompleteCollection.svelte';
 
 const Autocomplete = Object.assign(AutocompleteRoot, {
   InputGroup: AutocompleteInputGroup,
@@ -329,6 +330,8 @@ const Autocomplete = Object.assign(AutocompleteRoot, {
   Group: AutocompleteGroup,
   Separator: AutocompleteSeparator,
   Empty: AutocompleteEmpty,
+  // Parity upstream `Collection: AutocompleteBase.Collection`.
+  Collection: AutocompleteCollection,
   // Parity upstream `useFilter: AutocompleteBase.useFilter`.
   useFilter: comboboxUseFilter,
 });
@@ -342,6 +345,7 @@ export {
   AutocompleteGroup,
   AutocompleteSeparator,
   AutocompleteEmpty,
+  AutocompleteCollection,
 };
 export {
   autocompleteVariants,
