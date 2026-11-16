@@ -329,6 +329,8 @@ const Autocomplete = Object.assign(AutocompleteRoot, {
   Group: AutocompleteGroup,
   Separator: AutocompleteSeparator,
   Empty: AutocompleteEmpty,
+  // Parity upstream `useFilter: AutocompleteBase.useFilter`.
+  useFilter: comboboxUseFilter,
 });
 export {
   Autocomplete,

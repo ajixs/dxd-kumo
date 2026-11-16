@@ -8,6 +8,7 @@ import AutocompleteGroupLabel from './AutocompleteGroupLabel.svelte';
 import AutocompleteGroup from './AutocompleteGroup.svelte';
 import AutocompleteSeparator from './AutocompleteSeparator.svelte';
 import AutocompleteEmpty from './AutocompleteEmpty.svelte';
+import { useFilter } from './combobox-filter.js';
 
 export const Autocomplete = Object.assign(AutocompleteRoot, {
   InputGroup: AutocompleteInputGroup,
@@ -18,6 +19,9 @@ export const Autocomplete = Object.assign(AutocompleteRoot, {
   Group: AutocompleteGroup,
   Separator: AutocompleteSeparator,
   Empty: AutocompleteEmpty,
+  // Parity upstream `useFilter: AutocompleteBase.useFilter` — the docs teach
+  // `const { contains } = Autocomplete.useFilter()`, so it must exist.
+  useFilter,
 });
 
 export default Autocomplete;

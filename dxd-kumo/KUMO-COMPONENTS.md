@@ -96,7 +96,7 @@ import Autocomplete from '@dxd/kumo/components/autocomplete';
 <details><summary>Part props</summary>
 
 - **`Autocomplete.InputGroup`** — Text input trigger of the autocomplete. Registers itself as the floating-layer anchor.
-  - placeholder: string · disabled: boolean · class: string
+  - placeholder: string · size: "xs" | "sm" | "base" | "lg" = "base" · disabled: boolean · class: string
 - **`Autocomplete.Content`** — Dropdown container (Portal + Content). Default max height is min(available height, 24rem); min-width matches the anchor.
   - children (required): Snippet · align: "start" | "center" | "end" = "start" · alignOffset: number · side: "top" | "bottom" | "left" | "right" = "bottom" · sideOffset: number = 4 · container: HTMLElement · class: string
 - **`Autocomplete.Item`** — Individual selectable suggestion row. Shows a check icon when selected.

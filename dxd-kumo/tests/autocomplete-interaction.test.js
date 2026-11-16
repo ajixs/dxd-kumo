@@ -2,6 +2,9 @@ import { describe, it, expect } from 'vitest';
 import { render, fireEvent } from '@testing-library/svelte';
 import Autocomplete from '../src/lib/custom/Autocomplete.svelte';
 import EmptyHost from './AutocompleteEmptyHost.svelte';
+import Host from './AutocompleteSizeHost.svelte';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 
 const fruits = ['Apple', 'Apricot', 'Avocado', 'Banana', 'Blackberry'];
 
@@ -53,7 +56,7 @@ describe('Autocomplete render', () => {
     unmount();
   });
 
-  it('applies size class to the input', async () => {
+  it('applies size class from the root size prop', async () => {
     const sizes = { xs: 'h-5', sm: 'h-6.5', base: 'h-9', lg: 'h-10' };
     for (const [size, cls] of Object.entries(sizes)) {
       const { container, unmount } = render(Autocomplete, {
@@ -240,5 +243,68 @@ describe('Autocomplete interaction', () => {
     expect(document.querySelectorAll('[role="option"]').length).toBe(1);
 
     unmount();
+  });
+});
+
+describe('Autocomplete — upstream API parity', () => {
+  it('exposes useFilter on the compound (docs teach it)', () => {
+    // Upstream: `useFilter: AutocompleteBase.useFilter`. The Filtering section
+    // tells users to write `const { contains } = Autocomplete.useFilter()`, so
+    // this must exist or that documented snippet throws.
+    expect(typeof Autocomplete.useFilter).toBe('function');
+  });
+
+  it('useFilter matches accents, unlike a naive toLowerCase', () => {
+    const { contains } = Autocomplete.useFilter();
+    expect(contains('Čeština', 'cestina')).toBe(true);
+    expect(contains('Español', 'espanol')).toBe(true);
+    expect(contains('Türkçe', 'turkce')).toBe(true);
+    // the naive form is what the docs must NOT regress to
+    expect('Čeština'.toLowerCase().includes('cestina')).toBe(false);
+  });
+
+  it('InputGroup takes `size` directly, like upstream', async () => {
+    // Upstream puts size on InputGroup (not the root). Before this was fixed,
+    // <Autocomplete.InputGroup size="xs"> rendered base size AND leaked
+    // size="xs" as an invalid attribute on <input>.
+    const sizes = { xs: 'h-5', sm: 'h-6.5', base: 'h-9', lg: 'h-10' };
+    for (const [size, cls] of Object.entries(sizes)) {
+      const { container, unmount } = render(Host, { props: { size } });
+      const input = container.querySelector('input');
+      expect(input.classList.contains(cls), `InputGroup ${size} should have ${cls}`).toBe(true);
+      expect(input.getAttribute('size')).toBeNull();
+      unmount();
+    }
+  });
+});
+
+describe('Autocomplete doc — code examples are Svelte, not React', () => {
+  const DOC = readFileSync(
+    join(process.cwd(), 'src/lib/docs/AutocompleteDoc.svelte'),
+    'utf8'
+  );
+
+  it('shows no React-only syntax in the snippets', () => {
+    // The port translates React to Svelte (AGENTS.md: render props -> snippets,
+    // hooks -> runes). Showing `{(item) => <Item/>}` or `onValueChange` gives
+    // users code that cannot run.
+    for (const bad of ['useCallback', 'onValueChange={', '{(item) =>', '{(group) =>', 'servers.map(']) {
+      expect(DOC, `snippet still uses ${bad}`).not.toContain(bad);
+    }
+  });
+
+  it('shows the Svelte snippet + bind:value forms instead', () => {
+    expect(DOC).toContain('{#snippet render(item)}');
+    expect(DOC).toContain('bind:value');
+  });
+
+  it('shows size on InputGroup, matching the prose and the live demo', () => {
+    expect(DOC).toContain('Autocomplete.InputGroup size="xs"');
+    expect(DOC).toContain('Autocomplete.InputGroup size="lg"');
+  });
+
+  it('keeps the upstream error message verbatim', () => {
+    expect(DOC).toContain('Please enter a valid country');
+    expect(DOC).not.toContain('Please select a valid country');
   });
 });

@@ -8,6 +8,10 @@
 
   let {
     placeholder = undefined,
+    // Upstream `InputGroup` takes `size` as a DIRECT prop (it does not read it
+    // from the root). Root-level `size` is kept as the fallback so existing
+    // port code keeps working, but the explicit prop always wins.
+    size = undefined,
     class: klass = '',
     className = '',
     ...rest
@@ -23,7 +27,7 @@
 
   const inputClasses = $derived(
     cn(
-      inputVariants({ size: ctx.size, variant: ctx.hasError ? 'error' : 'default', focusIndicator: true }),
+      inputVariants({ size: size ?? ctx.size, variant: ctx.hasError ? 'error' : 'default', focusIndicator: true }),
       'w-full',
       'disabled:cursor-not-allowed',
       klass,
