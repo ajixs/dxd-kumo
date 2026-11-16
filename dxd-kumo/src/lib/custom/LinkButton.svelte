@@ -58,54 +58,63 @@
   {/if}
 {/snippet}
 
-{#snippet linkEl(disabledState)}
-  {#if disabledState}
-    {@const safeRest = Object.fromEntries(
-      Object.entries(rest).filter(([k]) => !k.startsWith('on') && !k.startsWith('href') && k !== 'target' && k !== 'rel')
-    )}
-    <Button
-      {shape}
-      {size}
-      {variant}
-      {title}
-      class={cn('select-text', className)}
-      data-kumo-component="LinkButton"
-      disabled
-      {...safeRest}
-    >
-      {@render iconNode()}{#if children}{@render children?.()}{/if}
-    </Button>
+{#snippet linkContent()}
+  {#if variant === 'primary' || variant === 'destructive'}
+    <span
+      aria-hidden="true"
+      class="absolute inset-0 rounded-[inherit]"
+      style="background-color: var(--kumo-button-emphasis-bg); background-image: linear-gradient(to bottom, var(--kumo-button-emphasis-gradient-start), var(--kumo-button-emphasis-gradient-end))"
+    ></span>
+    <span class="relative flex items-center gap-1.5">
+      {@render iconNode()}
+      {#if children}<span class="contents">{@render children?.()}</span>{/if}
+    </span>
   {:else}
-    <a
-      data-kumo-component="LinkButton"
-      class={linkClass}
-      {href}
-      style={mergedStyle}
-      {...externalProps}
-      {...rest}
-    >
-      {#if variant === 'primary' || variant === 'destructive'}
-        <span
-          aria-hidden="true"
-          class="absolute inset-0 rounded-[inherit]"
-          style="background-color: var(--kumo-button-emphasis-bg); background-image: linear-gradient(to bottom, var(--kumo-button-emphasis-gradient-start), var(--kumo-button-emphasis-gradient-end))"
-        ></span>
-        <span class="relative flex items-center gap-1.5">
-          {@render iconNode()}
-          {#if children}<span class="contents">{@render children?.()}</span>{/if}
-        </span>
-      {:else}
-        {@render iconNode()}
-        {#if children}<span class="contents">{@render children?.()}</span>{/if}
-      {/if}
-    </a>
+    {@render iconNode()}
+    {#if children}<span class="contents">{@render children?.()}</span>{/if}
   {/if}
 {/snippet}
 
-{#if typeof title === 'string' && title && !disabled}
-  <Tooltip content={title}>
-    {@render linkEl(false)}
-  </Tooltip>
+<!-- The anchor itself must be the tooltip trigger: wrapping it in Tooltip's
+     default `<button>` trigger nests an anchor inside a button, which is
+     invalid HTML and makes the link unclickable (no navigation). Same
+     `child={...}` pattern as Button.svelte. -->
+{#snippet anchorEl({ props } = {})}
+  <a
+    {...props}
+    data-kumo-component="LinkButton"
+    class={cn(linkClass, props?.class)}
+    {href}
+    style={mergedStyle}
+    {...externalProps}
+    {...rest}
+  >
+    {@render linkContent()}
+  </a>
+{/snippet}
+
+{#snippet disabledEl()}
+  {@const safeRest = Object.fromEntries(
+    Object.entries(rest).filter(([k]) => !k.startsWith('on') && !k.startsWith('href') && k !== 'target' && k !== 'rel')
+  )}
+  <Button
+    {shape}
+    {size}
+    {variant}
+    {title}
+    class={cn('select-text', className)}
+    data-kumo-component="LinkButton"
+    disabled
+    {...safeRest}
+  >
+    {@render iconNode()}{#if children}{@render children?.()}{/if}
+  </Button>
+{/snippet}
+
+{#if disabled}
+  {@render disabledEl()}
+{:else if typeof title === 'string' && title}
+  <Tooltip content={title} child={anchorEl} />
 {:else}
-  {@render linkEl(disabled)}
+  {@render anchorEl()}
 {/if}

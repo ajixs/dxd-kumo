@@ -14,6 +14,8 @@
   const iconSize = $derived(size === 'sm' ? 'size-4' : size === 'lg' ? 'size-5' : 'size-4.5');
 </script>
 
-<Button shape="square" aria-label={ariaLabel} {size} loading={loading} class={className} {...rest}>
+<!-- Upstream only animates the icon for `loading`; it does not forward it to
+     Button, so the button stays enabled and shows no second spinner. -->
+<Button shape="square" aria-label={ariaLabel} {size} class={className} {...rest}>
   <Icon name="refresh" size={16} class={cn(iconSize, loading && 'animate-refresh')} />
 </Button>

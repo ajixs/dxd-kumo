@@ -1,7 +1,7 @@
 <script>
   import Button from '../custom/Button.svelte';
   import LinkButton from '../custom/LinkButton.svelte';
-  import RefreshButton from '../custom/RefreshButton.svelte';
+  import Icon from '../custom/Icon.svelte';
   import Snippet from './Snippet.svelte';
   import PropsTable from './PropsTable.svelte';
   import ComponentExample from './ComponentExample.svelte';
@@ -9,49 +9,105 @@
   const barrelCode = `import { Button } from '@dxd/kumo';`;
   const granularCode = `import { Button } from '@dxd/kumo/components/button';`;
   const usageCode = `<Button variant="secondary">Click me</Button>`;
-  const basicCode = `<Button variant="secondary">Button</Button>
-<Button variant="secondary" shape="square" icon="+" aria-label="Add" />`;
+  const basicCode = `{#snippet plusIcon()}
+  <Icon name="plus" size={16} />
+{/snippet}
+
+<div class="flex flex-wrap items-center gap-2">
+  <Button variant="secondary">Button</Button>
+  <Button variant="secondary" shape="square" icon={plusIcon} aria-label="Add" />
+</div>`;
   const primaryCode = `<Button variant="primary">Primary</Button>`;
   const secondaryCode = `<Button variant="secondary">Secondary</Button>`;
   const ghostCode = `<Button variant="ghost">Ghost</Button>`;
   const destructiveCode = `<Button variant="destructive">Destructive</Button>`;
   const outlineCode = `<Button variant="outline">Outline</Button>`;
   const secondaryDestructiveCode = `<Button variant="secondary-destructive">Secondary Destructive</Button>`;
-  const sizesCode = `<Button size="xs" variant="secondary">Extra Small</Button>
-<Button size="sm" variant="secondary">Small</Button>
-<Button size="base" variant="secondary">Base</Button>
-<Button size="lg" variant="secondary">Large</Button>`;
-  const withIconCode = `<Button variant="secondary" icon="+">Create Worker</Button>`;
-  const iconOnlyCode = `<Button variant="secondary" shape="square" icon="+" aria-label="Add item" />
-<Button variant="secondary" shape="circle" icon="+" aria-label="Add item" />`;
-  const loadingCode = `<Button loading>Loading...</Button>
-<Button variant="primary" loading>Saving...</Button>`;
-  const disabledCode = `<Button disabled>Disabled</Button>
-<Button variant="secondary" title="You need edit access" disabled>Disabled with tooltip</Button>`;
-  const titleCode = `<Button variant="secondary" title="Create a new Worker">Create Worker</Button>
-<Button variant="secondary" shape="square" icon="+" aria-label="Add item" title="Add item" />`;
-  const linkCode = `<LinkButton href="/components/link" variant="secondary">Docs</LinkButton>
-<LinkButton href="https://example.com" external>Visit Site</LinkButton>`;
-  const linkTooltipCode = `<LinkButton href="/components/link" variant="secondary" title="Go to docs">Docs with tooltip</LinkButton>`;
-  const disabledLinkCode = `<LinkButton href="/components/link" variant="secondary" disabled>Disabled link</LinkButton>
-<LinkButton href="/components/link" variant="secondary" disabled title="You need edit access to continue">Disabled with tooltip</LinkButton>`;
-  const refreshCode = `<RefreshButton />
-<RefreshButton loading />`;
+  const sizesCode = `<div class="flex flex-wrap items-center gap-3">
+  <Button size="xs" variant="secondary">Extra Small</Button>
+  <Button size="sm" variant="secondary">Small</Button>
+  <Button size="base" variant="secondary">Base</Button>
+  <Button size="lg" variant="secondary">Large</Button>
+</div>`;
+  const withIconCode = `{#snippet plusIcon()}
+  <Icon name="plus" size={16} />
+{/snippet}
+
+<Button variant="secondary" icon={plusIcon}>Create Worker</Button>`;
+  const iconOnlyCode = `{#snippet plusIcon()}
+  <Icon name="plus" size={16} />
+{/snippet}
+
+<div class="flex flex-wrap items-center gap-3">
+  <Button variant="secondary" shape="square" icon={plusIcon} aria-label="Add item" />
+  <Button variant="secondary" shape="circle" icon={plusIcon} aria-label="Add item" />
+</div>`;
+  const loadingCode = `<Button variant="primary" loading>Loading...</Button>`;
+  const disabledCode = `<Button variant="secondary" disabled>Disabled</Button>`;
+  const titleCode = `{#snippet plusIcon()}
+  <Icon name="plus" size={16} />
+{/snippet}
+
+<div class="flex flex-wrap items-center gap-3">
+  <Button variant="secondary" title="Create a new Worker">Create Worker</Button>
+  <Button
+    variant="secondary"
+    shape="square"
+    icon={plusIcon}
+    aria-label="Add item"
+    title="Add item"
+  />
+  <Button variant="secondary" title="You need edit access to create a Worker" disabled>
+    Create Worker
+  </Button>
+</div>`;
+  const linkCode = `{#snippet externalIcon()}
+  <Icon name="arrow-square-out" size={16} />
+{/snippet}
+
+<div class="flex flex-wrap items-center gap-3">
+  <LinkButton href="/components/link" variant="secondary">Read Link docs</LinkButton>
+  <LinkButton
+    href="https://developers.cloudflare.com"
+    variant="ghost"
+    icon={externalIcon}
+    external
+  >
+    Cloudflare Docs
+  </LinkButton>
+</div>`;
+  const linkTooltipCode = `<LinkButton href="/components/link" variant="secondary" title="Opens the Link component docs">
+  Read Link docs
+</LinkButton>`;
+  const disabledLinkCode = `<div class="flex flex-wrap items-center gap-3">
+  <LinkButton href="/components/link" variant="secondary" disabled>Disabled link</LinkButton>
+  <LinkButton
+    href="/components/link"
+    variant="secondary"
+    disabled
+    title="You need edit access to continue"
+  >
+    Disabled with tooltip
+  </LinkButton>
+</div>`;
 </script>
+
+{#snippet plusIcon()}
+  <Icon name="plus" size={16} />
+{/snippet}
+
+{#snippet externalIcon()}
+  <Icon name="arrow-square-out" size={16} />
+{/snippet}
 
 <h1>Button</h1>
 <p>Displays a button or a component that looks like a button.</p>
 
-<ComponentExample code={basicCode} controlled>
-  {#snippet children({ parsed })}
-    <Button variant={parsed[0]?.props.variant ?? 'secondary'}>{parsed[0]?.text ?? 'Button'}</Button>
-    <Button
-      variant={parsed[1]?.props.variant ?? 'secondary'}
-      shape={parsed[1]?.props.shape ?? 'square'}
-      icon={parsed[1]?.props.icon ?? '+'}
-      aria-label={parsed[1]?.props['aria-label'] ?? 'Add'}
-    />
-  {/snippet}
+<ComponentExample code={basicCode}>
+  <div class="flex flex-wrap items-center gap-2">
+    <Button variant="secondary">Button</Button>
+    <Button variant="secondary" shape="square" icon={plusIcon} aria-label="Add" />
+  </div>
 </ComponentExample>
 
 <h2>Installation</h2>
@@ -100,71 +156,92 @@
 </ComponentExample>
 
 <h3>Sizes</h3>
-<ComponentExample code={sizesCode} controlled>
-  <Button size="xs" variant="secondary">Extra Small</Button>
-  <Button size="sm" variant="secondary">Small</Button>
-  <Button size="base" variant="secondary">Base</Button>
-  <Button size="lg" variant="secondary">Large</Button>
+<ComponentExample code={sizesCode}>
+  <div class="flex flex-wrap items-center gap-3">
+    <Button size="xs" variant="secondary">Extra Small</Button>
+    <Button size="sm" variant="secondary">Small</Button>
+    <Button size="base" variant="secondary">Base</Button>
+    <Button size="lg" variant="secondary">Large</Button>
+  </div>
 </ComponentExample>
 
 <h3>With Icon</h3>
-<ComponentExample code={withIconCode} controlled>
-  <Button variant="secondary" icon="+">Create Worker</Button>
+<ComponentExample code={withIconCode}>
+  <Button variant="secondary" icon={plusIcon}>Create Worker</Button>
 </ComponentExample>
 
 <h3>Icon Only</h3>
 <p>For icon-only buttons, use <code>shape="square"</code> or <code>shape="circle"</code> with the <code>icon</code> prop. Always include <code>aria-label</code> for accessibility.</p>
-<ComponentExample code={iconOnlyCode} controlled>
-  <Button variant="secondary" shape="square" icon="+" aria-label="Add item" />
-  <Button variant="secondary" shape="circle" icon="+" aria-label="Add item" />
+<ComponentExample code={iconOnlyCode}>
+  <div class="flex flex-wrap items-center gap-3">
+    <Button variant="secondary" shape="square" icon={plusIcon} aria-label="Add item" />
+    <Button variant="secondary" shape="circle" icon={plusIcon} aria-label="Add item" />
+  </div>
 </ComponentExample>
 
 <h3>Loading State</h3>
 <ComponentExample code={loadingCode} controlled>
-  <Button loading>Loading...</Button>
-  <Button variant="primary" loading>Saving...</Button>
+  <Button variant="primary" loading>Loading...</Button>
 </ComponentExample>
 
 <h3>Disabled State</h3>
 <ComponentExample code={disabledCode} controlled>
-  <Button disabled>Disabled</Button>
-  <Button variant="secondary" title="You need edit access" disabled>Disabled with tooltip</Button>
+  <Button variant="secondary" disabled>Disabled</Button>
 </ComponentExample>
 
 <h3>Title</h3>
-<ComponentExample code={titleCode} controlled>
-  <Button variant="secondary" title="Create a new Worker">Create Worker</Button>
-  <Button variant="secondary" shape="square" icon="+" aria-label="Add item" title="Add item" />
+<ComponentExample code={titleCode}>
+  <div class="flex flex-wrap items-center gap-3">
+    <Button variant="secondary" title="Create a new Worker">Create Worker</Button>
+    <Button
+      variant="secondary"
+      shape="square"
+      icon={plusIcon}
+      aria-label="Add item"
+      title="Add item"
+    />
+    <Button variant="secondary" title="You need edit access to create a Worker" disabled>
+      Create Worker
+    </Button>
+  </div>
 </ComponentExample>
 
 <h3>Link as Button</h3>
-<ComponentExample code={linkCode} controlled>
-  <LinkButton href="/components/link" variant="secondary">Docs</LinkButton>
-  <LinkButton href="https://example.com" external>Visit Site</LinkButton>
+<ComponentExample code={linkCode}>
+  <div class="flex flex-wrap items-center gap-3">
+    <LinkButton href="/components/link" variant="secondary">Read Link docs</LinkButton>
+    <LinkButton
+      href="https://developers.cloudflare.com"
+      variant="ghost"
+      icon={externalIcon}
+      external
+    >
+      Cloudflare Docs
+    </LinkButton>
+  </div>
 </ComponentExample>
 
 <h3>Link with Tooltip</h3>
-<ComponentExample code={linkTooltipCode} controlled>
-  <LinkButton href="/components/link" variant="secondary" title="Go to docs">Docs with tooltip</LinkButton>
+<ComponentExample code={linkTooltipCode}>
+  <LinkButton href="/components/link" variant="secondary" title="Opens the Link component docs">
+    Read Link docs
+  </LinkButton>
 </ComponentExample>
 
 <h3>Disabled Link</h3>
-<ComponentExample code={disabledLinkCode} controlled>
-  <LinkButton href="/components/link" variant="secondary" disabled>Disabled link</LinkButton>
-  <LinkButton href="/components/link" variant="secondary" disabled title="You need edit access to continue">Disabled with tooltip</LinkButton>
-</ComponentExample>
-
-<h3>Refresh Button</h3>
-<ComponentExample code={refreshCode} controlled>
-  <RefreshButton />
-  <RefreshButton loading />
+<ComponentExample code={disabledLinkCode}>
+  <div class="flex flex-wrap items-center gap-3">
+    <LinkButton href="/components/link" variant="secondary" disabled>Disabled link</LinkButton>
+    <LinkButton
+      href="/components/link"
+      variant="secondary"
+      disabled
+      title="You need edit access to continue"
+    >
+      Disabled with tooltip
+    </LinkButton>
+  </div>
 </ComponentExample>
 
 <h2>API Reference</h2>
 <PropsTable component="Button" />
-
-<h3>LinkButton</h3>
-<PropsTable component="LinkButton" />
-
-<h3>RefreshButton</h3>
-<PropsTable component="RefreshButton" />
