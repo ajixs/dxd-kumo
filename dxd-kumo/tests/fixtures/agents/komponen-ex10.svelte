@@ -1,17 +1,11 @@
 <script>
-  import { Chart } from '@dxd/kumo';
-  import * as echarts from 'echarts/core';
-  import { BarChart } from 'echarts/charts';
-  import { GridComponent } from 'echarts/components';
-  import { CanvasRenderer } from 'echarts/renderers';
-
-  echarts.use([BarChart, GridComponent, CanvasRenderer]);
-
-  const options = {
-    xAxis: { type: 'category', data: ['A', 'B', 'C'] },
-    yAxis: { type: 'value' },
-    series: [{ type: 'bar', data: [10, 20, 15] }],
-  };
+  import { Button, Icon } from '@dxd/kumo';
 </script>
 
-<Chart {echarts} {options} height={320} />
+{#snippet plusIcon()}
+  <Icon name="plus" size={16} />
+{/snippet}
+
+<Button variant="primary">Save</Button>
+<Button variant="secondary" icon={plusIcon}>Create Worker</Button>
+<Button variant="secondary" shape="square" icon={plusIcon} aria-label="Add item" />

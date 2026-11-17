@@ -1,6 +1,13 @@
 <script>
-  import { ChartLegend } from '@dxd/kumo';
+  import { LinkButton, Icon } from '@dxd/kumo';
 </script>
 
-<ChartLegend name="P99" value="124" unit="ms" color="#F6821F" variant="large" />
-<ChartLegend name="P95" value="76" unit="ms" color="#3B82F6" variant="small" />
+{#snippet externalIcon()}
+  <Icon name="arrow-square-out" size={16} />
+{/snippet}
+
+<LinkButton href="/components/link" variant="secondary">Read docs</LinkButton>
+<LinkButton href="https://developers.cloudflare.com" variant="ghost"
+  icon={externalIcon} external>
+  Cloudflare Docs
+</LinkButton>

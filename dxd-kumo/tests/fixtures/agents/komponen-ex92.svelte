@@ -1,5 +1,7 @@
 <script>
-  import { Meter } from '@dxd/kumo';
+  import { Loader } from '@dxd/kumo';
 </script>
 
-<Meter label="Storage used" value={65} />
+<Loader size="sm" />
+<Loader size="lg" />
+<Loader size={48} />

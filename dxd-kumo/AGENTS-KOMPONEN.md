@@ -173,6 +173,95 @@ Bagian granular tersedia sebagai `Banner.Root` dan `Banner.Action`.
 Banner tidak memasang `data-kumo-component` di root-nya. Ini disengaja; jangan
 menambahkannya.
 
+### Ukuran
+
+| Nilai | Padding | Teks | Perataan |
+| --- | --- | --- | --- |
+| `base` | `px-4 py-3` | `text-base` | `items-start` |
+| `sm` | `px-3 py-2` | `text-sm` | `items-center` |
+
+Pakai `size="sm"` di dalam dialog dan konteks sempit. Di ukuran itu, kontennya
+dipusatkan vertikal, bukan disejajarkan ke atas.
+
+### Aksi: Link atau Banner.Action
+
+```svelte
+<script>
+  import { Banner, Link } from '@dxd/kumo';
+</script>
+
+<Banner size="sm" description="A DNS record already exists in this zone.">
+  {#snippet action()}
+    <Link href="#">Manage DNS</Link>
+  {/snippet}
+</Banner>
+```
+
+| Cara | Hasil |
+| --- | --- |
+| `<Link>` di dalam `action` | Inline, menyambung dengan deskripsi |
+| `<Banner.Action>` | Tombol di ujung kanan banner |
+
+Pakai `Link` kalau aksinya terasa sebagai bagian kalimat. Pakai `Banner.Action`
+kalau butuh penekanan lebih.
+
+`Banner.Action` menerima `variant` (`primary`, `secondary`, `ghost`) dan `icon`
+berupa snippet. Untuk aksi ikon saja, sertakan `aria-label`:
+
+```svelte
+<script>
+  import { Banner, Icon } from '@dxd/kumo';
+</script>
+
+<Banner title="Update available" description="A new version is ready to install.">
+  {#snippet action()}
+    <Banner.Action>Update</Banner.Action>
+    <Banner.Action variant="ghost" aria-label="Dismiss">
+      {#snippet icon()}<Icon name="x" />{/snippet}
+    </Banner.Action>
+  {/snippet}
+</Banner>
+```
+
+### Mengumumkan banner ke screen reader
+
+**`Banner` tidak punya `role` dan tidak punya `aria-live`.** Itu disengaja, dan
+sama dengan acuan React-nya.
+
+- Banner yang **sudah ada saat halaman dimuat** dibaca screen reader dalam urutan
+  dokumen. Ini kasus yang benar untuk tanpa `role`.
+- Banner yang **muncul setelah aksi pengguna** — biasanya `variant="error"` —
+  tidak diumumkan siapa pun kecuali kamu menyatakannya.
+
+Bungkus sendiri di tempat pakai:
+
+```svelte
+<script>
+  import { Banner } from '@dxd/kumo';
+</script>
+
+<div role="alert">
+  <Banner variant="error" title="Save failed" description="Please try again." />
+</div>
+```
+
+| Kebutuhan | Atribut |
+| --- | --- |
+| Kegagalan | `role="alert"` |
+| Pembaruan rutin | `role="status"` |
+
+**Jangan memberi `role` pada banner yang selalu ada.** `role="alert"` pada konten
+statis menyala saat halaman dimuat dan terbaca sebagai gangguan.
+
+`DeleteResource` di paket ini memakai pola itu untuk `errorMessage`-nya.
+
+### Aksesibilitas
+
+- Ikon di dalam banner diberi `aria-hidden="true"`, jadi tidak dibacakan.
+- Judul dirender sebagai teks tebal, bukan heading, jadi tidak masuk outline
+  dokumen. Kalau butuh heading, tambahkan sendiri di `title` lewat konten kustom.
+- Aksi ikon-saja wajib punya `aria-label`.
+
 ## Breadcrumbs
 
 Jejak navigasi. Bisa menampilkan ikon, dan tombol salin opsional.

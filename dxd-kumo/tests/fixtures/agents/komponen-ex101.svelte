@@ -1,19 +1,13 @@
 <script>
-  import { Pagination } from '@dxd/kumo';
+  import { Breadcrumbs, Button, PageHeader } from '@dxd/kumo';
 
-  let page = $state(1);
-  let perPage = $state(25);
+  const tabs = [{ label: 'Overview', value: 'overview' }];
 </script>
 
-<Pagination page={page} setPage={(p) => (page = p)} {perPage} totalCount={500}>
-  <Pagination.Info />
-  <Pagination.Separator />
-  <Pagination.PageSize
-    value={perPage}
-    onChange={(size) => {
-      perPage = size;
-      page = 1;
-    }}
-  />
-  <Pagination.Controls />
-</Pagination>
+{#snippet crumbs()}
+  <Breadcrumbs items={[{ label: 'Home', href: '#' }]} />
+{/snippet}
+
+<PageHeader breadcrumbs={crumbs} {tabs} defaultTab="overview">
+  <Button variant="primary">Deploy</Button>
+</PageHeader>

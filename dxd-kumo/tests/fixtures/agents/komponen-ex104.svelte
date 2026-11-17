@@ -1,10 +1,19 @@
 <script>
-  import { Radio } from '@dxd/kumo';
+  import { Pagination } from '@dxd/kumo';
 
-  let plan = $state('pro');
+  let page = $state(1);
+  let perPage = $state(25);
 </script>
 
-<Radio.Group legend="Choose a plan" value={plan} onValueChange={(v) => (plan = v)}>
-  <Radio.Item label="Free" value="free" />
-  <Radio.Item label="Pro" value="pro" />
-</Radio.Group>
+<Pagination page={page} setPage={(p) => (page = p)} {perPage} totalCount={500}>
+  <Pagination.Info />
+  <Pagination.Separator />
+  <Pagination.PageSize
+    value={perPage}
+    onChange={(size) => {
+      perPage = size;
+      page = 1;
+    }}
+  />
+  <Pagination.Controls />
+</Pagination>

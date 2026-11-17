@@ -1,16 +1,18 @@
 <script>
-  import { TableOfContents } from '@dxd/kumo';
+  import { Table } from '@dxd/kumo';
 </script>
 
-<TableOfContents>
-  <TableOfContents.List>
-    <TableOfContents.Item active href="#overview">Overview</TableOfContents.Item>
-    <TableOfContents.Group label="Examples" href="#examples">
-      <TableOfContents.Item href="#basic">Basic example</TableOfContents.Item>
-      <TableOfContents.Item href="#advanced">Advanced example</TableOfContents.Item>
-    </TableOfContents.Group>
-    <TableOfContents.Group label="Getting Started">
-      <TableOfContents.Item href="#install">Installation</TableOfContents.Item>
-    </TableOfContents.Group>
-  </TableOfContents.List>
-</TableOfContents>
+<Table layout="fixed">
+  <colgroup>
+    <col />
+    <col class="w-[150px]" />
+    <col class="w-[150px]" />
+  </colgroup>
+  <Table.Header>
+    <Table.Row>
+      <Table.Head>Subject</Table.Head>
+      <Table.Head>From</Table.Head>
+      <Table.Head>Date</Table.Head>
+    </Table.Row>
+  </Table.Header>
+</Table>

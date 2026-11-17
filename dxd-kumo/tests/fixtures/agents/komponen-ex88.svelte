@@ -1,5 +1,7 @@
 <script>
-  import { Loader } from '@dxd/kumo';
+  import { Link } from '@dxd/kumo';
 </script>
 
-<Loader />
+<Link href="https://cloudflare.com" target="_blank" rel="noopener noreferrer">
+  Visit Cloudflare <Link.ExternalIcon />
+</Link>

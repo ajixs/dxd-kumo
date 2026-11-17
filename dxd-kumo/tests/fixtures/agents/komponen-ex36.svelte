@@ -1,10 +1,10 @@
 <script>
-  import { Field, Input } from '@dxd/kumo';
+  import { Empty } from '@dxd/kumo';
 </script>
 
-<Field
-  label="Email"
-  error={{ message: 'Email wajib diisi', match: 'valueMissing' }}
->
-  <Input required placeholder="you@example.com" />
-</Field>
+{#snippet actions()}
+  <button type="button">Retry</button>
+  <button type="button">Go Back</button>
+{/snippet}
+
+<Empty title="No connection" description="Check your network." contents={actions} />

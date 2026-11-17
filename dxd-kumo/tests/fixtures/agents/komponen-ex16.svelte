@@ -1,17 +1,43 @@
 <script>
-  import { SankeyChart } from '@dxd/kumo';
+  import { BubbleMap } from '@dxd/kumo';
   import * as echarts from 'echarts/core';
-  import { SankeyChart as EChartsSankey } from 'echarts/charts';
+  import { MapChart, ScatterChart } from 'echarts/charts';
   import { TooltipComponent } from 'echarts/components';
   import { CanvasRenderer } from 'echarts/renderers';
 
-  echarts.use([EChartsSankey, TooltipComponent, CanvasRenderer]);
+  echarts.use([MapChart, ScatterChart, TooltipComponent, CanvasRenderer]);
 
-  const nodes = [{ name: 'Requests' }, { name: 'Cache' }, { name: 'Origin' }];
-  const links = [
-    { source: 'Requests', target: 'Cache', value: 700 },
-    { source: 'Requests', target: 'Origin', value: 300 },
+  // Bentuk minimal yang cukup untuk merender. Ganti dengan GeoJSON asli
+  // (misalnya Natural Earth) lewat fetch atau import.
+  const geoJson = {
+    type: 'FeatureCollection',
+    features: [
+      {
+        type: 'Feature',
+        properties: { name: 'Box' },
+        geometry: {
+          type: 'Polygon',
+          coordinates: [[[-20, -20], [20, -20], [20, 20], [-20, 20], [-20, -20]]],
+        },
+      },
+    ],
+  };
+
+  const locations = [
+    { city: 'San Francisco', lat: 37.77, lon: -122.42 },
+    { city: 'London', lat: 51.51, lon: -0.13 },
   ];
 </script>
 
-<SankeyChart {echarts} {nodes} {links} height={350} />
+<BubbleMap
+  {echarts}
+  {geoJson}
+  data={locations}
+  lng="lon"
+  lat="lat"
+  name="city"
+  value={() => 1}
+  minRadius={8}
+  maxRadius={8}
+  height={400}
+/>

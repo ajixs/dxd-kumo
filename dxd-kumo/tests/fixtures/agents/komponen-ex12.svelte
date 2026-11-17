@@ -1,22 +1,20 @@
 <script>
-  import { TimeseriesChart } from '@dxd/kumo';
-  import * as echarts from 'echarts/core';
-  import { LineChart } from 'echarts/charts';
-  import { GridComponent, TooltipComponent } from 'echarts/components';
-  import { CanvasRenderer } from 'echarts/renderers';
-
-  echarts.use([LineChart, GridComponent, TooltipComponent, CanvasRenderer]);
-
-  const data = [
-    { timestamp: '2024-01-01T00:00:00Z', value: 12 },
-    { timestamp: '2024-01-01T01:00:00Z', value: 18 },
-  ];
+  import { Button, ButtonGroup, DropdownMenu, Icon } from '@dxd/kumo';
 </script>
 
-<TimeseriesChart
-  {echarts}
-  {data}
-  height={300}
-  xAxisName="Time (UTC)"
-  yAxisName="Requests"
-/>
+<ButtonGroup aria-label="Deploy">
+  <Button variant="primary">Deploy</Button>
+  <DropdownMenu.Root>
+    <DropdownMenu.Trigger>
+      {#snippet render(props)}
+        <Button {...props} variant="primary" shape="square" aria-label="More deploy options">
+          <Icon name="caret-down" size={18} />
+        </Button>
+      {/snippet}
+    </DropdownMenu.Trigger>
+    <DropdownMenu.Content align="start" alignOffset={-69}>
+      <DropdownMenu.Item>Deploy to staging</DropdownMenu.Item>
+      <DropdownMenu.Item>Schedule deploy…</DropdownMenu.Item>
+    </DropdownMenu.Content>
+  </DropdownMenu.Root>
+</ButtonGroup>

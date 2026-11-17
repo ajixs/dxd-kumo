@@ -1,7 +1,9 @@
 <script>
-  import { Pagination } from '@dxd/kumo';
-
-  let page = $state(1);
+  import { Breadcrumbs, PageHeader } from '@dxd/kumo';
 </script>
 
-<Pagination {page} setPage={(p) => (page = p)} perPage={10} totalCount={100} />
+{#snippet crumbs()}
+  <Breadcrumbs items={[{ label: 'Home', href: '#' }, { label: 'Projects' }]} />
+{/snippet}
+
+<PageHeader breadcrumbs={crumbs} />

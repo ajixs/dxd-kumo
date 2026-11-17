@@ -1,12 +1,7 @@
 <script>
-  import { Collapsible } from '@dxd/kumo';
-
-  let open = $state(false);
+  import { ClipboardText } from '@dxd/kumo';
 </script>
 
-<Collapsible.Root bind:open>
-  <Collapsible.DefaultTrigger>Show details</Collapsible.DefaultTrigger>
-  <Collapsible.DefaultPanel>
-    Content with border-left accent styling.
-  </Collapsible.DefaultPanel>
-</Collapsible.Root>
+<ClipboardText text="0c239dd2" />
+<ClipboardText text="sk_live_51H8_abc123" masked />
+<ClipboardText text="sk_live_***********" textToCopy="sk_live_51H8_abc123" />

@@ -1,5 +1,7 @@
 <script>
-  import { InlineCopyText } from '@dxd/kumo';
+  import { Icon } from '@dxd/kumo';
 </script>
 
-<InlineCopyText>abc-123</InlineCopyText>
+<Icon name="check" variant="success" />
+<Icon name="info" variant="primary" />
+<Icon name="warning" variant="danger" />

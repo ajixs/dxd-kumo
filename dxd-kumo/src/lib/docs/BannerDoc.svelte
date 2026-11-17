@@ -344,5 +344,33 @@
   </Banner>
 </ComponentExample>
 
+<!--
+  Accessibility note. Banner renders a plain <div> with no role and no aria-live —
+  here and upstream. Measured in the browser across all 12 demos: no [role] and
+  no [aria-live] anywhere in the component.
+
+  That is defensible for a banner that is part of the page on load: screen readers
+  read it in document order, and role="alert" on static content fires on page load
+  and reads as noise. It is NOT defensible for a banner inserted after an action —
+  which is the common case for variant="error" — because nothing announces it.
+  DeleteResource in this package hit exactly that and wraps its own error Banner in
+  role="alert".
+
+  So the component keeps its upstream shape and the page documents the pattern.
+  This is a div, not a heading, so page parity is unchanged.
+-->
+<div class="my-6 rounded-md border border-kumo-line bg-kumo-control p-4 text-sm text-kumo-subtle">
+  <strong class="text-kumo-default">Announcing a banner:</strong> <code>Banner</code> renders a
+  plain <code>&lt;div&gt;</code> with no <code>role</code> and no <code>aria-live</code>. A banner
+  that is part of the page when it loads is read in document order, which is fine. A banner that
+  appears <em>after</em> an action — the usual case for <code>variant="error"</code> — is not
+  announced unless you say so yourself:
+  <pre class="mt-3 overflow-x-auto rounded bg-kumo-base p-3 font-mono text-xs"><code>&lt;div role="alert"&gt;
+  &lt;Banner variant="error" title="Save failed" description="Please try again." /&gt;
+&lt;/div&gt;</code></pre>
+  Use <code>role="alert"</code> for failures and <code>role="status"</code> for routine updates.
+  Do not put a role on a banner that is always present, or it will announce on every page load.
+</div>
+
 <h2>API Reference</h2>
 <PropsTable component="Banner" />

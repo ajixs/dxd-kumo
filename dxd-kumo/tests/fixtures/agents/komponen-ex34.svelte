@@ -1,7 +1,9 @@
 <script>
-  import { Field, Input } from '@dxd/kumo';
+  import { Empty, Icon } from '@dxd/kumo';
 </script>
 
-<Field label="Email" description="Used for account notifications.">
-  <Input placeholder="you@example.com" />
-</Field>
+{#snippet dbIcon()}
+  <Icon name="database" size={48} />
+{/snippet}
+
+<Empty title="No databases" icon={dbIcon} />

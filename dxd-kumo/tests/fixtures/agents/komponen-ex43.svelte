@@ -2,4 +2,4 @@
   import { Icon } from '@dxd/kumo';
 </script>
 
-<Icon name="star" class="text-kumo-subtle" />
+<Icon name="bell" size={20} />

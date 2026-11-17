@@ -1,11 +1,7 @@
 <script>
-  import { Button, Tooltip, TooltipProvider } from '@dxd/kumo';
+  import { Text } from '@dxd/kumo';
 </script>
 
-{#snippet child({ props })}
-  <Button {...props} shape="square" aria-label="Add">+</Button>
-{/snippet}
-
-<TooltipProvider>
-  <Tooltip content="Add new item" {child} />
-</TooltipProvider>
+<div class="w-64">
+  <Text truncate>This is a long piece of text that will be truncated…</Text>
+</div>

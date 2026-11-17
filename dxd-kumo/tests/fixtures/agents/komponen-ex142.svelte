@@ -1,7 +1,12 @@
 <script>
-  import { Text } from '@dxd/kumo';
+  import { Tabs } from '@dxd/kumo';
+
+  const tabs = [
+    { value: 'overview', label: 'Overview' },
+    { value: 'settings', label: 'Settings' },
+  ];
+
+  let active = $state('overview');
 </script>
 
-<div class="w-64">
-  <Text truncate>This is a long piece of text that will be truncated…</Text>
-</div>
+<Tabs {tabs} bind:value={active} />

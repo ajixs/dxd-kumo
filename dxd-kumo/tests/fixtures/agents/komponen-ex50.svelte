@@ -1,7 +1,7 @@
 <script>
-  import { DatePicker } from '@dxd/kumo';
-
-  let date = $state(undefined);
+  import { InlineCopyText } from '@dxd/kumo';
 </script>
 
-<DatePicker mode="single" bind:selected={date} />
+<InlineCopyText
+  labels={{ copyAction: 'Copy database ID', copied: 'Database ID copied' }}
+>f86b3f10-32e9-4db7-ae95-84a1b2c3d4e5</InlineCopyText>

@@ -1,20 +1,16 @@
 <script>
-  import { DropdownMenu } from '@dxd/kumo';
-
-  let language = $state('en');
+  import { Button, Dialog } from '@dxd/kumo';
 </script>
 
-<DropdownMenu.Root>
-  <DropdownMenu.Trigger>Language</DropdownMenu.Trigger>
-  <DropdownMenu.Content>
-    <DropdownMenu.Sub>
-      <DropdownMenu.SubTrigger>Language</DropdownMenu.SubTrigger>
-      <DropdownMenu.SubContent>
-        <DropdownMenu.RadioGroup bind:value={language}>
-          <DropdownMenu.RadioItem value="en">English</DropdownMenu.RadioItem>
-          <DropdownMenu.RadioItem value="de">Deutsch</DropdownMenu.RadioItem>
-        </DropdownMenu.RadioGroup>
-      </DropdownMenu.SubContent>
-    </DropdownMenu.Sub>
-  </DropdownMenu.Content>
-</DropdownMenu.Root>
+<Dialog.Root>
+  <Dialog.Trigger>
+    {#snippet render({ props })}<Button {...props}>Open</Button>{/snippet}
+  </Dialog.Trigger>
+  <Dialog class="p-6">
+    <Dialog.Title>Confirm Action</Dialog.Title>
+    <Dialog.Description>This cannot be undone.</Dialog.Description>
+    <Dialog.Close>
+      {#snippet render({ props })}<Button variant="secondary" {...props}>Close</Button>{/snippet}
+    </Dialog.Close>
+  </Dialog>
+</Dialog.Root>

@@ -1,12 +1,10 @@
 <script>
-  import { Select } from '@dxd/kumo';
+  import { Radio } from '@dxd/kumo';
 
-  const fruits = [
-    { value: 'apple', label: 'Apple' },
-    { value: 'banana', label: 'Banana' },
-  ];
-
-  let value = $state('apple');
+  let plan = $state('pro');
 </script>
 
-<Select label="Fruit" items={fruits} bind:value />
+<Radio.Group legend="Choose a plan" value={plan} onValueChange={(v) => (plan = v)}>
+  <Radio.Item label="Free" value="free" />
+  <Radio.Item label="Pro" value="pro" />
+</Radio.Group>

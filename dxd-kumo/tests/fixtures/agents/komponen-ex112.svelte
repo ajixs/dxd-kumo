@@ -1,22 +1,16 @@
 <script>
-  import { Icon, Sidebar } from '@dxd/kumo';
+  import { ResourceList, Surface } from '@dxd/kumo';
 </script>
 
-{#snippet houseIcon()}<Icon name="house" size={16} />{/snippet}
+{#snippet body()}
+  <Surface class="p-6">
+    <p>Daftar resource ada di sini.</p>
+  </Surface>
+{/snippet}
 
-<Sidebar.Provider>
-  <Sidebar>
-    <Sidebar.Content>
-      <Sidebar.Group>
-        <Sidebar.GroupLabel>Overview</Sidebar.GroupLabel>
-        <Sidebar.Menu>
-          <Sidebar.MenuButton icon={houseIcon} active>Home</Sidebar.MenuButton>
-        </Sidebar.Menu>
-      </Sidebar.Group>
-    </Sidebar.Content>
-    <Sidebar.Footer>
-      <Sidebar.Trigger />
-    </Sidebar.Footer>
-  </Sidebar>
-  <main class="flex-1">Content</main>
-</Sidebar.Provider>
+<ResourceList
+  title="KV Namespaces"
+  description="Store key-value data globally with low-latency access"
+>
+  {@render body()}
+</ResourceList>

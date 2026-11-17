@@ -1,7 +1,10 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, afterEach } from 'vitest';
+import { cleanup } from '@testing-library/svelte';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { compile } from 'svelte/compiler';
+
+afterEach(cleanup);
 
 /**
  * Banner audit against upstream.
@@ -202,5 +205,119 @@ describe('Banner — snippets are self-contained and runnable', () => {
     };
     const unresolved = [...new Set(specs)].filter((s) => !resolves(s));
     expect(unresolved, `not exported: ${unresolved.join(', ')}`).toEqual([]);
+  });
+});
+
+/**
+ * Behaviour that the page documents but nothing tested.
+ *
+ * Three claims verified in the browser first, then pinned here.
+ */
+describe('Banner — documented behaviour', () => {
+  it('size="sm" really is more compact than the default', async () => {
+    const { render } = await import('@testing-library/svelte');
+    const { default: Host } = await import('./fixtures/BannerHost.svelte');
+
+    const base = render(Host, { props: { size: 'base' } });
+    const baseEl = base.container.querySelector('div[class*="flex w-full"]');
+    expect(baseEl.className).toContain('px-4');
+    expect(baseEl.className).toContain('py-3');
+    expect(baseEl.className).toContain('text-base');
+    expect(baseEl.className).toContain('items-start');
+
+    const sm = render(Host, { props: { size: 'sm' } });
+    const smEl = sm.container.querySelector('div[class*="flex w-full"]');
+    expect(smEl.className).toContain('px-3');
+    expect(smEl.className).toContain('py-2');
+    expect(smEl.className).toContain('text-sm');
+    // Compact banners centre their content instead of top-aligning it.
+    expect(smEl.className).toContain('items-center');
+  });
+
+  it('a Link action and a Banner.Action action are different elements', async () => {
+    // Prose: "prefer a Kumo Link that renders inline with the description. When
+    // greater emphasis is warranted, use Banner.Action, which renders at the
+    // trailing end." Measured in the browser: the Link sits inside the
+    // description's horizontal band (x 814 within 365..1072), while the
+    // Banner.Action button sits at the banner's trailing edge (x 1094).
+    const { render } = await import('@testing-library/svelte');
+    const { default: Host } = await import('./fixtures/BannerHost.svelte');
+
+    const link = render(Host, { props: { withLinkAction: true } });
+    expect(link.container.querySelectorAll('a').length, 'Link action is not an <a>').toBe(1);
+    expect(link.container.querySelectorAll('button').length).toBe(0);
+
+    const button = render(Host, { props: { withButtonAction: true } });
+    expect(button.container.querySelectorAll('button').length, 'Banner.Action is not a button').toBe(1);
+    expect(button.container.querySelectorAll('a').length).toBe(0);
+  });
+
+  it('the variant prop drives the colour classes', async () => {
+    const { render } = await import('@testing-library/svelte');
+    const { default: Host } = await import('./fixtures/BannerHost.svelte');
+    const expected = {
+      default: 'bg-kumo-info-tint',
+      alert: 'bg-kumo-warning-tint',
+      error: 'bg-kumo-danger-tint',
+      secondary: 'bg-kumo-contrast/5',
+    };
+    for (const [variant, cls] of Object.entries(expected)) {
+      const { container } = render(Host, { props: { variant } });
+      const el = container.querySelector('div[class*="flex w-full"]');
+      expect(el.className, `variant ${variant} missing ${cls}`).toContain(cls);
+      cleanup();
+    }
+  });
+});
+
+/**
+ * The announcement gap, documented rather than "fixed".
+ *
+ * Banner renders a plain <div> with no role and no aria-live — here and upstream.
+ * Measured in the browser across all 12 demos: zero [role] and zero [aria-live]
+ * in the component.
+ *
+ * That is the right shape for a banner that is part of the page on load: screen
+ * readers reach it in document order, and role="alert" on static content fires on
+ * page load and reads as noise. It is the wrong shape for a banner inserted after
+ * an action, which is the common case for variant="error".
+ *
+ * Adding a role unconditionally would break the static case; adding it conditionally
+ * on a prop would be a new API upstream does not have. So the component keeps its
+ * upstream shape, DeleteResource wraps its own error Banner in role="alert" at the
+ * usage site, and the Banner page documents the pattern.
+ */
+describe('Banner — the announcement gap is documented, not silently left', () => {
+  it('the component really has no role or live region', () => {
+    const src = readFileSync(join(ROOT, 'src/lib/custom/Banner.svelte'), 'utf8');
+    expect(src).not.toMatch(/\brole=/);
+    expect(src).not.toMatch(/aria-live/);
+  });
+
+  it('the page explains how to announce a dynamic banner', () => {
+    expect(MARKUP).toContain('Announcing a banner');
+    expect(MARKUP).toContain('role="alert"');
+    expect(MARKUP).toContain('role="status"');
+    expect(MARKUP).toContain('announce on every page load');
+  });
+
+  it('the note shows the wrapper pattern, not a component change', () => {
+    // The code sample must wrap <Banner> in a role="alert" div.
+    const flat = MARKUP.replace(/\s+/g, ' ');
+    expect(flat).toContain('&lt;div role="alert"&gt;');
+    expect(flat).toContain('&lt;Banner variant="error"');
+  });
+
+  it('DeleteResource really does wrap its error Banner', () => {
+    // The pattern the note recommends is the one this package uses itself.
+    const del = readFileSync(join(ROOT, 'src/lib/custom/DeleteResource.svelte'), 'utf8');
+    expect(del).toContain('role="alert"');
+    const idx = del.indexOf('role="alert"');
+    expect(del.slice(idx, idx + 600)).toContain('<Banner');
+  });
+
+  it('the note is visible, not an HTML comment', () => {
+    const withoutComments = MARKUP.replace(/<!--[\s\S]*?-->/g, '');
+    expect(withoutComments).toContain('Announcing a banner');
   });
 });

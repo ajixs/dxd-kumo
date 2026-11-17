@@ -1,7 +1,10 @@
 <script>
-  import { CodeHighlighted } from '@dxd/kumo';
+  import { Checkbox } from '@dxd/kumo';
 
-  const code = ['const a = 1;', 'const b = 2;'].join('\n');
+  let preferences = $state(['email']);
 </script>
 
-<CodeHighlighted {code} lang="ts" showLineNumbers showCopyButton />
+<Checkbox.Group bind:value={preferences}>
+  <Checkbox.Legend class="sr-only">Notification preferences</Checkbox.Legend>
+  <Checkbox.Item value="email" label="Email notifications" />
+</Checkbox.Group>
