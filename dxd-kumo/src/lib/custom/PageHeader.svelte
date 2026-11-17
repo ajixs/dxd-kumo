@@ -69,15 +69,28 @@
 >
   <div class="border-b border-kumo-line">{@render breadcrumbs?.()}</div>
 
-  {#if title || description}
-    <div class="flex flex-col gap-2 py-3 pl-3">
-      {#if title}
-        <h1 class="font-heading text-3xl font-semibold text-kumo-default">
-          {title}
-        </h1>
-      {/if}
-      {#if description}
-        <p class="max-w-prose text-base text-kumo-subtle">{description}</p>
+  {#if title || description || (children && !tabs)}
+    <div class="flex w-full items-start justify-between gap-3 py-3 pl-3">
+      <div class="flex min-w-0 flex-col gap-2">
+        {#if title}
+          <h1 class="font-heading text-3xl font-semibold text-kumo-default">
+            {title}
+          </h1>
+        {/if}
+        {#if description}
+          <p class="max-w-prose text-base text-kumo-subtle">{description}</p>
+        {/if}
+      </div>
+
+      <!--
+        Actions without a tab bar. Previously `children` was rendered only inside
+        the `{#if tabs}` block below, so a header with a title and an action
+        button silently dropped the button — no error, no warning, just a missing
+        control. The `!tabs` guard keeps children rendering exactly once: when a
+        tab bar exists, the actions live in that row instead.
+      -->
+      {#if children && !tabs}
+        <div class="flex shrink-0 items-center gap-2">{@render children()}</div>
       {/if}
     </div>
   {/if}

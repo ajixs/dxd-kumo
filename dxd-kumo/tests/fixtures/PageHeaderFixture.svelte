@@ -45,6 +45,19 @@
     </PageHeader>
   </div>
 
+  <!-- Actions WITHOUT tabs. This is the common case: a title with an action
+       button and no tab bar. It was not covered, and the component silently
+       dropped the children. -->
+  <div data-testid="title-with-actions">
+    <PageHeader
+      breadcrumbs={basicBreadcrumbs}
+      title="Targets"
+      description="Everything being monitored."
+    >
+      <Button variant="primary" size="base">Add target</Button>
+    </PageHeader>
+  </div>
+
   <div data-testid="spacing-compact">
     <PageHeader breadcrumbs={basicBreadcrumbs} spacing="compact" />
   </div>

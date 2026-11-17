@@ -73,6 +73,35 @@ describe('PageHeader web parity', () => {
     expect(basic.querySelector('[data-kumo-component="PageHeader"] > p')).toBeNull();
   });
 
+  it('renders children as actions when there are no tabs', async () => {
+    // Regression: `children` was only rendered inside the `{#if tabs}` block, so
+    // a title-with-actions header silently dropped every action button. The
+    // existing test passed because it always supplied `tabs`.
+    const { container } = render(PageHeaderFixture);
+    await tick();
+
+    const host = container.querySelector('[data-testid="title-with-actions"]');
+    const root = host.querySelector('[data-kumo-component="PageHeader"]');
+
+    expect(root.textContent).toContain('Targets');
+    const action = [...root.querySelectorAll('button')].find(
+      (button) => button.textContent.trim() === 'Add target',
+    );
+    expect(action, 'the action button must be rendered').toBeTruthy();
+  });
+
+  it('renders children exactly once when tabs are present', async () => {
+    // Guard against fixing the above by rendering children in both places.
+    const { container } = render(PageHeaderFixture);
+    await tick();
+
+    const host = container.querySelector('[data-testid="with-actions"]');
+    const buttons = [...host.querySelectorAll('button')].filter(
+      (button) => button.textContent.trim() === 'Deploy',
+    );
+    expect(buttons).toHaveLength(1);
+  });
+
   it('renders tabs and the children actions area when tabs are set', async () => {
     const { container } = render(PageHeaderFixture);
     await tick();
