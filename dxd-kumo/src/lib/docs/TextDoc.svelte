@@ -105,6 +105,12 @@
 <Text variant="mono">Monospace</Text>
 <Text variant="mono" size="lg">Monospace</Text>
 <!-- bold doesn't compile on mono -->`;
+  const headingRestrictionsCode = `<script>
+  import { Text } from "@dxd/kumo";
+<\/script>
+
+<!-- Doesn't compile: heading variants take no bold or size -->
+<Text variant="heading1" as="h1" bold>Heading 1</Text>`;
   const truncateCode = `<script>
   import { Text } from "@dxd/kumo";
 <\/script>
@@ -185,6 +191,40 @@
 
 <h2>Usage</h2>
 <Snippet code={usageCode} lang="svelte" />
+
+<div class="mt-8 space-y-4">
+  <Text variant="heading" as="h3">Semantic HTML</Text>
+  <p>
+    The <code>variant</code> prop controls visual styling only — it does not determine the HTML element rendered.
+    Heading variants <strong>require</strong> the <code>as</code> prop to avoid silently excluding real section headings from
+    the document outline. Body and monospace variants have sensible defaults (<code>&lt;p&gt;</code> and <code>&lt;span&gt;</code>
+    respectively) and accept <code>as</code> optionally.
+  </p>
+  <Snippet code={semanticCode} lang="svelte" />
+  <p>
+    The <code>as</code> prop accepts: <code>"h1"</code> through <code>"h6"</code>, <code>"p"</code>, and <code>"span"</code>.
+    Body variants default to <code>"p"</code>, monospace variants default to <code>"span"</code>,
+    and heading variants have no default — you must choose explicitly.
+  </p>
+</div>
+
+<div class="mt-8 space-y-4">
+  <Text variant="heading" as="h3">Restrictions</Text>
+  <p>
+    The <code>bold</code> and <code>size</code> props are intentionally restricted to the <code>base</code>, <code>secondary</code>, <code>success</code>, and <code>error</code> text variants.
+  </p>
+  <Snippet code={restrictionsCode} lang="svelte" />
+  <p>
+    Monospace variants (<code>mono</code> and <code>mono-secondary</code>) can only set <code>size</code> to <code>lg</code>
+    and cannot use the <code>bold</code> prop:
+  </p>
+  <Snippet code={monoRestrictionsCode} lang="svelte" />
+  <p>
+    Headings (i.e. <code>heading1</code>, <code>heading2</code> and <code>heading3</code> variants) cannot use
+    these props at all:
+  </p>
+  <Snippet code={headingRestrictionsCode} lang="svelte" />
+</div>
 
 <h2>Truncate</h2>
 <p>Use the <code>truncate</code> prop to clip overflowing text with an ellipsis. This adds <code>truncate min-w-0</code> classes, which is useful when <code>Text</code> is inside a flex or grid container.</p>

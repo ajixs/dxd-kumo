@@ -2937,6 +2937,108 @@ Bentuk tiap entri `tabs`:
 | `disabled` | boolean | tidak |
 | `className` | string | tidak |
 
+## Text
+
+Tipografi: heading, body, monospace, dan warna semantik.
+
+```svelte
+<script>
+  import { Text } from '@dxd/kumo';
+</script>
+
+<Text>Your content here</Text>
+```
+
+| Prop | Nilai | Default |
+| --- | --- | --- |
+| `variant` | `heading`, `heading1`, `heading2`, `heading3`, `body`, `secondary`, `success`, `error`, `mono`, `mono-secondary` | `body` |
+| `size` | `xs`, `sm`, `base`, `lg` | `base` |
+| `bold` | boolean | `false` |
+| `truncate` | boolean | `false` |
+| `as` | `h1`–`h6`, `p`, `span` | tergantung varian |
+| `children` | snippet | — |
+| `class` | string | `''` |
+
+### `as` menentukan elemen, `variant` hanya tampilan
+
+Ini yang paling sering salah dipahami. `variant` mengatur gaya visual, bukan tag
+HTML.
+
+| Varian | Default elemen |
+| --- | --- |
+| `body`, `secondary`, `success`, `error` | `<p>` |
+| `mono`, `mono-secondary` | `<span>` |
+| `heading`, `heading1`, `heading2`, `heading3` | `<span>` |
+
+**Varian heading tidak punya default semantik.** Tanpa `as`, hasilnya `<span>`,
+jadi judulnya tidak masuk outline dokumen dan tidak dibacakan sebagai heading.
+Selalu tentukan sendiri:
+
+```svelte
+<script>
+  import { Text } from '@dxd/kumo';
+</script>
+
+<!-- Judul halaman -->
+<Text variant="heading" size="lg" as="h1">Page Title</Text>
+
+<!-- Judul section -->
+<Text variant="heading" as="h2">Section Title</Text>
+
+<!-- Label kartu yang besar dan tebal, TAPI bukan heading -->
+<Text variant="heading" size="lg" as="span">Big bold card label</Text>
+
+<!-- Tampilan besar, semantik kecil -->
+<Text variant="heading" size="lg" as="h3">Visually large, but semantically h3</Text>
+```
+
+### Ukuran
+
+| Varian | `size="xs"` | `sm` | `base` | `lg` |
+| --- | --- | --- | --- | --- |
+| body dan copy | 12px | 13px | 14px | 16px |
+| `heading` | 16px | 16px | 16px | 20px |
+| `mono`, `mono-secondary` | 13px | 13px | 13px | 14px |
+
+Monospace sengaja satu poin lebih kecil supaya cocok secara optik dengan teks
+body.
+
+### Batasan `bold` dan `size`
+
+- `bold` hanya berpengaruh pada `body`, `secondary`, `success`, dan `error`.
+  Pada `heading` dan `mono` nilainya diabaikan diam-diam.
+- `mono` dan `mono-secondary` hanya menghormati `size="lg"`; nilai lain
+  menghasilkan 13px.
+- Varian `heading1`, `heading2`, `heading3` **deprecated**. Pakai
+  `variant="heading"` dengan `size` dan `as`.
+
+### Truncate
+
+```svelte
+<script>
+  import { Text } from '@dxd/kumo';
+</script>
+
+<div class="w-64">
+  <Text truncate>This is a long piece of text that will be truncated…</Text>
+</div>
+```
+
+Menambahkan `min-w-0 truncate`, yang perlu saat `Text` berada di dalam kontainer
+flex atau grid. Tanpa `min-w-0`, item flex menolak menyusut dan teksnya tidak
+pernah terpotong.
+
+### Catatan untuk yang mengubah CSS shell
+
+Aturan `h1`/`h2` bawaan di `src/app.css` **harus berada di dalam `@layer base`**.
+Aturan elemen tanpa layer mengalahkan apa pun di dalam `@layer utilities`, berapa
+pun spesifisitasnya. Sebelum diperbaiki, `h2 { font-size: var(--text-lg) }`
+membuat setiap demo yang merender heading asli terkunci di 16px, termasuk
+`<Text variant="heading" size="lg" as="h2">` yang seharusnya 20px.
+
+Kalau kamu menambah aturan elemen baru di `app.css`, bungkus dengan
+`@layer base` juga.
+
 ## Toast
 
 Notifikasi kecil di pojok layar, dipanggil lewat manager.

@@ -28,8 +28,15 @@ body {
 }
 main { padding: 24px; max-width: 960px; margin: 0 auto; }
 
-h1 { font-size: var(--text-4xl); font-weight: 600; }
-h2 { font-size: var(--text-lg); font-weight: 600; margin-top: 24px; }
+/* These are shell defaults for headings written directly in page markup, so
+   they belong in the `base` layer. Left unlayered they beat Tailwind's
+   `@layer utilities`, which silently killed the size of every component demo
+   that renders a real heading element — <Text variant="heading" size="lg"
+   as="h2"> measured 16px instead of 20px because this h2 rule won. */
+@layer base {
+  h1 { font-size: var(--text-4xl); font-weight: 600; }
+  h2 { font-size: var(--text-lg); font-weight: 600; margin-top: 24px; }
+}
 
 /* NOTE: bg-kumo-*, text-kumo-*, ring-kumo-*, outline-kumo-*, border-kumo-*
    utilities are auto-generated from @theme tokens in tokens.css — no manual
