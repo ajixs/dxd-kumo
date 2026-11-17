@@ -1,9 +1,12 @@
 <script>
-  import { Toasty } from '@dxd/kumo';
+  import { Tabs } from '@dxd/kumo';
 
-  let { children } = $props();
+  const tabs = [
+    { value: 'overview', label: 'Overview' },
+    { value: 'settings', label: 'Settings' },
+  ];
+
+  let active = $state('overview');
 </script>
 
-<Toasty>
-  {@render children?.()}
-</Toasty>
+<Tabs {tabs} bind:value={active} />

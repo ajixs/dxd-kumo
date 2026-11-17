@@ -98,6 +98,81 @@
   {/snippet}
 </TableOfContents.Item>`;
 
+  const interactiveCode = `<script>
+  import { TableOfContents } from '@dxd/kumo';
+
+  const headings = ['Introduction', 'Installation', 'Usage', 'API Reference', 'Examples'];
+  let active = $state('Introduction');
+<\/script>
+
+<TableOfContents>
+  <TableOfContents.Title>On this page</TableOfContents.Title>
+  <TableOfContents.List>
+    {#each headings as heading (heading)}
+      <TableOfContents.Item
+        active={heading === active}
+        onclick={() => (active = heading)}
+        class="cursor-pointer"
+      >{heading}</TableOfContents.Item>
+    {/each}
+  </TableOfContents.List>
+</TableOfContents>`;
+
+  const noActiveCode = `<script>
+  import { TableOfContents } from '@dxd/kumo';
+
+  const headings = ['Introduction', 'Installation', 'Usage', 'API Reference', 'Examples'];
+<\/script>
+
+<TableOfContents>
+  <TableOfContents.Title>On this page</TableOfContents.Title>
+  <TableOfContents.List>
+    {#each headings as heading (heading)}
+      <TableOfContents.Item class="cursor-pointer">{heading}</TableOfContents.Item>
+    {/each}
+  </TableOfContents.List>
+</TableOfContents>`;
+
+  const groupsCode = `<script>
+  import { TableOfContents } from '@dxd/kumo';
+<\/script>
+
+<TableOfContents>
+  <TableOfContents.Title>On this page</TableOfContents.Title>
+  <TableOfContents.List>
+    <TableOfContents.Item active class="cursor-pointer">Overview</TableOfContents.Item>
+    <TableOfContents.Group label="Examples" href="#examples">
+      <TableOfContents.Item class="cursor-pointer">Basic example</TableOfContents.Item>
+      <TableOfContents.Item class="cursor-pointer">Advanced example</TableOfContents.Item>
+    </TableOfContents.Group>
+    <TableOfContents.Group label="Getting Started">
+      <TableOfContents.Item class="cursor-pointer">Installation</TableOfContents.Item>
+      <TableOfContents.Item class="cursor-pointer">Configuration</TableOfContents.Item>
+    </TableOfContents.Group>
+    <TableOfContents.Group label="API" href="#api-reference">
+      <TableOfContents.Item class="cursor-pointer">Props</TableOfContents.Item>
+      <TableOfContents.Item class="cursor-pointer">Events</TableOfContents.Item>
+    </TableOfContents.Group>
+  </TableOfContents.List>
+</TableOfContents>`;
+
+  const withoutTitleCode = `<script>
+  import { TableOfContents } from '@dxd/kumo';
+
+  const headings = ['Introduction', 'Installation', 'Usage'];
+<\/script>
+
+<TableOfContents>
+  <TableOfContents.List>
+    {#each headings as heading (heading)}
+      <TableOfContents.Item
+        active={heading === 'Introduction'}
+        class="cursor-pointer"
+      >{heading}</TableOfContents.Item>
+    {/each}
+  </TableOfContents.List>
+</TableOfContents>`;
+
   const reactRouterCode = `<script>
   import { TableOfContents } from '@dxd/kumo';
 <\/script>
@@ -189,24 +264,24 @@
 <h2>Usage</h2>
 <Snippet code={usageCode} lang="svelte" />
 <p>
-  This component is purely presentational — you control `active` on each item.
-  For automatic scroll tracking, pair it with the `useTableOfContentsActiveId`
+  This component is purely presentational — you control <code>active</code> on each item.
+  For automatic scroll tracking, pair it with the <code>useTableOfContentsActiveId</code>
   hook below.
 </p>
 
 <h2>Scroll tracking</h2>
 <p>
-  `useTableOfContentsActiveId` derives the active section from scroll position:
+  <code>useTableOfContentsActiveId</code> derives the active section from scroll position:
   pass the section ids in document order and it returns the id of the topmost
-  section in view, plus a `selectSection` action that pins a clicked section
+  section in view, plus a <code>selectSection</code> action that pins a clicked section
   until the smooth scroll settles (so short sections stay highlighted after a
-  jump). Hash deep-links (`#usage`) are handled automatically. The hook is
+  jump). Hash deep-links (<code>#usage</code>) are handled automatically. The hook is
   SSR-safe — all DOM access happens in effects.
 </p>
 <Snippet code={scrollTrackingCode} lang="svelte" />
 <p>
-  Pass a `root` element to track a custom scroll container instead of the
-  viewport (and `trackHash: false` when hash navigation doesn't apply):
+  Pass a <code>root</code> element to track a custom scroll container instead of the
+  viewport (and <code>trackHash: false</code> when hash navigation doesn't apply):
 </p>
 <div class="not-prose component-example">
   <div class="component-preview">
@@ -249,116 +324,112 @@
 
 <h3>Options</h3>
 <p>
-  `ids` — section anchor ids, in document order (required). `offset` — px from
+  <code>ids</code> — section anchor ids, in document order (required). <code>offset</code> — px from
   the top of the viewport/root to the activation line, typically your fixed
-  header height (default `0`). `root` — custom scroll container (default:
-  viewport). `trackHash` — select the section from `location.hash` on load and
-  `hashchange` (default `true`).
+  header height (default <code>0</code>). <code>root</code> — custom scroll container (default:
+  viewport). <code>trackHash</code> — select the section from <code>location.hash</code> on load and
+  <code>hashchange</code> (default <code>true</code>).
 </p>
 
 <h2 id="examples">Examples</h2>
 
 <h3>Interactive</h3>
 <p>
-  Click an item to set it as active. The consumer controls state via `active`
-  and `onclick`.
+  Click an item to set it as active. The consumer controls state via <code>active</code>
+  and <code>onclick</code>.
 </p>
-<div class="not-prose component-example">
-  <div class="component-preview">
-    <div class="min-w-48">
-      <TableOfContents>
-        <TableOfContents.Title>On this page</TableOfContents.Title>
-        <TableOfContents.List>
-          {#each headings as heading (heading)}
-            <TableOfContents.Item
-              active={heading === active}
-              onclick={() => (active = heading)}
-              class="cursor-pointer"
-            >{heading}</TableOfContents.Item>
-          {/each}
-        </TableOfContents.List>
-      </TableOfContents>
-    </div>
-  </div>
+<ComponentExample code={interactiveCode}>
+<div class="min-w-48">
+  <TableOfContents>
+    <TableOfContents.Title>On this page</TableOfContents.Title>
+    <TableOfContents.List>
+      {#each headings as heading (heading)}
+        <TableOfContents.Item
+          active={heading === active}
+          onclick={() => (active = heading)}
+          class="cursor-pointer"
+        >{heading}</TableOfContents.Item>
+      {/each}
+    </TableOfContents.List>
+  </TableOfContents>
 </div>
+  
+</ComponentExample>
 
 <h3>No active item</h3>
 <p>
-  When no item has `active` set, all items show the default subtle text style
+  When no item has <code>active</code> set, all items show the default subtle text style
   with a hover indicator.
 </p>
-<div class="not-prose component-example">
-  <div class="component-preview">
-    <div class="min-w-48">
-      <TableOfContents>
-        <TableOfContents.Title>On this page</TableOfContents.Title>
-        <TableOfContents.List>
-          {#each headings as heading (heading)}
-            <TableOfContents.Item class="cursor-pointer">{heading}</TableOfContents.Item>
-          {/each}
-        </TableOfContents.List>
-      </TableOfContents>
-    </div>
-  </div>
+<ComponentExample code={noActiveCode}>
+<div class="min-w-48">
+  <TableOfContents>
+    <TableOfContents.Title>On this page</TableOfContents.Title>
+    <TableOfContents.List>
+      {#each headings as heading (heading)}
+        <TableOfContents.Item class="cursor-pointer">{heading}</TableOfContents.Item>
+      {/each}
+    </TableOfContents.List>
+  </TableOfContents>
 </div>
+  
+</ComponentExample>
 
 <h3>Groups</h3>
 <p>
-  Use `TableOfContents.Group` to organize items into labeled sections with
-  indented children. Groups support two modes: pass an `href` to make the group
+  Use <code>TableOfContents.Group</code> to organize items into labeled sections with
+  indented children. Groups support two modes: pass an <code>href</code> to make the group
   label a clickable link (like "Examples" and "API" below), or omit it for a
   plain non-interactive title (like "Getting Started").
 </p>
-<div class="not-prose component-example">
-  <div class="component-preview">
-    <div class="min-w-48">
-      <TableOfContents>
-        <TableOfContents.Title>On this page</TableOfContents.Title>
-        <TableOfContents.List>
-          <TableOfContents.Item active class="cursor-pointer">Overview</TableOfContents.Item>
-          <TableOfContents.Group label="Examples" href="#examples">
-            <TableOfContents.Item class="cursor-pointer">Basic example</TableOfContents.Item>
-            <TableOfContents.Item class="cursor-pointer">Advanced example</TableOfContents.Item>
-          </TableOfContents.Group>
-          <TableOfContents.Group label="Getting Started">
-            <TableOfContents.Item class="cursor-pointer">Installation</TableOfContents.Item>
-            <TableOfContents.Item class="cursor-pointer">Configuration</TableOfContents.Item>
-          </TableOfContents.Group>
-          <TableOfContents.Group label="API" href="#api-reference">
-            <TableOfContents.Item class="cursor-pointer">Props</TableOfContents.Item>
-            <TableOfContents.Item class="cursor-pointer">Events</TableOfContents.Item>
-          </TableOfContents.Group>
-        </TableOfContents.List>
-      </TableOfContents>
-    </div>
-  </div>
+<ComponentExample code={groupsCode}>
+<div class="min-w-48">
+  <TableOfContents>
+    <TableOfContents.Title>On this page</TableOfContents.Title>
+    <TableOfContents.List>
+      <TableOfContents.Item active class="cursor-pointer">Overview</TableOfContents.Item>
+      <TableOfContents.Group label="Examples" href="#examples">
+        <TableOfContents.Item class="cursor-pointer">Basic example</TableOfContents.Item>
+        <TableOfContents.Item class="cursor-pointer">Advanced example</TableOfContents.Item>
+      </TableOfContents.Group>
+      <TableOfContents.Group label="Getting Started">
+        <TableOfContents.Item class="cursor-pointer">Installation</TableOfContents.Item>
+        <TableOfContents.Item class="cursor-pointer">Configuration</TableOfContents.Item>
+      </TableOfContents.Group>
+      <TableOfContents.Group label="API" href="#api-reference">
+        <TableOfContents.Item class="cursor-pointer">Props</TableOfContents.Item>
+        <TableOfContents.Item class="cursor-pointer">Events</TableOfContents.Item>
+      </TableOfContents.Group>
+    </TableOfContents.List>
+  </TableOfContents>
 </div>
+  
+</ComponentExample>
 
 <h3>Without title</h3>
 <p>
-  The title sub-component is optional — use `TableOfContents.List` directly if
+  The title sub-component is optional — use <code>TableOfContents.List</code> directly if
   you don't need a heading.
 </p>
-<div class="not-prose component-example">
-  <div class="component-preview">
-    <div class="min-w-48">
-      <TableOfContents>
-        <TableOfContents.List>
-          {#each headings.slice(0, 3) as heading (heading)}
-            <TableOfContents.Item
-              active={heading === 'Introduction'}
-              class="cursor-pointer"
-            >{heading}</TableOfContents.Item>
-          {/each}
-        </TableOfContents.List>
-      </TableOfContents>
-    </div>
-  </div>
+<ComponentExample code={withoutTitleCode}>
+<div class="min-w-48">
+  <TableOfContents>
+    <TableOfContents.List>
+      {#each headings.slice(0, 3) as heading (heading)}
+        <TableOfContents.Item
+          active={heading === 'Introduction'}
+          class="cursor-pointer"
+        >{heading}</TableOfContents.Item>
+      {/each}
+    </TableOfContents.List>
+  </TableOfContents>
 </div>
+  
+</ComponentExample>
 
 <h3>Custom element</h3>
 <p>
-  Use the `render` snippet to swap the default anchor for a button, router
+  Use the <code>render</code> snippet to swap the default anchor for a button, router
   link, or any element.
 </p>
 <Snippet code={customElementCode} lang="svelte" />
@@ -414,11 +485,11 @@
 <h2 id="api-reference">API Reference</h2>
 
 <h3>TableOfContents</h3>
-<p>Root nav container with a default `aria-label` of "Table of contents".</p>
+<p>Root nav container with a default <code>aria-label</code> of "Table of contents".</p>
 <PropsTable component="TableOfContents" />
 
 <h3>TableOfContents.Title</h3>
-<p>Optional uppercase heading displayed above the list (renders a `p`).</p>
+<p>Optional uppercase heading displayed above the list (renders a <code>p</code>).</p>
 <PropsTable component="TableOfContents.Title" />
 
 <h3>TableOfContents.List</h3>
@@ -427,11 +498,11 @@
 
 <h3>TableOfContents.Item</h3>
 <p>
-  Individual navigation link. Set `active` for the current section. Use the
-  `render` snippet to swap the anchor for a router link or button.
+  Individual navigation link. Set <code>active</code> for the current section. Use the
+  <code>render</code> snippet to swap the anchor for a router link or button.
 </p>
 <PropsTable component="TableOfContents.Item" />
 
 <h3>TableOfContents.Group</h3>
-<p>Groups items under a labeled section with indented children. Pass `href` to make the label a clickable link, or omit for a plain title.</p>
+<p>Groups items under a labeled section with indented children. Pass <code>href</code> to make the label a clickable link, or omit for a plain title.</p>
 <PropsTable component="TableOfContents.Group" />

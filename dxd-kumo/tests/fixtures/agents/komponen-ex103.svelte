@@ -1,12 +1,11 @@
 <script>
-  import { Tabs } from '@dxd/kumo';
-
-  const tabs = [
-    { value: 'overview', label: 'Overview' },
-    { value: 'settings', label: 'Settings' },
-  ];
-
-  let active = $state('overview');
+  import { TableOfContents } from '@dxd/kumo';
 </script>
 
-<Tabs {tabs} bind:value={active} />
+<TableOfContents>
+  <TableOfContents.Title>On this page</TableOfContents.Title>
+  <TableOfContents.List>
+    <TableOfContents.Item href="#usage">Usage</TableOfContents.Item>
+    <TableOfContents.Item href="#api">API</TableOfContents.Item>
+  </TableOfContents.List>
+</TableOfContents>

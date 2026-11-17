@@ -3621,6 +3621,187 @@ satu tag.
 `labels` mengganti semua teks yang dibuat komponen: nama input cadangan, aksi
 hapus, pesan nilai tidak valid, dan pesan batas maksimum.
 
+## TableOfContents
+
+Daftar navigasi "on this page" dengan penanda item aktif.
+
+```svelte
+<script>
+  import { TableOfContents } from '@dxd/kumo';
+</script>
+
+<TableOfContents>
+  <TableOfContents.Title>On this page</TableOfContents.Title>
+  <TableOfContents.List>
+    <TableOfContents.Item href="#usage">Usage</TableOfContents.Item>
+    <TableOfContents.Item href="#api">API</TableOfContents.Item>
+  </TableOfContents.List>
+</TableOfContents>
+```
+
+Bagian: `TableOfContents`, `.Title`, `.List`, `.Item`, `.Group`.
+
+Komponen ini **murni presentasional**. Ia tidak melacak scroll sendiri; kamu
+yang mengatur `active` di tiap item.
+
+### Root
+
+Root merender `<nav aria-label="Table of contents">` berisi `<ul>`.
+
+| Prop | Nilai | Default |
+| --- | --- | --- |
+| `children` | snippet | — |
+| `class` | string | `''` |
+
+### Item
+
+| Prop | Nilai | Default |
+| --- | --- | --- |
+| `active` | boolean | `false` |
+| `href` | string | — |
+| `onclick` | `(event) => void` | — |
+| `render` | snippet | — |
+| `class` | string | `''` |
+
+Item aktif mendapat `aria-current="true"` dan gaya teks tebal dengan border kiri
+berwarna brand. Tanpa `active` di item mana pun, semua item memakai gaya subtle
+dengan indikator saat hover.
+
+```svelte
+<script>
+  import { TableOfContents } from '@dxd/kumo';
+
+  const headings = ['Introduction', 'Installation', 'Usage'];
+  let active = $state('Introduction');
+</script>
+
+<TableOfContents>
+  <TableOfContents.Title>On this page</TableOfContents.Title>
+  <TableOfContents.List>
+    {#each headings as heading (heading)}
+      <TableOfContents.Item
+        active={heading === active}
+        onclick={() => (active = heading)}
+        class="cursor-pointer"
+      >{heading}</TableOfContents.Item>
+    {/each}
+  </TableOfContents.List>
+</TableOfContents>
+```
+
+### Group
+
+Mengelompokkan item dengan label dan anak yang menjorok.
+
+| Prop | Nilai | Default |
+| --- | --- | --- |
+| `label` | string | — |
+| `href` | string | — |
+| `children` | snippet | — |
+| `class` | string | `''` |
+
+- Dengan `href`, label jadi `<a data-kumo-part="group-link" href>` yang bisa
+  diklik.
+- Tanpa `href`, label jadi `<p>` biasa yang tidak interaktif.
+
+```svelte
+<script>
+  import { TableOfContents } from '@dxd/kumo';
+</script>
+
+<TableOfContents>
+  <TableOfContents.List>
+    <TableOfContents.Item active href="#overview">Overview</TableOfContents.Item>
+    <TableOfContents.Group label="Examples" href="#examples">
+      <TableOfContents.Item href="#basic">Basic example</TableOfContents.Item>
+      <TableOfContents.Item href="#advanced">Advanced example</TableOfContents.Item>
+    </TableOfContents.Group>
+    <TableOfContents.Group label="Getting Started">
+      <TableOfContents.Item href="#install">Installation</TableOfContents.Item>
+    </TableOfContents.Group>
+  </TableOfContents.List>
+</TableOfContents>
+```
+
+### Elemen kustom
+
+Ganti anchor bawaan dengan apa pun lewat `render`. Props primitif (termasuk
+`aria-current`) dan `children` dioper ke elemenmu.
+
+```svelte
+<script>
+  import { TableOfContents } from '@dxd/kumo';
+</script>
+
+<TableOfContents.Item active>
+  Introduction
+  {#snippet render({ props, children })}
+    <button {...props} type="button">{@render children?.()}</button>
+  {/snippet}
+</TableOfContents.Item>
+```
+
+### Pelacakan scroll otomatis
+
+Pakai hook `useTableOfContentsActiveId`. Ia mengembalikan `activeId` dan aksi
+`selectSection`.
+
+```svelte
+<script>
+  import { TableOfContents, useTableOfContentsActiveId } from '@dxd/kumo';
+
+  const headings = [
+    { slug: 'introduction', text: 'Introduction' },
+    { slug: 'usage', text: 'Usage' },
+    { slug: 'api-reference', text: 'API Reference' },
+  ];
+
+  let container = $state(null);
+
+  const toc = useTableOfContentsActiveId({
+    ids: headings.map((h) => h.slug),
+    offset: 64,
+    root: () => container,
+  });
+</script>
+
+<TableOfContents>
+  <TableOfContents.Title>On this page</TableOfContents.Title>
+  <TableOfContents.List>
+    {#each headings as h (h.slug)}
+      <TableOfContents.Item
+        href={'#' + h.slug}
+        active={toc.activeId === h.slug}
+        onclick={() => toc.selectSection(h.slug)}
+      >{h.text}</TableOfContents.Item>
+    {/each}
+  </TableOfContents.List>
+</TableOfContents>
+```
+
+Opsi hook:
+
+| Opsi | Arti | Default |
+| --- | --- | --- |
+| `ids` | id anchor section, sesuai urutan dokumen | wajib |
+| `offset` | jarak dari atas viewport ke garis aktivasi (px) | `0` |
+| `root` | getter elemen scroll container | viewport |
+| `trackHash` | pilih section dari `location.hash` saat load dan `hashchange` | `true` |
+
+`root` berupa **getter**, bukan elemen. Itu sebabnya snippet ini bisa berdiri
+sendiri tanpa file kedua.
+
+### Catatan untuk penulis dokumen
+
+**Jangan menulis backtick di dalam `<p>`.** Svelte tidak memproses markdown.
+Halaman ini pernah menampilkan 13 paragraf dengan backtick mentah. Pakai
+`<code>`.
+
+**Demo tanpa panel kode bukan demo.** Empat demo di halaman ini dulu hanya
+merender `.component-preview` tanpa `.component-example-code`, jadi pembaca bisa
+melihat hasilnya tapi tidak bisa menyalin markupnya. Pakai `ComponentExample`
+dengan `code={...}`, atau sertakan `<Snippet>` sendiri.
+
 ## Tabs
 
 Tab bar dengan indicator yang bergeser dan scroll otomatis saat sempit.
