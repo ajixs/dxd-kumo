@@ -2817,6 +2817,91 @@ yang meluncur masuk, plus backdrop yang memudar. Escape dan klik backdrop
 menutupnya. `fullScreenOnMobile` membuatnya selebar layar dan menghilangkan
 backdrop; pasangkan dengan `<Sidebar.Close />` di header.
 
+## SkeletonLine
+
+Placeholder shimmer untuk konten yang sedang dimuat.
+
+```svelte
+<script>
+  import { SkeletonLine } from '@dxd/kumo';
+</script>
+
+<SkeletonLine />
+```
+
+| Prop | Nilai | Default |
+| --- | --- | --- |
+| `minWidth` | number (persen) | `30` |
+| `maxWidth` | number (persen) | `100` |
+| `minDuration` | number (detik) | `1.3` |
+| `maxDuration` | number (detik) | `1.7` |
+| `minDelay` | number (detik) | `0` |
+| `maxDelay` | number (detik) | `0.5` |
+| `blockHeight` | string atau number | — |
+| `class` | string | `''` |
+
+**Tidak ada prop `variant`.** Lebar, durasi, dan delay diacak sendiri; tidak ada
+varian tampilan yang bisa dipilih.
+
+### Lebar acak
+
+Tiap mount, lebarnya diacak di antara `minWidth` dan `maxWidth` (persen). Ini
+yang membuat deretan skeleton terlihat natural, bukan seperti blok seragam.
+
+```svelte
+<script>
+  import { SkeletonLine } from '@dxd/kumo';
+</script>
+
+<SkeletonLine minWidth={80} maxWidth={100} />
+<SkeletonLine minWidth={60} maxWidth={80} />
+<SkeletonLine minWidth={40} maxWidth={60} />
+```
+
+Kalau butuh lebar tetap, set `minWidth` dan `maxWidth` ke angka yang sama.
+
+Durasi shimmer diacak di antara `minDuration` dan `maxDuration`, delay di antara
+`minDelay` dan `maxDelay`. Delay acak membuat beberapa baris tidak berkilau
+serempak.
+
+### Tinggi
+
+Default-nya `0.5rem`. Ubah lewat utility Tailwind di `class`:
+
+```svelte
+<script>
+  import { SkeletonLine } from '@dxd/kumo';
+</script>
+
+<SkeletonLine class="h-2" />
+<SkeletonLine class="h-4" />
+<SkeletonLine class="h-8" />
+```
+
+Ini bekerja karena aturan dasar `.skeleton-line` ada di `@layer base`, jadi
+utility `h-*` menang.
+
+### blockHeight
+
+Membungkus baris dengan kotak setinggi nilai itu, dan barisnya ditengahkan
+vertikal. Berguna saat skeleton menggantikan konten yang tingginya sudah
+diketahui, supaya layout tidak melompat.
+
+```svelte
+<script>
+  import { SkeletonLine } from '@dxd/kumo';
+</script>
+
+<SkeletonLine blockHeight={48} />
+<SkeletonLine blockHeight="3rem" />
+```
+
+### Aksesibilitas
+
+Barisnya `div` kosong tanpa `role` dan tanpa `aria-hidden`, jadi screen reader
+melewatinya. Jangan menambahkan teks atau role ke skeleton; beri tahu status
+memuat lewat elemen lain (`role="status"` atau live region).
+
 ## Slider
 
 Slider satu nilai atau rentang, dengan badge nilai di bawah tiap thumb.

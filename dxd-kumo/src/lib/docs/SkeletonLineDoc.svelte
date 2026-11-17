@@ -146,7 +146,6 @@
     <tr><td><code>minDelay</code></td><td><code>number</code></td><td><code>0</code></td></tr>
     <tr><td><code>maxDelay</code></td><td><code>number</code></td><td><code>0.5</code></td></tr>
     <tr><td><code>blockHeight</code></td><td><code>string | number</code></td><td>-</td></tr>
-    <tr><td><code>variant</code></td><td><code>&#39;default&#39; | &#39;sketch&#39;</code></td><td><code>&#39;default&#39;</code></td></tr>
     <tr><td><code>class</code></td><td><code>string</code></td><td>-</td></tr>
   </tbody>
 </table>

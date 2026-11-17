@@ -8,7 +8,6 @@
   // app.css (port of kumo-binding.css:230-266). blockHeight wraps the line
   // with flex items-center so the skeleton block is as tall as the content.
   import { cn } from '../../utils/cn.js';
-  /** Variant definitions mapping variant names to their root classes. */
 
   let {
     minWidth = 30,

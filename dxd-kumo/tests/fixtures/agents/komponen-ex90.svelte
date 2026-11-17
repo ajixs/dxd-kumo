@@ -1,14 +1,12 @@
 <script>
-  import { Button, Toasty, useKumoToastManager } from '@dxd/kumo';
+  import { Tabs } from '@dxd/kumo';
 
-  const toastManager = useKumoToastManager();
+  const tabs = [
+    { value: 'overview', label: 'Overview' },
+    { value: 'settings', label: 'Settings' },
+  ];
+
+  let active = $state('overview');
 </script>
 
-<Button
-  onclick={() =>
-    toastManager.add({ title: 'Settings saved', description: 'Changes apply immediately.' })}
->
-  Save
-</Button>
-
-<Toasty />
+<Tabs {tabs} bind:value={active} />
