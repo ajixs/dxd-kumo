@@ -147,6 +147,70 @@ Catatan build:
 import { cn, safeRandomId } from '@dxd/kumo';
 ```
 
+## Pakai internal
+
+Paket ini **belum ada di npm registry**, jadi `npm install @dxd/kumo` akan gagal.
+Untuk pemakaian internal ada tiga cara. Dua di antaranya sudah diuji dengan
+memasang ke proyek Svelte baru dan me-render komponennya di browser.
+
+**A. Dari folder — untuk kerja berdampingan.**
+
+```bash
+npm install /path/ke/dxd-kumo svelte@^5
+```
+
+npm membuat **symlink**, bukan menyalin. Konsekuensinya:
+
+- `files` diabaikan sepenuhnya. Konsumen melihat seluruh repo: `tests/`,
+  `scripts/`, bahkan `node_modules/` paket ini.
+- Edit di repo langsung terlihat di konsumen, tanpa install ulang. Ini yang
+  membuatnya enak untuk kerja berdampingan.
+- `dist/` **wajib sudah dibangun** kalau konsumen memakai
+  `@dxd/kumo/styles/standalone`. Jalankan `npm run build` sekali.
+
+**B. Dari tarball — untuk versi yang dibekukan.**
+
+```bash
+cd dxd-kumo && npm run build && npm pack     # menghasilkan dxd-kumo-0.1.0.tgz
+cd /path/ke/konsumen && npm install /path/ke/dxd-kumo-0.1.0.tgz svelte@^5
+```
+
+Ini menghormati `files`: yang terpasang hanya `src/`, `dist/`, `package.json`, dan
+dua AGENTS. Terukur 400 file / 1,4 MB. Tidak ikut: `tests/`, `scripts/`, halaman
+dokumen. Cocok kalau ingin perilaku yang sama dengan rilis nanti.
+
+**C. Dari git** — butuh remote. Repo ini belum punya, jadi belum bisa dipakai:
+
+```bash
+npm install git+ssh://git@host/team/dxd-kumo.git#v0.1.0
+```
+
+### Yang wajib ada di app konsumen
+
+**Tailwind.** Urutannya penting, dan `@source` tidak boleh lupa:
+
+```css
+@import "tailwindcss";
+@import "@dxd/kumo/styles";
+@source "../node_modules/@dxd/kumo/src/lib/custom/**/*.{js,svelte}";
+```
+
+Tanpa `@source`, Tailwind hanya meng-generate utilitas milik app sendiri.
+Terukur: **12,75 kB** CSS tanpa `@source` dan komponen tampil tanpa gaya;
+**143,91 kB** dengan `@source` dan semuanya bergaya.
+
+**Tanpa Tailwind.** Pakai `@dxd/kumo/styles/standalone` saja, tapi `dist/` harus
+sudah dibangun.
+
+### Kalau mengubah kode paket
+
+Metode A memakai symlink, jadi perubahan `.svelte` langsung terbaca. Tapi kalau
+yang berubah adalah `src/tokens.css` atau apa pun yang memengaruhi CSS, konsumen
+perlu build ulang CSS-nya sendiri. Untuk metode B, `npm pack` ulang lalu install
+lagi.
+
+---
+
 ## Publikasi
 
 Paket ini bisa di-publish. Empat hal yang membuatnya begitu, dan alasannya:
