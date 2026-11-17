@@ -776,6 +776,82 @@ Peta dengan wilayah diwarnai menurut nilai.
 `nameProperty` harus cocok dengan nama wilayah di GeoJSON-mu, kalau tidak semua
 wilayah jatuh ke `noDataColor`.
 
+## Flow
+
+Diagram alur bertingkat: node, cabang paralel, dan daftar, dengan konektor SVG
+yang digambar otomatis dan kanvas yang bisa di-pan.
+
+```svelte
+<script>
+  import { Flow } from '@dxd/kumo';
+</script>
+
+<Flow>
+  <Flow.Node>Request</Flow.Node>
+  <Flow.Parallel>
+    <Flow.Node>Primary Handler</Flow.Node>
+    <Flow.Node>Backup Handler</Flow.Node>
+  </Flow.Parallel>
+  <Flow.Node>Response</Flow.Node>
+</Flow>
+```
+
+Bagian: `Flow`, `Flow.Node`, `Flow.Anchor`, `Flow.Parallel`, `Flow.List`.
+
+| Bagian | Untuk apa |
+| --- | --- |
+| `Flow` | Kanvas, pengukuran, konektor, dan pan |
+| `Flow.Node` | Satu kotak node |
+| `Flow.Parallel` | Cabang paralel yang ditumpuk vertikal |
+| `Flow.List` | Daftar anak dalam satu kolom |
+| `Flow.Anchor` | Titik tempel konektor di dalam node |
+
+### Props yang sering dipakai
+
+| Prop | Pada | Nilai | Default |
+| --- | --- | --- | --- |
+| `orientation` | `Flow` | `horizontal`, `vertical` | `horizontal` |
+| `disabled` | `Flow.Node` | boolean | `false` |
+| `align` | `Flow.Parallel` | `end` | — |
+| `class` | semua | string | `''` |
+
+`Flow` menerima `onOverflowChange` yang dipanggil dengan
+`{ x: boolean, y: boolean }` setiap kali overflow sumbu berubah. Berguna untuk
+menampilkan petunjuk "geser untuk melihat" hanya saat memang perlu.
+
+### Pan, dan apa yang benar-benar berubah saat `disabled`
+
+Kanvas mem-pan dengan drag atau scroll wheel, dijepit ke batas yang diukur, dan
+**tidak** mem-pan kalau drag dimulai di dalam node (`isEventFromNode`) supaya
+seleksi teks di dalam node tidak menggeser diagram. Scrollbar muncul saat hover.
+
+`disabled` pada `Flow.Node` **tidak** mengubah tampilan node itu sendiri: tidak
+ada `aria-disabled`, tidak ada `data-disabled`, opacity tetap 1. Yang berubah
+hanya konektor yang menyentuhnya, yang dirender dengan `opacity-40`. Ini sama
+persis dengan upstream. Kalau node-nya juga harus terlihat nonaktif, beri kelas
+sendiri:
+
+```svelte
+<Flow.Node disabled class="opacity-50">Backup Handler</Flow.Node>
+```
+
+### Aksesibilitas
+
+- Node yang belum terukur dirender dengan `aria-hidden="true"` dan opacity 0
+  sampai posisinya diketahui, lalu atributnya dilepas. Jadi tidak ada node
+  hantu yang dibacakan.
+- Node dirender sebagai item daftar, sehingga urutan pembacaannya mengikuti
+  urutan anak di markup.
+- Konektor murni visual: elemen `<svg>` tidak diberi peran atau nama.
+
+### Catatan untuk yang mengubah komponen ini
+
+- Pan memakai `movementX`/`movementY` pada `pointermove`, jadi test di jsdom
+  harus mengirim `PointerEvent` dengan `movementX` eksplisit; `clientX` saja
+  tidak menggeser apa pun.
+- `use:panActions` dipasang sebagai action, bukan atribut event di markup, untuk
+  menghindari peringatan a11y svelte-check pada kontainer yang murni visual.
+
 ## GlobeMap
 
 Bumi 3D dengan marker.

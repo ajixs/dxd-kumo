@@ -1,9 +1,9 @@
 <script>
-  import { Button, Tooltip } from '@dxd/kumo';
+  import { Toasty } from '@dxd/kumo';
+
+  let { children } = $props();
 </script>
 
-{#snippet child({ props })}
-  <Button {...props} variant="secondary">Near left edge</Button>
-{/snippet}
-
-<Tooltip content="Add new item" {child} />
+<Toasty>
+  {@render children?.()}
+</Toasty>

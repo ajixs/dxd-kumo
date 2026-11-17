@@ -194,6 +194,7 @@ kalau butuh prop atau contoh satu komponen, buka ke sana.
 | `DropdownMenu` | Menu konteks dengan submenu dan checkbox | `#dropdown` |
 | `Empty` | Keadaan kosong: ikon, judul, perintah, aksi | `#empty` |
 | `Field` | Pembungkus kontrol: label, deskripsi, error | `#field` |
+| `Flow` | Diagram alur dengan konektor otomatis dan pan | `#flow` |
 | `GlobeMap` | Bumi 3D dengan marker | `#charts/maps` |
 | `Grid` | Tata letak kolom responsif, dengan `GridItem` | `#grid` |
 | `Icon` | Ikon Phosphor lokal tanpa dependensi | `#icon` |

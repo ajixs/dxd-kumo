@@ -1,33 +1,23 @@
 <script>
-  import { Button, DeleteResource } from '@dxd/kumo';
+  import { Button, DatePicker, Icon, Popover } from '@dxd/kumo';
 
-  let open = $state(false);
-  let isDeleting = $state(false);
-  let errorMsg = $state('');
-
-  async function handleDelete() {
-    errorMsg = '';
-    isDeleting = true;
-    try {
-      const res = await fetch('/api/zones/example.com', { method: 'DELETE' });
-      if (!res.ok) throw new Error('request failed');
-      open = false;
-    } catch {
-      errorMsg = 'Something went wrong';
-    } finally {
-      isDeleting = false;
-    }
-  }
+  let date = $state(undefined);
 </script>
 
-<Button variant="destructive" onclick={() => (open = true)}>Delete Zone</Button>
-
-<DeleteResource
-  {open}
-  onOpenChange={(value) => (open = value)}
-  resourceType="Zone"
-  resourceName="example.com"
-  onDelete={handleDelete}
-  {isDeleting}
-  {errorMsg}
-/>
+<Popover.Root>
+  <Popover.Trigger>
+    {#snippet render({ props })}
+      <Button {...props} variant="outline">
+        {#snippet icon()}
+          <Icon name="calendar" size={16} />
+        {/snippet}
+        {date ? date.toLocaleDateString() : 'Pick a date'}
+      </Button>
+    {/snippet}
+  </Popover.Trigger>
+  <Popover.Portal>
+    <Popover.Content class="p-3">
+      <DatePicker mode="single" bind:selected={date} />
+    </Popover.Content>
+  </Popover.Portal>
+</Popover.Root>

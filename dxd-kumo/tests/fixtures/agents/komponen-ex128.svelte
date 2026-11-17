@@ -1,5 +1,7 @@
 <script>
-  import { Slider } from '@dxd/kumo';
+  import { SkeletonLine } from '@dxd/kumo';
 </script>
 
-<Slider label="Volume" min={0} max={100} defaultValue={40} />
+<SkeletonLine class="h-2" />
+<SkeletonLine class="h-4" />
+<SkeletonLine class="h-8" />

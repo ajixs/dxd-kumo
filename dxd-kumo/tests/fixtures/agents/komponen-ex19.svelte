@@ -1,10 +1,12 @@
 <script>
-  import { GlobeMap } from '@dxd/kumo';
-
-  const markers = [
-    { name: 'San Francisco', latitude: 37.77, longitude: -122.42 },
-    { name: 'London', latitude: 51.51, longitude: -0.13 },
-  ];
+  import { Flow } from '@dxd/kumo';
 </script>
 
-<GlobeMap {markers} height={400} autoRotate />
+<Flow>
+  <Flow.Node>Request</Flow.Node>
+  <Flow.Parallel>
+    <Flow.Node>Primary Handler</Flow.Node>
+    <Flow.Node>Backup Handler</Flow.Node>
+  </Flow.Parallel>
+  <Flow.Node>Response</Flow.Node>
+</Flow>

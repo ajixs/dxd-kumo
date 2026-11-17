@@ -1,7 +1,5 @@
 <script>
-  import { CodeHighlighted } from '@dxd/kumo';
-
-  const code = `const greeting = 'Hello, Kumo!';`;
+  import { Code } from '@dxd/kumo';
 </script>
 
-<CodeHighlighted {code} lang="ts" />
+<Code.Block code="const greeting = 'Hello!';" lang="tsx" />

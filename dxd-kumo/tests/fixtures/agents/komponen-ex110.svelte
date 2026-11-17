@@ -2,18 +2,6 @@
   import { Pagination } from '@dxd/kumo';
 
   let page = $state(1);
-  let perPage = $state(25);
 </script>
 
-<Pagination page={page} setPage={(p) => (page = p)} {perPage} totalCount={500}>
-  <Pagination.Info />
-  <Pagination.Separator />
-  <Pagination.PageSize
-    value={perPage}
-    onChange={(size) => {
-      perPage = size;
-      page = 1;
-    }}
-  />
-  <Pagination.Controls />
-</Pagination>
+<Pagination {page} setPage={(p) => (page = p)} perPage={10} totalCount={100} />

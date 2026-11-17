@@ -1,7 +1,14 @@
 <script>
-  import { ClipboardText } from '@dxd/kumo';
+  import { Checkbox } from '@dxd/kumo';
+
+  let preferences = $state(['email']);
 </script>
 
-<ClipboardText text="0c239dd2" />
-<ClipboardText text="sk_live_51H8_abc123" masked />
-<ClipboardText text="sk_live_***********" textToCopy="sk_live_51H8_abc123" />
+<Checkbox.Group
+  legend="Email preferences"
+  description="Choose how you'd like to receive updates"
+  bind:value={preferences}
+>
+  <Checkbox.Item value="email" label="Email notifications" />
+  <Checkbox.Item value="sms" label="SMS notifications" />
+</Checkbox.Group>

@@ -1,14 +1,17 @@
 <script>
-  import { Checkbox } from '@dxd/kumo';
+  import { SankeyChart } from '@dxd/kumo';
+  import * as echarts from 'echarts/core';
+  import { SankeyChart as EChartsSankey } from 'echarts/charts';
+  import { TooltipComponent } from 'echarts/components';
+  import { CanvasRenderer } from 'echarts/renderers';
 
-  let preferences = $state(['email']);
+  echarts.use([EChartsSankey, TooltipComponent, CanvasRenderer]);
+
+  const nodes = [{ name: 'Requests' }, { name: 'Cache' }, { name: 'Origin' }];
+  const links = [
+    { source: 'Requests', target: 'Cache', value: 700 },
+    { source: 'Requests', target: 'Origin', value: 300 },
+  ];
 </script>
 
-<Checkbox.Group
-  legend="Email preferences"
-  description="Choose how you'd like to receive updates"
-  bind:value={preferences}
->
-  <Checkbox.Item value="email" label="Email notifications" />
-  <Checkbox.Item value="sms" label="SMS notifications" />
-</Checkbox.Group>
+<SankeyChart {echarts} {nodes} {links} height={350} />

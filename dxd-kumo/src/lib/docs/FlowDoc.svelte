@@ -433,6 +433,23 @@
   Use the <code>disabled</code> prop on a node to visually indicate it's inactive.
   Connectors linking to disabled nodes are rendered with reduced opacity.
 </p>
+<!--
+  The prose above reads as if the node itself dims. Measured in the browser: the
+  disabled node has no data-disabled, no aria-disabled and opacity 1 — it looks
+  exactly like an enabled node. Upstream is identical (node.tsx passes `disabled`
+  to the store for the connector calculation and never reflects it in the DOM).
+  What the page promises in its second sentence IS real: the two connectors
+  touching the disabled node get class opacity-40 and computed opacity 0.4, while
+  the other two stay at 1. Say which half happens, so nobody debugs a missing
+  style that was never applied.
+-->
+<div class="my-4 rounded-md border border-kumo-line bg-kumo-control p-4 text-sm text-kumo-subtle">
+  <strong class="text-kumo-default">What actually changes:</strong> the node itself
+  <em>does not</em> look different — no dimming, no <code>aria-disabled</code>, no
+  <code>data-disabled</code>. Only the <strong>connectors</strong> that touch it dim, to
+  <code>opacity-40</code>. If you need the node to look inactive, style it yourself:
+  <pre class="mt-3 overflow-x-auto rounded bg-kumo-base p-3 font-mono text-xs"><code>&lt;Flow.Node disabled class="opacity-50"&gt;Backup&lt;/Flow.Node&gt;</code></pre>
+</div>
 <ComponentExample code={disabledCode}>
   <Flow>
     <Flow.Node>Request</Flow.Node>

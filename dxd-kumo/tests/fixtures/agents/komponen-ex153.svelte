@@ -1,9 +1,7 @@
 <script>
-  import { Toasty } from '@dxd/kumo';
-
-  let { children } = $props();
+  import { Text } from '@dxd/kumo';
 </script>
 
-<Toasty>
-  {@render children?.()}
-</Toasty>
+<div class="w-64">
+  <Text truncate>This is a long piece of text that will be truncated…</Text>
+</div>

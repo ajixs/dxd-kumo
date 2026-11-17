@@ -1,19 +1,18 @@
 <script>
-  import { Combobox } from '@dxd/kumo';
+  import { Button, Collapsible } from '@dxd/kumo';
 
-  const fruits = ['Apple', 'Apricot', 'Banana', 'Blackberry'];
-
-  let value = $state('');
+  let open = $state(false);
 </script>
 
-<Combobox items={fruits} bind:value>
-  <Combobox.TriggerInput placeholder="Pick a fruit" />
-  <Combobox.Content>
-    <Combobox.Empty />
-    <Combobox.List>
-      {#snippet children(item)}
-        <Combobox.Item value={item}>{item}</Combobox.Item>
-      {/snippet}
-    </Combobox.List>
-  </Combobox.Content>
-</Combobox>
+<Collapsible.Root bind:open>
+  <Collapsible.Trigger>
+    {#snippet render(props)}
+      <Button variant="secondary" size="sm" {...props}>
+        {open ? 'Hide details' : 'Show details'}
+      </Button>
+    {/snippet}
+  </Collapsible.Trigger>
+  <Collapsible.Panel class="mt-3 rounded-lg bg-kumo-tint p-4">
+    Custom styled panel content.
+  </Collapsible.Panel>
+</Collapsible.Root>
