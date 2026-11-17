@@ -147,8 +147,11 @@ export function getEmphasisStyle(variant) {
   if (!token) return undefined;
 
   const ring = `color-mix(in oklch, ${token}, black 10%)`;
-  const bg = `color-mix(in oklch, ${token}, white 30%)`;
-  const gradientStart = `color-mix(in oklch, ${token}, white 15%)`;
+  // Mixed toward BLACK, not white. The variant forces `!text-white`, so lightening
+// the background destroys the contrast: measured 2.87:1 against the 4.5:1 WCAG AA
+// minimum for body text. Toward black gives 5.76:1 and keeps the hue.
+  const bg = `color-mix(in oklch, ${token}, black 10%)`;
+  const gradientStart = `color-mix(in oklch, ${token}, black 4%)`;
   const gradientEnd = token;
 
   return {

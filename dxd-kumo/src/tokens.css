@@ -294,7 +294,7 @@
     --text-color-kumo-info: oklch(42.4% 0.199 265.638);
     --text-color-kumo-success: oklch(43.2% 0.095 166.913);
     --text-color-kumo-danger: oklch(50.5% 0.213 27.518);
-    --text-color-kumo-warning: oklch(59.7% 0.144 57.5);
+    --text-color-kumo-warning: oklch(50% 0.15 57.5);
     --text-color-kumo-badge-orange-subtle: oklch(47% 0.157 37.304);
     --text-color-kumo-badge-teal-subtle: oklch(43.7% 0.078 188.216);
     --text-color-kumo-badge-neutral-subtle: oklch(26.9% 0 0);
@@ -353,7 +353,7 @@
     --text-color-kumo-placeholder: oklch(55.6% 0 0);
     --text-color-kumo-brand: #f6821f;
     --text-color-kumo-link: oklch(70.7% 0.165 254.624);
-    --text-color-kumo-info: oklch(70.7% 0.165 254.624);
+    --text-color-kumo-info: oklch(78% 0.14 254.624);
     --text-color-kumo-success: oklch(90.5% 0.093 164.15);
     --text-color-kumo-danger: oklch(70.4% 0.191 22.216);
     --text-color-kumo-warning: oklch(75% 0.183 55.934);
