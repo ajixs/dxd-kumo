@@ -34,9 +34,19 @@
   } = $props();
 
   const legendId = uniqueId('checkbox-legend');
+  const errorId = uniqueId('checkbox-error');
+  const descriptionId = uniqueId('checkbox-description');
 
   /** Legends contributed by `<Checkbox.Legend>` children, in document order. */
   let legends = $state([]);
+
+  // A group is named by its `legend` prop, or — when callers compose their own
+  // with `<Checkbox.Legend>` — by the first registered legend. Upstream gets
+  // this for free: Base UI's `Fieldset.Legend` registers itself with
+  // `Fieldset.Root`. Here the legends live in a plain <fieldset>, so without
+  // this the fieldset had no accessible name at all (measured: no
+  // aria-labelledby on the fieldset for the sr-only and custom-styling demos).
+  const labelledByLegend = $derived(legend ? legendId : (legends[0]?.id ?? undefined));
 
   /** String → original value, so typed values survive the primitive. */
   const valueMap = new Map();
@@ -121,12 +131,18 @@
   );
 </script>
 
-<fieldset class={fieldsetClasses} {disabled} aria-labelledby={legend ? legendId : undefined} {...rest}>
+<fieldset
+  class={fieldsetClasses}
+  {disabled}
+  aria-labelledby={labelledByLegend}
+  aria-describedby={error ? errorId : description ? descriptionId : undefined}
+  {...rest}
+>
   {#if legend}
     <legend id={legendId} class="text-base font-medium text-kumo-default">{legend}</legend>
   {/if}
   {#each legends as entry (entry.id)}
-    <legend class={cn('text-base font-medium text-kumo-default', entry.klass)}>
+    <legend id={entry.id} class={cn('text-base font-medium text-kumo-default', entry.klass)}>
       {@render entry.children?.()}
     </legend>
   {/each}
@@ -144,9 +160,9 @@
     {/if}
   </BitsCheckbox.Group>
   {#if error}
-    <p class="text-sm text-kumo-danger">{error}</p>
+    <p id={errorId} class="text-sm text-kumo-danger">{error}</p>
   {/if}
   {#if description}
-    <p class="text-sm text-kumo-subtle">{description}</p>
+    <p id={descriptionId} class="text-sm text-kumo-subtle">{description}</p>
   {/if}
 </fieldset>

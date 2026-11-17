@@ -1,4 +1,5 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, afterEach } from 'vitest';
+import { cleanup, render, fireEvent } from '@testing-library/svelte';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { compile } from 'svelte/compiler';
@@ -30,14 +31,32 @@ import { compile } from 'svelte/compiler';
  *   7. The Screen Readers prose had lost the angle brackets around the element
  *      names.
  *
+ * Found and fixed in the second pass (this audit):
+ *   8. A group labelled with `<Checkbox.Legend>` had NO accessible name. The
+ *      fieldset only got `aria-labelledby` from the `legend` string prop;
+ *      composable Legend children registered with the group but their rendered
+ *      <legend> carried no id, so nothing could point at them. Measured:
+ *      "Visually Hidden Legend" and "Custom Legend Styling" both had
+ *      aria-labelledby = null. Upstream gets this free because its Legend
+ *      renders Base UI's Fieldset.Legend, which registers with Fieldset.Root.
+ *      Each registered legend now renders with its id and the fieldset points
+ *      at the first.
+ *   9. The group `error` and `description` rendered as bare <p> with no id and
+ *      the fieldset had no aria-describedby, so the message was visible but
+ *      never announced. Both get ids now; error wins over description, like
+ *      Field.
+ *
  * Verified correct and left alone: heading parity 26/26, 13 ComponentExamples,
  * 4 PropsTables, controlFirst layout, card dividers, horizontal two-column grid,
  * error ring colour, sr-only legend, Space/Tab keyboard behaviour, and the
  * missing-label console warning.
  */
+afterEach(cleanup);
+
 const ROOT = process.cwd();
 const DOC = readFileSync(join(ROOT, 'src/lib/docs/CheckboxDoc.svelte'), 'utf8');
 /** Markup only: the <script> block holds the code constants. */
+const GROUP = readFileSync(join(ROOT, 'src/lib/custom/CheckboxGroup.svelte'), 'utf8');
 const MARKUP = DOC.slice(DOC.indexOf('</script>') + '</script>'.length);
 
 describe('Checkbox — page structure matches the reference', () => {
@@ -110,6 +129,104 @@ describe('Checkbox — every section keeps its reference prose', () => {
     expect(MARKUP).toContain('Tab');
   });
 });
+
+describe('Checkbox - a group composed with Legend has a name', () => {
+  it('points aria-labelledby at the first registered legend', async () => {
+    const { default: Host } = await import('./fixtures/CheckboxHost.svelte');
+    const { container } = render(Host, { props: { mode: 'legend-child' } });
+    const fieldset = container.querySelector('fieldset');
+    const id = fieldset.getAttribute('aria-labelledby');
+    expect(id, 'fieldset has no accessible name').toBeTruthy();
+    expect(document.getElementById(id), 'aria-labelledby does not resolve').toBeTruthy();
+    expect(document.getElementById(id).textContent.trim()).toBe('Notification preferences');
+  });
+
+  it('every rendered legend carries the id it registered', async () => {
+    const { default: Host } = await import('./fixtures/CheckboxHost.svelte');
+    const { container } = render(Host, { props: { mode: 'legend-child' } });
+    for (const legend of container.querySelectorAll('legend')) {
+      expect(legend.id, 'legend without an id').toBeTruthy();
+    }
+  });
+
+  it('the legend prop path still works', async () => {
+    const { default: Host } = await import('./fixtures/CheckboxHost.svelte');
+    const { container } = render(Host, { props: { mode: 'legend-prop' } });
+    const id = container.querySelector('fieldset').getAttribute('aria-labelledby');
+    expect(document.getElementById(id).textContent.trim()).toBe('Preferences');
+  });
+
+  it('the group markup wires both paths', () => {
+    expect(GROUP).toContain('labelledByLegend');
+    expect(GROUP).toMatch(/aria-labelledby=\{labelledByLegend\}/);
+    expect(GROUP).toMatch(/<legend id=\{entry\.id\}/);
+  });
+});
+
+describe('Checkbox - group error and description are announced', () => {
+  it('aria-describedby resolves to the error message', async () => {
+    const { default: Host } = await import('./fixtures/CheckboxHost.svelte');
+    const { container } = render(Host, { props: { mode: 'group-error' } });
+    const fieldset = container.querySelector('fieldset');
+    const id = fieldset.getAttribute('aria-describedby');
+    expect(id, 'no aria-describedby').toBeTruthy();
+    expect(document.getElementById(id).textContent.trim()).toBe(
+      'Please select at least one notification method'
+    );
+  });
+
+  it('aria-describedby falls back to the description when there is no error', async () => {
+    const { default: Host } = await import('./fixtures/CheckboxHost.svelte');
+    const { container } = render(Host, { props: { mode: 'group-description' } });
+    const id = container.querySelector('fieldset').getAttribute('aria-describedby');
+    expect(id, 'no aria-describedby').toBeTruthy();
+    expect(document.getElementById(id).textContent.trim()).toBe('Pick one or more');
+  });
+
+  it('an error wins over a description, like Field does', async () => {
+    const { default: Host } = await import('./fixtures/CheckboxHost.svelte');
+    const { container } = render(Host, { props: { mode: 'group-both' } });
+    const id = container.querySelector('fieldset').getAttribute('aria-describedby');
+    expect(document.getElementById(id).textContent.trim()).toBe('Required');
+  });
+
+  it('no aria-describedby when neither is set', async () => {
+    const { default: Host } = await import('./fixtures/CheckboxHost.svelte');
+    const { container } = render(Host, { props: { mode: 'legend-prop' } });
+    expect(container.querySelector('fieldset').hasAttribute('aria-describedby')).toBe(false);
+  });
+});
+
+describe('Checkbox - interaction', () => {
+  it('clicking toggles the checkbox', async () => {
+    const { default: Host } = await import('./fixtures/CheckboxHost.svelte');
+    const { container } = render(Host, { props: { mode: 'single', label: 'Accept terms' } });
+    const cb = container.querySelector('[role="checkbox"]');
+    expect(cb.getAttribute('data-state')).toBe('unchecked');
+    await fireEvent.click(cb);
+    await new Promise((r) => setTimeout(r, 120));
+    expect(cb.getAttribute('data-state')).toBe('checked');
+  });
+
+  it('the checkbox sits inside an implicit label', async () => {
+    const { default: Host } = await import('./fixtures/CheckboxHost.svelte');
+    const { container } = render(Host, { props: { mode: 'single', label: 'Accept terms' } });
+    const cb = container.querySelector('[role="checkbox"]');
+    const label = cb.closest('label');
+    expect(label, 'checkbox not wrapped in a label').toBeTruthy();
+    expect(label.textContent.trim()).toBe('Accept terms');
+  });
+
+  it('a group renders a role="group" items container', async () => {
+    const { default: Host } = await import('./fixtures/CheckboxHost.svelte');
+    const { container } = render(Host, { props: { mode: 'legend-prop' } });
+    const items = container.querySelector('[data-kumo-part="items"]');
+    expect(items, 'no items container').toBeTruthy();
+    expect(items.getAttribute('role')).toBe('group');
+    expect(items.querySelectorAll('[role="checkbox"]').length).toBe(2);
+  });
+});
+
 
 describe('Checkbox — snippets are runnable', () => {
   it('every rendered snippet compiles, has a script block, and imports what it uses', async () => {

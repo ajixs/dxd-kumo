@@ -384,7 +384,11 @@ Perilaku:
 
 - Merender `<fieldset>` sungguhan dengan **tepat satu `<legend>`**. Screen reader
   mengumumkan nama grup dari situ.
-- `error` menggantikan `description` saat keduanya diisi.
+- Nama fieldset dipasang lewat `aria-labelledby`, baik dari prop `legend` maupun
+  dari `<Checkbox.Legend>` sebagai child. Tanpa ini fieldset tidak punya nama
+  aksesibel sama sekali.
+- `error` dan `description` dihubungkan ke fieldset lewat `aria-describedby`,
+  jadi ikut dibacakan. `error` menggantikan `description` saat keduanya diisi.
 - `appearance="card"` menyatukan item jadi satu kartu, dengan divider 1px antar
   baris dan tanpa divider di baris terakhir.
 - `appearance="card"` + `orientation="horizontal"` menyusun dua kolom di dalam
@@ -408,7 +412,8 @@ Legend yang bisa diatur sendiri, untuk menggantikan prop `legend`.
 </Checkbox.Group>
 ```
 
-- Merender `<legend>`, sama seperti prop `legend`.
+- Merender `<legend>` dengan `id` sendiri, dan `Checkbox.Group` memakai legend
+  pertama sebagai nama fieldset lewat `aria-labelledby`.
 - `class="sr-only"` menyembunyikan secara visual tapi tetap terbaca screen
   reader. Pakai kalau induknya (`Field` atau heading) sudah memberi label.
 - `class` bebas dipakai untuk tipografi atau warna sendiri.
