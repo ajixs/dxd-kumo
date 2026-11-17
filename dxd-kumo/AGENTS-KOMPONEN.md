@@ -2458,6 +2458,90 @@ kehilangan namanya tanpa error apa pun.
 Sama seperti `Switch` (label, variant, size, checked, disabled), tapi untuk
 dipakai di dalam `Switch.Group`. Ia mewarisi `controlFirst` dari grup.
 
+## TagInput
+
+Input yang menampung banyak nilai sebagai chip.
+
+```svelte
+<script>
+  import { TagInput } from '@dxd/kumo';
+</script>
+
+<TagInput
+  label="Labels"
+  defaultValue={['frontend', 'priority']}
+  placeholder="Add a label"
+/>
+```
+
+| Prop | Nilai | Default |
+| --- | --- | --- |
+| `value` | string[] | — |
+| `defaultValue` | string[] | `[]` |
+| `onValueChange` | `(value: string[]) => void` | — |
+| `validateValue` | `(value, acceptedValues) => boolean` | — |
+| `maxValues` | number | — |
+| `labels` | `TagInputLabels` | — |
+| `label` | string atau snippet | — |
+| `description` | string atau snippet | — |
+| `error` | string atau `{ message, match }` | — |
+| `name` | string | — |
+| `readOnly` | boolean | `false` |
+| `disabled` | boolean | `false` |
+| `required` | boolean | `false` |
+| `placeholder` | string | — |
+| `id` | string | dibuat otomatis |
+| `class` | string | `''` |
+
+### Membuat dan menghapus tag
+
+- **Enter**, **koma**, atau **Tab** membuat tag dari isi input.
+- **Blur** juga menyimpan isi input yang belum di-commit. Jadi mengklik tombol
+  submit ikut menyertakan teks yang masih diketik.
+- **Backspace** saat input kosong menghapus tag terakhir.
+- Menempel teks berisi koma atau baris baru dipecah jadi beberapa tag sekaligus.
+- Nilai duplikat diabaikan.
+- `maxValues` membatasi jumlah tag; tag berikutnya ditolak.
+
+### Form
+
+Set `name` supaya tiap tag dikirim sebagai nilai form terpisah, sehingga
+`FormData.getAll(name)` mengembalikan semuanya. `required` terpenuhi begitu ada
+satu tag.
+
+### Read-only dan disabled
+
+- `readOnly` menampilkan tag dan menjaga input tetap bisa difokus, tapi tag tidak
+  bisa ditambah atau dihapus. Seperti input read-only native, ia dilewati
+  validasi form meski `required` diisi.
+- `disabled` menonaktifkan seluruh kontrol dan tidak mengirim tag ke form.
+
+### Aksesibilitas
+
+- Input punya nama aksesibel dari `label`, atau dari `labels.input` kalau tidak
+  ada label.
+- `description` dan `error` dihubungkan ke input lewat `aria-describedby`, dan
+  `error` memberi `aria-invalid="true"`.
+- Tiap tombol hapus ber-`aria-label` hasil `labels.removeValue(nilai)`, misalnya
+  "Remove frontend".
+
+### Menerjemahkan teks bawaan
+
+```svelte
+<TagInput
+  label="Etiquetas"
+  labels={{
+    input: 'Agregar etiqueta',
+    removeValue: (v) => `Eliminar ${v}`,
+    invalidValue: (v) => `${v} no es valido.`,
+    maxValuesReached: (max) => `Maximo de ${max} etiquetas.`,
+  }}
+/>
+```
+
+`labels` mengganti semua teks yang dibuat komponen: nama input cadangan, aksi
+hapus, pesan nilai tidak valid, dan pesan batas maksimum.
+
 ## Tabs
 
 Tab bar dengan indicator yang bergeser dan scroll otomatis saat sempit.

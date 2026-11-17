@@ -74,7 +74,7 @@
 <Snippet code={`import { TagInput } from '@dxd/kumo';`} lang="js" />
 
 <h2>Usage</h2>
-<p>Use <code>value</code> with <code>onValueChange</code> for controlled usage, or <code>defaultValue</code> for an uncontrolled tag list.</p>
+<p>Use <code>value</code> with <code>onValueChange</code> to control the tags. Use <code>defaultValue</code> for uncontrolled usage.</p>
 <Snippet code={usageCode} lang="svelte" />
 
 <h2>Examples</h2>
@@ -104,7 +104,12 @@
 </ComponentExample>
 
 <h3>Forms</h3>
-<p>Set <code>name</code> to submit each tag as a separate form value. <code>required</code> passes once at least one tag exists.</p>
+<p>
+  Set <code>name</code> to submit each tag as a separate form value, so
+  <code>FormData.getAll(name)</code> returns the tags. Text still in the input
+  becomes a tag when focus leaves it, so clicking a submit button includes it.
+  <code>required</code> passes once there's at least one tag.
+</p>
 <ComponentExample code={formCode}>
   <form class="flex w-full max-w-md flex-col gap-3" onsubmit={submitForm}>
     <TagInput
@@ -122,7 +127,11 @@
 </ComponentExample>
 
 <h3>Read-only</h3>
-<p><code>readOnly</code> shows tags and keeps the input focusable, but prevents adding or removing tags.</p>
+<p>
+  <code>readOnly</code> shows the tags and keeps the input focusable, but tags
+  can't be added or removed. Like a native read-only input, it's skipped by form
+  validation, even when <code>required</code> is set.
+</p>
 <ComponentExample code={readOnlyCode}>
   <div class="w-full max-w-md">
     <TagInput readOnly defaultValue={['billing', 'dns', 'workers']} label="Assigned teams" description="Managed by your organization's administrator." />

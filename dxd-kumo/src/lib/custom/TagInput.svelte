@@ -8,6 +8,7 @@
   import { inputVariants } from './input-variants.js';
   import { normalizeFieldError, uniqueId } from './field-variants.js';
   import Field from './Field.svelte';
+  import FieldContextProbe from './FieldContextProbe.svelte';
   import Button from './Button.svelte';
   import Icon from './Icon.svelte';
 
@@ -191,7 +192,7 @@
   <Icon name="x" size={10} />
 {/snippet}
 
-{#snippet control()}
+{#snippet control(describedBy)}
   <div class={controlClass}>
     {#each values as item (item)}
       <span class={cn(chipClassName, 'text-kumo-default')}>
@@ -217,6 +218,7 @@
       name={undefined}
       aria-invalid={Boolean(fieldError)}
       aria-label={ariaLabel}
+      aria-describedby={describedBy}
       class={inputClass}
       {disabled}
       readOnly={readOnly}
@@ -241,8 +243,12 @@
     {description}
     error={fieldError}
   >
-    {@render control()}
+    <FieldContextProbe>
+      {#snippet children({ describedBy })}
+        {@render control(describedBy)}
+      {/snippet}
+    </FieldContextProbe>
   </Field>
 {:else}
-  {@render control()}
+  {@render control(undefined)}
 {/if}
