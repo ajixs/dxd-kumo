@@ -4,7 +4,11 @@
   let preferences = $state(['email']);
 </script>
 
-<Checkbox.Group bind:value={preferences}>
-  <Checkbox.Legend class="sr-only">Notification preferences</Checkbox.Legend>
+<Checkbox.Group
+  legend="Email preferences"
+  description="Choose how you'd like to receive updates"
+  bind:value={preferences}
+>
   <Checkbox.Item value="email" label="Email notifications" />
+  <Checkbox.Item value="sms" label="SMS notifications" />
 </Checkbox.Group>

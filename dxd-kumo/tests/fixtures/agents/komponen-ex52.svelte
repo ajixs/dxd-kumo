@@ -3,17 +3,12 @@
 
   let open = $state(false);
   let isDeleting = $state(false);
-  let errorMsg = $state('');
 
   async function handleDelete() {
-    errorMsg = '';
     isDeleting = true;
     try {
-      const res = await fetch('/api/zones/example.com', { method: 'DELETE' });
-      if (!res.ok) throw new Error('request failed');
+      await fetch('/api/zones/example.com', { method: 'DELETE' });
       open = false;
-    } catch {
-      errorMsg = 'Something went wrong';
     } finally {
       isDeleting = false;
     }
@@ -29,5 +24,4 @@
   resourceName="example.com"
   onDelete={handleDelete}
   {isDeleting}
-  {errorMsg}
 />

@@ -90,6 +90,33 @@ Label status kecil. 17 variant, 2 appearance.
 `appearance="dot"` merender titik berwarna, bukan latar penuh. Untuk deretan
 badge, bungkus dengan `class="flex items-center gap-2"`.
 
+Dot hanya punya warna untuk **empat** varian: `success`, `warning`, `error`,
+`neutral`. Varian lain dengan `appearance="dot"` **tidak merender titik sama
+sekali** — bukan titik tanpa warna, tapi tidak ada elemen titiknya. Jadi badge
+dengan `appearance="dot" variant="primary"` tampil seperti badge tanpa titik.
+
+**Dot badge tidak menerima ikon.** Memberi `icon` pada `appearance="dot"` tidak
+mengubah apa pun — HTML yang dihasilkan identik dengan tanpa `icon`. Hanya badge
+`filled` yang merender ikon.
+
+### Badge di dalam tautan
+
+Bungkus dengan `Link` supaya bisa diklik. Badge menambahkan ring saat link
+induknya di-hover, lewat class `[a:hover_&]:ring [a:hover_&]:ring-current`:
+
+```svelte
+<script>
+  import { Badge, Link } from '@dxd/kumo';
+</script>
+
+<Link href="#changelog">
+  <Badge variant="outline">View changelog</Badge>
+</Link>
+```
+
+Ring-nya murni CSS dari selector induk, bukan JavaScript. Jadi kalau kamu
+membungkus badge dengan elemen selain `a`, ring-nya tidak muncul.
+
 Konstanta style diekspor dari **entry granular badge**, bukan dari barrel:
 
 ```js

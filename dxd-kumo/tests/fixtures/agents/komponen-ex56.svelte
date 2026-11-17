@@ -1,20 +1,15 @@
 <script>
-  import { DropdownMenu } from '@dxd/kumo';
-
-  let language = $state('en');
+  import { Button, DropdownMenu } from '@dxd/kumo';
 </script>
 
 <DropdownMenu.Root>
-  <DropdownMenu.Trigger>Language</DropdownMenu.Trigger>
+  <DropdownMenu.Trigger>
+    {#snippet render(props)}<Button {...props}>Open</Button>{/snippet}
+  </DropdownMenu.Trigger>
   <DropdownMenu.Content>
-    <DropdownMenu.Sub>
-      <DropdownMenu.SubTrigger>Language</DropdownMenu.SubTrigger>
-      <DropdownMenu.SubContent>
-        <DropdownMenu.RadioGroup bind:value={language}>
-          <DropdownMenu.RadioItem value="en">English</DropdownMenu.RadioItem>
-          <DropdownMenu.RadioItem value="de">Deutsch</DropdownMenu.RadioItem>
-        </DropdownMenu.RadioGroup>
-      </DropdownMenu.SubContent>
-    </DropdownMenu.Sub>
+    <DropdownMenu.Item onclick={() => console.log('edit')}>Edit</DropdownMenu.Item>
+    <DropdownMenu.Item>Duplicate</DropdownMenu.Item>
+    <DropdownMenu.Separator />
+    <DropdownMenu.LinkItem href="/settings">Settings</DropdownMenu.LinkItem>
   </DropdownMenu.Content>
 </DropdownMenu.Root>

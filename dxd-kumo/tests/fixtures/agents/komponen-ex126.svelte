@@ -1,8 +1,7 @@
 <script>
   import { Switch } from '@dxd/kumo';
+
+  let aktif = $state(false);
 </script>
 
-<Switch.Group legend="Notification settings">
-  <Switch.Item label="Email notifications" />
-  <Switch.Item label="SMS notifications" />
-</Switch.Group>
+<Switch label="Notifications" bind:checked={aktif} />

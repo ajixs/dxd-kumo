@@ -1,9 +1,14 @@
 <script>
-  import { Toasty } from '@dxd/kumo';
+  import { Button, Toasty, useKumoToastManager } from '@dxd/kumo';
 
-  let { children } = $props();
+  const toastManager = useKumoToastManager();
 </script>
 
-<Toasty>
-  {@render children?.()}
-</Toasty>
+<Button
+  onclick={() =>
+    toastManager.add({ title: 'Settings saved', description: 'Changes apply immediately.' })}
+>
+  Save
+</Button>
+
+<Toasty />

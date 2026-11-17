@@ -1,11 +1,10 @@
 <script>
   import { Radio } from '@dxd/kumo';
 
-  let prefs = $state('email');
+  let plan = $state('pro');
 </script>
 
-<Radio.Group value={prefs} onValueChange={(v) => (prefs = v)}>
-  <Radio.Legend class="sr-only">Notification preference</Radio.Legend>
-  <Radio.Item label="Email" value="email" />
-  <Radio.Item label="SMS" value="sms" />
+<Radio.Group legend="Choose a plan" value={plan} onValueChange={(v) => (plan = v)}>
+  <Radio.Item label="Free" value="free" />
+  <Radio.Item label="Pro" value="pro" />
 </Radio.Group>

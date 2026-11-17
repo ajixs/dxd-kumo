@@ -1,7 +1,10 @@
 <script>
-  import { Switch } from '@dxd/kumo';
-
-  let aktif = $state(false);
+  // Sebelum
+  import { Surface } from '@dxd/kumo';
+  // Sesudah
+  import { LayerCard } from '@dxd/kumo';
 </script>
 
-<Switch label="Notifications" bind:checked={aktif} />
+<Surface class="rounded-lg p-4">Card content</Surface>
+
+<LayerCard class="rounded-lg p-4">Card content</LayerCard>

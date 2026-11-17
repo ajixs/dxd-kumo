@@ -1,13 +1,11 @@
 <script>
-  import { LinkButton, Icon } from '@dxd/kumo';
+  import { Button, Icon } from '@dxd/kumo';
 </script>
 
-{#snippet externalIcon()}
-  <Icon name="arrow-square-out" size={16} />
+{#snippet plusIcon()}
+  <Icon name="plus" size={16} />
 {/snippet}
 
-<LinkButton href="/components/link" variant="secondary">Read docs</LinkButton>
-<LinkButton href="https://developers.cloudflare.com" variant="ghost"
-  icon={externalIcon} external>
-  Cloudflare Docs
-</LinkButton>
+<Button variant="primary">Save</Button>
+<Button variant="secondary" icon={plusIcon}>Create Worker</Button>
+<Button variant="secondary" shape="square" icon={plusIcon} aria-label="Add item" />

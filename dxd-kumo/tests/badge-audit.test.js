@@ -1,6 +1,9 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, afterEach } from 'vitest';
+import { cleanup } from '@testing-library/svelte';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+
+afterEach(cleanup);
 import Badge from '../src/lib/custom/Badge.svelte';
 import {
   KUMO_BADGE_BASE_STYLES,
@@ -228,5 +231,95 @@ describe('Badge — snippets are runnable, not just valid syntax', () => {
     const live = DOC.slice(DOC.indexOf('<h3>In a sentence</h3>'), DOC.indexOf('<h3>With an icon</h3>'));
     expect(live).toContain('class="flex items-center gap-2"');
     expect(DOC).not.toContain('sentence-demo');
+  });
+});
+
+/**
+ * The two behavioural claims the page makes, which had no test.
+ *
+ * Both were verified in the browser first, then pinned here.
+ */
+describe('Badge — the page\'s behavioural claims are true', () => {
+  it('dot badges really do ignore the icon prop', async () => {
+    // Prose: "Filled badges accept a Phosphor icon component or snippet through
+    // `icon`. Dot badges use their status dot and do not accept icons."
+    const { render } = await import('@testing-library/svelte');
+    const { default: Host } = await import('./fixtures/BadgeHost.svelte');
+
+    const withIcon = render(Host, { props: { mode: 'dot-icon' } });
+    const dotBadge = withIcon.container.querySelector('[data-kumo-component="Badge"]');
+    expect(dotBadge.querySelectorAll('svg').length, 'a dot badge rendered an icon').toBe(0);
+    expect(dotBadge.querySelectorAll('span[class*="rounded-full"]').length, 'no status dot').toBe(1);
+    expect(dotBadge.textContent.trim()).toBe('Healthy');
+
+    const withoutIcon = render(Host, { props: { mode: 'dot' } });
+    const plain = withoutIcon.container.querySelector('[data-kumo-component="Badge"]');
+    // Passing the icon must change nothing at all.
+    expect(plain.outerHTML).toBe(dotBadge.outerHTML);
+  });
+
+  it('filled badges do render the icon', async () => {
+    const { render } = await import('@testing-library/svelte');
+    const { default: Host } = await import('./fixtures/BadgeHost.svelte');
+
+    const filled = render(Host, { props: { mode: 'filled-icon' } });
+    const badge = filled.container.querySelector('[data-kumo-component="Badge"]');
+    expect(badge.querySelectorAll('svg').length, 'the icon did not render').toBe(1);
+
+    const plain = render(Host, { props: { mode: 'filled' } });
+    expect(
+      plain.container.querySelector('[data-kumo-component="Badge"]').querySelectorAll('svg').length
+    ).toBe(0);
+  });
+
+  it('only the four documented variants render a dot at all', async () => {
+    // The page says dot is "Supported with success, warning, error, and neutral
+    // variants". Measured: the other 13 variants render NO dot element at all,
+    // so `appearance="dot" variant="primary"` looks like a plain badge. Pin that,
+    // because "dot with no colour" and "no dot" look identical in a screenshot
+    // but behave differently in the DOM.
+    const { render } = await import('@testing-library/svelte');
+    const { default: Host } = await import('./fixtures/BadgeDotHost.svelte');
+
+    const supported = {
+      success: 'bg-kumo-success',
+      warning: 'bg-kumo-badge-orange',
+      error: 'bg-kumo-badge-red',
+      neutral: 'bg-kumo-badge-neutral',
+    };
+    for (const [variant, colour] of Object.entries(supported)) {
+      const { container } = render(Host, { props: { variant } });
+      const dot = container.querySelector('[data-kumo-component="Badge"] span[class*="rounded-full"]');
+      expect(dot, `${variant} rendered no dot`).toBeTruthy();
+      expect(dot.className, `${variant} has the wrong dot colour`).toContain(colour);
+      cleanup();
+    }
+
+    for (const variant of ['primary', 'secondary', 'info', 'blue', 'beta', 'outline']) {
+      const { container } = render(Host, { props: { variant } });
+      const dot = container.querySelector('[data-kumo-component="Badge"] span[class*="rounded-full"]');
+      expect(dot, `${variant} unexpectedly rendered a dot`).toBeFalsy();
+      cleanup();
+    }
+  });
+
+  it('a linked badge rings when its ancestor link is hovered', async () => {
+    // Prose: "Wrap a badge in Link to make it navigable. The badge adds a ring
+    // when its ancestor link is hovered."
+    // Verified in the browser: box-shadow goes from "none" to a real shadow on
+    // hover. jsdom applies no CSS, so the mechanism is what gets pinned: the
+    // `[a:hover_&]:ring` variant must be present on the rendered element.
+    const { render } = await import('@testing-library/svelte');
+    const { default: Doc } = await import('../src/lib/docs/BadgeDoc.svelte');
+    const { container } = render(Doc);
+
+    const examples = [...container.querySelectorAll('.component-example')];
+    const linked = examples[6];
+    const link = linked.querySelector('a');
+    expect(link, 'the Linked badge demo has no link').toBeTruthy();
+
+    const badge = linked.querySelector('[data-kumo-component="Badge"]');
+    expect(badge, 'no badge inside the link').toBeTruthy();
+    expect(badge.className, 'the ancestor-hover ring is missing').toContain('[a:hover_&]:ring');
   });
 });

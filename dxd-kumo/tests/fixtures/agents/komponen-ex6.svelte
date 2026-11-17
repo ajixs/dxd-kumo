@@ -1,11 +1,11 @@
 <script>
-  import { Button, Icon } from '@dxd/kumo';
+  import { Breadcrumbs } from '@dxd/kumo';
 </script>
 
-{#snippet plusIcon()}
-  <Icon name="plus" size={16} />
-{/snippet}
-
-<Button variant="primary">Save</Button>
-<Button variant="secondary" icon={plusIcon}>Create Worker</Button>
-<Button variant="secondary" shape="square" icon={plusIcon} aria-label="Add item" />
+<Breadcrumbs size="base">
+  <Breadcrumbs.Link href="/">Home</Breadcrumbs.Link>
+  <Breadcrumbs.Separator />
+  <Breadcrumbs.Link href="/workers">Workers</Breadcrumbs.Link>
+  <Breadcrumbs.Separator />
+  <Breadcrumbs.Current>my-worker</Breadcrumbs.Current>
+</Breadcrumbs>

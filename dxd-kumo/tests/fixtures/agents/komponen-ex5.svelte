@@ -1,11 +1,18 @@
 <script>
-  import { Breadcrumbs } from '@dxd/kumo';
+  import { Banner, Icon } from '@dxd/kumo';
 </script>
 
-<Breadcrumbs size="base">
-  <Breadcrumbs.Link href="/">Home</Breadcrumbs.Link>
-  <Breadcrumbs.Separator />
-  <Breadcrumbs.Link href="/workers">Workers</Breadcrumbs.Link>
-  <Breadcrumbs.Separator />
-  <Breadcrumbs.Current>my-worker</Breadcrumbs.Current>
-</Breadcrumbs>
+{#snippet description()}
+  Your changes are saved and will be live in a few minutes.
+{/snippet}
+
+{#snippet action()}
+  <a href="/settings">Review settings</a>
+{/snippet}
+
+<Banner
+  variant="default"
+  title="Changes saved"
+  {description}
+  {action}
+/>

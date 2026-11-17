@@ -1,19 +1,20 @@
 <script>
-  import { ChoroplethMap } from '@dxd/kumo';
+  import { BubbleMap } from '@dxd/kumo';
   import * as echarts from 'echarts/core';
-  import { MapChart } from 'echarts/charts';
-  import { TooltipComponent, VisualMapComponent } from 'echarts/components';
+  import { MapChart, ScatterChart } from 'echarts/charts';
+  import { TooltipComponent } from 'echarts/components';
   import { CanvasRenderer } from 'echarts/renderers';
 
-  echarts.use([MapChart, TooltipComponent, VisualMapComponent, CanvasRenderer]);
+  echarts.use([MapChart, ScatterChart, TooltipComponent, CanvasRenderer]);
 
-  // `properties.name` inilah yang dicocokkan oleh `nameProperty`.
+  // Bentuk minimal yang cukup untuk merender. Ganti dengan GeoJSON asli
+  // (misalnya Natural Earth) lewat fetch atau import.
   const geoJson = {
     type: 'FeatureCollection',
     features: [
       {
         type: 'Feature',
-        properties: { name: 'Germany' },
+        properties: { name: 'Box' },
         geometry: {
           type: 'Polygon',
           coordinates: [[[-20, -20], [20, -20], [20, 20], [-20, 20], [-20, -20]]],
@@ -22,16 +23,21 @@
     ],
   };
 
-  const data = [{ country: 'Germany', requests: 3100 }];
+  const locations = [
+    { city: 'San Francisco', lat: 37.77, lon: -122.42 },
+    { city: 'London', lat: 51.51, lon: -0.13 },
+  ];
 </script>
 
-<ChoroplethMap
+<BubbleMap
   {echarts}
   {geoJson}
-  {data}
-  name="country"
-  value="requests"
-  min={0}
-  max={5000}
+  data={locations}
+  lng="lon"
+  lat="lat"
+  name="city"
+  value={() => 1}
+  minRadius={8}
+  maxRadius={8}
   height={400}
 />

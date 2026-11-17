@@ -1,18 +1,7 @@
 <script>
-  import { Banner, Icon } from '@dxd/kumo';
+  import { Badge, Link } from '@dxd/kumo';
 </script>
 
-{#snippet description()}
-  Your changes are saved and will be live in a few minutes.
-{/snippet}
-
-{#snippet action()}
-  <a href="/settings">Review settings</a>
-{/snippet}
-
-<Banner
-  variant="default"
-  title="Changes saved"
-  {description}
-  {action}
-/>
+<Link href="#changelog">
+  <Badge variant="outline">View changelog</Badge>
+</Link>

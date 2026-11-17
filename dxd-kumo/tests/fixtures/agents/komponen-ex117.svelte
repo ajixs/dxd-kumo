@@ -2,5 +2,6 @@
   import { SkeletonLine } from '@dxd/kumo';
 </script>
 
-<SkeletonLine blockHeight={48} />
-<SkeletonLine blockHeight="3rem" />
+<SkeletonLine class="h-2" />
+<SkeletonLine class="h-4" />
+<SkeletonLine class="h-8" />
