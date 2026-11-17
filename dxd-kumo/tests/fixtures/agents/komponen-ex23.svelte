@@ -1,23 +1,10 @@
 <script>
-  import { Button, DatePicker, Icon, Popover } from '@dxd/kumo';
-
-  let date = $state(undefined);
+  import { Field, Input } from '@dxd/kumo';
 </script>
 
-<Popover.Root>
-  <Popover.Trigger>
-    {#snippet render({ props })}
-      <Button {...props} variant="outline">
-        {#snippet icon()}
-          <Icon name="calendar" size={16} />
-        {/snippet}
-        {date ? date.toLocaleDateString() : 'Pick a date'}
-      </Button>
-    {/snippet}
-  </Popover.Trigger>
-  <Popover.Portal>
-    <Popover.Content class="p-3">
-      <DatePicker mode="single" bind:selected={date} />
-    </Popover.Content>
-  </Popover.Portal>
-</Popover.Root>
+<Field
+  label="Email"
+  error={{ message: 'Email wajib diisi', match: 'valueMissing' }}
+>
+  <Input required placeholder="you@example.com" />
+</Field>

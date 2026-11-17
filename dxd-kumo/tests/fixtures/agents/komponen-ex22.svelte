@@ -1,7 +1,7 @@
 <script>
-  import { DatePicker } from '@dxd/kumo';
-
-  let date = $state(undefined);
+  import { Field, Input } from '@dxd/kumo';
 </script>
 
-<DatePicker mode="single" bind:selected={date} />
+<Field label="Email" error="Email wajib diisi">
+  <Input placeholder="you@example.com" />
+</Field>

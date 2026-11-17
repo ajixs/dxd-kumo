@@ -1,14 +1,9 @@
 <script>
-  import { Button, Toasty, useKumoToastManager } from '@dxd/kumo';
-
-  const toastManager = useKumoToastManager();
+  import { TagInput } from '@dxd/kumo';
 </script>
 
-<Button
-  onclick={() =>
-    toastManager.add({ title: 'Settings saved', description: 'Changes apply immediately.' })}
->
-  Save
-</Button>
-
-<Toasty />
+<TagInput
+  label="Labels"
+  defaultValue={['frontend', 'priority']}
+  placeholder="Add a label"
+/>

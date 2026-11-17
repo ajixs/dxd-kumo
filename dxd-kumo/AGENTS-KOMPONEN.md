@@ -942,7 +942,106 @@ kosong supaya tidak ada opsi yang bisa dipilih.
 
 `Footer` untuk petunjuk tombol. Ia hanya wadah, isinya bebas.
 
-### Input
+### Field
+
+Pembungkus form control: label, deskripsi, dan pesan error.
+
+```svelte
+<script>
+  import { Field, Input } from '@dxd/kumo';
+</script>
+
+<Field label="Email" description="Used for account notifications.">
+  <Input placeholder="you@example.com" />
+</Field>
+```
+
+| Prop | Nilai | Default |
+| --- | --- | --- |
+| `label` | string atau snippet | — |
+| `description` | string atau snippet | — |
+| `error` | string atau `{ message, match }` | — |
+| `required` | boolean | — |
+| `labelTooltip` | string | — |
+| `controlFirst` | boolean | `false` |
+| `hideLabel` | boolean | `false` |
+| `fieldId` | string | dibuat otomatis |
+| `class` | string | `''` |
+
+Kebanyakan komponen Kumo (`Input`, `InputArea`, `Select`, `Checkbox`, dan
+sebagainya) sudah memakai `Field` di dalamnya saat kamu memberi `label`. Pakai
+`Field` langsung hanya kalau kamu merangkai kontrol sendiri.
+
+### Label dan deskripsi
+
+- `label` menjadi `<label for>` yang menunjuk ke id kontrol di dalamnya.
+- `description` dipasang lewat `aria-describedby`.
+- `required={false}` menambahkan "(optional)" setelah label.
+- `labelTooltip` menambahkan tombol info ber-`aria-label="More information"`.
+- **Deskripsi tanpa label diperbolehkan.** Field tetap merender wrapper-nya, dan
+  kontrol di dalamnya harus punya `aria-label` sendiri. Label kosong tidak
+  dirender, karena `<label>` kosong akan menimpa nama aksesibel kontrol dengan
+  nama kosong.
+
+### Tata letak
+
+- `controlFirst` menaruh kontrol sebelum label, untuk checkbox dan switch.
+- `hideLabel` menghilangkan elemen `<label>` tapi tetap merender wrapper,
+  deskripsi, dan error. Pakai hanya kalau kontrol di dalamnya sudah punya nama
+  aksesibel sendiri.
+
+### Error
+
+String selalu dianggap cocok:
+
+```svelte
+<script>
+  import { Field, Input } from '@dxd/kumo';
+</script>
+
+<Field label="Email" error="Email wajib diisi">
+  <Input placeholder="you@example.com" />
+</Field>
+```
+
+Objek dicek terhadap `ValidityState` kontrolnya:
+
+```svelte
+<script>
+  import { Field, Input } from '@dxd/kumo';
+</script>
+
+<Field
+  label="Email"
+  error={{ message: 'Email wajib diisi', match: 'valueMissing' }}
+>
+  <Input required placeholder="you@example.com" />
+</Field>
+```
+
+- `match` bisa nama properti `ValidityState` (`valueMissing`, `tooShort`,
+  `typeMismatch`, …) atau boolean.
+- Begitu objek error ada, **deskripsi disembunyikan** — termasuk saat `match`
+  bernilai false. Jadi jangan andalkan `description` untuk teks bantuan yang
+  harus selalu terlihat saat ada aturan validasi.
+- Pesan error dirender dengan `role="alert"`, jadi langsung diumumkan begitu
+  muncul.
+- `aria-describedby` berpindah ke id error selama error tampil.
+
+### Context untuk kontrol buatan sendiri
+
+`Field` membagikan `id`, `descriptionId`, `errorId`, dan `describedBy` lewat
+context Svelte. Kontrol bawaan Kumo memakainya. Kalau kamu menulis kontrol
+sendiri, baca context itu atau set `id` dan `aria-describedby` yang cocok
+sendiri, kalau tidak label dan pesan errornya tidak akan terhubung.
+
+**Catatan untuk yang mengubah komponen ini:** `getContext('field')` di dalam
+snippet milik komponen yang juga merender `<Field>` akan melihat pohon luar,
+bukan Field itu. Snippet adalah closure dari komponen yang mendeklarasikannya.
+Komponen anak sungguhan (lihat `FieldContextProbe.svelte`) mendapat context yang
+benar.
+
+## Input
 
 `Input` meneruskan atribut HTML apa pun ke `<input>` di dalamnya, termasuk
 `autoComplete`, `autoCorrect`, `autoCapitalize`, `spellCheck`, dan `data-*`.

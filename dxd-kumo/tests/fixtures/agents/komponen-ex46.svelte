@@ -1,10 +1,17 @@
 <script>
-  import { Radio } from '@dxd/kumo';
-
-  let plan = $state('pro');
+  import { Button, LayerDialog } from '@dxd/kumo';
 </script>
 
-<Radio.Group legend="Choose a plan" value={plan} onValueChange={(v) => (plan = v)}>
-  <Radio.Item label="Free" value="free" />
-  <Radio.Item label="Pro" value="pro" />
-</Radio.Group>
+<LayerDialog.Root>
+  <LayerDialog.Trigger>
+    {#snippet render({ props })}<Button {...props}>Open settings</Button>{/snippet}
+  </LayerDialog.Trigger>
+  <LayerDialog.Content>
+    <LayerDialog.Title>Configure hostname</LayerDialog.Title>
+    <LayerDialog.Description>Saved changes apply immediately.</LayerDialog.Description>
+    <LayerDialog.Body>Form goes here.</LayerDialog.Body>
+    <LayerDialog.Actions>
+      <LayerDialog.Action>Save hostname</LayerDialog.Action>
+    </LayerDialog.Actions>
+  </LayerDialog.Content>
+</LayerDialog.Root>
