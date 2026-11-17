@@ -1,17 +1,10 @@
 <script>
-  import { SankeyChart } from '@dxd/kumo';
-  import * as echarts from 'echarts/core';
-  import { SankeyChart as EChartsSankey } from 'echarts/charts';
-  import { TooltipComponent } from 'echarts/components';
-  import { CanvasRenderer } from 'echarts/renderers';
+  import { GlobeMap } from '@dxd/kumo';
 
-  echarts.use([EChartsSankey, TooltipComponent, CanvasRenderer]);
-
-  const nodes = [{ name: 'Requests' }, { name: 'Cache' }, { name: 'Origin' }];
-  const links = [
-    { source: 'Requests', target: 'Cache', value: 700 },
-    { source: 'Requests', target: 'Origin', value: 300 },
+  const markers = [
+    { name: 'San Francisco', latitude: 37.77, longitude: -122.42 },
+    { name: 'London', latitude: 51.51, longitude: -0.13 },
   ];
 </script>
 
-<SankeyChart {echarts} {nodes} {links} height={350} />
+<GlobeMap {markers} height={400} autoRotate />

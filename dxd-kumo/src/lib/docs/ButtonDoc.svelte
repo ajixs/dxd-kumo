@@ -285,6 +285,26 @@
   <Button variant="primary" loading>Loading...</Button>
 </ComponentExample>
 
+<!--
+  Measured in the browser's accessibility tree: <Button loading>Loading...</Button>
+  is exposed as role="button", name "Loading Loading...", disabled. The spinner is
+  <svg role="status" aria-label="Loading"> and its label contributes to the
+  button's accessible name, so the name is the spinner label prepended to the
+  button text. <Button loading>Save</Button> becomes "Loading Save".
+  Upstream does the same (button.tsx renders <Loader>, and loader.tsx carries
+  role="status" aria-label="Loading"). Removing the role would silence the
+  progress announcement, which is worse. The escape hatch is aria-label.
+-->
+<div class="my-4 rounded-md border border-kumo-line bg-kumo-control p-4 text-sm text-kumo-subtle">
+  <strong class="text-kumo-default">What a screen reader hears:</strong> the spinner is a
+  <code>role="status"</code> region labelled "Loading", so its label is prepended to the
+  button's accessible name. <code>&lt;Button loading&gt;Save&lt;/Button&gt;</code> is
+  announced as "Loading Save, button, disabled", and the demo above as "Loading Loading...".
+  That is upstream behaviour and the announcement itself is useful, so it is not changed.
+  Pass an explicit <code>aria-label</code> when the doubled word matters:
+  <pre class="mt-3 overflow-x-auto rounded bg-kumo-base p-3 font-mono text-xs"><code>&lt;Button loading aria-label="Saving"&gt;Save&lt;/Button&gt;</code></pre>
+</div>
+
 <h3>Disabled State</h3>
 <ComponentExample code={disabledCode} controlled>
   <Button variant="secondary" disabled>Disabled</Button>

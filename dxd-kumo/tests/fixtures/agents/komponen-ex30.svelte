@@ -1,33 +1,19 @@
 <script>
-  import { CommandPalette } from '@dxd/kumo';
+  import { Combobox } from '@dxd/kumo';
 
-  const items = [
-    { id: '1', title: 'Create Project' },
-    { id: '2', title: 'Open Settings' },
-  ];
+  const fruits = ['Apple', 'Apricot', 'Banana', 'Blackberry'];
 
-  let open = $state(false);
-  let search = $state('');
+  let value = $state('');
 </script>
 
-<button onclick={() => (open = true)}>Open</button>
-
-<CommandPalette.Root
-  bind:open
-  {items}
-  bind:value={search}
-  itemToStringValue={(item) => item.title}
-  getSelectableItems={(items) => items}
->
-  <CommandPalette.Input placeholder="Search..." />
-  <CommandPalette.List>
-    <CommandPalette.Results>
-      {#snippet render(item)}
-        <CommandPalette.Item value={item} onClick={() => (open = false)}>
-          {item.title}
-        </CommandPalette.Item>
+<Combobox items={fruits} bind:value>
+  <Combobox.TriggerInput placeholder="Pick a fruit" />
+  <Combobox.Content>
+    <Combobox.Empty />
+    <Combobox.List>
+      {#snippet children(item)}
+        <Combobox.Item value={item}>{item}</Combobox.Item>
       {/snippet}
-    </CommandPalette.Results>
-    <CommandPalette.Empty>No results</CommandPalette.Empty>
-  </CommandPalette.List>
-</CommandPalette.Root>
+    </Combobox.List>
+  </Combobox.Content>
+</Combobox>

@@ -357,9 +357,39 @@ Perilaku:
   `square` beradius 8px, `circle` penuh.
 - **Tombol ikon wajib punya `aria-label`.** Tanpa teks terlihat, screen reader
   tidak tahu fungsinya.
-- `title` membungkus tombol dengan tooltip. Kalau tombolnya `disabled`, trigger
-  tooltip-nya `<span class="inline-flex">` yang membungkus tombol, karena tombol
-  disabled tidak mengirim event pointer di semua browser.
+- `title` membungkus tombol dengan tooltip. Kalau tombolnya `disabled` atau
+  `loading`, trigger tooltip-nya `<span class="inline-flex">` yang membungkus
+  tombol, karena tombol disabled tidak mengirim event pointer di semua browser.
+
+  **Span itu punya `tabindex="0"`.** Ini disengaja: tombol `disabled` tidak bisa
+  menerima fokus, jadi tanpa itu tooltip-nya hanya bisa dijangkau mouse. Dengan
+  `tabindex="0"`, pengguna keyboard men-Tab ke span, tooltip terbuka, dan alasan
+  tombolnya mati tetap tersampaikan. Terverifikasi di browser: fokus ke span
+  memunculkan tooltip. Tombol yang **tidak** disabled tidak dibungkus span, jadi
+  tidak ada dua tab stop.
+- Tombol ikon dengan `title` otomatis memakai `title` itu sebagai `aria-label`
+  kalau tidak ada teks dan tidak ada `aria-label`/`aria-labelledby` eksplisit.
+
+### Nama aksesibel saat loading
+
+Spinner-nya adalah `<svg role="status" aria-label="Loading">`, dan label itu
+**ikut masuk ke nama aksesibel tombol**. Akibatnya:
+
+| Markup | Nama yang diumumkan |
+| --- | --- |
+| `<Button loading>Save</Button>` | "Loading Save" |
+| `<Button loading>Loading...</Button>` | "Loading Loading..." |
+
+Ini perilaku acuan React-nya juga (`button.tsx` merender `<Loader>`, dan
+`loader.tsx` membawa `role="status"` + `aria-label="Loading"`). Pengumumannya
+sendiri berguna, jadi tidak diubah. Kalau pengulangannya mengganggu, beri
+`aria-label` eksplisit:
+
+```svelte
+<Button loading aria-label="Saving">Save</Button>
+```
+
+Nama tombol jadi "Saving", dan live region spinner tetap mengumumkan "Loading".
 
 ### LinkButton
 

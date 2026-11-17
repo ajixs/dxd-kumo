@@ -1,21 +1,19 @@
 <script>
-  import { Button, Popover } from '@dxd/kumo';
+  import { Pagination } from '@dxd/kumo';
+
+  let page = $state(1);
+  let perPage = $state(25);
 </script>
 
-<Popover.Root>
-  <Popover.Trigger>
-    {#snippet render({ props })}<Button {...props}>Open</Button>{/snippet}
-  </Popover.Trigger>
-  <Popover.Portal>
-    <Popover.Positioner>
-      <Popover.Popup class="w-72">
-        <Popover.Arrow />
-        <Popover.Title>Notifications</Popover.Title>
-        <Popover.Description>You are all caught up.</Popover.Description>
-        <div class="mt-3">
-          <Popover.Close>Close</Popover.Close>
-        </div>
-      </Popover.Popup>
-    </Popover.Positioner>
-  </Popover.Portal>
-</Popover.Root>
+<Pagination page={page} setPage={(p) => (page = p)} {perPage} totalCount={500}>
+  <Pagination.Info />
+  <Pagination.Separator />
+  <Pagination.PageSize
+    value={perPage}
+    onChange={(size) => {
+      perPage = size;
+      page = 1;
+    }}
+  />
+  <Pagination.Controls />
+</Pagination>

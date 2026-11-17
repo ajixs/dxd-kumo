@@ -1,17 +1,20 @@
 <script>
-  import { Chart } from '@dxd/kumo';
-  import * as echarts from 'echarts/core';
-  import { BarChart } from 'echarts/charts';
-  import { GridComponent } from 'echarts/components';
-  import { CanvasRenderer } from 'echarts/renderers';
-
-  echarts.use([BarChart, GridComponent, CanvasRenderer]);
-
-  const options = {
-    xAxis: { type: 'category', data: ['A', 'B', 'C'] },
-    yAxis: { type: 'value' },
-    series: [{ type: 'bar', data: [10, 20, 15] }],
-  };
+  import { Button, ButtonGroup, DropdownMenu, Icon } from '@dxd/kumo';
 </script>
 
-<Chart {echarts} {options} height={320} />
+<ButtonGroup aria-label="Deploy">
+  <Button variant="primary">Deploy</Button>
+  <DropdownMenu.Root>
+    <DropdownMenu.Trigger>
+      {#snippet render(props)}
+        <Button {...props} variant="primary" shape="square" aria-label="More deploy options">
+          <Icon name="caret-down" size={18} />
+        </Button>
+      {/snippet}
+    </DropdownMenu.Trigger>
+    <DropdownMenu.Content align="start" alignOffset={-69}>
+      <DropdownMenu.Item>Deploy to staging</DropdownMenu.Item>
+      <DropdownMenu.Item>Schedule deploy…</DropdownMenu.Item>
+    </DropdownMenu.Content>
+  </DropdownMenu.Root>
+</ButtonGroup>

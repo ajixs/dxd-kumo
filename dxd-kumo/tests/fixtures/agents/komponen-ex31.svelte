@@ -1,14 +1,9 @@
 <script>
   import { CommandPalette } from '@dxd/kumo';
 
-  const groups = [
-    {
-      label: 'Commands',
-      items: [
-        { id: 'new', title: 'Create New Project' },
-        { id: 'settings', title: 'Open Settings' },
-      ],
-    },
+  const items = [
+    { id: '1', title: 'Create Project' },
+    { id: '2', title: 'Open Settings' },
   ];
 
   let open = $state(false);
@@ -19,27 +14,20 @@
 
 <CommandPalette.Root
   bind:open
-  items={groups}
+  {items}
   bind:value={search}
-  itemToStringValue={(group) => group.label}
-  getSelectableItems={(items) => items.flatMap((group) => group.items)}
+  itemToStringValue={(item) => item.title}
+  getSelectableItems={(items) => items}
 >
   <CommandPalette.Input placeholder="Search..." />
   <CommandPalette.List>
     <CommandPalette.Results>
-      {#snippet render(group)}
-        <CommandPalette.Group items={group.items}>
-          <CommandPalette.GroupLabel>{group.label}</CommandPalette.GroupLabel>
-          <CommandPalette.Items>
-            {#snippet render(item)}
-              <CommandPalette.Item value={item} onClick={() => (open = false)}>
-                {item.title}
-              </CommandPalette.Item>
-            {/snippet}
-          </CommandPalette.Items>
-        </CommandPalette.Group>
+      {#snippet render(item)}
+        <CommandPalette.Item value={item} onClick={() => (open = false)}>
+          {item.title}
+        </CommandPalette.Item>
       {/snippet}
     </CommandPalette.Results>
-    <CommandPalette.Empty>No results found</CommandPalette.Empty>
+    <CommandPalette.Empty>No results</CommandPalette.Empty>
   </CommandPalette.List>
 </CommandPalette.Root>

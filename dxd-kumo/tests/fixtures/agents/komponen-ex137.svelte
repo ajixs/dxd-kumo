@@ -1,11 +1,18 @@
 <script>
-  import { TableOfContents } from '@dxd/kumo';
+  import { Table } from '@dxd/kumo';
 </script>
 
-<TableOfContents>
-  <TableOfContents.Title>On this page</TableOfContents.Title>
-  <TableOfContents.List>
-    <TableOfContents.Item href="#usage">Usage</TableOfContents.Item>
-    <TableOfContents.Item href="#api">API</TableOfContents.Item>
-  </TableOfContents.List>
-</TableOfContents>
+<Table layout="fixed">
+  <colgroup>
+    <col />
+    <col class="w-[150px]" />
+    <col class="w-[150px]" />
+  </colgroup>
+  <Table.Header>
+    <Table.Row>
+      <Table.Head>Subject</Table.Head>
+      <Table.Head>From</Table.Head>
+      <Table.Head>Date</Table.Head>
+    </Table.Row>
+  </Table.Header>
+</Table>

@@ -1,43 +1,22 @@
 <script>
-  import { BubbleMap } from '@dxd/kumo';
+  import { TimeseriesChart } from '@dxd/kumo';
   import * as echarts from 'echarts/core';
-  import { MapChart, ScatterChart } from 'echarts/charts';
-  import { TooltipComponent } from 'echarts/components';
+  import { LineChart } from 'echarts/charts';
+  import { GridComponent, TooltipComponent } from 'echarts/components';
   import { CanvasRenderer } from 'echarts/renderers';
 
-  echarts.use([MapChart, ScatterChart, TooltipComponent, CanvasRenderer]);
+  echarts.use([LineChart, GridComponent, TooltipComponent, CanvasRenderer]);
 
-  // Bentuk minimal yang cukup untuk merender. Ganti dengan GeoJSON asli
-  // (misalnya Natural Earth) lewat fetch atau import.
-  const geoJson = {
-    type: 'FeatureCollection',
-    features: [
-      {
-        type: 'Feature',
-        properties: { name: 'Box' },
-        geometry: {
-          type: 'Polygon',
-          coordinates: [[[-20, -20], [20, -20], [20, 20], [-20, 20], [-20, -20]]],
-        },
-      },
-    ],
-  };
-
-  const locations = [
-    { city: 'San Francisco', lat: 37.77, lon: -122.42 },
-    { city: 'London', lat: 51.51, lon: -0.13 },
+  const data = [
+    { timestamp: '2024-01-01T00:00:00Z', value: 12 },
+    { timestamp: '2024-01-01T01:00:00Z', value: 18 },
   ];
 </script>
 
-<BubbleMap
+<TimeseriesChart
   {echarts}
-  {geoJson}
-  data={locations}
-  lng="lon"
-  lat="lat"
-  name="city"
-  value={() => 1}
-  minRadius={8}
-  maxRadius={8}
-  height={400}
+  {data}
+  height={300}
+  xAxisName="Time (UTC)"
+  yAxisName="Requests"
 />
