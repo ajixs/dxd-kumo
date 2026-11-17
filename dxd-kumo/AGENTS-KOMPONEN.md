@@ -1512,6 +1512,99 @@ memang perilakunya, bukan ukuran yang hilang.
 - `labelTooltip` menambahkan tombol info ber-`aria-label="More information"`.
 - `label` boleh berupa snippet.
 
+## InputGroup
+
+Input dengan addon, tombol, dan suffix yang menempel jadi satu kontrol.
+
+```svelte
+<script>
+  import { Icon, InputGroup, InputGroupAddon, InputGroupInput } from '@dxd/kumo';
+</script>
+
+<InputGroup label="Subdomain">
+  <InputGroupInput placeholder="my-worker" />
+  <InputGroupAddon align="end">
+    <Icon name="magnifying-glass" size={18} />
+  </InputGroupAddon>
+</InputGroup>
+```
+
+Bagian: `InputGroup`, `InputGroup.Input`, `InputGroup.Addon`,
+`InputGroup.Button`, `InputGroup.Suffix`.
+
+| Prop `InputGroup` | Nilai | Default |
+| --- | --- | --- |
+| `label` | string atau snippet | — |
+| `description` | string atau snippet | — |
+| `error` | string atau `{ message, match }` | — |
+| `size` | `xs`, `sm`, `base`, `lg` | `base` |
+| `disabled` | boolean | `false` |
+| `labelTooltip` | string | — |
+| `required` | boolean | `true` |
+| `class` | string | `''` |
+
+### Bagian di dalamnya
+
+| Bagian | Prop |
+| --- | --- |
+| `Input` | atribut `<input>` standar |
+| `Addon` | `align`: `start` (default) atau `end` |
+| `Button` | `tooltip`, `variant`, `shape`, `aria-label`, `onclick` |
+| `Suffix` | `children` |
+
+- **`Addon`** menampung ikon, teks, `kbd`, atau tombol di sisi input.
+  `align="end"` menempelkannya di kanan.
+- **`Button`** untuk aksi yang bekerja pada isi input (lihat/sembunyikan sandi,
+  hapus isian). Ia otomatis memakai gaya ghost.
+- `Button` bisa langsung jadi anak `InputGroup` (tombol aksi di luar input) atau
+  di dalam `Addon` (tombol di dalam input). Keduanya berbeda perilaku fokusnya.
+- **`Suffix`** untuk teks yang menempel pada isi, seperti `.workers.dev`. Input
+  otomatis memakai `field-sizing: content` supaya suffix-nya rapat ke teks.
+
+### Focus mode
+
+`InputGroup` mendeteksi tiga mode dari anak langsungnya dan menuliskannya ke
+`data-focus-mode`:
+
+| Mode | Kapan | Tampilan |
+| --- | --- | --- |
+| `container` | hanya tombol ghost, atau addon saja | satu focus ring untuk seluruh grup |
+| `individual` | ada tombol non-ghost langsung, tanpa addon | tiap elemen punya border sendiri |
+| `hybrid` | ada addon **dan** tombol non-ghost langsung | addon+input berbagi border, tombol di luar dapat border sendiri |
+
+Di mode `hybrid`, `InputGroup` membungkus addon dan input ke dalam
+`data-slot="input-group-container-zone"` dan membiarkan tombol langsung sebagai
+saudaranya.
+
+### Label dan aksesibilitas
+
+- Dengan `label`, grup dibungkus Field dan labelnya menunjuk ke input.
+- Tanpa `label`, `Input` **wajib** diberi `aria-label` atau `aria-labelledby`.
+- `error` memberi `aria-invalid="true"` pada input dan memindahkan
+  `aria-describedby` ke `<id>-error`. Ini berbeda dari `Input` biasa, yang tidak
+  memberi `aria-invalid`.
+- `disabled` menandai grup dengan `data-disabled` dan menonaktifkan input.
+
+### `tooltip` pada Button
+
+```svelte
+<InputGroupButton tooltip="Query language help" aria-label="Query language help">?</InputGroupButton>
+```
+
+Kalau `tooltip` berupa string dan `aria-label` tidak diberikan, tombol mengambil
+nama aksesibelnya dari teks tooltip itu.
+
+### Catatan: `role="group"`
+
+Dokumen halaman ini menyebut grup otomatis ber-`role="group"`. **Itu tidak
+benar**, di sini maupun di acuan: `input-group.tsx` upstream tidak memasang
+`role` sama sekali. Elemen grup hanya punya `data-slot="input-group"`. Kalau
+kamu butuh asosiasi itu untuk screen reader, lewatkan sendiri:
+
+```svelte
+<InputGroup role="group" label="Subdomain">…</InputGroup>
+```
+
 ## LayerDialog
 
 Dialog dengan aturan komposisi: satu `Title`, satu `Body`, opsional

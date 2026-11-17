@@ -397,6 +397,15 @@
   InputGroup automatically renders with <code>role="group"</code>, which
   semantically associates the input with its addons for assistive technologies.
 </p>
+<p>
+  <strong>Note for this port:</strong> the group element does not actually carry
+  <code>role="group"</code>. Neither does the reference implementation — its
+  <code>input-group.tsx</code> sets no <code>role</code> at all, so this sentence
+  describes intent rather than behaviour. Measured in the browser: the group
+  renders <code>data-slot="input-group"</code> with no role. If you need the
+  association, pass <code>role="group"</code> yourself; it is forwarded to the
+  group element.
+</p>
 <p><strong>Focus modes.</strong> Focus mode is detected from the direct children, matching the reference implementation:</p>
 <ul>
   <li><code>container</code> — only ghost buttons: the group owns one shared focus ring</li>

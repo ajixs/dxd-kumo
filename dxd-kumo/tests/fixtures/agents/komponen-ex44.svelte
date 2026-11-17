@@ -1,23 +1,21 @@
 <script>
-  import { Select } from '@dxd/kumo';
-
-  const foods = [
-    { value: 'apple', label: 'Apple' },
-    { value: 'carrot', label: 'Carrot' },
-  ];
-
-  let value = $state('apple');
+  import { Button, Popover } from '@dxd/kumo';
 </script>
 
-<Select label="Food" items={foods} bind:value>
-  <Select.Group>
-    <Select.GroupLabel>Fruits</Select.GroupLabel>
-    <Select.Option value="apple">Apple</Select.Option>
-    <Select.Option value="banana">Banana</Select.Option>
-  </Select.Group>
-  <Select.Separator />
-  <Select.Group>
-    <Select.GroupLabel>Vegetables</Select.GroupLabel>
-    <Select.Option value="carrot">Carrot</Select.Option>
-  </Select.Group>
-</Select>
+<Popover.Root>
+  <Popover.Trigger>
+    {#snippet render({ props })}<Button {...props}>Open</Button>{/snippet}
+  </Popover.Trigger>
+  <Popover.Portal>
+    <Popover.Positioner>
+      <Popover.Popup class="w-72">
+        <Popover.Arrow />
+        <Popover.Title>Notifications</Popover.Title>
+        <Popover.Description>You are all caught up.</Popover.Description>
+        <div class="mt-3">
+          <Popover.Close>Close</Popover.Close>
+        </div>
+      </Popover.Popup>
+    </Popover.Positioner>
+  </Popover.Portal>
+</Popover.Root>
