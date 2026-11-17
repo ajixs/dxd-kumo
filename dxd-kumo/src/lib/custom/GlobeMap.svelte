@@ -39,6 +39,14 @@
     isDarkMode = false,
   } = $props();
 
+// Name for the sr-only marker list. Avoids "… locations locations" when the
+// caller's label already ends with that word.
+const listLabel = $derived(
+  ariaLabel.trim().toLowerCase().endsWith('locations')
+    ? ariaLabel
+    : `${ariaLabel} locations`,
+);
+
   const GLOBE_VIEWBOX_SIZE = 640;
   const GLOBE_PADDING = 18;
   const GLOBE_RADIUS = GLOBE_VIEWBOX_SIZE / 2 - GLOBE_PADDING;
@@ -467,7 +475,18 @@
     {/each}
   </svg>
   {#if onMarkerClick === undefined && markers.length > 0}
-    <ul class="sr-only" aria-label={`${ariaLabel} locations`}>
+    <!--
+      The list name used to be `${ariaLabel} locations` unconditionally. With the
+      label this page passes — "Cloudflare availability locations" — that produced
+      "Cloudflare availability locations locations", which is what a screen reader
+      actually announces. Upstream has the same composition (GlobeMap.tsx:570), so
+      it is a faithful port of an upstream wart, but it is still wrong output.
+
+      Made idempotent: append " locations" only when the label does not already end
+      with it. The default label ("Interactive globe map") still yields
+      "Interactive globe map locations".
+    -->
+    <ul class="sr-only" aria-label={listLabel}>
       {#each markers as marker, index (marker.name + '-' + index)}
         <li>
           {marker.name}: {marker.description ??

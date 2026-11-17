@@ -712,6 +712,18 @@ Peta dengan gelembung pada koordinat.
 mana pun. Selama `geoJson` masih `null`, jangan render komponennya — bungkus
 dengan `{#if geoJson}`. Pola ini yang dipakai seluruh demo di halaman dokumen.
 
+### Aksesibilitas
+
+Kontainer chart diberi `role="img"` dan `aria-label` default
+`'Bubble map chart'`. Ganti lewat `aria-label`:
+
+```svelte
+<BubbleMap aria-label="Requests by city" {echarts} {geoJson} {data} ... />
+```
+
+Sebelumnya kontainer-nya `<div>` tanpa peran, jadi label apa pun diabaikan screen
+reader dan chart tidak ada sama sekali di pohon aksesibilitas.
+
 ## ChoroplethMap
 
 Peta dengan wilayah diwarnai menurut nilai.
@@ -852,6 +864,15 @@ sendiri:
 - `use:panActions` dipasang sebagai action, bukan atribut event di markup, untuk
   menghindari peringatan a11y svelte-check pada kontainer yang murni visual.
 
+### Aksesibilitas
+
+Sama seperti `BubbleMap`: `role="img"` dengan `aria-label` default
+`'Choropleth map chart'`, dan bisa ditimpa.
+
+Isi chart sendiri digambar ke `<canvas>`, jadi tidak ada teks yang bisa dibaca
+screen reader di dalamnya. Kalau datanya penting, sediakan tabel ringkasan di
+sebelah chart dan hubungkan dengan `aria-describedby`.
+
 ## GlobeMap
 
 Bumi 3D dengan marker.
@@ -894,6 +915,18 @@ nama kolom yang kamu tentukan sendiri lewat prop `lat`/`lng`/`name`. Menulis
 `{ lat, lon }` pada GlobeMap membuatnya melempar
 `Cannot read properties of undefined (reading 'toFixed')` — tidak ada validasi,
 jadi periksa nama field-nya kalau globe-mu kosong.
+
+### Aksesibilitas
+
+Globe bisa dijangkau keyboard: `role="group"`, `tabindex="0"`, `aria-label`, dan
+`aria-describedby` yang menunjuk ke petunjuk "use the arrow keys to rotate".
+Panah kiri/kanan memutar, panah atas/bawah mengubah kemiringan.
+
+Marker yang tidak punya `onMarkerClick` didaftarkan sebagai daftar teks `sr-only`
+supaya isinya tetap terbaca. Nama daftar itu **idempoten**: `" locations"`
+ditambahkan hanya kalau `aria-label` belum diakhiri kata itu, sehingga
+`aria-label="Cloudflare availability locations"` tidak menjadi
+`"… locations locations"`.
 
 ## SankeyChart
 

@@ -165,6 +165,18 @@
   };
 
   const ariaEnabled = $derived(Boolean(options?.aria?.enabled));
+
+  // A bare `aria-label` on a <div> is IGNORED by assistive tech — a generic
+  // container has no role, so the label is not exposed. Measured before this
+  // change: passing aria-label to BubbleMap put the attribute on the div, and the
+  // accessibility tree still had no node for the chart at all.
+  //
+  // `options.aria.enabled` already turns on role="img"; a caller-supplied label
+  // must do the same, otherwise the attribute is decorative.
+  const hasAriaLabel = $derived(
+    rest['aria-label'] !== undefined || rest['aria-labelledby'] !== undefined,
+  );
+  const isImageRole = $derived(ariaEnabled || hasAriaLabel);
   // Svelte 5 has no object-form style attribute; build the string manually.
   const style = $derived(
     aspectRatio !== undefined
@@ -179,5 +191,5 @@
   class={cn('w-full', resolvedClassName)}
   style={style}
   tabindex={ariaEnabled ? 0 : undefined}
-  role={ariaEnabled ? 'img' : undefined}
+  role={isImageRole ? 'img' : undefined}
 ></div>

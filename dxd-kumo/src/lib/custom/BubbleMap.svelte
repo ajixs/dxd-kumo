@@ -57,6 +57,12 @@
     className = '',
     class: klass = '',
     isDarkMode = false,
+    // Default accessible name. Without one the ECharts canvas is an anonymous
+    // <div>: the chart simply does not exist for assistive tech. Measured before
+    // this change — a caller-supplied aria-label reached the DOM but was ignored,
+    // because a generic div has no role. EChart now sets role="img" whenever a
+    // label is present, and this default makes sure one always is.
+    'aria-label': ariaLabel = 'Bubble map chart',
     ...rest
   } = $props();
 
@@ -242,6 +248,7 @@
   {height}
   aspectRatio={resolvedAspect}
   {onEvents}
+  aria-label={ariaLabel}
   {...rest}
   bind:this={chartComponent}
 />
