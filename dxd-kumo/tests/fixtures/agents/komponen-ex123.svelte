@@ -1,7 +1,30 @@
 <script>
-  import { Text } from '@dxd/kumo';
+  import { TableOfContents, useTableOfContentsActiveId } from '@dxd/kumo';
+
+  const headings = [
+    { slug: 'introduction', text: 'Introduction' },
+    { slug: 'usage', text: 'Usage' },
+    { slug: 'api-reference', text: 'API Reference' },
+  ];
+
+  let container = $state(null);
+
+  const toc = useTableOfContentsActiveId({
+    ids: headings.map((h) => h.slug),
+    offset: 64,
+    root: () => container,
+  });
 </script>
 
-<div class="w-64">
-  <Text truncate>This is a long piece of text that will be truncated…</Text>
-</div>
+<TableOfContents>
+  <TableOfContents.Title>On this page</TableOfContents.Title>
+  <TableOfContents.List>
+    {#each headings as h (h.slug)}
+      <TableOfContents.Item
+        href={'#' + h.slug}
+        active={toc.activeId === h.slug}
+        onclick={() => toc.selectSection(h.slug)}
+      >{h.text}</TableOfContents.Item>
+    {/each}
+  </TableOfContents.List>
+</TableOfContents>

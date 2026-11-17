@@ -1,12 +1,19 @@
 <script>
-  import { Tabs } from '@dxd/kumo';
+  import { TableOfContents } from '@dxd/kumo';
 
-  const tabs = [
-    { value: 'overview', label: 'Overview' },
-    { value: 'settings', label: 'Settings' },
-  ];
-
-  let active = $state('overview');
+  const headings = ['Introduction', 'Installation', 'Usage'];
+  let active = $state('Introduction');
 </script>
 
-<Tabs {tabs} bind:value={active} />
+<TableOfContents>
+  <TableOfContents.Title>On this page</TableOfContents.Title>
+  <TableOfContents.List>
+    {#each headings as heading (heading)}
+      <TableOfContents.Item
+        active={heading === active}
+        onclick={() => (active = heading)}
+        class="cursor-pointer"
+      >{heading}</TableOfContents.Item>
+    {/each}
+  </TableOfContents.List>
+</TableOfContents>

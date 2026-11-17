@@ -1,11 +1,13 @@
 <script>
-  import { Radio } from '@dxd/kumo';
+  import { Breadcrumbs, Button, PageHeader } from '@dxd/kumo';
 
-  let prefs = $state('email');
+  const tabs = [{ label: 'Overview', value: 'overview' }];
 </script>
 
-<Radio.Group value={prefs} onValueChange={(v) => (prefs = v)}>
-  <Radio.Legend class="sr-only">Notification preference</Radio.Legend>
-  <Radio.Item label="Email" value="email" />
-  <Radio.Item label="SMS" value="sms" />
-</Radio.Group>
+{#snippet crumbs()}
+  <Breadcrumbs items={[{ label: 'Home', href: '#' }]} />
+{/snippet}
+
+<PageHeader breadcrumbs={crumbs} {tabs} defaultTab="overview">
+  <Button variant="primary">Deploy</Button>
+</PageHeader>

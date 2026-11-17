@@ -2820,6 +2820,129 @@ berjalan. Untuk progres tugas, pakai `role="progressbar"`.
 Jangan menulis backtick di dalam `<p>`. Svelte tidak memproses markdown, jadi
 `` `customValue` `` sampai ke browser dengan backtick-nya. Pakai `<code>`.
 
+## PageHeader
+
+Header halaman: breadcrumbs, judul, deskripsi, tab, dan slot aksi.
+
+```svelte
+<script>
+  import { Breadcrumbs, PageHeader } from '@dxd/kumo';
+
+  const tabs = [
+    { label: 'General', value: 'general' },
+    { label: 'Security', value: 'security' },
+  ];
+</script>
+
+{#snippet crumbs()}
+  <Breadcrumbs items={[{ label: 'Home', href: '#' }, { label: 'Projects' }]} />
+{/snippet}
+
+<PageHeader breadcrumbs={crumbs} {tabs} defaultTab="general" />
+```
+
+| Prop | Nilai | Default |
+| --- | --- | --- |
+| `breadcrumbs` | snippet | — |
+| `title` | string | — |
+| `description` | string | — |
+| `tabs` | array `{ label, value }` | — |
+| `defaultTab` | string | — |
+| `onValueChange` | `(value: string) => void` | — |
+| `spacing` | varian spacing | — |
+| `children` | snippet (slot aksi) | — |
+| `class` | string | `''` |
+
+**`PageHeader` adalah block, bukan komponen biasa.** Di upstream ia dipasang
+lewat CLI (`npx @cloudflare/kumo init` lalu `add PageHeader`) dan diimpor dari
+path lokal. Paket ini tidak punya CLI: block-nya sudah ikut di dalam
+`@dxd/kumo`, jadi cukup pasang paketnya. Sumbernya ada di
+`src/lib/custom/PageHeader.svelte` kalau kamu perlu mem-fork.
+
+Impor dari dua tempat, keduanya sah:
+
+```js
+import { PageHeader } from '@dxd/kumo';
+import { PageHeader } from '@dxd/kumo/components/page-header';
+```
+
+### Breadcrumbs wajib berupa snippet
+
+`breadcrumbs` adalah snippet, bukan array. Bungkus `Breadcrumbs` di dalamnya:
+
+```svelte
+<script>
+  import { Breadcrumbs, PageHeader } from '@dxd/kumo';
+</script>
+
+{#snippet crumbs()}
+  <Breadcrumbs items={[{ label: 'Home', href: '#' }, { label: 'Projects' }]} />
+{/snippet}
+
+<PageHeader breadcrumbs={crumbs} />
+```
+
+Kalau kamu mengoper array langsung, render-nya gagal dengan
+`snippet is not a function`.
+
+### Tab
+
+Beri `tabs` berupa array `{ label, value }`. PageHeader meneruskannya ke `Tabs`,
+yang membuat daftar tab-nya sendiri.
+
+```svelte
+<script>
+  import { Breadcrumbs, PageHeader } from '@dxd/kumo';
+
+  const tabs = [
+    { label: 'General', value: 'general' },
+    { label: 'Security', value: 'security' },
+  ];
+</script>
+
+{#snippet crumbs()}
+  <Breadcrumbs items={[{ label: 'Home', href: '#' }]} />
+{/snippet}
+
+<PageHeader breadcrumbs={crumbs} {tabs} defaultTab="general" />
+```
+
+`defaultTab` menentukan tab yang aktif. `onValueChange` menerima `value` tab yang
+dipilih.
+
+### Slot aksi
+
+`children` dirender di kanan, sejajar dengan tab:
+
+```svelte
+<script>
+  import { Breadcrumbs, Button, PageHeader } from '@dxd/kumo';
+
+  const tabs = [{ label: 'Overview', value: 'overview' }];
+</script>
+
+{#snippet crumbs()}
+  <Breadcrumbs items={[{ label: 'Home', href: '#' }]} />
+{/snippet}
+
+<PageHeader breadcrumbs={crumbs} {tabs} defaultTab="overview">
+  <Button variant="primary">Deploy</Button>
+</PageHeader>
+```
+
+### Judul
+
+`title` dirender sebagai `<h1>` dan hanya muncul kalau diisi. `description`
+dirender sebagai paragraf di bawahnya. Untuk header yang hanya berisi breadcrumbs
+dan tab, kosongkan keduanya.
+
+### Catatan untuk yang mengaudit halaman ini
+
+Halaman ini punya hero di indeks 0, jadi **indeks `.component-example` bergeser
+satu** dari urutan section. Saya sempat menyimpulkan "With Tabs tidak merender
+tab" karena mengukur indeks yang salah, lalu "memperbaiki" `TabsRoot` tanpa
+alasan. Perubahan itu sudah dibatalkan; komponennya benar sejak awal.
+
 ## Popover
 
 Panel mengambang yang menempel pada trigger, dengan panah, judul, dan deskripsi.
