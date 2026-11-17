@@ -1,7 +1,10 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, afterEach } from 'vitest';
+import { cleanup, render, fireEvent } from '@testing-library/svelte';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { compile } from 'svelte/compiler';
+
+afterEach(cleanup);
 
 /**
  * Breadcrumbs audit against upstream.
@@ -177,5 +180,114 @@ describe('Breadcrumbs — clipboard demo is wired', () => {
     const src = readFileSync(join(ROOT, 'src/lib/custom/Breadcrumbs.svelte'), 'utf8');
     expect(src).toContain('sm:hidden');
     expect(src).toContain('hidden sm:contents');
+  });
+});
+
+/**
+ * Breadcrumbs.Clipboard — three accessibility bugs, all inherited from upstream.
+ *
+ * Measured in the browser before the fix, on the Clipboard demo at 1280px:
+ * - The button had computed `opacity: 0`. Focusing it through the keyboard left
+ *   it at 0 while `:focus-visible` matched, so the tab order stopped on a control
+ *   the user could not see. WCAG 2.4.7 failure. Upstream has only
+ *   `opacity-0 group-hover:opacity-100`, no focus rule.
+ * - `aria-label="Copy"` names no object. Every copy control on the page announced
+ *   identically.
+ * - Clicking it swapped the icon to a checkmark and announced nothing: no
+ *   [aria-live] and no [role="status"] anywhere in the demo.
+ *
+ * All three are upstream behaviour, so these are deliberate port improvements
+ * rather than parity fixes. After: opacity goes 0 -> 1 on focus, the name is
+ * "Copy page link", and a polite live region reads "Link copied to clipboard".
+ * The clipboard really receives the text (read back "#" through
+ * navigator.clipboard.readText()).
+ */
+describe('Breadcrumbs.Clipboard — focusable, named, and announced', () => {
+  const CLIP = readFileSync(join(ROOT, 'src/lib/custom/BreadcrumbsClipboard.svelte'), 'utf8');
+
+  it('a focused copy button becomes visible', async () => {
+    // Assert against the rendered class attribute, not the file. The first
+    // version of this test searched the whole source, so the explanatory comment
+    // that names these classes kept it green after the real rule was removed —
+    // the same weakness that made my GeoJSON test useless. Render and read the
+    // className instead.
+    const { render } = await import('@testing-library/svelte');
+    const { default: Host } = await import('./fixtures/BreadcrumbsClipboardHost.svelte');
+    const { container } = render(Host, { props: { text: '#' } });
+    const cls = container.querySelector('button').className;
+
+    expect(cls, 'no focus-visible opacity rule').toContain('focus-visible:opacity-100');
+    expect(cls, 'no group-focus-within opacity rule').toContain('group-focus-within:opacity-100');
+    // The hover rule must stay, or mouse users lose it.
+    expect(cls).toContain('group-hover:opacity-100');
+    // And it must still start hidden, or it competes with the trail.
+    expect(cls).toContain('opacity-0');
+  });
+
+  it('the copy button has a name that says what it copies', () => {
+    expect(CLIP).not.toMatch(/aria-label="Copy"/);
+    expect(CLIP).toContain("label = 'Copy page link'");
+    expect(CLIP).toContain('aria-label={label}');
+  });
+
+  it('the label is overridable', () => {
+    expect(CLIP).toContain('label =');
+  });
+
+  it('the copy result is announced', () => {
+    expect(CLIP).toContain('aria-live="polite"');
+    expect(CLIP).toContain('Link copied to clipboard');
+    expect(CLIP).toContain('sr-only');
+  });
+
+  it('renders the improved label and the live region', async () => {
+    const { default: Host } = await import('./fixtures/BreadcrumbsClipboardHost.svelte');
+    const { container } = render(Host, { props: { text: 'https://example.com/workers' } });
+
+    const button = container.querySelector('button');
+    expect(button, 'no copy button').toBeTruthy();
+    expect(button.getAttribute('aria-label')).toBe('Copy page link');
+
+    const live = container.querySelector('[aria-live="polite"]');
+    expect(live, 'no live region').toBeTruthy();
+    expect(live.className).toContain('sr-only');
+  });
+
+  it('copies the text it was given', async () => {
+    const original = navigator.clipboard;
+    let written;
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: { writeText: (v) => { written = v; return Promise.resolve(); } },
+    });
+    try {
+      const { default: Host } = await import('./fixtures/BreadcrumbsClipboardHost.svelte');
+      const { container } = render(Host, { props: { text: 'https://example.com/workers' } });
+      const button = container.querySelector('button');
+      await fireEvent.click(button);
+      await new Promise((r) => setTimeout(r, 150));
+      expect(written, 'nothing reached the clipboard').toBe('https://example.com/workers');
+      expect(container.querySelector('[aria-live]').textContent).toContain('Link copied');
+    } finally {
+      Object.defineProperty(navigator, 'clipboard', { configurable: true, value: original });
+    }
+  });
+
+  it('an empty text copies nothing', async () => {
+    const original = navigator.clipboard;
+    let called = false;
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: { writeText: () => { called = true; return Promise.resolve(); } },
+    });
+    try {
+      const { default: Host } = await import('./fixtures/BreadcrumbsClipboardHost.svelte');
+      const { container } = render(Host, { props: { text: '' } });
+      await fireEvent.click(container.querySelector('button'));
+      await new Promise((r) => setTimeout(r, 120));
+      expect(called, 'copied an empty string').toBe(false);
+    } finally {
+      Object.defineProperty(navigator, 'clipboard', { configurable: true, value: original });
+    }
   });
 });

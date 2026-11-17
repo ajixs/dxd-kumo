@@ -290,6 +290,29 @@ Bagian: `Breadcrumbs.Root`, `.Link`, `.Current`, `.Separator`, `.Clipboard`.
 
 `Breadcrumbs.Clipboard` menerima prop `text` dan menyalinnya ke clipboard.
 
+| Prop | Nilai | Default |
+| --- | --- | --- |
+| `text` | string | `''` |
+| `label` | string | `'Copy page link'` |
+
+Tombolnya `opacity-0` secara default dan muncul saat induknya di-hover, supaya
+tidak bersaing dengan jejak navigasi.
+
+**Catatan untuk port ini:** acuan React hanya punya `group-hover:opacity-100`,
+jadi pengguna keyboard yang men-Tab ke tombol ini mendarat pada kontrol yang
+tidak terlihat (opacity 0 padahal `:focus-visible` aktif) — pelanggaran WCAG
+2.4.7. Di sini ditambahkan `focus-visible:opacity-100` dan
+`group-focus-within:opacity-100`, jadi fokus keyboard memunculkannya juga.
+
+Dua penyesuaian lain di tempat yang sama:
+
+- `aria-label` default-nya `"Copy page link"`, bukan `"Copy"`. Kata "Copy" saja
+  tidak menyebut objeknya, sehingga semua tombol salin di halaman berbunyi sama.
+  Ganti lewat prop `label` untuk i18n.
+- Ada live region `aria-live="polite"` yang mengumumkan "Link copied to
+  clipboard". Sebelumnya ikonnya berganti jadi centang tanpa memberi tahu siapa
+  pun.
+
 **Trail dirender dua kali** — satu versi `contents sm:hidden`, satu
 `hidden sm:contents` — supaya separator menyesuaikan layar. Jadi dua tombol Copy
 di DOM itu benar, bukan bug. Jangan "rapikan".

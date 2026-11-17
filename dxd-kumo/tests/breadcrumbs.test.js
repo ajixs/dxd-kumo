@@ -92,8 +92,19 @@ describe('Breadcrumbs web parity', () => {
 
     const clip = container.querySelector('[data-testid="clipboard"] nav button');
     expect(clip).toBeInTheDocument();
-    expect(clip.getAttribute('aria-label')).toBe('Copy');
+
+    // Deliberate deviation from upstream. Upstream's name is the bare word
+    // "Copy", which names no object: every copy control on the page announced
+    // identically, so a screen reader user could not tell which one copies what.
+    // The port defaults to "Copy page link" and exposes a `label` prop for i18n.
+    // See the Breadcrumbs.Clipboard block in tests/breadcrumbs-audit.test.js.
+    expect(clip.getAttribute('aria-label')).toBe('Copy page link');
+
+    // Still starts hidden so it does not compete with the trail, and still
+    // reveals on hover — but now also on keyboard focus, which upstream lacks.
     expect(clip.className).toContain('opacity-0');
+    expect(clip.className).toContain('group-hover:opacity-100');
+    expect(clip.className).toContain('focus-visible:opacity-100');
   });
 
   it('swaps to the check icon after copying the deeplink', async () => {
