@@ -1,9 +1,13 @@
 <script>
-  import { Toasty } from '@dxd/kumo';
-
-  let { children } = $props();
+  import { Sidebar } from '@dxd/kumo';
 </script>
 
-<Toasty>
-  {@render children?.()}
-</Toasty>
+<Sidebar.Provider>
+  <Sidebar>
+    <Sidebar.Content>
+      <Sidebar.Menu>
+        <Sidebar.MenuButton itemId="zero-trust" href="/zt">Zero Trust</Sidebar.MenuButton>
+      </Sidebar.Menu>
+    </Sidebar.Content>
+  </Sidebar>
+</Sidebar.Provider>

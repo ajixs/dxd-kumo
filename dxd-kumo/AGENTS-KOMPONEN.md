@@ -1428,6 +1428,90 @@ password manager tidak menempelkan overlay-nya. Ia menambahkan
 
 Pola `onValueChange` yang sama dipakai `Select`, `Combobox`, dan `Radio.Group`.
 
+## InputArea
+
+Textarea dengan Field bawaan, plus auto-resize.
+
+```svelte
+<script>
+  import { InputArea } from '@dxd/kumo';
+</script>
+
+<InputArea
+  label="Notes"
+  placeholder="Enter a description..."
+  description="Provide details about your project"
+/>
+```
+
+| Prop | Nilai | Default |
+| --- | --- | --- |
+| `label` | string atau snippet | — |
+| `description` | string atau snippet | — |
+| `error` | string atau `{ message, match }` | — |
+| `size` | `xs`, `sm`, `base`, `lg` | `base` |
+| `rows` | number | `2` |
+| `minRows` | number | `1` |
+| `maxRows` | number | — (tanpa batas) |
+| `autoResize` | boolean | `false` |
+| `labelTooltip` | string | — |
+| `required` | boolean | `true` |
+| `value` | string (`bind:value`) | — |
+| `onValueChange` | `(value: string) => void` | — |
+| `class` | string | `''` |
+
+Semua atribut `<textarea>` standar diteruskan.
+
+### Dua bentuk
+
+Sama seperti `Input`. Dengan `label`, `description`, atau `error`, ia dibungkus
+Field. Tanpanya, yang dirender `<textarea>` telanjang yang **wajib** diberi
+`aria-label`:
+
+```svelte
+<InputArea rows={3} placeholder="Add notes..." aria-label="Internal notes" />
+```
+
+### Auto resize
+
+```svelte
+<InputArea label="Description" autoResize minRows={3} maxRows={8} />
+```
+
+- Tanpa `autoResize`, tinggi mengikuti `rows` dan pengguna bisa menarik handle
+  resize sendiri.
+- Dengan `autoResize`, tinggi mengikuti isi: mulai dari `minRows`, tumbuh tiap
+  baris baru, dan berhenti di `maxRows`. Isi selebihnya bisa di-scroll.
+- Contoh nyata: `minRows={3} maxRows={8}` menghasilkan 79px saat kosong, 121px
+  pada 5 baris, dan berhenti di 184px pada 10 baris.
+- Handle resize manual dimatikan selama `autoResize` aktif.
+
+### Ukuran
+
+Untuk textarea, tinggi ditentukan `rows`, bukan `size`. Yang berubah dari
+`size` adalah ukuran teks dan padding:
+
+| `size` | Teks | Padding horizontal |
+| --- | --- | --- |
+| `xs` | 12px | paling rapat |
+| `sm` | 12px | rapat |
+| `base` | 14px | sedang |
+| `lg` | 14px | lebar |
+
+Jadi `xs`/`sm` dan `base`/`lg` bisa sama tingginya pada `rows` yang sama. Itu
+memang perilakunya, bukan ukuran yang hilang.
+
+### Error dan aksesibilitas
+
+- `description` dipasang lewat `aria-describedby` ke `<id>-description`.
+- `error` memindahkan `aria-describedby` ke `<id>-error`.
+- `match` pada error objek mengikuti `ValidityState`. Beda dengan `tooShort`,
+  `valueMissing` langsung true pada field `required` yang kosong, jadi errornya
+  tampil tanpa perlu diketik dulu.
+- `required={false}` menambahkan "(optional)" setelah label.
+- `labelTooltip` menambahkan tombol info ber-`aria-label="More information"`.
+- `label` boleh berupa snippet.
+
 ## LayerDialog
 
 Dialog dengan aturan komposisi: satu `Title`, satu `Body`, opsional
