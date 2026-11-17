@@ -151,6 +151,10 @@ import { PageHeader } from './components/kumo/page-header';`;
   Use the CLI when you want to own and edit the source. Use the barrel import when you just want
   the pattern. The CLI really exists here — it is named <code>kumo-svelte</code>, not
   <code>@cloudflare/kumo</code> — and <code>kumo-svelte blocks</code> lists exactly three.
+  <br /><br />
+  One caveat: <code>kumo-svelte</code> is <strong>not</strong> installed by
+  <code>@dxd/kumo</code>. Install it once where you want to install blocks:
+  <code>npm install --save-dev kumo-svelte</code>.
 </div>
 
 <h2>A Practical Example</h2>

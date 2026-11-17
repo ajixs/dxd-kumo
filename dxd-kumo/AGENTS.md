@@ -147,6 +147,51 @@ Catatan build:
 import { cn, safeRandomId } from '@dxd/kumo';
 ```
 
+## Publikasi
+
+Paket ini bisa di-publish. Empat hal yang membuatnya begitu, dan alasannya:
+
+| Hal | Nilai sekarang | Kenapa |
+| --- | --- | --- |
+| `private` | tidak ada | `private: true` membuat npm menolak publish |
+| `peerDependencies` | `svelte: ^5.0.0` | Tanpa ini konsumen bisa punya dua salinan Svelte. Gejalanya bukan error, tapi context tidak terbaca dan `$state` diam |
+| `kumo-svelte` | `devDependencies` | Itu CLI untuk memasang block. Kalau jadi `dependency`, setiap pemakai komponen ikut mengunduhnya |
+| `files` | allowlist | Tanpa ini `npm pack` mengirim 1057 file / 8,2 MB, termasuk 354 fixture test dan seluruh halaman dokumen |
+
+Sesudah allowlist: **400 file / 1,4 MB**. Dijaga
+`tests/package-publishable.test.js`, yang juga memastikan `prepublishOnly`
+menjalankan build — `exports["./styles/standalone"]` menunjuk ke
+`dist/styles/standalone.css` yang tidak ada di git.
+
+`files` harus memuat **`src/lib/docs/code-highlighter.js`**. Itu satu-satunya file
+di luar pohon komponen yang dibutuhkan API publik, karena
+`CodeHighlighted.svelte` mengimpornya. Menambah folder `src/lib/docs` secara utuh
+akan mengirim semua halaman dokumen; menghapusnya akan memutus `CodeHighlighted`.
+
+**`@source` wajib ditulis konsumen.** Dengan Tailwind, app konsumen harus
+memindai sumber Kumo:
+
+```css
+@source "../node_modules/@dxd/kumo/src/lib/custom/**/*.{js,svelte}";
+```
+
+Tanpa baris itu Tailwind hanya meng-generate utilitas milik app sendiri. Terukur:
+**12,75 kB** CSS tanpa `@source`, **143,91 kB** dengan `@source` — dan di 12,75 kB
+itu setiap komponen Kumo tampil tanpa gaya.
+
+Sebelum menyebut rilis siap, uji paketnya sungguhan:
+
+```bash
+npm pack
+# lalu di proyek Svelte kosong:
+npm install ./dxd-kumo-0.1.0.tgz svelte@^5 vite@^6 @sveltejs/vite-plugin-svelte@^5
+```
+
+Yang harus benar: hanya **satu** salinan `svelte`, `kumo-svelte` **tidak**
+terpasang, impor barrel + granular + compound semuanya resolve, dan kedua jalur
+style (`@dxd/kumo/styles` dengan Tailwind, `@dxd/kumo/styles/standalone` tanpa
+Tailwind) menghasilkan komponen bergaya.
+
 ---
 
 # KOMPONEN

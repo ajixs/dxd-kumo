@@ -30,6 +30,22 @@ npx kumo-svelte docs`;
 <p>The Kumo CLI is available via npx. No installation required.</p>
 <Snippet code={installCode} lang="bash" />
 
+<!--
+  The CLI is a devDependency of @dxd/kumo, not a dependency. That is deliberate: it
+  installs blocks, so only people who want to own block source need it, and every
+  component consumer would otherwise download it for nothing. Measured with
+  `npm pack`: it is absent from a consumer's node_modules after installing the
+  package. So `npx kumo-svelte ...` resolves only when the CLI is installed in the
+  project the reader is working in — which is the case for this repo itself.
+-->
+<div class="my-4 rounded-md border border-kumo-line bg-kumo-control p-4 text-sm text-kumo-subtle">
+  <strong class="text-kumo-default">Note:</strong> the CLI is <em>not</em> installed by
+  <code>@dxd/kumo</code>. Installing the component package does not put
+  <code>kumo-svelte</code> in your <code>node_modules</code>. If <code>npx kumo-svelte</code>
+  does not resolve, install it once in the project where you want to install blocks:
+  <pre class="mt-2 overflow-x-auto rounded bg-kumo-base p-3 font-mono text-xs"><code>npm install --save-dev kumo-svelte</code></pre>
+</div>
+
 <h2>Commands</h2>
 
 <h3>Blocks</h3>
