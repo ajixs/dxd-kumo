@@ -1,12 +1,7 @@
 <script>
-  import { Tabs } from '@dxd/kumo';
+  import { Switch } from '@dxd/kumo';
 
-  const tabs = [
-    { value: 'overview', label: 'Overview' },
-    { value: 'settings', label: 'Settings' },
-  ];
-
-  let active = $state('overview');
+  let aktif = $state(false);
 </script>
 
-<Tabs {tabs} bind:value={active} />
+<Switch label="Notifications" bind:checked={aktif} />

@@ -2271,6 +2271,104 @@ yang meluncur masuk, plus backdrop yang memudar. Escape dan klik backdrop
 menutupnya. `fullScreenOnMobile` membuatnya selebar layar dan menghilangkan
 backdrop; pasangkan dengan `<Sidebar.Close />` di header.
 
+## Switch
+
+Sakelar nyala/mati. Untuk satu opsi boolean, bukan sekumpulan pilihan (itu
+`Radio`).
+
+```svelte
+<script>
+  import { Switch } from '@dxd/kumo';
+
+  let aktif = $state(false);
+</script>
+
+<Switch label="Notifications" bind:checked={aktif} />
+```
+
+| Prop | Nilai | Default |
+| --- | --- | --- |
+| `label` | string atau snippet | — |
+| `checked` | boolean (`bind:checked`) | `false` |
+| `variant` | `default`, `neutral` | `default` |
+| `size` | `sm`, `base`, `lg` | `base` |
+| `disabled` | boolean | `false` |
+| `required` | boolean | `false` |
+| `controlFirst` | boolean | `true` |
+| `transitioning` | boolean | — |
+| `labelTooltip` | string | — |
+| `id` | string | dibuat otomatis |
+| `onCheckedChange` | `(checked) => void` | — |
+| `class` | string | `''` |
+
+- Elemennya `<button role="switch">` dengan `aria-checked`, bukan
+  `<input type="checkbox">`.
+- `variant="default"` memakai warna brand saat menyala. `variant="neutral"`
+  memakai abu-abu, untuk sakelar yang tidak perlu menonjol.
+- Tinggi track: `sm` 16px, `base` 18px, `lg` 20px.
+- Dengan `label`, komponen membungkus dirinya dengan `Field`: `<label for>`
+  menjadi saudara kontrol, dan kontrolnya juga diberi `aria-label`.
+- `id` diteruskan ke tombol dan ke `for` labelnya, jadi bisa dipakai untuk
+  menaruh label di tempat lain.
+
+### Switch.Group
+
+```svelte
+<script>
+  import { Switch } from '@dxd/kumo';
+</script>
+
+<Switch.Group legend="Notification settings">
+  <Switch.Item label="Email notifications" />
+  <Switch.Item label="SMS notifications" />
+</Switch.Group>
+```
+
+| Prop `Group` | Nilai | Default |
+| --- | --- | --- |
+| `legend` | string | — |
+| `description` | string | — |
+| `error` | string | — |
+| `disabled` | boolean | `false` |
+| `controlFirst` | boolean | `true` |
+| `class` | string | `''` |
+
+- Grup dirender sebagai `<fieldset>`.
+- **Nama grup** dipasang lewat `aria-labelledby`, baik dari prop `legend`
+  maupun dari `<Switch.Legend>` sebagai child.
+- **`error` dan `description` terhubung lewat `aria-describedby`**, jadi
+  dibacakan screen reader. Kalau keduanya ada, `error` yang dipakai.
+- `disabled` pada grup menonaktifkan seluruh isinya.
+
+### Switch.Legend
+
+```svelte
+<script>
+  import { Switch } from '@dxd/kumo';
+</script>
+
+<Switch.Group>
+  <Switch.Legend class="sr-only">Notification settings</Switch.Legend>
+  <Switch.Item label="Email notifications" />
+  <Switch.Item label="SMS notifications" />
+</Switch.Group>
+```
+
+Untuk legend dengan gaya sendiri. `class="sr-only"` menyembunyikannya secara
+visual tapi tetap terbaca screen reader.
+
+**Catatan teknis yang penting kalau kamu mengubah komponen ini:** `Switch.Legend`
+dirender di dalam kontainer item, jadi `<legend>`-nya adalah cucu `<fieldset>`,
+bukan anak langsung. HTML hanya menganggap `<legend>` sebagai caption fieldset
+kalau ia anak langsung. Karena itu legend mendaftarkan `id`-nya ke grup dan
+fieldset menunjuk lewat `aria-labelledby`. Kalau `aria-labelledby` dihapus, grup
+kehilangan namanya tanpa error apa pun.
+
+### Switch.Item
+
+Sama seperti `Switch` (label, variant, size, checked, disabled), tapi untuk
+dipakai di dalam `Switch.Group`. Ia mewarisi `controlFirst` dari grup.
+
 ## Tabs
 
 Tab bar dengan indicator yang bergeser dan scroll otomatis saat sempit.

@@ -45,7 +45,7 @@ Komponen UI Svelte 5 (runes) di atas bits-ui, dipaketkan sebagai `@dxd/kumo`.
 | Halaman dokumen (hash route) | `src/lib/docs/*Doc.svelte` (69 file) |
 | Komponen pendukung dokumen | `src/lib/docs/*.svelte` (ComponentExample, Snippet, PropsTable, ColorTokenReference, …) |
 | Sumber props tiap halaman | `src/lib/docs/component-registry.js` (166 key) |
-| Test | `tests/*.test.js` (117 file) |
+| Test | `tests/*.test.js` (118 file) |
 | Snippet hasil tempel (fixture) | `tests/fixtures/pasted/*.svelte` (56, hasil generate) |
 | Token warna | `src/tokens.css` |
 | Daftar token (hasil generate) | `src/lib/docs/color-tokens.js` |
@@ -193,6 +193,7 @@ kalau butuh prop atau contoh satu komponen, buka ke sana.
 | `Radio` | Pilihan eksklusif, termasuk tampilan kartu dan segmented | `#radio` |
 | `Select` | Dropdown pilihan tunggal atau ganda | `#select` |
 | `Sidebar` | Panel navigasi dengan collapse, resize, dan sheet mobile | `#sidebar` |
+| `Switch` | Sakelar nyala/mati | `#switch` |
 | `Tabs` | Tab bar dengan indicator bergeser | `#tabs` |
 | `Toast` | Notifikasi pojok layar lewat manager | `#toast` |
 | `Tooltip` | Keterangan saat hover atau fokus | `#tooltip` |
