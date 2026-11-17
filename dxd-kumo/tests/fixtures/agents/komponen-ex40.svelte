@@ -1,11 +1,12 @@
 <script>
-  import { Button, Tooltip, TooltipProvider } from '@dxd/kumo';
+  import { Select } from '@dxd/kumo';
+
+  const fruits = [
+    { value: 'apple', label: 'Apple' },
+    { value: 'banana', label: 'Banana' },
+  ];
+
+  let value = $state('apple');
 </script>
 
-{#snippet child({ props })}
-  <Button {...props} shape="square" aria-label="Add">+</Button>
-{/snippet}
-
-<TooltipProvider>
-  <Tooltip content="Add new item" {child} />
-</TooltipProvider>
+<Select label="Fruit" items={fruits} bind:value />

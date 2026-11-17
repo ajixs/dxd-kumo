@@ -155,7 +155,11 @@
   passwordManagerIgnore
 />`;
 
-  let controlledValue = $state('hello@example.com');
+  // Two separate values: the onChange and onValueChange demos are independent
+  // examples, so sharing one variable made typing in either one rewrite the
+  // other's description. Both start empty, matching their snippets.
+  let onChangeValue = $state('');
+  let onValueChangeValue = $state('');
 </script>
 
 <h1>Input</h1>
@@ -242,13 +246,13 @@
 <h3>Controlled with onChange</h3>
 <p>The standard Svelte <code>oninput</code> handler receives the full event object. Use <code>e.target.value</code> to get the value.</p>
 <ComponentExample code={onChangeCode} controlled>
-  <Input label="With oninput" placeholder="Type something..." description={controlledValue ? `Value: ${controlledValue}` : 'Uses e.target.value'} value={controlledValue} oninput={(e) => (controlledValue = e.target.value)} />
+  <Input label="With oninput" placeholder="Type something..." description={onChangeValue ? `Value: ${onChangeValue}` : 'Uses e.target.value'} value={onChangeValue} oninput={(e) => (onChangeValue = e.target.value)} />
 </ComponentExample>
 
 <h3>Controlled with onValueChange</h3>
 <p><code>onValueChange</code> is a convenience handler that gives you the string value directly — no event unwrapping needed. The same pattern is used by Select, Combobox, and Radio.Group.</p>
 <ComponentExample code={onValueChangeCode} controlled>
-  <Input label="With onValueChange" placeholder="Type something..." description={controlledValue ? `Value: ${controlledValue}` : 'Receives the value directly'} value={controlledValue} onValueChange={(v) => (controlledValue = v)} />
+  <Input label="With onValueChange" placeholder="Type something..." description={onValueChangeValue ? `Value: ${onValueChangeValue}` : 'Receives the value directly'} value={onValueChangeValue} onValueChange={(v) => (onValueChangeValue = v)} />
 </ComponentExample>
 
 <h3>Bare Input (No Label)</h3>

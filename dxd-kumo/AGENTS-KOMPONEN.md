@@ -1299,6 +1299,135 @@ Snippet `child` di `Positioner` menerima `{ props }` (dari bits-ui), berbeda dar
   bits-ui menamai variabel menurut primitive-nya, dan `Content` serta `SubContent`
   memakai nama berbeda. Jangan disederhanakan jadi satu nama saja.
 
+## Input
+
+Input teks dengan Field bawaan (label, description, error).
+
+```svelte
+<script>
+  import { Input } from '@dxd/kumo';
+</script>
+
+<Input
+  label="Username"
+  placeholder="Choose a username"
+  description="3-20 characters, alphanumeric only"
+/>
+```
+
+| Prop | Nilai | Default |
+| --- | --- | --- |
+| `label` | string atau snippet | — |
+| `description` | string atau snippet | — |
+| `error` | string atau `{ message, match }` | — |
+| `size` | `xs`, `sm`, `base`, `lg` | `base` |
+| `labelTooltip` | string | — |
+| `required` | boolean | `true` |
+| `passwordManagerIgnore` | boolean | `false` |
+| `value` | string (`bind:value`) | — |
+| `onValueChange` | `(value: string) => void` | — |
+| `class` | string | `''` |
+
+Semua atribut `<input>` standar diteruskan: `type`, `placeholder`, `disabled`,
+`name`, `minlength`, `oninput`, `aria-label`, dan seterusnya.
+
+### Dua bentuk
+
+**Dengan label (disarankan).** Kalau `label`, `description`, atau `error` diisi,
+`Input` membungkus dirinya dengan Field: label ber-`<label for>`, teks bantuan,
+dan pesan error.
+
+```svelte
+<Input label="Email" type="email" placeholder="you@example.com" />
+```
+
+**Tanpa label.** Tanpa ketiga prop itu, yang dirender hanya `<input>` telanjang,
+untuk layout sendiri. **Wajib** diberi `aria-label` atau `aria-labelledby`:
+
+```svelte
+<Input placeholder="Search..." aria-label="Search products" />
+```
+
+### Ukuran
+
+| `size` | Tinggi |
+| --- | --- |
+| `xs` | 20px |
+| `sm` | 26px |
+| `base` | 36px |
+| `lg` | 40px |
+
+### Error
+
+String biasa:
+
+```svelte
+<Input label="Email" error="Please enter a valid email address" />
+```
+
+Objek dengan `match` untuk validasi HTML5:
+
+```svelte
+<Input
+  label="Password"
+  type="password"
+  value="short"
+  minlength={8}
+  error={{ message: 'Password must be at least 8 characters', match: 'tooShort' }}
+/>
+```
+
+`match` adalah nama properti `ValidityState` (`tooShort`, `typeMismatch`,
+`patternMismatch`, `valueMissing`, …) atau boolean. Error baru tampil kalau
+validitas kontrol cocok.
+
+**Catatan penting soal `match`:** `ValidityState.tooShort` di browser hanya
+bernilai true setelah pengguna menyunting field. Jadi demo dengan
+`value="short"` dan `minlength={8}` **tidak menampilkan error sampai diketik**.
+Itu aturan browser, bukan bug.
+
+### Label, deskripsi, dan aksesibilitas
+
+- `label` menjadi `<label for>` yang menunjuk ke input, jadi nama aksesibelnya
+  otomatis.
+- `description` dipasang lewat `aria-describedby` ke `<id>-description`.
+- Kalau ada `error`, `aria-describedby` berpindah ke `<id>-error` yang berisi
+  pesan error.
+- `required={false}` menambahkan teks "(optional)" setelah label.
+- `labelTooltip` menambahkan tombol info ber-`aria-label="More information"` di
+  samping label; hover atau fokus menampilkan tooltip.
+- `label` boleh berupa snippet, misalnya untuk menebalkan satu kata.
+- `Input` biasa **tidak** memberi `aria-invalid`. Itu hanya dipasang oleh
+  `InputGroup` dan `TagInput`, sama seperti upstream. Error tetap terbaca lewat
+  `aria-describedby`.
+
+### `passwordManagerIgnore`
+
+Pasang pada input non-kredensial yang mirip field login (API key, token) supaya
+password manager tidak menempelkan overlay-nya. Ia menambahkan
+`data-1p-ignore`, `data-bwignore`, `data-lpignore`, dan
+`data-form-type="other"`.
+
+```svelte
+<Input label="API Key" type="password" placeholder="sk_live_..." passwordManagerIgnore />
+```
+
+### Handler nilai
+
+`oninput` menerima event, jadi nilainya di `e.target.value`:
+
+```svelte
+<Input label="Nama" value={nama} oninput={(e) => (nama = e.target.value)} />
+```
+
+`onValueChange` menerima string langsung:
+
+```svelte
+<Input label="Nama" value={nama} onValueChange={(v) => (nama = v)} />
+```
+
+Pola `onValueChange` yang sama dipakai `Select`, `Combobox`, dan `Radio.Group`.
+
 ## LayerDialog
 
 Dialog dengan aturan komposisi: satu `Title`, satu `Body`, opsional

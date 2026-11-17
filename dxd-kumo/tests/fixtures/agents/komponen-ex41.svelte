@@ -1,9 +1,23 @@
 <script>
-  import { Button, Tooltip } from '@dxd/kumo';
+  import { Select } from '@dxd/kumo';
+
+  const foods = [
+    { value: 'apple', label: 'Apple' },
+    { value: 'carrot', label: 'Carrot' },
+  ];
+
+  let value = $state('apple');
 </script>
 
-{#snippet child({ props })}
-  <Button {...props} variant="secondary">Near left edge</Button>
-{/snippet}
-
-<Tooltip content="Add new item" {child} />
+<Select label="Food" items={foods} bind:value>
+  <Select.Group>
+    <Select.GroupLabel>Fruits</Select.GroupLabel>
+    <Select.Option value="apple">Apple</Select.Option>
+    <Select.Option value="banana">Banana</Select.Option>
+  </Select.Group>
+  <Select.Separator />
+  <Select.Group>
+    <Select.GroupLabel>Vegetables</Select.GroupLabel>
+    <Select.Option value="carrot">Carrot</Select.Option>
+  </Select.Group>
+</Select>
