@@ -1157,6 +1157,89 @@ terpisah. Setiap snippet **wajib** menyertakan blok `<script>` dengan import
 lengkap; tanpa itu pembaca mendapat `Grid is not defined`. Dijaga
 `tests/grid-audit.test.js`.
 
+## Icon
+
+Ikon Phosphor regular yang dibundel lokal, tanpa dependensi.
+
+```svelte
+<script>
+  import { Icon } from '@dxd/kumo';
+</script>
+
+<Icon name="bell" size={20} />
+```
+
+| Prop | Nilai | Default |
+| --- | --- | --- |
+| `name` | string, nama ikon | — |
+| `size` | number (px) | `16` |
+| `variant` | `default`, `primary`, `success`, `danger` | `default` |
+| `class` | string | `''` |
+
+Daftar nama lengkap ada di halaman `#icon`, lengkap dengan pencarian dan klik
+untuk menyalin nama.
+
+### Ukuran
+
+`size` mengisi `width` dan `height` sekaligus.
+
+```svelte
+<script>
+  import { Icon } from '@dxd/kumo';
+</script>
+
+<Icon name="star" size={16} />
+<Icon name="star" size={24} />
+<Icon name="star" size={32} />
+```
+
+### Varian warna
+
+```svelte
+<script>
+  import { Icon } from '@dxd/kumo';
+</script>
+
+<Icon name="check" variant="success" />
+<Icon name="info" variant="primary" />
+<Icon name="warning" variant="danger" />
+```
+
+Varian menulis `color` inline memakai token `--text-color-kumo-*`, dan SVG-nya
+memakai `fill="currentColor"`. Varian `default` tidak menulis apa pun, jadi
+ikonnya mewarisi `color` dari elemen induk. Untuk warna lain, pakai `class`:
+
+```svelte
+<script>
+  import { Icon } from '@dxd/kumo';
+</script>
+
+<Icon name="star" class="text-kumo-subtle" />
+```
+
+### Aksesibilitas
+
+SVG-nya `aria-hidden="true"` tanpa `role`. Ikon **tidak** memberi nama aksesibel
+apa pun, jadi:
+
+- Tombol berikon wajib punya `aria-label`.
+- Ikon di samping teks tidak akan mengganggu pembacaan teks itu.
+- Jangan mengandalkan ikon saja untuk menyampaikan status; sertakan teks.
+
+### Nama yang tidak dikenal
+
+Nama yang tidak ada di `ICON_PATHS` merender `<svg>` kosong dan menulis
+peringatan `[kumo:icon] unknown icon name=...` ke konsol. Halamannya tidak
+error, jadi cek konsol kalau ikon tampak kosong.
+
+### Catatan untuk penulis dokumen
+
+**Jangan menulis jumlah ikon sebagai angka tetap.** Prosa halaman ini dulu
+bilang "52 ikon" sementara `ICON_PATHS` berisi 95, dan heading di bawahnya sudah
+menghitung 95/95 — halaman itu bertentangan dengan dirinya sendiri. Sekarang
+prosanya memakai `{names.length}`. Kalau butuh angka di tempat lain, turunkan
+dari `ICON_PATHS`, jangan hardcode.
+
 ## Input
 
 `Input` meneruskan atribut HTML apa pun ke `<input>` di dalamnya, termasuk

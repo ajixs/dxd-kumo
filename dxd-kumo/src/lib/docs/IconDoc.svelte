@@ -22,15 +22,15 @@
 <\/script>
 
 <Icon name="star" size={16} />
-  <Icon name="star" size={24} />
-  <Icon name="star" size={32} />`;
+<Icon name="star" size={24} />
+<Icon name="star" size={32} />`;
     const variantsCode = `<script>
   import { Icon } from '@dxd/kumo';
 <\/script>
 
 <Icon name="check" variant="success" />
-  <Icon name="info" variant="primary" />
-  <Icon name="warning" variant="danger" />`;
+<Icon name="info" variant="primary" />
+<Icon name="warning" variant="danger" />`;
 
   const names = Object.keys(ICON_PATHS).sort();
   let query = $state('');
@@ -56,7 +56,7 @@
 </script>
 
 <h1>Icon</h1>
-<p>Ikon Phosphor regular — 52 ikon lokal tanpa dependensi. Klik ikon untuk menyalin namanya.</p>
+<p>Phosphor regular icons — {names.length} local icons with no dependency. Click an icon to copy its name.</p>
 
 <ComponentExample code={usageCode} controlled>
   <Icon name="bell" size={20} />
@@ -73,7 +73,7 @@
 <h2>Usage</h2>
 <Snippet code={usageCode} lang="svelte" />
 
-<h2>Ukuran</h2>
+<h2>Sizes</h2>
 <ComponentExample code={sizesCode} controlled>
   <div style="display:flex;align-items:center;gap:16px;">
     <Icon name="star" size={16} />
@@ -82,7 +82,7 @@
   </div>
 </ComponentExample>
 
-<h2>Varian warna</h2>
+<h2>Color variants</h2>
 <ComponentExample code={variantsCode} controlled>
   <div style="display:flex;align-items:center;gap:16px;">
     <Icon name="check" variant="success" size={24} />
@@ -91,23 +91,26 @@
   </div>
 </ComponentExample>
 
-<h2>Semua Ikon ({filtered.length}/{names.length})</h2>
+<h2>All Icons ({filtered.length}/{names.length})</h2>
 <input
   type="search"
-  placeholder="Cari ikon… (mis. arrow, caret)"
-  aria-label="Cari ikon"
+  placeholder="Search icons… (e.g. arrow, caret)"
+  aria-label="Search icons"
   bind:value={query}
   style="width:100%;max-width:320px;padding:8px 12px;border:1px solid var(--color-kumo-hairline);border-radius:8px;margin-bottom:16px;background:var(--color-kumo-base);color:var(--text-color-kumo-default);"
 />
+<span class="sr-only" aria-live="polite">
+  {copied ? `${copied} copied to clipboard` : ''}
+</span>
 {#if filtered.length === 0}
-  <p>Tidak ada ikon bernama "{query}".</p>
+  <p>No icon named "{query}".</p>
 {:else}
   <div class="icon-grid">
     {#each filtered as name (name)}
-      <button type="button" class="icon-cell" onclick={() => copyName(name)} title="Klik untuk salin: {name}">
+      <button type="button" class="icon-cell" onclick={() => copyName(name)} title="Click to copy: {name}">
         <Icon {name} size={24} />
         <span class="icon-name">{name}</span>
-        {#if copied === name}<span class="icon-copied">Disalin!</span>{/if}
+        {#if copied === name}<span class="icon-copied" aria-hidden="true">Copied!</span>{/if}
       </button>
     {/each}
   </div>

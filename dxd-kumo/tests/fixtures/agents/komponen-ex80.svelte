@@ -1,6 +1,13 @@
 <script>
-  import { SkeletonLine } from '@dxd/kumo';
+  import { Sidebar } from '@dxd/kumo';
 </script>
 
-<SkeletonLine blockHeight={48} />
-<SkeletonLine blockHeight="3rem" />
+<Sidebar.Provider>
+  <Sidebar>
+    <Sidebar.Content>
+      <Sidebar.Menu>
+        <Sidebar.MenuButton itemId="zero-trust" href="/zt">Zero Trust</Sidebar.MenuButton>
+      </Sidebar.Menu>
+    </Sidebar.Content>
+  </Sidebar>
+</Sidebar.Provider>

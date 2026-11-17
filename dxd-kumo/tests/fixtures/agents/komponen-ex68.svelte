@@ -1,10 +1,9 @@
 <script>
-  import { Radio } from '@dxd/kumo';
-
-  let plan = $state('pro');
+  import { Meter } from '@dxd/kumo';
 </script>
 
-<Radio.Group legend="Choose a plan" value={plan} onValueChange={(v) => (plan = v)}>
-  <Radio.Item label="Free" value="free" />
-  <Radio.Item label="Pro" value="pro" />
-</Radio.Group>
+<!-- 100 dari 200 = bar setengah -->
+<Meter label="Custom range" value={100} max={200} />
+
+<!-- 30 dalam rentang 20..40 = bar setengah -->
+<Meter label="Offset" value={30} min={20} max={40} />

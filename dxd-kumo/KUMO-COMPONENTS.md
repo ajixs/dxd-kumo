@@ -39,7 +39,7 @@ Internal conventions: see `AGENTS.md`.
 | [Empty](#empty) | 0 | Component | Placeholder shown when a list, table, or page has no content to display, with optional ... |
 | [Flow](#flow) | 4 | Component | Directional process diagram with sequential and parallel branches, SVG connectors, and ... |
 | [Grid](#grid) | 0 | Component | Responsive CSS grid layout container with preset column configurations. |
-| [Icon](#icon) | 0 | Component | Phosphor-style local icon set — 52 icons, no dependencies. |
+| [Icon](#icon) | 0 | Component | Phosphor-style local icon set with no dependencies. See the Icon page for the searchabl... |
 | [InlineCopyText](#inlinecopytext) | 0 | Component | Compact, borderless copy control for IDs and other short values displayed inline or ins... |
 | [Input](#input) | 1 | Component | Text input with optional Field wrapper (label, description, error). |
 | [InputArea](#inputarea) | 0 | Component | Multi-line text input with optional Field wrapper (label, description, error) and auto-... |
@@ -699,7 +699,7 @@ import Grid from '@dxd/kumo/components/grid';
 
 ## Icon
 
-Phosphor-style local icon set — 52 icons, no dependencies.
+Phosphor-style local icon set with no dependencies. See the Icon page for the searchable grid.
 
 ```js
 import { Icon } from '@dxd/kumo';

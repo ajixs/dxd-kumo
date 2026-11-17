@@ -1,20 +1,23 @@
 <script>
-  import { DropdownMenu } from '@dxd/kumo';
+  import { Button, DatePicker, Icon, Popover } from '@dxd/kumo';
 
-  let language = $state('en');
+  let date = $state(undefined);
 </script>
 
-<DropdownMenu.Root>
-  <DropdownMenu.Trigger>Language</DropdownMenu.Trigger>
-  <DropdownMenu.Content>
-    <DropdownMenu.Sub>
-      <DropdownMenu.SubTrigger>Language</DropdownMenu.SubTrigger>
-      <DropdownMenu.SubContent>
-        <DropdownMenu.RadioGroup bind:value={language}>
-          <DropdownMenu.RadioItem value="en">English</DropdownMenu.RadioItem>
-          <DropdownMenu.RadioItem value="de">Deutsch</DropdownMenu.RadioItem>
-        </DropdownMenu.RadioGroup>
-      </DropdownMenu.SubContent>
-    </DropdownMenu.Sub>
-  </DropdownMenu.Content>
-</DropdownMenu.Root>
+<Popover.Root>
+  <Popover.Trigger>
+    {#snippet render({ props })}
+      <Button {...props} variant="outline">
+        {#snippet icon()}
+          <Icon name="calendar" size={16} />
+        {/snippet}
+        {date ? date.toLocaleDateString() : 'Pick a date'}
+      </Button>
+    {/snippet}
+  </Popover.Trigger>
+  <Popover.Portal>
+    <Popover.Content class="p-3">
+      <DatePicker mode="single" bind:selected={date} />
+    </Popover.Content>
+  </Popover.Portal>
+</Popover.Root>

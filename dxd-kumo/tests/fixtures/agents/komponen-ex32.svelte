@@ -1,15 +1,7 @@
 <script>
-  import { Button, DropdownMenu } from '@dxd/kumo';
+  import { DatePicker } from '@dxd/kumo';
+
+  let date = $state(undefined);
 </script>
 
-<DropdownMenu.Root>
-  <DropdownMenu.Trigger>
-    {#snippet render(props)}<Button {...props}>Open</Button>{/snippet}
-  </DropdownMenu.Trigger>
-  <DropdownMenu.Content>
-    <DropdownMenu.Item onclick={() => console.log('edit')}>Edit</DropdownMenu.Item>
-    <DropdownMenu.Item>Duplicate</DropdownMenu.Item>
-    <DropdownMenu.Separator />
-    <DropdownMenu.LinkItem href="/settings">Settings</DropdownMenu.LinkItem>
-  </DropdownMenu.Content>
-</DropdownMenu.Root>
+<DatePicker mode="single" bind:selected={date} />

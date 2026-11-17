@@ -1,11 +1,5 @@
 <script>
-  import { Radio } from '@dxd/kumo';
-
-  let prefs = $state('email');
+  import { Meter } from '@dxd/kumo';
 </script>
 
-<Radio.Group value={prefs} onValueChange={(v) => (prefs = v)}>
-  <Radio.Legend class="sr-only">Notification preference</Radio.Legend>
-  <Radio.Item label="Email" value="email" />
-  <Radio.Item label="SMS" value="sms" />
-</Radio.Group>
+<Meter label="API requests" value={75} customValue="750 / 1,000" />
