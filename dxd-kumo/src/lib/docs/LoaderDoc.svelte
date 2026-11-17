@@ -49,6 +49,14 @@
 </ComponentExample>
 
 <h3>Custom Size</h3>
+<p>
+  <strong>Note for this port:</strong> <code>size={24}</code> is exactly the
+  default (<code>base</code> is 24px), so this demo and the one above render the
+  same 24px spinner. The reference demo uses the same value, so the two sections
+  look identical there too. To actually see a different size, pass
+  <code>size="sm"</code> (16px), <code>size="lg"</code> (32px), or any number of
+  pixels.
+</p>
 <ComponentExample code={customSizeCode} controlled>
   <Loader size={24} />
 </ComponentExample>

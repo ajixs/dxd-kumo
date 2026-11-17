@@ -2035,6 +2035,81 @@ yang scroll — dialognya sendiri tidak pernah keluar layar.
   `layerDialog.close` untuk X dan dismiss, `layerDialog.cancel` untuk dismiss di
   dalam `Alert`.
 
+## Loader
+
+Spinner melingkar untuk menandakan proses yang sedang berjalan.
+
+```svelte
+<script>
+  import { Loader } from '@dxd/kumo';
+</script>
+
+<Loader />
+```
+
+| Prop | Nilai | Default |
+| --- | --- | --- |
+| `size` | `sm`, `base`, `lg`, atau angka piksel | `base` |
+| `aria-label` | string | `'Loading'` |
+| `class` | string | `''` |
+
+### Ukuran
+
+| Nilai | Piksel |
+| --- | --- |
+| `sm` | 16 |
+| `base` | 24 |
+| `lg` | 32 |
+| angka | persis sebesar angka itu |
+
+```svelte
+<script>
+  import { Loader } from '@dxd/kumo';
+</script>
+
+<Loader size="sm" />
+<Loader size="lg" />
+<Loader size={48} />
+```
+
+`width` dan `height` dipasang sebagai atribut SVG, bukan lewat CSS, jadi kotaknya
+sudah dipesan sebelum paint pertama dan tidak menggeser layout saat muncul.
+
+### Nama aksesibel
+
+Root-nya `<svg role="status" aria-label="Loading">`. Screen reader langsung
+mengumumkannya tanpa markup tambahan.
+
+```svelte
+<script>
+  import { Loader } from '@dxd/kumo';
+</script>
+
+<Loader aria-label="Memuat data" />
+```
+
+Kalau ada beberapa loader di satu halaman, beri `aria-label` yang berbeda supaya
+pengumumannya tidak ambigu.
+
+### Warna
+
+Spinner memakai `stroke="currentColor"`, jadi warnanya ikut `color` elemen
+induknya. Ganti lewat `class`:
+
+```svelte
+<script>
+  import { Loader } from '@dxd/kumo';
+</script>
+
+<Loader class="text-kumo-subtle" />
+```
+
+### Catatan untuk halaman dokumen
+
+Demo "Custom Size" memakai `size={24}`, yang **sama persis** dengan default
+(`base` = 24). Kedua demo di halaman itu tampil identik, dan acuan React-nya juga
+begitu. Halaman sudah memuat catatan yang menjelaskan ini.
+
 ## Popover
 
 Panel mengambang yang menempel pada trigger, dengan panah, judul, dan deskripsi.
