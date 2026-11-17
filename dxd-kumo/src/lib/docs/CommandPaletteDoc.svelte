@@ -542,6 +542,27 @@
 
 <h3>Simple Flat List</h3>
 <p>For simpler use cases, use a flat array of items without grouping.</p>
+<!--
+  Honesty note. This demo passes no `filter`, and CommandPalette's default filter
+  is `() => true` (CommandPalettePanel.svelte: "consumer memfilter sendiri"), so
+  typing in this particular palette does nothing. Upstream's
+  CommandPaletteDemo.tsx simple demo passes no filter either, so this is faithful
+  parity — but on the rendered page it reads as a broken demo. Say so.
+  Measured: the grouped demo (which does filter) narrows to "Create New Project"
+  on "cre" and shows "No commands found" on "zzz".
+-->
+<div class="my-4 rounded-md border border-kumo-line bg-kumo-control p-4 text-sm text-kumo-subtle">
+  <strong class="text-kumo-default">Note:</strong> the palette below <code>does not filter on its own</code>.
+  <code>CommandPalette</code> ships a pass-through default filter, so typing has no effect unless the
+  demo supplies one. The <em>With Grouped Items</em> demo above does filter; this one is here to show the
+  flat-array shape. To filter your own list, pass <code>filter</code> and narrow <code>items</code> before
+  handing them over:
+  <pre class="mt-3 overflow-x-auto rounded bg-kumo-base p-3 font-mono text-xs"><code>let filtered = $derived(
+  items.filter((item) =&gt;
+    item.title.toLowerCase().includes(search.toLowerCase()),
+  ),
+);</code></pre>
+</div>
 <ComponentExample code={simpleCode}>
   <div class="flex flex-col items-start gap-4">
     <Button onclick={() => (simpleOpen = true)}>Open Simple Palette</Button>

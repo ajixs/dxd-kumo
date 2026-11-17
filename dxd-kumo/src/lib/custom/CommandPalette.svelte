@@ -17,11 +17,12 @@
     onSelect = undefined,
     getSelectableItems = undefined,
     container = undefined,
+    label = 'Command palette',
     children,
   } = $props();
 </script>
 
-<CommandPaletteDialog {open} {onOpenChange} {onBackdropClick} {container}>
+<CommandPaletteDialog {open} {onOpenChange} {onBackdropClick} {container} {label}>
   <CommandPalettePanel
     {items}
     {value}

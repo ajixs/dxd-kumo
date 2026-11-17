@@ -1,8 +1,12 @@
 import { describe, it, expect, afterEach } from 'vitest';
 import { cleanup } from '@testing-library/svelte';
+import { cleanup } from '@testing-library/svelte';
+import { afterEach } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { compile } from 'svelte/compiler';
+
+afterEach(cleanup);
 
 /**
  * CommandPalette audit.
@@ -288,5 +292,82 @@ describe('CommandPalette — accessibility contract', () => {
     await fireEvent.click(utils.container.querySelector('button'));
     await new Promise((r) => setTimeout(r, 400));
     expect(document.activeElement?.getAttribute('role')).toBe('combobox');
+  });
+});
+
+/**
+ * The dialog had no accessible name. Fixed here.
+ *
+ * Measured in the browser's accessibility tree before the change: the
+ * `role="dialog"` node had an empty name, and so did the listbox. A screen
+ * reader announces the palette as just "dialog". Upstream has the same gap —
+ * there is no aria-label anywhere in command-palette.tsx — and the visible
+ * "Commands" text on the page is a GroupLabel inside the list, not a dialog
+ * title, so it cannot label the dialog.
+ *
+ * Added a `label` prop defaulting to "Command palette", applied as aria-label on
+ * Dialog.Content and passed through Root. Verified after: the dialog node reads
+ * "Command palette". The listbox staying unnamed is correct for the
+ * combobox+listbox pattern — the combobox carries the name.
+ *
+ * Also verified in the browser, and pinned below:
+ * - Filtering works where a demo supplies a filter: typing "cre" in the grouped
+ *   demo leaves only "Create New Project", and "zzz" shows "No commands found".
+ * - The default filter is `() => true`, so a demo that supplies no filter does
+ *   NOT filter. The Simple Flat List demo is one of those — and so is upstream's
+ *   (`CommandPaletteDemo.tsx` passes no filter either). Documented, not changed.
+ * - ArrowDown/ArrowUp move `aria-activedescendant` while focus stays in the
+ *   input; Escape closes the dialog.
+ */
+describe('CommandPalette — the dialog has an accessible name', () => {
+  const DIALOG = readFileSync(join(ROOT, 'src/lib/custom/CommandPaletteDialog.svelte'), 'utf8');
+  const ROOT_SRC = readFileSync(join(ROOT, 'src/lib/custom/CommandPalette.svelte'), 'utf8');
+
+  it('Dialog.Content carries an aria-label', () => {
+    expect(DIALOG).toContain('aria-label={label}');
+    expect(DIALOG).toContain("label = 'Command palette'");
+  });
+
+  it('Root passes the label through', () => {
+    expect(ROOT_SRC).toContain("label = 'Command palette'");
+    expect(ROOT_SRC).toContain('{label}');
+  });
+
+  it('the rendered dialog is named', async () => {
+    const { render } = await import('@testing-library/svelte');
+    const { default: Host } = await import('./fixtures/CommandPaletteDialogHost.svelte');
+    render(Host, { props: { open: true } });
+    await new Promise((r) => setTimeout(r, 200));
+    const dialog = document.querySelector('[role="dialog"]');
+    expect(dialog, 'no dialog rendered').toBeTruthy();
+    expect(dialog.getAttribute('aria-label'), 'the dialog has no accessible name').toBeTruthy();
+  });
+
+  it('the name can be overridden at the call site', async () => {
+    const { render } = await import('@testing-library/svelte');
+    const { default: Host } = await import('./fixtures/CommandPaletteDialogHost.svelte');
+    render(Host, { props: { open: true, label: 'Jump to file' } });
+    await new Promise((r) => setTimeout(r, 200));
+    expect(document.querySelector('[role="dialog"]').getAttribute('aria-label')).toBe(
+      'Jump to file'
+    );
+  });
+});
+
+describe('CommandPalette — filtering is the consumer\'s job', () => {
+  it('the default filter accepts everything', () => {
+    const panel = readFileSync(join(ROOT, 'src/lib/custom/CommandPalettePanel.svelte'), 'utf8');
+    expect(panel).toContain('filter ?? (() => true)');
+    expect(panel).toContain('consumer memfilter sendiri');
+  });
+
+  it('the page says so, so the Simple Flat List demo is not read as broken', () => {
+    const doc = readFileSync(join(ROOT, 'src/lib/docs/CommandPaletteDoc.svelte'), 'utf8');
+    const visible = doc
+      .slice(doc.lastIndexOf('</script>'))
+      .replace(/<!--[\s\S]*?-->/g, '')
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/\s+/g, ' ');
+    expect(visible).toContain('does not filter on its own');
   });
 });

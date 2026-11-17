@@ -1402,6 +1402,7 @@ Bagian: `Root`, `Trigger`, `Panel`, `DefaultTrigger`, `DefaultPanel`.
 | Prop | Nilai | Default |
 | --- | --- | --- |
 | `open` | boolean (`bind:open`) | — |
+| `label` | string — nama aksesibel dialog | `'Command palette'` |
 | `defaultOpen` | boolean | `false` |
 | `onOpenChange` | `(open: boolean) => void` | — |
 | `disabled` | boolean | `false` |
@@ -1786,7 +1787,30 @@ kosong supaya tidak ada opsi yang bisa dipilih.
 
 `Footer` untuk petunjuk tombol. Ia hanya wadah, isinya bebas.
 
-### Empty
+### Input
+
+`Input` meneruskan atribut HTML apa pun ke `<input>` di dalamnya, termasuk
+`autoComplete`, `autoCorrect`, `autoCapitalize`, `spellCheck`, dan `data-*`.
+Untuk mematikan overlay autofill browser dan password manager:
+
+```svelte
+<CommandPalette.Input
+  placeholder="Search commands..."
+  autoComplete="off"
+  autoCorrect="off"
+  autoCapitalize="none"
+  spellCheck={false}
+  data-1p-ignore="true"
+  data-lpignore="true"
+/>
+```
+
+`autoFocus` default `true`. `leading` dan `trailing` menerima snippet untuk
+mengganti ikon kiri atau menambah elemen kanan.
+
+
+
+## Empty
 
 Keadaan kosong: ikon, judul, deskripsi, perintah yang bisa disalin, dan aksi.
 
@@ -2306,27 +2330,6 @@ menemukannya, lalu merender fallback Stub dengan judul yang kacau. Dijaga
 **Anchor dalam halaman tidak bisa dipakai.** `href="#tooltipprovider"` akan
 dianggap rute. Untuk melompat ke section di halaman yang sama, pakai tombol yang
 memanggil `scrollIntoView`.
-
-## Input
-
-`Input` meneruskan atribut HTML apa pun ke `<input>` di dalamnya, termasuk
-`autoComplete`, `autoCorrect`, `autoCapitalize`, `spellCheck`, dan `data-*`.
-Untuk mematikan overlay autofill browser dan password manager:
-
-```svelte
-<CommandPalette.Input
-  placeholder="Search commands..."
-  autoComplete="off"
-  autoCorrect="off"
-  autoCapitalize="none"
-  spellCheck={false}
-  data-1p-ignore="true"
-  data-lpignore="true"
-/>
-```
-
-`autoFocus` default `true`. `leading` dan `trailing` menerima snippet untuk
-mengganti ikon kiri atau menambah elemen kanan.
 
 ## DatePicker
 
@@ -3149,7 +3152,45 @@ Menampilkan teks "(optional)" abu-abu setelah label. Ganti teksnya dengan
 Lewat komponen form, pakai `required={false}`. Itu yang meneruskan ke
 `showOptional`.
 
-### Toolbar
+### Tooltip
+
+```svelte
+<Label tooltip="This field is mandatory">Username</Label>
+```
+
+Menambahkan ikon info berupa `<button aria-label="More information">` di samping
+label. Hover **dan** fokus keyboard sama-sama membuka tooltip-nya, dan
+`aria-describedby` pada tombol menunjuk ke tooltip itu. Ganti label tombolnya
+dengan `tooltipAriaLabel`.
+
+### Aksesibilitas
+
+- Penanda opsional hanya visual. Untuk validasi, tetap pakai atribut `required`
+  pada kontrolnya.
+- Ikon info bisa dijangkau keyboard, dan isi tooltip dibacakan saat fokus.
+
+### Catatan untuk yang mengubah komponen ini
+
+`label` pada `Checkbox` dan `Switch` bertipe `string | Snippet`. Merender
+`{label}` langsung akan mencetak **kode sumber snippet** sebagai teks, bukan
+isinya. Cabangkan seperti `Field`:
+
+```svelte
+{#if typeof label === 'function'}{@render label()}{:else}{label}{/if}
+```
+
+Jebakan yang sama ada di `Select`, `Combobox`, dan `Autocomplete` pada jalur
+yang tidak lewat Field.
+
+### Tipe di registry
+
+Semua tipe prop di `component-registry.js` memakai tipe Svelte. **Jangan** pakai
+`ReactNode` — tipe itu tidak ada di paket ini, dan PropsTable akan memberi tahu
+pembaca untuk mengirim React node. Untuk konten pakai `Snippet`; kalau nilainya
+dirender sebagai teks biasa (misalnya `Tooltip.content`), pakai `string`.
+
+
+## Toolbar
 
 Deretan kontrol yang tampil sebagai satu kartu bergabung, dengan navigasi panah.
 
@@ -3279,43 +3320,6 @@ Bungkus kontrol itu di luar `Toolbar`.
 
 Item pertama mendapat sudut kiri membulat, item terakhir sudut kanan, dan item
 di antaranya berbagi border 1px. Kamu tidak perlu mengatur ini sendiri.
-
-## Tooltip
-
-```svelte
-<Label tooltip="This field is mandatory">Username</Label>
-```
-
-Menambahkan ikon info berupa `<button aria-label="More information">` di samping
-label. Hover **dan** fokus keyboard sama-sama membuka tooltip-nya, dan
-`aria-describedby` pada tombol menunjuk ke tooltip itu. Ganti label tombolnya
-dengan `tooltipAriaLabel`.
-
-### Aksesibilitas
-
-- Penanda opsional hanya visual. Untuk validasi, tetap pakai atribut `required`
-  pada kontrolnya.
-- Ikon info bisa dijangkau keyboard, dan isi tooltip dibacakan saat fokus.
-
-### Catatan untuk yang mengubah komponen ini
-
-`label` pada `Checkbox` dan `Switch` bertipe `string | Snippet`. Merender
-`{label}` langsung akan mencetak **kode sumber snippet** sebagai teks, bukan
-isinya. Cabangkan seperti `Field`:
-
-```svelte
-{#if typeof label === 'function'}{@render label()}{:else}{label}{/if}
-```
-
-Jebakan yang sama ada di `Select`, `Combobox`, dan `Autocomplete` pada jalur
-yang tidak lewat Field.
-
-### Tipe di registry
-
-Semua tipe prop di `component-registry.js` memakai tipe Svelte. **Jangan** pakai
-`ReactNode` — tipe itu tidak ada di paket ini, dan PropsTable akan memberi tahu
-pembaca untuk mengirim React node. Untuk konten pakai `Snippet`; kalau nilainya
-dirender sebagai teks biasa (misalnya `Tooltip.content`), pakai `string`.
 
 ## LayerDialog
 

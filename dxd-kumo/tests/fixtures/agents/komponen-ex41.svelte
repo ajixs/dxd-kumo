@@ -1,5 +1,9 @@
 <script>
-  import { Empty } from '@dxd/kumo';
+  import { Empty, Icon } from '@dxd/kumo';
 </script>
 
-<Empty title="No projects found" commandLine="npm create kumo-project" />
+{#snippet dbIcon()}
+  <Icon name="database" size={48} />
+{/snippet}
+
+<Empty title="No databases" icon={dbIcon} />

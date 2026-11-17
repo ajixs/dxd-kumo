@@ -1,13 +1,16 @@
 <script>
-  import { Grid, GridItem } from '@dxd/kumo';
+  import { Grid, GridItem, LayerCard, Text } from '@dxd/kumo';
 </script>
 
-<!-- bentuk 1 -->
-<Grid variant="2up">
-  <GridItem>isi</GridItem>
-</Grid>
-
-<!-- bentuk 2 -->
-<Grid variant="2up">
-  <Grid item>isi</Grid>
+<Grid variant="2up" gap="base">
+  <GridItem>
+    <LayerCard class="rounded-lg p-4">
+      <Text bold>Item 1</Text>
+    </LayerCard>
+  </GridItem>
+  <GridItem>
+    <LayerCard class="rounded-lg p-4">
+      <Text bold>Item 2</Text>
+    </LayerCard>
+  </GridItem>
 </Grid>
