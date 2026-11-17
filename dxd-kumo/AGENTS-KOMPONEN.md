@@ -2618,6 +2618,76 @@ persen. Ini sama seperti acuan. `format` juga menerima fungsi:
 - Badge nilai dan label min/max diberi `aria-hidden`, karena thumb sudah
   mengumumkan nilainya sendiri.
 
+## Surface
+
+Kartu satu lapis. **Deprecated** — pakai `LayerCard` untuk kode baru.
+
+```svelte
+<script>
+  import { Surface } from '@dxd/kumo';
+</script>
+
+<Surface class="rounded-lg p-4">Card content</Surface>
+```
+
+| Prop | Nilai | Default |
+| --- | --- | --- |
+| `color` | `primary`, `secondary` | `primary` |
+| `render` | snippet | — |
+| `children` | snippet | — |
+| `class` | string | `''` |
+
+`Surface` adalah pembungkus kompatibilitas di atas `LayerCard`. Ia menambahkan
+`data-deprecated="surface"` dan `data-surface-color` ke root-nya, jadi status
+deprecasinya bisa dideteksi dari DOM.
+
+### `color` tidak mengubah warna
+
+**`primary` dan `secondary` tampil identik.** Keduanya memetakan ke class string
+kosong di `surface-variants.js`, dan acuan React-nya sama
+(`classes: ""` untuk keduanya). Tidak ada CSS yang menargetkan
+`[data-surface-color]`. Jangan andalkan `color` untuk mengubah latar.
+
+Kalau kamu butuh variasi latar, beri `class` sendiri, misalnya
+`class="bg-kumo-tint"`.
+
+### `class` menang atas bawaan
+
+Wrapper memaksa `rounded-none`, tapi `class` dari pemanggil di-merge setelahnya
+oleh `cn`, jadi `class="rounded-lg p-4"` benar-benar menghasilkan radius 8px dan
+padding 16px.
+
+### `render`
+
+Mengganti elemen root. Anaknya tetap dirender sekali, di dalam elemen baru itu:
+
+```svelte
+<Surface render={sectionSnippet} class="rounded-lg p-6">
+  Section content
+</Surface>
+
+{#snippet sectionSnippet({ className })}
+  <section class={className}>Section content</section>
+{/snippet}
+```
+
+Hasilnya satu `<section>` dengan class milik Surface.
+
+### Migrasi
+
+```svelte
+<script>
+  // Sebelum
+  import { Surface } from '@dxd/kumo';
+  // Sesudah
+  import { LayerCard } from '@dxd/kumo';
+</script>
+
+<Surface class="rounded-lg p-4">Card content</Surface>
+
+<LayerCard class="rounded-lg p-4">Card content</LayerCard>
+```
+
 ## Switch
 
 Sakelar nyala/mati. Untuk satu opsi boolean, bukan sekumpulan pilihan (itu

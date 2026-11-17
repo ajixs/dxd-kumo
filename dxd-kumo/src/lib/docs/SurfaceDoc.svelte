@@ -57,6 +57,14 @@
 <h2>Examples</h2>
 
 <h3>Color variants</h3>
+<p>
+  <strong>Note for this port:</strong> <code>color="primary"</code> and
+  <code>color="secondary"</code> render identically. Both variants map to an
+  empty class string in <code>surface-variants.js</code>, and the reference
+  implementation does the same, so the two boxes below differ only in their
+  <code>data-surface-color</code> attribute. Do not rely on <code>color</code>
+  to change the background.
+</p>
 <ComponentExample code={colorsCode} controlled>
   <Surface color="primary" class="rounded-lg p-4">Primary</Surface>
   <Surface color="secondary" class="rounded-lg p-4">Secondary</Surface>
