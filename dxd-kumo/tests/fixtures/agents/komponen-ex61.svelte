@@ -1,12 +1,9 @@
 <script>
-  import { Select } from '@dxd/kumo';
-
-  const fruits = [
-    { value: 'apple', label: 'Apple' },
-    { value: 'banana', label: 'Banana' },
-  ];
-
-  let value = $state('apple');
+  import { Meter } from '@dxd/kumo';
 </script>
 
-<Select label="Fruit" items={fruits} bind:value />
+<!-- 100 dari 200 = bar setengah -->
+<Meter label="Custom range" value={100} max={200} />
+
+<!-- 30 dalam rentang 20..40 = bar setengah -->
+<Meter label="Offset" value={30} min={20} max={40} />

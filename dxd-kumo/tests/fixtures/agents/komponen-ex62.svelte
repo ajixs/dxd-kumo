@@ -1,23 +1,5 @@
 <script>
-  import { Select } from '@dxd/kumo';
-
-  const foods = [
-    { value: 'apple', label: 'Apple' },
-    { value: 'carrot', label: 'Carrot' },
-  ];
-
-  let value = $state('apple');
+  import { Meter } from '@dxd/kumo';
 </script>
 
-<Select label="Food" items={foods} bind:value>
-  <Select.Group>
-    <Select.GroupLabel>Fruits</Select.GroupLabel>
-    <Select.Option value="apple">Apple</Select.Option>
-    <Select.Option value="banana">Banana</Select.Option>
-  </Select.Group>
-  <Select.Separator />
-  <Select.Group>
-    <Select.GroupLabel>Vegetables</Select.GroupLabel>
-    <Select.Option value="carrot">Carrot</Select.Option>
-  </Select.Group>
-</Select>
+<Meter label="API requests" value={75} customValue="750 / 1,000" />

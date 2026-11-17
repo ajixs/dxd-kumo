@@ -1,9 +1,9 @@
 <script>
-  import { Toasty } from '@dxd/kumo';
-
-  let { children } = $props();
+  import { TagInput } from '@dxd/kumo';
 </script>
 
-<Toasty>
-  {@render children?.()}
-</Toasty>
+<TagInput
+  label="Labels"
+  defaultValue={['frontend', 'priority']}
+  placeholder="Add a label"
+/>

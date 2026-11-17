@@ -1,13 +1,11 @@
 <script>
-  import { Sidebar } from '@dxd/kumo';
+  import { Radio } from '@dxd/kumo';
+
+  let prefs = $state('email');
 </script>
 
-<Sidebar.Provider>
-  <Sidebar>
-    <Sidebar.Content>
-      <Sidebar.Menu>
-        <Sidebar.MenuButton itemId="zero-trust" href="/zt">Zero Trust</Sidebar.MenuButton>
-      </Sidebar.Menu>
-    </Sidebar.Content>
-  </Sidebar>
-</Sidebar.Provider>
+<Radio.Group value={prefs} onValueChange={(v) => (prefs = v)}>
+  <Radio.Legend class="sr-only">Notification preference</Radio.Legend>
+  <Radio.Item label="Email" value="email" />
+  <Radio.Item label="SMS" value="sms" />
+</Radio.Group>

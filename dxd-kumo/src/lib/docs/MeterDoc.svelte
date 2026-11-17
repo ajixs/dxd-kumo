@@ -63,13 +63,13 @@
 </ComponentExample>
 
 <h3>Custom Value Display</h3>
-<p>Use `customValue` to show a custom string instead of the percentage.</p>
+<p>Use <code>customValue</code> to show a custom string instead of the percentage.</p>
 <ComponentExample code={customValueCode}>
   <div class="meter-demo"><Meter label="API requests" value={75} customValue="750 / 1,000" /></div>
 </ComponentExample>
 
 <h3>Hidden Value</h3>
-<p>Set `showValue={false}` to hide the value display.</p>
+<p>Set <code>showValue={false}</code> to hide the value display.</p>
 <ComponentExample code={hiddenValueCode}>
   <div class="meter-demo"><Meter label="Progress" value={40} showValue={false} /></div>
 </ComponentExample>

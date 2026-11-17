@@ -2110,6 +2110,88 @@ Demo "Custom Size" memakai `size={24}`, yang **sama persis** dengan default
 (`base` = 24). Kedua demo di halaman itu tampil identik, dan acuan React-nya juga
 begitu. Halaman sudah memuat catatan yang menjelaskan ini.
 
+## Meter
+
+Bar untuk nilai terukur dalam rentang yang diketahui, misalnya kuota terpakai.
+
+```svelte
+<script>
+  import { Meter } from '@dxd/kumo';
+</script>
+
+<Meter label="Storage used" value={65} />
+```
+
+| Prop | Nilai | Default |
+| --- | --- | --- |
+| `value` | number | `0` |
+| `label` | string (wajib) | — |
+| `min` | number | `0` |
+| `max` | number | `100` |
+| `customValue` | string | — |
+| `showValue` | boolean | `true` |
+| `trackClassName` | string | `''` |
+| `indicatorClassName` | string | `''` |
+| `class` | string | `''` |
+
+### Rentang
+
+`min` dan `max` menentukan skala. Bar mengisi proporsi `value` di antara
+keduanya, dan `aria-valuemin`/`aria-valuemax` mengikuti nilai itu.
+
+```svelte
+<script>
+  import { Meter } from '@dxd/kumo';
+</script>
+
+<!-- 100 dari 200 = bar setengah -->
+<Meter label="Custom range" value={100} max={200} />
+
+<!-- 30 dalam rentang 20..40 = bar setengah -->
+<Meter label="Offset" value={30} min={20} max={40} />
+```
+
+- `value` di luar rentang **dijepit** ke `min` atau `max`.
+- Kalau `min === max`, bar diisi penuh alih-alih menghasilkan `NaN%`.
+- Nilai desimal dipertahankan persis di `aria-valuenow` (`33.7`), sementara
+  persentase yang terlihat dibulatkan (`34%`).
+
+### Menampilkan nilai
+
+- Default: persentase, misalnya `65%`.
+- `customValue` menggantinya dengan teks bebas, misalnya `"750 / 1,000"`.
+- `showValue={false}` menyembunyikan angka, menyisakan label saja.
+- `customValue` menang atas `showValue={false}`.
+
+```svelte
+<script>
+  import { Meter } from '@dxd/kumo';
+</script>
+
+<Meter label="API requests" value={75} customValue="750 / 1,000" />
+```
+
+### Aksesibilitas
+
+Root-nya `div role="meter"` dengan `aria-label`, `aria-valuemin`,
+`aria-valuemax`, dan `aria-valuenow`. Label juga tampil secara visual, jadi tidak
+perlu teks tambahan.
+
+`role="meter"` berarti "nilai terukur dalam rentang", bukan tugas yang sedang
+berjalan. Untuk progres tugas, pakai `role="progressbar"`.
+
+### Kustomisasi tampilan
+
+- `trackClassName` mengubah lintasan abu-abu.
+- `indicatorClassName` mengubah isi bar. Default-nya gradien
+  `from-kumo-brand via-kumo-brand to-kumo-brand`; menimpanya berarti gradien
+  bawaan hilang, jadi tulis ulang `from-`/`to-` kalau masih ingin gradien.
+
+### Catatan untuk penulis dokumen
+
+Jangan menulis backtick di dalam `<p>`. Svelte tidak memproses markdown, jadi
+`` `customValue` `` sampai ke browser dengan backtick-nya. Pakai `<code>`.
+
 ## Popover
 
 Panel mengambang yang menempel pada trigger, dengan panah, judul, dan deskripsi.

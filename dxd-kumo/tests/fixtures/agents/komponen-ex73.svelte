@@ -1,10 +1,13 @@
 <script>
-  // Sebelum
-  import { Surface } from '@dxd/kumo';
-  // Sesudah
-  import { LayerCard } from '@dxd/kumo';
+  import { Sidebar } from '@dxd/kumo';
 </script>
 
-<Surface class="rounded-lg p-4">Card content</Surface>
-
-<LayerCard class="rounded-lg p-4">Card content</LayerCard>
+<Sidebar.Provider>
+  <Sidebar>
+    <Sidebar.Content>
+      <Sidebar.Menu>
+        <Sidebar.MenuButton itemId="zero-trust" href="/zt">Zero Trust</Sidebar.MenuButton>
+      </Sidebar.Menu>
+    </Sidebar.Content>
+  </Sidebar>
+</Sidebar.Provider>

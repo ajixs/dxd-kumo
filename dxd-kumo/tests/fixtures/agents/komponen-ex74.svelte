@@ -1,7 +1,5 @@
 <script>
-  import { Switch } from '@dxd/kumo';
-
-  let aktif = $state(false);
+  import { Slider } from '@dxd/kumo';
 </script>
 
-<Switch label="Notifications" bind:checked={aktif} />
+<Slider label="Volume" min={0} max={100} defaultValue={40} />

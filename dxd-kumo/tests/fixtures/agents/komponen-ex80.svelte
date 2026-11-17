@@ -1,5 +1,10 @@
 <script>
-  import { Text } from '@dxd/kumo';
+  // Sebelum
+  import { Surface } from '@dxd/kumo';
+  // Sesudah
+  import { LayerCard } from '@dxd/kumo';
 </script>
 
-<Text>Your content here</Text>
+<Surface class="rounded-lg p-4">Card content</Surface>
+
+<LayerCard class="rounded-lg p-4">Card content</LayerCard>

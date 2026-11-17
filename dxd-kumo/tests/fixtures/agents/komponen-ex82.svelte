@@ -1,7 +1,8 @@
 <script>
-  import { Text } from '@dxd/kumo';
+  import { Switch } from '@dxd/kumo';
 </script>
 
-<div class="w-64">
-  <Text truncate>This is a long piece of text that will be truncated…</Text>
-</div>
+<Switch.Group legend="Notification settings">
+  <Switch.Item label="Email notifications" />
+  <Switch.Item label="SMS notifications" />
+</Switch.Group>
