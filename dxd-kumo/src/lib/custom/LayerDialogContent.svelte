@@ -212,7 +212,11 @@
     {:else}
       <BitsDialog.Close child={dismissButtonNode} />
     {/if}
-    {#if slots.actions}{@render slots.actions.children()}{/if}
+    <!-- `Actions` may be used with no children at all — a dialog whose footer is
+         just the automatic dismiss button, configured through `dismissLabel`.
+         Rendering `children` unconditionally threw `invalid_snippet` in that case
+         and the whole dialog failed to open. -->
+    {#if slots.actions?.children}{@render slots.actions.children()}{/if}
   </div>
 {/snippet}
 

@@ -1,9 +1,11 @@
 <script>
-  import { Button, Tooltip } from '@dxd/kumo';
+  import { Button, Tooltip, TooltipProvider } from '@dxd/kumo';
 </script>
 
 {#snippet child({ props })}
-  <Button {...props} variant="secondary">Near left edge</Button>
+  <Button {...props} shape="square" aria-label="Add">+</Button>
 {/snippet}
 
-<Tooltip content="Add new item" {child} />
+<TooltipProvider>
+  <Tooltip content="Add new item" {child} />
+</TooltipProvider>

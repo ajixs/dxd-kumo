@@ -1,21 +1,17 @@
 <script>
-  import { Button, Popover } from '@dxd/kumo';
+  import { Button, LayerDialog } from '@dxd/kumo';
 </script>
 
-<Popover.Root>
-  <Popover.Trigger>
-    {#snippet render({ props })}<Button {...props}>Open</Button>{/snippet}
-  </Popover.Trigger>
-  <Popover.Portal>
-    <Popover.Positioner>
-      <Popover.Popup class="w-72">
-        <Popover.Arrow />
-        <Popover.Title>Notifications</Popover.Title>
-        <Popover.Description>You are all caught up.</Popover.Description>
-        <div class="mt-3">
-          <Popover.Close>Close</Popover.Close>
-        </div>
-      </Popover.Popup>
-    </Popover.Positioner>
-  </Popover.Portal>
-</Popover.Root>
+<LayerDialog.Root>
+  <LayerDialog.Trigger>
+    {#snippet render({ props })}<Button {...props}>Open settings</Button>{/snippet}
+  </LayerDialog.Trigger>
+  <LayerDialog.Content>
+    <LayerDialog.Title>Configure hostname</LayerDialog.Title>
+    <LayerDialog.Description>Saved changes apply immediately.</LayerDialog.Description>
+    <LayerDialog.Body>Form goes here.</LayerDialog.Body>
+    <LayerDialog.Actions>
+      <LayerDialog.Action>Save hostname</LayerDialog.Action>
+    </LayerDialog.Actions>
+  </LayerDialog.Content>
+</LayerDialog.Root>

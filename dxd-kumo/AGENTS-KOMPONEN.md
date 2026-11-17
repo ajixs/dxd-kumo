@@ -1299,6 +1299,116 @@ Snippet `child` di `Positioner` menerima `{ props }` (dari bits-ui), berbeda dar
   bits-ui menamai variabel menurut primitive-nya, dan `Content` serta `SubContent`
   memakai nama berbeda. Jangan disederhanakan jadi satu nama saja.
 
+## LayerDialog
+
+Dialog dengan aturan komposisi: satu `Title`, satu `Body`, opsional
+`Description` dan `Actions`.
+
+```svelte
+<script>
+  import { Button, LayerDialog } from '@dxd/kumo';
+</script>
+
+<LayerDialog.Root>
+  <LayerDialog.Trigger>
+    {#snippet render({ props })}<Button {...props}>Open settings</Button>{/snippet}
+  </LayerDialog.Trigger>
+  <LayerDialog.Content>
+    <LayerDialog.Title>Configure hostname</LayerDialog.Title>
+    <LayerDialog.Description>Saved changes apply immediately.</LayerDialog.Description>
+    <LayerDialog.Body>Form goes here.</LayerDialog.Body>
+    <LayerDialog.Actions>
+      <LayerDialog.Action>Save hostname</LayerDialog.Action>
+    </LayerDialog.Actions>
+  </LayerDialog.Content>
+</LayerDialog.Root>
+```
+
+Bagian: `Root`, `Alert`, `Trigger`, `Content`, `Title`, `Description`, `Body`,
+`Separator`, `Actions`, `Action`.
+
+### Root dan Alert
+
+| Bagian | Prop |
+| --- | --- |
+| `Root` | `open` (`bind:open`), `defaultOpen`, `onOpenChange`, `dismissDisabled` |
+| `Alert` | sama seperti `Root` |
+
+- `Root` merender `role="dialog"`. `Alert` merender `role="alertdialog"`, untuk
+  aksi destruktif atau konfirmasi.
+- Kalau memakai `Alert`, `Actions` **wajib** ada. `Root` tidak mewajibkannya.
+- `dismissDisabled` memblokir **semua** cara tutup dari pengguna sekaligus:
+  tombol X, tombol Close, Escape, dan klik backdrop. Tombol di dalamnya juga
+  dinonaktifkan. Tutup terprogram lewat `bind:open` tetap jalan, jadi aksi yang
+  selesai bisa menutup dialognya sendiri. Pakai ini selama request berjalan.
+
+### Title, Description, Body
+
+| Bagian | Prop |
+| --- | --- |
+| `Title` | `children` |
+| `Description` | `children` |
+| `Body` | `children` |
+| `Separator` | `class` |
+
+- **`Title` dan `Body` wajib ada.** `Content` melempar error kalau salah satunya
+  hilang. Ini kontrak komposisi yang disengaja, bukan bug.
+- `Title` menjadi nama aksesibel dialog lewat `aria-labelledby`, jadi jangan
+  menambah `aria-labelledby` sendiri.
+- `Description` tampil di bawah judul dan menjadi `aria-describedby`.
+- `Body` adalah satu-satunya area yang scroll saat isinya tinggi. Taruh kontrol
+  pertama langsung di dalamnya; padding atas sudah disediakan supaya border dan
+  focus ring-nya tidak terpotong.
+- `Separator` merender `<hr>` selebar body, untuk memisah bagian.
+
+### Actions dan Action
+
+| Bagian | Prop |
+| --- | --- |
+| `Actions` | `dismissLabel`, `children` |
+| `Action` | `children`, `loading`, `disabled`, `onclick` |
+
+- `Actions` menambahkan tombol dismiss otomatis berlabel **Close** (atau
+  **Cancel** di dalam `Alert`), plus aksi primer milikmu.
+- `children` **boleh kosong**: dialog yang footernya hanya tombol dismiss
+  cukup menulis `<LayerDialog.Actions dismissLabel="Tutup" />`.
+- `dismissLabel` mengganti label tombol dismiss untuk satu dialog.
+- Hanya satu `Action` yang diizinkan. Untuk aksi terkait lain, pakai menu di
+  dalam `Action`.
+
+### Tampilan otomatis
+
+`Content` memilih sendiri UI penutupnya, dan pemanggil tidak bisa mencampurnya:
+
+- **Tanpa `Actions`**: tombol X di frame judul, tanpa footer.
+- **Dengan `Actions`**: X dihapus, footer berisi dismiss + aksi primer. Di
+  desktop footer tetap di tempat; di mobile ikut di bawah body yang scroll.
+
+Di mobile dialog muncul sebagai sheet dari bawah dengan pegangan; di desktop
+sebagai kartu di tengah.
+
+### Ukuran dan posisi
+
+| Prop | Nilai | Default |
+| --- | --- | --- |
+| `size` | `sm`, `base`, `lg` | `base` |
+| `verticalAlign` | `center`, `top` | `center` |
+
+Lebar desktop: `sm` 448px, `base` 576px, `lg` 672px. Tinggi maksimum mengikuti
+viewport (`max-h-[85dvh]` di mobile, `sm:max-h-full` di desktop), dan isi `Body`
+yang scroll — dialognya sendiri tidak pernah keluar layar.
+
+### Perilaku
+
+- Escape dan klik backdrop menutup dialog, kecuali `dismissDisabled`.
+- Fokus terkunci di dalam dialog; Tab berulang tidak keluar.
+- Dialog boleh bertumpuk. Escape menutup yang paling atas saja.
+- Kontrol interaktif boleh langsung jadi anak pertama `Body`, termasuk input
+  pencarian dengan `aria-label`.
+- Label bawaan bisa diganti global lewat `KumoLocaleProvider`:
+  `layerDialog.close` untuk X dan dismiss, `layerDialog.cancel` untuk dismiss di
+  dalam `Alert`.
+
 ## Popover
 
 Panel mengambang yang menempel pada trigger, dengan panah, judul, dan deskripsi.

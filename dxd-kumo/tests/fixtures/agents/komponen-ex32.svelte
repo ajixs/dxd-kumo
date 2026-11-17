@@ -1,23 +1,12 @@
 <script>
   import { Select } from '@dxd/kumo';
 
-  const foods = [
+  const fruits = [
     { value: 'apple', label: 'Apple' },
-    { value: 'carrot', label: 'Carrot' },
+    { value: 'banana', label: 'Banana' },
   ];
 
   let value = $state('apple');
 </script>
 
-<Select label="Food" items={foods} bind:value>
-  <Select.Group>
-    <Select.GroupLabel>Fruits</Select.GroupLabel>
-    <Select.Option value="apple">Apple</Select.Option>
-    <Select.Option value="banana">Banana</Select.Option>
-  </Select.Group>
-  <Select.Separator />
-  <Select.Group>
-    <Select.GroupLabel>Vegetables</Select.GroupLabel>
-    <Select.Option value="carrot">Carrot</Select.Option>
-  </Select.Group>
-</Select>
+<Select label="Fruit" items={fruits} bind:value />
