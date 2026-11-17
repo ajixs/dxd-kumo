@@ -1,7 +1,8 @@
 <script>
-  import { Link } from '@dxd/kumo';
+  // Datar — kalau kamu hanya butuh satu bagian
+  import { LayerCard, LayerCardPrimary } from '@dxd/kumo';
 </script>
 
-<Link href="https://cloudflare.com" target="_blank" rel="noopener noreferrer">
-  Visit Cloudflare <Link.ExternalIcon />
-</Link>
+<LayerCard>
+  <LayerCardPrimary>Get started</LayerCardPrimary>
+</LayerCard>

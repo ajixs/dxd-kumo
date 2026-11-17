@@ -1,7 +1,13 @@
 <script>
-  import { Icon } from '@dxd/kumo';
+  import { Grid, GridItem } from '@dxd/kumo';
 </script>
 
-<Icon name="star" size={16} />
-<Icon name="star" size={24} />
-<Icon name="star" size={32} />
+<!-- bentuk 1 -->
+<Grid variant="2up">
+  <GridItem>isi</GridItem>
+</Grid>
+
+<!-- bentuk 2 -->
+<Grid variant="2up">
+  <Grid item>isi</Grid>
+</Grid>

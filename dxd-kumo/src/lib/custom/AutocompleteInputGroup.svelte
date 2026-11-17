@@ -19,6 +19,18 @@
 
   const ctx = getContext('kumo-autocomplete') ?? { size: 'base', hasError: false };
 
+  // The label association bug: <Autocomplete label="Language"> wraps everything in
+  // <Field>, and Field renders <Label for="field-xxxx">. But bits-ui's Combobox.Input
+  // generates its OWN id (bits-N), so the label pointed at nothing. Measured in the
+  // browser before this fix: clicking the label focused <body>, and the combobox's
+  // accessible name was the PLACEHOLDER ("Search a language…"), not "Language".
+  //
+  // Input.svelte already solves this the same way — getContext('field') and use the
+  // Field id for the control. Autocomplete simply never did. Upstream works because
+  // Base UI's Field.Label reads the control id from Field context automatically;
+  // bits-ui has no such bridge, so it has to be wired by hand.
+  const fieldCtx = getContext('field') ?? null;
+
   // Anchor for the popup — full-width element, used as customAnchor in Content.
   let anchorEl = $state(null);
   $effect(() => {
@@ -55,6 +67,8 @@
 >
   <BitsCombobox.Input
     {placeholder}
+    id={fieldCtx?.id ?? undefined}
+    aria-describedby={fieldCtx?.describedBy ?? undefined}
     class={inputClasses}
     onclick={handleInputClick}
     oninput={handleInput}

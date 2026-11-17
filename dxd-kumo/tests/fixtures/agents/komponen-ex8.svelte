@@ -1,7 +1,9 @@
 <script>
-  import { Banner } from '@dxd/kumo';
+  import { Banner, Link } from '@dxd/kumo';
 </script>
 
-<div role="alert">
-  <Banner variant="error" title="Save failed" description="Please try again." />
-</div>
+<Banner size="sm" description="A DNS record already exists in this zone.">
+  {#snippet action()}
+    <Link href="#">Manage DNS</Link>
+  {/snippet}
+</Banner>

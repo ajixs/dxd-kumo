@@ -1,11 +1,23 @@
 <script>
-  import { Radio } from '@dxd/kumo';
+  import { Pagination } from '@dxd/kumo';
 
-  let prefs = $state('email');
+  let page = $state(1);
+  let hasMore = $state(true);
+
+  // Replace with your own fetch: load page `page`, then update `hasMore`.
+  async function load(p) {
+    const res = await fetch('/api/events?cursor=' + p);
+    const data = await res.json();
+    hasMore = data.hasMore;
+  }
 </script>
 
-<Radio.Group value={prefs} onValueChange={(v) => (prefs = v)}>
-  <Radio.Legend class="sr-only">Notification preference</Radio.Legend>
-  <Radio.Item label="Email" value="email" />
-  <Radio.Item label="SMS" value="sms" />
-</Radio.Group>
+<Pagination
+  {page}
+  setPage={(p) => {
+    page = p;
+    load(p);
+  }}
+  hasNextPage={hasMore}
+  text={({ page: current }) => 'Page ' + current}
+/>

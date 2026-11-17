@@ -1,7 +1,10 @@
 <script>
-  import { CloudflareLogo } from '@dxd/kumo';
+  import { Checkbox } from '@dxd/kumo';
+
+  let preferences = $state(['email']);
 </script>
 
-<CloudflareLogo />
-<CloudflareLogo variant="glyph" class="h-6 w-auto" />
-<CloudflareLogo color="white" class="h-8 w-auto" />
+<Checkbox.Group bind:value={preferences}>
+  <Checkbox.Legend class="sr-only">Notification preferences</Checkbox.Legend>
+  <Checkbox.Item value="email" label="Email notifications" />
+</Checkbox.Group>

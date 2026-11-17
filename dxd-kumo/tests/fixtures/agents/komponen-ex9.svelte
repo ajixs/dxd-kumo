@@ -1,11 +1,12 @@
 <script>
-  import { Breadcrumbs } from '@dxd/kumo';
+  import { Banner, Icon } from '@dxd/kumo';
 </script>
 
-<Breadcrumbs size="base">
-  <Breadcrumbs.Link href="/">Home</Breadcrumbs.Link>
-  <Breadcrumbs.Separator />
-  <Breadcrumbs.Link href="/workers">Workers</Breadcrumbs.Link>
-  <Breadcrumbs.Separator />
-  <Breadcrumbs.Current>my-worker</Breadcrumbs.Current>
-</Breadcrumbs>
+<Banner title="Update available" description="A new version is ready to install.">
+  {#snippet action()}
+    <Banner.Action>Update</Banner.Action>
+    <Banner.Action variant="ghost" aria-label="Dismiss">
+      {#snippet icon()}<Icon name="x" />{/snippet}
+    </Banner.Action>
+  {/snippet}
+</Banner>

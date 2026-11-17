@@ -1,7 +1,10 @@
 <script>
-  import { Text } from '@dxd/kumo';
+  import { TableOfContents } from '@dxd/kumo';
 </script>
 
-<div class="w-64">
-  <Text truncate>This is a long piece of text that will be truncated…</Text>
-</div>
+<TableOfContents.Item active>
+  Introduction
+  {#snippet render({ props, children })}
+    <button {...props} type="button">{@render children?.()}</button>
+  {/snippet}
+</TableOfContents.Item>

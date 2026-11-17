@@ -1,7 +1,7 @@
 <script>
-  import { CodeHighlighted } from '@dxd/kumo';
-
-  const code = ['const a = 1;', 'const b = 2;'].join('\n');
+  import { PoweredByCloudflare } from '@dxd/kumo';
 </script>
 
-<CodeHighlighted {code} lang="ts" showLineNumbers showCopyButton />
+<PoweredByCloudflare />
+<PoweredByCloudflare color="black" />
+<PoweredByCloudflare color="white" />

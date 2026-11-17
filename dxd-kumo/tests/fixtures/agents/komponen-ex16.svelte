@@ -1,22 +1,17 @@
 <script>
-  import { TimeseriesChart } from '@dxd/kumo';
+  import { Chart } from '@dxd/kumo';
   import * as echarts from 'echarts/core';
-  import { LineChart } from 'echarts/charts';
-  import { GridComponent, TooltipComponent } from 'echarts/components';
+  import { BarChart } from 'echarts/charts';
+  import { GridComponent } from 'echarts/components';
   import { CanvasRenderer } from 'echarts/renderers';
 
-  echarts.use([LineChart, GridComponent, TooltipComponent, CanvasRenderer]);
+  echarts.use([BarChart, GridComponent, CanvasRenderer]);
 
-  const data = [
-    { timestamp: '2024-01-01T00:00:00Z', value: 12 },
-    { timestamp: '2024-01-01T01:00:00Z', value: 18 },
-  ];
+  const options = {
+    xAxis: { type: 'category', data: ['A', 'B', 'C'] },
+    yAxis: { type: 'value' },
+    series: [{ type: 'bar', data: [10, 20, 15] }],
+  };
 </script>
 
-<TimeseriesChart
-  {echarts}
-  {data}
-  height={300}
-  xAxisName="Time (UTC)"
-  yAxisName="Requests"
-/>
+<Chart {echarts} {options} height={320} />

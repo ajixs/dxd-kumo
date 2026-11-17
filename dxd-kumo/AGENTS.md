@@ -170,7 +170,7 @@ kalau butuh prop atau contoh satu komponen, buka ke sana.
 
 | Komponen | Untuk apa | Halaman |
 | --- | --- | --- |
-| `AutoComplete` | Input dengan daftar saran | `#autocomplete` |
+| `Autocomplete` | Input dengan daftar saran | `#autocomplete` |
 | `Badge` | Label status kecil | `#badge` |
 | `Banner` | Kotak pesan dengan ikon dan aksi | `#banner` |
 | `Breadcrumbs` | Jejak navigasi | `#breadcrumbs` |

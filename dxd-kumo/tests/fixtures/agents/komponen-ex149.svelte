@@ -1,16 +1,25 @@
 <script>
-  import { TableOfContents } from '@dxd/kumo';
+  import { Table } from '@dxd/kumo';
+
+  const rows = [
+    { id: '1', subject: 'Hello', from: 'a@example.com' },
+    { id: '2', subject: 'World', from: 'b@example.com' },
+  ];
 </script>
 
-<TableOfContents>
-  <TableOfContents.List>
-    <TableOfContents.Item active href="#overview">Overview</TableOfContents.Item>
-    <TableOfContents.Group label="Examples" href="#examples">
-      <TableOfContents.Item href="#basic">Basic example</TableOfContents.Item>
-      <TableOfContents.Item href="#advanced">Advanced example</TableOfContents.Item>
-    </TableOfContents.Group>
-    <TableOfContents.Group label="Getting Started">
-      <TableOfContents.Item href="#install">Installation</TableOfContents.Item>
-    </TableOfContents.Group>
-  </TableOfContents.List>
-</TableOfContents>
+<Table>
+  <Table.Header>
+    <Table.Row>
+      <Table.Head>Subject</Table.Head>
+      <Table.Head>From</Table.Head>
+    </Table.Row>
+  </Table.Header>
+  <Table.Body>
+    {#each rows as row (row.id)}
+      <Table.Row>
+        <Table.Cell>{row.subject}</Table.Cell>
+        <Table.Cell>{row.from}</Table.Cell>
+      </Table.Row>
+    {/each}
+  </Table.Body>
+</Table>

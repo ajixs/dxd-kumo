@@ -1,16 +1,7 @@
 <script>
-  import { Collapsible } from '@dxd/kumo';
+  import { CodeHighlighted } from '@dxd/kumo';
 
-  const items = ['What is Kumo?', 'How do I install it?', 'Is it accessible?'];
-  let active = $state(0);
+  const code = `const greeting = 'Hello, Kumo!';`;
 </script>
 
-{#each items as item, i (item)}
-  <Collapsible
-    open={active === i}
-    onOpenChange={(open) => (active = open ? i : -1)}
-  >
-    <Collapsible.DefaultTrigger>{item}</Collapsible.DefaultTrigger>
-    <Collapsible.DefaultPanel>{item}</Collapsible.DefaultPanel>
-  </Collapsible>
-{/each}
+<CodeHighlighted {code} lang="ts" />

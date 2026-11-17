@@ -1,17 +1,13 @@
 <script>
-  import { Chart } from '@dxd/kumo';
-  import * as echarts from 'echarts/core';
-  import { BarChart } from 'echarts/charts';
-  import { GridComponent } from 'echarts/components';
-  import { CanvasRenderer } from 'echarts/renderers';
-
-  echarts.use([BarChart, GridComponent, CanvasRenderer]);
-
-  const options = {
-    xAxis: { type: 'category', data: ['A', 'B', 'C'] },
-    yAxis: { type: 'value' },
-    series: [{ type: 'bar', data: [10, 20, 15] }],
-  };
+  import { LinkButton, Icon } from '@dxd/kumo';
 </script>
 
-<Chart {echarts} {options} height={320} />
+{#snippet externalIcon()}
+  <Icon name="arrow-square-out" size={16} />
+{/snippet}
+
+<LinkButton href="/components/link" variant="secondary">Read docs</LinkButton>
+<LinkButton href="https://developers.cloudflare.com" variant="ghost"
+  icon={externalIcon} external>
+  Cloudflare Docs
+</LinkButton>

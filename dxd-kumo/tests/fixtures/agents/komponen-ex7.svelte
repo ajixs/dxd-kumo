@@ -2,11 +2,17 @@
   import { Banner, Icon } from '@dxd/kumo';
 </script>
 
-<Banner title="Update available" description="A new version is ready to install.">
-  {#snippet action()}
-    <Banner.Action>Update</Banner.Action>
-    <Banner.Action variant="ghost" aria-label="Dismiss">
-      {#snippet icon()}<Icon name="x" />{/snippet}
-    </Banner.Action>
-  {/snippet}
-</Banner>
+{#snippet description()}
+  Your changes are saved and will be live in a few minutes.
+{/snippet}
+
+{#snippet action()}
+  <a href="/settings">Review settings</a>
+{/snippet}
+
+<Banner
+  variant="default"
+  title="Changes saved"
+  {description}
+  {action}
+/>

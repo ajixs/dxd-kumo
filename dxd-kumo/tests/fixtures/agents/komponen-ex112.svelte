@@ -1,7 +1,5 @@
 <script>
-  import { Pagination } from '@dxd/kumo';
-
-  let page = $state(1);
+  import { Meter } from '@dxd/kumo';
 </script>
 
-<Pagination {page} setPage={(p) => (page = p)} perPage={10} totalCount={100} />
+<Meter label="API requests" value={75} customValue="750 / 1,000" />

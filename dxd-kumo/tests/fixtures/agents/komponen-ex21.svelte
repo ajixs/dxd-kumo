@@ -1,10 +1,37 @@
 <script>
-  import { GlobeMap } from '@dxd/kumo';
+  import { ChoroplethMap } from '@dxd/kumo';
+  import * as echarts from 'echarts/core';
+  import { MapChart } from 'echarts/charts';
+  import { TooltipComponent, VisualMapComponent } from 'echarts/components';
+  import { CanvasRenderer } from 'echarts/renderers';
 
-  const markers = [
-    { name: 'San Francisco', latitude: 37.77, longitude: -122.42 },
-    { name: 'London', latitude: 51.51, longitude: -0.13 },
-  ];
+  echarts.use([MapChart, TooltipComponent, VisualMapComponent, CanvasRenderer]);
+
+  // `properties.name` inilah yang dicocokkan oleh `nameProperty`.
+  const geoJson = {
+    type: 'FeatureCollection',
+    features: [
+      {
+        type: 'Feature',
+        properties: { name: 'Germany' },
+        geometry: {
+          type: 'Polygon',
+          coordinates: [[[-20, -20], [20, -20], [20, 20], [-20, 20], [-20, -20]]],
+        },
+      },
+    ],
+  };
+
+  const data = [{ country: 'Germany', requests: 3100 }];
 </script>
 
-<GlobeMap {markers} height={400} autoRotate />
+<ChoroplethMap
+  {echarts}
+  {geoJson}
+  {data}
+  name="country"
+  value="requests"
+  min={0}
+  max={5000}
+  height={400}
+/>

@@ -1,9 +1,15 @@
 <script>
-  import { Input } from '@dxd/kumo';
+  import { Button, DropdownMenu } from '@dxd/kumo';
 </script>
 
-<Input
-  label="Username"
-  placeholder="Choose a username"
-  description="3-20 characters, alphanumeric only"
-/>
+<DropdownMenu.Root>
+  <DropdownMenu.Trigger>
+    {#snippet render(props)}<Button {...props}>Open</Button>{/snippet}
+  </DropdownMenu.Trigger>
+  <DropdownMenu.Content>
+    <DropdownMenu.Item onclick={() => console.log('edit')}>Edit</DropdownMenu.Item>
+    <DropdownMenu.Item>Duplicate</DropdownMenu.Item>
+    <DropdownMenu.Separator />
+    <DropdownMenu.LinkItem href="/settings">Settings</DropdownMenu.LinkItem>
+  </DropdownMenu.Content>
+</DropdownMenu.Root>

@@ -1,7 +1,9 @@
 <script>
-  import { Link } from '@dxd/kumo';
+  // Dotted — sama seperti upstream
+  import { LayerCard } from '@dxd/kumo';
 </script>
 
-<Link variant="inline" href="/docs">Inline</Link>
-<Link variant="current" href="/docs">Current</Link>
-<Link variant="plain" href="/docs">Plain</Link>
+<LayerCard>
+  <LayerCard.Secondary>Next Steps</LayerCard.Secondary>
+  <LayerCard.Primary>Get started</LayerCard.Primary>
+</LayerCard>

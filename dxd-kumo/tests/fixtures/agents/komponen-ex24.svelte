@@ -1,14 +1,10 @@
 <script>
-  import { Checkbox } from '@dxd/kumo';
+  import { GlobeMap } from '@dxd/kumo';
 
-  let preferences = $state(['email']);
+  const markers = [
+    { name: 'San Francisco', latitude: 37.77, longitude: -122.42 },
+    { name: 'London', latitude: 51.51, longitude: -0.13 },
+  ];
 </script>
 
-<Checkbox.Group
-  legend="Email preferences"
-  description="Choose how you'd like to receive updates"
-  bind:value={preferences}
->
-  <Checkbox.Item value="email" label="Email notifications" />
-  <Checkbox.Item value="sms" label="SMS notifications" />
-</Checkbox.Group>
+<GlobeMap {markers} height={400} autoRotate />

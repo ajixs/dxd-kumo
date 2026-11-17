@@ -10,7 +10,7 @@ perintah, token, dan jebakan tetap di `AGENTS.md`.
 Urutan bagian mengikuti abjad. Satu komponen = satu bagian `##`, dengan tabel
 prop, contoh yang bisa ditempel, dan perilaku yang perlu diketahui.
 
-## AutoComplete
+## Autocomplete
 
 Input dengan daftar saran. Memakai compound namespace.
 
@@ -64,6 +64,82 @@ Popup tidak dirender saat tidak ada hasil. Ini ditangani lewat atribut
 `data-kumo-empty` plus aturan `display: none !important` di `binding.css`.
 Jangan pakai class `hidden`: bits-ui menulis `display` sebagai inline style, dan
 inline style mengalahkan class.
+
+### `label` dan `description`
+
+Memberi `label` membungkus semuanya dengan `Field`, jadi `description`, `error`,
+`required`, dan `labelTooltip` ikut aktif:
+
+```svelte
+<script>
+  import { Autocomplete } from '@dxd/kumo';
+
+  const languages = ['Czech', 'Danish', 'Dutch'];
+  let value = $state('');
+</script>
+
+<Autocomplete
+  bind:value
+  items={languages}
+  label="Language"
+  description="Start typing to filter languages"
+  required
+>
+  <Autocomplete.InputGroup placeholder="Search a language…" />
+  <Autocomplete.Content>
+    <Autocomplete.List />
+  </Autocomplete.Content>
+</Autocomplete>
+```
+
+Pasangan `label`/`description` ini benar-benar terhubung ke input, bukan hanya
+tampil di sebelahnya. `AutocompleteInputGroup` membaca context `field` dan memakai
+`id` serta `describedBy` milik `Field`.
+
+Ini pernah menjadi bug: `Field` merender `<label for="field-xxxx">`, tapi
+`Combobox.Input` dari bits-ui membuat id sendiri (`bits-N`), jadi keduanya tidak
+pernah cocok. Akibatnya mengklik label tidak memfokuskan input, dan nama
+aksesibel combobox menjadi **placeholder**, bukan labelnya. Upstream tidak kena
+karena `Field.Label` milik Base UI membaca id kontrol dari context secara
+otomatis; bits-ui tidak punya jembatan itu, jadi harus disambungkan manual.
+
+Kalau kamu membungkus `Autocomplete.InputGroup` dengan `Field` sendiri, hal yang
+sama berlaku — id tetap diambil dari context, jadi jangan menimpa `id` di
+`InputGroup`.
+
+### `Empty`
+
+`Autocomplete.Empty` ada dan berfungsi, tapi halaman dokumen tidak menyebutnya
+(upstream juga tidak). Pakai kalau ingin pesan khusus saat tidak ada hasil:
+
+```svelte
+<script>
+  import { Autocomplete } from '@dxd/kumo';
+
+  const fruits = ['Apple', 'Banana'];
+  let value = $state('');
+</script>
+
+<Autocomplete bind:value items={fruits}>
+  <Autocomplete.InputGroup placeholder="Search fruit…" />
+  <Autocomplete.Content>
+    <Autocomplete.Empty>No fruits found</Autocomplete.Empty>
+    <Autocomplete.List />
+  </Autocomplete.Content>
+</Autocomplete>
+```
+
+Tanpa `Empty`, popup ditutup total saat filter tidak menghasilkan apa pun.
+
+### Aksesibilitas
+
+- Input adalah `role="combobox"` dengan `aria-autocomplete="list"` dan
+  `aria-expanded` yang mengikuti keadaan popup.
+- Opsi memakai `role="option"`; `aria-activedescendant` di input menunjuk opsi
+  yang sedang disorot, jadi fokus keyboard tidak pernah meninggalkan input.
+- Grup memakai `role="group"` dengan nama dari `GroupLabel`.
+- Pesan error dari `Field` dirender `role="alert"`, dan `aria-describedby` input
+  menunjuk ke sana saat error tampil.
 
 ## Badge
 

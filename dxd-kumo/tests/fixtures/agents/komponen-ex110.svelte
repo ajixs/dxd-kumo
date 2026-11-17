@@ -1,14 +1,5 @@
 <script>
-  import { Breadcrumbs, PageHeader } from '@dxd/kumo';
-
-  const tabs = [
-    { label: 'General', value: 'general' },
-    { label: 'Security', value: 'security' },
-  ];
+  import { Meter } from '@dxd/kumo';
 </script>
 
-{#snippet crumbs()}
-  <Breadcrumbs items={[{ label: 'Home', href: '#' }]} />
-{/snippet}
-
-<PageHeader breadcrumbs={crumbs} {tabs} defaultTab="general" />
+<Meter label="Storage used" value={65} />

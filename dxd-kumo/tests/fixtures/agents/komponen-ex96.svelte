@@ -1,5 +1,10 @@
 <script>
-  import { Link } from '@dxd/kumo';
+  import { LayerCard } from '@dxd/kumo';
 </script>
 
-<Link href="/docs">Learn more</Link>
+<LayerCard class="p-4">Get started with Kumo</LayerCard>
+
+<LayerCard>
+  <LayerCard.Secondary>Next Steps</LayerCard.Secondary>
+  <LayerCard.Primary>Get started with Kumo</LayerCard.Primary>
+</LayerCard>

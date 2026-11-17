@@ -1,9 +1,5 @@
 <script>
-  import { Breadcrumbs, PageHeader } from '@dxd/kumo';
+  import { Loader } from '@dxd/kumo';
 </script>
 
-{#snippet crumbs()}
-  <Breadcrumbs items={[{ label: 'Home', href: '#' }, { label: 'Projects' }]} />
-{/snippet}
-
-<PageHeader breadcrumbs={crumbs} />
+<Loader class="text-kumo-subtle" />

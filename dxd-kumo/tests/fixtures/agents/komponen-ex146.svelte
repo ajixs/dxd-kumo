@@ -1,18 +1,9 @@
 <script>
-  import { Table } from '@dxd/kumo';
+  import { Switch } from '@dxd/kumo';
 </script>
 
-<Table layout="fixed">
-  <colgroup>
-    <col />
-    <col class="w-[150px]" />
-    <col class="w-[150px]" />
-  </colgroup>
-  <Table.Header>
-    <Table.Row>
-      <Table.Head>Subject</Table.Head>
-      <Table.Head>From</Table.Head>
-      <Table.Head>Date</Table.Head>
-    </Table.Row>
-  </Table.Header>
-</Table>
+<Switch.Group>
+  <Switch.Legend class="sr-only">Notification settings</Switch.Legend>
+  <Switch.Item label="Email notifications" />
+  <Switch.Item label="SMS notifications" />
+</Switch.Group>

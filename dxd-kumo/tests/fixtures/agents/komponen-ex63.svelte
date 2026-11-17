@@ -1,27 +1,8 @@
 <script>
-  import { Button, DeleteResource } from '@dxd/kumo';
-
-  let open = $state(false);
-  let isDeleting = $state(false);
-
-  async function handleDelete() {
-    isDeleting = true;
-    try {
-      await fetch('/api/zones/example.com', { method: 'DELETE' });
-      open = false;
-    } finally {
-      isDeleting = false;
-    }
-  }
+  import { InlineCopyText } from '@dxd/kumo';
 </script>
 
-<Button variant="destructive" onclick={() => (open = true)}>Delete Zone</Button>
-
-<DeleteResource
-  {open}
-  onOpenChange={(value) => (open = value)}
-  resourceType="Zone"
-  resourceName="example.com"
-  onDelete={handleDelete}
-  {isDeleting}
-/>
+<div class="group flex items-center justify-between gap-4">
+  <span>Production database</span>
+  <InlineCopyText>f86b3f10-32e9-4db7-ae95-84a1b2c3d4e5</InlineCopyText>
+</div>

@@ -1,15 +1,27 @@
 <script>
-  import { Button, Dialog } from '@dxd/kumo';
+  import { Button, DeleteResource } from '@dxd/kumo';
+
+  let open = $state(false);
+  let isDeleting = $state(false);
+
+  async function handleDelete() {
+    isDeleting = true;
+    try {
+      await fetch('/api/zones/example.com', { method: 'DELETE' });
+      open = false;
+    } finally {
+      isDeleting = false;
+    }
+  }
 </script>
 
-<Dialog.Root>
-  <Dialog.Trigger>
-    {#snippet render({ props })}<Button {...props}>Open</Button>{/snippet}
-  </Dialog.Trigger>
-  <Dialog>
-    <Dialog.Title>Title</Dialog.Title>
-    <Dialog.Close>
-      {#snippet render({ props })}<Button {...props}>Close</Button>{/snippet}
-    </Dialog.Close>
-  </Dialog>
-</Dialog.Root>
+<Button variant="destructive" onclick={() => (open = true)}>Delete Zone</Button>
+
+<DeleteResource
+  {open}
+  onOpenChange={(value) => (open = value)}
+  resourceType="Zone"
+  resourceName="example.com"
+  onDelete={handleDelete}
+  {isDeleting}
+/>

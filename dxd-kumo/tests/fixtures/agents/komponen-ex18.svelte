@@ -1,37 +1,22 @@
 <script>
-  import { ChoroplethMap } from '@dxd/kumo';
+  import { TimeseriesChart } from '@dxd/kumo';
   import * as echarts from 'echarts/core';
-  import { MapChart } from 'echarts/charts';
-  import { TooltipComponent, VisualMapComponent } from 'echarts/components';
+  import { LineChart } from 'echarts/charts';
+  import { GridComponent, TooltipComponent } from 'echarts/components';
   import { CanvasRenderer } from 'echarts/renderers';
 
-  echarts.use([MapChart, TooltipComponent, VisualMapComponent, CanvasRenderer]);
+  echarts.use([LineChart, GridComponent, TooltipComponent, CanvasRenderer]);
 
-  // `properties.name` inilah yang dicocokkan oleh `nameProperty`.
-  const geoJson = {
-    type: 'FeatureCollection',
-    features: [
-      {
-        type: 'Feature',
-        properties: { name: 'Germany' },
-        geometry: {
-          type: 'Polygon',
-          coordinates: [[[-20, -20], [20, -20], [20, 20], [-20, 20], [-20, -20]]],
-        },
-      },
-    ],
-  };
-
-  const data = [{ country: 'Germany', requests: 3100 }];
+  const data = [
+    { timestamp: '2024-01-01T00:00:00Z', value: 12 },
+    { timestamp: '2024-01-01T01:00:00Z', value: 18 },
+  ];
 </script>
 
-<ChoroplethMap
+<TimeseriesChart
   {echarts}
-  {geoJson}
   {data}
-  name="country"
-  value="requests"
-  min={0}
-  max={5000}
-  height={400}
+  height={300}
+  xAxisName="Time (UTC)"
+  yAxisName="Requests"
 />
