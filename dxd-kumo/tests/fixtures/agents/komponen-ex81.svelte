@@ -2,4 +2,6 @@
   import { Loader } from '@dxd/kumo';
 </script>
 
-<Loader class="text-kumo-subtle" />
+<Loader size="sm" />
+<Loader size="lg" />
+<Loader size={48} />

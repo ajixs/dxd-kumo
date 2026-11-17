@@ -1,13 +1,8 @@
 <script>
-  import { Select, Toolbar, TOOLBAR_CONTROL_STYLES } from '@dxd/kumo';
+  import { Toolbar } from '@dxd/kumo';
 </script>
 
-<Toolbar aria-label="Sort">
-  <Toolbar.Button icon="funnel-simple">Filter</Toolbar.Button>
-  <Select
-    aria-label="Sort records"
-    defaultValue="name"
-    items={{ name: 'Name', created: 'Created date' }}
-    class={TOOLBAR_CONTROL_STYLES}
-  />
+<Toolbar aria-label="Actions">
+  <Toolbar.Button icon="upload-simple" aria-label="Upload" />
+  <Toolbar.Button icon="download-simple" aria-label="Download" />
 </Toolbar>

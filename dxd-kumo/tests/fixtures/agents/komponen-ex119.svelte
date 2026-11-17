@@ -1,9 +1,8 @@
 <script>
-  import { TagInput } from '@dxd/kumo';
+  import { Switch } from '@dxd/kumo';
 </script>
 
-<TagInput
-  label="Labels"
-  defaultValue={['frontend', 'priority']}
-  placeholder="Add a label"
-/>
+<Switch.Group legend="Notification settings">
+  <Switch.Item label="Email notifications" />
+  <Switch.Item label="SMS notifications" />
+</Switch.Group>

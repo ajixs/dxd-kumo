@@ -1,11 +1,7 @@
 <script>
   import { Link } from '@dxd/kumo';
-
-  let { children } = $props();
 </script>
 
-{#snippet routerLink({ props })}
-  <button {...props}>Dashboard</button>
-{/snippet}
-
-<Link href="/dashboard" render={routerLink}>Dashboard</Link>
+<Link variant="inline" href="/docs">Inline</Link>
+<Link variant="current" href="/docs">Current</Link>
+<Link variant="plain" href="/docs">Plain</Link>

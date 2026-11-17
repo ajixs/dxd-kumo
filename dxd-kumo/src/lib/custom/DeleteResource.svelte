@@ -90,14 +90,26 @@
     <div class="flex flex-col gap-4 p-6">
       <div class="flex flex-col gap-2">
         {#if errorMessage}
-          {#snippet errorChildren()}
-            {errorMessage}
-          {/snippet}
-          <Banner variant="error" children={errorChildren}>
-            {#snippet icon()}
-              <Icon name="warning-circle" />
+          <!--
+            role="alert" is a deliberate addition. Upstream renders a plain
+            <Banner variant="error"> and stops there, and Banner carries no role
+            of its own — so when a delete fails, the message appears silently: a
+            screen reader user is told nothing and may retry a destructive action
+            blind. Measured in the browser before this change: the dialog had no
+            [role="alert"] and no [aria-live]. This is the same class of gap as
+            Empty's copy button and Pagination.Info, but worse, because it hides
+            a failure rather than a confirmation.
+          -->
+          <div role="alert">
+            {#snippet errorChildren()}
+              {errorMessage}
             {/snippet}
-          </Banner>
+            <Banner variant="error" children={errorChildren}>
+              {#snippet icon()}
+                <Icon name="warning-circle" />
+              {/snippet}
+            </Banner>
+          </div>
         {/if}
         <p class="max-w-prose text-base text-pretty text-kumo-subtle">
           This action cannot be undone. This will permanently delete the

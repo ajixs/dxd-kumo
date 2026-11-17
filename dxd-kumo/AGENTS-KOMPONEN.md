@@ -1632,6 +1632,132 @@ Pola dropdown date picker. Trigger memakai `render` snippet yang menerima
   tidak akan pernah terbuka.
 - Untuk rentang, ganti ke `mode="range"` dan `numberOfMonths={2}`.
 
+## DeleteResource
+
+Dialog konfirmasi hapus resource. Pengguna harus mengetik nama resource dulu
+sebelum tombol hapus aktif.
+
+```svelte
+<script>
+  import { Button, DeleteResource } from '@dxd/kumo';
+
+  let open = $state(false);
+  let isDeleting = $state(false);
+
+  async function handleDelete() {
+    isDeleting = true;
+    try {
+      await fetch('/api/zones/example.com', { method: 'DELETE' });
+      open = false;
+    } finally {
+      isDeleting = false;
+    }
+  }
+</script>
+
+<Button variant="destructive" onclick={() => (open = true)}>Delete Zone</Button>
+
+<DeleteResource
+  {open}
+  onOpenChange={(value) => (open = value)}
+  resourceType="Zone"
+  resourceName="example.com"
+  onDelete={handleDelete}
+  {isDeleting}
+/>
+```
+
+| Prop | Nilai | Default |
+| --- | --- | --- |
+| `open` | boolean | — |
+| `onOpenChange` | `(open: boolean) => void` | — |
+| `resourceType` | string | — |
+| `resourceName` | string | — |
+| `onDelete` | `() => void \| Promise<void>` | — |
+| `isDeleting` | boolean | `false` |
+| `caseSensitive` | boolean | `true` |
+| `deleteButtonText` | string | `Delete <resourceType>` |
+| `size` | varian ukuran dialog | — |
+| `errorMessage` | string | — |
+| `class` | string | `''` |
+
+**`DeleteResource` adalah block.** Sudah ikut di dalam `@dxd/kumo`, tidak ada
+langkah CLI. Sumbernya di `src/lib/custom/DeleteResource.svelte`.
+
+```js
+import { DeleteResource } from '@dxd/kumo';
+import { DeleteResource } from '@dxd/kumo/components/delete-resource';
+```
+
+### Gerbang konfirmasi
+
+Tombol hapus **disabled** sampai isi input cocok persis dengan `resourceName`.
+Pencocokan peka huruf besar-kecil secara default; setel `caseSensitive={false}`
+kalau tidak ingin begitu.
+
+`onDelete` hanya dipanggil setelah cocok. Kamu yang memegang `isDeleting`:
+setel `true` saat request berjalan dan `false` setelah selesai. Selama
+`isDeleting`, tombol Close, Cancel, Delete, dan input semuanya disabled.
+Tombol salin kecil di sebelah nama tetap aktif — menyalin nama saat proses hapus
+berjalan tidak berbahaya, dan acuan React-nya juga begitu.
+
+### Menampilkan kegagalan
+
+Isi `errorMessage` kalau hapus gagal:
+
+```svelte
+<script>
+  import { Button, DeleteResource } from '@dxd/kumo';
+
+  let open = $state(false);
+  let isDeleting = $state(false);
+  let errorMsg = $state('');
+
+  async function handleDelete() {
+    errorMsg = '';
+    isDeleting = true;
+    try {
+      const res = await fetch('/api/zones/example.com', { method: 'DELETE' });
+      if (!res.ok) throw new Error('request failed');
+      open = false;
+    } catch {
+      errorMsg = 'Something went wrong';
+    } finally {
+      isDeleting = false;
+    }
+  }
+</script>
+
+<Button variant="destructive" onclick={() => (open = true)}>Delete Zone</Button>
+
+<DeleteResource
+  {open}
+  onOpenChange={(value) => (open = value)}
+  resourceType="Zone"
+  resourceName="example.com"
+  onDelete={handleDelete}
+  {isDeleting}
+  {errorMsg}
+/>
+```
+
+`errorMessage` dirender sebagai `Banner` bergaya error di dalam dialog.
+
+**Catatan untuk port ini:** acuan React hanya merender Banner tanpa atribut apa
+pun, dan `Banner` sendiri tidak punya `role`. Akibatnya kegagalan hapus muncul
+tanpa suara: pengguna screen reader tidak diberi tahu, lalu mungkin mencoba
+operasi destruktif itu lagi. Di sini Banner dibungkus `<div role="alert">`,
+jadi pesannya langsung diumumkan.
+
+### Aksesibilitas
+
+- Dialog memakai `role="dialog"` dan focus trap dari `Dialog`.
+- Input konfirmasi punya `aria-label="Type <resourceName> to confirm deletion"`,
+  jadi namanya bukan hanya placeholder.
+- `errorMessage` diumumkan lewat `role="alert"`.
+- Tombol salin di sebelah nama ber-`aria-label="Copy <resourceName> to
+  clipboard"`.
+
 ## Dialog
 
 Modal dialog dengan backdrop, focus trap, dan tutup lewat Escape.

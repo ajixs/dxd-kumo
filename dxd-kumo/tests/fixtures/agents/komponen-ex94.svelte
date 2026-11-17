@@ -1,10 +1,21 @@
 <script>
-  import { Radio } from '@dxd/kumo';
-
-  let plan = $state('pro');
+  import { Button, Popover } from '@dxd/kumo';
 </script>
 
-<Radio.Group legend="Choose a plan" value={plan} onValueChange={(v) => (plan = v)}>
-  <Radio.Item label="Free" value="free" />
-  <Radio.Item label="Pro" value="pro" />
-</Radio.Group>
+<Popover.Root>
+  <Popover.Trigger>
+    {#snippet render({ props })}<Button {...props}>Open</Button>{/snippet}
+  </Popover.Trigger>
+  <Popover.Portal>
+    <Popover.Positioner>
+      <Popover.Popup class="w-72">
+        <Popover.Arrow />
+        <Popover.Title>Notifications</Popover.Title>
+        <Popover.Description>You are all caught up.</Popover.Description>
+        <div class="mt-3">
+          <Popover.Close>Close</Popover.Close>
+        </div>
+      </Popover.Popup>
+    </Popover.Positioner>
+  </Popover.Portal>
+</Popover.Root>
