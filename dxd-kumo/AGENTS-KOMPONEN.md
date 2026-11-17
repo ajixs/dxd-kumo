@@ -1647,6 +1647,73 @@ jadi popup selalu terbuka di bawah (atau di atas) trigger, tidak pernah menimpa
 trigger dengan opsi terpilih pas di atasnya. Halaman dokumen tetap memuat prosa
 upstream tentang fitur ini, ditambah catatan port yang terlihat.
 
+## Tabs
+
+Tab bar dengan indicator yang bergeser dan scroll otomatis saat sempit.
+
+```svelte
+<script>
+  import { Tabs } from '@dxd/kumo';
+
+  const tabs = [
+    { value: 'overview', label: 'Overview' },
+    { value: 'settings', label: 'Settings' },
+  ];
+
+  let active = $state('overview');
+</script>
+
+<Tabs {tabs} bind:value={active} />
+```
+
+| Prop | Nilai | Default |
+| --- | --- | --- |
+| `tabs` | array `{ value, label, disabled? }` | — (**wajib**) |
+| `value` | string (`bind:value`) | — |
+| `selectedValue` | string, untuk mode tak terkontrol | — |
+| `onValueChange` | `(value) => void` | — |
+| `variant` | `segmented`, `underline` | `segmented` |
+| `size` | `base`, `sm` | `base` |
+| `activateOnFocus` | boolean | `false` |
+| `class` | string | `''` |
+| `listClassName` | string | `''` |
+| `indicatorClassName` | string | `''` |
+| `labels` | `{ scrollStart, scrollEnd }` | bahasa Inggris |
+
+**Tabs ini hanya bar-nya, tanpa panel.** Tidak ada `role="tabpanel"` dan tidak ada
+`aria-controls`, dan itu memang disengaja: upstream merender bar tab saja. Isi
+halaman di bawahnya adalah tanggung jawabmu, biasanya dengan `{#if}` pada nilai
+yang sama.
+
+Perilaku:
+
+- `role="tablist"` dengan `aria-orientation="horizontal"`. Satu tab punya
+  `tabindex="0"`, sisanya `-1` (roving tabindex).
+- Klik memilih tab. Panah kiri/kanan memindah pilihan dan fokus, `Home` ke tab
+  pertama, `End` ke tab terakhir.
+- `activateOnFocus` membuat panah langsung mengaktifkan tab, bukan hanya
+  memindahkan fokus.
+- Indicator bergeser halus ke tab aktif, warnanya beda per varian.
+- `variant="segmented"` memberi latar aksen dan tinggi 36px.
+  `variant="underline"` transparan dengan garis bawah dan tinggi 30px.
+- `size="sm"` memberi tinggi 30px, tab 24px, teks 14px.
+- Kalau tab tidak muat, list bisa di-scroll dan tombol
+  ber-`aria-label="Scroll tabs left"` / `"Scroll tabs right"` muncul di tepi yang
+  terpotong. Labelnya bisa diganti lewat `labels`.
+- `selectedValue` untuk memilih tanpa mengikat state; `bind:value` kalau perlu
+  dua arah. Jangan pakai keduanya sekaligus.
+
+### TabsItem
+
+Bentuk tiap entri `tabs`:
+
+| Field | Nilai | Wajib |
+| --- | --- | --- |
+| `value` | string | ya |
+| `label` | string atau snippet | ya |
+| `disabled` | boolean | tidak |
+| `className` | string | tidak |
+
 ## Toast
 
 Notifikasi kecil di pojok layar, dipanggil lewat manager.
