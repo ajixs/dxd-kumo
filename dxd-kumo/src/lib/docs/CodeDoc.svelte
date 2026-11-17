@@ -59,6 +59,25 @@
 
 <h3>Language Variants</h3>
 <p>Supported languages: <code>ts</code>, <code>tsx</code>, <code>jsonc</code>, <code>bash</code>, <code>css</code>.</p>
+
+<!--
+  Measured in the browser: all five `lang` variants render identically. Every
+  entry in KUMO_CODE_VARIANTS.lang has `classes: ''`, so `lang` contributes
+  nothing to the class string, and the three demos below share the same computed
+  colour and font. The prop is accepted so a call site can be switched to
+  CodeHighlighted without touching markup — that is where `lang` selects a real
+  grammar (CODE_LANG_MAP -> shiki). Saying "supported languages" without that
+  context reads as "this changes the rendering", which is false.
+-->
+<div class="my-4 rounded-md border border-kumo-line bg-kumo-control p-4 text-sm text-kumo-subtle">
+  <strong class="text-kumo-default">Note for this port:</strong> in <code>Code</code>, the
+  <code>lang</code> prop has <strong>no visual effect</strong>. All five variants carry an empty
+  class string, so the three examples below render identically — same colour, same font, no
+  token colouring. The prop exists so you can swap <code>Code</code> for
+  <code>CodeHighlighted</code> without rewriting call sites; <code>lang</code> only selects a
+  real grammar there. If you want the languages to look different, use
+  <code>CodeHighlighted</code>.
+</div>
 <ComponentExample code={langCode} controlled>
   <Code code="npm install kumo" lang="bash" />
   <Code code={jsonCode} lang="jsonc" />

@@ -1,9 +1,20 @@
 <script>
-  import { Input } from '@dxd/kumo';
+  import { DropdownMenu } from '@dxd/kumo';
+
+  let language = $state('en');
 </script>
 
-<Input
-  label="Username"
-  placeholder="Choose a username"
-  description="3-20 characters, alphanumeric only"
-/>
+<DropdownMenu.Root>
+  <DropdownMenu.Trigger>Language</DropdownMenu.Trigger>
+  <DropdownMenu.Content>
+    <DropdownMenu.Sub>
+      <DropdownMenu.SubTrigger>Language</DropdownMenu.SubTrigger>
+      <DropdownMenu.SubContent>
+        <DropdownMenu.RadioGroup bind:value={language}>
+          <DropdownMenu.RadioItem value="en">English</DropdownMenu.RadioItem>
+          <DropdownMenu.RadioItem value="de">Deutsch</DropdownMenu.RadioItem>
+        </DropdownMenu.RadioGroup>
+      </DropdownMenu.SubContent>
+    </DropdownMenu.Sub>
+  </DropdownMenu.Content>
+</DropdownMenu.Root>

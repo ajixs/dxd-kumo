@@ -1,5 +1,5 @@
 <script>
-  import { InlineCopyText } from '@dxd/kumo';
+  import { Icon } from '@dxd/kumo';
 </script>
 
-<InlineCopyText>abc-123</InlineCopyText>
+<Icon name="star" class="text-kumo-subtle" />

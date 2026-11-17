@@ -1,7 +1,14 @@
 <script>
-  import { Pagination } from '@dxd/kumo';
+  import { Breadcrumbs, PageHeader } from '@dxd/kumo';
 
-  let page = $state(1);
+  const tabs = [
+    { label: 'General', value: 'general' },
+    { label: 'Security', value: 'security' },
+  ];
 </script>
 
-<Pagination {page} setPage={(p) => (page = p)} perPage={10} totalCount={100} />
+{#snippet crumbs()}
+  <Breadcrumbs items={[{ label: 'Home', href: '#' }]} />
+{/snippet}
+
+<PageHeader breadcrumbs={crumbs} {tabs} defaultTab="general" />

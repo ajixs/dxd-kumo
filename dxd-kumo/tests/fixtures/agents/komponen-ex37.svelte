@@ -1,10 +1,9 @@
 <script>
-  import { Empty } from '@dxd/kumo';
+  import { Empty, Icon } from '@dxd/kumo';
 </script>
 
-{#snippet actions()}
-  <button type="button">Retry</button>
-  <button type="button">Go Back</button>
+{#snippet dbIcon()}
+  <Icon name="database" size={48} />
 {/snippet}
 
-<Empty title="No connection" description="Check your network." contents={actions} />
+<Empty title="No databases" icon={dbIcon} />

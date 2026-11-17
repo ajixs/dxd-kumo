@@ -1,12 +1,5 @@
 <script>
-  import { Collapsible } from '@dxd/kumo';
-
-  let open = $state(false);
+  import { Code } from '@dxd/kumo';
 </script>
 
-<Collapsible.Root bind:open>
-  <Collapsible.DefaultTrigger>Show details</Collapsible.DefaultTrigger>
-  <Collapsible.DefaultPanel>
-    Content with border-left accent styling.
-  </Collapsible.DefaultPanel>
-</Collapsible.Root>
+<Code.Block code="const greeting = 'Hello!';" lang="tsx" />

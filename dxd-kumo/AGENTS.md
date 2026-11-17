@@ -45,7 +45,7 @@ Komponen UI Svelte 5 (runes) di atas bits-ui, dipaketkan sebagai `@dxd/kumo`.
 | Halaman dokumen (hash route) | `src/lib/docs/*Doc.svelte` (69 file) |
 | Komponen pendukung dokumen | `src/lib/docs/*.svelte` (ComponentExample, Snippet, PropsTable, ColorTokenReference, …) |
 | Sumber props tiap halaman | `src/lib/docs/component-registry.js` (166 key) |
-| Test | `tests/*.test.js` (143 file) |
+| Test | `tests/*.test.js` (145 file) |
 | Snippet hasil tempel (fixture) | `tests/fixtures/pasted/*.svelte` (56, hasil generate) |
 | Token warna | `src/tokens.css` |
 | Daftar token (hasil generate) | `src/lib/docs/color-tokens.js` |
@@ -182,6 +182,7 @@ kalau butuh prop atau contoh satu komponen, buka ke sana.
 | `ChartLegend` | Entri legenda seri chart | `#charts` |
 | `Checkbox` | Kotak centang, tunggal dan bergrup | `#checkbox` |
 | `ClipboardText` | Teks read-only dengan tombol salin | `#clipboard-text` |
+| `Code` | Tampilan kode polos tanpa highlighting (deprecated) | `#code` |
 | `CodeHighlighted` | Blok kode dengan syntax highlighting | `#code-highlighted` |
 | `Collapsible` | Disclosure dengan animasi tinggi | `#collapsible` |
 | `Combobox` | Dropdown yang bisa dicari, tunggal atau ganda | `#combobox` |

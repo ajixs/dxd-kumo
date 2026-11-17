@@ -1108,6 +1108,87 @@ pernah terpotong. Demo di dokumen membungkusnya dengan `class="w-80"` atau
 baru, lakukan hal yang sama, dan pastikan snippet menampilkan pembungkus yang
 sama.
 
+## Code
+
+Tampilan kode tanpa syntax highlighting. **Deprecated** — pakai
+`CodeHighlighted` kalau butuh pewarnaan token.
+
+```svelte
+<script>
+  import { Code } from '@dxd/kumo';
+</script>
+
+<Code code="const x = 1;" lang="ts" />
+```
+
+| Prop | Nilai | Default |
+| --- | --- | --- |
+| `code` | string | — |
+| `lang` | `ts`, `tsx`, `jsonc`, `bash`, `css` | `ts` |
+| `class` | string | `''` |
+
+`Code` merender `<pre>` polos: `font-mono`, `text-sm`, `text-kumo-subtle`, tanpa
+border, tanpa latar.
+
+### `lang` tidak berefek di sini
+
+Kelima varian `lang` punya `classes: ''`. Artinya prop itu **tidak mengubah
+tampilan apa pun** — warnanya sama, font-nya sama, tidak ada pewarnaan token.
+
+Prop-nya tetap diterima supaya kamu bisa menukar `Code` dengan
+`CodeHighlighted` tanpa menulis ulang markup. Di `CodeHighlighted`-lah `lang`
+benar-benar memilih grammar (lewat `CODE_LANG_MAP` → shiki).
+
+Kalau kamu butuh bahasa yang terlihat berbeda, pakai `CodeHighlighted`.
+
+### `Code.Block`
+
+Kode di dalam kontainer ber-border dengan latar surface:
+
+```svelte
+<script>
+  import { Code } from '@dxd/kumo';
+</script>
+
+<Code.Block code="const greeting = 'Hello!';" lang="tsx" />
+```
+
+| Prop | Nilai | Default |
+| --- | --- | --- |
+| `code` | string | — |
+| `lang` | sama seperti `Code` | `ts` |
+| `class` | string | `''` |
+
+`Code.Block` merender `<div>` ber-border (`rounded-md`, `border-kumo-fill`,
+`bg-kumo-base`) yang membungkus `<Code>`.
+
+### Atribut data
+
+Keduanya membawa `data-kumo-component="Code"`. Kontainer block menambahkan
+`data-kumo-part="block"`. Ini konvensi keluarga di paket ini: `component` adalah
+nama keluarga, `part` adalah anggotanya.
+
+| Selektor | Kena apa |
+| --- | --- |
+| `[data-kumo-component="Code"]` | `<pre>` **dan** kontainer block |
+| `[data-kumo-part="block"]` | Hanya kontainer `Code.Block` |
+
+Jadi kalau kamu menargetkan `<pre>`-nya, tambahkan `pre` di selektornya.
+
+### Impor
+
+```js
+import { Code } from '@dxd/kumo';
+import { Code } from '@dxd/kumo/components/code';
+```
+
+### Aksesibilitas
+
+- Markup-nya `<pre>`, jadi whitespace dipertahankan dan screen reader
+  membacakannya sebagai blok kode.
+- Tidak ada `role` tambahan dan tidak ada penanda bahasa yang terbaca, karena
+  komponen ini memang tidak tahu bahasanya.
+
 ## CodeHighlighted
 
 Blok kode dengan syntax highlighting Shiki. Shiki dimuat malas dan dipakai
