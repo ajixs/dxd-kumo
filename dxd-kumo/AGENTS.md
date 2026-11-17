@@ -210,6 +210,20 @@ Komponen lain yang sudah ada di paket tapi belum masuk daftar di atas: lihat
 `KUMO-COMPONENTS.md` (katalog hasil generate, memuat semua komponen beserta props
 dan satu contoh).
 
+## Halaman tanpa komponen
+
+`src/lib/docs/StubDoc.svelte` adalah **fallback router**, bukan komponen. Kalau
+slug di hash tidak ada di map `PAGES` milik `src/App.svelte`, halaman itu
+merender `StubDoc` yang menampilkan judul dari slug plus catatan "belum di-port".
+
+Tidak ada komponen `Stub` di paket ini, dan tidak ada di `original/`. Jangan
+menambahkan entri registry untuknya.
+
+Label judulnya diturunkan dari slug: prefix `charts/` atau `blocks/` dibuang,
+dash dipecah, tiap kata dikapitalkan. Kalau hasilnya kosong, ia jatuh ke slug
+mentah lalu ke "Documentation". Ini penting: slug grup seperti `blocks/` pernah
+menghasilkan `<h1></h1>` — heading tanpa nama aksesibel.
+
 ---
 
 # TOKEN WARNA
