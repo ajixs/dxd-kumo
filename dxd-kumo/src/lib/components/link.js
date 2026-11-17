@@ -1,4 +1,9 @@
-export { default as Link } from '../custom/Link.svelte';
+// `Link` MUST be the compound namespace (`Link.ExternalIcon`), matching the
+// barrel. Re-exporting `Link.svelte` directly made `Link.ExternalIcon`
+// `undefined` through this path. Guarded by tests/granular-compound-parity.test.js.
+import LinkCompound from '../custom/link-compound.js';
+
+export { LinkCompound as Link };
 export { default as LinkExternalIcon } from '../custom/LinkExternalIcon.svelte';
 export { default as LinkProvider } from '../custom/LinkProvider.svelte';
 export {

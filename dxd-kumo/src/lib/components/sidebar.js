@@ -1,6 +1,15 @@
 // Granular barrel for Sidebar (upstream: components/sidebar).
-export { default as Sidebar } from '../custom/SidebarRoot.svelte';
-export { default as SidebarRoot } from '../custom/SidebarRoot.svelte';
+//
+// `Sidebar` MUST be the compound namespace, not the bare root. The barrel
+// (`src/lib/custom/index.js`) exports `sidebar-compound.js`, so `<Sidebar.Provider>`
+// works there; re-exporting `SidebarRoot.svelte` here made every `Sidebar.*` part
+// `undefined` through this path. Svelte renders `undefined` as nothing, so the
+// whole sidebar disappeared with no error and no warning.
+// Guarded by tests/granular-compound-parity.test.js.
+import SidebarCompound, { SidebarRoot } from '../custom/sidebar-compound.js';
+
+export { SidebarCompound as Sidebar };
+export { SidebarRoot };
 export { default as SidebarProvider } from '../custom/SidebarProvider.svelte';
 export { default as SidebarHeader } from '../custom/SidebarHeader.svelte';
 export { default as SidebarContent } from '../custom/SidebarContent.svelte';
