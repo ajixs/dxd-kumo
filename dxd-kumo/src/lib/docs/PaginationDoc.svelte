@@ -74,7 +74,7 @@
   let page = $state(1);
   let hasMore = $state(true);
 
-  // Ganti dengan fetch-mu: muat halaman \`page\`, lalu perbarui \`hasMore\`.
+  // Replace with your own fetch: load page \`page\`, then update \`hasMore\`.
   async function load(p) {
     const res = await fetch('/api/events?cursor=' + p);
     const data = await res.json();
@@ -323,13 +323,13 @@
   useful for the UI, but your application is responsible for storing and
   sending the cursor or continuation token for each request.
 </p>
-<Snippet code={unknownTotalCode} lang="tsx" />
+<Snippet code={unknownTotalCode} lang="svelte" />
 <ComponentExample code={unknownTotalCode} controlled>
   <Pagination
     page={unknownPage}
     setPage={(p) => (unknownPage = p)}
     hasNextPage={unknownHasNextPage}
-    text={() => `Page ${unknownPage}`}
+    text={({ page: current }) => `Page ${current}`}
   />
 </ComponentExample>
 

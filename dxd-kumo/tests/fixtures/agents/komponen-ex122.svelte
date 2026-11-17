@@ -2,9 +2,10 @@
   import { TableOfContents } from '@dxd/kumo';
 </script>
 
-<TableOfContents.Item active>
-  Introduction
-  {#snippet render({ props, children })}
-    <button {...props} type="button">{@render children?.()}</button>
-  {/snippet}
-</TableOfContents.Item>
+<TableOfContents>
+  <TableOfContents.Title>On this page</TableOfContents.Title>
+  <TableOfContents.List>
+    <TableOfContents.Item href="#usage">Usage</TableOfContents.Item>
+    <TableOfContents.Item href="#api">API</TableOfContents.Item>
+  </TableOfContents.List>
+</TableOfContents>

@@ -2943,6 +2943,128 @@ satu** dari urutan section. Saya sempat menyimpulkan "With Tabs tidak merender
 tab" karena mengukur indeks yang salah, lalu "memperbaiki" `TabsRoot` tanpa
 alasan. Perubahan itu sudah dibatalkan; komponennya benar sejak awal.
 
+## Pagination
+
+Navigasi halaman dengan info rentang, tombol navigasi, dan pemilih ukuran
+halaman.
+
+```svelte
+<script>
+  import { Pagination } from '@dxd/kumo';
+
+  let page = $state(1);
+</script>
+
+<Pagination {page} setPage={(p) => (page = p)} perPage={10} totalCount={100} />
+```
+
+| Prop | Nilai | Default |
+| --- | --- | --- |
+| `page` | number | — |
+| `setPage` | `(page: number) => void` | — |
+| `perPage` | number | — |
+| `totalCount` | number \| null | — |
+| `hasNextPage` | boolean | — |
+| `text` | `({ page, perPage, totalCount, pageShowingRange }) => string` | — |
+| `class` | string | `''` |
+
+`page` dan `setPage` adalah state milikmu. Komponen tidak menyimpan halaman
+sendiri.
+
+### Total tidak diketahui
+
+Untuk API berbasis cursor, `totalCount` sering tidak tersedia. Pakai
+`hasNextPage` plus `text`:
+
+```svelte
+<script>
+  import { Pagination } from '@dxd/kumo';
+
+  let page = $state(1);
+  let hasMore = $state(true);
+
+  // Replace with your own fetch: load page `page`, then update `hasMore`.
+  async function load(p) {
+    const res = await fetch('/api/events?cursor=' + p);
+    const data = await res.json();
+    hasMore = data.hasMore;
+  }
+</script>
+
+<Pagination
+  {page}
+  setPage={(p) => {
+    page = p;
+    load(p);
+  }}
+  hasNextPage={hasMore}
+  text={({ page: current }) => 'Page ' + current}
+/>
+```
+
+Tanpa `totalCount`, tombol First dan Last serta pemilih halaman disembunyikan.
+Hanya Previous dan Next yang tersisa, karena tidak ada lompatan yang bisa
+dihitung.
+
+### API tersusun
+
+Untuk pemilih ukuran halaman, layout kustom, atau dropdown pilih halaman, susun
+sendiri dari bagian-bagiannya:
+
+```svelte
+<script>
+  import { Pagination } from '@dxd/kumo';
+
+  let page = $state(1);
+  let perPage = $state(25);
+</script>
+
+<Pagination page={page} setPage={(p) => (page = p)} {perPage} totalCount={500}>
+  <Pagination.Info />
+  <Pagination.Separator />
+  <Pagination.PageSize
+    value={perPage}
+    onChange={(size) => {
+      perPage = size;
+      page = 1;
+    }}
+  />
+  <Pagination.Controls />
+</Pagination>
+```
+
+| Bagian | Isi |
+| --- | --- |
+| `Pagination.Info` | Teks rentang. Menerima `render` untuk teks kustom |
+| `Pagination.Separator` | Garis pemisah |
+| `Pagination.PageSize` | Pemilih ukuran halaman, `value` dan `onChange` |
+| `Pagination.Controls` | Tombol First/Previous/Next/Last |
+
+Saat memakai `Pagination.Info`, `page` harus di-reset ke 1 ketika ukuran halaman
+berubah. Komponen tidak melakukannya untukmu.
+
+### Atribut data
+
+Pagination memakai `data-slot`, bukan `data-kumo-component`. Itu mengikuti acuan
+React-nya (`pagination.tsx` memakai `data-slot="pagination"`), jadi jangan
+"merapikan"-nya. Selektor untuk test: `[data-slot="pagination"]`,
+`[data-slot="pagination-info"]`.
+
+### Aksesibilitas
+
+- Info rentang ada di dalam live region `aria-live="polite"` dengan
+  `aria-atomic="true"`, jadi perubahan halaman diumumkan.
+- Setiap tombol navigasi punya `aria-label`: `First page`, `Previous page`,
+  `Next page`, `Last page`.
+- Tombol yang tidak mungkin ditekan benar-benar `disabled`, bukan sekadar
+  diredupkan.
+
+**Catatan untuk port ini:** di acuan React, hanya info bawaan `<Pagination />`
+yang punya live region; `Pagination.Info` tidak. Akibatnya halaman yang memakai
+API tersusun (satu-satunya jalan ke pemilih ukuran halaman dan layout kustom)
+tidak mengumumkan apa pun. Di sini live region ditambahkan ke `Pagination.Info`
+juga, supaya seluruh 14 demo di halaman dokumen mengumumkan.
+
 ## Popover
 
 Panel mengambang yang menempel pada trigger, dengan panah, judul, dan deskripsi.

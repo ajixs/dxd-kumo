@@ -1,30 +1,19 @@
 <script>
-  import { TableOfContents, useTableOfContentsActiveId } from '@dxd/kumo';
+  import { TableOfContents } from '@dxd/kumo';
 
-  const headings = [
-    { slug: 'introduction', text: 'Introduction' },
-    { slug: 'usage', text: 'Usage' },
-    { slug: 'api-reference', text: 'API Reference' },
-  ];
-
-  let container = $state(null);
-
-  const toc = useTableOfContentsActiveId({
-    ids: headings.map((h) => h.slug),
-    offset: 64,
-    root: () => container,
-  });
+  const headings = ['Introduction', 'Installation', 'Usage'];
+  let active = $state('Introduction');
 </script>
 
 <TableOfContents>
   <TableOfContents.Title>On this page</TableOfContents.Title>
   <TableOfContents.List>
-    {#each headings as h (h.slug)}
+    {#each headings as heading (heading)}
       <TableOfContents.Item
-        href={'#' + h.slug}
-        active={toc.activeId === h.slug}
-        onclick={() => toc.selectSection(h.slug)}
-      >{h.text}</TableOfContents.Item>
+        active={heading === active}
+        onclick={() => (active = heading)}
+        class="cursor-pointer"
+      >{heading}</TableOfContents.Item>
     {/each}
   </TableOfContents.List>
 </TableOfContents>

@@ -1,5 +1,10 @@
 <script>
-  import { Text } from '@dxd/kumo';
+  import { TableOfContents } from '@dxd/kumo';
 </script>
 
-<Text>Your content here</Text>
+<TableOfContents.Item active>
+  Introduction
+  {#snippet render({ props, children })}
+    <button {...props} type="button">{@render children?.()}</button>
+  {/snippet}
+</TableOfContents.Item>

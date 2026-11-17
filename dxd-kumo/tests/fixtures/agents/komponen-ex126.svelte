@@ -1,15 +1,30 @@
 <script>
-  import { Text } from '@dxd/kumo';
+  import { TableOfContents, useTableOfContentsActiveId } from '@dxd/kumo';
+
+  const headings = [
+    { slug: 'introduction', text: 'Introduction' },
+    { slug: 'usage', text: 'Usage' },
+    { slug: 'api-reference', text: 'API Reference' },
+  ];
+
+  let container = $state(null);
+
+  const toc = useTableOfContentsActiveId({
+    ids: headings.map((h) => h.slug),
+    offset: 64,
+    root: () => container,
+  });
 </script>
 
-<!-- Judul halaman -->
-<Text variant="heading" size="lg" as="h1">Page Title</Text>
-
-<!-- Judul section -->
-<Text variant="heading" as="h2">Section Title</Text>
-
-<!-- Label kartu yang besar dan tebal, TAPI bukan heading -->
-<Text variant="heading" size="lg" as="span">Big bold card label</Text>
-
-<!-- Tampilan besar, semantik kecil -->
-<Text variant="heading" size="lg" as="h3">Visually large, but semantically h3</Text>
+<TableOfContents>
+  <TableOfContents.Title>On this page</TableOfContents.Title>
+  <TableOfContents.List>
+    {#each headings as h (h.slug)}
+      <TableOfContents.Item
+        href={'#' + h.slug}
+        active={toc.activeId === h.slug}
+        onclick={() => toc.selectSection(h.slug)}
+      >{h.text}</TableOfContents.Item>
+    {/each}
+  </TableOfContents.List>
+</TableOfContents>
