@@ -82,3 +82,66 @@ describe('sidebar navigation availability', () => {
     expect(AVAILABLE_PAGES.has('sidebar')).toBe(true);
   });
 });
+
+/**
+ * The mirror image of the tests above: a page that is REGISTERED but never
+ * appears in the sidebar at all.
+ *
+ * The existing tests catch "in the nav but disabled". They cannot catch "in PAGES
+ * but not in the nav", because a slug missing from nav-data.js is simply never
+ * considered. Three pages are in that state today, all deliberately:
+ *
+ *   code      — deprecated in favour of CodeHighlighted
+ *   surface   — deprecated in favour of LayerCard
+ *   streaming — documents an upstream module this package does not ship
+ *
+ * They stay reachable by direct URL, which is useful, but they should not clutter
+ * the sidebar. The risk is silent: a NEW page added to PAGES and forgotten in
+ * nav-data.js would never appear in the menu, and nothing would fail.
+ *
+ * This test makes that loud. Adding a page now forces a decision: put it in the
+ * nav, or list it here with a reason.
+ */
+const DELIBERATELY_UNLISTED = new Map([
+  ['code', 'deprecated — superseded by CodeHighlighted'],
+  ['surface', 'deprecated — superseded by LayerCard'],
+  ['streaming', 'documents the upstream catalog module, which is not ported'],
+]);
+
+describe('sidebar navigation completeness', () => {
+  it('every registered page is either in the nav or a listed exception', () => {
+    const nav = new Set(navSlugs());
+    const unreachable = registeredPages().filter(
+      (slug) => !nav.has(slug) && !DELIBERATELY_UNLISTED.has(slug)
+    );
+    expect(
+      unreachable,
+      `registered but never shown in the sidebar: ${unreachable.join(', ')}. ` +
+        'Add it to nav-data.js, or list it in DELIBERATELY_UNLISTED with a reason.'
+    ).toEqual([]);
+  });
+
+  it('the exception list has no stale entries', () => {
+    // If a page is added to the nav, its exception must go, or the list rots.
+    const nav = new Set(navSlugs());
+    const pages = new Set(registeredPages());
+    const stale = [...DELIBERATELY_UNLISTED.keys()].filter(
+      (slug) => nav.has(slug) || !pages.has(slug)
+    );
+    expect(stale, `stale exception entries: ${stale.join(', ')}`).toEqual([]);
+  });
+
+  it('every exception names a reason', () => {
+    for (const [slug, reason] of DELIBERATELY_UNLISTED) {
+      expect(reason.length, `${slug} has no reason`).toBeGreaterThan(10);
+    }
+  });
+
+  it('the count is what the audit measured', () => {
+    // Pinned so a sudden change is noticed: 68 registered pages, 67 nav slugs,
+    // 3 deliberately unlisted.
+    expect(registeredPages().length).toBe(68);
+    expect(new Set(navSlugs()).size).toBe(67);
+    expect(DELIBERATELY_UNLISTED.size).toBe(3);
+  });
+});
