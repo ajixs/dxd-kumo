@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, beforeAll, afterAll, afterEach } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { compile } from 'svelte/compiler';
@@ -242,5 +242,175 @@ describe('ClipboardText — implementation matches the reference', () => {
     const names = [...container.querySelectorAll('button')].map((b) => b.getAttribute('aria-label'));
     expect(names).toContain('Salin');
     expect(names).toContain('Tampilkan');
+  });
+});
+
+/**
+ * The copy toast, verified in the browser and pinned here.
+ *
+ * The With Tooltip demo is the only one that passes a `tooltip` object, and its
+ * prose promises "Copy" on hover and "Copied!" on click. Measured in the
+ * browser: after clicking, a fixed-position `[data-kumo-part="clipboard-toast"]`
+ * appears with the text "Copied!", the polite live region carries the same text,
+ * and the toast is gone after the feedback window closes.
+ *
+ * This was the one behaviour on the page with no test. The hover tooltip itself
+ * lives in a portal on `document.body`, so it is checked there rather than in
+ * the component container.
+ */
+describe('ClipboardText — the copy toast and hover tooltip', () => {
+  // jsdom has no clipboard, so the component's async copy path would throw and
+  // never reach `toastVisible = true`. Stub the write so the toast branch runs.
+  const originalClipboard = navigator.clipboard;
+  beforeAll(() => {
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: { writeText: () => Promise.resolve() },
+    });
+  });
+  afterAll(() => {
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: originalClipboard,
+    });
+  });
+
+  // The action appends the toast to document.body, outside the component
+  // container, so testing-library's cleanup() leaves it behind. Without this a
+  // later test reads the previous test's toast text.
+  afterEach(() => {
+    document.querySelectorAll('[data-kumo-part="clipboard-toast"]').forEach((n) => n.remove());
+  });
+
+  it('shows a fixed-position toast with the copied text, then removes it', async () => {
+    const { render, fireEvent } = await import('@testing-library/svelte');
+    const { default: ClipboardText } = await import('../src/lib/custom/ClipboardText.svelte');
+    const { container } = render(ClipboardText, {
+      props: {
+        text: 'npx kumo add button',
+        tooltip: { text: 'Copy', copiedText: 'Copied!', side: 'top' },
+      },
+    });
+
+    const button = container.querySelector('button');
+    expect(button, 'no copy button').toBeTruthy();
+    await fireEvent.click(button);
+    await new Promise((r) => setTimeout(r, 120));
+
+    // The toast is anchored to the button but rendered through an action.
+    const toast = document.querySelector('[data-kumo-part="clipboard-toast"]');
+    expect(toast, 'no toast after copy').toBeTruthy();
+    expect(toast.textContent.trim()).toBe('Copied!');
+    // jsdom applies no CSS, so assert the class that makes it fixed rather than
+    // the computed value.
+    expect(toast.className).toContain('fixed');
+    expect(toast.className).toContain('pointer-events-none');
+  });
+
+  it('announces the copy through a polite live region', async () => {
+    const { render, fireEvent } = await import('@testing-library/svelte');
+    const { default: ClipboardText } = await import('../src/lib/custom/ClipboardText.svelte');
+    const { container } = render(ClipboardText, {
+      props: { text: 'abc123', tooltip: { text: 'Copy', copiedText: 'Copied!' } },
+    });
+    await fireEvent.click(container.querySelector('button'));
+    await new Promise((r) => setTimeout(r, 120));
+    const live = [...container.querySelectorAll('[aria-live]')]
+      .map((n) => n.textContent.trim())
+      .filter(Boolean);
+    expect(live, 'nothing was announced').toContain('Copied!');
+  });
+
+  it('the toast text comes from the tooltip config, not a hardcoded string', async () => {
+    const { render, fireEvent } = await import('@testing-library/svelte');
+    const { default: ClipboardText } = await import('../src/lib/custom/ClipboardText.svelte');
+    const { container } = render(ClipboardText, {
+      props: { text: 'abc123', tooltip: { text: 'Salin', copiedText: 'Tersalin!' } },
+    });
+    await fireEvent.click(container.querySelector('button'));
+    await new Promise((r) => setTimeout(r, 120));
+    const toast = document.querySelector('[data-kumo-part="clipboard-toast"]');
+    expect(toast.textContent.trim()).toBe('Tersalin!');
+  });
+
+  it('without a tooltip config no toast is rendered', async () => {
+    const { render, fireEvent } = await import('@testing-library/svelte');
+    const { default: ClipboardText } = await import('../src/lib/custom/ClipboardText.svelte');
+    const { container } = render(ClipboardText, { props: { text: 'abc123' } });
+    await fireEvent.click(container.querySelector('button'));
+    await new Promise((r) => setTimeout(r, 120));
+    expect(document.querySelector('[data-kumo-part="clipboard-toast"]')).toBeFalsy();
+  });
+});
+
+/**
+ * Copying a masked value still copies the real one.
+ *
+ * The docs promise this explicitly ("Salin tetap menyalin nilai asli, baik
+ * sedang tersembunyi maupun sudah dibuka"), and it is the security-relevant
+ * half of the masked feature: the dots are a shoulder-surfing guard, not a
+ * change to what lands on the clipboard. Verified in the browser both before
+ * and after revealing — the clipboard held `sk_live_51H8_abc123` in both cases.
+ */
+describe('ClipboardText — masking never changes what is copied', () => {
+  const originalClipboard = navigator.clipboard;
+  let written;
+  beforeAll(() => {
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: { writeText: (v) => { written = v; return Promise.resolve(); } },
+    });
+  });
+  afterAll(() => {
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: originalClipboard,
+    });
+  });
+  afterEach(() => {
+    document.querySelectorAll('[data-kumo-part="clipboard-toast"]').forEach((n) => n.remove());
+  });
+
+  it('copies the real value while the text is still masked', async () => {
+    const { render, fireEvent } = await import('@testing-library/svelte');
+    const { default: ClipboardText } = await import('../src/lib/custom/ClipboardText.svelte');
+    const { container } = render(ClipboardText, {
+      props: { text: 'sk_live_51H8_abc123', masked: true },
+    });
+    // The DOM shows dots, not the secret.
+    expect(container.textContent).toContain('••••••••');
+    expect(container.textContent).not.toContain('sk_live_51H8_abc123');
+
+    written = undefined;
+    await fireEvent.click(container.querySelector('button[aria-label="Copy to clipboard"]'));
+    await new Promise((r) => setTimeout(r, 120));
+    expect(written, 'nothing reached the clipboard').toBe('sk_live_51H8_abc123');
+  });
+
+  it('copies the same value after revealing', async () => {
+    const { render, fireEvent } = await import('@testing-library/svelte');
+    const { default: ClipboardText } = await import('../src/lib/custom/ClipboardText.svelte');
+    const { container } = render(ClipboardText, {
+      props: { text: 'sk_live_51H8_abc123', masked: true },
+    });
+    await fireEvent.click(container.querySelector('button[aria-label="Reveal value"]'));
+    expect(container.textContent).toContain('sk_live_51H8_abc123');
+
+    written = undefined;
+    await fireEvent.click(container.querySelector('button[aria-label="Copy to clipboard"]'));
+    await new Promise((r) => setTimeout(r, 120));
+    expect(written).toBe('sk_live_51H8_abc123');
+  });
+
+  it('textToCopy wins over text regardless of masking', async () => {
+    const { render, fireEvent } = await import('@testing-library/svelte');
+    const { default: ClipboardText } = await import('../src/lib/custom/ClipboardText.svelte');
+    const { container } = render(ClipboardText, {
+      props: { text: 'sk_live_***********', textToCopy: 'sk_live_51H8_abc123' },
+    });
+    written = undefined;
+    await fireEvent.click(container.querySelector('button[aria-label="Copy to clipboard"]'));
+    await new Promise((r) => setTimeout(r, 120));
+    expect(written).toBe('sk_live_51H8_abc123');
   });
 });

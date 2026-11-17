@@ -477,6 +477,33 @@ Perilaku:
 - `labels` untuk i18n. Default-nya bahasa Inggris.
 - `class` adalah atribut Svelte-nya. `className` masih diterima, tapi jangan
   dipakai di snippet.
+- **Masking tidak mengubah isi clipboard.** Saat tersembunyi maupun sudah
+  dibuka, yang disalin tetap nilai aslinya. Titik-titiknya hanya penjaga dari
+  penglihatan, bukan pengubah data.
+
+**Catatan untuk yang menulis test:** toast `Copied!` di-append ke
+`document.body` oleh action, di luar container komponen. `cleanup()` tidak
+menghapusnya, jadi toast dari test sebelumnya bocor ke test berikutnya. Bersihkan
+manual:
+
+```js
+afterEach(() => {
+  document.querySelectorAll('[data-kumo-part="clipboard-toast"]').forEach((n) => n.remove());
+});
+```
+
+Selain itu jsdom tidak punya `navigator.clipboard`, sehingga jalur copy async
+gagal dan toast tidak pernah muncul. Stub dulu:
+
+```js
+Object.defineProperty(navigator, 'clipboard', {
+  configurable: true,
+  value: { writeText: () => Promise.resolve() },
+});
+```
+
+Dan karena jsdom tidak menerapkan CSS, periksa `className` yang mengandung
+`fixed`, bukan `getComputedStyle(toast).position`.
 
 ### Mode tooltip
 
