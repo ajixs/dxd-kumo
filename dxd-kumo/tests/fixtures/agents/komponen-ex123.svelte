@@ -1,9 +1,7 @@
 <script>
-  import { Button, Tooltip } from '@dxd/kumo';
+  import { Text } from '@dxd/kumo';
 </script>
 
-{#snippet child({ props })}
-  <Button {...props} variant="secondary">Near left edge</Button>
-{/snippet}
-
-<Tooltip content="Add new item" {child} />
+<div class="w-64">
+  <Text truncate>This is a long piece of text that will be truncated…</Text>
+</div>

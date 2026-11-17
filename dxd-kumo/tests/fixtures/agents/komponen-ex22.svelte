@@ -1,7 +1,8 @@
 <script>
-  import { Field, Input } from '@dxd/kumo';
+  import { Empty } from '@dxd/kumo';
 </script>
 
-<Field label="Email" description="Used for account notifications.">
-  <Input placeholder="you@example.com" />
-</Field>
+<Empty
+  title="No packages found"
+  description="Get started by installing your first package."
+/>

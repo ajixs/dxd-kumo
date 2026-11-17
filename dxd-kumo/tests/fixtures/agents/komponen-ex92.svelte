@@ -1,5 +1,5 @@
 <script>
-  import { SkeletonLine } from '@dxd/kumo';
+  import { SensitiveInput } from '@dxd/kumo';
 </script>
 
-<SkeletonLine />
+<SensitiveInput label="Secret" defaultValue="my-secret-key" />

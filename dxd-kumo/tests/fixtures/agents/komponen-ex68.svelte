@@ -1,17 +1,13 @@
 <script>
-  import { Button, LayerDialog } from '@dxd/kumo';
+  import { Select, Toolbar, TOOLBAR_CONTROL_STYLES } from '@dxd/kumo';
 </script>
 
-<LayerDialog.Root>
-  <LayerDialog.Trigger>
-    {#snippet render({ props })}<Button {...props}>Open settings</Button>{/snippet}
-  </LayerDialog.Trigger>
-  <LayerDialog.Content>
-    <LayerDialog.Title>Configure hostname</LayerDialog.Title>
-    <LayerDialog.Description>Saved changes apply immediately.</LayerDialog.Description>
-    <LayerDialog.Body>Form goes here.</LayerDialog.Body>
-    <LayerDialog.Actions>
-      <LayerDialog.Action>Save hostname</LayerDialog.Action>
-    </LayerDialog.Actions>
-  </LayerDialog.Content>
-</LayerDialog.Root>
+<Toolbar aria-label="Sort">
+  <Toolbar.Button icon="funnel-simple">Filter</Toolbar.Button>
+  <Select
+    aria-label="Sort records"
+    defaultValue="name"
+    items={{ name: 'Name', created: 'Created date' }}
+    class={TOOLBAR_CONTROL_STYLES}
+  />
+</Toolbar>

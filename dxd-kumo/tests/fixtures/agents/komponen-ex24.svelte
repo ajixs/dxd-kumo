@@ -1,10 +1,5 @@
 <script>
-  import { Field, Input } from '@dxd/kumo';
+  import { Empty } from '@dxd/kumo';
 </script>
 
-<Field
-  label="Email"
-  error={{ message: 'Email wajib diisi', match: 'valueMissing' }}
->
-  <Input required placeholder="you@example.com" />
-</Field>
+<Empty title="No projects found" commandLine="npm create kumo-project" />

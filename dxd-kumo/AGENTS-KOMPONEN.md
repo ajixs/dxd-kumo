@@ -994,7 +994,111 @@ kosong supaya tidak ada opsi yang bisa dipilih.
 
 `Footer` untuk petunjuk tombol. Ia hanya wadah, isinya bebas.
 
-### Field
+### Empty
+
+Keadaan kosong: ikon, judul, deskripsi, perintah yang bisa disalin, dan aksi.
+
+```svelte
+<script>
+  import { Empty } from '@dxd/kumo';
+</script>
+
+<Empty
+  title="No packages found"
+  description="Get started by installing your first package."
+/>
+```
+
+| Prop | Nilai | Default |
+| --- | --- | --- |
+| `title` | string (wajib) | — |
+| `description` | string | — |
+| `icon` | snippet | — |
+| `commandLine` | string | — |
+| `contents` | snippet | — |
+| `size` | `sm`, `base`, `lg` | `base` |
+| `class` | string | `''` |
+
+Hanya `title` yang wajib. Sisanya opsional.
+
+### Ukuran
+
+| Nilai | Padding dan jarak |
+| --- | --- |
+| `sm` | `px-6 py-8 gap-4` |
+| `base` | `px-10 py-16 gap-6` |
+| `lg` | `px-12 py-20 gap-8` |
+
+`size` **hanya** mengubah padding dan jarak kontainer. Ia tidak mengubah gaya
+judul.
+
+### Gaya judul mengikuti ada tidaknya description
+
+Ini terlihat seperti bug, tapi bukan:
+
+- Dengan `description`, judul dirender sebagai `heading` ukuran `lg`.
+- Tanpa `description`, judul dirender sebagai `secondary` ukuran `base`.
+
+Acuan React-nya bercabang pada kondisi yang sama persis. Jadi kalau kamu ingin
+judul yang lebih besar, tambahkan `description`.
+
+### Ikon
+
+```svelte
+<script>
+  import { Empty, Icon } from '@dxd/kumo';
+</script>
+
+{#snippet dbIcon()}
+  <Icon name="database" size={48} />
+{/snippet}
+
+<Empty title="No databases" icon={dbIcon} />
+```
+
+Ukuran ikon ditentukan olehmu, bukan oleh `size`. Demo di halaman dokumen memakai
+32/48/64 px untuk sm/base/lg.
+
+### Perintah yang bisa disalin
+
+```svelte
+<script>
+  import { Empty } from '@dxd/kumo';
+</script>
+
+<Empty title="No projects found" commandLine="npm create kumo-project" />
+```
+
+Merender `$` diikuti perintahnya, plus tombol salin ber-`aria-label="Copy
+command"`. Setelah disalin, ikonnya berganti jadi centang selama 1000ms.
+
+**Catatan untuk port ini:** acuan React hanya mengganti ikon tanpa mengumumkan
+apa pun. Di sini ditambahkan live region `aria-live="polite"` yang
+mengumumkan "Command copied to clipboard", sama seperti `ClipboardText` dan
+`InlineCopyText`. Span-nya `sr-only`, jadi tampilan visualnya tidak berubah.
+
+### Aksi kustom
+
+```svelte
+<script>
+  import { Empty } from '@dxd/kumo';
+</script>
+
+{#snippet actions()}
+  <button type="button">Retry</button>
+  <button type="button">Go Back</button>
+{/snippet}
+
+<Empty title="No connection" description="Check your network." contents={actions} />
+```
+
+### Aksesibilitas
+
+- Judul dirender sebagai `<h2>` asli, jadi masuk outline dokumen.
+- Tombol salin punya `aria-label`; ikonnya `aria-hidden`.
+- Umpan balik salin diumumkan lewat live region (lihat catatan di atas).
+
+## Field
 
 Pembungkus form control: label, deskripsi, dan pesan error.
 

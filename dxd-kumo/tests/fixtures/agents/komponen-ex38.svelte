@@ -1,7 +1,13 @@
 <script>
-  import { DatePicker } from '@dxd/kumo';
-
-  let date = $state(undefined);
+  import { InlineCopyText } from '@dxd/kumo';
 </script>
 
-<DatePicker mode="single" bind:selected={date} />
+{#snippet richContent()}
+  <span>Database ID: <strong>f86b3f10…</strong></span>
+{/snippet}
+
+<InlineCopyText
+  value="f86b3f10-32e9-4db7-ae95-84a1b2c3d4e5"
+  variant="body"
+  children={richContent}
+/>

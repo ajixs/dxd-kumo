@@ -1,16 +1,10 @@
 <script>
-  import { Grid, GridItem, LayerCard, Text } from '@dxd/kumo';
+  import { Empty } from '@dxd/kumo';
 </script>
 
-<Grid variant="2up" gap="base">
-  <GridItem>
-    <LayerCard class="rounded-lg p-4">
-      <Text bold>Item 1</Text>
-    </LayerCard>
-  </GridItem>
-  <GridItem>
-    <LayerCard class="rounded-lg p-4">
-      <Text bold>Item 2</Text>
-    </LayerCard>
-  </GridItem>
-</Grid>
+{#snippet actions()}
+  <button type="button">Retry</button>
+  <button type="button">Go Back</button>
+{/snippet}
+
+<Empty title="No connection" description="Check your network." contents={actions} />

@@ -75,6 +75,14 @@
           <Icon name="copy" size={16} />
         {/if}
       </Button>
+      <!-- Upstream swaps the icon but announces nothing, so a screen reader user
+           gets no confirmation that the command was copied. ClipboardText and
+           InlineCopyText in this port both carry a polite live region; Empty was
+           the only copy control without one. Visually hidden, so the rendered
+           output is unchanged. -->
+      <span class="sr-only" aria-live="polite">
+        {copyFeedback.copied ? 'Command copied to clipboard' : ''}
+      </span>
     </div>
   {/if}
 

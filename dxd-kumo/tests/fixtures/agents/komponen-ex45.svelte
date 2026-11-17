@@ -1,9 +1,15 @@
 <script>
-  import { Input } from '@dxd/kumo';
+  import { Button, Dialog } from '@dxd/kumo';
 </script>
 
-<Input
-  label="Username"
-  placeholder="Choose a username"
-  description="3-20 characters, alphanumeric only"
-/>
+<Dialog.Root>
+  <Dialog.Trigger>
+    {#snippet render({ props })}<Button {...props}>Open</Button>{/snippet}
+  </Dialog.Trigger>
+  <Dialog>
+    <Dialog.Title>Title</Dialog.Title>
+    <Dialog.Close>
+      {#snippet render({ props })}<Button {...props}>Close</Button>{/snippet}
+    </Dialog.Close>
+  </Dialog>
+</Dialog.Root>

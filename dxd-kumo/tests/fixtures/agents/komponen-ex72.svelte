@@ -1,11 +1,17 @@
 <script>
-  import { Link } from '@dxd/kumo';
-
-  let { children } = $props();
+  import { Button, LayerDialog } from '@dxd/kumo';
 </script>
 
-{#snippet routerLink({ props })}
-  <button {...props}>Dashboard</button>
-{/snippet}
-
-<Link href="/dashboard" render={routerLink}>Dashboard</Link>
+<LayerDialog.Root>
+  <LayerDialog.Trigger>
+    {#snippet render({ props })}<Button {...props}>Open settings</Button>{/snippet}
+  </LayerDialog.Trigger>
+  <LayerDialog.Content>
+    <LayerDialog.Title>Configure hostname</LayerDialog.Title>
+    <LayerDialog.Description>Saved changes apply immediately.</LayerDialog.Description>
+    <LayerDialog.Body>Form goes here.</LayerDialog.Body>
+    <LayerDialog.Actions>
+      <LayerDialog.Action>Save hostname</LayerDialog.Action>
+    </LayerDialog.Actions>
+  </LayerDialog.Content>
+</LayerDialog.Root>

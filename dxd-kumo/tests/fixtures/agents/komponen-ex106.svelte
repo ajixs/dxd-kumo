@@ -1,9 +1,10 @@
 <script>
-  import { TagInput } from '@dxd/kumo';
+  // Sebelum
+  import { Surface } from '@dxd/kumo';
+  // Sesudah
+  import { LayerCard } from '@dxd/kumo';
 </script>
 
-<TagInput
-  label="Labels"
-  defaultValue={['frontend', 'priority']}
-  placeholder="Add a label"
-/>
+<Surface class="rounded-lg p-4">Card content</Surface>
+
+<LayerCard class="rounded-lg p-4">Card content</LayerCard>

@@ -1,13 +1,23 @@
 <script>
-  import { Sidebar } from '@dxd/kumo';
+  import { Select } from '@dxd/kumo';
+
+  const foods = [
+    { value: 'apple', label: 'Apple' },
+    { value: 'carrot', label: 'Carrot' },
+  ];
+
+  let value = $state('apple');
 </script>
 
-<Sidebar.Provider>
-  <Sidebar>
-    <Sidebar.Content>
-      <Sidebar.Menu>
-        <Sidebar.MenuButton itemId="zero-trust" href="/zt">Zero Trust</Sidebar.MenuButton>
-      </Sidebar.Menu>
-    </Sidebar.Content>
-  </Sidebar>
-</Sidebar.Provider>
+<Select label="Food" items={foods} bind:value>
+  <Select.Group>
+    <Select.GroupLabel>Fruits</Select.GroupLabel>
+    <Select.Option value="apple">Apple</Select.Option>
+    <Select.Option value="banana">Banana</Select.Option>
+  </Select.Group>
+  <Select.Separator />
+  <Select.Group>
+    <Select.GroupLabel>Vegetables</Select.GroupLabel>
+    <Select.Option value="carrot">Carrot</Select.Option>
+  </Select.Group>
+</Select>
