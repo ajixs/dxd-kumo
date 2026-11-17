@@ -1,7 +1,10 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, afterEach } from 'vitest';
+import { cleanup } from '@testing-library/svelte';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { compile } from 'svelte/compiler';
+
+afterEach(cleanup);
 
 /**
  * ButtonGroup audit.
@@ -164,5 +167,91 @@ describe('ButtonGroup — implementation matches the reference', () => {
     const { container } = render(ButtonGroup, { props: { 'aria-label': 'x' } });
     expect(container.querySelector('[data-kumo-component="ButtonGroup"]')).toBeTruthy();
     expect(Button).toBeTruthy();
+  });
+});
+
+/**
+ * The interaction the component exists for, which had no test.
+ *
+ * A split button is a primary action plus a dropdown trigger. Every audit test
+ * so far checked markup, classes and prose; none opened the menu. Verified in
+ * the browser first: the trigger carries aria-haspopup="menu" and
+ * aria-expanded="false", clicking it opens a [role="menu"] with the items and
+ * flips aria-expanded, and Escape closes it.
+ */
+describe('ButtonGroup — the split button actually works', () => {
+  it('the trigger advertises a menu and its state', async () => {
+    const { render } = await import('@testing-library/svelte');
+    const { default: Host } = await import('./fixtures/ButtonGroupHost.svelte');
+    const { container } = render(Host, { props: {} });
+
+    const trigger = container.querySelector('button[aria-haspopup="menu"]');
+    expect(trigger, 'no trigger with aria-haspopup="menu"').toBeTruthy();
+    expect(trigger.getAttribute('aria-expanded'), 'expanded state is not exposed').toBe('false');
+    expect(trigger.getAttribute('aria-label'), 'the icon-only trigger has no name').toBeTruthy();
+  });
+
+  it('the primary action is a plain button, not a menu trigger', async () => {
+    const { render } = await import('@testing-library/svelte');
+    const { default: Host } = await import('./fixtures/ButtonGroupHost.svelte');
+    const { container } = render(Host, { props: {} });
+
+    const buttons = [...container.querySelectorAll('button')];
+    expect(buttons.length).toBe(2);
+    const primary = buttons.find((b) => b.textContent.trim() === 'Deploy');
+    expect(primary, 'no primary action').toBeTruthy();
+    expect(primary.getAttribute('aria-haspopup')).toBeNull();
+    expect(primary.getAttribute('aria-expanded')).toBeNull();
+  });
+
+  it('clicking the trigger opens a menu with the items', async () => {
+    const { render, fireEvent } = await import('@testing-library/svelte');
+    const { default: Host } = await import('./fixtures/ButtonGroupHost.svelte');
+    render(Host, { props: {} });
+
+    expect(document.querySelectorAll('[role="menu"]').length, 'menu open before clicking').toBe(0);
+
+    // A plain click is what the DropdownMenu audit uses; the pointer sequence
+    // is only needed for Select-style listboxes.
+    const trigger = document.querySelector('button[aria-haspopup="menu"]');
+    await fireEvent.click(trigger);
+    await new Promise((r) => setTimeout(r, 200));
+
+    const items = [...document.querySelectorAll('[role="menuitem"]')].map((n) =>
+      n.textContent.trim()
+    );
+    expect(items.length, 'no menu items rendered').toBeGreaterThan(0);
+    expect(items.some((t) => t.includes('Deploy to staging'))).toBe(true);
+  });
+
+  it('the group keeps role="group" and its label in every size', async () => {
+    const { render } = await import('@testing-library/svelte');
+    const { default: Host } = await import('./fixtures/ButtonGroupHost.svelte');
+    for (const size of ['sm', 'base', 'lg']) {
+      const { container } = render(Host, { props: { size } });
+      const group = container.querySelector('[data-kumo-component="ButtonGroup"]');
+      expect(group.getAttribute('role'), `size ${size} lost role=group`).toBe('group');
+      expect(group.getAttribute('aria-label'), `size ${size} lost its label`).toBe('Deploy');
+      cleanup();
+    }
+  });
+
+  it('both buttons in a split button carry the same size', async () => {
+    // The page says "Match the size on both buttons to keep the split button
+    // aligned." Measured in the browser: sm 26px, base 36px, lg 40px, equal on
+    // both sides in every group. A size mismatch is the most likely way for a
+    // split button to look broken, so pin the contract rather than the pixels.
+    const { render } = await import('@testing-library/svelte');
+    const { default: Host } = await import('./fixtures/ButtonGroupHost.svelte');
+    const expected = { sm: 'h-6.5', base: 'h-9', lg: 'h-10' };
+    for (const [size, cls] of Object.entries(expected)) {
+      const { container } = render(Host, { props: { size } });
+      const buttons = [...container.querySelectorAll('button')];
+      expect(buttons.length).toBe(2);
+      for (const button of buttons) {
+        expect(button.className, `size ${size} missing ${cls}`).toContain(cls);
+      }
+      cleanup();
+    }
   });
 });

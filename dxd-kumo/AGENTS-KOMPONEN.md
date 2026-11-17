@@ -467,6 +467,38 @@ Perilaku:
 - Sudut luar tetap membulat sesuai `shape` anak.
 - `aria-label` di grup wajib, dan trigger ikon wajib punya `aria-label` sendiri.
 
+### Split button: apa yang benar-benar terjadi
+
+Trigger dropdown adalah tombol **terpisah**, bukan bagian dari tombol utama.
+Terukur di browser:
+
+| Elemen | Atribut |
+| --- | --- |
+| Grup | `role="group"`, `aria-label="Deploy"` |
+| Tombol utama | `<button>` biasa, tanpa `aria-haspopup` |
+| Trigger | `aria-haspopup="menu"`, `aria-expanded="false"`, `aria-label="More deploy options"` |
+
+Klik trigger membuka `[role="menu"]` berisi item, dan `aria-expanded` berubah
+jadi `true`. Escape menutupnya. Tombol utama tidak pernah membuka menu — ia
+menjalankan aksinya langsung.
+
+Karena trigger-nya ikon saja, **`aria-label` pada trigger bukan opsional**.
+Tanpa itu ia diumumkan sebagai tombol tanpa nama.
+
+### Ukuran harus sama di kedua sisi
+
+`ButtonGroup` tidak meneruskan `size`. Kamu mengatur `size` di tiap anak, dan
+keduanya harus sama:
+
+| `size` | Tinggi |
+| --- | --- |
+| `sm` | 26px |
+| `base` | 36px |
+| `lg` | 40px |
+
+Kalau kedua sisi berbeda, split button-nya terlihat patah. Ini kesalahan paling
+umum saat memakainya.
+
 Untuk menggabungkan tombol yang **independen** (bar format, deretan aksi
 halaman), pakai `Toolbar`, bukan `ButtonGroup`. Toolbar punya semantik
 roaming-focus yang sengaja tidak dimiliki `ButtonGroup`.
