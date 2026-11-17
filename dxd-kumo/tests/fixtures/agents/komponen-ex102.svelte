@@ -1,9 +1,5 @@
 <script>
-  import { Breadcrumbs, PageHeader } from '@dxd/kumo';
+  import { Meter } from '@dxd/kumo';
 </script>
 
-{#snippet crumbs()}
-  <Breadcrumbs items={[{ label: 'Home', href: '#' }, { label: 'Projects' }]} />
-{/snippet}
-
-<PageHeader breadcrumbs={crumbs} />
+<Meter label="API requests" value={75} customValue="750 / 1,000" />

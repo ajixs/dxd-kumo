@@ -1231,7 +1231,42 @@ Perilaku:
 - Selama Shiki belum siap, komponen merender teks polos lebih dulu, lalu
   menggantinya dengan hasil highlight. Kalau Shiki gagal, kode tetap terbaca.
 - `showCopyButton` menaruh tombol ber-`aria-label` yang bisa diganti lewat
-  `labels`.
+  `labels`. Setelah diklik, **teks dan `aria-label`-nya berubah** menjadi
+  "Copied!", bukan hanya ikonnya. Karena kontrol yang sedang fokus ikut berubah
+  nama, screen reader mengumumkannya tanpa perlu live region.
+
+### Menulis snippet untuk halaman ini
+
+Setiap demo di halaman dokumen menampilkan **file utuh**: `<script>` dengan
+import, sampel kode yang dideklarasikan, lalu komponennya. Jangan menulis
+markup telanjang seperti ini:
+
+```text
+<!-- JANGAN: tidak ada import, dan `code` tidak pernah dideklarasikan -->
+<CodeHighlighted code={code} lang="ts" />
+```
+
+Blok di atas sengaja tidak diberi fence `svelte`: kalau ditulis begitu, test
+contoh AGENTS.md akan mencoba merendernya dan gagal — yang memang intinya.
+
+Pembaca yang menempelkannya akan kena `CodeHighlighted is not defined`, lalu
+`code is not defined`. Tulis lengkap:
+
+```svelte
+<script>
+  import { CodeHighlighted } from '@dxd/kumo';
+
+  const code = `const greeting = 'Hello, Kumo!';`;
+</script>
+
+<CodeHighlighted {code} lang="ts" />
+```
+
+Perhatikan: sampel kode di dalam snippet memakai backtick, jadi di dalam literal
+template dokumen harus di-escape (`\``). Generator fixture
+(`scripts/gen-pasted-snippets.mjs`) hanya berhenti pada backtick yang **tidak**
+ter-escape. Kalau kamu mengubah regex itu menjadi `([\s\S]*?)`, fixture-nya
+terpotong di sampel pertama dan test paste akan membandingkan setengah file.
 
 Yang **tidak ada** di port ini, jangan ditulis di snippet:
 

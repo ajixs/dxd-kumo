@@ -34,6 +34,11 @@ const DOC_FILES = readdirSync(DOCS_DIR).filter((f) => f.endsWith('Doc.svelte'));
 const ALLOWED_REACT = new Set([
   // The React hook example: upstream's useShikiHighlighter has no Svelte port.
   'CodeHighlightedDoc.svelte:reactCode',
+  // The "React / TSX" language demo in CodeHighlightedDoc. The React code here is
+  // the PAYLOAD being syntax-highlighted, not the snippet's own implementation:
+  // the snippet is a Svelte file that imports CodeHighlighted and passes a TSX
+  // string to it. `lang="tsx"` is meaningless without TSX to colour.
+  'CodeHighlightedDoc.svelte:tsxSnippet',
   // TanStack Table integration. `@tanstack/react-table` is React-only — there is
   // no Svelte build of it, so the example cannot be translated without inventing
   // an API. The Table component itself is fully portable; this section documents

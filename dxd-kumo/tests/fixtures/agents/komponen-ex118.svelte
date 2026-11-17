@@ -1,22 +1,21 @@
 <script>
-  import { Icon, Sidebar } from '@dxd/kumo';
+  import { ResourceList, Surface } from '@dxd/kumo';
 </script>
 
-{#snippet houseIcon()}<Icon name="house" size={16} />{/snippet}
+{#snippet usage()}
+  <Surface class="p-4">
+    <h3 class="mb-2 font-semibold">Quick Start</h3>
+    <p>Buat namespace pertamamu.</p>
+  </Surface>
+{/snippet}
 
-<Sidebar.Provider>
-  <Sidebar>
-    <Sidebar.Content>
-      <Sidebar.Group>
-        <Sidebar.GroupLabel>Overview</Sidebar.GroupLabel>
-        <Sidebar.Menu>
-          <Sidebar.MenuButton icon={houseIcon} active>Home</Sidebar.MenuButton>
-        </Sidebar.Menu>
-      </Sidebar.Group>
-    </Sidebar.Content>
-    <Sidebar.Footer>
-      <Sidebar.Trigger />
-    </Sidebar.Footer>
-  </Sidebar>
-  <main class="flex-1">Content</main>
-</Sidebar.Provider>
+{#snippet extra()}
+  <Surface class="p-4">
+    <h3 class="mb-2 font-semibold">Learn More</h3>
+    <p>Baca dokumentasinya.</p>
+  </Surface>
+{/snippet}
+
+<ResourceList title="API Keys" description="Manage keys" {usage} additionalContent={extra}>
+  <p>Konten utama</p>
+</ResourceList>

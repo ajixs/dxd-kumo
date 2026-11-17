@@ -1,5 +1,9 @@
 import { describe, it, expect } from 'vitest';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
+import { cleanup, render } from '@testing-library/svelte';
+import { afterEach } from 'vitest';
+
+afterEach(cleanup);
 import { join } from 'node:path';
 import { compile } from 'svelte/compiler';
 
@@ -256,5 +260,146 @@ describe('CodeHighlighted — implementation matches the reference', () => {
       },
     });
     expect(custom.container.querySelector('button').getAttribute('aria-label')).toBe('Copier');
+  });
+});
+
+/**
+ * THE REAL FINDING ON THIS PAGE: 13 snippets could not be pasted.
+ *
+ * Twelve demos passed their code panel as an inline template string:
+ *
+ *   <ComponentExample code={`<CodeHighlighted code={code} lang="ts" />`}>
+ *
+ * That is bare markup with no `<script>` block, no import, and a `code`
+ * variable that is declared nowhere on the page. A reader copying it into a
+ * fresh `.svelte` file gets "CodeHighlighted is not defined", then
+ * "code is not defined". It also broke rule 4 — the live demo rendered
+ * `basicCode`, not `code` — so the shown code was not the running code either.
+ * The Installation snippet had the same problem: an import line followed by
+ * markup, with no `<script>` wrapper.
+ *
+ * `DOC=CodeHighlightedDoc npx vitest run tests/snippet-verify.test.js` reported
+ * "8/21" before the fix and "21/21" after. Every snippet is now a complete file
+ * with a script block, the import, a real source sample, and the component.
+ *
+ * Verified in the browser and correct as documented:
+ * - 13 ComponentExamples, 2 PropsTables, no overflow, no console errors.
+ * - 336 token-coloured spans: Shiki really highlights, it is not plain text.
+ * - `highlightLines={[3]}` paints exactly one line (measured rgba(0,0,0,0.05)
+ *   on line index 2, zero-based).
+ * - `showLineNumbers` renders a visible 24x132 line-number gutter reading 1..5.
+ * - The copy button copies the real source (read back through
+ *   navigator.clipboard.readText()) and swaps its own text and aria-label to
+ *   "Copied!". Unlike Breadcrumbs.Clipboard, which only swapped an icon, the
+ *   focused control's name changes here, which screen readers announce — so this
+ *   one does not need a live region.
+ */
+describe('CodeHighlighted — every snippet is a complete file', () => {
+  it('no code panel is bare markup', async () => {
+    const { default: Doc } = await import('../src/lib/docs/CodeHighlightedDoc.svelte');
+    const { container } = render(Doc);
+    const blocks = [
+      ...[...container.querySelectorAll('.component-example-code pre')].map((p) => p.textContent ?? ''),
+      ...[...container.querySelectorAll('.snippet-block')].map((n) => n.textContent ?? ''),
+    ];
+    const bare = blocks
+      .map((b, i) => ({ i, code: b.trim() }))
+      .filter(({ code }) => code && /<[A-Z]/.test(code))
+      .filter(({ code }) => !code.includes('<script>'))
+      .map(({ i, code }) => `#${i}: ${code.slice(0, 50)}`);
+    expect(bare, `snippets with no script block: ${bare.join(' | ')}`).toEqual([]);
+  });
+
+  it('no snippet references a variable it does not declare', async () => {
+    // The old snippets used `code`, `tsCode` and `shellCode` without declaring
+    // any of them.
+    const { default: Doc } = await import('../src/lib/docs/CodeHighlightedDoc.svelte');
+    const { container } = render(Doc);
+    const blocks = [
+      ...[...container.querySelectorAll('.component-example-code pre')].map((p) => p.textContent ?? ''),
+      ...[...container.querySelectorAll('.snippet-block')].map((n) => n.textContent ?? ''),
+    ];
+    const problems = [];
+    for (const [i, text] of blocks.entries()) {
+      const code = text.trim();
+      if (!code || !code.includes('<script>')) continue;
+      const markup = code.slice(code.lastIndexOf('</script>'));
+      // `code={x}` style bindings must point at something declared.
+      for (const m of markup.matchAll(/\b(?:code|lang|source)=\{(\w+)\}/g)) {
+        const name = m[1];
+        if (!new RegExp(`(?:const|let|var)\\s+${name}\\b|\\b${name}\\s*=\\s*|\\$props`).test(code)) {
+          problems.push(`#${i}: ${name} is used but never declared`);
+        }
+      }
+    }
+    expect(problems, problems.join('; ')).toEqual([]);
+  });
+
+  it('every snippet imports CodeHighlighted from a resolvable specifier', async () => {
+    const { default: Doc } = await import('../src/lib/docs/CodeHighlightedDoc.svelte');
+    const { container } = render(Doc);
+    const blocks = [
+      ...[...container.querySelectorAll('.component-example-code pre')].map((p) => p.textContent ?? ''),
+      ...[...container.querySelectorAll('.snippet-block')].map((n) => n.textContent ?? ''),
+    ];
+    const problems = [];
+    for (const [i, text] of blocks.entries()) {
+      const code = text.trim();
+      if (!code || !/<CodeHighlighted[\s/>]/.test(code)) continue;
+      if (!/import\s*\{[^}]*CodeHighlighted[^}]*\}\s*from\s*'@dxd\/kumo'/.test(code)) {
+        problems.push(`#${i} renders CodeHighlighted without importing it`);
+      }
+    }
+    expect(problems, problems.join('; ')).toEqual([]);
+  });
+
+  it('the Installation snippet is a whole file, not an import plus markup', async () => {
+    const doc = readFileSync(join(ROOT, 'src/lib/docs/CodeHighlightedDoc.svelte'), 'utf8');
+    const start = doc.indexOf('const installCode =');
+    const body = doc.slice(start, doc.indexOf('`;', start));
+    expect(body, 'installCode has no script wrapper').toContain('<script>');
+    expect(body).toContain('import { CodeHighlighted }');
+  });
+});
+
+describe('CodeHighlighted — the features the demos advertise', () => {
+  it('the copy button swaps its own text and label', () => {
+    const src = readFileSync(join(ROOT, 'src/lib/custom/CodeHighlighted.svelte'), 'utf8');
+    expect(src).toContain("DEFAULT_LABELS = { copy: 'Copy code', copied: 'Copied!' }");
+    // The label must be driven by state, not a fixed string.
+    expect(src).toMatch(/aria-label=\{copyFeedback\.copied \? labels\.copied : labels\.copy\}/);
+    // And the visible text must change too, so the announcement is not
+    // icon-only (which is what forced a live region on Breadcrumbs.Clipboard).
+    expect(src).toMatch(/\{copyFeedback\.copied \? labels\.copied : labels\.copy\}/);
+  });
+
+  it('labels are overridable per instance', () => {
+    const src = readFileSync(join(ROOT, 'src/lib/custom/CodeHighlighted.svelte'), 'utf8');
+    expect(src).toContain('labels: labelOverrides = {}');
+    expect(src).toContain('...labelOverrides');
+  });
+
+  it('highlightLines is one-based in the docs and the demo uses [3]', () => {
+    const doc = readFileSync(join(ROOT, 'src/lib/docs/CodeHighlightedDoc.svelte'), 'utf8');
+    expect(doc).toContain('one-based');
+    expect(doc).toContain('highlightLines={[3]}');
+  });
+
+  it('the page documents that there is no ShikiProvider here', () => {
+    const doc = readFileSync(join(ROOT, 'src/lib/docs/CodeHighlightedDoc.svelte'), 'utf8');
+    const visible = doc
+      .slice(doc.lastIndexOf('</script>'))
+      .replace(/<!--[\s\S]*?-->/g, '')
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/\s+/g, ' ');
+    expect(visible).toContain('no ShikiProvider');
+    expect(visible).toContain('There is no hook');
+    // And the package really has neither.
+    const custom = readdirSync(join(ROOT, 'src/lib/custom'));
+    const offenders = custom.filter((f) => {
+      const src = readFileSync(join(ROOT, 'src/lib/custom', f), 'utf8');
+      return /ShikiProvider|useShikiHighlighter/.test(src);
+    });
+    expect(offenders, `components that should not exist: ${offenders.join(', ')}`).toEqual([]);
   });
 });

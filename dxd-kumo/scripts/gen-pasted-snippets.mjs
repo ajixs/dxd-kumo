@@ -33,7 +33,12 @@ function constSnippets(source) {
   // Any `const NAME = \`...\`` — snippets are not always suffixed with `Code`
   // (e.g. `customHighlightDemo`), and the `<script>` check below decides what is
   // actually runnable.
-  const re = /const (\w+) = `([\s\S]*?)`;/g;
+  // The body must stop only at an UNESCAPED backtick. A snippet that declares
+  // its own template literal (the normal way to show multi-line sample code)
+  // contains \` inside the outer literal, and a naive `([\s\S]*?)` stops at the
+  // first one — which silently truncated the CodeHighlighted fixtures at the
+  // inner sample and made the paste test compare a half file.
+  const re = /const (\w+) = `((?:[^`\\]|\\.)*)`;/g;
   for (const m of source.matchAll(re)) out[m[1]] = m[2];
   return out;
 }

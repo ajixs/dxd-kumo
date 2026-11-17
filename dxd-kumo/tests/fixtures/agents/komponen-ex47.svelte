@@ -1,7 +1,10 @@
 <script>
-  import { Icon } from '@dxd/kumo';
+  import { Grid, GridItem } from '@dxd/kumo';
 </script>
 
-<Icon name="star" size={16} />
-<Icon name="star" size={24} />
-<Icon name="star" size={32} />
+<Grid variant="4up" gap="sm" mobileDivider>
+  <GridItem>1</GridItem>
+  <GridItem>2</GridItem>
+  <GridItem>3</GridItem>
+  <GridItem>4</GridItem>
+</Grid>

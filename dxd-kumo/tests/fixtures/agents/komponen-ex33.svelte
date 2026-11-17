@@ -1,33 +1,16 @@
 <script>
-  import { CommandPalette } from '@dxd/kumo';
+  import { Collapsible } from '@dxd/kumo';
 
-  const items = [
-    { id: '1', title: 'Create Project' },
-    { id: '2', title: 'Open Settings' },
-  ];
-
-  let open = $state(false);
-  let search = $state('');
+  const items = ['What is Kumo?', 'How do I install it?', 'Is it accessible?'];
+  let active = $state(0);
 </script>
 
-<button onclick={() => (open = true)}>Open</button>
-
-<CommandPalette.Root
-  bind:open
-  {items}
-  bind:value={search}
-  itemToStringValue={(item) => item.title}
-  getSelectableItems={(items) => items}
->
-  <CommandPalette.Input placeholder="Search..." />
-  <CommandPalette.List>
-    <CommandPalette.Results>
-      {#snippet render(item)}
-        <CommandPalette.Item value={item} onClick={() => (open = false)}>
-          {item.title}
-        </CommandPalette.Item>
-      {/snippet}
-    </CommandPalette.Results>
-    <CommandPalette.Empty>No results</CommandPalette.Empty>
-  </CommandPalette.List>
-</CommandPalette.Root>
+{#each items as item, i (item)}
+  <Collapsible
+    open={active === i}
+    onOpenChange={(open) => (active = open ? i : -1)}
+  >
+    <Collapsible.DefaultTrigger>{item}</Collapsible.DefaultTrigger>
+    <Collapsible.DefaultPanel>{item}</Collapsible.DefaultPanel>
+  </Collapsible>
+{/each}

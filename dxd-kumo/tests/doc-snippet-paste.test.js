@@ -62,6 +62,11 @@ const CLIPBOARD_FIXTURES = [
  * `@cloudflare/kumo/code` — an entry that does not exist in this package. Each
  * must now render using only what ships here.
  */
+// Every runnable block on the CodeHighlighted page. The first eight were the
+// only ones the page had until the audit; the rest appeared when twelve demos
+// stopped passing bare markup (`code={`<CodeHighlighted code={code} .../>`}`)
+// and started passing complete files. They are listed explicitly so a stale
+// fixture on disk is caught rather than silently ignored.
 const CODEHIGHLIGHTED_FIXTURES = [
   'codehighlighted-serveroneoff.svelte',
   'codehighlighted-serverreusable.svelte',
@@ -71,6 +76,19 @@ const CODEHIGHLIGHTED_FIXTURES = [
   'codehighlighted-astro.svelte',
   'codehighlighted-migration.svelte',
   'codehighlighted-customhighlightdemo.svelte',
+  'codehighlighted-install.svelte',
+  'codehighlighted-basicsnippet.svelte',
+  'codehighlighted-tssnippet.svelte',
+  'codehighlighted-tsxsnippet.svelte',
+  'codehighlighted-bashsnippet.svelte',
+  'codehighlighted-jsonsnippet.svelte',
+  'codehighlighted-csssnippet.svelte',
+  'codehighlighted-highlightlinessnippet.svelte',
+  'codehighlighted-linenumberssnippet.svelte',
+  'codehighlighted-copybuttonsnippet.svelte',
+  'codehighlighted-plainvariantsnippet.svelte',
+  'codehighlighted-alloptionssnippet.svelte',
+  'codehighlighted-mixedsnippet.svelte',
 ];
 
 /** Collapsible snippets: each must render a disclosure with a real trigger. */

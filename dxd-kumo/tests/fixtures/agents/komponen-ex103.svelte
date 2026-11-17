@@ -8,7 +8,7 @@
 </script>
 
 {#snippet crumbs()}
-  <Breadcrumbs items={[{ label: 'Home', href: '#' }]} />
+  <Breadcrumbs items={[{ label: 'Home', href: '#' }, { label: 'Projects' }]} />
 {/snippet}
 
 <PageHeader breadcrumbs={crumbs} {tabs} defaultTab="general" />

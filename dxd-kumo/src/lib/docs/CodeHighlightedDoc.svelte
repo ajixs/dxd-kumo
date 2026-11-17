@@ -11,8 +11,145 @@
   const jsonCode = `{\n  "name": "@dxd/kumo",\n  "version": "1.0.0",\n  "highlighting": true\n}`;
   const cssCode = `.button {\n  background: var(--color-brand);\n  border-radius: 0.5rem;\n  padding: 0.5rem 1rem;\n}`;
   const lineCode = `function processData(items: string[]) {\n  const filtered = items.filter(Boolean);\n  const transformed = filtered.map((item) => item.toUpperCase());\n  return transformed.toSorted();\n}`;
+
+  // Setiap snippet di bawah ini lengkap dan bisa ditempel apa adanya. Sebelumnya
+  // 12 demo memakai markup telanjang tanpa <script> dan dengan variabel `code`
+  // yang tidak pernah dideklarasikan, jadi menempelkannya langsung gagal dengan
+  // "CodeHighlighted is not defined".
+  const basicSnippet = `<script>
+  import { CodeHighlighted } from '@dxd/kumo';
+
+  const code = \`const greeting: string = 'Hello, Kumo!';
+console.log(greeting);\`;
+<\/script>
+
+<CodeHighlighted {code} lang="ts" showLineNumbers showCopyButton />`;
+
+  const tsSnippet = `<script>
+  import { CodeHighlighted } from '@dxd/kumo';
+
+  const code = \`interface User {
+  id: string;
+  name: string;
+}\`;
+<\/script>
+
+<CodeHighlighted {code} lang="ts" />`;
+
+  const tsxSnippet = `<script>
+  import { CodeHighlighted } from '@dxd/kumo';
+
+  const code = \`export function Counter() {
+  const [count, setCount] = useState(0);
+  return <button onClick={() => setCount(count + 1)}>
+    Count: {count}
+  </button>;
+}\`;
+<\/script>
+
+<CodeHighlighted {code} lang="tsx" />`;
+
+  const bashSnippet = `<script>
+  import { CodeHighlighted } from '@dxd/kumo';
+
+  const code = \`# Install Kumo
+npm install @dxd/kumo\`;
+<\/script>
+
+<CodeHighlighted {code} lang="bash" />`;
+
+  const jsonSnippet = `<script>
+  import { CodeHighlighted } from '@dxd/kumo';
+
+  const code = \`{
+  "name": "@dxd/kumo",
+  "version": "1.0.0"
+}\`;
+<\/script>
+
+<CodeHighlighted {code} lang="json" />`;
+
+  const cssSnippet = `<script>
+  import { CodeHighlighted } from '@dxd/kumo';
+
+  const code = \`.button {
+  background: var(--color-brand);
+  border-radius: 0.5rem;
+}\`;
+<\/script>
+
+<CodeHighlighted {code} lang="css" />`;
+
+  const highlightLinesSnippet = `<script>
+  import { CodeHighlighted } from '@dxd/kumo';
+
+  const code = \`function processData(items: string[]) {
+  const filtered = items.filter(Boolean);
+  const transformed = filtered.map((item) => item.toUpperCase());
+  return transformed.toSorted();
+}\`;
+<\/script>
+
+<CodeHighlighted {code} lang="ts" highlightLines={[3]} />`;
+
+  const lineNumbersSnippet = `<script>
+  import { CodeHighlighted } from '@dxd/kumo';
+
+  const code = \`function processData(items: string[]) {
+  return items.filter(Boolean);
+}\`;
+<\/script>
+
+<CodeHighlighted {code} lang="ts" showLineNumbers />`;
+
+  const copyButtonSnippet = `<script>
+  import { CodeHighlighted } from '@dxd/kumo';
+
+  const code = \`npm install @dxd/kumo\`;
+<\/script>
+
+<CodeHighlighted {code} lang="bash" showCopyButton />`;
+
+  const plainVariantSnippet = `<script>
+  import { CodeHighlighted } from '@dxd/kumo';
+
+  const code = \`const answer = 42;\`;
+<\/script>
+
+<CodeHighlighted {code} lang="ts" variant="plain" showLineNumbers />`;
+
+  const allOptionsSnippet = `<script>
+  import { CodeHighlighted } from '@dxd/kumo';
+
+  const code = \`const answer = 42;
+const doubled = answer * 2;
+console.log(doubled);\`;
+<\/script>
+
+<CodeHighlighted
+  {code}
+  lang="ts"
+  showLineNumbers
+  showCopyButton
+  highlightLines={[2]}
+/>`;
+
+  const mixedSnippet = `<script>
+  import { CodeHighlighted } from '@dxd/kumo';
+
+  const tsCode = \`const answer = 42;\`;
+  const shellCode = \`npm run build\`;
+<\/script>
+
+<CodeHighlighted code={tsCode} lang="ts" />
+<CodeHighlighted code={shellCode} lang="bash" />`;
+
   const plainCode = `type Options = {\n  enabled: boolean;\n  target: string;\n};\n\nconst options = {\n  enabled: true,\n  target: '#preview',\n} satisfies Options;`;
-  const installCode = `import { CodeHighlighted } from '@dxd/kumo';\n\n<CodeHighlighted code="const answer = 42;" lang="ts" />`;
+  const installCode = `<script>
+  import { CodeHighlighted } from '@dxd/kumo';
+<\/script>
+
+<CodeHighlighted code="const answer = 42;" lang="ts" />`;
 
   // Custom Highlight Color demo: the inline var on the wrapper cascades into
   // `.kumo-shiki` via the doc-level rule below, overriding the component default.
@@ -119,7 +256,7 @@
   instance is shared, so every block on the page reuses it. There is no provider to wrap
   your app in: render the component wherever you need it.
 </p>
-<ComponentExample code={`<CodeHighlighted code={code} lang="ts" showLineNumbers showCopyButton />`} controlled>
+<ComponentExample code={basicSnippet} controlled>
   <CodeHighlighted code={basicCode} lang="ts" showLineNumbers showCopyButton />
 </ComponentExample>
 
@@ -128,33 +265,33 @@
 <p>Use the language identifier that matches the source code. The local Svelte port supports the languages below.</p>
 
 <h4>TypeScript</h4>
-<ComponentExample code={`<CodeHighlighted code={code} lang="ts" />`} controlled>
+<ComponentExample code={tsSnippet} controlled>
   <CodeHighlighted code={typeScriptCode} lang="ts" />
 </ComponentExample>
 
 <h4>React / TSX</h4>
-<ComponentExample code={`<CodeHighlighted code={code} lang="tsx" />`} controlled>
+<ComponentExample code={tsxSnippet} controlled>
   <CodeHighlighted code={reactCode} lang="tsx" />
 </ComponentExample>
 
 <h4>Bash / Shell</h4>
-<ComponentExample code={`<CodeHighlighted code={code} lang="bash" />`} controlled>
+<ComponentExample code={bashSnippet} controlled>
   <CodeHighlighted code={bashCode} lang="bash" />
 </ComponentExample>
 
 <h4>JSON</h4>
-<ComponentExample code={`<CodeHighlighted code={code} lang="json" />`} controlled>
+<ComponentExample code={jsonSnippet} controlled>
   <CodeHighlighted code={jsonCode} lang="json" />
 </ComponentExample>
 
 <h4>CSS</h4>
-<ComponentExample code={`<CodeHighlighted code={code} lang="css" />`} controlled>
+<ComponentExample code={cssSnippet} controlled>
   <CodeHighlighted code={cssCode} lang="css" />
 </ComponentExample>
 
 <h3>Highlight Lines</h3>
 <p>Highlight selected one-based lines with <code>highlightLines</code>.</p>
-<ComponentExample code={`<CodeHighlighted code={code} lang="ts" highlightLines={[3]} />`} controlled>
+<ComponentExample code={highlightLinesSnippet} controlled>
   <CodeHighlighted code={lineCode} lang="ts" highlightLines={[3]} />
 </ComponentExample>
 
@@ -170,13 +307,13 @@
 
 <h3>Line Numbers</h3>
 <p>Set <code>showLineNumbers</code> to display one-based line numbers beside the code.</p>
-<ComponentExample code={`<CodeHighlighted code={code} lang="ts" showLineNumbers />`} controlled>
+<ComponentExample code={lineNumbersSnippet} controlled>
   <CodeHighlighted code={lineCode} lang="ts" showLineNumbers />
 </ComponentExample>
 
 <h3>Copy Button</h3>
 <p>Set <code>showCopyButton</code> to provide an accessible copy action.</p>
-<ComponentExample code={`<CodeHighlighted code={code} lang="bash" showCopyButton />`} controlled>
+<ComponentExample code={copyButtonSnippet} controlled>
   <CodeHighlighted code={bashCode} lang="bash" showCopyButton />
 </ComponentExample>
 
@@ -184,7 +321,7 @@
 <p>
   Use <code>variant="plain"</code> when the highlighted code is already inside another surface.
 </p>
-<ComponentExample code={`<CodeHighlighted code={code} lang="ts" variant="plain" showLineNumbers />`} controlled>
+<ComponentExample code={plainVariantSnippet} controlled>
   <div class="grid w-full gap-2 rounded-md border border-kumo-hairline p-2 md:grid-cols-2">
     <CodeHighlighted code={plainCode} lang="ts" variant="plain" showLineNumbers />
     <CodeHighlighted code={plainCode} lang="ts" variant="plain" highlightLines={[6, 7]} showCopyButton />
@@ -193,7 +330,7 @@
 
 <h3>Full Featured</h3>
 <p>Combine the options for a complete code display.</p>
-<ComponentExample code={`<CodeHighlighted\n  code={code}\n  lang="ts"\n  showLineNumbers\n  showCopyButton\n  highlightLines={[2]}\n/>`} controlled>
+<ComponentExample code={allOptionsSnippet} controlled>
   <CodeHighlighted code={lineCode} lang="ts" showLineNumbers showCopyButton highlightLines={[2]} />
 </ComponentExample>
 
@@ -202,7 +339,7 @@
   Multiple instances share one lazy highlighter. They can therefore be rendered independently
   without adding a provider component in Svelte.
 </p>
-<ComponentExample code={`<CodeHighlighted code={tsCode} lang="ts" />\n<CodeHighlighted code={shellCode} lang="bash" />`} controlled>
+<ComponentExample code={mixedSnippet} controlled>
   <div class="w-full space-y-4">
     <CodeHighlighted code={basicCode} lang="ts" />
     <CodeHighlighted code={bashCode} lang="bash" />
