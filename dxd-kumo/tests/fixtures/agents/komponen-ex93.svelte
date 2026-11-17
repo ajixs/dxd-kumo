@@ -1,17 +1,10 @@
 <script>
-  import { Button, LayerDialog } from '@dxd/kumo';
+  import { LayerCard } from '@dxd/kumo';
 </script>
 
-<LayerDialog.Root>
-  <LayerDialog.Trigger>
-    {#snippet render({ props })}<Button {...props}>Open settings</Button>{/snippet}
-  </LayerDialog.Trigger>
-  <LayerDialog.Content>
-    <LayerDialog.Title>Configure hostname</LayerDialog.Title>
-    <LayerDialog.Description>Saved changes apply immediately.</LayerDialog.Description>
-    <LayerDialog.Body>Form goes here.</LayerDialog.Body>
-    <LayerDialog.Actions>
-      <LayerDialog.Action>Save hostname</LayerDialog.Action>
-    </LayerDialog.Actions>
-  </LayerDialog.Content>
-</LayerDialog.Root>
+<LayerCard class="p-4">Get started with Kumo</LayerCard>
+
+<LayerCard>
+  <LayerCard.Secondary>Next Steps</LayerCard.Secondary>
+  <LayerCard.Primary>Get started with Kumo</LayerCard.Primary>
+</LayerCard>

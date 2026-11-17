@@ -203,6 +203,7 @@ kalau butuh prop atau contoh satu komponen, buka ke sana.
 | `InputArea` | Textarea dengan auto-resize | `#input-area` |
 | `InputGroup` | Input dengan addon, tombol, dan suffix | `#input-group` |
 | `Label` | Caption form dengan penanda opsional dan tooltip | `#label` |
+| `LayerCard` | Kartu satu lapis atau berlapis (Secondary + Primary) | `#layer-card` |
 | `LayerDialog` | Dialog dengan aturan komposisi dan sheet mobile | `#layer-dialog` |
 | `Link` | Tautan teks dengan varian inline, current, plain | `#link` |
 | `Loader` | Spinner untuk proses yang sedang berjalan | `#loader` |

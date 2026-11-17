@@ -3397,6 +3397,73 @@ Bungkus kontrol itu di luar `Toolbar`.
 Item pertama mendapat sudut kiri membulat, item terakhir sudut kanan, dan item
 di antaranya berbagi border 1px. Kamu tidak perlu mengatur ini sendiri.
 
+## LayerCard
+
+Kartu satu lapis, atau kartu berlapis dengan bagian Secondary dan Primary.
+
+```svelte
+<script>
+  import { LayerCard } from '@dxd/kumo';
+</script>
+
+<LayerCard class="p-4">Get started with Kumo</LayerCard>
+
+<LayerCard>
+  <LayerCard.Secondary>Next Steps</LayerCard.Secondary>
+  <LayerCard.Primary>Get started with Kumo</LayerCard.Primary>
+</LayerCard>
+```
+
+Bagian: `LayerCard`, `LayerCard.Secondary`, `LayerCard.Primary`.
+
+| Prop | Nilai | Default |
+| --- | --- | --- |
+| `layered` | boolean — paksa tampilan berlapis | deteksi otomatis |
+| `class` / `className` | string | `''` |
+| `render` | snippet — ganti elemen akar | — |
+
+### Deteksi otomatis
+
+Kalau ada anak `LayerCard.Secondary` atau `LayerCard.Primary`, akar otomatis
+memakai tampilan berlapis: `flex flex-col`, latar `bg-kumo-elevated`, ring
+`kumo-hairline`. Tanpa keduanya, akar memakai tampilan permukaan datar:
+`rounded-lg bg-kumo-base shadow-xs ring ring-kumo-line`.
+
+Deteksi bekerja dengan memeriksa `[data-kumo-layer-section]` di DOM, jadi ia
+tetap benar walau anak dibungkus `{#if}` atau `{#each}`. `layered` menimpa hasil
+deteksi.
+
+### `render` untuk elemen akar sendiri
+
+`render` menerima tiga nilai:
+
+```svelte
+<LayerCard>
+  {#snippet render({ className, layered, props })}
+    <a class={className} data-layered={layered} {...props}>Card as a link</a>
+  {/snippet}
+</LayerCard>
+```
+
+| Nilai | Isi |
+| --- | --- |
+| `className` | kelas jadi: varian dasar + `class` + `className` |
+| `layered` | boolean hasil deteksi atau prop |
+| `props` | atribut sisanya, untuk di-spread |
+
+**Spread `props`.** Tanpa itu `id`, `data-testid`, dan atribut lain yang kamu
+tulis di `<LayerCard>` tidak sampai ke DOM. Ini pernah menjadi bug: cabang
+`render` membuang `...rest` dan juga `className` tanpa peringatan. Sekarang
+keduanya diteruskan, dan `props` bersifat tambahan sehingga snippet lama yang
+hanya mengambil `{ className }` tetap jalan.
+
+### Aksesibilitas
+
+- `LayerCard` merender `<div>` biasa tanpa peran khusus. Kalau kartunya bisa
+  diklik, jadikan elemen di dalamnya yang interaktif, bukan kartunya.
+- Dengan `render`, elemen akar sepenuhnya milikmu, jadi semantiknya juga
+  tanggung jawabmu.
+
 ## LayerDialog
 
 Dialog dengan aturan komposisi: satu `Title`, satu `Body`, opsional

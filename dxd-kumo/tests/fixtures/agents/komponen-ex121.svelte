@@ -1,21 +1,23 @@
 <script>
-  import { ResourceList, Surface } from '@dxd/kumo';
+  import { Select } from '@dxd/kumo';
+
+  const foods = [
+    { value: 'apple', label: 'Apple' },
+    { value: 'carrot', label: 'Carrot' },
+  ];
+
+  let value = $state('apple');
 </script>
 
-{#snippet usage()}
-  <Surface class="p-4">
-    <h3 class="mb-2 font-semibold">Quick Start</h3>
-    <p>Buat namespace pertamamu.</p>
-  </Surface>
-{/snippet}
-
-{#snippet extra()}
-  <Surface class="p-4">
-    <h3 class="mb-2 font-semibold">Learn More</h3>
-    <p>Baca dokumentasinya.</p>
-  </Surface>
-{/snippet}
-
-<ResourceList title="API Keys" description="Manage keys" {usage} additionalContent={extra}>
-  <p>Konten utama</p>
-</ResourceList>
+<Select label="Food" items={foods} bind:value>
+  <Select.Group>
+    <Select.GroupLabel>Fruits</Select.GroupLabel>
+    <Select.Option value="apple">Apple</Select.Option>
+    <Select.Option value="banana">Banana</Select.Option>
+  </Select.Group>
+  <Select.Separator />
+  <Select.Group>
+    <Select.GroupLabel>Vegetables</Select.GroupLabel>
+    <Select.Option value="carrot">Carrot</Select.Option>
+  </Select.Group>
+</Select>
