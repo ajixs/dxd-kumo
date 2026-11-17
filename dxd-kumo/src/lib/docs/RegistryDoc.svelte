@@ -2,18 +2,31 @@
   import { COMPONENT_REGISTRY } from './component-registry.js';
   import Snippet from './Snippet.svelte';
 
+  // CLI yang benar untuk paket ini. Sebelumnya ketiga snippet menulis perintah
+  // upstream yang tidak ada di sini. Yang di bawah sudah dijalankan sungguhan.
   const cliCode = `# List all components
-npx @cloudflare/kumo ls
+npx kumo-svelte ls
 
 # Get docs for a specific component
-npx @cloudflare/kumo doc Button`;
-  const httpCode = `# JSON endpoint
-curl https://kumo-ui.com/api/component-registry`;
-  const jqCode = `# Get Button props
-jq '.components.Button.props' packages/kumo/ai/component-registry.json
+npx kumo-svelte doc Button
 
-# List components by category
-jq '.search.byCategory' packages/kumo/ai/component-registry.json`;
+# Docs for every component at once
+npx kumo-svelte docs`;
+  const httpCode = `# There is no HTTP endpoint in this package.
+# Upstream serves https://kumo-ui.com/api/component-registry; here the registry
+# is a local JS module, so read it with node instead:`;
+  const jqCode = `# The registry is a JS module, not JSON, so jq cannot read it directly.
+# Print it as JSON first, then pipe into jq:
+node --input-type=module -e "
+  import { COMPONENT_REGISTRY } from './src/lib/docs/component-registry.js';
+  console.log(JSON.stringify(COMPONENT_REGISTRY, null, 2));
+" > /tmp/kumo-registry.json
+
+# Then the upstream jq queries work, against the local shape:
+jq '.Button.props' /tmp/kumo-registry.json
+
+# Every component name
+jq 'keys' /tmp/kumo-registry.json`;
 
   // The upstream page renders the live registry. This port has no HTTP API, so
   // the same data is read straight from component-registry.js.
@@ -62,6 +75,31 @@ jq '.search.byCategory' packages/kumo/ai/component-registry.json`;
   The registry includes: component props with types and defaults, variant options
   with descriptions, real code examples from stories, semantic color tokens used,
   and sub-components for compound patterns.
+</div>
+
+<!--
+  The Callout above is upstream prose, kept verbatim for parity, but in this port it
+  overstates what the registry holds. Measured: every entry in
+  component-registry.js has exactly two fields — `description` and `props`. There is
+  no `examples`, no `tokens`, no `variants`, and no `subComponents`. Compound parts
+  do exist, but as separate top-level keys (Select.Option, Select.Group), not as a
+  nested field.
+-->
+<div class="my-6 rounded-md border border-kumo-line bg-kumo-control p-4 text-sm text-kumo-subtle">
+  <strong class="text-kumo-default">What the registry actually holds here:</strong>
+  two fields per entry — <code>description</code> and <code>props</code>. There is no
+  <code>examples</code>, <code>tokens</code>, or <code>variants</code> field, so the
+  callout above describes upstream's generated registry rather than this one. Compound
+  parts appear as separate top-level keys instead, for example
+  <code>Select.Option</code> and <code>Select.Group</code>.
+  <p class="mt-3">
+    For examples and tokens, use the component pages and
+    <code>src/tokens.css</code>. For the shape of any entry:
+  </p>
+  <pre class="mt-2 overflow-x-auto rounded bg-kumo-base p-3 font-mono text-xs"><code>node --input-type=module -e "
+  import { COMPONENT_REGISTRY } from './src/lib/docs/component-registry.js';
+  console.log(Object.keys(COMPONENT_REGISTRY.Button));
+"</code></pre>
 </div>
 
 <div class="my-6 rounded-lg ring ring-kumo-hairline">
