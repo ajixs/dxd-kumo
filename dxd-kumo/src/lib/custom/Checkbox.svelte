@@ -142,7 +142,15 @@
       {/snippet}
     </BitsCheckbox.Root>
     <Label showOptional={false} tooltip={labelTooltip} asContent>
-      {label}
+      <!-- `label` is `string | Snippet`. A bare `{label}` renders a snippet
+           FUNCTION as its source text instead of calling it, which is what
+           produced "the snippet code stringified" for a rich label. Field
+           already branches this way. -->
+      {#if typeof label === 'function'}
+        {@render label()}
+      {:else}
+        {label}
+      {/if}
     </Label>
   </label>
 {/if}

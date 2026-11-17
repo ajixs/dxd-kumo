@@ -1,5 +1,12 @@
 <script>
-  import { Slider } from '@dxd/kumo';
+  import { Select } from '@dxd/kumo';
+
+  const fruits = [
+    { value: 'apple', label: 'Apple' },
+    { value: 'banana', label: 'Banana' },
+  ];
+
+  let value = $state('apple');
 </script>
 
-<Slider label="Volume" min={0} max={100} defaultValue={40} />
+<Select label="Fruit" items={fruits} bind:value />

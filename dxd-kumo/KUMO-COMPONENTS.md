@@ -89,7 +89,7 @@ import { Autocomplete } from '@dxd/kumo';
 import Autocomplete from '@dxd/kumo/components/autocomplete';
 ```
 
-**Props:** items (required): string[] | object[] = [] · value: string | number | string[] · defaultValue: string | number | string[] · onValueChange: function · open: boolean · onOpenChange: function · filter: (item, inputValue) => boolean | null = contains · label: ReactNode · labelTooltip: ReactNode · description: ReactNode · error: string | { message, match } · required: boolean = false · size: "xs" | "sm" | "base" | "lg" = "base" · side: "top" | "bottom" | "left" | "right" = "bottom" · sideOffset: number = 4 · align: "start" | "center" | "end" = "start" · alignOffset: number · container: HTMLElement · disabled: boolean = false · placeholder: string · class: string · children (required): Snippet
+**Props:** items (required): string[] | object[] = [] · value: string | number | string[] · defaultValue: string | number | string[] · onValueChange: function · open: boolean · onOpenChange: function · filter: (item, inputValue) => boolean | null = contains · label: Snippet · labelTooltip: Snippet · description: Snippet · error: string | { message, match } · required: boolean = false · size: "xs" | "sm" | "base" | "lg" = "base" · side: "top" | "bottom" | "left" | "right" = "bottom" · sideOffset: number = 4 · align: "start" | "center" | "end" = "start" · alignOffset: number · container: HTMLElement · disabled: boolean = false · placeholder: string · class: string · children (required): Snippet
 
 **Parts:** Autocomplete.InputGroup, Autocomplete.Content, Autocomplete.Item
 
@@ -385,7 +385,7 @@ import Combobox from '@dxd/kumo/components/combobox';
 </Combobox>
 ```
 
-**Props:** items: string[] | object[] | Collection = [] · value: string | object | (string|object)[] · defaultValue: string | object | (string|object)[] · onValueChange: function · multiple: boolean = false · filter: (item, inputValue) => boolean | null = contains · isItemEqualToValue: (a, b) => boolean · label: ReactNode · labelTooltip: ReactNode · description: ReactNode · error: string | object · required: boolean = false · size: "xs" | "sm" | "base" | "lg" = "base" · side: "top" | "bottom" | "left" | "right" = "bottom" · sideOffset: number = 4 · align: "start" | "center" | "end" = "start" · alignOffset: number · container: HTMLElement · disabled: boolean = false · name: string · class: string
+**Props:** items: string[] | object[] | Collection = [] · value: string | object | (string|object)[] · defaultValue: string | object | (string|object)[] · onValueChange: function · multiple: boolean = false · filter: (item, inputValue) => boolean | null = contains · isItemEqualToValue: (a, b) => boolean · label: Snippet · labelTooltip: Snippet · description: Snippet · error: string | object · required: boolean = false · size: "xs" | "sm" | "base" | "lg" = "base" · side: "top" | "bottom" | "left" | "right" = "bottom" · sideOffset: number = 4 · align: "start" | "center" | "end" = "start" · alignOffset: number · container: HTMLElement · disabled: boolean = false · name: string · class: string
 
 **Parts:** Combobox.Content, Combobox.Item
 
@@ -823,14 +823,14 @@ import Label from '@dxd/kumo/components/label';
 <Label tooltip="This field is mandatory">Username</Label>
 ```
 
-**Props:** children: ReactNode · showOptional: boolean = false · optionalLabel: ReactNode = "(optional)" · tooltip: ReactNode · tooltipAriaLabel: string = "More information" · class: string · htmlFor: string · asContent: boolean = false
+**Props:** children: Snippet · showOptional: boolean = false · optionalLabel: Snippet = "(optional)" · tooltip: Snippet · tooltipAriaLabel: string = "More information" · class: string · htmlFor: string · asContent: boolean = false
 
 **Parts:** Label.FormLabel
 
 <details><summary>Part props</summary>
 
 - **`Label.FormLabel`** — Label-related props forwarded by form components (Input, InputArea, Select, Checkbox, Switch, SensitiveInput, Combobox) through the Field wrapper.
-  - label: ReactNode · required: boolean · labelTooltip: ReactNode
+  - label: Snippet · required: boolean · labelTooltip: Snippet
 
 </details>
 
@@ -1003,7 +1003,7 @@ import Link from '@dxd/kumo/components/link';
 <details><summary>Part props</summary>
 
 - **`Link.Button`** — Anchor element styled as a button.
-  - children: ReactNode · class: string · href: string · external: boolean · disabled: boolean = false · icon: Icon | ReactNode · shape: "base" | "square" | "circle" = "base" · size: "xs" | "sm" | "base" | "lg" = "base" · variant: "primary" | "secondary" | "ghost" | "destructive" | "secondary-destructive" | "outline" = "ghost" · title: ReactNode
+  - children: Snippet · class: string · href: string · external: boolean · disabled: boolean = false · icon: string | Snippet · shape: "base" | "square" | "circle" = "base" · size: "xs" | "sm" | "base" | "lg" = "base" · variant: "primary" | "secondary" | "ghost" | "destructive" | "secondary-destructive" | "outline" = "ghost" · title: Snippet
 - **`Link.ExternalIcon`** — Arrow-out-of-box SVG marking links that open outside the current site. aria-hidden and sized 1em to sit inline with text.
   - class: string = '' · ...props: SVGProps<SVGSVGElement>
 
@@ -1180,18 +1180,18 @@ import Select from '@dxd/kumo/components/select';
   />
 ```
 
-**Props:** items: Record<string, ReactNode> | Array<{ label, value, disabled }> · value: string | object | (string|object)[] · defaultValue: string | object | (string|object)[] · onValueChange: function · multiple: boolean = false · placeholder: ReactNode · label: ReactNode · labelTooltip: ReactNode · description: ReactNode · error: boolean | string | object · loading: boolean = false · disabled: boolean = false · size: "xs" | "sm" | "base" | "lg" = "base" · placement: "top" | "bottom" = "bottom" · alignItemWithTrigger: boolean = false · multipleWithIndicator: boolean = false · renderValue: function · renderOption: function · name: string · required: boolean = false · class: string
+**Props:** items: Record<string, string | { label, disabled }> | Array<{ label, value, disabled }> · value: string | object | (string|object)[] · defaultValue: string | object | (string|object)[] · onValueChange: function · multiple: boolean = false · placeholder: Snippet · label: Snippet · labelTooltip: Snippet · description: Snippet · error: boolean | string | object · loading: boolean = false · disabled: boolean = false · size: "xs" | "sm" | "base" | "lg" = "base" · placement: "top" | "bottom" = "bottom" · alignItemWithTrigger: boolean = false · multipleWithIndicator: boolean = false · renderValue: function · renderOption: function · name: string · required: boolean = false · class: string
 
 **Parts:** Select.Option, Select.Group, Select.GroupLabel, Select.Separator
 
 <details><summary>Part props</summary>
 
 - **`Select.Option`** — A single selectable option inside a Select.
-  - value: string | object · disabled: boolean = false · children: ReactNode · class: string = ''
+  - value: string | object · disabled: boolean = false · children: Snippet · class: string = ''
 - **`Select.Group`** — Groups related options with an accessible role="group".
-  - children: ReactNode · class: string = ''
+  - children: Snippet · class: string = ''
 - **`Select.GroupLabel`** — Visible heading for a Select.Group, auto-associated for accessibility.
-  - children: ReactNode · class: string = ''
+  - children: Snippet · class: string = ''
 - **`Select.Separator`** — Visual divider between option groups (role="separator").
   - class: string = ''
 
@@ -1603,7 +1603,7 @@ import Tooltip from '@dxd/kumo/components/tooltip';
 <Tooltip content="Tooltip text" {child} />
 ```
 
-**Props:** content: ReactNode · children: ReactNode · class: string · side: "top" | "bottom" | "left" | "right" = "top" · align: "start" | "center" | "end" = "center" · delay: number = 600 · closeDelay: number = 0 · disabled: boolean
+**Props:** content: string · children: Snippet · class: string · side: "top" | "bottom" | "left" | "right" = "top" · align: "start" | "center" | "end" = "center" · delay: number = 600 · closeDelay: number = 0 · disabled: boolean
 
 **Parts:** Tooltip.Provider
 

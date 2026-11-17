@@ -289,7 +289,11 @@
 {:else}
   <div class="grid gap-2">
     {#if label}
-      <span id={labelId} class="sr-only">{label}</span>
+      <!-- `label` bertipe `string | Snippet`. Merender `{label}` langsung akan
+           mencetak fungsi snippet sebagai teks, jadi cabangkan seperti Field. -->
+      <span id={labelId} class="sr-only">
+        {#if typeof label === 'function'}{@render label()}{:else}{label}{/if}
+      </span>
     {/if}
     {@render SelectInner()}
     {#if error}
@@ -323,7 +327,7 @@
         data-kumo-part="label"
       >
         <Label showOptional={required === false} tooltip={hideLabel ? undefined : labelTooltip} asContent>
-          {label}
+          {#if typeof label === 'function'}{@render label()}{:else}{label}{/if}
         </Label>
       </div>
     {/if}

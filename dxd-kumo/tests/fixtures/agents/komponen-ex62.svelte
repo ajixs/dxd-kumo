@@ -1,8 +1,5 @@
 <script>
-  import { Switch } from '@dxd/kumo';
+  import { Slider } from '@dxd/kumo';
 </script>
 
-<Switch.Group legend="Notification settings">
-  <Switch.Item label="Email notifications" />
-  <Switch.Item label="SMS notifications" />
-</Switch.Group>
+<Slider label="Volume" min={0} max={100} defaultValue={40} />

@@ -401,7 +401,9 @@
   {#if errorObj}
     <div class="text-sm text-kumo-danger">{errorObj.message}</div>
   {:else if description}
-    <div class="text-sm leading-snug text-kumo-subtle">{description}</div>
+    <div class="text-sm leading-snug text-kumo-subtle">
+      {#if typeof description === 'function'}{@render description()}{:else}{description}{/if}
+    </div>
   {/if}
 {/if}
 

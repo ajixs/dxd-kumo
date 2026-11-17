@@ -1,9 +1,9 @@
 <script>
-  import { Toasty } from '@dxd/kumo';
-
-  let { children } = $props();
+  import { Switch } from '@dxd/kumo';
 </script>
 
-<Toasty>
-  {@render children?.()}
-</Toasty>
+<Switch.Group>
+  <Switch.Legend class="sr-only">Notification settings</Switch.Legend>
+  <Switch.Item label="Email notifications" />
+  <Switch.Item label="SMS notifications" />
+</Switch.Group>

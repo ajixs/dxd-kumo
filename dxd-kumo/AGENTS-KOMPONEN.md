@@ -1709,6 +1709,91 @@ kamu butuh asosiasi itu untuk screen reader, lewatkan sendiri:
 <InputGroup role="group" label="Subdomain">…</InputGroup>
 ```
 
+## Label
+
+Caption untuk kontrol form, dengan penanda opsional dan tooltip.
+
+```svelte
+<script>
+  import { Label } from '@dxd/kumo';
+</script>
+
+<Label>Email</Label>
+```
+
+| Prop | Nilai | Default |
+| --- | --- | --- |
+| `children` | snippet | — |
+| `showOptional` | boolean | `false` |
+| `optionalLabel` | snippet | `'(optional)'` |
+| `tooltip` | snippet | — |
+| `tooltipAriaLabel` | string | `'More information'` |
+| `htmlFor` | string | — |
+| `asContent` | boolean | `false` |
+| `class` | string | `''` |
+
+**Biasanya kamu tidak perlu memakai `Label` langsung.** Komponen form seperti
+`Input`, `InputArea`, `Select`, `Checkbox`, dan `Switch` sudah memakai Field di
+dalamnya saat kamu memberi `label` dan `required`. `Label` langsung dipakai
+untuk layout sendiri atau di luar konteks form.
+
+`asContent` merender `<span>` alih-alih `<label>`, untuk label yang sudah
+dibungkus kontrol (misalnya di dalam `<label>` milik Checkbox). Dalam mode itu
+`htmlFor` diabaikan.
+
+### Penanda opsional
+
+```svelte
+<Label showOptional>Phone</Label>
+```
+
+Menampilkan teks "(optional)" abu-abu setelah label. Ganti teksnya dengan
+`optionalLabel`:
+
+```svelte
+<Label showOptional optionalLabel="(opsional)">Nama</Label>
+```
+
+Lewat komponen form, pakai `required={false}`. Itu yang meneruskan ke
+`showOptional`.
+
+### Tooltip
+
+```svelte
+<Label tooltip="This field is mandatory">Username</Label>
+```
+
+Menambahkan ikon info berupa `<button aria-label="More information">` di samping
+label. Hover **dan** fokus keyboard sama-sama membuka tooltip-nya, dan
+`aria-describedby` pada tombol menunjuk ke tooltip itu. Ganti label tombolnya
+dengan `tooltipAriaLabel`.
+
+### Aksesibilitas
+
+- Penanda opsional hanya visual. Untuk validasi, tetap pakai atribut `required`
+  pada kontrolnya.
+- Ikon info bisa dijangkau keyboard, dan isi tooltip dibacakan saat fokus.
+
+### Catatan untuk yang mengubah komponen ini
+
+`label` pada `Checkbox` dan `Switch` bertipe `string | Snippet`. Merender
+`{label}` langsung akan mencetak **kode sumber snippet** sebagai teks, bukan
+isinya. Cabangkan seperti `Field`:
+
+```svelte
+{#if typeof label === 'function'}{@render label()}{:else}{label}{/if}
+```
+
+Jebakan yang sama ada di `Select`, `Combobox`, dan `Autocomplete` pada jalur
+yang tidak lewat Field.
+
+### Tipe di registry
+
+Semua tipe prop di `component-registry.js` memakai tipe Svelte. **Jangan** pakai
+`ReactNode` — tipe itu tidak ada di paket ini, dan PropsTable akan memberi tahu
+pembaca untuk mengirim React node. Untuk konten pakai `Snippet`; kalau nilainya
+dirender sebagai teks biasa (misalnya `Tooltip.content`), pakai `string`.
+
 ## LayerDialog
 
 Dialog dengan aturan komposisi: satu `Title`, satu `Body`, opsional

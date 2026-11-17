@@ -44,7 +44,13 @@
   import { Checkbox } from '@dxd/kumo';
 <\/script>
 
-<Checkbox label="I agree to the Terms of Service" />`;
+{#snippet richLabel()}
+  <span>
+    I agree to the <strong>Terms of Service</strong>
+  </span>
+{/snippet}
+
+<Checkbox label={richLabel} />`;
   const mixedCode = `<script>
   import { Input, Select } from '@dxd/kumo';
 <\/script>
@@ -123,7 +129,12 @@
 <h3>ReactNode Label Content</h3>
 <p>Labels support ReactNode content for rich formatting.</p>
 <ComponentExample code={reactNodeCode} controlled>
-  <Checkbox label="I agree to the Terms of Service" />
+  {#snippet richLabel()}
+    <span>
+      I agree to the <strong>Terms of Service</strong>
+    </span>
+  {/snippet}
+  <Checkbox label={richLabel} />
 </ComponentExample>
 
 <h3>Form with Mixed Fields</h3>

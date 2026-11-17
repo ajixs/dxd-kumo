@@ -1,22 +1,10 @@
 <script>
-  import { Icon, Sidebar } from '@dxd/kumo';
+  import { Radio } from '@dxd/kumo';
+
+  let plan = $state('pro');
 </script>
 
-{#snippet houseIcon()}<Icon name="house" size={16} />{/snippet}
-
-<Sidebar.Provider>
-  <Sidebar>
-    <Sidebar.Content>
-      <Sidebar.Group>
-        <Sidebar.GroupLabel>Overview</Sidebar.GroupLabel>
-        <Sidebar.Menu>
-          <Sidebar.MenuButton icon={houseIcon} active>Home</Sidebar.MenuButton>
-        </Sidebar.Menu>
-      </Sidebar.Group>
-    </Sidebar.Content>
-    <Sidebar.Footer>
-      <Sidebar.Trigger />
-    </Sidebar.Footer>
-  </Sidebar>
-  <main class="flex-1">Content</main>
-</Sidebar.Provider>
+<Radio.Group legend="Choose a plan" value={plan} onValueChange={(v) => (plan = v)}>
+  <Radio.Item label="Free" value="free" />
+  <Radio.Item label="Pro" value="pro" />
+</Radio.Group>
