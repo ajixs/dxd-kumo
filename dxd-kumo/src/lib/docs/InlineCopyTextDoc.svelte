@@ -64,7 +64,7 @@
   </span>
 {/snippet}
 
-<h1>InlineCopyText</h1>
+<h1>Inline Copy Text</h1>
 <p>Compact, borderless copy control for IDs and other short values displayed inline or inside dense table cells.</p>
 
 <ComponentExample code={introCode}>
@@ -85,7 +85,7 @@
 <p>
   Use <code>InlineCopyText</code> for short identifiers and values in dense interfaces such as table
   cells. Use
-  <a href="#/components/clipboard-text" class="text-kumo-link hover:underline">ClipboardText</a>
+  <a href="#clipboard-text" class="text-kumo-link hover:underline">ClipboardText</a>
   when the value should appear in a read-only, input-like field with an always-visible copy button.
 </p>
 <Snippet code={usageCode} lang="svelte" />

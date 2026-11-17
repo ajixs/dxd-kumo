@@ -1,7 +1,5 @@
 <script>
-  import { DatePicker } from '@dxd/kumo';
-
-  let date = $state(undefined);
+  import { InlineCopyText } from '@dxd/kumo';
 </script>
 
-<DatePicker mode="single" bind:selected={date} />
+<InlineCopyText>abc-123</InlineCopyText>

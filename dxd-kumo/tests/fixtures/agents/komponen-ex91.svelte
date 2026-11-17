@@ -1,5 +1,13 @@
 <script>
-  import { Slider } from '@dxd/kumo';
+  import { Sidebar } from '@dxd/kumo';
 </script>
 
-<Slider label="Volume" min={0} max={100} defaultValue={40} />
+<Sidebar.Provider>
+  <Sidebar>
+    <Sidebar.Content>
+      <Sidebar.Menu>
+        <Sidebar.MenuButton itemId="zero-trust" href="/zt">Zero Trust</Sidebar.MenuButton>
+      </Sidebar.Menu>
+    </Sidebar.Content>
+  </Sidebar>
+</Sidebar.Provider>

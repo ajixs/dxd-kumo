@@ -1,22 +1,11 @@
 <script>
-  import { Icon, Sidebar } from '@dxd/kumo';
+  import { Radio } from '@dxd/kumo';
+
+  let prefs = $state('email');
 </script>
 
-{#snippet houseIcon()}<Icon name="house" size={16} />{/snippet}
-
-<Sidebar.Provider>
-  <Sidebar>
-    <Sidebar.Content>
-      <Sidebar.Group>
-        <Sidebar.GroupLabel>Overview</Sidebar.GroupLabel>
-        <Sidebar.Menu>
-          <Sidebar.MenuButton icon={houseIcon} active>Home</Sidebar.MenuButton>
-        </Sidebar.Menu>
-      </Sidebar.Group>
-    </Sidebar.Content>
-    <Sidebar.Footer>
-      <Sidebar.Trigger />
-    </Sidebar.Footer>
-  </Sidebar>
-  <main class="flex-1">Content</main>
-</Sidebar.Provider>
+<Radio.Group value={prefs} onValueChange={(v) => (prefs = v)}>
+  <Radio.Legend class="sr-only">Notification preference</Radio.Legend>
+  <Radio.Item label="Email" value="email" />
+  <Radio.Item label="SMS" value="sms" />
+</Radio.Group>

@@ -302,7 +302,7 @@ pnpm --filter @cloudflare/kumo-figma build
 
 <h2>Related</h2>
 <ul>
-  <li><a href="#/colors">Colors</a> — Semantic color token reference</li>
-  <li><a href="#/registry">Registry</a> — Component registry that the plugin reads from</li>
-  <li><a href="#/contributing">Contributing</a> — Adding new components and generators</li>
+  <li><a href="#colors">Colors</a> — Semantic color token reference</li>
+  <li><a href="#registry">Registry</a> — Component registry that the plugin reads from</li>
+  <li><a href="#contributing">Contributing</a> — Adding new components and generators</li>
 </ul>

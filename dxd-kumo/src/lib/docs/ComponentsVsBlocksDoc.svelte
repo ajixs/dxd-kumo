@@ -205,7 +205,7 @@ import { PageHeader } from './components/kumo/page-header/page-header';`;
 
 <h2>Related</h2>
 <ul>
-  <li><a href="#/installation">Installation</a> — Get started with Kumo</li>
-  <li><a href="#/cli">CLI</a> — Install blocks and access documentation</li>
-  <li><a href="#/contributing">Contributing</a> — Add new components and blocks</li>
+  <li><a href="#installation">Installation</a> — Get started with Kumo</li>
+  <li><a href="#cli">CLI</a> — Install blocks and access documentation</li>
+  <li><a href="#contributing">Contributing</a> — Add new components and blocks</li>
 </ul>

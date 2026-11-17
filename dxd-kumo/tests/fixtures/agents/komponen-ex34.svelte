@@ -1,23 +1,13 @@
 <script>
-  import { Button, DatePicker, Icon, Popover } from '@dxd/kumo';
-
-  let date = $state(undefined);
+  import { InlineCopyText } from '@dxd/kumo';
 </script>
 
-<Popover.Root>
-  <Popover.Trigger>
-    {#snippet render({ props })}
-      <Button {...props} variant="outline">
-        {#snippet icon()}
-          <Icon name="calendar" size={16} />
-        {/snippet}
-        {date ? date.toLocaleDateString() : 'Pick a date'}
-      </Button>
-    {/snippet}
-  </Popover.Trigger>
-  <Popover.Portal>
-    <Popover.Content class="p-3">
-      <DatePicker mode="single" bind:selected={date} />
-    </Popover.Content>
-  </Popover.Portal>
-</Popover.Root>
+{#snippet richContent()}
+  <span>Database ID: <strong>f86b3f10…</strong></span>
+{/snippet}
+
+<InlineCopyText
+  value="f86b3f10-32e9-4db7-ae95-84a1b2c3d4e5"
+  variant="body"
+  children={richContent}
+/>

@@ -1,11 +1,7 @@
 <script>
-  import { TableOfContents } from '@dxd/kumo';
+  import { Switch } from '@dxd/kumo';
+
+  let aktif = $state(false);
 </script>
 
-<TableOfContents>
-  <TableOfContents.Title>On this page</TableOfContents.Title>
-  <TableOfContents.List>
-    <TableOfContents.Item href="#usage">Usage</TableOfContents.Item>
-    <TableOfContents.Item href="#api">API</TableOfContents.Item>
-  </TableOfContents.List>
-</TableOfContents>
+<Switch label="Notifications" bind:checked={aktif} />

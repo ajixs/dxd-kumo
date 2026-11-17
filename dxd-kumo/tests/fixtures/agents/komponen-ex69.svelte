@@ -1,5 +1,5 @@
 <script>
-  import { Loader } from '@dxd/kumo';
+  import { Link } from '@dxd/kumo';
 </script>
 
-<Loader />
+<Link href="/docs">Learn more</Link>

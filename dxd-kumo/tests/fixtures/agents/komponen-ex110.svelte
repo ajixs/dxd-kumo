@@ -1,15 +1,16 @@
 <script>
-  import { Text } from '@dxd/kumo';
+  import { TableOfContents } from '@dxd/kumo';
 </script>
 
-<!-- Judul halaman -->
-<Text variant="heading" size="lg" as="h1">Page Title</Text>
-
-<!-- Judul section -->
-<Text variant="heading" as="h2">Section Title</Text>
-
-<!-- Label kartu yang besar dan tebal, TAPI bukan heading -->
-<Text variant="heading" size="lg" as="span">Big bold card label</Text>
-
-<!-- Tampilan besar, semantik kecil -->
-<Text variant="heading" size="lg" as="h3">Visually large, but semantically h3</Text>
+<TableOfContents>
+  <TableOfContents.List>
+    <TableOfContents.Item active href="#overview">Overview</TableOfContents.Item>
+    <TableOfContents.Group label="Examples" href="#examples">
+      <TableOfContents.Item href="#basic">Basic example</TableOfContents.Item>
+      <TableOfContents.Item href="#advanced">Advanced example</TableOfContents.Item>
+    </TableOfContents.Group>
+    <TableOfContents.Group label="Getting Started">
+      <TableOfContents.Item href="#install">Installation</TableOfContents.Item>
+    </TableOfContents.Group>
+  </TableOfContents.List>
+</TableOfContents>

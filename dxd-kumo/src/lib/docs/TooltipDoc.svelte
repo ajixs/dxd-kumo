@@ -7,6 +7,13 @@
   import PropsTable from './PropsTable.svelte';
   import ComponentExample from './ComponentExample.svelte';
 
+  // Hash routing owns `location.hash`, so a plain `href="#tooltipprovider"`
+  // would be read as a route and land on the Stub fallback. In-page jumps are
+  // done by scrolling instead.
+  function scrollToSection(id) {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
   const barrelCode = `import { Tooltip, TooltipProvider } from '@dxd/kumo';`;
   const granularCode = `import { Tooltip, TooltipProvider } from '@dxd/kumo/components/tooltip';`;
 
@@ -207,7 +214,11 @@
 
 <p>
   For delay grouping across multiple tooltips, see
-  <a href="#/tooltip#tooltipprovider">TooltipProvider</a>.
+  <button
+    type="button"
+    class="cursor-pointer text-kumo-link hover:underline"
+    onclick={() => scrollToSection('tooltipprovider')}
+  >TooltipProvider</button>.
 </p>
 
 <h2>Examples</h2>

@@ -1,9 +1,16 @@
 <script>
-  import { Input } from '@dxd/kumo';
+  import { Button, Dialog } from '@dxd/kumo';
 </script>
 
-<Input
-  label="Username"
-  placeholder="Choose a username"
-  description="3-20 characters, alphanumeric only"
-/>
+<Dialog.Root>
+  <Dialog.Trigger>
+    {#snippet render({ props })}<Button {...props}>Open</Button>{/snippet}
+  </Dialog.Trigger>
+  <Dialog class="p-6">
+    <Dialog.Title>Confirm Action</Dialog.Title>
+    <Dialog.Description>This cannot be undone.</Dialog.Description>
+    <Dialog.Close>
+      {#snippet render({ props })}<Button variant="secondary" {...props}>Close</Button>{/snippet}
+    </Dialog.Close>
+  </Dialog>
+</Dialog.Root>

@@ -1,7 +1,7 @@
 <script>
-  import { Loader } from '@dxd/kumo';
+  import { Link } from '@dxd/kumo';
 </script>
 
-<Loader size="sm" />
-<Loader size="lg" />
-<Loader size={48} />
+<Link variant="inline" href="/docs">Inline</Link>
+<Link variant="current" href="/docs">Current</Link>
+<Link variant="plain" href="/docs">Plain</Link>

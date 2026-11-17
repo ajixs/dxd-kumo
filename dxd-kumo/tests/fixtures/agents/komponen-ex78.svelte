@@ -1,10 +1,5 @@
 <script>
-  import { Radio } from '@dxd/kumo';
-
-  let plan = $state('pro');
+  import { Meter } from '@dxd/kumo';
 </script>
 
-<Radio.Group legend="Choose a plan" value={plan} onValueChange={(v) => (plan = v)}>
-  <Radio.Item label="Free" value="free" />
-  <Radio.Item label="Pro" value="pro" />
-</Radio.Group>
+<Meter label="Storage used" value={65} />

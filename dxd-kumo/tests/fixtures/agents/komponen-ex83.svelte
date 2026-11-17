@@ -1,5 +1,10 @@
 <script>
-  import { SensitiveInput } from '@dxd/kumo';
+  import { Radio } from '@dxd/kumo';
+
+  let plan = $state('pro');
 </script>
 
-<SensitiveInput label="Secret" defaultValue="my-secret-key" />
+<Radio.Group legend="Choose a plan" value={plan} onValueChange={(v) => (plan = v)}>
+  <Radio.Item label="Free" value="free" />
+  <Radio.Item label="Pro" value="pro" />
+</Radio.Group>

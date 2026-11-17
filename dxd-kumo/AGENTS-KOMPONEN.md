@@ -1265,6 +1265,125 @@ menghitung 95/95 — halaman itu bertentangan dengan dirinya sendiri. Sekarang
 prosanya memakai `{names.length}`. Kalau butuh angka di tempat lain, turunkan
 dari `ICON_PATHS`, jangan hardcode.
 
+## InlineCopyText
+
+Kontrol salin ringkas tanpa border, untuk ID dan nilai pendek di dalam teks atau
+sel tabel padat.
+
+```svelte
+<script>
+  import { InlineCopyText } from '@dxd/kumo';
+</script>
+
+<InlineCopyText>f86b3f10-32e9-4db7-ae95-84a1b2c3d4e5</InlineCopyText>
+```
+
+| Prop | Nilai | Default |
+| --- | --- | --- |
+| `children` | string atau snippet | — |
+| `value` | string | — |
+| `variant` | `body`, `secondary`, `success`, `error`, `mono`, `mono-secondary` | `mono-secondary` |
+| `size` | `xs`, `sm`, `base`, `lg` | — |
+| `bold` | boolean | — |
+| `truncate` | boolean | `true` |
+| `as` | string | `'span'` |
+| `labels` | `{ copyAction?, copied? }` | — |
+| `onClick` | `(event) => void` | — |
+| `onCopy` | `(value) => void` | — |
+| `class` | string | `''` |
+
+### Kapan pakai ini, kapan pakai ClipboardText
+
+- `InlineCopyText`: nilai pendek yang mengalir di dalam teks atau sel tabel.
+  Tombol salinnya muncul saat hover atau fokus.
+- `ClipboardText`: nilai yang tampil di kotak mirip input read-only dengan
+  tombol salin yang selalu terlihat.
+
+### Children string vs rich content
+
+Kalau `children` berupa string, teks itu **sekaligus** jadi nilai yang disalin.
+
+```svelte
+<script>
+  import { InlineCopyText } from '@dxd/kumo';
+</script>
+
+<InlineCopyText>abc-123</InlineCopyText>
+```
+
+Kalau `children` berupa markup, `value` **wajib** diisi. Tanpa itu komponen
+melempar error `InlineCopyText requires a value prop when children is not a
+string.`
+
+```svelte
+<script>
+  import { InlineCopyText } from '@dxd/kumo';
+</script>
+
+{#snippet richContent()}
+  <span>Database ID: <strong>f86b3f10…</strong></span>
+{/snippet}
+
+<InlineCopyText
+  value="f86b3f10-32e9-4db7-ae95-84a1b2c3d4e5"
+  variant="body"
+  children={richContent}
+/>
+```
+
+### Label yang bisa diganti
+
+```svelte
+<script>
+  import { InlineCopyText } from '@dxd/kumo';
+</script>
+
+<InlineCopyText
+  labels={{ copyAction: 'Copy database ID', copied: 'Database ID copied' }}
+>f86b3f10-32e9-4db7-ae95-84a1b2c3d4e5</InlineCopyText>
+```
+
+`copyAction` jadi nama aksesibel tombol sebelum diklik, `copied` sesudahnya.
+Default-nya `'Copy to clipboard'` dan `'Copied'`.
+
+### Memunculkan ikon dari baris tabel
+
+Ikon salin muncul saat kontrol di-hover atau difokus. Ia juga bereaksi terhadap
+`group` Tailwind di luarnya, jadi baris tabel bisa memunculkannya saat baris
+di-hover:
+
+```svelte
+<script>
+  import { InlineCopyText } from '@dxd/kumo';
+</script>
+
+<div class="group flex items-center justify-between gap-4">
+  <span>Production database</span>
+  <InlineCopyText>f86b3f10-32e9-4db7-ae95-84a1b2c3d4e5</InlineCopyText>
+</div>
+```
+
+### Umpan balik salin
+
+Setelah berhasil menyalin:
+
+- ikon berubah jadi centang,
+- nama aksesibel tombol berubah ke label `copied`,
+- pesan diumumkan lewat live region `aria-live="polite"`,
+- semuanya kembali normal setelah jendela umpan balik berakhir.
+
+### Catatan untuk penulis dokumen
+
+**Link internal memakai slug polos, bukan `#/…`.** Aplikasi ini hash router
+dengan rute seperti `#clipboard-text`. Menulis `#/components/clipboard-text`
+membuat router mencari halaman bernama `/components/clipboard-text`, tidak
+menemukannya, lalu merender fallback Stub dengan judul yang kacau. Dijaga
+`tests/inline-copy-text-audit.test.js`, yang memindai semua halaman.
+
+**Anchor dalam halaman tidak bisa dipakai.** `href="#tooltipprovider"` akan
+dianggap rute. Untuk melompat ke section di halaman yang sama, pakai tombol yang
+memanggil `scrollIntoView`.
+
 ## Input
 
 `Input` meneruskan atribut HTML apa pun ke `<input>` di dalamnya, termasuk

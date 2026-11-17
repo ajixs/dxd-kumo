@@ -1,5 +1,6 @@
 <script>
-  import { Surface } from '@dxd/kumo';
+  import { SkeletonLine } from '@dxd/kumo';
 </script>
 
-<Surface class="rounded-lg p-4">Card content</Surface>
+<SkeletonLine blockHeight={48} />
+<SkeletonLine blockHeight="3rem" />
