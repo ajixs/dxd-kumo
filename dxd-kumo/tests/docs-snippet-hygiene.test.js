@@ -44,6 +44,12 @@ const ALLOWED_REACT = new Set([
   // an API. The Table component itself is fully portable; this section documents
   // the upstream integration only.
   'TableDoc.svelte:tanstackCode',
+  // The Streaming page documents an upstream module that was never ported. There
+  // is no catalog module in this package and no `./catalog` export, so every
+  // snippet on that page is upstream-verbatim reference material, including this
+  // one — a TSX render function. `lang="tsx"` is honest about that. The page opens
+  // with a "Port status" callout saying the module is absent.
+  'StreamingDoc.svelte:fullCode',
 ]);
 
 /** `const NAME = \`...\`;` — the code consts that feed Snippet/ComponentExample. */
@@ -55,8 +61,22 @@ function codeConsts(source) {
 }
 
 /** React-only constructs. `onClick` as a component prop is valid Svelte, so not listed. */
+/**
+ * React constructs that must not appear in a Svelte snippet.
+ *
+ * `return <Component ...>` and `className="..."` were MISSING from this pattern
+ * until the Streaming page audit. The arrow-function form
+ * (`=> (<Component`) was covered, but the plain `return` form was not, so
+ * StreamingDoc's full example — a TSX function component returning
+ * `<Component {...props}>{children}</Component>` — sat there undetected. Widening
+ * the pattern catches exactly that one snippet and nothing else across all docs,
+ * which was checked before adding it.
+ *
+ * `className="` (with the quote) is safe to require: prose mentioning className
+ * has no `="` after it, and real React snippets do.
+ */
 const REACT_SYNTAX =
-  /\buseState\b|\buseEffect\b|\buseMemo\b|\buseCallback\b|\bReact\.|dangerouslySetInnerHTML|=>\s*\(\s*<[A-Z]/;
+  /\buseState\b|\buseEffect\b|\buseMemo\b|\buseCallback\b|\bReact\.|dangerouslySetInnerHTML|=>\s*\(\s*<[A-Z]|return\s*<[A-Z]|className="/;
 
 describe('docs snippets — no default imports from a Kumo entry', () => {
   it('every Kumo import uses named bindings', () => {

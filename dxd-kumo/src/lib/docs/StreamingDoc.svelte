@@ -340,6 +340,46 @@ const ui = renderElement(tree.elements[tree.root], tree.elements);`;
   upstream-verbatim and are reference material rather than runnable here.
 </div>
 
+<!--
+  The callout above was already here and is accurate. Made it specific, because
+  "not included yet" leaves three things unsaid that a reader will otherwise trip on:
+
+  1. `./catalog` is not merely unimplemented, it is absent from package.json
+     `exports`. Imports fail at resolve time, not at runtime.
+  2. Eight of the ten snippets need it. Only the two pure-JSON ones (the UI tree
+     format and the Actions element shape) are valid as written.
+  3. The Full Example is TSX with `className` — React, not Svelte. The page never
+     said so, and the repo's own React-syntax guard missed it because its pattern
+     only caught the arrow-function JSX form, not `return <Component ...>`.
+     That guard is now widened.
+-->
+<div class="my-4 rounded-md border border-kumo-line bg-kumo-control p-4 text-sm text-kumo-subtle">
+  <strong class="text-kumo-default">What that means concretely:</strong>
+  <ul class="mt-2 list-disc space-y-1 pl-5">
+    <li>
+      <code>@dxd/kumo/catalog</code> does not exist. There is no
+      <code>catalog</code> entry in <code>package.json</code> <code>exports</code>, so the
+      import fails to resolve rather than failing at runtime.
+    </li>
+    <li>
+      <strong>Eight of the ten snippets below need it</strong> and cannot run here. Two are
+      plain JSON — <em>UI Tree Format</em> and the element shape in <em>Actions</em> — and
+      those are valid as written.
+    </li>
+    <li>
+      The <em>Full Example</em> is TSX, not Svelte: it ends in
+      <code>return &lt;Component &#123;...props&#125;&gt;&#123;children&#125;&lt;/Component&gt;</code> and uses
+      <code>className</code>. Treat it as a description of the algorithm, then write the
+      Svelte equivalent yourself.
+    </li>
+    <li>
+      If you want this module ported, it is roughly 970 lines of pure TypeScript with no
+      React in it, plus a schema generator and a <code>zod</code> dependency. That is a
+      feature, not a bug fix.
+    </li>
+  </ul>
+</div>
+
 <h2>Overview</h2>
 <p>
   The Kumo catalog module enables rendering UI from JSON structures, designed
