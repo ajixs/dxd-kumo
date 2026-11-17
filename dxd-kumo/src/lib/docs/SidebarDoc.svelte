@@ -253,10 +253,30 @@
 </Sidebar.Provider>`;
 
   const transitionCode = `<script>
-  import { Sidebar } from '@dxd/kumo';
+  import { Icon, Sidebar } from '@dxd/kumo';
 
   let lastChange = $state(null);
 <\/script>
+
+{#snippet houseIcon()}<Icon name="house" size={16} />{/snippet}
+{#snippet chartIcon()}<Icon name="chart-line" size={16} />{/snippet}
+{#snippet globeIcon()}<Icon name="globe" size={16} />{/snippet}
+{#snippet brandLogo()}
+  <span class="flex items-center gap-2 px-3 text-sm font-semibold text-kumo-strong">
+    <Icon name="grid-four" size={16} />
+    Company
+  </span>
+{/snippet}
+{#snippet overviewMenu()}
+  <Sidebar.Group>
+    <Sidebar.GroupLabel>Overview</Sidebar.GroupLabel>
+    <Sidebar.Menu>
+      <Sidebar.MenuButton icon={houseIcon} active>Home</Sidebar.MenuButton>
+      <Sidebar.MenuButton icon={chartIcon}>Analytics</Sidebar.MenuButton>
+      <Sidebar.MenuButton icon={globeIcon}>Domains</Sidebar.MenuButton>
+    </Sidebar.Menu>
+  </Sidebar.Group>
+{/snippet}
 
 <Sidebar.Provider
   contained
@@ -264,34 +284,62 @@
   onOpenChangeComplete={(open) => (lastChange = open ? 'opened' : 'closed')}
 >
   <Sidebar>
-    <Sidebar.Content>…</Sidebar.Content>
-    <Sidebar.Footer class="!px-[11px]"><Sidebar.Trigger /></Sidebar.Footer>
+    <Sidebar.Header>{@render brandLogo()}</Sidebar.Header>
+    <Sidebar.Content>{@render overviewMenu()}</Sidebar.Content>
+    <Sidebar.Footer class="!px-[11px]">
+      <Sidebar.Trigger />
+    </Sidebar.Footer>
   </Sidebar>
-  <main class="flex-1">Last change: {lastChange ?? '—'}</main>
+  <main class="flex flex-1 flex-col items-center justify-center gap-2 p-8 text-base text-kumo-subtle">
+    <p>
+      Last completed change:
+      <strong class="text-kumo-strong">{lastChange ?? '—'}</strong>
+    </p>
+  </main>
 </Sidebar.Provider>`;
+  const scrollToItemCode = `// File: ScrollToItemButtons.svelte
+<script>
+  import { useSidebar } from '@dxd/kumo/components/sidebar';
 
-  const scrollToItemCode = `{#snippet nav()}
-  <Sidebar.Provider contained defaultOpen>
-    <Sidebar>
-      <Sidebar.Content>
-        <Sidebar.Group>
-          <Sidebar.Menu>
-            {#each items as item, i}
-              <Sidebar.MenuButton itemId={\`item-\${i}\`}>{item}</Sidebar.MenuButton>
-            {/each}
-          </Sidebar.Menu>
-        </Sidebar.Group>
-      </Sidebar.Content>
-    </Sidebar>
-    <main class="flex-1">
-      <button onclick={() => sidebar.scrollToItem('item-12', { align: 'center' })}>
-        Scroll to item 13
-      </button>
-    </main>
-  </Sidebar.Provider>
-{/snippet}
+  // Must live in a descendant of Sidebar.Provider: Svelte reads context at
+  // component init, so this call cannot sit in the provider's own file.
+  const sidebar = useSidebar();
+<\/script>
 
-<ScrollToItemDemo />`;
+<main class="flex flex-1 flex-col items-center justify-center gap-3 p-8 text-base text-kumo-subtle">
+  <p>Scroll a tagged item into view without touching the document scroll.</p>
+  <div class="flex flex-wrap justify-center gap-2">
+    <button onclick={() => sidebar.scrollToItem('item-0', { align: 'start' })}>First</button>
+    <button onclick={() => sidebar.scrollToItem('item-12', { align: 'center' })}>
+      Item 13 (center)
+    </button>
+    <button onclick={() => sidebar.scrollToItem('item-23', { align: 'end' })}>Last</button>
+  </div>
+</main>
+
+// File: App.svelte
+<script>
+  import { Sidebar } from '@dxd/kumo';
+  import ScrollToItemButtons from './ScrollToItemButtons.svelte';
+
+  const items = Array.from({ length: 24 }, (_, i) => \`Item \${i + 1}\`);
+<\/script>
+
+<Sidebar.Provider contained defaultOpen>
+  <Sidebar>
+    <Sidebar.Content>
+      <Sidebar.Group>
+        <Sidebar.GroupLabel>Items</Sidebar.GroupLabel>
+        <Sidebar.Menu>
+          {#each items as item, i (item)}
+            <Sidebar.MenuButton itemId={\`item-\${i}\`}>{item}</Sidebar.MenuButton>
+          {/each}
+        </Sidebar.Menu>
+      </Sidebar.Group>
+    </Sidebar.Content>
+  </Sidebar>
+  <ScrollToItemButtons />
+</Sidebar.Provider>`;
 
   const slidingViewsCode = `<script>
   import { Icon, Sidebar } from '@dxd/kumo';

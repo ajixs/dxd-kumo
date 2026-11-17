@@ -1647,6 +1647,194 @@ jadi popup selalu terbuka di bawah (atau di atas) trigger, tidak pernah menimpa
 trigger dengan opsi terpilih pas di atasnya. Halaman dokumen tetap memuat prosa
 upstream tentang fitur ini, ditambah catatan port yang terlihat.
 
+## Sidebar
+
+Panel navigasi dengan expand/collapse, resize, sheet mobile, dan transisi antar
+permukaan navigasi.
+
+```svelte
+<script>
+  import { Icon, Sidebar } from '@dxd/kumo';
+</script>
+
+{#snippet houseIcon()}<Icon name="house" size={16} />{/snippet}
+
+<Sidebar.Provider>
+  <Sidebar>
+    <Sidebar.Content>
+      <Sidebar.Group>
+        <Sidebar.GroupLabel>Overview</Sidebar.GroupLabel>
+        <Sidebar.Menu>
+          <Sidebar.MenuButton icon={houseIcon} active>Home</Sidebar.MenuButton>
+        </Sidebar.Menu>
+      </Sidebar.Group>
+    </Sidebar.Content>
+    <Sidebar.Footer>
+      <Sidebar.Trigger />
+    </Sidebar.Footer>
+  </Sidebar>
+  <main class="flex-1">Content</main>
+</Sidebar.Provider>
+```
+
+Bagian: `Provider`, `Sidebar`, `Header`, `Content`, `Group`, `GroupLabel`,
+`Menu`, `MenuButton`, `MenuItem`, `MenuSub`, `MenuSubButton`, `MenuChevron`,
+`Collapsible`, `CollapsibleTrigger`, `CollapsibleContent`, `Separator`,
+`Footer`, `Trigger`, `Close`, `ResizeHandle`, `Loading`, `SlidingViews`,
+`SlidingView`.
+
+### Provider
+
+| Prop | Nilai | Default |
+| --- | --- | --- |
+| `defaultOpen` | boolean | `true` |
+| `open` | boolean (`bind:open`) | — |
+| `onOpenChange` | `(open) => void` | — |
+| `onOpenChangeComplete` | `(open) => void` | — |
+| `side` | `left`, `right` | `left` |
+| `variant` | `sidebar`, `floating`, `inset` | `sidebar` |
+| `collapsible` | `icon`, `offcanvas`, `none` | `icon` |
+| `resizable` | boolean | `false` |
+| `defaultWidth` | number (px) | `260` |
+| `minWidth` / `maxWidth` | number (px) | `200` / `480` |
+| `peekable` | boolean | `false` |
+| `contained` | boolean | `false` |
+| `mobileBreakpoint` | number (px) | `768` |
+| `fullScreenOnMobile` | boolean | `false` |
+| `class` | string | `''` |
+
+- `onOpenChange` jalan setiap kali state berubah. `onOpenChangeComplete` jalan
+  setelah transisi benar-benar selesai, jadi pakai yang ini kalau perlu mengukur
+  layout atau men-scroll isi yang baru terbuka. Ia juga tetap jalan saat
+  `prefers-reduced-motion` mematikan animasinya.
+- `contained` membuat sidebar memakai `absolute` di dalam parent, bukan `fixed`
+  ke viewport. Wajib kalau sidebar-nya bukan shell satu halaman penuh.
+- `collapsible="icon"` menyisakan rail ikon 57px saat tertutup.
+  `"offcanvas"` menyembunyikan seluruhnya. `"none"` selalu terbuka.
+- `side="right"` menempelkan sidebar ke tepi kanan.
+- `peekable` membuat rail yang tertutup terbuka sementara saat di-hover, dan
+  `state` menjadi `"peeking"` selama itu. Rail-nya sendiri tetap selebar ikon;
+  panelnya yang meluas.
+- `resizable` menyalakan drag-to-resize. Tarik melewati `minWidth` untuk
+  menutup otomatis.
+
+### Lebar dan state
+
+- Lebar ditulis ke CSS variable `--sidebar-width` pada wrapper, jadi isi di
+  dalamnya bisa memakainya.
+- Atribut `data-state` bernilai `expanded`, `collapsed`, atau `peeking`.
+  `data-collapsible` dan `data-side` ikut terpasang. Pakai itu untuk styling
+  kondisional, bukan menebak dari lebar.
+
+### Menu
+
+| Bagian | Prop |
+| --- | --- |
+| `MenuButton` | `icon` (snippet), `active`, `tooltip`, `itemId`, `href` |
+| `MenuSubButton` | `active`, `href` |
+| `MenuItem` | `itemId` |
+| `GroupLabel` | `children` |
+
+- `MenuButton` merender `<a>` kalau diberi `href`, `<button>` kalau tidak.
+- `tooltip` menampilkan keterangan saat sidebar dalam mode ikon.
+- `itemId` adalah anchor untuk `scrollToItem`.
+
+### Trigger, Close, dan Loading
+
+- `<Sidebar.Trigger />` men-toggle buka/tutup, dengan `aria-label`
+  "Collapse sidebar" / "Expand sidebar".
+- `<Sidebar.Close />` menutup, untuk dipasang di header sheet mobile.
+- `<Sidebar.Loading />` menggantikan nav selama route atau permission belum
+  siap. Ia `role="status"` dengan `aria-label="Loading"` dan berisi baris
+  skeleton berbentuk nav.
+
+### Sliding Views
+
+```svelte
+<script>
+  import { Icon, Sidebar } from '@dxd/kumo';
+
+  let surface = $state('account');
+</script>
+
+{#snippet houseIcon()}<Icon name="house" size={16} />{/snippet}
+{#snippet gearIcon()}<Icon name="gear" size={16} />{/snippet}
+{#snippet globeIcon()}<Icon name="globe" size={16} />{/snippet}
+
+<Sidebar.Provider contained defaultOpen>
+  <Sidebar>
+    <Sidebar.SlidingViews activeKey={surface}>
+      <Sidebar.SlidingView value="account">
+        <Sidebar.Content>
+          <Sidebar.Group>
+            <Sidebar.GroupLabel>Account</Sidebar.GroupLabel>
+            <Sidebar.Menu>
+              <Sidebar.MenuButton icon={houseIcon} active>Home</Sidebar.MenuButton>
+              <Sidebar.MenuButton icon={gearIcon} onclick={() => (surface = 'zone')}>
+                Zone settings
+              </Sidebar.MenuButton>
+            </Sidebar.Menu>
+          </Sidebar.Group>
+        </Sidebar.Content>
+      </Sidebar.SlidingView>
+      <Sidebar.SlidingView value="zone">
+        <Sidebar.Content>
+          <Sidebar.Group>
+            <Sidebar.GroupLabel>Zone</Sidebar.GroupLabel>
+            <Sidebar.Menu>
+              <Sidebar.MenuButton icon={globeIcon} active>example.com</Sidebar.MenuButton>
+            </Sidebar.Menu>
+          </Sidebar.Group>
+        </Sidebar.Content>
+      </Sidebar.SlidingView>
+    </Sidebar.SlidingViews>
+  </Sidebar>
+</Sidebar.Provider>
+```
+
+View yang tidak aktif diberi `inert` dan `aria-hidden="true"`, dan transisinya
+horizontal. Ganti `surface` untuk berpindah view.
+
+### Scroll ke item
+
+```svelte
+<script>
+  import { Sidebar } from '@dxd/kumo';
+</script>
+
+<Sidebar.Provider>
+  <Sidebar>
+    <Sidebar.Content>
+      <Sidebar.Menu>
+        <Sidebar.MenuButton itemId="zero-trust" href="/zt">Zero Trust</Sidebar.MenuButton>
+      </Sidebar.Menu>
+    </Sidebar.Content>
+  </Sidebar>
+</Sidebar.Provider>
+```
+
+```js
+const sidebar = useSidebar();
+sidebar.scrollToItem('zero-trust', { align: 'center', behavior: 'smooth' });
+```
+
+`align`: `start`, `center`, `end`, atau `auto` (default, tidak melakukan apa-apa
+kalau item sudah terlihat). `behavior` default `auto` (instan). Menghormati
+`prefers-reduced-motion`.
+
+**`useSidebar()` harus dipanggil di komponen turunan `Sidebar.Provider`, bukan
+di file yang sama dengan provider-nya.** Svelte membaca context saat komponen
+diinisialisasi, jadi memanggilnya di file yang sama akan melempar
+`useSidebar must be used within a Sidebar.Provider`. Kalau butuh tombol yang
+memanggil `scrollToItem`, jadikan komponen terpisah.
+
+### Mobile
+
+Di bawah `mobileBreakpoint`, sidebar menjadi sheet: `<nav aria-label="Navigation">`
+yang meluncur masuk, plus backdrop yang memudar. Escape dan klik backdrop
+menutupnya. `fullScreenOnMobile` membuatnya selebar layar dan menghilangkan
+backdrop; pasangkan dengan `<Sidebar.Close />` di header.
+
 ## Tabs
 
 Tab bar dengan indicator yang bergeser dan scroll otomatis saat sempit.
@@ -1743,8 +1931,14 @@ Bagian: `Toasty` (provider + viewport) dan `useKumoToastManager()`.
 di layout, bukan di tiap halaman:
 
 ```svelte
+<script>
+  import { Toasty } from '@dxd/kumo';
+
+  let { children } = $props();
+</script>
+
 <Toasty>
-  <slot />
+  {@render children?.()}
 </Toasty>
 ```
 

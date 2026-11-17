@@ -16,6 +16,16 @@ import { compile } from 'svelte/compiler';
  *
  * Writes to `tests/.snippet-tmp/<Doc>/`, which is cleaned up per run, so several
  * of these can run concurrently for different docs.
+ *
+ * Multi-file listings
+ * -------------------
+ * A few patterns genuinely need two files — anything that calls a context hook
+ * such as `useSidebar()`, because Svelte reads context at component init and a
+ * snippet defined in the same file as its provider closes over the wrong one.
+ * Those snippets mark the split with a `// File: Name.svelte` line before each
+ * file. Every part is still checked for `<script>` and imports and is compiled;
+ * the last part is also rendered (it imports the earlier ones from disk). A
+ * single-file snippet is rendered exactly as before.
  */
 afterEach(cleanup);
 
@@ -45,29 +55,58 @@ describe.skipIf(!DOC)(`${DOC ?? 'no doc'} — snippets can be pasted and run`, (
     const problems = [];
     let rendered = 0;
 
+    /** Split a `// File: Name.svelte` listing into its parts. */
+    const partsOf = (code) => {
+      const marker = /^\/\/ File: (\S+)$/gm;
+      const hits = [...code.matchAll(marker)];
+      if (hits.length === 0) return [{ name: null, body: code }];
+      return hits.map((hit, n) => ({
+        name: hit[1],
+        body: code.slice(hit.index + hit[0].length, hits[n + 1]?.index ?? code.length).trim(),
+      }));
+    };
+
     for (const [i, code] of blocks.entries()) {
-      if (!code.includes('<script>')) {
-        problems.push(`#${i}: tidak ada <script> (fragmen)`);
-        continue;
+      const parts = partsOf(code);
+      let broken = false;
+
+      for (const part of parts) {
+        const label = part.name ? `#${i} ${part.name}` : `#${i}`;
+        if (!part.body.includes('<script>')) {
+          problems.push(`${label}: tidak ada <script> (fragmen)`);
+          broken = true;
+          continue;
+        }
+        const used = [...new Set([...part.body.matchAll(/<([A-Z][\w]*)/g)].map((m) => m[1]))];
+        const imported = [...part.body.matchAll(/import\s+\{([^}]*)\}\s+from/g)].flatMap((m) =>
+          m[1].split(',').map((x) => x.trim()).filter(Boolean)
+        );
+        const local = [...part.body.matchAll(/import\s+([A-Z]\w*)\s+from/g)].map((m) => m[1]);
+        const missing = used.filter((u) => !imported.includes(u) && !local.includes(u));
+        if (missing.length) problems.push(`${label}: import kurang ${missing.join(', ')}`);
+
+        try {
+          compile(part.body, { generate: 'client' });
+        } catch (e) {
+          problems.push(`${label}: gagal compile — ${e.message.split('\n')[0]}`);
+          broken = true;
+        }
       }
-      const used = [...new Set([...code.matchAll(/<([A-Z][\w]*)/g)].map((m) => m[1]))];
-      const imported = [...code.matchAll(/import\s+\{([^}]*)\}\s+from/g)].flatMap((m) =>
-        m[1].split(',').map((x) => x.trim()).filter(Boolean)
-      );
-      const missing = used.filter((u) => !imported.includes(u));
-      if (missing.length) problems.push(`#${i}: import kurang ${missing.join(', ')}`);
+
+      if (broken) continue;
+
+      // Write every part, then render the last one: in a multi-file listing it is
+      // the entry that imports the others by the names declared above.
+      let entry = null;
+      for (const [n, part] of parts.entries()) {
+        const name = part.name ?? `s${i}.svelte`;
+        const file = join(TMP, name);
+        writeFileSync(file, part.body + '\n');
+        if (n === parts.length - 1) entry = file;
+      }
 
       try {
-        compile(code, { generate: 'client' });
-      } catch (e) {
-        problems.push(`#${i}: gagal compile — ${e.message.split('\n')[0]}`);
-        continue;
-      }
-
-      const file = join(TMP, `s${i}.svelte`);
-      writeFileSync(file, code + '\n');
-      try {
-        const snippetMod = await import(`${file}?t=${Date.now()}`);
+        const snippetMod = await import(`${entry}?t=${Date.now()}`);
         const out = render(snippetMod.default);
         const nodes = out.container.querySelectorAll('*').length;
         if (nodes === 0) problems.push(`#${i}: render kosong (komponen tidak muncul)`);
