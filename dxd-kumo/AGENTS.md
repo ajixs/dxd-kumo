@@ -300,6 +300,13 @@ merender-nya. Lulus berarti pembaca benar-benar bisa menempelkannya. Ia menulis
 ke `tests/.snippet-tmp/<Doc>/` yang dibersihkan tiap jalan, jadi beberapa
 halaman bisa diverifikasi bersamaan.
 
+Beberapa pola memang butuh dua file, misalnya apa pun yang memanggil context
+hook seperti `useSidebar()`: Svelte membaca context saat komponen
+diinisialisasi, jadi snippet yang didefinisikan di file yang sama dengan
+provider-nya menutup context yang salah. Tandai pemisahnya dengan baris
+`// File: Nama.svelte` sebelum tiap file; verifier menulis semuanya lalu
+merender bagian terakhir.
+
 Cara menguji, dari yang paling lemah ke paling kuat:
 
 1. **Baca halaman yang dirender**, bukan file sumber. Snippet adalah template
