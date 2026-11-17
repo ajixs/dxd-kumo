@@ -74,8 +74,12 @@
       active && 'bg-(--sidebar-active-bg)',
       // When a child sub-button is active, do not show active styling on the parent trigger.
       'has-[[data-active]]:bg-transparent has-[[data-active]]:hover:bg-(--sidebar-active-bg)',
-      // Focus
+      // Focus. The background alone is not enough: it is the same fill used for
+      // the active page, so a keyboard user cannot tell "where my cursor is" from
+      // "which page I am on". A ring distinguishes the two, and it is drawn inside
+      // the item so it is never clipped by the sidebar's overflow.
       'focus:outline-none focus-visible:bg-(--sidebar-active-bg) focus-visible:text-kumo-strong',
+      'focus-visible:ring-2 focus-visible:ring-kumo-brand focus-visible:ring-inset',
       klass,
       className
     )
