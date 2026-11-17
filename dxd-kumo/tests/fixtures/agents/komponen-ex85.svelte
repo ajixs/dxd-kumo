@@ -1,7 +1,5 @@
 <script>
-  import { Switch } from '@dxd/kumo';
-
-  let aktif = $state(false);
+  import { Surface } from '@dxd/kumo';
 </script>
 
-<Switch label="Notifications" bind:checked={aktif} />
+<Surface class="rounded-lg p-4">Card content</Surface>

@@ -1041,6 +1041,122 @@ bukan Field itu. Snippet adalah closure dari komponen yang mendeklarasikannya.
 Komponen anak sungguhan (lihat `FieldContextProbe.svelte`) mendapat context yang
 benar.
 
+## Grid
+
+Tata letak kolom responsif. `Grid` membungkus, `GridItem` (atau `<Grid item>`)
+jadi anaknya.
+
+```svelte
+<script>
+  import { Grid, GridItem, LayerCard, Text } from '@dxd/kumo';
+</script>
+
+<Grid variant="2up" gap="base">
+  <GridItem>
+    <LayerCard class="rounded-lg p-4">
+      <Text bold>Item 1</Text>
+    </LayerCard>
+  </GridItem>
+  <GridItem>
+    <LayerCard class="rounded-lg p-4">
+      <Text bold>Item 2</Text>
+    </LayerCard>
+  </GridItem>
+</Grid>
+```
+
+| Prop | Nilai | Default |
+| --- | --- | --- |
+| `variant` | lihat tabel varian | `2up` |
+| `gap` | `none`, `sm`, `base`, `lg` | `base` |
+| `mobileDivider` | boolean (hanya `4up`) | `false` |
+| `item` | boolean | `false` |
+| `children` | snippet | — |
+| `class` | string | `''` |
+
+### Varian
+
+| Varian | Kolom |
+| --- | --- |
+| `2up` | 1 → 2 pada md |
+| `side-by-side` | selalu 2 |
+| `2-1` | 66% / 33% pada md |
+| `1-2` | 33% / 66% pada md |
+| `1-3up` | 1 → 3 pada lg |
+| `3up` | 1 → 2 → 3 |
+| `4up` | 1 → 2 → 3 → 4 |
+| `6up` | 2 → 3 → 4 → 6 |
+| `1-2-4up` | 1 → 2 → 4 |
+
+`2-1` dan `1-2` cocok untuk layout sidebar plus konten utama.
+
+### Gap
+
+| Nilai | Class |
+| --- | --- |
+| `none` | `gap-0` |
+| `sm` | `gap-3` |
+| `base` | `gap-2 md:gap-6 lg:gap-8` |
+| `lg` | `gap-8` |
+
+`base` adalah default, dan ia berubah per breakpoint.
+
+### GridItem atau `<Grid item>`
+
+Keduanya menghasilkan markup yang sama. `GridItem` hanya pembungkus tipis yang
+meneruskan props dan menyalakan `item`. Pakai mana pun yang lebih nyaman; snippet
+di halaman dokumen memakai `<Grid item>`.
+
+```svelte
+<script>
+  import { Grid, GridItem } from '@dxd/kumo';
+</script>
+
+<!-- bentuk 1 -->
+<Grid variant="2up">
+  <GridItem>isi</GridItem>
+</Grid>
+
+<!-- bentuk 2 -->
+<Grid variant="2up">
+  <Grid item>isi</Grid>
+</Grid>
+```
+
+Anak boleh diberi `class` sendiri; ia di-merge, jadi
+`<GridItem class="col-span-2">` benar-benar membentang dua kolom.
+
+### mobileDivider
+
+```svelte
+<script>
+  import { Grid, GridItem } from '@dxd/kumo';
+</script>
+
+<Grid variant="4up" gap="sm" mobileDivider>
+  <GridItem>1</GridItem>
+  <GridItem>2</GridItem>
+  <GridItem>3</GridItem>
+  <GridItem>4</GridItem>
+</Grid>
+```
+
+Menambahkan border bawah pada tiap item di layar kecil, lalu menghapusnya mulai
+`md` ke atas. **Hanya berlaku untuk varian `4up`.** Di varian lain prop ini
+diabaikan tanpa peringatan.
+
+### Grid bersarang
+
+Grid di dalam item membaca variannya sendiri, bukan varian induknya. Jadi grid
+3up di dalam grid 2up tetap 3 kolom.
+
+### Catatan untuk penulis dokumen
+
+Halaman Grid menulis snippet-nya sebagai template literal inline, bukan konstanta
+terpisah. Setiap snippet **wajib** menyertakan blok `<script>` dengan import
+lengkap; tanpa itu pembaca mendapat `Grid is not defined`. Dijaga
+`tests/grid-audit.test.js`.
+
 ## Input
 
 `Input` meneruskan atribut HTML apa pun ke `<input>` di dalamnya, termasuk

@@ -1,7 +1,13 @@
 <script>
-  import { DatePicker } from '@dxd/kumo';
-
-  let date = $state(undefined);
+  import { Grid, GridItem } from '@dxd/kumo';
 </script>
 
-<DatePicker mode="single" bind:selected={date} />
+<!-- bentuk 1 -->
+<Grid variant="2up">
+  <GridItem>isi</GridItem>
+</Grid>
+
+<!-- bentuk 2 -->
+<Grid variant="2up">
+  <Grid item>isi</Grid>
+</Grid>

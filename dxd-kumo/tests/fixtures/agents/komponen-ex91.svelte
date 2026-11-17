@@ -1,5 +1,9 @@
 <script>
-  import { Text } from '@dxd/kumo';
+  import { TagInput } from '@dxd/kumo';
 </script>
 
-<Text>Your content here</Text>
+<TagInput
+  label="Labels"
+  defaultValue={['frontend', 'priority']}
+  placeholder="Add a label"
+/>

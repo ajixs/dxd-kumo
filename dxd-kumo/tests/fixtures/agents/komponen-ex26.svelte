@@ -1,23 +1,10 @@
 <script>
-  import { Button, DatePicker, Icon, Popover } from '@dxd/kumo';
-
-  let date = $state(undefined);
+  import { Grid, GridItem } from '@dxd/kumo';
 </script>
 
-<Popover.Root>
-  <Popover.Trigger>
-    {#snippet render({ props })}
-      <Button {...props} variant="outline">
-        {#snippet icon()}
-          <Icon name="calendar" size={16} />
-        {/snippet}
-        {date ? date.toLocaleDateString() : 'Pick a date'}
-      </Button>
-    {/snippet}
-  </Popover.Trigger>
-  <Popover.Portal>
-    <Popover.Content class="p-3">
-      <DatePicker mode="single" bind:selected={date} />
-    </Popover.Content>
-  </Popover.Portal>
-</Popover.Root>
+<Grid variant="4up" gap="sm" mobileDivider>
+  <GridItem>1</GridItem>
+  <GridItem>2</GridItem>
+  <GridItem>3</GridItem>
+  <GridItem>4</GridItem>
+</Grid>

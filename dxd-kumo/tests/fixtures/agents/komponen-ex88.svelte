@@ -1,9 +1,7 @@
 <script>
-  import { TagInput } from '@dxd/kumo';
+  import { Switch } from '@dxd/kumo';
+
+  let aktif = $state(false);
 </script>
 
-<TagInput
-  label="Labels"
-  defaultValue={['frontend', 'priority']}
-  placeholder="Add a label"
-/>
+<Switch label="Notifications" bind:checked={aktif} />

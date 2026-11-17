@@ -1,17 +1,19 @@
 <script>
-  import { Button, LayerDialog } from '@dxd/kumo';
+  import { Combobox, Toolbar, TOOLBAR_CONTROL_STYLES, cn } from '@dxd/kumo';
+
+  const items = ['All records', 'Active', 'Paused'];
 </script>
 
-<LayerDialog.Root>
-  <LayerDialog.Trigger>
-    {#snippet render({ props })}<Button {...props}>Open settings</Button>{/snippet}
-  </LayerDialog.Trigger>
-  <LayerDialog.Content>
-    <LayerDialog.Title>Configure hostname</LayerDialog.Title>
-    <LayerDialog.Description>Saved changes apply immediately.</LayerDialog.Description>
-    <LayerDialog.Body>Form goes here.</LayerDialog.Body>
-    <LayerDialog.Actions>
-      <LayerDialog.Action>Save hostname</LayerDialog.Action>
-    </LayerDialog.Actions>
-  </LayerDialog.Content>
-</LayerDialog.Root>
+<Toolbar aria-label="Filter">
+  <Combobox items={items}>
+    <Combobox.TriggerInput
+      aria-label="Filter records"
+      class={cn(TOOLBAR_CONTROL_STYLES, 'flex-1')}
+    />
+    <Combobox.Content>
+      <Combobox.List>
+        {#snippet children(item)}<Combobox.Item value={item}>{item}</Combobox.Item>{/snippet}
+      </Combobox.List>
+    </Combobox.Content>
+  </Combobox>
+</Toolbar>
