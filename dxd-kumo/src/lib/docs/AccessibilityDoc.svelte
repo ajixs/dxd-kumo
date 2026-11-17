@@ -36,6 +36,24 @@
   Additionally, some components provide props like <code>initialFocus</code> and
   <code>finalFocus</code>, to configure focus management.
 </p>
+<!--
+  Correction note. `initialFocus` and `finalFocus` do not exist in this package —
+  and they do not exist upstream either (grep over original/packages/kumo/src
+  finds zero occurrences). Copying the sentence verbatim would send a reader
+  looking for props that were never implemented. The upstream sentence is kept so
+  the page still matches the reference, and the real API is named below it.
+-->
+<div class="my-4 rounded-md border border-kumo-line bg-kumo-control p-4 text-sm text-kumo-subtle">
+  <strong class="text-kumo-default">Note for this port:</strong> <code>initialFocus</code>
+  and <code>finalFocus</code> are not implemented in this package — they are not
+  implemented upstream either. Focus management here comes from bits-ui, and the
+  focus-related props that do exist are:
+  <ul class="mt-2 list-disc pl-5">
+    <li><code>Tabs</code>: <code>activateOnFocus</code> — selecting a tab on arrow-key focus</li>
+    <li><code>Sidebar</code>: <code>shouldRestoreFocus</code> — returning focus after the mobile sheet closes</li>
+    <li><code>Toolbar</code>: <code>focusableWhenDisabled</code> — keeping a disabled control in the arrow-key order</li>
+  </ul>
+</div>
 <p>
   While Kumo components manage focus, it's the developer's responsibility to
   visually indicate focus. This is typically handled by styling the
@@ -77,6 +95,34 @@
   spectrum of browsers, devices, platforms, screen readers, and environments to
   ensure accessibility across different user contexts.
 </p>
+<!--
+  Correction note. The paragraph above describes Cloudflare's testing of the
+  React library. This port has not been tested on that spectrum, and claiming it
+  would be false. What this package actually verifies is listed instead.
+-->
+<div class="my-4 rounded-md border border-kumo-line bg-kumo-control p-4 text-sm text-kumo-subtle">
+  <strong class="text-kumo-default">Note for this port:</strong> the paragraph above
+  describes the testing done on the upstream React library. This package has not been
+  tested across that spectrum. What it does verify:
+  <ul class="mt-2 list-disc pl-5">
+    <li>
+      A jsdom suite that renders every component and asserts roles, accessible names,
+      <code>aria-*</code> state, and keyboard handlers.
+    </li>
+    <li>
+      A real-browser layout pass (<code>npm run test:layout</code>) over the documented
+      routes at 320, 390, 1023, 1024 and 1280px, which also fails on runtime errors.
+    </li>
+    <li>
+      Manual keyboard and screen-reader checks while auditing each component page.
+    </li>
+  </ul>
+  <p class="mt-2">
+    It has <strong>not</strong> been tested with JAWS, NVDA, VoiceOver or TalkBack, on
+    iOS or Android, or on Firefox and Safari. Treat the accessibility support as
+    "verified in Chromium plus structural checks", not as certified.
+  </p>
+</div>
 
 <hr />
 
