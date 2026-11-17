@@ -139,6 +139,21 @@ describe.skipIf(!DOC)(`${DOC ?? 'no doc'} — snippets can be pasted and run`, (
         if (n === parts.length - 1) entry = file;
       }
 
+      // A snippet may import a local stylesheet the reader is expected to create
+      // (`import './app.css'` — the Installation page documents that file right
+      // above the snippet). The import is CORRECT; it just cannot resolve inside
+      // the temp dir. Stub any relative CSS import that does not exist, rather
+      // than reporting a false failure. Only `.css` and only relative paths, so a
+      // genuinely missing component import is still caught.
+      for (const match of code.matchAll(/from\s+['"](\.\/[^'"]+\.css)['"]/g)) {
+        const target = join(TMP, match[1]);
+        if (!existsSync(target)) writeFileSync(target, '/* stub for snippet verification */\n');
+      }
+      for (const match of code.matchAll(/import\s+['"](\.\/[^'"]+\.css)['"]/g)) {
+        const target = join(TMP, match[1]);
+        if (!existsSync(target)) writeFileSync(target, '/* stub for snippet verification */\n');
+      }
+
       try {
         const snippetMod = await import(`${entry}?t=${Date.now()}`);
         const out = render(snippetMod.default);
