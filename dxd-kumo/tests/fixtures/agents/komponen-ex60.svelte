@@ -1,11 +1,9 @@
 <script>
-  import { Button, Tooltip, TooltipProvider } from '@dxd/kumo';
+  import { Switch } from '@dxd/kumo';
 </script>
 
-{#snippet child({ props })}
-  <Button {...props} shape="square" aria-label="Add">+</Button>
-{/snippet}
-
-<TooltipProvider>
-  <Tooltip content="Add new item" {child} />
-</TooltipProvider>
+<Switch.Group>
+  <Switch.Legend class="sr-only">Notification settings</Switch.Legend>
+  <Switch.Item label="Email notifications" />
+  <Switch.Item label="SMS notifications" />
+</Switch.Group>

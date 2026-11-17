@@ -95,18 +95,28 @@ describe('Slider', () => {
     expect(slider).toHaveAttribute('aria-valuenow', '80');
   });
 
-  it('men-render thumb label dengan nilai yang diformat (percent 0-100 scale)', () => {
+  it('men-render thumb label dengan nilai yang diformat (percent)', () => {
+    // Nilai diformat APA ADANYA, sama seperti upstream
+    // (`new Intl.NumberFormat(locale, format)`). `Intl` percent memang memakan
+    // fraksi 0-1, jadi skala 0-1 adalah yang dipakai dokumentasi.
+    //
+    // Test ini dulu memakai min=0 max=100 defaultValue=75 dan mengharap "75%",
+    // yang berarti port membagi nilai dengan 100 lebih dulu. Pembagian itu tidak
+    // ada di upstream dan membuat demo resmi di halaman (min=0 max=1,
+    // value=0.25) menampilkan "0%" bukan "25%". Aturannya dihapus, dan test-nya
+    // mengikuti skala yang benar-benar dipakai dokumentasi.
     const { container } = render(Slider, {
       props: {
         min: 0,
-        max: 100,
-        defaultValue: 75,
+        max: 1,
+        step: 0.05,
+        defaultValue: 0.25,
         format: { style: 'percent', maximumFractionDigits: 0 }
       }
     });
     const output = container.querySelector('output');
     expect(output).toBeInTheDocument();
-    expect(output?.textContent).toBe('75%');
+    expect(output?.textContent).toBe('25%');
   });
 
   it('men-render thumb label nilai mentah bila tanpa format', () => {

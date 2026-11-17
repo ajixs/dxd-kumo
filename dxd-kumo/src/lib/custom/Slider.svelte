@@ -70,13 +70,19 @@
   const textSize = $derived(size === 'sm' ? 'text-xs' : 'text-sm');
 
   /** Format a single thumb value for the badge below the thumb. */
+  // `format` shapes the visible badge AND the announced value. Without
+  // aria-valuetext the thumb announces the raw number (0.25) while the badge
+  // reads "25%", which contradicts this page's own Accessibility note that each
+  // thumb announces its formatted value.
   function formatValue(v) {
     if (!format) return v;
     if (typeof format === 'function') return format(v);
-    // Kumo's slider values are percentages on a 0–100 scale, while
-    // Intl.NumberFormat percent expects a 0–1 fraction.
-    const number = format.style === 'percent' ? Number(v) / 100 : Number(v);
-    return new Intl.NumberFormat(undefined, format).format(number);
+    // Format the value as given, exactly like upstream's
+    // `new Intl.NumberFormat(locale, format)`. Dividing a `percent` value by 100
+    // here used to turn the documented demo (min=0 max=1, value 0.25) into
+    // "0%" instead of "25%": with a 0-1 scale the value is already the fraction
+    // Intl expects, and with a 0-100 scale upstream would print 4000% anyway.
+    return new Intl.NumberFormat(undefined, format).format(Number(v));
   }
 
   const ariaLabel = $derived(ariaLabelProp ?? (typeof label === 'string' ? label : 'Slider'));
@@ -136,8 +142,15 @@
           )}
         />
         {#each thumbItems as thumb (thumb.index)}
+          <!-- The element carrying role="slider" is the THUMB, so the
+               accessible name has to live here. Putting aria-label on Root only
+               labels a plain <span> with no role, which left every thumb
+               unnamed — measured: role="slider" with aria-label null. Upstream
+               passes getAriaLabel to BaseSlider.Thumb for the same reason. -->
           <BitsSlider.Thumb
             index={thumb.index}
+            aria-label={ariaLabel}
+            aria-valuetext={formatValue(thumb.value)}
             class={cn(
               'group h-full cursor-grab outline-none',
               'has-focus-visible:ring-2 has-focus-visible:ring-kumo-focus has-focus-visible:outline-hidden',

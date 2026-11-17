@@ -2271,6 +2271,95 @@ yang meluncur masuk, plus backdrop yang memudar. Escape dan klik backdrop
 menutupnya. `fullScreenOnMobile` membuatnya selebar layar dan menghilangkan
 backdrop; pasangkan dengan `<Sidebar.Close />` di header.
 
+## Slider
+
+Slider satu nilai atau rentang, dengan badge nilai di bawah tiap thumb.
+
+```svelte
+<script>
+  import { Slider } from '@dxd/kumo';
+</script>
+
+<Slider label="Volume" min={0} max={100} defaultValue={40} />
+```
+
+| Prop | Nilai | Default |
+| --- | --- | --- |
+| `label` | string | — |
+| `aria-label` | string | jatuh ke `label`, lalu `'Slider'` |
+| `value` | number atau number[] | — |
+| `defaultValue` | number atau number[] | `0` |
+| `onValueChange` | `(value) => void` | — |
+| `min` / `max` | number | `0` / `100` |
+| `step` | number | `1` |
+| `format` | objek `Intl.NumberFormat` atau fungsi | — |
+| `size` | `sm`, `base` | `base` |
+| `orientation` | `horizontal`, `vertical` | `horizontal` |
+| `dir` | `ltr`, `rtl` | `ltr` |
+| `thumbPositioning` | `auto`, `contain`, `exact` | `auto` |
+| `disabled` | boolean | `false` |
+| `class` | string | `''` |
+
+### Satu nilai vs rentang
+
+Bentuk `defaultValue` menentukan jumlah thumb: angka menghasilkan satu thumb,
+array menghasilkan satu thumb per elemen.
+
+```svelte
+<Slider label="Price range" defaultValue={[25, 75]} />
+```
+
+### Nama aksesibel
+
+Elemen yang ber-`role="slider"` adalah **thumb**-nya, jadi nama harus sampai ke
+sana. Komponen ini memasangnya sendiri di tiap thumb:
+
+- `aria-label` kalau diberikan,
+- kalau tidak, `label`,
+- kalau tidak ada keduanya, `'Slider'`.
+
+Tanpa `label` yang terlihat, berikan `aria-label` supaya jelas apa yang diatur.
+
+### Nilai yang dibacakan
+
+`aria-valuetext` diisi hasil `format`, jadi yang diumumkan screen reader sama
+dengan yang tampil di badge. Tanpa `format`, nilainya mentah.
+
+```svelte
+<Slider
+  label="Sampling rate"
+  min={0}
+  max={1}
+  step={0.05}
+  defaultValue={0.25}
+  format={{ style: 'percent' }}
+/>
+```
+
+Contoh di atas menampilkan `25%`, dengan label min `0%` dan max `100%`.
+
+**Nilai diformat apa adanya, tidak dibagi 100.** `Intl` dengan
+`style: 'percent'` memang memakan fraksi 0-1, jadi pakai skala 0-1 untuk
+persen. Ini sama seperti acuan. `format` juga menerima fungsi:
+
+```svelte
+<Slider label="Suhu" defaultValue={20} format={(v) => `${v} derajat`} />
+```
+
+### Keyboard
+
+- Panah kiri/kanan (atau atas/bawah) menggeser satu `step`.
+- `Home` ke `min`, `End` ke `max`.
+- `Page Up` / `Page Down` melompat lebih jauh.
+- Pada rentang, tiap thumb bergerak sendiri dan tidak melewati thumb lainnya.
+
+### Ukuran dan keadaan
+
+- `size="sm"` untuk layout padat: thumb 18px, `base` 26px.
+- `disabled` memberi `aria-disabled="true"` dan `tabindex="-1"` pada thumb.
+- Badge nilai dan label min/max diberi `aria-hidden`, karena thumb sudah
+  mengumumkan nilainya sendiri.
+
 ## Switch
 
 Sakelar nyala/mati. Untuk satu opsi boolean, bukan sekumpulan pilihan (itu

@@ -1,14 +1,7 @@
 <script>
-  import { Button, Toasty, useKumoToastManager } from '@dxd/kumo';
+  import { Switch } from '@dxd/kumo';
 
-  const toastManager = useKumoToastManager();
+  let aktif = $state(false);
 </script>
 
-<Button
-  onclick={() =>
-    toastManager.add({ title: 'Settings saved', description: 'Changes apply immediately.' })}
->
-  Save
-</Button>
-
-<Toasty />
+<Switch label="Notifications" bind:checked={aktif} />
