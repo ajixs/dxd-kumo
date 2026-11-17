@@ -32,6 +32,36 @@ pnpm --filter @cloudflare/kumo-figma build
 <h1>Figma Resources</h1>
 <p>Generate Figma components from Kumo definitions using the Figma plugin.</p>
 
+<!--
+  THE WHOLE PAGE IS UNRUNNABLE HERE, AND IT NEVER SAID SO.
+
+  Measured against this package: there is no `packages/kumo-figma/`, no
+  `kumo-figma` package in node_modules, no `figma:sync` script, no
+  `component-registry.json`, and no `.env.example`. Every command on this page
+  starts with `pnpm --filter @cloudflare/kumo-figma`, a workspace that does not
+  exist in this repo (which is not a pnpm workspace at all).
+
+  Kept verbatim for parity — it is genuinely useful if you also work in the
+  upstream monorepo — but the reader has to be told up front, not after six failed
+  commands. A single banner at the top is better than a warning per snippet,
+  because the whole page is affected.
+-->
+<div class="my-6 rounded-lg border-2 border-kumo-warning-tint bg-kumo-warning-tint/40 p-4 text-sm text-kumo-default">
+  <strong>This page does not apply to this package.</strong> The Figma plugin lives in
+  the upstream monorepo at <code>packages/kumo-figma/</code>. It is <strong>not part of
+  <code>@dxd/kumo</code></strong> and nothing on this page can be run from here. There is no
+  <code>packages/</code> directory, no <code>kumo-figma</code> package, no
+  <code>figma:sync</code> script and no <code>component-registry.json</code>. The page is kept
+  as reference for contributors who also work in the upstream repository.
+  <p class="mt-3">
+    <strong>What this package does give you:</strong> design tokens that a Figma file can
+    consume. <code>src/tokens.css</code> holds all 64 tokens, and
+    <code>npm run catalog:tokens</code> regenerates
+    <code>src/lib/docs/color-tokens.js</code> from it. If you want the tokens in Figma, read
+    them from there rather than running the plugin.
+  </p>
+</div>
+
 <h2>Kumo Figma Plugin</h2>
 <p>
   The Kumo Figma plugin generates production-quality Figma components directly
