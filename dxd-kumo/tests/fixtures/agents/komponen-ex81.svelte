@@ -1,11 +1,15 @@
 <script>
-  import { Button, Tooltip, TooltipProvider } from '@dxd/kumo';
+  import { Text } from '@dxd/kumo';
 </script>
 
-{#snippet child({ props })}
-  <Button {...props} shape="square" aria-label="Add">+</Button>
-{/snippet}
+<!-- Judul halaman -->
+<Text variant="heading" size="lg" as="h1">Page Title</Text>
 
-<TooltipProvider>
-  <Tooltip content="Add new item" {child} />
-</TooltipProvider>
+<!-- Judul section -->
+<Text variant="heading" as="h2">Section Title</Text>
+
+<!-- Label kartu yang besar dan tebal, TAPI bukan heading -->
+<Text variant="heading" size="lg" as="span">Big bold card label</Text>
+
+<!-- Tampilan besar, semantik kecil -->
+<Text variant="heading" size="lg" as="h3">Visually large, but semantically h3</Text>

@@ -1,5 +1,11 @@
 <script>
-  import { SensitiveInput } from '@dxd/kumo';
+  import { Radio } from '@dxd/kumo';
+
+  let prefs = $state('email');
 </script>
 
-<SensitiveInput label="Secret" defaultValue="my-secret-key" />
+<Radio.Group value={prefs} onValueChange={(v) => (prefs = v)}>
+  <Radio.Legend class="sr-only">Notification preference</Radio.Legend>
+  <Radio.Item label="Email" value="email" />
+  <Radio.Item label="SMS" value="sms" />
+</Radio.Group>

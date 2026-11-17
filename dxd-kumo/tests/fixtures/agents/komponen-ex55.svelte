@@ -1,11 +1,17 @@
 <script>
-  import { Radio } from '@dxd/kumo';
-
-  let prefs = $state('email');
+  import { Button, LayerDialog } from '@dxd/kumo';
 </script>
 
-<Radio.Group value={prefs} onValueChange={(v) => (prefs = v)}>
-  <Radio.Legend class="sr-only">Notification preference</Radio.Legend>
-  <Radio.Item label="Email" value="email" />
-  <Radio.Item label="SMS" value="sms" />
-</Radio.Group>
+<LayerDialog.Root>
+  <LayerDialog.Trigger>
+    {#snippet render({ props })}<Button {...props}>Open settings</Button>{/snippet}
+  </LayerDialog.Trigger>
+  <LayerDialog.Content>
+    <LayerDialog.Title>Configure hostname</LayerDialog.Title>
+    <LayerDialog.Description>Saved changes apply immediately.</LayerDialog.Description>
+    <LayerDialog.Body>Form goes here.</LayerDialog.Body>
+    <LayerDialog.Actions>
+      <LayerDialog.Action>Save hostname</LayerDialog.Action>
+    </LayerDialog.Actions>
+  </LayerDialog.Content>
+</LayerDialog.Root>

@@ -1757,7 +1757,138 @@ Menampilkan teks "(optional)" abu-abu setelah label. Ganti teksnya dengan
 Lewat komponen form, pakai `required={false}`. Itu yang meneruskan ke
 `showOptional`.
 
-### Tooltip
+### Toolbar
+
+Deretan kontrol yang tampil sebagai satu kartu bergabung, dengan navigasi panah.
+
+```svelte
+<script>
+  import { Toolbar } from '@dxd/kumo';
+</script>
+
+<Toolbar aria-label="Actions">
+  <Toolbar.Button icon="upload-simple" aria-label="Upload" />
+  <Toolbar.Button icon="download-simple" aria-label="Download" />
+</Toolbar>
+```
+
+| Prop | Nilai | Default |
+| --- | --- | --- |
+| `children` | snippet | — |
+| `size` | `xs`, `sm`, `base`, `lg` (deprecated) | `base` |
+| `class` | string | `''` |
+
+### Bagian-bagiannya
+
+| Bagian | Isi |
+| --- | --- |
+| `Toolbar.Button` | Tombol dengan gaya toolbar (quiet). Punya `focusableWhenDisabled`. |
+| `Toolbar.Link` | `LinkButton` bergaya toolbar, ikut navigasi panah. |
+| `Toolbar.Input` | Input bergaya toolbar. Punya `focusableWhenDisabled`. |
+| `Toolbar.InputGroup` | Meneruskan props ke `InputGroup` dengan ukuran toolbar. |
+
+Semua bagian memakai `size="base"` kecuali kamu mengubahnya lewat Toolbar.
+
+### Navigasi keyboard
+
+- Root merender `role="toolbar"`. Beri `aria-label` supaya punya nama aksesibel.
+- **Tepat satu item** berada di urutan Tab (`tabindex="0"`); sisanya `-1`.
+- Panah kiri/kanan berpindah dan **membungkus** di ujung. `Home` dan `End`
+  melompat ke ujung.
+- Pada input teks, panah **tidak** langsung memindah fokus. Fokus baru pindah
+  saat kursor sudah berada di batas teks (akhir untuk panah kanan, awal untuk
+  panah kiri). Jadi mengetik lalu menggeser kursor tetap normal.
+- Saat popup Select atau Combobox terbuka, panah menggerakkan pilihan popup,
+  bukan fokus toolbar.
+
+### Tombol nonaktif
+
+```svelte
+<script>
+  import { Toolbar } from '@dxd/kumo';
+</script>
+
+<Toolbar aria-label="Actions">
+  <Toolbar.Button icon="trash" aria-label="Delete" disabled />
+</Toolbar>
+```
+
+Default `focusableWhenDisabled` adalah `true`: tombol memakai `aria-disabled`
+dan **tetap** ada di urutan panah, jadi pengguna keyboard tidak kehilangan
+posisinya. Set `focusableWhenDisabled={false}` kalau kamu ingin tombol benar-benar
+dilewati — saat itu ia memakai atribut `disabled` native.
+
+### Menggabungkan Select dan Combobox
+
+Tidak ada prop `render` seperti di React. Sebagai gantinya, beri kontrol itu
+konstanta `TOOLBAR_CONTROL_STYLES`:
+
+```svelte
+<script>
+  import { Select, Toolbar, TOOLBAR_CONTROL_STYLES } from '@dxd/kumo';
+</script>
+
+<Toolbar aria-label="Sort">
+  <Toolbar.Button icon="funnel-simple">Filter</Toolbar.Button>
+  <Select
+    aria-label="Sort records"
+    defaultValue="name"
+    items={{ name: 'Name', created: 'Created date' }}
+    class={TOOLBAR_CONTROL_STYLES}
+  />
+</Toolbar>
+```
+
+Konstanta itu menghapus border, ring, dan shadow milik kontrol sehingga Toolbar
+yang menjadi satu-satunya kartu. Ia juga membawa `z-2` saat fokus, supaya ring
+fokus tidak terpotong border tetangganya.
+
+**Jangan menyalin isi konstanta itu ke dalam `class`.** Class-nya panjang dan
+sudah pernah disalin sebagian, sehingga bagian z-index hilang tanpa ketahuan.
+Impor konstantanya.
+
+Untuk Combobox, gabungkan dengan class layout-mu memakai `cn`:
+
+```svelte
+<script>
+  import { Combobox, Toolbar, TOOLBAR_CONTROL_STYLES, cn } from '@dxd/kumo';
+
+  const items = ['All records', 'Active', 'Paused'];
+</script>
+
+<Toolbar aria-label="Filter">
+  <Combobox items={items}>
+    <Combobox.TriggerInput
+      aria-label="Filter records"
+      class={cn(TOOLBAR_CONTROL_STYLES, 'flex-1')}
+    />
+    <Combobox.Content>
+      <Combobox.List>
+        {#snippet children(item)}<Combobox.Item value={item}>{item}</Combobox.Item>{/snippet}
+      </Combobox.List>
+    </Combobox.Content>
+  </Combobox>
+</Toolbar>
+```
+
+### Yang membedakan port ini dari React
+
+**Select atau Combobox tanpa `TOOLBAR_CONTROL_STYLES` tetap ikut urutan panah.**
+Versi React bisa menahan ini karena ia menyisipkan `Toolbar.Button` sungguhan
+lewat prop `render`. Port ini menurunkan urutan roving dari DOM yang dirender,
+jadi setiap anak yang bisa difokus ikut serta. Yang diatur konstanta itu murni
+tampilan: tanpa konstanta, kontrol mempertahankan border dan ring-nya sendiri
+sehingga terlihat sebagai kontrol terpisah di dalam grup.
+
+Kalau kamu butuh sebuah kontrol **tidak** ikut panah, jangan andalkan konstanta.
+Bungkus kontrol itu di luar `Toolbar`.
+
+### Border bergabung
+
+Item pertama mendapat sudut kiri membulat, item terakhir sudut kanan, dan item
+di antaranya berbagi border 1px. Kamu tidak perlu mengatur ini sendiri.
+
+## Tooltip
 
 ```svelte
 <Label tooltip="This field is mandatory">Username</Label>

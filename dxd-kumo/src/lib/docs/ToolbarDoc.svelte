@@ -3,6 +3,7 @@
   // packages/kumo-docs-astro/src/pages/components/toolbar.mdx (+ ToolbarDemo.tsx).
   import Toolbar from '../custom/toolbar-compound.js';
   import { TOOLBAR_CONTROL_STYLES } from '../custom/toolbar-variants.js';
+  import { cn } from '../../utils/cn.js';
   import InputGroupAddon from '../custom/InputGroupAddon.svelte';
   import InputGroupInput from '../custom/InputGroupInput.svelte';
   import InputGroupSuffix from '../custom/InputGroupSuffix.svelte';
@@ -31,7 +32,7 @@
 </Toolbar>`;
 
   const selectCode = `<script>
-  import { Select, Toolbar } from '@dxd/kumo';
+  import { Select, Toolbar, TOOLBAR_CONTROL_STYLES } from '@dxd/kumo';
 <\/script>
 
 <Toolbar>
@@ -40,7 +41,7 @@
     aria-label="Sort records"
     defaultValue="name"
     items={{ name: "Name", created: "Created date", status: "Status" }}
-    class="relative min-w-0 rounded-none border-0 bg-transparent shadow-none ring-0"
+    class={TOOLBAR_CONTROL_STYLES}
   />
   <Toolbar.Button icon="gear-six" aria-label="View settings" />
 </Toolbar>`;
@@ -142,7 +143,7 @@
 </Toolbar>`;
 
   const selectCompositionCode = `<script>
-  import { Select, Toolbar } from '@dxd/kumo';
+  import { Select, Toolbar, TOOLBAR_CONTROL_STYLES } from '@dxd/kumo';
 <\/script>
 
 <Toolbar>
@@ -150,12 +151,12 @@
     aria-label="Sort records"
     disabled
     items={{ name: "Name" }}
-    class="relative min-w-0 rounded-none border-0 bg-transparent shadow-none ring-0"
+    class={TOOLBAR_CONTROL_STYLES}
   />
 </Toolbar>`;
 
   const comboboxCompositionCode = `<script>
-  import { Combobox, Toolbar } from '@dxd/kumo';
+  import { Combobox, Toolbar, TOOLBAR_CONTROL_STYLES } from '@dxd/kumo';
 
   const items = ['All records', 'Active', 'Paused', 'Failed'];
 <\/script>
@@ -164,7 +165,7 @@
   <Combobox items={items}>
     <Combobox.TriggerInput
       aria-label="Filter records"
-      class="relative min-w-0 rounded-none border-0 bg-transparent shadow-none ring-0"
+      class={TOOLBAR_CONTROL_STYLES}
     />
     <Combobox.Content>
       <Combobox.List>
@@ -216,6 +217,7 @@
 <Snippet code={usageCode} lang="svelte" />
 
 <h2>Behavior</h2>
+<p>Toolbar item components intentionally own grouped control presentation:</p>
 <ul>
   <li>Every <code>Toolbar.*</code> control uses the <code>base</code> size by default.</li>
   <li>
@@ -236,8 +238,17 @@
   </li>
   <li>Adjacent toolbar items share borders and only the Toolbar's outer corners are rounded.</li>
   <li>
-    A Select or Combobox rendered without the toolbar control classes keeps its standalone
-    presentation and does not join the toolbar's roving focus order.
+    Select and Combobox retain their value behavior, popup portals, filtering, and form
+    inputs while joining toolbar arrow-key navigation.
+  </li>
+  <li>
+    <strong>Note for this port:</strong> a Select or Combobox rendered <em>without</em> the
+    toolbar control classes still joins the roving focus order. The React version gates
+    focus participation on a <code>render</code> prop that swaps in a real
+    <code>Toolbar.Button</code>, but this port derives the roving order from the rendered
+    DOM, so any focusable child participates.
+    What the classes control is purely visual: without them the control keeps its own
+    border, ring, and shadow and reads as a separate control sitting inside the group.
   </li>
 </ul>
 
@@ -282,7 +293,7 @@
     <Combobox items={comboboxItems}>
       <Combobox.TriggerInput
         aria-label="Filter status"
-        class="flex-1"
+        class={cn(TOOLBAR_CONTROL_STYLES, 'flex-1')}
         placeholder="Filter status…"
       />
       <Combobox.Content>

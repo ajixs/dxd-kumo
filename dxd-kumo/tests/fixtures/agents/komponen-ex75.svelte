@@ -1,12 +1,8 @@
 <script>
-  import { Tabs } from '@dxd/kumo';
-
-  const tabs = [
-    { value: 'overview', label: 'Overview' },
-    { value: 'settings', label: 'Settings' },
-  ];
-
-  let active = $state('overview');
+  import { Switch } from '@dxd/kumo';
 </script>
 
-<Tabs {tabs} bind:value={active} />
+<Switch.Group legend="Notification settings">
+  <Switch.Item label="Email notifications" />
+  <Switch.Item label="SMS notifications" />
+</Switch.Group>

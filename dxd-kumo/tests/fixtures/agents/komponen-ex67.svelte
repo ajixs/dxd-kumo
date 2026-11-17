@@ -1,5 +1,5 @@
 <script>
-  import { Surface } from '@dxd/kumo';
+  import { Slider } from '@dxd/kumo';
 </script>
 
-<Surface class="rounded-lg p-4">Card content</Surface>
+<Slider label="Volume" min={0} max={100} defaultValue={40} />

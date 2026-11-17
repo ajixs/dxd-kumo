@@ -1,5 +1,5 @@
 <script>
-  import { Slider } from '@dxd/kumo';
+  import { SensitiveInput } from '@dxd/kumo';
 </script>
 
-<Slider label="Volume" min={0} max={100} defaultValue={40} />
+<SensitiveInput label="Secret" defaultValue="my-secret-key" />

@@ -1,21 +1,19 @@
 <script>
-  import { Button, Popover } from '@dxd/kumo';
+  import { Combobox, Toolbar, TOOLBAR_CONTROL_STYLES, cn } from '@dxd/kumo';
+
+  const items = ['All records', 'Active', 'Paused'];
 </script>
 
-<Popover.Root>
-  <Popover.Trigger>
-    {#snippet render({ props })}<Button {...props}>Open</Button>{/snippet}
-  </Popover.Trigger>
-  <Popover.Portal>
-    <Popover.Positioner>
-      <Popover.Popup class="w-72">
-        <Popover.Arrow />
-        <Popover.Title>Notifications</Popover.Title>
-        <Popover.Description>You are all caught up.</Popover.Description>
-        <div class="mt-3">
-          <Popover.Close>Close</Popover.Close>
-        </div>
-      </Popover.Popup>
-    </Popover.Positioner>
-  </Popover.Portal>
-</Popover.Root>
+<Toolbar aria-label="Filter">
+  <Combobox items={items}>
+    <Combobox.TriggerInput
+      aria-label="Filter records"
+      class={cn(TOOLBAR_CONTROL_STYLES, 'flex-1')}
+    />
+    <Combobox.Content>
+      <Combobox.List>
+        {#snippet children(item)}<Combobox.Item value={item}>{item}</Combobox.Item>{/snippet}
+      </Combobox.List>
+    </Combobox.Content>
+  </Combobox>
+</Toolbar>
