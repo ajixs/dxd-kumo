@@ -3,5 +3,6 @@
 </script>
 
 <Toolbar aria-label="Actions">
-  <Toolbar.Button icon="trash" aria-label="Delete" disabled />
+  <Toolbar.Button icon="upload-simple" aria-label="Upload" />
+  <Toolbar.Button icon="download-simple" aria-label="Download" />
 </Toolbar>

@@ -1,16 +1,18 @@
 <script>
-  import { Collapsible } from '@dxd/kumo';
+  import { Button, Collapsible } from '@dxd/kumo';
 
-  const items = ['What is Kumo?', 'How do I install it?', 'Is it accessible?'];
-  let active = $state(0);
+  let open = $state(false);
 </script>
 
-{#each items as item, i (item)}
-  <Collapsible
-    open={active === i}
-    onOpenChange={(open) => (active = open ? i : -1)}
-  >
-    <Collapsible.DefaultTrigger>{item}</Collapsible.DefaultTrigger>
-    <Collapsible.DefaultPanel>{item}</Collapsible.DefaultPanel>
-  </Collapsible>
-{/each}
+<Collapsible.Root bind:open>
+  <Collapsible.Trigger>
+    {#snippet render(props)}
+      <Button variant="secondary" size="sm" {...props}>
+        {open ? 'Hide details' : 'Show details'}
+      </Button>
+    {/snippet}
+  </Collapsible.Trigger>
+  <Collapsible.Panel class="mt-3 rounded-lg bg-kumo-tint p-4">
+    Custom styled panel content.
+  </Collapsible.Panel>
+</Collapsible.Root>

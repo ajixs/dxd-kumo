@@ -1,7 +1,5 @@
 <script>
-  import { CodeHighlighted } from '@dxd/kumo';
-
-  const code = ['const a = 1;', 'const b = 2;'].join('\n');
+  import { Code } from '@dxd/kumo';
 </script>
 
-<CodeHighlighted {code} lang="ts" showLineNumbers showCopyButton />
+<Code code="const x = 1;" lang="ts" />

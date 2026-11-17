@@ -77,7 +77,7 @@
   let notes = $state('');
 </script>
 
-<h1>InputArea</h1>
+<h1>Input Area</h1>
 <p>A multi-line text input for longer content with built-in label, description, and error support.</p>
 
 <ComponentExample code={usage} controlled>

@@ -235,7 +235,7 @@ console.log(doubled);\`;
 <CodeHighlighted code="const x = 1;" lang="ts" />`;
 </script>
 
-<h1>CodeHighlighted</h1>
+<h1>Code Highlighted</h1>
 <p>Shiki-powered syntax highlighting for source code with lazy loading, light/dark themes, line numbers, highlighted lines, and copying.</p>
 
 <h2>Overview</h2>

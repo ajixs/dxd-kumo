@@ -28,7 +28,17 @@
   )}
   {...rest}
 >
-  <CloudflareLogo variant="glyph" color={color} class="h-4 w-auto" />
+  <!--
+    aria-hidden="true" is a deliberate addition. CloudflareLogo renders
+    <svg role="img" aria-label="Cloudflare logo">, so without this the link's
+    accessible name becomes "Cloudflare logo Powered by Cloudflare" — the glyph's
+    label prepended to the real text. Measured in the browser's accessibility
+    tree before the fix. Upstream has the same duplication
+    (cloudflare-logo.tsx:278 puts the labelled glyph inside the labelled link).
+    The glyph here is decorative: the text beside it already says "Powered by
+    Cloudflare", so the image adds nothing and must not be announced.
+  -->
+  <CloudflareLogo variant="glyph" color={color} class="h-4 w-auto" aria-hidden="true" />
   <span>
     Powered by <span class="font-semibold">Cloudflare</span>
   </span>

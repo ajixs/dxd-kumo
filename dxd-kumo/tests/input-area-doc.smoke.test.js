@@ -8,7 +8,10 @@ describe('InputArea docs page', () => {
   it('renders every documented section', () => {
     render(InputAreaDoc);
 
-    expect(screen.getByRole('heading', { level: 1, name: 'InputArea' })).toBeInTheDocument();
+    // Spaced, like every other multi-word page title here. Upstream titles the
+    // page "InputArea" (the identifier); the divergence is recorded with the
+    // other five in tests/page-title-casing.test.js.
+    expect(screen.getByRole('heading', { level: 1, name: 'Input Area' })).toBeInTheDocument();
 
     for (const heading of [
       'Installation',

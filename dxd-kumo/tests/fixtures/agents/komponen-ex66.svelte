@@ -1,16 +1,20 @@
 <script>
   import { DropdownMenu } from '@dxd/kumo';
+
+  let language = $state('en');
 </script>
 
 <DropdownMenu.Root>
-  <DropdownMenu.Trigger>Open</DropdownMenu.Trigger>
-  <DropdownMenu.Portal>
-    <DropdownMenu.Positioner sideOffset={8}>
-      {#snippet child({ props })}
-        <DropdownMenu.Popup {...props} class="min-w-56">
-          <DropdownMenu.Item>Edit</DropdownMenu.Item>
-        </DropdownMenu.Popup>
-      {/snippet}
-    </DropdownMenu.Positioner>
-  </DropdownMenu.Portal>
+  <DropdownMenu.Trigger>Language</DropdownMenu.Trigger>
+  <DropdownMenu.Content>
+    <DropdownMenu.Sub>
+      <DropdownMenu.SubTrigger>Language</DropdownMenu.SubTrigger>
+      <DropdownMenu.SubContent>
+        <DropdownMenu.RadioGroup bind:value={language}>
+          <DropdownMenu.RadioItem value="en">English</DropdownMenu.RadioItem>
+          <DropdownMenu.RadioItem value="de">Deutsch</DropdownMenu.RadioItem>
+        </DropdownMenu.RadioGroup>
+      </DropdownMenu.SubContent>
+    </DropdownMenu.Sub>
+  </DropdownMenu.Content>
 </DropdownMenu.Root>

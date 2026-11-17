@@ -45,7 +45,7 @@ Komponen UI Svelte 5 (runes) di atas bits-ui, dipaketkan sebagai `@dxd/kumo`.
 | Halaman dokumen (hash route) | `src/lib/docs/*Doc.svelte` (69 file) |
 | Komponen pendukung dokumen | `src/lib/docs/*.svelte` (ComponentExample, Snippet, PropsTable, ColorTokenReference, …) |
 | Sumber props tiap halaman | `src/lib/docs/component-registry.js` (166 key) |
-| Test | `tests/*.test.js` (145 file) |
+| Test | `tests/*.test.js` (147 file) |
 | Snippet hasil tempel (fixture) | `tests/fixtures/pasted/*.svelte` (56, hasil generate) |
 | Token warna | `src/tokens.css` |
 | Daftar token (hasil generate) | `src/lib/docs/color-tokens.js` |
@@ -182,6 +182,7 @@ kalau butuh prop atau contoh satu komponen, buka ke sana.
 | `ChartLegend` | Entri legenda seri chart | `#charts` |
 | `Checkbox` | Kotak centang, tunggal dan bergrup | `#checkbox` |
 | `ClipboardText` | Teks read-only dengan tombol salin | `#clipboard-text` |
+| `CloudflareLogo` | Logo Cloudflare, glyph atau penuh | `#cloudflare-logo` |
 | `Code` | Tampilan kode polos tanpa highlighting (deprecated) | `#code` |
 | `CodeHighlighted` | Blok kode dengan syntax highlighting | `#code-highlighted` |
 | `Collapsible` | Disclosure dengan animasi tinggi | `#collapsible` |
@@ -208,6 +209,7 @@ kalau butuh prop atau contoh satu komponen, buka ke sana.
 | `PageHeader` | Header halaman: breadcrumbs, judul, tab, aksi | `#blocks/page-header` |
 | `Pagination` | Navigasi halaman dengan info rentang dan ukuran halaman | `#pagination` |
 | `Popover` | Panel mengambang dengan panah dan judul | `#popover` |
+| `PoweredByCloudflare` | Badge "Powered by Cloudflare" | `#cloudflare-logo` |
 | `Radio` | Pilihan eksklusif, termasuk tampilan kartu dan segmented | `#radio` |
 | `ResourceList` | Layout halaman daftar resource dengan sidebar | `#blocks/resource-list` |
 | `SankeyChart` | Diagram aliran node dan link | `#charts/sankey` |
@@ -401,6 +403,7 @@ Saat membandingkan halaman dokumen dengan acuan di `original/`:
 | Jumlah PropsTable | sama, **dan setiap target harus ada di registry** |
 | Isi demo | judul, teks, dan jumlah kontrol identik |
 | Prosa | disalin apa adanya, bukan diparafrase |
+| `<h1>` | **tidak** termasuk kontrak. Enam halaman upstream memakai nama komponen sebagai judul; di sini ditulis dengan spasi. Lihat `tests/page-title-casing.test.js` |
 | Snippet | keempat aturan snippet di atas |
 
 Jebakan yang sudah pernah menggigit:

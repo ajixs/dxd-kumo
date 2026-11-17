@@ -2,6 +2,6 @@
   import { Link } from '@dxd/kumo';
 </script>
 
-<Link href="https://cloudflare.com" target="_blank" rel="noopener noreferrer">
-  Visit Cloudflare <Link.ExternalIcon />
-</Link>
+<Link variant="inline" href="/docs">Inline</Link>
+<Link variant="current" href="/docs">Current</Link>
+<Link variant="plain" href="/docs">Plain</Link>

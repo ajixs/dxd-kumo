@@ -1,12 +1,7 @@
 <script>
-  import { Collapsible } from '@dxd/kumo';
+  import { CodeHighlighted } from '@dxd/kumo';
 
-  let open = $state(false);
+  const code = `const greeting = 'Hello, Kumo!';`;
 </script>
 
-<Collapsible.Root bind:open>
-  <Collapsible.DefaultTrigger>Show details</Collapsible.DefaultTrigger>
-  <Collapsible.DefaultPanel>
-    Content with border-left accent styling.
-  </Collapsible.DefaultPanel>
-</Collapsible.Root>
+<CodeHighlighted {code} lang="ts" />

@@ -1,5 +1,7 @@
 <script>
-  import { Code } from '@dxd/kumo';
+  import { CloudflareLogo } from '@dxd/kumo';
 </script>
 
-<Code code="const x = 1;" lang="ts" />
+<CloudflareLogo />
+<CloudflareLogo variant="glyph" class="h-6 w-auto" />
+<CloudflareLogo color="white" class="h-8 w-auto" />

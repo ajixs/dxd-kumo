@@ -197,7 +197,7 @@
 </InputGroup>`;
 </script>
 
-<h1>InputGroup</h1>
+<h1>Input Group</h1>
 <p>Compose inputs with addons, icons, buttons, and text for rich form fields.</p>
 
 <ComponentExample code={heroCode} controlled>

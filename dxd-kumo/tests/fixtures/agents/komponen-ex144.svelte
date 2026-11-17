@@ -1,16 +1,19 @@
 <script>
   import { TableOfContents } from '@dxd/kumo';
+
+  const headings = ['Introduction', 'Installation', 'Usage'];
+  let active = $state('Introduction');
 </script>
 
 <TableOfContents>
+  <TableOfContents.Title>On this page</TableOfContents.Title>
   <TableOfContents.List>
-    <TableOfContents.Item active href="#overview">Overview</TableOfContents.Item>
-    <TableOfContents.Group label="Examples" href="#examples">
-      <TableOfContents.Item href="#basic">Basic example</TableOfContents.Item>
-      <TableOfContents.Item href="#advanced">Advanced example</TableOfContents.Item>
-    </TableOfContents.Group>
-    <TableOfContents.Group label="Getting Started">
-      <TableOfContents.Item href="#install">Installation</TableOfContents.Item>
-    </TableOfContents.Group>
+    {#each headings as heading (heading)}
+      <TableOfContents.Item
+        active={heading === active}
+        onclick={() => (active = heading)}
+        class="cursor-pointer"
+      >{heading}</TableOfContents.Item>
+    {/each}
   </TableOfContents.List>
 </TableOfContents>

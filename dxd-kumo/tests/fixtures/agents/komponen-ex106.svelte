@@ -1,13 +1,14 @@
 <script>
-  import { Breadcrumbs, Button, PageHeader } from '@dxd/kumo';
+  import { Breadcrumbs, PageHeader } from '@dxd/kumo';
 
-  const tabs = [{ label: 'Overview', value: 'overview' }];
+  const tabs = [
+    { label: 'General', value: 'general' },
+    { label: 'Security', value: 'security' },
+  ];
 </script>
 
 {#snippet crumbs()}
   <Breadcrumbs items={[{ label: 'Home', href: '#' }]} />
 {/snippet}
 
-<PageHeader breadcrumbs={crumbs} {tabs} defaultTab="overview">
-  <Button variant="primary">Deploy</Button>
-</PageHeader>
+<PageHeader breadcrumbs={crumbs} {tabs} defaultTab="general" />

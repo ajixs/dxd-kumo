@@ -1108,6 +1108,101 @@ pernah terpotong. Demo di dokumen membungkusnya dengan `class="w-80"` atau
 baru, lakukan hal yang sama, dan pastikan snippet menampilkan pembungkus yang
 sama.
 
+## CloudflareLogo
+
+Logo Cloudflare resmi, dalam varian glyph dan logo penuh, plus badge "Powered by
+Cloudflare".
+
+```svelte
+<script>
+  import { CloudflareLogo } from '@dxd/kumo';
+</script>
+
+<CloudflareLogo />
+<CloudflareLogo variant="glyph" class="h-6 w-auto" />
+<CloudflareLogo color="white" class="h-8 w-auto" />
+```
+
+| Prop | Nilai | Default |
+| --- | --- | --- |
+| `variant` | `full`, `glyph` | `full` |
+| `color` | `color`, `white`, `black` | `color` |
+| `class` | string | `''` |
+
+- `variant="full"` menampilkan cloud plus wordmark. `variant="glyph"` hanya
+  cloud-nya.
+- `color="color"` memakai oranye dan kuning brand. `color="white"` dan
+  `color="black"` memakai `currentColor`, jadi warnanya mengikuti teks di
+  sekitarnya dan ikut mode gelap.
+- Ukuran diatur lewat `class` (`h-6 w-auto`), bukan prop `size`. Rasio aspek
+  kedua varian berbeda, jadi selalu sertakan `w-auto`.
+
+### Aksesibilitas
+
+SVG-nya `role="img"` dengan `aria-label="Cloudflare logo"`. Jadi logo yang
+berdiri sendiri diumumkan.
+
+**Tapi kalau logo diletakkan di samping teks yang sudah menyebut Cloudflare,
+tandai `aria-hidden="true"`.** Contohnya `PoweredByCloudflare`, yang sudah
+berisi teks "Powered by Cloudflare". Tanpa itu nama aksesibel link-nya menjadi
+"Cloudflare logo Powered by Cloudflare" — dekorasinya diucapkan dulu, lalu
+teksnya diulang.
+
+### Membuat SVG di luar Svelte
+
+`generateCloudflareLogoSvg()` mengembalikan string markup, berguna untuk
+menyalin ke clipboard atau menyisipkan ke HTML statis:
+
+```js
+import { generateCloudflareLogoSvg } from '@dxd/kumo';
+
+const full = generateCloudflareLogoSvg();
+const glyph = generateCloudflareLogoSvg({ variant: 'glyph' });
+```
+
+Hasilnya sudah membawa `role="img"` dan `aria-label`, jadi tetap terbaca screen
+reader saat disisipkan mentah.
+
+Tersedia juga di entry granular:
+
+```js
+import { generateCloudflareLogoSvg } from '@dxd/kumo/components/cloudflare-logo';
+```
+
+## PoweredByCloudflare
+
+Badge "Powered by Cloudflare" berupa tautan ke cloudflare.com.
+
+```svelte
+<script>
+  import { PoweredByCloudflare } from '@dxd/kumo';
+</script>
+
+<PoweredByCloudflare />
+<PoweredByCloudflare color="black" />
+<PoweredByCloudflare color="white" />
+```
+
+| Prop | Nilai | Default |
+| --- | --- | --- |
+| `color` | `color`, `black`, `white` | `color` |
+| `href` | string | `'https://www.cloudflare.com'` |
+| `class` | string | `''` |
+
+- Selalu membuka tab baru: `target="_blank"` dengan `rel="noopener noreferrer"`.
+- Glyph di dalamnya **`aria-hidden="true"`**, jadi yang diumumkan hanya teksnya:
+  "Powered by Cloudflare". Ini perbaikan yang disengaja; acuan React-nya
+  mengumumkan "Cloudflare logo Powered by Cloudflare".
+- Menerima atribut anchor standar lewat `...rest`.
+
+### Catatan tentang judul halaman
+
+Judul halaman ini di upstream adalah `CloudflareLogo` (camelCase, dari
+`frontmatter.title`). Di sini ditulis "Cloudflare logo". Enam halaman upstream
+memakai nama komponen sebagai judul; semuanya ditulis dengan spasi di port ini.
+Keputusan itu dicatat di `tests/page-title-casing.test.js`. Kontrak paritas di
+`AGENTS.md` mengatur `<h2>`/`<h3>`/`<h4>`, bukan `<h1>`.
+
 ## Code
 
 Tampilan kode tanpa syntax highlighting. **Deprecated** — pakai

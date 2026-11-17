@@ -1,5 +1,7 @@
 <script>
-  import { Code } from '@dxd/kumo';
+  import { PoweredByCloudflare } from '@dxd/kumo';
 </script>
 
-<Code.Block code="const greeting = 'Hello!';" lang="tsx" />
+<PoweredByCloudflare />
+<PoweredByCloudflare color="black" />
+<PoweredByCloudflare color="white" />
