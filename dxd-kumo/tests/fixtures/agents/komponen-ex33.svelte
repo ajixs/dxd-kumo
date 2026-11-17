@@ -1,7 +1,7 @@
 <script>
-  import { Icon } from '@dxd/kumo';
+  import { Field, Input } from '@dxd/kumo';
 </script>
 
-<Icon name="star" size={16} />
-<Icon name="star" size={24} />
-<Icon name="star" size={32} />
+<Field label="Email" description="Used for account notifications.">
+  <Input placeholder="you@example.com" />
+</Field>

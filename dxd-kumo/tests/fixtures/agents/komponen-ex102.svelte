@@ -1,21 +1,25 @@
 <script>
-  import { ResourceList, Surface } from '@dxd/kumo';
+  import { Button, Popover } from '@dxd/kumo';
+
+  // DOMRect baris tabel, diambil saat tombolnya diklik.
+  let rect = $state(null);
+  let open = $state(false);
+
+  function pick(event) {
+    rect = event.currentTarget.closest('tr').getBoundingClientRect();
+    open = true;
+  }
 </script>
 
-{#snippet usage()}
-  <Surface class="p-4">
-    <h3 class="mb-2 font-semibold">Quick Start</h3>
-    <p>Buat namespace pertamamu.</p>
-  </Surface>
-{/snippet}
+<Button onclick={pick}>Actions</Button>
 
-{#snippet extra()}
-  <Surface class="p-4">
-    <h3 class="mb-2 font-semibold">Learn More</h3>
-    <p>Baca dokumentasinya.</p>
-  </Surface>
-{/snippet}
-
-<ResourceList title="API Keys" description="Manage keys" {usage} additionalContent={extra}>
-  <p>Konten utama</p>
-</ResourceList>
+<Popover.Root bind:open>
+  <Popover.Portal>
+    <Popover.Positioner side="left" anchor={{ getBoundingClientRect: () => rect }}>
+      <Popover.Popup class="w-72">
+        <Popover.Title>Row actions</Popover.Title>
+        <Popover.Description>Anchored to the row, not to the button.</Popover.Description>
+      </Popover.Popup>
+    </Popover.Positioner>
+  </Popover.Portal>
+</Popover.Root>

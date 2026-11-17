@@ -1,14 +1,6 @@
 <script>
-  import { Checkbox } from '@dxd/kumo';
-
-  let preferences = $state(['email']);
+  import { ChartLegend } from '@dxd/kumo';
 </script>
 
-<Checkbox.Group
-  legend="Email preferences"
-  description="Choose how you'd like to receive updates"
-  bind:value={preferences}
->
-  <Checkbox.Item value="email" label="Email notifications" />
-  <Checkbox.Item value="sms" label="SMS notifications" />
-</Checkbox.Group>
+<ChartLegend name="P99" value="124" unit="ms" color="#F6821F" variant="large" />
+<ChartLegend name="P95" value="76" unit="ms" color="#3B82F6" variant="small" />

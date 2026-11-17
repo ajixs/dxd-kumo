@@ -1,7 +1,7 @@
 <script>
-  import { Link } from '@dxd/kumo';
+  import { Toolbar } from '@dxd/kumo';
 </script>
 
-<Link variant="inline" href="/docs">Inline</Link>
-<Link variant="current" href="/docs">Current</Link>
-<Link variant="plain" href="/docs">Plain</Link>
+<Toolbar aria-label="Actions">
+  <Toolbar.Button icon="trash" aria-label="Delete" disabled />
+</Toolbar>

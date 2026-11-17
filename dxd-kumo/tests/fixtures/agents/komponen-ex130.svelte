@@ -1,30 +1,25 @@
 <script>
-  import { TableOfContents, useTableOfContentsActiveId } from '@dxd/kumo';
+  import { Table } from '@dxd/kumo';
 
-  const headings = [
-    { slug: 'introduction', text: 'Introduction' },
-    { slug: 'usage', text: 'Usage' },
-    { slug: 'api-reference', text: 'API Reference' },
+  const rows = [
+    { id: '1', subject: 'Hello', from: 'a@example.com' },
+    { id: '2', subject: 'World', from: 'b@example.com' },
   ];
-
-  let container = $state(null);
-
-  const toc = useTableOfContentsActiveId({
-    ids: headings.map((h) => h.slug),
-    offset: 64,
-    root: () => container,
-  });
 </script>
 
-<TableOfContents>
-  <TableOfContents.Title>On this page</TableOfContents.Title>
-  <TableOfContents.List>
-    {#each headings as h (h.slug)}
-      <TableOfContents.Item
-        href={'#' + h.slug}
-        active={toc.activeId === h.slug}
-        onclick={() => toc.selectSection(h.slug)}
-      >{h.text}</TableOfContents.Item>
+<Table>
+  <Table.Header>
+    <Table.Row>
+      <Table.Head>Subject</Table.Head>
+      <Table.Head>From</Table.Head>
+    </Table.Row>
+  </Table.Header>
+  <Table.Body>
+    {#each rows as row (row.id)}
+      <Table.Row>
+        <Table.Cell>{row.subject}</Table.Cell>
+        <Table.Cell>{row.from}</Table.Cell>
+      </Table.Row>
     {/each}
-  </TableOfContents.List>
-</TableOfContents>
+  </Table.Body>
+</Table>

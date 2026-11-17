@@ -1,7 +1,16 @@
 <script>
-  import { SkeletonLine } from '@dxd/kumo';
+  import { ResourceList, Surface } from '@dxd/kumo';
 </script>
 
-<SkeletonLine minWidth={80} maxWidth={100} />
-<SkeletonLine minWidth={60} maxWidth={80} />
-<SkeletonLine minWidth={40} maxWidth={60} />
+{#snippet body()}
+  <Surface class="p-6">
+    <p>Daftar resource ada di sini.</p>
+  </Surface>
+{/snippet}
+
+<ResourceList
+  title="KV Namespaces"
+  description="Store key-value data globally with low-latency access"
+>
+  {@render body()}
+</ResourceList>

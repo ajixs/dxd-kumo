@@ -1,19 +1,9 @@
 <script>
-  import { TableOfContents } from '@dxd/kumo';
-
-  const headings = ['Introduction', 'Installation', 'Usage'];
-  let active = $state('Introduction');
+  import { Switch } from '@dxd/kumo';
 </script>
 
-<TableOfContents>
-  <TableOfContents.Title>On this page</TableOfContents.Title>
-  <TableOfContents.List>
-    {#each headings as heading (heading)}
-      <TableOfContents.Item
-        active={heading === active}
-        onclick={() => (active = heading)}
-        class="cursor-pointer"
-      >{heading}</TableOfContents.Item>
-    {/each}
-  </TableOfContents.List>
-</TableOfContents>
+<Switch.Group>
+  <Switch.Legend class="sr-only">Notification settings</Switch.Legend>
+  <Switch.Item label="Email notifications" />
+  <Switch.Item label="SMS notifications" />
+</Switch.Group>

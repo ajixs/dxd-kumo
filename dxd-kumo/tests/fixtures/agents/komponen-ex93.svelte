@@ -1,19 +1,5 @@
 <script>
-  import { Pagination } from '@dxd/kumo';
-
-  let page = $state(1);
-  let perPage = $state(25);
+  import { Meter } from '@dxd/kumo';
 </script>
 
-<Pagination page={page} setPage={(p) => (page = p)} {perPage} totalCount={500}>
-  <Pagination.Info />
-  <Pagination.Separator />
-  <Pagination.PageSize
-    value={perPage}
-    onChange={(size) => {
-      perPage = size;
-      page = 1;
-    }}
-  />
-  <Pagination.Controls />
-</Pagination>
+<Meter label="API requests" value={75} customValue="750 / 1,000" />

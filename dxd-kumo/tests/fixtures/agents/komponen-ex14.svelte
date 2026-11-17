@@ -1,7 +1,10 @@
 <script>
-  import { CodeHighlighted } from '@dxd/kumo';
+  import { GlobeMap } from '@dxd/kumo';
 
-  const code = ['const a = 1;', 'const b = 2;'].join('\n');
+  const markers = [
+    { name: 'San Francisco', latitude: 37.77, longitude: -122.42 },
+    { name: 'London', latitude: 51.51, longitude: -0.13 },
+  ];
 </script>
 
-<CodeHighlighted {code} lang="ts" showLineNumbers showCopyButton />
+<GlobeMap {markers} height={400} autoRotate />

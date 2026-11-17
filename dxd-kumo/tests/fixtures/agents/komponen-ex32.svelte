@@ -1,5 +1,10 @@
 <script>
-  import { Icon } from '@dxd/kumo';
+  import { Empty } from '@dxd/kumo';
 </script>
 
-<Icon name="bell" size={20} />
+{#snippet actions()}
+  <button type="button">Retry</button>
+  <button type="button">Go Back</button>
+{/snippet}
+
+<Empty title="No connection" description="Check your network." contents={actions} />

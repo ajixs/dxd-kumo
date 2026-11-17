@@ -1,13 +1,9 @@
 <script>
-  import { Grid, GridItem } from '@dxd/kumo';
+  import { Empty, Icon } from '@dxd/kumo';
 </script>
 
-<!-- bentuk 1 -->
-<Grid variant="2up">
-  <GridItem>isi</GridItem>
-</Grid>
+{#snippet dbIcon()}
+  <Icon name="database" size={48} />
+{/snippet}
 
-<!-- bentuk 2 -->
-<Grid variant="2up">
-  <Grid item>isi</Grid>
-</Grid>
+<Empty title="No databases" icon={dbIcon} />

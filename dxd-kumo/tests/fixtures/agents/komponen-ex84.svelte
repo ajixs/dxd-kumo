@@ -1,5 +1,7 @@
 <script>
-  import { Meter } from '@dxd/kumo';
+  import { Link } from '@dxd/kumo';
 </script>
 
-<Meter label="Storage used" value={65} />
+<Link href="https://cloudflare.com" target="_blank" rel="noopener noreferrer">
+  Visit Cloudflare <Link.ExternalIcon />
+</Link>

@@ -1,5 +1,8 @@
 <script>
-  import { Link } from '@dxd/kumo';
+  import { Toolbar } from '@dxd/kumo';
 </script>
 
-<Link href="/docs">Learn more</Link>
+<Toolbar aria-label="Actions">
+  <Toolbar.Button icon="upload-simple" aria-label="Upload" />
+  <Toolbar.Button icon="download-simple" aria-label="Download" />
+</Toolbar>

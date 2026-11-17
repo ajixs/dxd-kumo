@@ -1,9 +1,10 @@
 <script>
-  import { Toasty } from '@dxd/kumo';
-
-  let { children } = $props();
+  import { TableOfContents } from '@dxd/kumo';
 </script>
 
-<Toasty>
-  {@render children?.()}
-</Toasty>
+<TableOfContents.Item active>
+  Introduction
+  {#snippet render({ props, children })}
+    <button {...props} type="button">{@render children?.()}</button>
+  {/snippet}
+</TableOfContents.Item>

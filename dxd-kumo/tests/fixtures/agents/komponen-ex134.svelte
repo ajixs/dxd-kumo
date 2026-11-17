@@ -1,7 +1,19 @@
 <script>
-  import { Text } from '@dxd/kumo';
+  import { TableOfContents } from '@dxd/kumo';
+
+  const headings = ['Introduction', 'Installation', 'Usage'];
+  let active = $state('Introduction');
 </script>
 
-<div class="w-64">
-  <Text truncate>This is a long piece of text that will be truncated…</Text>
-</div>
+<TableOfContents>
+  <TableOfContents.Title>On this page</TableOfContents.Title>
+  <TableOfContents.List>
+    {#each headings as heading (heading)}
+      <TableOfContents.Item
+        active={heading === active}
+        onclick={() => (active = heading)}
+        class="cursor-pointer"
+      >{heading}</TableOfContents.Item>
+    {/each}
+  </TableOfContents.List>
+</TableOfContents>

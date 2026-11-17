@@ -1,7 +1,7 @@
 <script>
-  import { Icon } from '@dxd/kumo';
+  import { Field, Input } from '@dxd/kumo';
 </script>
 
-<Icon name="check" variant="success" />
-<Icon name="info" variant="primary" />
-<Icon name="warning" variant="danger" />
+<Field label="Email" error="Email wajib diisi">
+  <Input placeholder="you@example.com" />
+</Field>

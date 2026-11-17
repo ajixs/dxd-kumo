@@ -45,7 +45,7 @@ Komponen UI Svelte 5 (runes) di atas bits-ui, dipaketkan sebagai `@dxd/kumo`.
 | Halaman dokumen (hash route) | `src/lib/docs/*Doc.svelte` (69 file) |
 | Komponen pendukung dokumen | `src/lib/docs/*.svelte` (ComponentExample, Snippet, PropsTable, ColorTokenReference, …) |
 | Sumber props tiap halaman | `src/lib/docs/component-registry.js` (166 key) |
-| Test | `tests/*.test.js` (142 file) |
+| Test | `tests/*.test.js` (143 file) |
 | Snippet hasil tempel (fixture) | `tests/fixtures/pasted/*.svelte` (56, hasil generate) |
 | Token warna | `src/tokens.css` |
 | Daftar token (hasil generate) | `src/lib/docs/color-tokens.js` |
@@ -174,8 +174,12 @@ kalau butuh prop atau contoh satu komponen, buka ke sana.
 | `Badge` | Label status kecil | `#badge` |
 | `Banner` | Kotak pesan dengan ikon dan aksi | `#banner` |
 | `Breadcrumbs` | Jejak navigasi | `#breadcrumbs` |
+| `BubbleMap` | Peta dengan gelembung pada koordinat | `#charts/maps` |
+| `ChoroplethMap` | Peta dengan wilayah diwarnai nilai | `#charts/maps` |
 | `Button`, `LinkButton` | Tombol aksi dan tautan berbentuk tombol | `#button` |
 | `ButtonGroup` | Menggabungkan tombol jadi satu kontrol (split button) | `#button-group` |
+| `Chart` | Root ECharts wrapper | `#charts/custom` |
+| `ChartLegend` | Entri legenda seri chart | `#charts` |
 | `Checkbox` | Kotak centang, tunggal dan bergrup | `#checkbox` |
 | `ClipboardText` | Teks read-only dengan tombol salin | `#clipboard-text` |
 | `CodeHighlighted` | Blok kode dengan syntax highlighting | `#code-highlighted` |
@@ -188,6 +192,7 @@ kalau butuh prop atau contoh satu komponen, buka ke sana.
 | `DropdownMenu` | Menu konteks dengan submenu dan checkbox | `#dropdown` |
 | `Empty` | Keadaan kosong: ikon, judul, perintah, aksi | `#empty` |
 | `Field` | Pembungkus kontrol: label, deskripsi, error | `#field` |
+| `GlobeMap` | Bumi 3D dengan marker | `#charts/maps` |
 | `Grid` | Tata letak kolom responsif, dengan `GridItem` | `#grid` |
 | `Icon` | Ikon Phosphor lokal tanpa dependensi | `#icon` |
 | `InlineCopyText` | Kontrol salin ringkas untuk ID dan nilai pendek | `#inline-copy-text` |
@@ -204,6 +209,7 @@ kalau butuh prop atau contoh satu komponen, buka ke sana.
 | `Popover` | Panel mengambang dengan panah dan judul | `#popover` |
 | `Radio` | Pilihan eksklusif, termasuk tampilan kartu dan segmented | `#radio` |
 | `ResourceList` | Layout halaman daftar resource dengan sidebar | `#blocks/resource-list` |
+| `SankeyChart` | Diagram aliran node dan link | `#charts/sankey` |
 | `Select` | Dropdown pilihan tunggal atau ganda | `#select` |
 | `SensitiveInput` | Input nilai rahasia: tersamar, bisa dibuka dan disalin | `#sensitive-input` |
 | `Sidebar` | Panel navigasi dengan collapse, resize, dan sheet mobile | `#sidebar` |
@@ -216,6 +222,7 @@ kalau butuh prop atau contoh satu komponen, buka ke sana.
 | `Table` | Tabel semantik dengan seleksi baris dan kolom sticky | `#table` |
 | `TableOfContents` | Navigasi "on this page" dengan item aktif | `#table-of-contents` |
 | `TagInput` | Input berisi banyak nilai sebagai chip | `#tag-input` |
+| `TimeseriesChart` | Grafik deret waktu dengan marker dan threshold | `#charts/timeseries` |
 | `Toast` | Notifikasi pojok layar lewat manager | `#toast` |
 | `Toolbar` | Deretan kontrol bergabung dengan navigasi panah | `#toolbar` |
 | `Tooltip` | Keterangan saat hover atau fokus | `#tooltip` |

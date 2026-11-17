@@ -1,6 +1,5 @@
 <script>
-  import { SkeletonLine } from '@dxd/kumo';
+  import { SensitiveInput } from '@dxd/kumo';
 </script>
 
-<SkeletonLine blockHeight={48} />
-<SkeletonLine blockHeight="3rem" />
+<SensitiveInput label="Secret" defaultValue="my-secret-key" />

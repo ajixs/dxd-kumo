@@ -302,6 +302,386 @@ Untuk menggabungkan tombol yang **independen** (bar format, deretan aksi
 halaman), pakai `Toolbar`, bukan `ButtonGroup`. Toolbar punya semantik
 roaming-focus yang sengaja tidak dimiliki `ButtonGroup`.
 
+## Chart
+
+Root ECharts wrapper. Semua komponen chart lain berdiri di atas ini.
+
+```svelte
+<script>
+  import { Chart } from '@dxd/kumo';
+  import * as echarts from 'echarts/core';
+  import { BarChart } from 'echarts/charts';
+  import { GridComponent } from 'echarts/components';
+  import { CanvasRenderer } from 'echarts/renderers';
+
+  echarts.use([BarChart, GridComponent, CanvasRenderer]);
+
+  const options = {
+    xAxis: { type: 'category', data: ['A', 'B', 'C'] },
+    yAxis: { type: 'value' },
+    series: [{ type: 'bar', data: [10, 20, 15] }],
+  };
+</script>
+
+<Chart {echarts} {options} height={320} />
+```
+
+| Prop | Nilai | Default |
+| --- | --- | --- |
+| `echarts` | modul echarts yang sudah di-`use()` | — |
+| `options` | objek opsi ECharts | — |
+| `optionUpdateBehavior` | mode update opsi | — |
+| `isDarkMode` | boolean | `false` |
+| `height` | number (px) | — |
+| `aspectRatio` | number | — |
+| `onEvents` | `Record<string, Function>` | — |
+| `class` | string | `''` |
+
+**`echarts` wajib dioper sendiri.** Paket ini tidak mengimpor echarts untukmu.
+Daftarkan chart, komponen, dan renderer yang kamu pakai lewat `echarts.use([...])`
+sebelum merender.
+
+Kalau `height` dan `aspectRatio` sama-sama kosong, tinggi ditentukan oleh
+kontainer induk. Beri salah satunya supaya chart tidak kolaps jadi 0px.
+
+## ChartLegend
+
+Satu entri legenda: titik warna, nama seri, nilai, dan satuan.
+
+```svelte
+<script>
+  import { ChartLegend } from '@dxd/kumo';
+</script>
+
+<ChartLegend name="P99" value="124" unit="ms" color="#F6821F" variant="large" />
+<ChartLegend name="P95" value="76" unit="ms" color="#3B82F6" variant="small" />
+```
+
+| Prop | Nilai | Default |
+| --- | --- | --- |
+| `variant` | `large`, `small` | `small` |
+| `name` | string | — |
+| `color` | string (hex) | — |
+| `value` | string | — |
+| `unit` | string | — |
+| `inactive` | boolean | `false` |
+| `loading` | boolean | `false` |
+| `onClick` | function | — |
+| `class` | string | `''` |
+
+`inactive` meredupkan entri ke `opacity-50`. Kalau `onClick` diisi, entri jadi
+`role="button"`, `tabindex="0"`, dan merespons Enter serta Space.
+
+**Catatan untuk port ini:** acuan React hanya menyampaikan status aktif lewat
+`opacity-50`, tidak ada yang bisa dibaca screen reader. Di sini ditambahkan
+`aria-pressed={!inactive}`, dan hanya pada entri yang punya `onClick` — entri
+statis tidak punya status untuk dilaporkan.
+
+`loading` merender `SkeletonLine` sebagai placeholder.
+
+## TimeseriesChart
+
+Grafik deret waktu: garis atau batang, dengan marker, threshold, tooltip, dan
+legenda.
+
+```svelte
+<script>
+  import { TimeseriesChart } from '@dxd/kumo';
+  import * as echarts from 'echarts/core';
+  import { LineChart } from 'echarts/charts';
+  import { GridComponent, TooltipComponent } from 'echarts/components';
+  import { CanvasRenderer } from 'echarts/renderers';
+
+  echarts.use([LineChart, GridComponent, TooltipComponent, CanvasRenderer]);
+
+  const data = [
+    { timestamp: '2024-01-01T00:00:00Z', value: 12 },
+    { timestamp: '2024-01-01T01:00:00Z', value: 18 },
+  ];
+</script>
+
+<TimeseriesChart
+  {echarts}
+  {data}
+  height={300}
+  xAxisName="Time (UTC)"
+  yAxisName="Requests"
+/>
+```
+
+| Prop | Nilai | Default |
+| --- | --- | --- |
+| `echarts` | modul echarts | — |
+| `type` | `line`, `bar` | `line` |
+| `data` | array `{ timestamp, value }` | — |
+| `markers` | array marker referensi | — |
+| `thresholds` | array ambang | — |
+| `xAxisName` / `yAxisName` | string | — |
+| `height` | number | — |
+| `loading` | boolean | `false` |
+| `incomplete` | penanda data belum lengkap | — |
+| `enableLegendSelection` | boolean | — |
+| `gradient` | boolean | — |
+| `onTimeRangeChange` | function | — |
+| `isDarkMode` | boolean | `false` |
+| `ariaDescription` | string | — |
+
+Prop `tooltip*` mengatur tooltip: `tooltipValueFormat`, `tooltipTimestampFormat`,
+`tooltipFooter`, `tooltipMode`, `tooltipMaxItems`, `tooltipBoundary`,
+`tooltipFollowCursor`.
+
+Prop `xAxis*` dan `yAxis*` mengatur sumbu: `xAxisTickCount`,
+`xAxisHideLabelOverlap`, `xAxisTickFormat`, `yAxisTickFormat`,
+`yAxisTickLabelFormat`, `yAxisTickCount`, `yAxisMinInterval`.
+
+Saat `loading` bernilai true, chart tidak menggambar canvas; ia menandai
+kontainernya `aria-busy="true"`.
+
+## BubbleMap
+
+Peta dengan gelembung pada koordinat.
+
+```svelte
+<script>
+  import { BubbleMap } from '@dxd/kumo';
+  import * as echarts from 'echarts/core';
+  import { MapChart, ScatterChart } from 'echarts/charts';
+  import { TooltipComponent } from 'echarts/components';
+  import { CanvasRenderer } from 'echarts/renderers';
+
+  echarts.use([MapChart, ScatterChart, TooltipComponent, CanvasRenderer]);
+
+  // Bentuk minimal yang cukup untuk merender. Ganti dengan GeoJSON asli
+  // (misalnya Natural Earth) lewat fetch atau import.
+  const geoJson = {
+    type: 'FeatureCollection',
+    features: [
+      {
+        type: 'Feature',
+        properties: { name: 'Box' },
+        geometry: {
+          type: 'Polygon',
+          coordinates: [[[-20, -20], [20, -20], [20, 20], [-20, 20], [-20, -20]]],
+        },
+      },
+    ],
+  };
+
+  const locations = [
+    { city: 'San Francisco', lat: 37.77, lon: -122.42 },
+    { city: 'London', lat: 51.51, lon: -0.13 },
+  ];
+</script>
+
+<BubbleMap
+  {echarts}
+  {geoJson}
+  data={locations}
+  lng="lon"
+  lat="lat"
+  name="city"
+  value={() => 1}
+  minRadius={8}
+  maxRadius={8}
+  height={400}
+/>
+```
+
+| Prop | Nilai | Default |
+| --- | --- | --- |
+| `echarts` | modul echarts | — |
+| `geoJson` | objek GeoJSON | — |
+| `mapName` | string | — |
+| `data` | array baris | — |
+| `lng` / `lat` | nama kolom koordinat | — |
+| `value` / `name` | nama kolom atau fungsi | — |
+| `minRadius` / `maxRadius` | number | — |
+| `bubbleColor` / `bubbleBorderColor` | string | — |
+| `bubbleBorderWidth` | number | — |
+| `center` | `[x, y]` | — |
+| `zoom` / `roam` | number / boolean | — |
+| `projection` | nama proyeksi | — |
+| `showTooltip` | boolean | — |
+| `valueFormat` / `tooltipFormatter` | function | — |
+| `onBubbleHover` / `onBubbleClick` | function | — |
+| `aspectRatio` / `height` | number | — |
+| `class` | string | `''` |
+
+**`geoJson` harus kamu muat sendiri.** Komponen tidak mengambil data peta dari
+mana pun. Selama `geoJson` masih `null`, jangan render komponennya — bungkus
+dengan `{#if geoJson}`. Pola ini yang dipakai seluruh demo di halaman dokumen.
+
+## ChoroplethMap
+
+Peta dengan wilayah diwarnai menurut nilai.
+
+```svelte
+<script>
+  import { ChoroplethMap } from '@dxd/kumo';
+  import * as echarts from 'echarts/core';
+  import { MapChart } from 'echarts/charts';
+  import { TooltipComponent, VisualMapComponent } from 'echarts/components';
+  import { CanvasRenderer } from 'echarts/renderers';
+
+  echarts.use([MapChart, TooltipComponent, VisualMapComponent, CanvasRenderer]);
+
+  // `properties.name` inilah yang dicocokkan oleh `nameProperty`.
+  const geoJson = {
+    type: 'FeatureCollection',
+    features: [
+      {
+        type: 'Feature',
+        properties: { name: 'Germany' },
+        geometry: {
+          type: 'Polygon',
+          coordinates: [[[-20, -20], [20, -20], [20, 20], [-20, 20], [-20, -20]]],
+        },
+      },
+    ],
+  };
+
+  const data = [{ country: 'Germany', requests: 3100 }];
+</script>
+
+<ChoroplethMap
+  {echarts}
+  {geoJson}
+  {data}
+  name="country"
+  value="requests"
+  min={0}
+  max={5000}
+  height={400}
+/>
+```
+
+| Prop | Nilai | Default |
+| --- | --- | --- |
+| `echarts` | modul echarts | — |
+| `geoJson` | objek GeoJSON | — |
+| `data` | array baris | — |
+| `name` / `value` | nama kolom atau fungsi | — |
+| `nameProperty` | nama properti di GeoJSON | — |
+| `colorRange` | array warna | — |
+| `min` / `max` | number | — |
+| `noDataColor` | string | — |
+| `showLegend` / `showTooltip` | boolean | — |
+| `valueFormat` / `tooltipFormatter` | function | — |
+| `onRegionHover` / `onRegionClick` | function | — |
+| `center` / `zoom` / `roam` / `projection` | — | — |
+| `aspectRatio` / `height` | number | — |
+| `class` | string | `''` |
+
+`nameProperty` harus cocok dengan nama wilayah di GeoJSON-mu, kalau tidak semua
+wilayah jatuh ke `noDataColor`.
+
+## GlobeMap
+
+Bumi 3D dengan marker.
+
+```svelte
+<script>
+  import { GlobeMap } from '@dxd/kumo';
+
+  const markers = [
+    { name: 'San Francisco', latitude: 37.77, longitude: -122.42 },
+    { name: 'London', latitude: 51.51, longitude: -0.13 },
+  ];
+</script>
+
+<GlobeMap {markers} height={400} autoRotate />
+```
+
+| Prop | Nilai | Default |
+| --- | --- | --- |
+| `markers` | array `{ name, latitude, longitude }` | — |
+| `markerColor` / `markerRadius` | string / number | — |
+| `landColor` / `oceanColor` | string | — |
+| `landHatchSpacing` | number | — |
+| `showGraticule` | boolean | — |
+| `draggable` | boolean | — |
+| `autoRotate` | boolean | — |
+| `autoRotateSpeed` | number | — |
+| `defaultRotation` | `[longitude, latitude, roll]` | — |
+| `showTooltip` | boolean | — |
+| `onMarkerClick` / `onUserRotationChange` | function | — |
+| `ariaLabel` | string | — |
+| `height` | number | — |
+| `class` | string | `''` |
+
+`GlobeMap` tidak butuh `geoJson`: bentuk buminya sudah bawaan.
+
+**Bentuk marker GlobeMap berbeda dari BubbleMap.** GlobeMap memakai
+`{ name, latitude, longitude }`, sedangkan BubbleMap dan ChoroplethMap memakai
+nama kolom yang kamu tentukan sendiri lewat prop `lat`/`lng`/`name`. Menulis
+`{ lat, lon }` pada GlobeMap membuatnya melempar
+`Cannot read properties of undefined (reading 'toFixed')` — tidak ada validasi,
+jadi periksa nama field-nya kalau globe-mu kosong.
+
+## SankeyChart
+
+Diagram aliran: node dan link berbobot.
+
+```svelte
+<script>
+  import { SankeyChart } from '@dxd/kumo';
+  import * as echarts from 'echarts/core';
+  import { SankeyChart as EChartsSankey } from 'echarts/charts';
+  import { TooltipComponent } from 'echarts/components';
+  import { CanvasRenderer } from 'echarts/renderers';
+
+  echarts.use([EChartsSankey, TooltipComponent, CanvasRenderer]);
+
+  const nodes = [{ name: 'Requests' }, { name: 'Cache' }, { name: 'Origin' }];
+  const links = [
+    { source: 'Requests', target: 'Cache', value: 700 },
+    { source: 'Requests', target: 'Origin', value: 300 },
+  ];
+</script>
+
+<SankeyChart {echarts} {nodes} {links} height={350} />
+```
+
+| Prop | Nilai | Default |
+| --- | --- | --- |
+| `echarts` | modul echarts | — |
+| `nodes` | array `{ name }` | — |
+| `links` | array `{ source, target, value }` | — |
+| `height` | number | — |
+| `showNodeValues` | boolean | — |
+| `nodeLabelLayout` | mode label | — |
+| `formatValue` / `tooltipFormatter` | function | — |
+| `nodeWidth` / `nodePadding` | number | — |
+| `showTooltip` | boolean | — |
+| `defaultNodeColor` | string | — |
+| `left` / `right` | number | — |
+| `linkColor` / `linkOpacity` | string / number | — |
+| `onNodeClick` / `onLinkClick` | function | — |
+| `isDarkMode` | boolean | `false` |
+| `class` | string | `''` |
+
+## Warna chart
+
+Halaman `#charts/colors` mendokumentasikan palet chart. Sumbernya bukan
+`src/tokens.css` biasa, melainkan palet khusus chart yang dipakai lewat
+`isDarkMode` pada tiap komponen chart.
+
+### Catatan untuk penulis dokumen
+
+Semua snippet chart mengimpor `echarts`. Paket itu **memang dependency** repo ini
+(`package.json`), jadi snippet-nya bisa dan harus dirender oleh
+`tests/snippet-verify.test.js`.
+
+Verifier membedakan tiga hasil:
+
+- **rendered** — snippet benar-benar dirender.
+- **skipped (package not installed)** — paketnya tidak ada di `node_modules`.
+- **gated on runtime data** — snippet membungkus komponen dengan `{#if data}` dan
+  datanya datang dari `fetch` atau props. Merender kosong adalah perilaku yang
+  benar di jsdom. Ini **wajib** diverifikasi di browser sungguhan.
+
+Snippet yang tidak punya gate tapi merender kosong tetap dianggap gagal.
+
 ## Checkbox
 
 Kotak centang dengan label bawaan. Untuk kumpulan opsi, pakai

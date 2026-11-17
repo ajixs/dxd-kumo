@@ -1,12 +1,23 @@
 <script>
-  import { Select } from '@dxd/kumo';
+  import { Pagination } from '@dxd/kumo';
 
-  const fruits = [
-    { value: 'apple', label: 'Apple' },
-    { value: 'banana', label: 'Banana' },
-  ];
+  let page = $state(1);
+  let hasMore = $state(true);
 
-  let value = $state('apple');
+  // Replace with your own fetch: load page `page`, then update `hasMore`.
+  async function load(p) {
+    const res = await fetch('/api/events?cursor=' + p);
+    const data = await res.json();
+    hasMore = data.hasMore;
+  }
 </script>
 
-<Select label="Fruit" items={fruits} bind:value />
+<Pagination
+  {page}
+  setPage={(p) => {
+    page = p;
+    load(p);
+  }}
+  hasNextPage={hasMore}
+  text={({ page: current }) => 'Page ' + current}
+/>

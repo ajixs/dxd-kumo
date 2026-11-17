@@ -1,8 +1,12 @@
 <script>
-  import { Empty } from '@dxd/kumo';
+  import { Collapsible } from '@dxd/kumo';
+
+  let open = $state(false);
 </script>
 
-<Empty
-  title="No packages found"
-  description="Get started by installing your first package."
-/>
+<Collapsible.Root bind:open>
+  <Collapsible.DefaultTrigger>Show details</Collapsible.DefaultTrigger>
+  <Collapsible.DefaultPanel>
+    Content with border-left accent styling.
+  </Collapsible.DefaultPanel>
+</Collapsible.Root>

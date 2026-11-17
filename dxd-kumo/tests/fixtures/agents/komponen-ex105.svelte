@@ -1,39 +1,11 @@
 <script>
-  import { Icon, Sidebar } from '@dxd/kumo';
+  import { Radio } from '@dxd/kumo';
 
-  let surface = $state('account');
+  let size = $state(10);
 </script>
 
-{#snippet houseIcon()}<Icon name="house" size={16} />{/snippet}
-{#snippet gearIcon()}<Icon name="gear" size={16} />{/snippet}
-{#snippet globeIcon()}<Icon name="globe" size={16} />{/snippet}
-
-<Sidebar.Provider contained defaultOpen>
-  <Sidebar>
-    <Sidebar.SlidingViews activeKey={surface}>
-      <Sidebar.SlidingView value="account">
-        <Sidebar.Content>
-          <Sidebar.Group>
-            <Sidebar.GroupLabel>Account</Sidebar.GroupLabel>
-            <Sidebar.Menu>
-              <Sidebar.MenuButton icon={houseIcon} active>Home</Sidebar.MenuButton>
-              <Sidebar.MenuButton icon={gearIcon} onclick={() => (surface = 'zone')}>
-                Zone settings
-              </Sidebar.MenuButton>
-            </Sidebar.Menu>
-          </Sidebar.Group>
-        </Sidebar.Content>
-      </Sidebar.SlidingView>
-      <Sidebar.SlidingView value="zone">
-        <Sidebar.Content>
-          <Sidebar.Group>
-            <Sidebar.GroupLabel>Zone</Sidebar.GroupLabel>
-            <Sidebar.Menu>
-              <Sidebar.MenuButton icon={globeIcon} active>example.com</Sidebar.MenuButton>
-            </Sidebar.Menu>
-          </Sidebar.Group>
-        </Sidebar.Content>
-      </Sidebar.SlidingView>
-    </Sidebar.SlidingViews>
-  </Sidebar>
-</Sidebar.Provider>
+<Radio.Group legend="Items per page" value={size} onValueChange={(v) => (size = v)}>
+  <Radio.Item label="10" value={10} />
+  <Radio.Item label="25" value={25} />
+  <Radio.Item label="50" value={50} />
+</Radio.Group>

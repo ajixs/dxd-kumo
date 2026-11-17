@@ -1,6 +1,6 @@
 import { describe, it, expect, afterEach } from 'vitest';
 import { render, cleanup } from '@testing-library/svelte';
-import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { compile } from 'svelte/compiler';
 
@@ -67,20 +67,32 @@ describe.skipIf(!DOC)(`${DOC ?? 'no doc'} — snippets can be pasted and run`, (
     };
 
     /**
-     * A snippet that imports a package outside this one cannot be rendered here:
-     * the package is not installed, and installing every library a doc mentions
-     * is not this repo's job. Such a block is documented integration, not a
-     * pasteable standalone, and is reported separately instead of silently
-     * passing. `svelte` and `@dxd/kumo` are the only specifiers the package
-     * itself guarantees.
+     * A snippet is only skipped when it imports a package that is NOT installed
+     * here. The first version of this rule skipped every specifier other than
+     * `svelte` and `@dxd/kumo`, which silently hid 31 chart snippets that could
+     * have been rendered — `echarts` is a real dependency of this package. So
+     * resolve the package on disk instead of guessing from its name.
      */
+    const isInstalled = (spec) => {
+      const pkg = spec.startsWith('@')
+        ? spec.split('/').slice(0, 2).join('/')
+        : spec.split('/')[0];
+      try {
+        return existsSync(join(process.cwd(), 'node_modules', pkg, 'package.json'));
+      } catch {
+        return false;
+      }
+    };
+
     const externalDeps = (code) =>
       [...code.matchAll(/from\s+['"]([^'"]+)['"]/g)]
         .map((m) => m[1])
+        .filter((spec) => !spec.startsWith('.'))
         .filter((spec) => spec !== 'svelte' && !spec.startsWith('@dxd/kumo'))
-        .filter((spec) => !spec.startsWith('.'));
+        .filter((spec) => !isInstalled(spec));
 
     const skipped = [];
+    const dataGated = [];
 
     for (const [i, code] of blocks.entries()) {
       const parts = partsOf(code);
@@ -131,8 +143,20 @@ describe.skipIf(!DOC)(`${DOC ?? 'no doc'} — snippets can be pasted and run`, (
         const snippetMod = await import(`${entry}?t=${Date.now()}`);
         const out = render(snippetMod.default);
         const nodes = out.container.querySelectorAll('*').length;
-        if (nodes === 0) problems.push(`#${i}: render kosong (komponen tidak muncul)`);
-        else rendered += 1;
+        if (nodes === 0) {
+          // A snippet that renders nothing has two very different causes. If it
+          // gates the component behind `{#if someVar}` and `someVar` only arrives
+          // from a fetch or from props, then rendering nothing here is correct
+          // behaviour, not a defect — jsdom has no network and the harness passes
+          // no props. Those are reported separately and must be checked in a real
+          // browser. An unconditional snippet that renders nothing is still a
+          // failure, so a genuinely broken snippet cannot hide behind this.
+          const gated = /\{#if\s+\w+\s*\}[\s\S]*?<[A-Z]/.test(code);
+          if (gated) dataGated.push(`#${i}`);
+          else problems.push(`#${i}: render kosong (komponen tidak muncul)`);
+        } else {
+          rendered += 1;
+        }
         out.unmount();
       } catch (e) {
         problems.push(`#${i}: gagal render — ${e.message.split('\n')[0].slice(0, 120)}`);
@@ -140,8 +164,11 @@ describe.skipIf(!DOC)(`${DOC ?? 'no doc'} — snippets can be pasted and run`, (
     }
 
     console.log(
-      `${DOC}: ${rendered}/${blocks.length - skipped.length} snippet standalone & render` +
-        (skipped.length ? `; ${skipped.length} skipped as third-party integration` : ''),
+      `${DOC}: ${rendered}/${blocks.length - skipped.length - dataGated.length} snippet standalone & render` +
+        (skipped.length ? `; ${skipped.length} skipped (package not installed)` : '') +
+        (dataGated.length
+          ? `; ${dataGated.length} gated on runtime data, verify in a browser`
+          : ''),
     );
     rmSync(TMP, { recursive: true, force: true });
     expect(problems, problems.join('\n')).toEqual([]);

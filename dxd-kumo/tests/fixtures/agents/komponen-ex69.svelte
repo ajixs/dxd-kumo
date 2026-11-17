@@ -1,7 +1,10 @@
 <script>
-  import { Toolbar } from '@dxd/kumo';
+  import { Icon, InputGroup, InputGroupAddon, InputGroupInput } from '@dxd/kumo';
 </script>
 
-<Toolbar aria-label="Actions">
-  <Toolbar.Button icon="trash" aria-label="Delete" disabled />
-</Toolbar>
+<InputGroup label="Subdomain">
+  <InputGroupInput placeholder="my-worker" />
+  <InputGroupAddon align="end">
+    <Icon name="magnifying-glass" size={18} />
+  </InputGroupAddon>
+</InputGroup>

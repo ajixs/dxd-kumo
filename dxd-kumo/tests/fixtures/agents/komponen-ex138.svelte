@@ -1,9 +1,12 @@
 <script>
-  import { Button, Tooltip } from '@dxd/kumo';
+  import { Tabs } from '@dxd/kumo';
+
+  const tabs = [
+    { value: 'overview', label: 'Overview' },
+    { value: 'settings', label: 'Settings' },
+  ];
+
+  let active = $state('overview');
 </script>
 
-{#snippet child({ props })}
-  <Button {...props} variant="secondary">Near left edge</Button>
-{/snippet}
-
-<Tooltip content="Add new item" {child} />
+<Tabs {tabs} bind:value={active} />

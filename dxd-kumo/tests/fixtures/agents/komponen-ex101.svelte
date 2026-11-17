@@ -1,16 +1,21 @@
 <script>
-  import { ResourceList, Surface } from '@dxd/kumo';
+  import { Button, Popover } from '@dxd/kumo';
 </script>
 
-{#snippet body()}
-  <Surface class="p-6">
-    <p>Daftar resource ada di sini.</p>
-  </Surface>
-{/snippet}
-
-<ResourceList
-  title="KV Namespaces"
-  description="Store key-value data globally with low-latency access"
->
-  {@render body()}
-</ResourceList>
+<Popover.Root>
+  <Popover.Trigger>
+    {#snippet render({ props })}<Button {...props}>Open</Button>{/snippet}
+  </Popover.Trigger>
+  <Popover.Portal>
+    <Popover.Positioner>
+      <Popover.Popup class="w-72">
+        <Popover.Arrow />
+        <Popover.Title>Notifications</Popover.Title>
+        <Popover.Description>You are all caught up.</Popover.Description>
+        <div class="mt-3">
+          <Popover.Close>Close</Popover.Close>
+        </div>
+      </Popover.Popup>
+    </Popover.Positioner>
+  </Popover.Portal>
+</Popover.Root>

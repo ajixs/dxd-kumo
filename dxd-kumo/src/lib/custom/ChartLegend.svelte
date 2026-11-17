@@ -64,9 +64,19 @@
     </div>
   {/if}
 {:else}
+  <!--
+    aria-pressed is a deliberate addition. The item already behaves like a button
+    (role, tabindex, Enter/Space handling) and activating it changes which series
+    are shown, but the only signal was `opacity-50` on the other items — invisible
+    to a screen reader. Upstream has the same gap (chart/Legend.tsx:85). Measured
+    in the browser: activating P99 dims P95/P75/P50 to opacity 0.5 and announces
+    nothing. `aria-pressed={!inactive}` states it — and only for interactive
+    items, because a static legend entry has no state to report.
+  -->
   <div
     role="button"
     tabindex={onClick ? 0 : -1}
+    aria-pressed={onClick ? !inactive : undefined}
     class={cn(itemClass, onClick ? 'cursor-pointer' : '', className, klass)}
     onpointerenter={onPointerEnter}
     onpointerleave={onPointerLeave}

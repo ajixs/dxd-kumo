@@ -1,16 +1,14 @@
 <script>
-  import { Collapsible } from '@dxd/kumo';
+  import { Checkbox } from '@dxd/kumo';
 
-  const items = ['What is Kumo?', 'How do I install it?', 'Is it accessible?'];
-  let active = $state(0);
+  let preferences = $state(['email']);
 </script>
 
-{#each items as item, i (item)}
-  <Collapsible
-    open={active === i}
-    onOpenChange={(open) => (active = open ? i : -1)}
-  >
-    <Collapsible.DefaultTrigger>{item}</Collapsible.DefaultTrigger>
-    <Collapsible.DefaultPanel>{item}</Collapsible.DefaultPanel>
-  </Collapsible>
-{/each}
+<Checkbox.Group
+  legend="Email preferences"
+  description="Choose how you'd like to receive updates"
+  bind:value={preferences}
+>
+  <Checkbox.Item value="email" label="Email notifications" />
+  <Checkbox.Item value="sms" label="SMS notifications" />
+</Checkbox.Group>

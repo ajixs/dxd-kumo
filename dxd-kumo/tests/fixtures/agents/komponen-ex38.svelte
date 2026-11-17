@@ -1,13 +1,10 @@
 <script>
-  import { InlineCopyText } from '@dxd/kumo';
+  import { Grid, GridItem } from '@dxd/kumo';
 </script>
 
-{#snippet richContent()}
-  <span>Database ID: <strong>f86b3f10…</strong></span>
-{/snippet}
-
-<InlineCopyText
-  value="f86b3f10-32e9-4db7-ae95-84a1b2c3d4e5"
-  variant="body"
-  children={richContent}
-/>
+<Grid variant="4up" gap="sm" mobileDivider>
+  <GridItem>1</GridItem>
+  <GridItem>2</GridItem>
+  <GridItem>3</GridItem>
+  <GridItem>4</GridItem>
+</Grid>

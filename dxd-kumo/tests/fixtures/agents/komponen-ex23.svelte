@@ -1,9 +1,18 @@
 <script>
-  import { Empty, Icon } from '@dxd/kumo';
+  import { Button, Collapsible } from '@dxd/kumo';
+
+  let open = $state(false);
 </script>
 
-{#snippet dbIcon()}
-  <Icon name="database" size={48} />
-{/snippet}
-
-<Empty title="No databases" icon={dbIcon} />
+<Collapsible.Root bind:open>
+  <Collapsible.Trigger>
+    {#snippet render(props)}
+      <Button variant="secondary" size="sm" {...props}>
+        {open ? 'Hide details' : 'Show details'}
+      </Button>
+    {/snippet}
+  </Collapsible.Trigger>
+  <Collapsible.Panel class="mt-3 rounded-lg bg-kumo-tint p-4">
+    Custom styled panel content.
+  </Collapsible.Panel>
+</Collapsible.Root>

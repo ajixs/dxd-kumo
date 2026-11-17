@@ -1,10 +1,14 @@
 <script>
-  import { Radio } from '@dxd/kumo';
+  import { Breadcrumbs, PageHeader } from '@dxd/kumo';
 
-  let plan = $state('pro');
+  const tabs = [
+    { label: 'General', value: 'general' },
+    { label: 'Security', value: 'security' },
+  ];
 </script>
 
-<Radio.Group legend="Choose a plan" value={plan} onValueChange={(v) => (plan = v)}>
-  <Radio.Item label="Free" value="free" />
-  <Radio.Item label="Pro" value="pro" />
-</Radio.Group>
+{#snippet crumbs()}
+  <Breadcrumbs items={[{ label: 'Home', href: '#' }]} />
+{/snippet}
+
+<PageHeader breadcrumbs={crumbs} {tabs} defaultTab="general" />

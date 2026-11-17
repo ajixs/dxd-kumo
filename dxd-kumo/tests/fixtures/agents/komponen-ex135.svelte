@@ -1,14 +1,16 @@
 <script>
-  import { Button, Toasty, useKumoToastManager } from '@dxd/kumo';
-
-  const toastManager = useKumoToastManager();
+  import { TableOfContents } from '@dxd/kumo';
 </script>
 
-<Button
-  onclick={() =>
-    toastManager.add({ title: 'Settings saved', description: 'Changes apply immediately.' })}
->
-  Save
-</Button>
-
-<Toasty />
+<TableOfContents>
+  <TableOfContents.List>
+    <TableOfContents.Item active href="#overview">Overview</TableOfContents.Item>
+    <TableOfContents.Group label="Examples" href="#examples">
+      <TableOfContents.Item href="#basic">Basic example</TableOfContents.Item>
+      <TableOfContents.Item href="#advanced">Advanced example</TableOfContents.Item>
+    </TableOfContents.Group>
+    <TableOfContents.Group label="Getting Started">
+      <TableOfContents.Item href="#install">Installation</TableOfContents.Item>
+    </TableOfContents.Group>
+  </TableOfContents.List>
+</TableOfContents>

@@ -1,10 +1,19 @@
 <script>
-  import { Empty } from '@dxd/kumo';
+  import { Combobox } from '@dxd/kumo';
+
+  const fruits = ['Apple', 'Apricot', 'Banana', 'Blackberry'];
+
+  let value = $state('');
 </script>
 
-{#snippet actions()}
-  <button type="button">Retry</button>
-  <button type="button">Go Back</button>
-{/snippet}
-
-<Empty title="No connection" description="Check your network." contents={actions} />
+<Combobox items={fruits} bind:value>
+  <Combobox.TriggerInput placeholder="Pick a fruit" />
+  <Combobox.Content>
+    <Combobox.Empty />
+    <Combobox.List>
+      {#snippet children(item)}
+        <Combobox.Item value={item}>{item}</Combobox.Item>
+      {/snippet}
+    </Combobox.List>
+  </Combobox.Content>
+</Combobox>

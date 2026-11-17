@@ -1,5 +1,10 @@
 <script>
-  import { Icon } from '@dxd/kumo';
+  import { Field, Input } from '@dxd/kumo';
 </script>
 
-<Icon name="star" class="text-kumo-subtle" />
+<Field
+  label="Email"
+  error={{ message: 'Email wajib diisi', match: 'valueMissing' }}
+>
+  <Input required placeholder="you@example.com" />
+</Field>
