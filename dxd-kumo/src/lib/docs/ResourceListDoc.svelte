@@ -301,6 +301,25 @@ await KV.put('key', 'value');`}
   for page-level patterns that often need project-specific modifications.
 </div>
 
+<!--
+  Honesty note. Every preview on this page renders a simplified inline replica,
+  not the shipped block — the same thing upstream does, for the same reason (its
+  demo file says "For this demo, we're using a simplified inline version"). The
+  difference is visible: the replica is 400px tall with an xl:grid-cols-[1fr_2fr]
+  split, while the shipped block is min-h-screen with a fixed 380px sidebar. A
+  reader comparing the preview to a pasted snippet would otherwise think they did
+  something wrong. Measured in the browser: the previews compute min-height
+  400px, the shipped block is min-h-screen.
+-->
+<div class="my-6 rounded-md border border-kumo-line bg-kumo-control p-4 text-sm text-kumo-subtle">
+  <strong class="text-kumo-default">Note for this port:</strong> the previews below are a
+  simplified inline replica of the block, not the shipped <code>ResourceList</code>.
+  The shipped block is <code>min-h-screen</code> with a fixed <code>380px</code> sidebar,
+  while the replica is <code>400px</code> tall with an <code>xl:grid-cols-[1fr_2fr]</code>
+  split. Pasting a snippet gives you the shipped block, so it will look taller and its
+  sidebar will be narrower than the preview.
+</div>
+
 <h2>Usage</h2>
 <Snippet code={usageCode} lang="svelte" />
 

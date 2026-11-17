@@ -3428,6 +3428,106 @@ jadi popup selalu terbuka di bawah (atau di atas) trigger, tidak pernah menimpa
 trigger dengan opsi terpilih pas di atasnya. Halaman dokumen tetap memuat prosa
 upstream tentang fitur ini, ditambah catatan port yang terlihat.
 
+## ResourceList
+
+Layout halaman daftar resource: judul, deskripsi, ikon, konten utama, dan sidebar
+untuk panduan pemakaian.
+
+```svelte
+<script>
+  import { ResourceList, Surface } from '@dxd/kumo';
+</script>
+
+{#snippet body()}
+  <Surface class="p-6">
+    <p>Daftar resource ada di sini.</p>
+  </Surface>
+{/snippet}
+
+<ResourceList
+  title="KV Namespaces"
+  description="Store key-value data globally with low-latency access"
+>
+  {@render body()}
+</ResourceList>
+```
+
+| Prop | Nilai | Default |
+| --- | --- | --- |
+| `title` | string | — |
+| `description` | string | — |
+| `icon` | snippet | — |
+| `usage` | snippet | — |
+| `additionalContent` | snippet | — |
+| `children` | snippet (konten utama) | — |
+| `class` | string | `''` |
+
+**`ResourceList` adalah block.** Seperti `PageHeader`, ia sudah ikut di dalam
+`@dxd/kumo`, tidak ada langkah CLI. Sumbernya di
+`src/lib/custom/ResourceList.svelte`.
+
+```js
+import { ResourceList } from '@dxd/kumo';
+import { ResourceList } from '@dxd/kumo/components/resource-list';
+```
+
+### Sidebar
+
+`usage` dan `additionalContent` mengisi sidebar kanan selebar 380px yang
+`sticky` mulai breakpoint `xl`:
+
+```svelte
+<script>
+  import { ResourceList, Surface } from '@dxd/kumo';
+</script>
+
+{#snippet usage()}
+  <Surface class="p-4">
+    <h3 class="mb-2 font-semibold">Quick Start</h3>
+    <p>Buat namespace pertamamu.</p>
+  </Surface>
+{/snippet}
+
+{#snippet extra()}
+  <Surface class="p-4">
+    <h3 class="mb-2 font-semibold">Learn More</h3>
+    <p>Baca dokumentasinya.</p>
+  </Surface>
+{/snippet}
+
+<ResourceList title="API Keys" description="Manage keys" {usage} additionalContent={extra}>
+  <p>Konten utama</p>
+</ResourceList>
+```
+
+`additionalContent` dirender **dua kali** di markup: satu di dalam
+`hidden xl:block` untuk sidebar, satu di dalam `xl:hidden` untuk tampilan di
+bawah konten saat layar sempit. Hanya satu yang masuk accessibility tree di
+viewport mana pun, karena `hidden` adalah `display: none`. Acuan React-nya sama.
+**Jangan hapus salah satunya** — yang satu untuk desktop, yang satu untuk mobile.
+
+### Tata letak
+
+- Root memakai `min-h-screen`, jadi blok ini mengisi tinggi viewport.
+- Kontainer dalam dibatasi `max-w-[1400px]`.
+- Sidebar `xl:w-[380px]`, `sticky` pada `top-22`.
+- Di bawah `xl`, sidebar pindah ke atas konten (`flex-col-reverse`).
+
+### Catatan untuk yang mengaudit halaman ini
+
+Preview di halaman dokumen **bukan blok aslinya**. Semua demo memakai
+`ResourceListDemo.svelte`, replika ringkas setinggi 400px dengan
+`xl:grid-cols-[1fr_2fr]`. Acuan React-nya juga begitu, dan file demo-nya memang
+mengatakan "simplified inline version". Konsekuensinya: snippet yang kamu tempel
+akan menghasilkan blok yang lebih tinggi dan sidebar yang lebih sempit daripada
+preview. Halaman dokumen sekarang menyebutkan itu secara eksplisit.
+
+Untuk menguji blok aslinya, render `ResourceList` langsung, jangan lewat
+`ResourceListDemo`.
+
+Blok ini tidak punya `data-kumo-component`, sama seperti acuan React-nya. Jangan
+menambahkannya.
+
 ## SensitiveInput
 
 Input untuk nilai rahasia: tersamar default, bisa dibuka, dan bisa disalin.
