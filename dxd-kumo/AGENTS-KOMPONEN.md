@@ -3767,6 +3767,222 @@ satu tag.
 `labels` mengganti semua teks yang dibuat komponen: nama input cadangan, aksi
 hapus, pesan nilai tidak valid, dan pesan batas maksimum.
 
+## Table
+
+Tabel semantik dengan header, body, sel, checkbox baris, kolom sticky, dan
+handle resize.
+
+```svelte
+<script>
+  import { Table } from '@dxd/kumo';
+
+  const rows = [
+    { id: '1', subject: 'Hello', from: 'a@example.com' },
+    { id: '2', subject: 'World', from: 'b@example.com' },
+  ];
+</script>
+
+<Table>
+  <Table.Header>
+    <Table.Row>
+      <Table.Head>Subject</Table.Head>
+      <Table.Head>From</Table.Head>
+    </Table.Row>
+  </Table.Header>
+  <Table.Body>
+    {#each rows as row (row.id)}
+      <Table.Row>
+        <Table.Cell>{row.subject}</Table.Cell>
+        <Table.Cell>{row.from}</Table.Cell>
+      </Table.Row>
+    {/each}
+  </Table.Body>
+</Table>
+```
+
+### Bagian-bagiannya
+
+| Bagian | Isi |
+| --- | --- |
+| `Table` | Root `<table>` |
+| `Table.Header` | `<thead>` |
+| `Table.Body` | `<tbody>` |
+| `Table.Row` | `<tr>` |
+| `Table.Head` | `<th>` |
+| `Table.Cell` | `<td>` |
+| `Table.CheckHead` | `<th>` berisi checkbox select-all |
+| `Table.CheckCell` | `<td>` berisi checkbox baris |
+| `Table.ResizeHandle` | Tombol `aria-label="Resize column"` untuk resize kolom |
+
+### Memilih baris
+
+`Table.CheckHead` dan `Table.CheckCell` menerima `checked`, `indeterminate`, dan
+`onCheckedChange`. Kamu yang memegang state-nya.
+
+```svelte
+<script>
+  import { Table } from '@dxd/kumo';
+
+  const rows = [
+    { id: '1', subject: 'Hello' },
+    { id: '2', subject: 'World' },
+  ];
+  let selected = $state(new Set());
+
+  function toggleRow(id) {
+    const next = new Set(selected);
+    if (next.has(id)) next.delete(id);
+    else next.add(id);
+    selected = next;
+  }
+
+  function toggleAll() {
+    selected = selected.size === rows.length ? new Set() : new Set(rows.map((r) => r.id));
+  }
+</script>
+
+<Table>
+  <Table.Header>
+    <Table.Row>
+      <Table.CheckHead
+        checked={selected.size === rows.length}
+        indeterminate={selected.size > 0 && selected.size < rows.length}
+        onCheckedChange={toggleAll}
+        aria-label="Select all rows"
+      />
+      <Table.Head>Subject</Table.Head>
+    </Table.Row>
+  </Table.Header>
+  <Table.Body>
+    {#each rows as row (row.id)}
+      <Table.Row variant={selected.has(row.id) ? 'selected' : 'default'}>
+        <Table.CheckCell
+          checked={selected.has(row.id)}
+          onCheckedChange={() => toggleRow(row.id)}
+          aria-label="Select {row.subject}"
+        />
+        <Table.Cell>{row.subject}</Table.Cell>
+      </Table.Row>
+    {/each}
+  </Table.Body>
+</Table>
+```
+
+`variant="selected"` pada `Table.Row` memberi latar `bg-kumo-tint`. Itu cara
+menandai baris terpilih; tidak ada `aria-selected` otomatis.
+
+`onValueChange` masih diterima tapi **deprecated**. Pakai `onCheckedChange`.
+
+### Layout tetap dan ukuran kolom
+
+```svelte
+<script>
+  import { Table } from '@dxd/kumo';
+</script>
+
+<Table layout="fixed">
+  <colgroup>
+    <col />
+    <col class="w-[150px]" />
+    <col class="w-[150px]" />
+  </colgroup>
+  <Table.Header>
+    <Table.Row>
+      <Table.Head>Subject</Table.Head>
+      <Table.Head>From</Table.Head>
+      <Table.Head>Date</Table.Head>
+    </Table.Row>
+  </Table.Header>
+</Table>
+```
+
+`layout="fixed"` menerapkan `table-fixed`, lalu `<colgroup>` menentukan lebarnya.
+
+### Kolom sticky
+
+Beri `class` sticky pada `Table.Head` dan `Table.Cell` di kolom yang sama. Untuk
+kombinasi layout tetap plus kolom sticky, kedua teknik digabung.
+
+### Aksesibilitas
+
+- Markup-nya `<table>`, `<thead>`, `<tbody>`, `<th>`, `<td>` asli, jadi navigasi
+  screen reader bekerja normal.
+- **Selalu beri `aria-label` pada `Table.CheckHead` dan `Table.CheckCell`.**
+  Tanpa itu checkbox-nya tidak punya nama.
+- `Tab` memindah fokus antar kontrol; checkbox merespons `Space`.
+
+### Integrasi TanStack Table
+
+Untuk sorting, filtering, dan resize kolom, pakai
+[TanStack Table](https://tanstack.com/table). Di Svelte, binding-nya
+`@tanstack/svelte-table`:
+
+```js
+npm install @tanstack/svelte-table
+```
+
+```js
+// Requires: npm install @tanstack/svelte-table
+// Not a pasteable standalone: the package is not a dependency of @dxd/kumo,
+// so this is documented integration code. Shown as one listing on purpose —
+// a separate ```svelte block would be rendered by the docs tests, and the
+// import cannot resolve here.
+import { Table } from '@dxd/kumo';
+import { createSvelteTable, getCoreRowModel, FlexRender } from '@tanstack/svelte-table';
+
+// ---- script ----
+let { data, columns } = $props();
+
+const table = createSvelteTable({
+  get data() { return data; },
+  get columns() { return columns; },
+  getCoreRowModel: getCoreRowModel(),
+  columnResizeMode: 'onChange',
+});
+
+// ---- markup ----
+// <Table layout="fixed">
+//   <Table.Header>
+//     {#each $table.getHeaderGroups() as headerGroup (headerGroup.id)}
+//       <Table.Row>
+//         {#each headerGroup.headers as header (header.id)}
+//           <Table.Head>
+//             <FlexRender content={header.column.columnDef.header} context={header.getContext()} />
+//             <Table.ResizeHandle onmousedown={header.getResizeHandler()} />
+//           </Table.Head>
+//         {/each}
+//       </Table.Row>
+//     {/each}
+//   </Table.Header>
+//   <Table.Body>
+//     {#each $table.getRowModel().rows as row (row.id)}
+//       <Table.Row>
+//         {#each row.getVisibleCells() as cell (cell.id)}
+//           <Table.Cell>
+//             <FlexRender content={cell.column.columnDef.cell} context={cell.getContext()} />
+//           </Table.Cell>
+//         {/each}
+//       </Table.Row>
+//     {/each}
+//   </Table.Body>
+// </Table>
+```
+
+**Contoh di halaman dokumen ditulis untuk Svelte, bukan React.** Acuan aslinya
+memakai `useReactTable` dan JSX; itu tidak bisa dipakai di paket ini.
+
+### Catatan untuk penulis dokumen
+
+Snippet yang mengimpor paket di luar `svelte` dan `@dxd/kumo` **tidak bisa
+diverifikasi** oleh `tests/snippet-verify.test.js`, karena paketnya tidak
+terpasang di repo ini. Verifier melaporkannya terpisah sebagai "skipped as
+third-party integration" alih-alih diam-diam meloloskannya. Kalau kamu menambah
+snippet semacam itu, pastikan ia tetap valid dan sebutkan paket yang perlu
+dipasang.
+
+Jangan memberi `lang="tsx"` pada blok yang isinya Svelte (`<script>`, `$state`).
+Panel kodenya akan menyorot sintaks yang salah.
+
 ## TableOfContents
 
 Daftar navigasi "on this page" dengan penanda item aktif.

@@ -38,60 +38,72 @@
 </Table>`;
   const barrelCode = `import { Table } from '@dxd/kumo';`;
   const granularCode = `import { Table } from '@dxd/kumo/components/table';`;
-  const tanstackCode = `import {
-  flexRender,
-  getCoreRowModel,
-  useReactTable,
-} from "@tanstack/react-table";
-import { Table } from "@dxd/kumo";
+  // Upstream ships this example in React (useReactTable + JSX). This is a Svelte
+  // port, so a reader here cannot use any of it. Rewritten against
+  // @tanstack/svelte-table's createSvelteTable + FlexRender, which is the Svelte
+  // binding for the same headless core.
+  const tanstackCode = `// Requires: npm install @tanstack/svelte-table
+<script>
+  import { Table } from '@dxd/kumo';
+  import {
+    createSvelteTable,
+    getCoreRowModel,
+    FlexRender,
+  } from '@tanstack/svelte-table';
 
-function DataTable({ data, columns }) {
-  const table = useReactTable({
-    data,
-    columns,
+  let { data, columns } = $props();
+
+  const table = createSvelteTable({
+    get data() {
+      return data;
+    },
+    get columns() {
+      return columns;
+    },
     getCoreRowModel: getCoreRowModel(),
-    columnResizeMode: "onChange",
+    columnResizeMode: 'onChange',
   });
+<\/script>
 
-  return (
-    <Table layout="fixed">
-      <colgroup>
-        {table.getAllColumns().map((column) => (
-          <col key={column.id} style={{ width: column.getSize() }} />
-        ))}
-      </colgroup>
-      <Table.Header>
-        {table.getHeaderGroups().map((headerGroup) => (
-          <Table.Row key={headerGroup.id}>
-            {headerGroup.headers.map((header) => (
-              <Table.Head key={header.id}>
-                {flexRender(
-                  header.column.columnDef.header,
-                  header.getContext(),
-                )}
-                <Table.ResizeHandle
-                  onMouseDown={header.getResizeHandler()}
-                  onTouchStart={header.getResizeHandler()}
-                />
-              </Table.Head>
-            ))}
-          </Table.Row>
-        ))}
-      </Table.Header>
-      <Table.Body>
-        {table.getRowModel().rows.map((row) => (
-          <Table.Row key={row.id}>
-            {row.getVisibleCells().map((cell) => (
-              <Table.Cell key={cell.id}>
-                {flexRender(cell.column.columnDef.cell, cell.getContext())}
-              </Table.Cell>
-            ))}
-          </Table.Row>
-        ))}
-      </Table.Body>
-    </Table>
-  );
-}`;
+<Table layout="fixed">
+  <colgroup>
+    {#each $table.getVisibleLeafColumns() as column (column.id)}
+      <col style="width: {column.getSize()}px" />
+    {/each}
+  </colgroup>
+  <Table.Header>
+    {#each $table.getHeaderGroups() as headerGroup (headerGroup.id)}
+      <Table.Row>
+        {#each headerGroup.headers as header (header.id)}
+          <Table.Head>
+            <FlexRender
+              content={header.column.columnDef.header}
+              context={header.getContext()}
+            />
+            <Table.ResizeHandle
+              onmousedown={header.getResizeHandler()}
+              ontouchstart={header.getResizeHandler()}
+            />
+          </Table.Head>
+        {/each}
+      </Table.Row>
+    {/each}
+  </Table.Header>
+  <Table.Body>
+    {#each $table.getRowModel().rows as row (row.id)}
+      <Table.Row>
+        {#each row.getVisibleCells() as cell (cell.id)}
+          <Table.Cell>
+            <FlexRender
+              content={cell.column.columnDef.cell}
+              context={cell.getContext()}
+            />
+          </Table.Cell>
+        {/each}
+      </Table.Row>
+    {/each}
+  </Table.Body>
+</Table>`;
   const usageCode = `<script>
   import { Table } from '@dxd/kumo';
 <\/script>
@@ -525,7 +537,7 @@ function DataTable({ data, columns }) {
   rule will flag it and it will be removed in a future major version. Migrate
   by renaming the prop:
 </p>
-<Snippet code={migrationCode} lang="tsx" />
+<Snippet code={migrationCode} lang="svelte" />
 <ComponentExample code={checkboxCode}>
   <LayerCard class="p-0">
     <Table>
@@ -833,7 +845,14 @@ function DataTable({ data, columns }) {
   <a href="https://tanstack.com/table" class="text-kumo-link hover:underline" target="_blank" rel="noopener noreferrer">TanStack Table</a>.
   The Table component is designed to work seamlessly with TanStack's headless API.
 </p>
-<Snippet code={tanstackCode} lang="tsx" />
+<p>
+  <strong>Note for this port:</strong> the reference implementation shows this in React
+  (<code>useReactTable</code> plus JSX). This is a Svelte package, so the example below is
+  written against <code>@tanstack/svelte-table</code> — the Svelte binding for the same
+  headless core. Install it first with
+  <code>npm install @tanstack/svelte-table</code>.
+</p>
+<Snippet code={tanstackCode} lang="svelte" />
 
 <h2>Accessibility</h2>
 <h3>Semantic HTML</h3>

@@ -66,9 +66,31 @@ describe.skipIf(!DOC)(`${DOC ?? 'no doc'} — snippets can be pasted and run`, (
       }));
     };
 
+    /**
+     * A snippet that imports a package outside this one cannot be rendered here:
+     * the package is not installed, and installing every library a doc mentions
+     * is not this repo's job. Such a block is documented integration, not a
+     * pasteable standalone, and is reported separately instead of silently
+     * passing. `svelte` and `@dxd/kumo` are the only specifiers the package
+     * itself guarantees.
+     */
+    const externalDeps = (code) =>
+      [...code.matchAll(/from\s+['"]([^'"]+)['"]/g)]
+        .map((m) => m[1])
+        .filter((spec) => spec !== 'svelte' && !spec.startsWith('@dxd/kumo'))
+        .filter((spec) => !spec.startsWith('.'));
+
+    const skipped = [];
+
     for (const [i, code] of blocks.entries()) {
       const parts = partsOf(code);
       let broken = false;
+
+      const external = [...new Set(parts.flatMap((part) => externalDeps(part.body)))];
+      if (external.length) {
+        skipped.push(`#${i} (needs ${external.join(', ')})`);
+        continue;
+      }
 
       for (const part of parts) {
         const label = part.name ? `#${i} ${part.name}` : `#${i}`;
@@ -117,7 +139,10 @@ describe.skipIf(!DOC)(`${DOC ?? 'no doc'} — snippets can be pasted and run`, (
       }
     }
 
-    console.log(`${DOC}: ${rendered}/${blocks.length} snippet standalone & render`);
+    console.log(
+      `${DOC}: ${rendered}/${blocks.length - skipped.length} snippet standalone & render` +
+        (skipped.length ? `; ${skipped.length} skipped as third-party integration` : ''),
+    );
     rmSync(TMP, { recursive: true, force: true });
     expect(problems, problems.join('\n')).toEqual([]);
     // Pages with many dialogs are slow; the default 5s cut the run short and
