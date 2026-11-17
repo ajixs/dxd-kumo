@@ -45,7 +45,7 @@ Komponen UI Svelte 5 (runes) di atas bits-ui, dipaketkan sebagai `@dxd/kumo`.
 | Halaman dokumen (hash route) | `src/lib/docs/*Doc.svelte` (69 file) |
 | Komponen pendukung dokumen | `src/lib/docs/*.svelte` (ComponentExample, Snippet, PropsTable, ColorTokenReference, …) |
 | Sumber props tiap halaman | `src/lib/docs/component-registry.js` (166 key) |
-| Test | `tests/*.test.js` (132 file) |
+| Test | `tests/*.test.js` (133 file) |
 | Snippet hasil tempel (fixture) | `tests/fixtures/pasted/*.svelte` (56, hasil generate) |
 | Token warna | `src/tokens.css` |
 | Daftar token (hasil generate) | `src/lib/docs/color-tokens.js` |
@@ -193,6 +193,7 @@ kalau butuh prop atau contoh satu komponen, buka ke sana.
 | `InputGroup` | Input dengan addon, tombol, dan suffix | `#input-group` |
 | `Label` | Caption form dengan penanda opsional dan tooltip | `#label` |
 | `LayerDialog` | Dialog dengan aturan komposisi dan sheet mobile | `#layer-dialog` |
+| `Link` | Tautan teks dengan varian inline, current, plain | `#link` |
 | `Loader` | Spinner untuk proses yang sedang berjalan | `#loader` |
 | `Meter` | Bar nilai terukur dalam rentang tertentu | `#meter` |
 | `Popover` | Panel mengambang dengan panah dan judul | `#popover` |

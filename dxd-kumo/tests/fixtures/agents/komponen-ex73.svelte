@@ -1,11 +1,9 @@
 <script>
-  import { Radio } from '@dxd/kumo';
-
-  let prefs = $state('email');
+  import { Meter } from '@dxd/kumo';
 </script>
 
-<Radio.Group value={prefs} onValueChange={(v) => (prefs = v)}>
-  <Radio.Legend class="sr-only">Notification preference</Radio.Legend>
-  <Radio.Item label="Email" value="email" />
-  <Radio.Item label="SMS" value="sms" />
-</Radio.Group>
+<!-- 100 dari 200 = bar setengah -->
+<Meter label="Custom range" value={100} max={200} />
+
+<!-- 30 dalam rentang 20..40 = bar setengah -->
+<Meter label="Offset" value={30} min={20} max={40} />

@@ -27,14 +27,37 @@
   Visit Cloudflare <Link.ExternalIcon />
 </Link>`;
 
-  const providerCode = `<script>
-  import { Link, LinkProvider } from "@dxd/kumo";
-  import AppLink from "./AppLink.svelte";
+  const providerCode = `// File: AppLink.svelte
+<script>
+  // Your wrapper receives href and bridges it to your router.
+  // External URLs stay a plain <a>.
+  let { href, children, ...rest } = $props();
+
+  const isExternal = $derived(
+    typeof href === 'string' &&
+      href.startsWith('http') &&
+      new URL(href).origin !== window.location.origin
+  );
+<\/script>
+
+{#if isExternal}
+  <a {href} target="_blank" rel="noreferrer noopener" {...rest}>
+    {@render children?.()}
+  </a>
+{:else}
+  <!-- Swap this anchor for your router's link component. -->
+  <a {href} {...rest}>{@render children?.()}</a>
+{/if}
+
+// File: App.svelte
+<script>
+  import { Link, LinkProvider } from '@dxd/kumo';
+  import AppLink from './AppLink.svelte';
 <\/script>
 
 <!-- Once at the app root: every <Link href> inside now routes through AppLink. -->
 <LinkProvider component={AppLink}>
-  <App />
+  <Link href="/dashboard">Dashboard</Link>
 </LinkProvider>`;
 
   const renderCode = `<script>

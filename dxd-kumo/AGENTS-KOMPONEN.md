@@ -2234,6 +2234,160 @@ yang scroll — dialognya sendiri tidak pernah keluar layar.
   `layerDialog.close` untuk X dan dismiss, `layerDialog.cancel` untuk dismiss di
   dalam `Alert`.
 
+## Link
+
+Tautan teks dengan gaya konsisten. Routing adalah urusan aplikasi, bukan
+komponen ini.
+
+```svelte
+<script>
+  import { Link } from '@dxd/kumo';
+</script>
+
+<Link href="/docs">Learn more</Link>
+```
+
+| Prop | Nilai | Default |
+| --- | --- | --- |
+| `href` | string | — |
+| `variant` | `inline`, `current`, `plain` | `inline` |
+| `render` | snippet | — |
+| `to` | string (deprecated) | — |
+| `children` | snippet | — |
+| `class` | string | `''` |
+
+### Varian
+
+| Varian | Untuk apa |
+| --- | --- |
+| `inline` | Tautan di dalam teks paragraf. Default, bergaris bawah. |
+| `current` | Tautan di dalam banner, alert, atau kontainer berwarna. Mewarisi warna induk. |
+| `plain` | Menu navigasi dan footer, di mana garis bawah mengganggu. |
+
+```svelte
+<script>
+  import { Link } from '@dxd/kumo';
+</script>
+
+<Link variant="inline" href="/docs">Inline</Link>
+<Link variant="current" href="/docs">Current</Link>
+<Link variant="plain" href="/docs">Plain</Link>
+```
+
+### Tautan eksternal
+
+Tidak ada prop `external`. Set `target` dan `rel` sendiri, lalu tambahkan
+`Link.ExternalIcon`:
+
+```svelte
+<script>
+  import { Link } from '@dxd/kumo';
+</script>
+
+<Link href="https://cloudflare.com" target="_blank" rel="noopener noreferrer">
+  Visit Cloudflare <Link.ExternalIcon />
+</Link>
+```
+
+`Link.ExternalIcon` merender SVG `1em` dengan `aria-hidden="true"`, jadi ia tidak
+mengubah nama aksesibel tautan. Teks tautannya sendiri harus menjelaskan tujuan.
+
+### `render` sebagai jalan keluar
+
+Melewati `LinkProvider` sepenuhnya dan merender elemen pilihanmu. Semua props
+lain (`href`, `target`, `class`) di-merge ke elemen itu.
+
+```svelte
+<script>
+  import { Link } from '@dxd/kumo';
+
+  let { children } = $props();
+</script>
+
+{#snippet routerLink({ props })}
+  <button {...props}>Dashboard</button>
+{/snippet}
+
+<Link href="/dashboard" render={routerLink}>Dashboard</Link>
+```
+
+### LinkProvider
+
+Untuk integrasi router di seluruh aplikasi, pasang `LinkProvider` di root. Setiap
+`<Link href>` di dalamnya akan memakai komponen pembungkusmu.
+
+```svelte
+<!-- File: AppLink.svelte -->
+<script>
+  let { href, children, ...rest } = $props();
+
+  const isExternal = $derived(
+    typeof href === 'string' &&
+      href.startsWith('http') &&
+      new URL(href).origin !== window.location.origin
+  );
+</script>
+
+{#if isExternal}
+  <a {href} target="_blank" rel="noreferrer noopener" {...rest}>
+    {@render children?.()}
+  </a>
+{:else}
+  <a {href} {...rest}>{@render children?.()}</a>
+{/if}
+```
+
+Lalu pasang provider-nya sekali di root aplikasi:
+
+```js
+import { LinkProvider } from '@dxd/kumo';
+import AppLink from './AppLink.svelte';
+```
+
+Lalu bungkus root aplikasimu dengan provider itu. Karena `App` dan `AppLink`
+adalah file milikmu sendiri, keduanya diimpor dari path relatif:
+
+```js
+// App.svelte
+import { LinkProvider } from '@dxd/kumo';
+import AppLink from './AppLink.svelte';
+// <LinkProvider component={AppLink}> ... </LinkProvider> membungkus isi App.
+```
+
+Intinya: `LinkProvider` menerima satu prop, `component`, berisi komponen
+pembungkusmu. Setiap `<Link href>` di dalam subtree itu akan memakainya.
+
+Pembungkusnya menerima `href` dan bertugas memetakannya ke API router-mu.
+Tautan eksternal sebaiknya dirender sebagai `<a>` biasa, bukan dirutekan.
+
+**`LinkProvider` tidak punya entri registry dan tidak punya PropsTable.** API-nya
+cukup `component`, didokumentasikan di sini.
+
+### `to` sudah deprecated
+
+`to` masih berfungsi dan resolve ke `href`, tapi pakai `href` untuk semua tujuan
+tautan.
+
+### Aksesibilitas
+
+- Tautan fokusabel keyboard secara default.
+- `Link.ExternalIcon` `aria-hidden`, jadi teks tautan wajib menjelaskan tujuan.
+- Pastikan kontras warna cukup untuk semua varian. Varian `current` mewarisi
+  warna induk, jadi kontras bergantung pada kontainer itu.
+
+### Catatan untuk penulis dokumen
+
+Snippet multi-file memakai penanda `// File: Nama.svelte` sebelum tiap file.
+Verifier menulis semua file lalu merender yang terakhir. Dua jebakan yang pernah
+menggigit di halaman ini:
+
+- **Jangan mengimpor file yang tidak ikut ditulis.** Snippet `LinkProvider` dulu
+  mengimpor `./AppLink.svelte` tanpa menyertakannya, dan merujuk `<App />` yang
+  tidak pernah didefinisikan.
+- **Jangan menaruh nama komponen bersudut di dalam komentar.** Verifier membaca
+  komentar sebagai kode; `<RouterLink>` di dalam `<!-- -->` dilaporkan sebagai
+  import yang hilang.
+
 ## Loader
 
 Spinner melingkar untuk menandakan proses yang sedang berjalan.
