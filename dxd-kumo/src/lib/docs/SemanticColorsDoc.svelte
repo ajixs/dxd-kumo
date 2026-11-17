@@ -18,49 +18,78 @@
 
 // Components automatically adapt - no dark: variants needed
 <div class="bg-kumo-base text-kumo-default" />`;
+  // Upstream ships a second theme (fedramp) generated from
+  // scripts/theme-generator/config.ts. This port ships ONE theme, `kumo`, defined
+  // in src/tokens.css. Measured: setting data-theme="fedramp" changes no computed
+  // value at all, because no rule defines it. The snippet below therefore shows a
+  // theme the reader defines themselves, which was verified to work.
   const themeCode = `<script>
   import { Button } from '@dxd/kumo';
 <\/script>
 
-<!-- Apply a theme to a section or the whole app -->
-<div data-theme="fedramp">
-  <!-- All Kumo components inside use fedramp token overrides -->
-  <Button>FedRAMP Styled</Button>
+<!-- Define the theme once, anywhere in your CSS: -->
+<style>
+  [data-theme='myTheme'] {
+    --color-kumo-base: #f0f4f8;
+    --text-color-kumo-default: #1a1f2e;
+  }
+</style>
+
+<!-- Then apply it to a section or the whole app -->
+<div data-theme="myTheme">
+  <Button>Custom themed</Button>
 </div>
 
-<!-- Themes work with both light and dark mode:
-     <html data-mode="dark" data-theme="fedramp"> -->`;
-  const themeGenCode = `# List all tokens and their theme overrides
-pnpm --filter @cloudflare/kumo codegen:themes --list
+<!-- Works in both modes; override inside a dark block:
+     [data-mode='dark'][data-theme='myTheme'] { --color-kumo-base: #1a1f2e; } -->`;
+  // There is no theme generator here: no `codegen:themes` script and no
+  // scripts/theme-generator/. The replacement is the token list plus the freshness
+  // check, both of which exist.
+  const themeGenCode = `# List every token this package declares (64 of them)
+node --input-type=module -e "
+  import * as t from './src/lib/docs/color-tokens.js';
+  for (const [name, v] of Object.entries(t)) {
+    if (Array.isArray(v)) console.log(name, v.length);
+  }
+"
 
-# Generate theme CSS files
-pnpm --filter @cloudflare/kumo codegen:themes
+# Which tokens exist, per group, as JSON
+node --input-type=module -e "
+  import * as t from './src/lib/docs/color-tokens.js';
+  console.log(JSON.stringify({ text: t.TEXT_COLOR_TOKENS, core: t.CORE_COLOR_TOKENS,
+    primitive: t.PRIMITIVE_COLOR_TOKENS, component: t.COMPONENT_COLOR_GROUPS }, null, 2));
+"
 
-# Preview changes without writing files
-pnpm --filter @cloudflare/kumo codegen:themes --dry-run`;
-  const newThemeCode = `// In scripts/theme-generator/config.ts
-export const THEME_CONFIG: ThemeConfig = {
-  color: {
-    "kumo-base": {
-      newName: "",
-      theme: {
-        kumo: {
-          light: "var(--color-white, #fff)",
-          dark: "var(--color-black, #000)",
-        },
-        // Add your theme override
-        myTheme: {
-          light: "#f0f4f8",
-          dark: "#1a1f2e",
-        },
-      },
-    },
-    // ... other tokens
-  },
-};
+# After editing src/tokens.css, regenerate the list and check it is fresh
+npm run catalog:tokens
+npm run check:tokens`;
+  // Upstream drives themes from a typed config file that a generator turns into
+  // CSS. This port has no generator, so a theme is plain CSS. The shape below
+  // mirrors upstream's intent (only override what changes) without inventing a
+  // config file that does not exist.
+  const newThemeCode = `/* src/themes/my-theme.css — a theme is just an override block.
+   Only override the tokens that need to change; everything else
+   inherits from the base kumo theme in src/tokens.css. */
 
-// Add to available themes
-export const AVAILABLE_THEMES = ["kumo", "fedramp", "myTheme"] as const;`;
+:root,
+[data-theme='kumo'] {
+  --color-kumo-base: var(--color-white, #fff);
+}
+
+[data-theme='myTheme'] {
+  --color-kumo-base: #f0f4f8;
+  --text-color-kumo-default: #1a1f2e;
+  --color-kumo-elevated: #ffffff;
+}
+
+[data-mode='dark'][data-theme='myTheme'] {
+  --color-kumo-base: #1a1f2e;
+  --text-color-kumo-default: #f0f4f8;
+  --color-kumo-elevated: #232a3d;
+}
+
+/* Then import it once, after @dxd/kumo/styles:
+   @import './themes/my-theme.css'; */`;
   // Upstream ColorsDemo.tsx `StatusBannerDemo`.
   const statusBannerCode = `<script>
   import { Icon } from '@dxd/kumo';
@@ -170,8 +199,27 @@ export const AVAILABLE_THEMES = ["kumo", "fedramp", "myTheme"] as const;`;
 <h3>Available Themes</h3>
 <ul>
   <li><code>kumo</code> — Default theme (no attribute needed)</li>
-  <li><code>fedramp</code> — Government compliance styling</li>
 </ul>
+<!--
+  The second bullet used to be `<code>fedramp</code> — Government compliance
+  styling`. It does not exist here. Measured in the browser: setting
+  data-theme="fedramp" changed no computed value, because src/tokens.css defines
+  only [data-theme='kumo'] while upstream ships a separate theme-fedramp.css. The
+  theme attribute itself works — verified by defining [data-theme='myTheme'] in a
+  stylesheet and watching bg-kumo-base and text-kumo-default change — so the
+  mechanism is fine and only the theme is missing. Say that, rather than listing a
+  theme that silently does nothing.
+-->
+<div class="my-4 rounded-md border border-kumo-line bg-kumo-control p-4 text-sm text-kumo-subtle">
+  <strong class="text-kumo-default">Only one theme ships here.</strong> Upstream also
+  ships <code>fedramp</code>, generated from a theme config. This package defines
+  <code>[data-theme='kumo']</code> in <code>src/tokens.css</code> and nothing else, so
+  <code>data-theme="fedramp"</code> <strong>has no effect</strong>. The attribute
+  mechanism itself works fine — define your own block and it applies:
+  <!-- Kurung kurawal di <code> WAJIB di-escape: Svelte membacanya sebagai
+       ekspresi. Compile lolos, lalu render gagal. Pakai &#123; / &#125;. -->
+  <pre class="mt-2 overflow-x-auto rounded bg-kumo-base p-3 font-mono text-xs"><code>[data-theme='myTheme'] &#123; --color-kumo-base: #f0f4f8; &#125;</code></pre>
+</div>
 <Snippet code={themeCode} lang="svelte" />
 
 <h3>Theme Generator</h3>
@@ -180,7 +228,23 @@ export const AVAILABLE_THEMES = ["kumo", "fedramp", "myTheme"] as const;`;
   generator ensures consistency across all themes.
 </p>
 <Snippet code={themeGenCode} lang="bash" />
-<p>Theme config: <code>packages/kumo/scripts/theme-generator/config.ts</code></p>
+<p>
+  Theme config: <code>packages/kumo/scripts/theme-generator/config.ts</code>
+</p>
+<!--
+  That path is upstream's and does not exist here — no packages/ directory, no
+  scripts/theme-generator/, no codegen:themes script. The paragraph and the snippet
+  above it are kept for parity; the note below says what to do instead.
+-->
+<div class="my-4 rounded-md border border-kumo-line bg-kumo-control p-4 text-sm text-kumo-subtle">
+  <strong class="text-kumo-default">Not in this package:</strong> there is no theme
+  generator, no <code>scripts/theme-generator/config.ts</code>, and no
+  <code>codegen:themes</code> script. A theme is plain CSS: add an override block to
+  your own stylesheet and import it after <code>@dxd/kumo/styles</code>. The token
+  list is generated from <code>src/tokens.css</code> by
+  <code>npm run catalog:tokens</code>, and <code>npm run check:tokens</code> fails if
+  it is stale.
+</div>
 
 <h3>Creating a New Theme</h3>
 <p>
@@ -189,6 +253,12 @@ export const AVAILABLE_THEMES = ["kumo", "fedramp", "myTheme"] as const;`;
 </p>
 <Snippet code={newThemeCode} lang="ts" />
 <p>Then run <code>pnpm codegen:themes</code> to generate the CSS.</p>
+<div class="my-4 rounded-md border border-kumo-line bg-kumo-control p-4 text-sm text-kumo-subtle">
+  <strong class="text-kumo-default">Here instead:</strong> there is no
+  <code>codegen:themes</code>. Write the CSS block directly, then run
+  <code>npm run catalog:tokens</code> if you added a token to
+  <code>src/tokens.css</code>, and <code>npm run check:tokens</code> to verify.
+</div>
 
 <h2>Semantic Tokens</h2>
 <p>
