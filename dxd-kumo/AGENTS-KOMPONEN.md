@@ -3414,13 +3414,43 @@ Kartu satu lapis, atau kartu berlapis dengan bagian Secondary dan Primary.
 </LayerCard>
 ```
 
-Bagian: `LayerCard`, `LayerCard.Secondary`, `LayerCard.Primary`.
+Bagian: `LayerCard`, `LayerCard.Secondary`, `LayerCard.Primary`. Keduanya juga
+tersedia sebagai named export datar (`LayerCardPrimary`, `LayerCardSecondary`)
+untuk dipakai tanpa namespace.
 
 | Prop | Nilai | Default |
 | --- | --- | --- |
 | `layered` | boolean — paksa tampilan berlapis | deteksi otomatis |
 | `class` / `className` | string | `''` |
 | `render` | snippet — ganti elemen akar | — |
+
+### Dua bentuk impor
+
+```svelte
+<script>
+  // Dotted — sama seperti upstream
+  import { LayerCard } from '@dxd/kumo';
+</script>
+
+<LayerCard>
+  <LayerCard.Secondary>Next Steps</LayerCard.Secondary>
+  <LayerCard.Primary>Get started</LayerCard.Primary>
+</LayerCard>
+```
+
+```svelte
+<script>
+  // Datar — kalau kamu hanya butuh satu bagian
+  import { LayerCard, LayerCardPrimary } from '@dxd/kumo';
+</script>
+
+<LayerCard>
+  <LayerCardPrimary>Get started</LayerCardPrimary>
+</LayerCard>
+```
+
+Keduanya menunjuk komponen yang sama. `LayerCard` adalah hasil
+`Object.assign` pada root, jadi ia tetap bisa dirender sendiri.
 
 ### Deteksi otomatis
 

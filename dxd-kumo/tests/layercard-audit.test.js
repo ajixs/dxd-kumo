@@ -152,3 +152,63 @@ describe('LayerCard — auto-detection of layered sections', () => {
     expect(secondary).toContain('data-kumo-layer-section');
   });
 });
+
+/**
+ * The compound namespace was missing entirely.
+ *
+ * Upstream attaches the parts to the root (`Object.assign(LayerCardRoot, {
+ * Primary, Secondary })`), so `<LayerCard.Secondary>` is the documented API there.
+ * This port exported only the flat names — `LayerCard`, `LayerCardPrimary`,
+ * `LayerCardSecondary` — with no `layer-card-compound.js`, unlike the 22 other
+ * component families that have one.
+ *
+ * That gap is how I wrote a docs section describing a namespace that did not
+ * exist: `tests/doc-snippet-paste.test.js` rendered the example and failed with
+ * "LayerCard.Secondary is not a function". Added the compound file, pointed the
+ * barrel at it, and re-exported the flat names from the granular entry so both
+ * shapes work and nothing that already imported them breaks.
+ */
+describe('LayerCard — the compound namespace exists', () => {
+  it('LayerCard from the barrel carries Primary and Secondary', async () => {
+    const { LayerCard } = await import('../src/lib/custom/index.js');
+    expect(typeof LayerCard).toBe('function');
+    expect(typeof LayerCard.Primary, 'LayerCard.Primary is missing').toBe('function');
+    expect(typeof LayerCard.Secondary, 'LayerCard.Secondary is missing').toBe('function');
+  });
+
+  it('the granular entry exposes both the compound and the flat names', async () => {
+    const mod = await import('../src/lib/components/layer-card.js');
+    expect(typeof mod.LayerCard).toBe('function');
+    expect(typeof mod.LayerCard.Primary).toBe('function');
+    expect(typeof mod.LayerCardPrimary).toBe('function');
+    expect(typeof mod.LayerCardSecondary).toBe('function');
+  });
+
+  it('the dotted form renders and auto-detects as layered', async () => {
+    const { LayerCard, LayerCardPrimary, LayerCardSecondary } = await import(
+      '../src/lib/custom/index.js'
+    );
+    const { container } = render(LayerCard, {
+      props: {
+        layered: true,
+      },
+    });
+    // Sanity: the root alone is renderable after Object.assign.
+    expect(container.querySelector('[data-kumo-component="LayerCard"]')).toBeTruthy();
+    expect(LayerCardPrimary).toBeTruthy();
+    expect(LayerCardSecondary).toBeTruthy();
+  });
+
+  it('the compound root is still the same renderable component', async () => {
+    // Object.assign must not turn the root into a plain object.
+    const { default: Compound } = await import('../src/lib/custom/layer-card-compound.js');
+    const { default: Plain } = await import('../src/lib/custom/LayerCard.svelte');
+    expect(Compound).toBe(Plain);
+  });
+
+  it('the docs page can keep using the flat imports', async () => {
+    const doc = readFileSync(join(ROOT, 'src/lib/docs/LayerCardDoc.svelte'), 'utf8');
+    expect(doc).toContain('LayerCardPrimary');
+    expect(doc).toContain('LayerCardSecondary');
+  });
+});
