@@ -2267,6 +2267,80 @@ jadi popup selalu terbuka di bawah (atau di atas) trigger, tidak pernah menimpa
 trigger dengan opsi terpilih pas di atasnya. Halaman dokumen tetap memuat prosa
 upstream tentang fitur ini, ditambah catatan port yang terlihat.
 
+## SensitiveInput
+
+Input untuk nilai rahasia: tersamar default, bisa dibuka, dan bisa disalin.
+
+```svelte
+<script>
+  import { SensitiveInput } from '@dxd/kumo';
+</script>
+
+<SensitiveInput label="Secret" defaultValue="my-secret-key" />
+```
+
+| Prop | Nilai | Default |
+| --- | --- | --- |
+| `label` | string atau snippet | — |
+| `description` | string atau snippet | — |
+| `error` | string atau `{ message, match }` | — |
+| `labelTooltip` | string | — |
+| `value` | string | — |
+| `defaultValue` | string | — |
+| `onValueChange` | `(value) => void` | — |
+| `onChange` | `(event) => void` | — |
+| `onCopy` | `(value) => void` | — |
+| `size` | `xs`, `sm`, `base`, `lg` | `base` |
+| `variant` | `default`, `error` | `default` |
+| `disabled` | boolean | `false` |
+| `readOnly` | boolean | `false` |
+| `autoComplete` | string | — |
+| `id` | string | dibuat otomatis |
+| `class` | string | `''` |
+
+### Tersamar dan terbuka
+
+Saat ada nilainya, komponen merender dua lapis:
+
+- `<input type="password">` yang `aria-hidden="true"` dan `tabindex="-1"`, jadi
+  tidak dijangkau screen reader maupun Tab.
+- Wrapper `role="button"` dengan `aria-label="<label>, masked."` dan
+  `tabindex="0"` yang menjadi target klik dan keyboard.
+
+**Klik di mana pun pada nilai** atau tekan **Enter** untuk membuka. Setelah
+terbuka, `aria-hidden` hilang, `tabindex` input menjadi `0`, dan wrapper-nya
+hilang — fokus dan nama aksesibel pindah ke input sebenarnya. Klik
+**Hide value** untuk menyamarkan lagi.
+
+Saat tersamar, input-nya `readOnly`. Itu cara menegakkan masker, bukan bug:
+`readOnly={readOnly || isMaskedWithValue}` sama seperti acuan.
+
+### Aksesibilitas
+
+- `aria-describedby` pada wrapper menunjuk ke instruksi "Click or press Enter to
+  reveal." plus satu live region.
+- Live region (`aria-live="polite"`) mengumumkan status: **Value hidden** saat
+  tersamar, **Copied to clipboard** setelah menyalin.
+- `description` dan `error` dihubungkan ke `<input>` lewat `aria-describedby`.
+  Kalau keduanya ada, `error` yang dipakai.
+- `aria-label` pada wrapper memakai label yang terlihat, ditambah kata
+  ", masked.".
+
+### Tombol Reveal dan Copy
+
+Keduanya `pointer-events-none opacity-0` sampai kontainer di-hover atau
+di-fokus. **Itu disengaja:** klik di mana pun pada nilai harus membuka nilainya,
+jadi tombol tidak boleh menelan klik pertama. Konsekuensinya, skrip otomasi yang
+langsung mengklik tombol akan menggantung — klik kontainernya dulu, atau hover.
+
+### Ukuran dan keadaan
+
+- `size` mengatur tinggi wrapper (20/26/36/40px) dan lebar ruang ikon di kanan.
+- `variant="error"` memberi ring merah; biasanya tidak perlu diisi sendiri
+  karena `error` sudah menyalakannya.
+- `disabled` menonaktifkan input dan membuat wrapper tidak bisa difokus.
+- `readOnly` menyembunyikan tombol Copy dan mencegah pengeditan.
+
 ## Sidebar
 
 Panel navigasi dengan expand/collapse, resize, sheet mobile, dan transisi antar

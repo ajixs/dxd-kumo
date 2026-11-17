@@ -16,6 +16,7 @@
   import { useCopyFeedback } from './use-copy-feedback.svelte.js';
   import { copyText } from './clipboard.js';
   import Field from './Field.svelte';
+  import FieldContextProbe from './FieldContextProbe.svelte';
   import Icon from './Icon.svelte';
 
   let {
@@ -245,7 +246,7 @@
   );
 </script>
 
-{#snippet containerContent()}
+{#snippet containerContent(describedBy)}
   <!-- Input — defines the width, always rendered (upstream sensitive-input.tsx:339). -->
   <input
     bind:this={inputEl}
@@ -261,6 +262,7 @@
     tabindex={isMaskedWithValue ? -1 : 0}
     class={inputClasses}
     aria-hidden={isMaskedWithValue}
+    aria-describedby={describedBy}
     {...inputProps}
   />
 
@@ -311,7 +313,7 @@
   {/if}
 {/snippet}
 
-{#snippet inputCore()}
+{#snippet inputCore(describedBy)}
   <div>
     {#if isMaskedWithValue}
       <div
@@ -327,11 +329,11 @@
         aria-describedby={`${maskedInstructionId} ${liveRegionId}`}
         aria-disabled={disabled}
       >
-        {@render containerContent()}
+        {@render containerContent(describedBy)}
       </div>
     {:else}
       <div bind:this={containerEl} class={containerClasses}>
-        {@render containerContent()}
+        {@render containerContent(describedBy)}
       </div>
     {/if}
     {#if isMaskedWithValue}
@@ -353,8 +355,12 @@
     {description}
     error={normalizeFieldError(error)}
   >
-    {@render inputCore()}
+    <FieldContextProbe>
+      {#snippet children({ describedBy })}
+        {@render inputCore(describedBy)}
+      {/snippet}
+    </FieldContextProbe>
   </Field>
 {:else}
-  {@render inputCore()}
+  {@render inputCore(undefined)}
 {/if}
