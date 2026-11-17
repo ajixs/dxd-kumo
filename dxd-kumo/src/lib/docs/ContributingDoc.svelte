@@ -28,6 +28,79 @@ pnpm --filter @cloudflare/kumo test:run`;
   process is documented here.
 </p>
 
+<!--
+  THE NOTE BELOW IS THE POINT OF THIS PAGE IN THIS PACKAGE.
+
+  Every command on this page belongs to the upstream monorepo
+  (cloudflare/kumo: pnpm workspaces, packages/kumo, packages/kumo-docs-astro,
+  changesets, pkg.pr.new). None of it exists here. Measured against this repo:
+  `pnpm lint`, `pnpm typecheck`, `pnpm format`, `pnpm changeset`,
+  `pnpm --filter @cloudflare/kumo test` and `pnpm --filter @cloudflare/kumo
+  new:component` are all absent from package.json, there is no pnpm-workspace.yaml,
+  and the package is named @dxd/kumo with packageManager npm.
+
+  The prose is kept verbatim for parity, and this table maps each upstream command
+  to the one that actually works here. A contributor following the page blindly
+  would otherwise run six commands that fail and one scaffolder that does not exist.
+-->
+<div class="my-6 rounded-md border border-kumo-line bg-kumo-control p-4 text-sm text-kumo-subtle">
+  <strong class="text-kumo-default">Note for this port:</strong> this page describes
+  contributing to the upstream monorepo (<code>cloudflare/kumo</code>, pnpm workspaces,
+  changesets). This package is a single-repo Svelte port named <code>@dxd/kumo</code> that
+  uses <strong>npm</strong>, not pnpm. Here is the mapping:
+  <table class="mt-3 w-full text-xs">
+    <thead>
+      <tr class="border-b border-kumo-hairline">
+        <th class="py-1.5 pr-3 text-left font-semibold">On this page</th>
+        <th class="py-1.5 text-left font-semibold">Actually works here</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="border-b border-kumo-hairline/50">
+        <td class="py-1.5 pr-3"><code>pnpm install</code> + <code>pnpm build</code></td>
+        <td class="py-1.5"><code>npm install</code> + <code>npm run build</code></td>
+      </tr>
+      <tr class="border-b border-kumo-hairline/50">
+        <td class="py-1.5 pr-3"><code>pnpm --filter @cloudflare/kumo dev</code> + <code>pnpm dev</code></td>
+        <td class="py-1.5">Satu proses saja: <code>npm run dev</code></td>
+      </tr>
+      <tr class="border-b border-kumo-hairline/50">
+        <td class="py-1.5 pr-3"><code>pnpm --filter @cloudflare/kumo new:component</code></td>
+        <td class="py-1.5">Tidak ada scaffolder. Buat file manual (lihat di bawah)</td>
+      </tr>
+      <tr class="border-b border-kumo-hairline/50">
+        <td class="py-1.5 pr-3"><code>pnpm lint</code> / <code>pnpm typecheck</code> / <code>pnpm format</code></td>
+        <td class="py-1.5">Tidak ada. Tidak ada ESLint, tsc, atau Prettier di repo ini</td>
+      </tr>
+      <tr class="border-b border-kumo-hairline/50">
+        <td class="py-1.5 pr-3"><code>pnpm --filter @cloudflare/kumo test</code></td>
+        <td class="py-1.5"><code>npx vitest run</code></td>
+      </tr>
+      <tr class="border-b border-kumo-hairline/50">
+        <td class="py-1.5 pr-3"><code>pnpm changeset</code></td>
+        <td class="py-1.5">Tidak ada changesets. Versi dipegang manual</td>
+      </tr>
+      <tr>
+        <td class="py-1.5 pr-3">PR preview via <code>pkg.pr.new</code></td>
+        <td class="py-1.5">Tidak ada. Tidak ada CI preview di repo ini</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="mt-3">
+    <strong class="text-kumo-default">Checklist yang benar-benar harus lulus sebelum PR:</strong>
+  </p>
+  <pre class="mt-2 overflow-x-auto rounded bg-kumo-base p-3 font-mono text-xs"><code>npx vitest run          # seluruh suite
+npm run build           # build paket + style
+npm run check:tokens    # gagal kalau daftar token basi
+npm run check:styles    # gagal kalau bundle style basi
+npm run test:layout     # browser nyata: overflow + error runtime</code></pre>
+  <p class="mt-2">
+    Struktur direktori juga berbeda: di sini komponen ada di
+    <code>src/lib/custom/</code>, halaman dokumen di <code>src/lib/docs/</code>, dan test di
+    <code>tests/</code>. Tidak ada <code>packages/kumo/src/components/</code>.
+  </p>
+</div>
+
 <h2>Before You Start</h2>
 <p>For non-trivial changes, start with alignment before coding:</p>
 <ul>
@@ -77,6 +150,27 @@ pnpm --filter @cloudflare/kumo test:run`;
   manually):
 </p>
 <Snippet code={scaffoldCode} lang="bash" />
+
+<!--
+  The instruction above is the single most misleading line on this page for a
+  reader of THIS package: there is no `new:component` script here, so "do not
+  create files manually" leaves them with no way to proceed. Measured: package.json
+  has no `new:component` script and scripts/ has no scaffolder.
+-->
+<div class="my-4 rounded-md border border-kumo-line bg-kumo-control p-4 text-sm text-kumo-subtle">
+  <strong class="text-kumo-default">Note for this port:</strong> there is no scaffolder
+  here, so a new component <em>is</em> created by hand. Five files, all named after the
+  component:
+  <pre class="mt-2 overflow-x-auto rounded bg-kumo-base p-3 font-mono text-xs"><code>src/lib/custom/Name.svelte          # komponennya
+src/lib/custom/name-variants.js     # peta varian + kelas
+src/lib/components/name.js          # entry granular
+src/lib/docs/NameDoc.svelte         # halaman dokumen
+tests/name.test.js                  # test</code></pre>
+  Lalu daftarkan di tiga tempat: <code>src/lib/custom/index.js</code> (barrel),
+  <code>src/lib/docs/component-registry.js</code> (kalau tidak, PropsTable merender kotak
+  kosong tanpa error), dan <code>PAGES</code> di <code>src/App.svelte</code>. Konvensi
+  lengkapnya ada di <code>src/lib/custom/AGENTS.md</code>.
+</div>
 
 <hr />
 
