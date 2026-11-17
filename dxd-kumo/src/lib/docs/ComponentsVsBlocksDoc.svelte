@@ -5,17 +5,22 @@
 
 // Or use granular imports for better tree-shaking
 import { Button } from '@dxd/kumo/components/button';`;
+  // Perintah CLI yang benar untuk paket ini. Sebelumnya snippet menulis
+  // `npx @cloudflare/kumo init|blocks|add`, yaitu CLI upstream untuk library
+  // React — perintah itu tidak ada di sini. CLI port ini bernama `kumo-svelte`
+  // (bin di node_modules/.bin), dan ketiga perintah di bawah sudah dijalankan
+  // sungguhan untuk memastikan outputnya.
   const installCode = `# Initialize config (first time only)
-npx @cloudflare/kumo init
+npx kumo-svelte init
 
 # List available blocks
-npx @cloudflare/kumo blocks
+npx kumo-svelte blocks
 
 # Install a block to your project
-npx @cloudflare/kumo add PageHeader`;
+npx kumo-svelte add PageHeader`;
   const importBlockCode = `// Path depends on your kumo.json blocksDir setting
-// Default: src/components/kumo/
-import { PageHeader } from './components/kumo/page-header/page-header';`;
+// Default: src/components/kumo/ (that is what \`kumo-svelte init\` writes)
+import { PageHeader } from './components/kumo/page-header';`;
   const exampleCode = `<script>
   import { Button, Surface, Text } from '@dxd/kumo';
 
@@ -123,6 +128,30 @@ import { PageHeader } from './components/kumo/page-header/page-header';`;
   The block code is now yours. Customize it, extend it, break it apart — whatever
   your product needs.
 </p>
+
+<!--
+  Honesty note. In this port the three blocks are ALSO shipped inside the package
+  and exported from the barrel (`PageHeader`, `ResourceList`, `DeleteResource` in
+  src/lib/custom/index.js), so a reader who follows only this page would think
+  the CLI is the only way in. Both work, and the per-block pages document the
+  barrel route. Verified: `kumo-svelte blocks` lists 3 blocks, `kumo-svelte init`
+  writes kumo.json with blocksDir src/components/kumo, and `kumo-svelte add
+  PageHeader` writes page-header/page-header.svelte plus index.ts.
+-->
+<div class="my-6 rounded-md border border-kumo-line bg-kumo-control p-4 text-sm text-kumo-subtle">
+  <strong class="text-kumo-default">Note for this port:</strong> the three blocks
+  (<code>PageHeader</code>, <code>ResourceList</code>, <code>DeleteResource</code>) are also
+  shipped <em>inside</em> <code>@dxd/kumo</code> and exported from the barrel, so you can import
+  them directly without copying anything:
+  <!-- Kurung kurawal WAJIB di-escape. `import { PageHeader }` di dalam <code>
+       dibaca Svelte sebagai ekspresi objek shorthand: compile lolos, lalu
+       render gagal dengan "PageHeader is not defined" dan seluruh halaman
+       kosong. Pakai &#123; dan &#125;. -->
+  <pre class="mt-3 overflow-x-auto rounded bg-kumo-base p-3 font-mono text-xs"><code>import &#123; PageHeader &#125; from '@dxd/kumo';</code></pre>
+  Use the CLI when you want to own and edit the source. Use the barrel import when you just want
+  the pattern. The CLI really exists here — it is named <code>kumo-svelte</code>, not
+  <code>@cloudflare/kumo</code> — and <code>kumo-svelte blocks</code> lists exactly three.
+</div>
 
 <h2>A Practical Example</h2>
 <p>
