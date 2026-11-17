@@ -1647,6 +1647,103 @@ jadi popup selalu terbuka di bawah (atau di atas) trigger, tidak pernah menimpa
 trigger dengan opsi terpilih pas di atasnya. Halaman dokumen tetap memuat prosa
 upstream tentang fitur ini, ditambah catatan port yang terlihat.
 
+## Toast
+
+Notifikasi kecil di pojok layar, dipanggil lewat manager.
+
+```svelte
+<script>
+  import { Button, Toasty, useKumoToastManager } from '@dxd/kumo';
+
+  const toastManager = useKumoToastManager();
+</script>
+
+<Button
+  onclick={() =>
+    toastManager.add({ title: 'Settings saved', description: 'Changes apply immediately.' })}
+>
+  Save
+</Button>
+
+<Toasty />
+```
+
+Bagian: `Toasty` (provider + viewport) dan `useKumoToastManager()`.
+
+### Setup
+
+`Toasty` menyediakan context dan merender viewport-nya sekaligus. Pasang sekali
+di layout, bukan di tiap halaman:
+
+```svelte
+<Toasty>
+  <slot />
+</Toasty>
+```
+
+`useKumoToastManager()` harus dipanggil di dalam pohon `Toasty`. Di luar pohon
+ia memakai manager global, dan toast-nya muncul di `<Toasty>` pertama yang tidak
+menerima manager sendiri.
+
+| Prop `Toasty` | Nilai | Default |
+| --- | --- | --- |
+| `toastManager` | manager buatan `createKumoToastManager()` | dibuat otomatis |
+| `container` | HTMLElement | `document.body` |
+
+### Manager
+
+| Method | Keterangan |
+| --- | --- |
+| `add(options)` | Menampilkan toast, mengembalikan `id` |
+| `update(id, fn)` | Mengubah toast yang ada; `fn` menerima toast lama |
+| `promise(promise, handlers)` | Toast loading, lalu sukses atau gagal |
+| `remove(id)` | Menutup satu toast |
+| `removeAll()` | Menutup semua toast |
+| `toasts` | Daftar toast yang hidup |
+
+| Option `add()` | Nilai | Default |
+| --- | --- | --- |
+| `title` | string | — |
+| `description` | string | — |
+| `variant` | `default`, `success`, `error`, `warning`, `info` | `default` |
+| `content` | snippet | — |
+| `actions` | snippet | — |
+| `timeout` | number (ms), `0` untuk tidak menutup sendiri | `5000` |
+| `id` | string | dibuat otomatis |
+| `data` | objek bebas | — |
+
+Perilaku:
+
+- **`id` yang sama tidak menumpuk.** Memanggil `add()` dua kali dengan `id` yang
+  sama membuat toast yang sudah ada "bump", bukan menambah salinan. Pakai ini
+  untuk notifikasi berulang seperti "Connection lost".
+- `update(id, fn)` mengubah toast di tempat, termasuk `variant` dan ikonnya,
+  tanpa menambah toast baru. Bentuk `fn` menerima toast lama supaya kamu bisa
+  membaca `toast.data`.
+- `promise()` menampilkan state loading lebih dulu, lalu berganti sendiri saat
+  promise selesai.
+- Toast menutup sendiri setelah `timeout` (default 5000ms). Arahkan pointer ke
+  tumpukan untuk menahannya.
+- Tumpukan di pojok kanan bawah. Hover mengekspansi semuanya.
+- Tiap toast ber-`role="status"`, viewport-nya ber-`aria-live="polite"`, dan
+  tombol tutupnya ber-`aria-label="Close"`.
+
+### `data` dan konten sendiri
+
+`data` adalah tempat menyimpan nilai yang dibaca lagi oleh `update`, bukan
+sesuatu yang dirender. Untuk tampilan sendiri, pakai `content` (snippet) dan
+`actions` (snippet berisi tombol):
+
+```js
+toastManager.add({
+  id: 'deploy',
+  title: 'Deploying Worker',
+  description: 'Uploading your changes.',
+  data: { deployment: 'in progress' },
+  timeout: 0,
+});
+```
+
 ## Tooltip
 
 Keterangan kecil yang muncul saat elemen di-hover atau di-fokus.

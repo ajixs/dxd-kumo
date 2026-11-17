@@ -1,11 +1,14 @@
 <script>
-  import { Button, Tooltip, TooltipProvider } from '@dxd/kumo';
+  import { Button, Toasty, useKumoToastManager } from '@dxd/kumo';
+
+  const toastManager = useKumoToastManager();
 </script>
 
-{#snippet child({ props })}
-  <Button {...props} shape="square" aria-label="Add">+</Button>
-{/snippet}
+<Button
+  onclick={() =>
+    toastManager.add({ title: 'Settings saved', description: 'Changes apply immediately.' })}
+>
+  Save
+</Button>
 
-<TooltipProvider>
-  <Tooltip content="Add new item" {child} />
-</TooltipProvider>
+<Toasty />
