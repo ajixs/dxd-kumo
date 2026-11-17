@@ -1858,6 +1858,131 @@ body > div[style*='--bits-floating-transform-origin'] {
 `!important` wajib: bits-ui menulis `z-index: auto` di atribut `style` yang sama,
 dan inline style mengalahkan aturan biasa.
 
+## Radio
+
+Sekumpulan pilihan yang saling eksklusif, dalam `<fieldset>` ber-`<legend>`.
+
+```svelte
+<script>
+  import { Radio } from '@dxd/kumo';
+
+  let plan = $state('pro');
+</script>
+
+<Radio.Group legend="Choose a plan" value={plan} onValueChange={(v) => (plan = v)}>
+  <Radio.Item label="Free" value="free" />
+  <Radio.Item label="Pro" value="pro" />
+</Radio.Group>
+```
+
+### Radio.Group
+
+| Prop | Nilai | Default |
+| --- | --- | --- |
+| `legend` | string | — |
+| `orientation` | `vertical`, `horizontal` | `vertical` |
+| `appearance` | `default`, `card`, `segmented` | `default` |
+| `description` | string | — |
+| `error` | string | — |
+| `value` | any | — |
+| `defaultValue` | any | — |
+| `onValueChange` | `(value) => void` | — |
+| `controlPosition` | `start`, `end` | per appearance |
+| `size` | `sm`, `base`, `lg` | `base` |
+| `disabled` | boolean | `false` |
+| `name` | string | — |
+| `class` | string | `''` |
+
+**Pakai `value` + `onValueChange` untuk mengontrol, bukan `bind:value`.** Kalau
+`value` diisi, grup berada dalam mode terkontrol: klik hanya memanggil
+`onValueChange`, dan tampilan tetap mengikuti `value` sampai kamu menulisnya
+balik. Menulis `bind:value={x}` dengan `x` sudah berisi nilai akan membuat klik
+tidak mengubah apa pun. `bind:value` hanya bekerja kalau `value` dibiarkan
+kosong (mode tak terkontrol).
+
+### Tiga appearance
+
+| `appearance` | Tampilan |
+| --- | --- |
+| `default` | Radio bulat biasa, item bertumpuk atau sebaris |
+| `card` | Tiap opsi jadi baris kartu yang bisa diklik, dipisah garis |
+| `segmented` | Kontrol ringkas satu baris dengan satu ring bersama, seperti tab |
+
+- `default` + `orientation="horizontal"` menyusun sebaris dan **membungkus**
+  kalau tidak muat.
+- `segmented` **tidak membungkus, tidak mengecil, tidak memotong** labelnya.
+  Kalau label panjang atau kontainernya sempit, pakai `default`.
+- `card` + `orientation="horizontal"` menyusun dua kolom di dalam satu kartu.
+- Appearance hanya mengubah tampilan; nilainya tetap sama.
+
+### Legend dan aksesibilitas
+
+- Grup dirender sebagai `<fieldset>` dengan `<legend>`, dan nama fieldset
+  dipasang lewat `aria-labelledby` — baik dari prop `legend` maupun dari
+  `<Radio.Legend>` sebagai child. Tanpa ini fieldset tidak punya nama aksesibel.
+- `description` dan `error` dihubungkan ke fieldset lewat `aria-describedby`.
+  Kalau keduanya ada, `error` yang dipakai.
+- Keyboard: panah atas/bawah memindahkan pilihan. Hanya item terpilih yang
+  punya `tabindex="0"`, sisanya `-1`.
+
+### Radio.Legend
+
+```svelte
+<script>
+  import { Radio } from '@dxd/kumo';
+
+  let prefs = $state('email');
+</script>
+
+<Radio.Group value={prefs} onValueChange={(v) => (prefs = v)}>
+  <Radio.Legend class="sr-only">Notification preference</Radio.Legend>
+  <Radio.Item label="Email" value="email" />
+  <Radio.Item label="SMS" value="sms" />
+</Radio.Group>
+```
+
+Untuk legend dengan gaya sendiri. `class="sr-only"` menyembunyikannya secara
+visual tapi tetap terbaca screen reader. Ia selalu dirender **di luar** permukaan
+segmented.
+
+### Radio.Item
+
+| Prop | Nilai | Default |
+| --- | --- | --- |
+| `value` | any | — (**wajib**) |
+| `label` | string atau snippet | — |
+| `description` | string | — |
+| `variant` | `default`, `error` | `default` |
+| `appearance` | mewarisi grup | — |
+| `size` | mewarisi grup | — |
+| `disabled` | boolean | `false` |
+| `class` | string | `''` |
+
+`description` hanya tampil pada `appearance="card"`.
+
+### Nilai bertipe
+
+`value` menyimpan tipe apa pun yang kamu berikan. Memberi angka pada
+`Radio.Item` dan `Radio.Group` mengembalikan angka dari `onValueChange`, bukan
+string, jadi tidak perlu di-parse:
+
+```svelte
+<script>
+  import { Radio } from '@dxd/kumo';
+
+  let size = $state(10);
+</script>
+
+<Radio.Group legend="Items per page" value={size} onValueChange={(v) => (size = v)}>
+  <Radio.Item label="10" value={10} />
+  <Radio.Item label="25" value={25} />
+  <Radio.Item label="50" value={50} />
+</Radio.Group>
+```
+
+Acuan React memerlukan type parameter TypeScript untuk ini; Svelte tidak punya
+generics, dan komponennya mengembalikan nilai aslinya.
+
 ## Select
 
 Dropdown pilihan tunggal atau ganda, dengan label, deskripsi, dan error bawaan.

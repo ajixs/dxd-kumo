@@ -351,6 +351,7 @@
 <h2>Examples</h2>
 
 <h3>Default (Vertical)</h3>
+<p>Radio groups display vertically by default. Each radio has a label displayed to its right.</p>
 <ComponentExample code={defaultCode} controlled>
   <Radio.Group legend="Account type" value={defaultAccount} onValueChange={(v) => (defaultAccount = v)}>
     <Radio.Item label="Personal" value="personal" />
@@ -360,6 +361,7 @@
 </ComponentExample>
 
 <h3>Horizontal</h3>
+<p>Use <code>orientation="horizontal"</code> for inline layouts. Items wrap when there isn't enough space.</p>
 <ComponentExample code={horizontalCode} controlled>
   <Radio.Group
     legend="Size"
@@ -374,6 +376,7 @@
 </ComponentExample>
 
 <h3>Segmented</h3>
+<p>Use <code>appearance="segmented"</code> for inline, compact options. Items do not wrap, so architect accordingly.</p>
 <ComponentExample code={segmentedCode} controlled>
   <Radio.Group
     appearance="segmented"
@@ -399,6 +402,7 @@
 </p>
 
 <h3>Default and segmented</h3>
+<p>The appearance changes presentation only. Both examples represent the same mutually exclusive values.</p>
 <ComponentExample code={defaultAndSegmentedCode} controlled>
   <div class="flex flex-wrap gap-8">
     <Radio.Group legend="Default appearance" orientation="horizontal" defaultValue="1">
@@ -415,6 +419,7 @@
 </ComponentExample>
 
 <h3>Disabled segmented controls</h3>
+<p>Segmented groups support disabling the whole group or an individual option.</p>
 <ComponentExample code={disabledSegmentedCode} controlled>
   <div class="flex flex-wrap gap-8">
     <Radio.Group appearance="segmented" legend="Disabled group" defaultValue="12" disabled>
@@ -431,6 +436,7 @@
 </ComponentExample>
 
 <h3>Segmented with a custom legend</h3>
+<p><code>Radio.Legend</code> remains outside the segmented surface and provides the group's accessible name.</p>
 <ComponentExample code={customLegendCode} controlled>
   <Radio.Group appearance="segmented" defaultValue="automatic">
     <Radio.Legend class="text-sm font-normal text-kumo-subtle">Configuration mode</Radio.Legend>
@@ -440,6 +446,7 @@
 </ComponentExample>
 
 <h3>Long labels and narrow layouts</h3>
+<p>Segmented controls keep their intrinsic width and do not wrap, shrink, or truncate their items. Choose the default appearance when translated labels or a narrow container prevent the group from fitting on one line.</p>
 <ComponentExample code={longLabelsCode} controlled>
   <div class="w-48 max-w-full">
     <Radio.Group appearance="segmented" legend="Processing preference" defaultValue="automatic">
@@ -450,6 +457,7 @@
 </ComponentExample>
 
 <h3>With Description</h3>
+<p>Add helper text below the radio items using the <code>description</code> prop.</p>
 <ComponentExample code={withDescriptionCode} controlled>
   <Radio.Group
     legend="Shipping method"
@@ -464,6 +472,7 @@
 </ComponentExample>
 
 <h3>Control Position</h3>
+<p>Use <code>controlPosition="end"</code> to place labels before radio buttons.</p>
 <ComponentExample code={controlPositionCode} controlled>
   <Radio.Group legend="Preferences" controlPosition="end" defaultValue="a">
     <Radio.Item label="Label before radio" value="a" />
@@ -472,6 +481,7 @@
 </ComponentExample>
 
 <h3>Radio Card</h3>
+<p>Use <code>appearance="card"</code> on the group to display each option as a selectable row of a single card, separated by dividers. Combine with the <code>description</code> prop on each item for richer content.</p>
 <ComponentExample code={cardCode} controlled>
   <Radio.Group legend="Choose a plan" appearance="card" value={cardPlan} onValueChange={(v) => (cardPlan = v)}>
     <Radio.Item
@@ -494,6 +504,7 @@
 </ComponentExample>
 
 <h3>Radio Card (Control on the Left)</h3>
+<p>Use <code>controlPosition="start"</code> on a card radio group to place the radio control on the left of the label and description.</p>
 <ComponentExample code={cardControlLeftCode} controlled>
   <Radio.Group
     legend="Choose a plan"
@@ -516,6 +527,7 @@
 </ComponentExample>
 
 <h3>Rich Label Content</h3>
+<p>The <code>label</code> prop on <code>Radio.Item</code> accepts a snippet, so you can embed icons, badges, or other markup alongside the text.</p>
 <ComponentExample code={richLabelCode} controlled>
   <Radio.Group legend="Choose a plan" appearance="card" value={richLabelValue} onValueChange={(v) => (richLabelValue = v)}>
     <Radio.Item description="For personal or hobby projects." value="free">
@@ -532,6 +544,7 @@
 </ComponentExample>
 
 <h3>Radio Card (Horizontal)</h3>
+<p>Combine <code>appearance="card"</code> with <code>orientation="horizontal"</code> to lay the options out in two columns within the same card.</p>
 <ComponentExample code={horizontalCardCode} controlled>
   <Radio.Group
     legend="Choose a plan"
@@ -560,6 +573,7 @@
 </ComponentExample>
 
 <h3>With Error</h3>
+<p>Show validation errors at the group level using the <code>error</code> prop.</p>
 <ComponentExample code={withErrorCode} controlled>
   <div class="grid grid-cols-2 gap-6">
     <Radio.Group legend="Payment method" error="Please select a payment method to continue">
@@ -584,6 +598,7 @@
 </ComponentExample>
 
 <h3>Disabled</h3>
+<p>Disable the entire group or individual items.</p>
 <ComponentExample code={disabledCode} controlled>
   <div class="grid grid-cols-2 gap-6">
     <Radio.Group legend="Disabled group" disabled defaultValue="a">
@@ -611,6 +626,7 @@
 </ComponentExample>
 
 <h3>Visually Hidden Legend</h3>
+<p>Use <code>Radio.Legend</code> with <code>class="sr-only"</code> to keep the legend accessible to screen readers while hiding it visually. This is useful when the radio group is already labeled by a parent <code>Field</code> or heading, and showing the legend would create a redundant label.</p>
 <ComponentExample code={srOnlyCode} controlled>
   <Radio.Group value={srOnlyPaths} onValueChange={(v) => (srOnlyPaths = v)}>
     <Radio.Legend class="sr-only">Paths</Radio.Legend>
@@ -620,6 +636,7 @@
 </ComponentExample>
 
 <h3>Custom Legend Styling</h3>
+<p><code>Radio.Legend</code> accepts <code>class</code> for full control over legend presentation. Use it instead of the <code>legend</code> string prop when you need custom typography, colors, or layout.</p>
 <ComponentExample code={customLegendStylingCode} controlled>
   <Radio.Group value={legendEmail} onValueChange={(v) => (legendEmail = v)}>
     <Radio.Legend class="text-sm font-normal text-kumo-subtle">Notification preference</Radio.Legend>
@@ -630,6 +647,7 @@
 </ComponentExample>
 
 <h3>Typed Values</h3>
+<p><code>value</code> keeps whatever type you give it. Passing a number to <code>Radio.Item</code> and <code>Radio.Group</code> gives you a number back from <code>onValueChange</code>, not a string, so you do not have to parse it. The reference implementation needs a TypeScript type parameter for this; Svelte has no generics, and the component round-trips the original value for you.</p>
 <ComponentExample code={typedValuesCode} controlled>
   <div class="grid grid-cols-2 gap-6">
     <Radio.Group legend="Items per page" value={typedPageSize} onValueChange={(v) => (typedPageSize = v)}>

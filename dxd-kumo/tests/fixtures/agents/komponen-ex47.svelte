@@ -1,23 +1,11 @@
 <script>
-  import { Select } from '@dxd/kumo';
+  import { Radio } from '@dxd/kumo';
 
-  const foods = [
-    { value: 'apple', label: 'Apple' },
-    { value: 'carrot', label: 'Carrot' },
-  ];
-
-  let value = $state('apple');
+  let prefs = $state('email');
 </script>
 
-<Select label="Food" items={foods} bind:value>
-  <Select.Group>
-    <Select.GroupLabel>Fruits</Select.GroupLabel>
-    <Select.Option value="apple">Apple</Select.Option>
-    <Select.Option value="banana">Banana</Select.Option>
-  </Select.Group>
-  <Select.Separator />
-  <Select.Group>
-    <Select.GroupLabel>Vegetables</Select.GroupLabel>
-    <Select.Option value="carrot">Carrot</Select.Option>
-  </Select.Group>
-</Select>
+<Radio.Group value={prefs} onValueChange={(v) => (prefs = v)}>
+  <Radio.Legend class="sr-only">Notification preference</Radio.Legend>
+  <Radio.Item label="Email" value="email" />
+  <Radio.Item label="SMS" value="sms" />
+</Radio.Group>

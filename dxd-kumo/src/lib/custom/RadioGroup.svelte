@@ -38,9 +38,19 @@
   } = $props();
 
   const legendId = uniqueId('radio-legend');
+  const errorId = uniqueId('radio-error');
+  const descriptionId = uniqueId('radio-description');
 
   /** Legends contributed by `<Radio.Legend>` children, in document order. */
   let legends = $state([]);
+
+  // A group is named by its `legend` prop, or — when callers compose their own
+  // with `<Radio.Legend>` — by the first registered legend. Upstream gets this
+  // for free: Base UI's `Fieldset.Legend` registers itself with
+  // `Fieldset.Root`. Here the legends live in a plain <fieldset>, so without
+  // this the fieldset had no accessible name at all (measured: three demos
+  // rendered aria-labelledby = null).
+  const labelledByLegend = $derived(legend ? legendId : (legends[0]?.id ?? undefined));
 
   /** String → original value, so typed (non-string) values survive the primitive. */
   const valueMap = new Map();
@@ -132,14 +142,15 @@
 <fieldset
   class={fieldsetClasses}
   {disabled}
-  aria-labelledby={legend ? legendId : undefined}
+  aria-labelledby={labelledByLegend}
+  aria-describedby={error ? errorId : description ? descriptionId : undefined}
   {...rest}
 >
   {#if legend}
     <div id={legendId} class="text-base font-medium text-kumo-default">{legend}</div>
   {/if}
   {#each legends as entry (entry.id)}
-    <div class={cn('text-base font-medium text-kumo-default', entry.klass)}>
+    <div id={entry.id} class={cn('text-base font-medium text-kumo-default', entry.klass)}>
       {@render entry.children?.()}
     </div>
   {/each}
@@ -158,9 +169,9 @@
     {/if}
   </BitsRadioGroup.Root>
   {#if error}
-    <p class="text-sm text-kumo-danger">{error}</p>
+    <p id={errorId} class="text-sm text-kumo-danger">{error}</p>
   {/if}
   {#if description}
-    <p class="text-sm text-kumo-subtle">{description}</p>
+    <p id={descriptionId} class="text-sm text-kumo-subtle">{description}</p>
   {/if}
 </fieldset>

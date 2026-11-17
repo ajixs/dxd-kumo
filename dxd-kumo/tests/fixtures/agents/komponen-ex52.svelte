@@ -1,14 +1,39 @@
 <script>
-  import { Button, Toasty, useKumoToastManager } from '@dxd/kumo';
+  import { Icon, Sidebar } from '@dxd/kumo';
 
-  const toastManager = useKumoToastManager();
+  let surface = $state('account');
 </script>
 
-<Button
-  onclick={() =>
-    toastManager.add({ title: 'Settings saved', description: 'Changes apply immediately.' })}
->
-  Save
-</Button>
+{#snippet houseIcon()}<Icon name="house" size={16} />{/snippet}
+{#snippet gearIcon()}<Icon name="gear" size={16} />{/snippet}
+{#snippet globeIcon()}<Icon name="globe" size={16} />{/snippet}
 
-<Toasty />
+<Sidebar.Provider contained defaultOpen>
+  <Sidebar>
+    <Sidebar.SlidingViews activeKey={surface}>
+      <Sidebar.SlidingView value="account">
+        <Sidebar.Content>
+          <Sidebar.Group>
+            <Sidebar.GroupLabel>Account</Sidebar.GroupLabel>
+            <Sidebar.Menu>
+              <Sidebar.MenuButton icon={houseIcon} active>Home</Sidebar.MenuButton>
+              <Sidebar.MenuButton icon={gearIcon} onclick={() => (surface = 'zone')}>
+                Zone settings
+              </Sidebar.MenuButton>
+            </Sidebar.Menu>
+          </Sidebar.Group>
+        </Sidebar.Content>
+      </Sidebar.SlidingView>
+      <Sidebar.SlidingView value="zone">
+        <Sidebar.Content>
+          <Sidebar.Group>
+            <Sidebar.GroupLabel>Zone</Sidebar.GroupLabel>
+            <Sidebar.Menu>
+              <Sidebar.MenuButton icon={globeIcon} active>example.com</Sidebar.MenuButton>
+            </Sidebar.Menu>
+          </Sidebar.Group>
+        </Sidebar.Content>
+      </Sidebar.SlidingView>
+    </Sidebar.SlidingViews>
+  </Sidebar>
+</Sidebar.Provider>
