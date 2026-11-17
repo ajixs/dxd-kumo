@@ -18,8 +18,19 @@
   ]);
   let active = $state(0);
   const accordionItems = [
-    { title: 'What is Kumo?', content: "Kumo is Cloudflare's new design system." },
-    { title: 'How do I install it?', content: 'Run npm install @cloudflare/kumo.' },
+    {
+      title: 'What is Kumo?',
+      content: "Kumo is Cloudflare's new design system built on Base UI and Tailwind CSS v4.",
+    },
+    {
+      title: 'How do I install it?',
+      content: 'Run `npm install @cloudflare/kumo` and import the components you need.',
+    },
+    {
+      title: 'Is it accessible?',
+      content:
+        'Yes! Kumo is built on Base UI which provides excellent accessibility out of the box.',
+    },
   ];
 </script>
 

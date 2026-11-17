@@ -2,9 +2,12 @@
   import { Grid, GridItem } from '@dxd/kumo';
 </script>
 
-<Grid variant="4up" gap="sm" mobileDivider>
-  <GridItem>1</GridItem>
-  <GridItem>2</GridItem>
-  <GridItem>3</GridItem>
-  <GridItem>4</GridItem>
+<!-- bentuk 1 -->
+<Grid variant="2up">
+  <GridItem>isi</GridItem>
+</Grid>
+
+<!-- bentuk 2 -->
+<Grid variant="2up">
+  <Grid item>isi</Grid>
 </Grid>

@@ -52,16 +52,19 @@ describe('Collapsible docs snippets compile and work', () => {
     await tick();
 
     const triggers = Array.from(container.querySelectorAll('[data-kumo-part="default-trigger"]'));
-    expect(triggers.length).toBe(2);
+    // The snippet lists three items; keep this in step with it.
+    expect(triggers.length).toBe(3);
+    const states = () => triggers.map((t) => t.getAttribute('aria-expanded'));
     // First item starts open (active = 0).
-    expect(triggers[0]).toHaveAttribute('aria-expanded', 'true');
-    expect(triggers[1]).toHaveAttribute('aria-expanded', 'false');
+    expect(states()).toEqual(['true', 'false', 'false']);
 
     triggers[1].click();
     await tick();
+    expect(states(), 'opening item 2 did not close item 1').toEqual(['false', 'true', 'false']);
 
-    expect(triggers[0]).toHaveAttribute('aria-expanded', 'false');
-    expect(triggers[1]).toHaveAttribute('aria-expanded', 'true');
+    triggers[2].click();
+    await tick();
+    expect(states(), 'opening item 3 did not close item 2').toEqual(['false', 'false', 'true']);
   });
 
   it('toggles an individual multiple-items snippet row', async () => {

@@ -644,6 +644,31 @@ Perilaku yang perlu diketahui:
 Untuk pola accordion, pegang satu nilai `active` dan buka hanya item yang cocok.
 Jangan pakai `bind:open` per item, karena itu membiarkan banyak item terbuka.
 
+```svelte
+<script>
+  import { Collapsible } from '@dxd/kumo';
+
+  const items = ['What is Kumo?', 'How do I install it?', 'Is it accessible?'];
+  let active = $state(0);
+</script>
+
+{#each items as item, i (item)}
+  <Collapsible
+    open={active === i}
+    onOpenChange={(open) => (active = open ? i : -1)}
+  >
+    <Collapsible.DefaultTrigger>{item}</Collapsible.DefaultTrigger>
+    <Collapsible.DefaultPanel>{item}</Collapsible.DefaultPanel>
+  </Collapsible>
+{/each}
+```
+
+**Catatan untuk penulis dokumen:** daftar item di snippet dan di demo live harus
+sama persis. Contoh accordion di halaman ini pernah menampilkan dua item di
+snippet sementara demo-nya merender tiga, jadi pembaca yang menyalin snippet
+mendapat contoh yang berbeda dari yang terlihat di layar. Dijaga
+`tests/collapsible-audit.test.js`.
+
 ## Combobox
 
 Dropdown yang bisa dicari. Pilihan tunggal atau ganda, dengan chip untuk yang

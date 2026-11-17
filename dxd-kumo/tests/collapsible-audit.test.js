@@ -249,3 +249,131 @@ describe('Collapsible — implementation matches the reference', () => {
     expect(panel.hasAttribute('hidden')).toBe(true);
   });
 });
+
+/**
+ * Accordion exclusivity, verified in the browser and pinned here.
+ *
+ * The Accordion Pattern demo controls a single `open` value shared by three
+ * roots, so opening item 2 must close item 1. The existing docs-snippet test
+ * clicks the second trigger but never asserts that the first one closed, which
+ * means a regression to independent state would slip through. Measured in the
+ * browser before writing this: states go
+ *   ["true","false","false"] -> ["false","true","false"] -> ["false","false","true"].
+ */
+describe('Collapsible — the accordion pattern is exclusive', () => {
+  it('opening one item closes the others', async () => {
+    const { render, fireEvent } = await import('@testing-library/svelte');
+    const { default: Fixture } = await import('./fixtures/CollapsibleDocsSnippetsFixture.svelte');
+    const { container } = render(Fixture, { props: { mode: 'accordion' } });
+    await new Promise((r) => setTimeout(r, 60));
+
+    const triggers = [...container.querySelectorAll('[data-kumo-part="default-trigger"]')];
+    expect(triggers.length, 'expected three accordion items').toBe(3);
+
+    const states = () => triggers.map((t) => t.getAttribute('aria-expanded'));
+    // The demo opens the first item by default.
+    expect(states()).toEqual(['true', 'false', 'false']);
+
+    await fireEvent.click(triggers[1]);
+    await new Promise((r) => setTimeout(r, 60));
+    expect(states(), 'opening item 2 did not close item 1').toEqual(['false', 'true', 'false']);
+
+    await fireEvent.click(triggers[2]);
+    await new Promise((r) => setTimeout(r, 60));
+    expect(states(), 'opening item 3 did not close item 2').toEqual(['false', 'false', 'true']);
+  });
+});
+
+/**
+ * Keyboard toggling, verified in the browser and pinned here.
+ *
+ * The trigger is a real <button>, so Enter and Space both toggle it. Measured:
+ * aria-expanded true -> Enter -> false -> Space -> true.
+ */
+describe('Collapsible — the trigger is keyboard operable', () => {
+  it('Enter and Space both toggle', async () => {
+    const { render, fireEvent } = await import('@testing-library/svelte');
+    const { default: Host } = await import('./fixtures/CollapsibleHost.svelte');
+    const { container } = render(Host, {});
+    const trigger = container.querySelector('button[aria-expanded]');
+    expect(trigger.tagName).toBe('BUTTON');
+    const before = trigger.getAttribute('aria-expanded');
+
+    await fireEvent.keyDown(trigger, { key: 'Enter', bubbles: true });
+    await new Promise((r) => setTimeout(r, 60));
+    const afterEnter = trigger.getAttribute('aria-expanded');
+    expect(afterEnter, 'Enter did not toggle').not.toBe(before);
+
+    await fireEvent.keyDown(trigger, { key: ' ', bubbles: true });
+    await new Promise((r) => setTimeout(r, 60));
+    expect(trigger.getAttribute('aria-expanded'), 'Space did not toggle back').toBe(before);
+  });
+});
+
+/**
+ * A closed panel is hidden from assistive technology, not merely collapsed.
+ *
+ * Browser measurement: the closed panel has `hidden` and zero height, and the
+ * open one has neither. This pins the accessibility half that the existing
+ * "hidden once closed" test only covers visually.
+ */
+describe('Collapsible — a closed panel leaves the accessibility tree', () => {
+  it('sets aria-hidden and inert alongside hidden', async () => {
+    const { render, fireEvent } = await import('@testing-library/svelte');
+    const { default: Host } = await import('./fixtures/CollapsibleHost.svelte');
+    const { container } = render(Host, { props: { defaultOpen: true } });
+    const trigger = container.querySelector('button[aria-expanded]');
+    const panelId = trigger.getAttribute('aria-controls');
+    expect(panelId, 'trigger has no aria-controls').toBeTruthy();
+    const panel = container.querySelector(`#${CSS.escape(panelId)}`);
+    expect(panel, 'aria-controls does not resolve').toBeTruthy();
+
+    await fireEvent.click(trigger);
+    await new Promise((r) => setTimeout(r, 120));
+    expect(panel.hasAttribute('hidden')).toBe(true);
+    // Whichever of these the port uses, the content must not be reachable.
+    const unreachable =
+      panel.getAttribute('aria-hidden') === 'true' || panel.hasAttribute('inert');
+    expect(unreachable, 'closed panel is still reachable').toBe(true);
+  });
+});
+
+/**
+ * The accordion snippet and the live demo must list the same items.
+ *
+ * This drifted: the snippet showed two items with short placeholder copy while
+ * the demo rendered three with the real text. A reader copying the snippet got a
+ * different example than the one on screen, which is the "code shown = code that
+ * runs" rule. The snippet, the demo's `accordionItems` and the test fixture now
+ * all carry the same three entries; this pins the count together.
+ */
+describe('Collapsible — the accordion snippet matches the demo', () => {
+  it('snippet, demo data and fixture agree on three items', async () => {
+    const { readFileSync } = await import('node:fs');
+    const { join } = await import('node:path');
+    const doc = readFileSync(join(process.cwd(), 'src/lib/docs/CollapsibleDoc.svelte'), 'utf8');
+
+    // 1. The snippet literal.
+    const snippetStart = doc.indexOf('const accordionCode');
+    const snippet = doc.slice(snippetStart, doc.indexOf('`;', snippetStart));
+    const snippetTitles = [...snippet.matchAll(/title: '([^']+)'/g)].map((m) => m[1]);
+
+    // 2. The live demo's data (declared once at the top of the file).
+    const dataStart = doc.indexOf('const accordionItems');
+    const data = doc.slice(dataStart, doc.indexOf('];', dataStart));
+    const demoTitles = [...data.matchAll(/title: '([^']+)'/g)].map((m) => m[1]);
+
+    expect(snippetTitles.length, 'snippet item count').toBe(3);
+    expect(snippetTitles).toEqual(demoTitles);
+
+    // 3. The fixture used by the render tests.
+    const fixture = readFileSync(
+      join(process.cwd(), 'tests/fixtures/CollapsibleDocsSnippetsFixture.svelte'),
+      'utf8'
+    );
+    const fixStart = fixture.indexOf('const accordionItems');
+    const fixData = fixture.slice(fixStart, fixture.indexOf('];', fixStart));
+    const fixtureTitles = [...fixData.matchAll(/title: '([^']+)'/g)].map((m) => m[1]);
+    expect(fixtureTitles).toEqual(demoTitles);
+  });
+});

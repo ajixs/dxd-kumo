@@ -1,16 +1,35 @@
 <script>
-  import { Collapsible } from '@dxd/kumo';
+  import { Collapsible, Text } from '@dxd/kumo';
 
   const accordionItems = [
-    { title: 'What is Kumo?', content: "Cloudflare's design system." },
-    { title: 'How do I install it?', content: 'npm install @dxd/kumo' },
+    {
+      title: 'What is Kumo?',
+      content: "Kumo is Cloudflare's new design system built on Base UI and Tailwind CSS v4.",
+    },
+    {
+      title: 'How do I install it?',
+      content: 'Run `npm install @cloudflare/kumo` and import the components you need.',
+    },
+    {
+      title: 'Is it accessible?',
+      content:
+        'Yes! Kumo is built on Base UI which provides excellent accessibility out of the box.',
+    },
   ];
   let active = $state(0);
 </script>
 
-{#each accordionItems as item, i}
-  <Collapsible.Root open={active === i} onOpenChange={(o) => active = o ? i : -1}>
-    <Collapsible.DefaultTrigger>{item.title}</Collapsible.DefaultTrigger>
-    <Collapsible.DefaultPanel>{item.content}</Collapsible.DefaultPanel>
-  </Collapsible.Root>
-{/each}
+<div class="w-full space-y-2">
+  {#each accordionItems as item, i (item.title)}
+    <Collapsible
+      class="w-full"
+      open={active === i}
+      onOpenChange={(o) => (active = o ? i : -1)}
+    >
+      <Collapsible.DefaultTrigger>{item.title}</Collapsible.DefaultTrigger>
+      <Collapsible.DefaultPanel keepMounted>
+        <Text>{item.content}</Text>
+      </Collapsible.DefaultPanel>
+    </Collapsible>
+  {/each}
+</div>
