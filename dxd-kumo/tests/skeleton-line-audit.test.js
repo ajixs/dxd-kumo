@@ -2,6 +2,7 @@ import { describe, it, expect, afterEach } from 'vitest';
 import { cleanup, render } from '@testing-library/svelte';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { readUpstream } from './upstream.js';
 
 /**
  * SkeletonLine audit.
@@ -53,10 +54,7 @@ const ROOT = process.cwd();
 const DOC = readFileSync(join(ROOT, 'src/lib/docs/SkeletonLineDoc.svelte'), 'utf8');
 const MARKUP = DOC.slice(DOC.lastIndexOf('</script>') + '</script>'.length);
 const SRC = readFileSync(join(ROOT, 'src/lib/custom/SkeletonLine.svelte'), 'utf8');
-const UPSTREAM = readFileSync(
-  '/home/dian/deepseek/project/km-2/original/packages/kumo/src/components/loader/skeleton-line.tsx',
-  'utf8'
-);
+const UPSTREAM = readUpstream('packages/kumo/src/components/loader/skeleton-line.tsx');
 
 describe('SkeletonLine — page structure matches the reference', () => {
   it('keeps the reference heading sequence', () => {
@@ -100,7 +98,7 @@ describe('SkeletonLine — the API table only documents real props', () => {
     }
   });
 
-  it('upstream has no variant prop either', () => {
+  it.skipIf(!UPSTREAM)('upstream has no variant prop either', () => {
     expect(UPSTREAM).not.toMatch(/variant/);
   });
 

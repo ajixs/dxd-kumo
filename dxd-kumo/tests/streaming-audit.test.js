@@ -2,6 +2,7 @@ import { describe, it, expect, afterEach } from 'vitest';
 import { cleanup, render } from '@testing-library/svelte';
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { hasUpstream, hasOriginal } from './upstream.js';
 
 /**
  * Streaming UI page audit.
@@ -114,9 +115,8 @@ describe('Streaming — the missing module is stated precisely', () => {
     expect(existsSync(join(ROOT, 'src/catalog')), 'a catalog module appeared').toBe(false);
   });
 
-  it('the upstream module really does exist, so the page is not a ghost', () => {
-    const upstream = '/home/dian/deepseek/project/km-2/original/packages/kumo/src/catalog';
-    expect(existsSync(upstream), 'upstream catalog is gone; revisit the callout').toBe(true);
+  it.skipIf(!hasOriginal)('the upstream module really does exist, so the page is not a ghost', () => {
+    expect(hasUpstream('packages/kumo/src/catalog'), 'upstream catalog is gone; revisit the callout').toBe(true);
   });
 
   it('the page says the import fails to resolve, not at runtime', () => {

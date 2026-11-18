@@ -54,10 +54,6 @@ const DOC = readFileSync(join(ROOT, 'src/lib/docs/ComponentsVsBlocksDoc.svelte')
 // the <script> block and its comments, which then leak into every prose
 // assertion. That mistake made two tests below fail for the wrong reason.
 const MARKUP = DOC.slice(DOC.lastIndexOf('</script>') + '</script>'.length);
-const UPSTREAM = readFileSync(
-  '/home/dian/deepseek/project/km-2/original/packages/kumo-docs-astro/src/pages/components-vs-blocks.mdx',
-  'utf8'
-);
 const CLI = join(ROOT, 'node_modules/kumo-svelte/dist/command-line/cli.js');
 
 /** Text a reader actually sees: no comments, no tags, braces decoded. */

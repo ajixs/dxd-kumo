@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { upstreamPath, hasOriginal } from './upstream.js';
 
 /**
  * Page titles: why three h1s do not match upstream letter-for-letter.
@@ -31,8 +32,7 @@ import { join } from 'node:path';
  * add it here with its upstream title.
  */
 const ROOT = process.cwd();
-const UPSTREAM_PAGES =
-  '/home/dian/deepseek/project/km-2/original/packages/kumo-docs-astro/src/pages';
+const UPSTREAM_PAGES = upstreamPath('packages/kumo-docs-astro/src/pages');
 
 const DIVERGENCES = [
   {
@@ -91,7 +91,7 @@ describe('page titles — the six recorded divergences', () => {
       );
     });
 
-    it(`${entry.doc}: upstream really does use the camelCase title`, () => {
+    it.skipIf(!hasOriginal)(`${entry.doc}: upstream really does use the camelCase title`, () => {
       // If upstream changes, this fails and the divergence note must be revisited
       // rather than silently becoming wrong.
       const upstream = readFileSync(join(UPSTREAM_PAGES, entry.upstreamFile), 'utf8');
@@ -101,7 +101,7 @@ describe('page titles — the six recorded divergences', () => {
     });
   }
 
-  it('upstream is inconsistent, which is why this is a judgement call', () => {
+  it.skipIf(!hasOriginal)('upstream is inconsistent, which is why this is a judgement call', () => {
     // Two block pages use spaced titles. That inconsistency is the whole
     // argument for following the majority rather than the letter.
     const pageHeader = readFileSync(join(UPSTREAM_PAGES, 'blocks/page-header.mdx'), 'utf8');

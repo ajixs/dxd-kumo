@@ -8,6 +8,7 @@ import {
   PRIMITIVE_COLOR_TOKENS,
   TOTAL_TOKEN_COUNT,
 } from '../src/lib/docs/color-tokens.js';
+import { readUpstream } from './upstream.js';
 
 /**
  * The Colors page has two data-driven parts that can silently rot:
@@ -24,10 +25,10 @@ import {
 const ROOT = process.cwd();
 const TOKENS_CSS = readFileSync(join(ROOT, 'src/tokens.css'), 'utf8');
 const DOC = readFileSync(join(ROOT, 'src/lib/docs/SemanticColorsDoc.svelte'), 'utf8');
-const UPSTREAM = join(
-  ROOT,
-  '../original/packages/kumo-docs-astro/src/pages/colors.mdx'
-);
+// Lewat helper: `original/` di-gitignore dan tidak selalu ada. readUpstream
+// mengembalikan null kalau filenya tidak ada, jadi test di-skip dengan jujur
+// alih-alih crash ENOENT.
+const UPSTREAM = readUpstream('packages/kumo-docs-astro/src/pages/colors.mdx');
 
 /** Every `--color-kumo-<name>` and `--text-color-kumo-<name>` declared. */
 function declared(prefix) {
@@ -140,8 +141,8 @@ describe('Colors page — Token Reference covers every token', () => {
 });
 
 describe('Colors page — upstream structure preserved', () => {
-  it('keeps the upstream heading sequence', () => {
-    const up = readFileSync(UPSTREAM, 'utf8').replace(/\r/g, '');
+  it.skipIf(!UPSTREAM)('keeps the upstream heading sequence', () => {
+    const up = UPSTREAM.replace(/\r/g, '');
     const upH2H3 = [...up.matchAll(/^[ \t]*(#{2,3})\s+(.+?)\s*$/gm)].map((m) =>
       m[2].replace(/`/g, '').trim().toLowerCase()
     );

@@ -2,6 +2,7 @@ import { describe, it, expect, afterEach } from 'vitest';
 import { cleanup, render } from '@testing-library/svelte';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { readUpstream } from './upstream.js';
 
 /**
  * Accessibility page audit.
@@ -47,10 +48,7 @@ const DOC = readFileSync(join(ROOT, 'src/lib/docs/AccessibilityDoc.svelte'), 'ut
 // would start at index 8 and eat the first characters of the markup.
 const scriptEnd = DOC.lastIndexOf('</script>');
 const MARKUP = scriptEnd === -1 ? DOC : DOC.slice(scriptEnd + '</script>'.length);
-const UPSTREAM = readFileSync(
-  '/home/dian/deepseek/project/km-2/original/packages/kumo-docs-astro/src/pages/accessibility.mdx',
-  'utf8'
-);
+const UPSTREAM = readUpstream('packages/kumo-docs-astro/src/pages/accessibility.mdx');
 
 /**
  * Reduce markup to the text a reader actually sees: drop tags (keeping their
@@ -124,12 +122,9 @@ describe('Accessibility — initialFocus/finalFocus do not exist (the bug)', () 
     expect(registry).not.toMatch(/initialFocus|finalFocus/);
   });
 
-  it('upstream does not have them either, which is why the sentence survived', () => {
+  it.skipIf(!UPSTREAM)('upstream does not have them either, which is why the sentence survived', () => {
     // If upstream ever adds them, this test fails and the note must be revisited.
-    const upstreamSrc = readFileSync(
-      '/home/dian/deepseek/project/km-2/original/packages/kumo/src/components/dialog/dialog.tsx',
-      'utf8'
-    );
+    const upstreamSrc = readUpstream('packages/kumo/src/components/dialog/dialog.tsx');
     expect(upstreamSrc).not.toMatch(/initialFocus|finalFocus/);
     expect(UPSTREAM).toContain('initialFocus');
   });

@@ -2,6 +2,7 @@ import { describe, it, expect, afterEach } from 'vitest';
 import { cleanup, render } from '@testing-library/svelte';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { readUpstream } from './upstream.js';
 
 /**
  * Surface audit.
@@ -43,10 +44,7 @@ const ROOT = process.cwd();
 const DOC = readFileSync(join(ROOT, 'src/lib/docs/SurfaceDoc.svelte'), 'utf8');
 const MARKUP = DOC.slice(DOC.lastIndexOf('</script>') + '</script>'.length);
 const VARIANTS = readFileSync(join(ROOT, 'src/lib/custom/surface-variants.js'), 'utf8');
-const UPSTREAM = readFileSync(
-  '/home/dian/deepseek/project/km-2/original/packages/kumo/src/components/surface/surface.tsx',
-  'utf8'
-);
+const UPSTREAM = readUpstream('packages/kumo/src/components/surface/surface.tsx');
 
 describe('Surface — page structure', () => {
   it('keeps the port page heading sequence', () => {
@@ -98,7 +96,7 @@ describe('Surface — the color variants claim is corrected, not invented', () =
     }
   });
 
-  it('upstream also ships no classes for either variant', () => {
+  it.skipIf(!UPSTREAM)('upstream also ships no classes for either variant', () => {
     // Count the empty class strings in upstream's variant map.
     const matches = UPSTREAM.match(/classes:\s*""/g) ?? [];
     expect(matches.length, 'upstream variant classes changed').toBe(2);

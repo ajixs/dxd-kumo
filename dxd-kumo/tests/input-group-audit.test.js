@@ -2,6 +2,7 @@ import { describe, it, expect, afterEach } from 'vitest';
 import { cleanup, render, fireEvent } from '@testing-library/svelte';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { readUpstream } from './upstream.js';
 
 /**
  * InputGroup audit.
@@ -46,10 +47,7 @@ afterEach(cleanup);
 const ROOT = process.cwd();
 const DOC = readFileSync(join(ROOT, 'src/lib/docs/InputGroupDoc.svelte'), 'utf8');
 const MARKUP = DOC.slice(DOC.lastIndexOf('</script>') + '</script>'.length);
-const UPSTREAM = readFileSync(
-  '/home/dian/deepseek/project/km-2/original/packages/kumo/src/components/input-group/input-group.tsx',
-  'utf8'
-);
+const UPSTREAM = readUpstream('packages/kumo/src/components/input-group/input-group.tsx');
 
 describe('InputGroup — page structure matches the reference', () => {
   it('keeps the reference heading sequence', () => {
@@ -92,7 +90,7 @@ describe('InputGroup — the role="group" claim is corrected, not invented', () 
     expect(DOC).toContain('does not actually carry');
   });
 
-  it('upstream really sets no role, so parity means no role here either', () => {
+  it.skipIf(!UPSTREAM)('upstream really sets no role, so parity means no role here either', () => {
     // If upstream ever starts setting it, this assertion fails and the note
     // should be replaced with a real role.
     expect(UPSTREAM).not.toMatch(/\brole[=:]/);

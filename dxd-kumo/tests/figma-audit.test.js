@@ -2,6 +2,7 @@ import { describe, it, expect, afterEach } from 'vitest';
 import { cleanup, render } from '@testing-library/svelte';
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { hasUpstream, hasOriginal } from './upstream.js';
 
 /**
  * Figma Resources page audit.
@@ -148,9 +149,8 @@ describe('Figma — the premise of the page is false here, and that is stated', 
     expect(container.querySelector('h1').textContent.trim()).toBe('Figma Resources');
   });
 
-  it('the upstream plugin really does exist, so the page is not nonsense', () => {
+  it.skipIf(!hasOriginal)('the upstream plugin really does exist, so the page is not nonsense', () => {
     // The page documents something real — just not something in this package.
-    const upstream = '/home/dian/deepseek/project/km-2/original/packages/kumo-figma';
-    expect(existsSync(upstream), 'upstream kumo-figma is gone; revisit the banner').toBe(true);
+    expect(hasUpstream('packages/kumo-figma'), 'upstream kumo-figma is gone; revisit the banner').toBe(true);
   });
 });

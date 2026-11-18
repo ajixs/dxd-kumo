@@ -6,6 +6,7 @@ import * as echarts from 'echarts/core';
 import { MapChart, ScatterChart } from 'echarts/charts';
 import { TooltipComponent } from 'echarts/components';
 import { CanvasRenderer } from 'echarts/renderers';
+import { readUpstream } from './upstream.js';
 
 echarts.use([MapChart, ScatterChart, TooltipComponent, CanvasRenderer]);
 
@@ -52,13 +53,10 @@ afterEach(cleanup);
 const ROOT = process.cwd();
 const DOC = readFileSync(join(ROOT, 'src/lib/docs/MapsDoc.svelte'), 'utf8');
 const MARKUP = DOC.slice(DOC.lastIndexOf('</script>') + '</script>'.length);
-const UPSTREAM = readFileSync(
-  '/home/dian/deepseek/project/km-2/original/packages/kumo-docs-astro/src/pages/charts/maps.astro',
-  'utf8'
-);
+const UPSTREAM = readUpstream('packages/kumo-docs-astro/src/pages/charts/maps.astro');
 
 describe('Maps — structure matches the reference', () => {
-  it('keeps the reference heading sequence', () => {
+  it.skipIf(!UPSTREAM)('keeps the reference heading sequence', () => {
     const expected = [
       'Installation', 'Barrel', 'Granular', 'Usage', 'Examples',
       'Bubble Map', 'Choropleth Map', 'Cloudflare Availability Locations',
@@ -70,13 +68,13 @@ describe('Maps — structure matches the reference', () => {
     expect(actual).toEqual(expected);
   });
 
-  it('has the same number of ComponentExamples as the reference', () => {
+  it.skipIf(!UPSTREAM)('has the same number of ComponentExamples as the reference', () => {
     const upstream = (UPSTREAM.match(/<ComponentExample/g) ?? []).length;
     expect((MARKUP.match(/<ComponentExample/g) ?? []).length).toBe(upstream);
     expect(upstream).toBe(4);
   });
 
-  it('the reference really has no example under Custom Tooltips', () => {
+  it.skipIf(!UPSTREAM)('the reference really has no example under Custom Tooltips', () => {
     // Guards against "fixing" the port by inventing a fifth example.
     const tips = UPSTREAM.indexOf('Custom Tooltips');
     const api = UPSTREAM.indexOf('API Reference');

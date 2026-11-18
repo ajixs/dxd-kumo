@@ -582,6 +582,24 @@ Jebakan yang sudah pernah menggigit:
   generate baru.
 - **`npm run catalog:tokens` setelah mengubah `src/tokens.css`.**
   `tests/colors-doc.test.js` gagal kalau daftarnya basi.
+- **`original/` bisa tidak ada.** Folder itu di-gitignore, jadi clone bersih dan
+  salinan proyek tanpa folder itu tidak memilikinya. Jangan pernah menulis path
+  absolut ke `original/`; pakai helper di `tests/upstream.js`:
+
+  ```js
+  import { readUpstream, hasUpstream, upstreamPath, hasOriginal } from './upstream.js';
+
+  const UPSTREAM = readUpstream('packages/kumo/src/components/surface/surface.tsx');
+
+  it.skipIf(!UPSTREAM)('matches upstream', () => {
+    expect(UPSTREAM).toContain('…');
+  });
+  ```
+
+  `readUpstream()` mengembalikan **isi file** atau `null`; `hasUpstream()` untuk
+  cek folder; `upstreamPath()` hanya kalau benar-benar butuh path-nya. Test yang
+  butuh acuan diberi `skipIf`, jadi tanpa `original/` hasilnya "di-skip" yang
+  jujur, bukan gagal ENOENT. Dijaga `tests/upstream-optional.test.js`.
 
 ## `npm run test:layout`
 
