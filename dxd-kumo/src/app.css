@@ -27,6 +27,10 @@ body {
   font-family: var(--font-sans);
 }
 main { padding: 24px; max-width: 960px; margin: 0 auto; }
+/* The dashboard template renders its own <main>. The docs shell rule above must
+   not constrain the embedded preview or the standalone page. */
+[data-dashboard-template] main,
+[data-trading-dashboard] main { padding: 0; max-width: none; margin: 0; }
 
 /* These are shell defaults for headings written directly in page markup, so
    they belong in the `base` layer. Left unlayered they beat Tailwind's

@@ -20,6 +20,8 @@
  */
 import { spawn } from 'node:child_process';
 import { existsSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { NAV_STATIC, NAV_COMPONENTS, NAV_CHARTS, NAV_BLOCKS } from '../src/lib/docs/nav-data.js';
 
@@ -55,10 +57,22 @@ async function waitForServer(url, timeoutMs = 60_000) {
   throw new Error(`dev server did not become ready at ${url}`);
 }
 
+// `npx` is a `.cmd` shim on Windows and Node refuses to spawn one without a
+// shell, so run Vite's entry point with the current Node binary instead. Same
+// binary on every platform, no shell quoting to worry about.
+const VITE_BIN = join(
+  dirname(fileURLToPath(import.meta.url)),
+  '..',
+  'node_modules',
+  'vite',
+  'bin',
+  'vite.js'
+);
+
 function startServer() {
   const child = spawn(
-    'npx',
-    ['vite', '--host', '127.0.0.1', '--port', String(PORT), '--strictPort'],
+    process.execPath,
+    [VITE_BIN, '--host', '127.0.0.1', '--port', String(PORT), '--strictPort'],
     { stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, BROWSER: 'none' } }
   );
   child.stdout.on('data', () => {});
@@ -123,11 +137,20 @@ async function measureViewport(page) {
 }
 
 const KNOWN_CHROME = [
+  // Windows (this repo's second dev host).
+  join(process.env.PROGRAMFILES ?? 'C:/Program Files', 'Google/Chrome/Application/chrome.exe'),
+  join(
+    process.env['PROGRAMFILES(X86)'] ?? 'C:/Program Files (x86)',
+    'Google/Chrome/Application/chrome.exe'
+  ),
+  join(process.env.LOCALAPPDATA ?? '', 'Google/Chrome/Application/chrome.exe'),
+  join(process.env.PROGRAMFILES ?? 'C:/Program Files', 'Microsoft/Edge/Application/msedge.exe'),
+  // Linux (the original dev host).
   '/home/dian/browsers/chrome-linux64/chrome',
   '/usr/bin/google-chrome',
   '/usr/bin/chromium',
   '/usr/bin/chromium-browser',
-];
+].filter(Boolean);
 
 function existingChrome() {
   if (process.env.CHROME_PATH) return process.env.CHROME_PATH;

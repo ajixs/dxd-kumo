@@ -74,10 +74,14 @@ export const NAV_CHARTS = [
 ];
 
 export const NAV_BLOCKS = [
+  { slug: 'blocks/dashboard', label: 'Dashboard', href: '/dashboard.html' },
+  { slug: 'blocks/trading-dashboard', label: 'Trading dashboard', href: '/trading.html' },
   'page-header',
   'resource-list',
   'delete-resource'
-].map((slug) => ({ slug: 'blocks/' + slug, label: labelOf(slug) }));
+].map((entry) =>
+  typeof entry === 'string' ? { slug: 'blocks/' + entry, label: labelOf(entry) } : entry
+);
 
 export const AVAILABLE_SLUGS = [
   // Static / guide pages (ported — must be clickable).
@@ -145,6 +149,8 @@ export const AVAILABLE_SLUGS = [
   'charts/maps',
   'charts/sankey',
   'charts/colors',
+  'blocks/dashboard',
+  'blocks/trading-dashboard',
   'blocks/page-header',
   'blocks/delete-resource',
   'blocks/resource-list',

@@ -21,7 +21,11 @@
   } = $props();
 
   const sidebar = useSidebar();
-  const open = $derived(sidebar.open);
+  const isMobile = $derived(sidebar.isMobile);
+  // On mobile the sheet has its own state; `open` is the desktop state and is
+  // usually still true, which made the button announce "Collapse sidebar" while
+  // the sheet was closed.
+  const open = $derived(isMobile ? sidebar.openMobile : sidebar.open);
 
   function handleClick(event) {
     onclick?.(event);

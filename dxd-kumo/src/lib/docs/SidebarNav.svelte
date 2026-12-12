@@ -117,16 +117,27 @@
         <ul>
           {#each group.items as item (item.slug)}
             <li>
-              <button
-                type="button"
-                class="nav-link nav-child"
-                class:active={current === item.slug}
-                disabled={!isAvailable(item.slug)}
-                title={isAvailable(item.slug) ? item.label : item.label + ' (belum di-port)'}
-                onclick={() => go(item.slug)}
-              >
-                {item.label}
-              </button>
+              {#if item.href}
+                <a
+                  class="nav-link nav-child"
+                  class:active={current === item.slug}
+                  href={item.href}
+                  title={item.label}
+                >
+                  {item.label}
+                </a>
+              {:else}
+                <button
+                  type="button"
+                  class="nav-link nav-child"
+                  class:active={current === item.slug}
+                  disabled={!isAvailable(item.slug)}
+                  title={isAvailable(item.slug) ? item.label : item.label + ' (belum di-port)'}
+                  onclick={() => go(item.slug)}
+                >
+                  {item.label}
+                </button>
+              {/if}
             </li>
           {/each}
         </ul>
@@ -181,6 +192,7 @@
     background: none; border: none; cursor: pointer;
     padding: 6px 8px; border-radius: 6px;
     font-size: var(--text-base); color: var(--text-color-kumo-default);
+    text-decoration: none;
   }
   .nav-link:hover { background: var(--color-kumo-fill); }
   .nav-link.active { background: var(--color-kumo-tint); font-weight: 600; }

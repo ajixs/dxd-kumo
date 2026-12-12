@@ -1,5 +1,51 @@
 import '@testing-library/jest-dom/vitest';
 
+// jsdom has no 2D canvas, so `getContext('2d')` returns null. ECharts/zrender
+// calls it once per chart and then paints immediately, so every chart render
+// throws `Cannot read properties of null (reading 'clearRect')` — hundreds of
+// unhandled errors that make `vitest run` exit 1 even though every test passes.
+// A no-op context is enough: the chart paints into nothing, and the tests assert
+// DOM structure rather than pixels.
+function noopContext() {
+  const gradient = { addColorStop() {} };
+  const imageData = () => ({ data: new Uint8ClampedArray(4), width: 1, height: 1 });
+  return new Proxy(
+    { canvas: null },
+    {
+      get(_target, prop) {
+        switch (prop) {
+          case 'measureText':
+            return () => ({ width: 0, actualBoundingBoxAscent: 0, actualBoundingBoxDescent: 0 });
+          case 'getImageData':
+          case 'createImageData':
+            return imageData;
+          case 'createLinearGradient':
+          case 'createRadialGradient':
+            return () => gradient;
+          case 'createPattern':
+            return () => null;
+          case 'getLineDash':
+            return () => [];
+          case 'getTransform':
+            return () => ({ a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 });
+          case 'isPointInPath':
+          case 'isPointInStroke':
+            return () => false;
+          default:
+            return () => {};
+        }
+      },
+      set() {
+        return true;
+      },
+    }
+  );
+}
+
+if (globalThis.HTMLCanvasElement) {
+  globalThis.HTMLCanvasElement.prototype.getContext = () => noopContext();
+}
+
 // jsdom does not implement ResizeObserver; bits-ui's floating layer uses runed's
 // `elementSize`, which requires one, so add a no-op stand-in for tests.
 class ResizeObserver {

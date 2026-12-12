@@ -12,15 +12,19 @@
 
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const docsDir = join(root, 'src/lib/docs');
 const componentsDir = join(root, 'src/lib/components');
 
-const { COMPONENT_REGISTRY } = await import(join(root, 'src/lib/docs/component-registry.js'));
+// Dynamic import needs a URL, not a filesystem path: on Windows `join()` yields
+// `D:\...`, which the ESM loader rejects with ERR_UNSUPPORTED_ESM_URL_SCHEME.
+const { COMPONENT_REGISTRY } = await import(
+  pathToFileURL(join(root, 'src/lib/docs/component-registry.js')).href
+);
 const { NAV_COMPONENTS, NAV_CHARTS, NAV_BLOCKS } = await import(
-  join(root, 'src/lib/docs/nav-data.js')
+  pathToFileURL(join(root, 'src/lib/docs/nav-data.js')).href
 );
 
 // ---- Granular entry points ------------------------------------------------
@@ -61,17 +65,27 @@ const pascal = (slug) =>
   slug.split('-').map((s) => s.charAt(0).toUpperCase() + s.slice(1)).join('');
 const slugOf = (entry) => (typeof entry === 'string' ? entry : entry.slug);
 
-const topLevel = [
-  ...NAV_COMPONENTS.map(slugOf).map((s) => ({ name: pascal(s), slug: s, group: 'Component' })),
-  ...(NAV_CHARTS ?? []).map(slugOf).map((s) => ({ name: pascal(s.split('/').pop()), slug: s, group: 'Chart' })),
-  ...(NAV_BLOCKS ?? []).map(slugOf).map((s) => ({ name: pascal(s.split('/').pop()), slug: s, group: 'Block' })),
-];
-
 // Registry keys that belong to a nav component with a different name.
 const ALIASES = {
   Dropdown: 'DropdownMenu',
   Charts: 'Chart',
 };
+
+const topLevel = [
+  ...NAV_COMPONENTS.map(slugOf).map((s) => ({ name: pascal(s), slug: s, group: 'Component' })),
+  ...(NAV_CHARTS ?? []).map(slugOf).map((s) => ({ name: pascal(s.split('/').pop()), slug: s, group: 'Chart' })),
+  ...(NAV_BLOCKS ?? []).map(slugOf).map((s) => ({ name: pascal(s.split('/').pop()), slug: s, group: 'Block' })),
+].filter((comp) => {
+  // Blocks can be documentation templates (Dashboard) rather than package
+  // exports. Emitting an import for one invents a component that does not
+  // exist, so a block must also have a registry entry or a granular barrel.
+  if (comp.group !== 'Block') return true;
+  const registryName = ALIASES[comp.name] ?? comp.name;
+  const hasRegistry =
+    registryName in COMPONENT_REGISTRY ||
+    Object.keys(COMPONENT_REGISTRY).some((key) => key.startsWith(`${registryName}.`));
+  return hasRegistry || entrySlugs.has(comp.name);
+});
 
 // Assign every registry key to a family. Dotted keys go to their prefix
 // ("Popover.Positioner" → Popover). Bare keys match the longest top-level name

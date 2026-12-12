@@ -38,15 +38,15 @@ Komponen UI Svelte 5 (runes) di atas bits-ui, dipaketkan sebagai `@dxd/kumo`.
 
 | Kebutuhan | Path |
 | --- | --- |
-| Implementasi komponen | `src/lib/custom/*.svelte` (240 file) |
+| Implementasi komponen | `src/lib/custom/*.svelte` (241 file) |
 | Compound namespace | `src/lib/custom/<name>-compound.js` |
 | Helper variant | `src/lib/custom/<name>-variants.js` |
 | Barrel + entry point per komponen | `src/lib/components/*.js` (53 file) |
 | Halaman dokumen (hash route) | `src/lib/docs/*Doc.svelte` (69 file) |
 | Komponen pendukung dokumen | `src/lib/docs/*.svelte` (ComponentExample, Snippet, PropsTable, ColorTokenReference, …) |
 | Sumber props tiap halaman | `src/lib/docs/component-registry.js` (166 key) |
-| Test | `tests/*.test.js` (147 file) |
-| Snippet hasil tempel (fixture) | `tests/fixtures/pasted/*.svelte` (56, hasil generate) |
+| Test | `tests/*.test.js` (163 file) |
+| Snippet hasil tempel (fixture) | `tests/fixtures/pasted/*.svelte` (69, hasil generate) |
 | Token warna | `src/tokens.css` |
 | Daftar token (hasil generate) | `src/lib/docs/color-tokens.js` |
 | CSS shell dokumen | `src/app.css` |
@@ -61,15 +61,32 @@ npx vitest run            # suite penuh. jsdom saja — tanpa layout, tanpa CSS.
 npx vitest run --changed  # hanya test yang terpengaruh edit-mu (~13s vs ~60s)
 npx vitest run tests/x.test.js
 npm run build             # wajib lulus sebelum menyebut selesai
-npm run dev               # http://192.168.229.4:5144/  (hash route: /#button)
-npm run test:layout       # browser nyata: route × 320/390/1023/1024/1280px
+npm run dev               # http://localhost:5173/  (hash route: /#button)
+npm run test:layout       # browser nyata: route × 320/390/1280px (set WIDTHS untuk lebih)
 npm run catalog           # regenerate KUMO-COMPONENTS.md
+npm run catalog:map       # regenerate COMPONENT-MAP.md (nama komponen → file)
 npm run catalog:tokens    # regenerate src/lib/docs/color-tokens.js
 npm run catalog:snippets  # regenerate tests/fixtures/pasted/*.svelte
 npm run check:tokens      # gagal kalau daftar token basi
 npm run build:styles      # compile dist/styles/standalone.css
 npm run check:styles      # gagal kalau bundle style basi
 ```
+
+### Catatan Windows
+
+Repo ini sejak Nov 2026 juga dikembangkan di Windows. Tiga hal yang berbeda dari
+host Linux aslinya:
+
+- **Node 24.12.x wajib.** `.npmrc` memakai `engine-strict=true`, jadi versi lain
+  ditolak mentah-mentah saat `npm ci`. Jangan turunkan versinya untuk "sementara".
+- **Zona waktu dipaku ke UTC** oleh `tests/global-setup.js`. Banyak test
+  menurunkan tanggal kalender dengan `toISOString()`, dan di mesin UTC+7 itu
+  menggeser setiap tanggal sehari. `test.env` di `vitest.config.js` **tidak**
+  cukup: pada pool `vmThreads` nilainya hanya masuk sandbox dan tidak pernah
+  dibaca implementasi `Date`.
+- **`test:layout` memakai Chrome sistem** kalau ada — Windows (Program Files,
+  x86, LocalAppData) dan Linux (path lama). Set `CHROME_PATH` untuk menunjuk
+  binary lain.
 
 ---
 
@@ -624,6 +641,9 @@ halaman yang throw merender kosong dan kalau tidak akan "lulus".
 - `KUMO-COMPONENTS.md` — katalog komponen **hasil generate** (semua komponen,
   bentuk import, parts, props, satu contoh). Regenerate dengan `npm run catalog`
   setelah mengubah komponen, doc, atau registry. Jangan diedit manual.
+- `COMPONENT-MAP.md` — peta **komponen → file**: barrel, implementasi, part
+  internal, halaman docs, test, dan route. Regenerate dengan `npm run catalog:map`.
+  Jangan diedit manual.
 - `KUMO-PORT.md` — peta API untuk konsumen yang memakai library ini.
 - `PORTING-PLAYBOOK.md` — alur porting per komponen, tabel pemetaan bits-ui,
   checklist test, batasan jsdom.

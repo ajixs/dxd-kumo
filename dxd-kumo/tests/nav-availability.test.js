@@ -138,10 +138,10 @@ describe('sidebar navigation completeness', () => {
   });
 
   it('the count is what the audit measured', () => {
-    // Pinned so a sudden change is noticed: 68 registered pages, 67 nav slugs,
+    // Pinned so a sudden change is noticed: 70 registered pages, 69 nav slugs,
     // 3 deliberately unlisted.
-    expect(registeredPages().length).toBe(68);
-    expect(new Set(navSlugs()).size).toBe(67);
+    expect(registeredPages().length).toBe(70);
+    expect(new Set(navSlugs()).size).toBe(69);
     expect(DELIBERATELY_UNLISTED.size).toBe(3);
   });
 });

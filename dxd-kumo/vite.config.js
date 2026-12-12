@@ -18,5 +18,16 @@ export default defineConfig({
     port: 5173,
     strictPort: true,
     allowedHosts: ['sv.momoland.my.id']
+  },
+  build: {
+    rollupOptions: {
+      input: {
+        main: path.resolve('index.html'),
+        dashboard: path.resolve('dashboard.html'),
+        traffic: path.resolve('traffic.html'),
+        deployments: path.resolve('deployments.html'),
+        trading: path.resolve('trading.html')
+      }
+    }
   }
 });

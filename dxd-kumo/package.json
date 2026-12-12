@@ -28,6 +28,7 @@
   "packageManager": "npm@11.6.2",
   "scripts": {
     "catalog": "node scripts/generate-component-catalog.js",
+    "catalog:map": "node scripts/generate-component-map.mjs",
     "predev": "node scripts/bump-build.js",
     "dev": "vite --host 0.0.0.0 --port 5173 --strictPort",
     "build": "vite build && node scripts/build-styles.mjs",
