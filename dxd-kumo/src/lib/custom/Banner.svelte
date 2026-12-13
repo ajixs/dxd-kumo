@@ -90,7 +90,11 @@
   <div class={cn(bannerVariants({ variant, size }), className)} {...rest}>
     {#if icon}
       <span
-        class={cn('flex shrink-0 items-center', sizeParts.icon, variantConfig.iconClasses)}
+        class={cn(
+          'flex shrink-0 items-center self-center',
+          sizeParts.icon,
+          variantConfig.iconClasses
+        )}
       >
         {@render iconNode()}
       </span>
@@ -162,7 +166,13 @@
 
   <div class={cn(bannerVariants({ variant, size }), className)} {...rest}>
     {#if icon}
-      <span class={cn('shrink-0', variantConfig.iconClasses)}>
+      <span
+        class={cn(
+          'flex shrink-0 items-center self-center',
+          sizeParts.icon,
+          variantConfig.iconClasses
+        )}
+      >
         {@render iconNode()}
       </span>
     {/if}

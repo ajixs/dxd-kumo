@@ -47,6 +47,12 @@ describe('Banner web parity', () => {
     expect(banner.querySelector('[data-testid="base-icon"]').parentElement).toHaveClass(
       'fill-kumo-info'
     );
+    // The icon wrapper is centred vertically and sized 20px, with the inner svg
+    // stretched to fill it (`self-center` matters: the banner box is items-start).
+    const iconWrapper = banner.querySelector('[data-testid="base-icon"]').parentElement;
+    expect(iconWrapper).toHaveClass('self-center');
+    expect(iconWrapper).toHaveClass('h-5');
+    expect(iconWrapper).toHaveClass('[&>svg]:h-full');
   });
 
   it('styles a solid Banner.Action from the banner variant accent', async () => {

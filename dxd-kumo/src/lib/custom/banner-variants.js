@@ -56,13 +56,13 @@ export const KUMO_BANNER_DEFAULT_VARIANTS = {
 export const BANNER_SIZE_PARTS = {
   base: {
     row: 'gap-3',
-    icon: 'h-[1.375em]',
+    icon: 'h-5 w-5 [&>svg]:h-full [&>svg]:w-full',
     description: 'text-sm',
     action: 'sm',
   },
   sm: {
     row: 'gap-2',
-    icon: 'h-[1.25em]',
+    icon: 'h-[1.125rem] w-[1.125rem] [&>svg]:h-full [&>svg]:w-full',
     description: 'text-sm',
     action: 'xs',
   },
