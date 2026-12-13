@@ -1,19 +1,23 @@
 # PROGRESS — Milestone 1 (M1 / M1D)
 
 Dokumen acuan progres port Kumo (React) → Svelte 5 di `dxd-kumo`.
-Terakhir diperbarui: **6 November 2026** · build **0.1.29.229**
+Terakhir diperbarui: **13 Desember 2026** · build **0.1.70.742**
 
 ## Ringkasan
 
 | Metrik | Nilai |
 |---|---|
 | Komponen M1 selesai | **24 / 24** (100%) |
-| Komponen M2 selesai | **7 / 11** — checkbox, slider, select, combobox, sensitive-input, tag-input, autocomplete |
-| Test suite | **488 test / 42 file** lulus |
-| `svelte-check` | **0 error**, 41 warning (pola snapshot yang disengaja) |
+| Komponen M2 selesai | **9 / 11** — checkbox, select, combobox, autocomplete, tag-input, sensitive-input, date-picker, slider, command-palette, plus alias deprecated date-range-picker. Tidak di-port: menubar (deprecated upstream → `Tabs variant="segmented"`) |
+| Komponen dengan barrel + doc page | **53 barrel** di `src/lib/components/`, **71** halaman docs ter-routing |
+| Test suite | **2673 test lulus, 20 skipped / 163 file** (162 lulus, 1 skipped) |
+| `svelte-check` | **0 error**, 88 warning (pola snapshot yang disengaja) |
 | Build produksi | hijau (`npm run build`) |
-| Halaman docs aktif | **28** route (`PAGES` di `App.svelte`) |
+| Halaman docs aktif | **71** route (`PAGES` di `App.svelte`) |
 | Console error saat audit seluruh route | **0** |
+| Layout overflow (69 route × 320/390/1280 px) | **0** temuan |
+
+Angka di atas diukur 13 Des 2026 di Node 24.12.0. Baris riwayat di bawah tetap memakai angka saat ronde itu ditulis, bukan angka sekarang.
 
 Status M1D: **selesai**. Komponen M1 terakhir (switch) ditutup di commit `5edb98e`. M2 dibuka dengan **checkbox**.
 

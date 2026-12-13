@@ -1,8 +1,8 @@
 # Spec Implementasi: CommandPalette (React → Svelte 5)
 
 > Spesifikasi self-contained untuk implementer yang BELUM melihat source upstream.
-> Sumber upstream (JANGAN diubah): `/home/dian/project/kumo2/original/packages/kumo/src/components/command-palette/`
-> Repo port: `/home/dian/deepseek/project/km-2/dxd-kumo`
+> Sumber upstream (JANGAN diubah): `original/packages/kumo/src/components/command-palette/` (relatif ke root repo; folder `original/` di-gitignore dan tidak ikut clone)
+> Repo port: `dxd-kumo/` (relatif ke root repo)
 > Wajib baca dulu: `dxd-kumo/PORTING-PLAYBOOK.md` (konvensi, gotchas, DoD).
 
 ---

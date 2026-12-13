@@ -1,7 +1,7 @@
 # Audit Drift Upstream — Cloudflare Kumo (Svelte Port)
 
 **Tanggal audit:** 2026-11-08
-**Baseline lokal:** `/home/dian/project/kumo2/original/packages/kumo/src/components/`
+**Baseline lokal:** `original/packages/kumo/src/components/` (relatif ke root repo; folder `original/` di-gitignore dan tidak ikut clone)
 **Upstream:** `cloudflare/kumo` branch `main` (commit `d8a668e`, 2026-11-06) — diambil via shallow clone
 **Metode:** diff direktori per komponen (`diff --strip-trailing-cr`; snapshot lokal memakai CRLF, upstream LF — perbedaan line-ending diabaikan).
 

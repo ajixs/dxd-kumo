@@ -57,7 +57,7 @@ Status: **✅ port** = ada di `dxd-kumo/src/lib/custom/` + `*Doc.svelte` + regis
 | 48 | toolbar | ✅ selesai | M3 | compound Toolbar.Button/Link/Input/InputGroup; roving focus DOM-driven (aria-disabled untuk disabled focusable); granular components/toolbar; ToolbarDoc 9 demo; 11 test; audit 320-430 0 overflow |
 | 49 | tooltip | ✅ port | M1 | Tooltip.svelte + tooltip-variants (+ .bits.bak) |
 
-**Total: 49 → 19 port (badge, button, button-group, cloudflare-logo, code, collapsible, dropdown, field, grid, input, input-group, label, layer-card, loader, meter, surface, text, tooltip, + InputArea di modul input) · 30 belum.**
+**Total: 49 → 48 port · 1 tidak di-port (menubar, deprecated upstream).** Diverifikasi 13 Des 2026 dari filesystem: 48 dari 49 nama punya barrel di `src/lib/components/`. Kolom Status di tabel di atas adalah snapshot per ronde dan belum diperbarui untuk komponen M3/M4 yang sudah selesai (breadcrumbs, pagination, sidebar, table, empty, clipboard-text, inline-copy-text, chart, flow) — anggap kolom itu riwayat, bukan status sekarang.
 
 ## 2. Docs pages (original/packages/kumo-docs-astro/src/pages/components — 46 file)
 
@@ -75,15 +75,15 @@ Status: **✅ port** = ada di `dxd-kumo/src/lib/custom/` + `*Doc.svelte` + regis
 |---|---|
 | charts/index, colors, custom, maps, sankey, timeseries | 🟨 stub (StubDoc) |
 
-**Total: 6 → 0 port · 6 stub.** (nav-data: 5 slug + index; kumo-ui.com: Charts + 5 = 6 ✓)
+**Total: 6 → 6 port** (ChartsDoc 387 baris, TimeseriesDoc 1227, CustomChartDoc 173, MapsDoc 574, SankeyDoc 967, ColorsDoc 605). Semua ter-routing di `PAGES`. Baris 🟨 stub di atas adalah snapshot lama.
 
 ## 4. Blocks (pages/blocks — 3)
 
 | Halaman | Status |
 |---|---|
-| page-header, resource-list, delete-resource | 🟨 stub (StubDoc) |
+| page-header, resource-list, delete-resource | ✅ port (PageHeaderDoc 475 baris, ResourceListDoc 410, DeleteResourceDoc 265) |
 
-**Total: 3 → 0 port · 3 stub.**
+**Total: 3 → 3 port.** Semua ter-routing di `PAGES`.
 
 ## 5. Static pages (10)
 

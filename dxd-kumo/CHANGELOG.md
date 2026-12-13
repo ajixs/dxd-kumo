@@ -1,14 +1,24 @@
-
-- [grid-doc-rebuild] Perbaiki halaman GridDoc: tambahkan section Usage (Surface→LayerCard), Grid Variants (2up/3up/4up), Asymmetric Layouts (2-1/1-2), Gap Sizes (none/sm/base/lg), Mobile Dividers, dan tabel All Variants — struktur 1:1 sesuai kumo-ui.com/components/grid.
-- [grid-context] Grid sekarang meneruskan `variant`, `gap`, dan `mobileDivider` ke GridItem via Svelte context (setContext/getContext), sehingga `<Grid variant="4up" mobileDivider><GridItem /></Grid>` otomatis inherit prop tanpa harus ditulis ulang di tiap item.
 # Changelog
 
 Semua perubahan user-facing dicatat di sini, ditulis bareng kode di ronde yang sama.
 
 ## [Unreleased]
 
+### Changed
+
+- [snippet-controlled] Aktifkan controlled editing pada seluruh demo `ComponentExample`, dengan renderer allowlist untuk komponen datar dan fallback aman untuk markup bersarang.
+- [snippet-ui] Samakan ukuran tombol pencil/check dengan tombol copy: 1.625rem persegi.
+- [route-fix] Routing memakai satu map `PAGES`, `$derived(PAGES[current])`, dan `{#key current}` agar route terdaftar di satu tempat dan halaman di-remount saat hash berubah.
+- [grid-doc-rebuild] Perbaiki halaman GridDoc: tambahkan section Usage (Surface→LayerCard), Grid Variants (2up/3up/4up), Asymmetric Layouts (2-1/1-2), Gap Sizes (none/sm/base/lg), Mobile Dividers, dan tabel All Variants — struktur 1:1 sesuai kumo-ui.com/components/grid.
+- [grid-context] Grid sekarang meneruskan `variant`, `gap`, dan `mobileDivider` ke GridItem via Svelte context (setContext/getContext), sehingga `<Grid variant="4up" mobileDivider><GridItem /></Grid>` otomatis inherit prop tanpa harus ditulis ulang di tiap item.
+
 ### Added
 
+- [snippet-parser] Tambahkan primitive props untuk Text, Input, Label, dan contoh docs terkait.
+- [tooltip-mobile] Tambahkan trigger sentuh untuk toggle tooltip pada perangkat mobile dengan state terkontrol Bits UI.
+- [icon-variants] Tambahkan varian warna `default`, `primary`, `success`, dan `danger` pada komponen Icon beserta dokumentasi.
+- [icon-controlled] Daftarkan Icon pada renderer snippet controlled agar perubahan variant langsung mengubah preview.
+- [m1b-batch-1] Port Badge (filled/dot), Grid/GridItem responsive layouts, dan Meter progress indicator ke Svelte; ditambahkan ekspor, halaman dokumentasi, dan navigasi sidebar. Verifikasi otomatis dicatat melalui build, unit test, dan browser test pada checkpoint migrasi.
 - `[banner-icon]` Ikon Banner kini tegak di tengah dan lebih besar: wrapper memakai `self-center` (banner tetap `items-start`, jadi teks tidak bergeser) dan ukuran naik dari `1.375em`/`1.25em` ke `20px` (`base`) dan `18px` (`sm`) dengan `[&>svg]:h-full [&>svg]:w-full` supaya svg ikut membesar. Terukur di browser: 20×20 px, jarak atas = jarak bawah (21.6 px) di semua banner berikon.
 - `[table-of-contents]` port TableOfContents compound ke Svelte 5 (M1d): `TableOfContents` (nav, aria-label default "Table of contents"), `TableOfContents.Title` (`<p>` uppercase), `TableOfContents.List` (ul dengan border rail kiri), `TableOfContents.Item` (anchor dengan state default/active, `aria-current="true"`, render snippet untuk elemen kustom), `TableOfContents.Group` (label klik via `href` atau title non-interaktif, nested ul indent). Scrollspy hook `useTableOfContentsActiveId({ ids, offset, root, trackHash })` — IntersectionObserver topmost-in-view + pin `selectSection` sampai scroll settle (150ms) + hash deep-link. Barrel `@dxd/kumo`, granular `@dxd/kumo/components/table-of-contents`, registry 5 entri, docs 7 demo, nav slug, route, 23 test.
 - `[tabs]` parity audit terhadap kumo-ui.com: memperbaiki contoh Usage yang sebelumnya memakai shorthand `{tabs3}` sehingga preview kosong; sekarang 10 tablist/47 tab triggers tampil seperti upstream. `TabsIndicator` menerima list ref secara bindable dan mengukur tab terpilih; sebelumnya indikator ukurannya 0px. Tambahkan forced-colors focus offset dan regression tests untuk live preview count.
@@ -24,7 +34,17 @@ Semua perubahan user-facing dicatat di sini, ditulis bareng kode di ronde yang s
 - `[cloudflare-logo]` port CloudflareLogo + PoweredByCloudflare + `generateCloudflareLogoSvg()`: varian glyph/full, warna color/black/white, wordmark ikut `currentColor` agar menyesuaikan dark mode.
 - `[surface]` port Surface sebagai compatibility wrapper di atas LayerCard: `color` primary/secondary, `render` snippet untuk ganti elemen root (pengganti prop `as` yang deprecated), marker `data-deprecated="surface"` + `data-surface-color`.
 
+### Removed
+
+- `[docs-cleanup]` Hapus 7 berkas yang tidak punya pengimpor: `src/lib/docs/CopyPageButton.svelte` (ditinggalkan setelah `BLUEPRINT.md` §1b melarangnya di topbar), `src/lib/docs/RadioRichLabelDemo.svelte`, `src/lib/docs/TableOfContents.svelte` (digantikan komponen `TableOfContents` + `TableOfContentsDoc`), `src/App.single.bak`, `src/lib/custom/Tooltip.bits.bak`, `tests/fixtures/ButtonHost.svelte`, `tests/fixtures/TmpSwHost.svelte`. Rujukan `TableOfContents.svelte` di daftar berkas `scripts/generate-component-map.mjs` ikut dibuang, dan `COMPONENT-MAP.md` di-regenerate.
+
 ### Fixed
+
+- [icon-variant-style] Tambahkan warna inline reactive pada Icon agar perubahan varian warna tetap terlihat setelah snippet diubah.
+- [icon-variant-preview] Perbaiki deteksi nested component agar beberapa tag Icon self-closing dirender sebagai preview controlled.
+- [grid-layercard-classname] LayerCard menerima prop `className` (sebelumnya hanya `class`), sehingga kelas seperti `rounded-lg p-4` dari demo GridDoc kini ter-merge dengan benar via `cn()`.
+- [mobile-drawer-fix] Nav icon (☰) dan loader tidak muncul di content area karena class Tailwind `hidden` overrides CSS media query `display: inline-flex`. Dihapus binding `class:hidden={drawerOpen}` dari `.drawer-btn`. Ditambahkan `$effect` reactive untuk sinkronkan `transform` `.sidenav` ke state `drawerOpen` secara langsung, menghindari masalah specificity CSS `:global()` di dalam media query. Layout mobile sekarang benar: hamburger button 36px visible, content full-width (749px), sidebar collapsed (0px).
+- [mobile-drawer-css] Diperbaiki CSS mobile drawer: `.sidebar-wrap` menggunakan `position: relative` saat tidak open (bukan `fixed overlay`), hanya `.sidenav` yang `position: fixed` saat drawer terbuka. Transition transform 0.25s smooth. Scrim overlay berfungsi dengan opacity transition.
 - `[link]` Menubar sidebar `Link` sekarang aktif (bukan disabled): slug `link` ditambahkan ke `AVAILABLE_SLUGS`; sebelumnya tidak terdaftar sehingga labelnya mati "(belum di-port)".
 - `[button-group]` Contoh Secondary dan Sizes di halaman docs sekarang benar-benar memakai `DropdownMenu` (bukan `Button` caret yang inert), sehingga dropdown terbuka di setiap contoh seperti upstream; trigger ikut `size` tombol label (sm 26px / base 36px / lg 40px) dan snippet yang disalin identik dengan preview.
 - `[collapsible]` Trigger/Panel sekarang memakai primitive bits-ui, bukan tombol/div polos: `aria-expanded`, `aria-controls`, `data-state`, dan `hidden` benar-benar terpasang, sehingga disclosure-nya terbaca screen reader dan toggle lewat keyboard. `defaultOpen` ditangani dengan state lokal karena bits-ui hanya punya `open` bindable; `disabled` juga mencegah panel terbuka.
@@ -36,6 +56,9 @@ Semua perubahan user-facing dicatat di sini, ditulis bareng kode di ronde yang s
 - `[collapsible]` Semua preview dokumentasi kini memakai panel mounted yang sama dengan contoh Edit details, termasuk custom trigger, sehingga timing buka/tutup konsisten. Panel tertutup diberi `inert` + `aria-hidden` agar form/control yang tetap mounted tidak dapat difokuskan screen reader atau keyboard.
 - `[dropdown]` `DropdownMenuSubContent` offsetnya sekarang berasal dari `data-side` yang resolusi oleh primitive: `top`/`bottom` → sideOffset 8, alignOffset 0; `left`/`right` → sideOffset 2, alignOffset -6. Nilai caller (`sideOffset`/`alignOffset`) selalu menang, dan `onPlaced` dipanggil (bukan diabaikan). Test menutupi asumsi.
 - `[popover]` Placement `side="right"` (dan sisi lain) kini tidak ter-flip oleh `avoidCollisions`/`flip` middleware floating-ui: `PopoverContent` menerima prop `avoidCollisions` (default `false`) dan meneruskannya ke `BitsPopover.Content`, sehingga popup tetap muncul di sisi yang diminta meski lebar popup sedikit melebihi sisa ruang viewport. Diuji untuk ke-4 sisi (top/bottom/left/right): gap ~8px, centering silang, arrow visible.
+
+### Known issues
+- [bug-icon-variant-preview] Terbuka: preview contoh varian warna Icon belum konsisten saat snippet diedit; perlu investigasi lanjutan pada renderer controlled dan sinkronisasi preview.
 
 ## [layer-card] fungsi auto-detect layered ala Svelte (0.1.9.33)
 - Samakan fungsi dgn asli: layered vs surface auto-detect dari children (ada Primary/Secondary atau tidak).

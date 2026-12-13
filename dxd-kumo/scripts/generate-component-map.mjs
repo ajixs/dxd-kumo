@@ -392,7 +392,7 @@ push(
   '| Helper `cn`, media query, render arg | `src/utils/cn.js`, `src/utils/media-query.js`, `src/utils/render-arg.js`, `src/utils/resolve-variant.js`, `src/utils/unwrap-lazy-element.js` |',
   '| Registry props | `src/lib/docs/component-registry.js` |',
   '| Navigasi sidebar | `src/lib/docs/nav-data.js` |',
-  '| Komponen docs (preview, snippet, props, search) | `src/lib/docs/ComponentExample.svelte`, `Snippet.svelte`, `PropsTable.svelte`, `SearchDialog.svelte`, `TableOfContents.svelte`, `ThemeToggle.svelte`, `ColorTokenReference.svelte` |',
+  '| Komponen docs (preview, snippet, props, search) | `src/lib/docs/ComponentExample.svelte`, `Snippet.svelte`, `PropsTable.svelte`, `SearchDialog.svelte`, `ThemeToggle.svelte`, `ColorTokenReference.svelte` |',
   '| Highlighter & parser snippet | `src/lib/docs/code-highlighter.js`, `src/lib/docs/parse-snippet.js`, `src/lib/docs/button-group-snippets.js` |',
   '| Daftar token hasil generate | `src/lib/docs/color-tokens.js` |',
   '| Setup test | `tests/setup.js`, `tests/global-setup.js`, `tests/upstream.js` |',
