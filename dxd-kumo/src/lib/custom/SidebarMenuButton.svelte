@@ -91,7 +91,7 @@
 
   // The tooltip popup only shows while collapsed and peeking is disabled — when
   // peekable, hovering reveals the full sidebar so tooltips are redundant.
-  const showTooltip = $derived(state === 'collapsed' && !peekable);
+  const showTooltip = $derived(!sidebar.isMobile && state === 'collapsed' && !peekable);
 
   let wrapperEl = $state(null);
 
@@ -194,8 +194,8 @@
 {/snippet}
 
 {#if insideExplicitItem}
-  {#if tooltip}
-    <Tooltip content={tooltip} disabled={!showTooltip} side="right" child={interactive} />
+  {#if tooltip && showTooltip}
+    <Tooltip content={tooltip} side="right" child={interactive} />
   {:else}
     {@render interactive()}
   {/if}
@@ -206,8 +206,8 @@
     data-sidebar-item-id={itemId}
     class="relative group-data-[state=collapsed]/sidebar:overflow-hidden"
   >
-    {#if tooltip}
-      <Tooltip content={tooltip} disabled={!showTooltip} side="right" child={interactive} />
+    {#if tooltip && showTooltip}
+      <Tooltip content={tooltip} side="right" child={interactive} />
     {:else}
       {@render interactive()}
     {/if}

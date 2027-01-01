@@ -1,0 +1,58 @@
+/* Public page contract. Scope everything to a frame so shell/portal styling is untouched. */
+[data-kumo-frame] {
+  --gap: var(--kumo-section);
+  --kumo-target: var(--kumo-control);
+  --kumo-symbol: var(--kumo-icon);
+  --kumo-fields: var(--kumo-field);
+  --kumo-cell-y: var(--kumo-cell);
+  max-width: 72rem;
+  margin-inline: auto;
+  padding: clamp(1rem, 5cqi, 1.5rem);
+}
+@container kumo (min-width: 40rem) {
+  [data-kumo-frame] { --gap: var(--kumo-wide); }
+}
+@container kumo (max-width: 35rem) {
+  [data-kumo-frame="compact"] {
+    --kumo-target: 2.25rem;
+    --kumo-symbol: 1.25rem;
+    --kumo-fields: 1rem;
+    --kumo-cell-y: 0.5rem;
+  }
+}
+@media (pointer: coarse) {
+  [data-kumo-frame="compact"] { --kumo-target: 2.25rem; --kumo-symbol: 1.25rem; }
+}
+[data-kumo-frame] [data-kumo-control] { height: var(--kumo-target); }
+[data-kumo-frame] [data-kumo-control="menu"] { width: var(--kumo-target); }
+[data-kumo-frame] [data-kumo-control="menu"] svg { width: var(--kumo-symbol); height: var(--kumo-symbol); }
+[data-kumo-frame] [data-kumo-zone="records"] :is(th,td) { padding-block: var(--kumo-cell-y); }
+[data-kumo-frame="comfortable"] [data-kumo-zone="records"] td:has([data-kumo-control="menu"]) {
+  padding-inline: 0.25rem;
+}
+[data-kumo-frame] [data-kumo-layout] {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: var(--gap);
+}
+[data-kumo-frame] [data-kumo-layout] > * { min-width: 0; }
+@container kumo (min-width: 40rem) {
+  [data-kumo-frame] :is([data-kumo-layout="compare"],[data-kumo-layout="trio"]):has(> :nth-child(2)) {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+}
+@container kumo (min-width: 46rem) {
+  [data-kumo-frame] [data-kumo-layout="analysis"]:has(> :nth-child(2)) {
+    grid-template-columns: minmax(0,1fr) 34%;
+  }
+}
+@container kumo (min-width: 56rem) {
+  [data-kumo-frame] [data-kumo-layout="split"]:has(> :nth-child(2)) {
+    grid-template-columns: minmax(0,1fr) minmax(16rem,30%);
+  }
+}
+@container kumo (min-width: 64rem) {
+  [data-kumo-frame] [data-kumo-layout="trio"]:has(> :nth-child(3)) {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+  }
+}

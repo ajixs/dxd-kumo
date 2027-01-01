@@ -14,6 +14,9 @@ Semua perubahan user-facing dicatat di sini, ditulis bareng kode di ronde yang s
 
 ### Added
 
+- 2026-12-31 · [design] M7 menambahkan katalog komponen dan pola, kumo suggest, audit desain dengan keluaran JSON serta pemeriksaan sebelum build proyek baru.
+- 2026-12-31 · [cli] M6 menambahkan kumo init, integrasi npm dan pnpm, serta starter Svelte 5 dengan panduan agent dan pengujian visual.
+- 2026-12-28 · [visual] M5 menambahkan perbandingan PNG dan tata letak, laporan HTML/JSON, pengujian regresi buatan dan panduan agent untuk aplikasi konsumen.
 - [snippet-parser] Tambahkan primitive props untuk Text, Input, Label, dan contoh docs terkait.
 - [tooltip-mobile] Tambahkan trigger sentuh untuk toggle tooltip pada perangkat mobile dengan state terkontrol Bits UI.
 - [icon-variants] Tambahkan varian warna `default`, `primary`, `success`, dan `danger` pada komponen Icon beserta dokumentasi.
@@ -40,6 +43,11 @@ Semua perubahan user-facing dicatat di sini, ditulis bareng kode di ronde yang s
 
 ### Fixed
 
+- `[combobox-anchor]` Tiga trigger Combobox (`Combobox.Trigger`, `Combobox.TriggerInput`, `Combobox.TriggerValue`) memakai `bind:this` pada komponen bits-ui, sehingga yang terdaftar sebagai anchor adalah instance komponen (objek `$destroy/$on/$set`), bukan elemen DOM. Akibatnya `customAnchor` yang diteruskan ke `@floating-ui` tanpa `getBoundingClientRect` → `TypeError: element.getBoundingClientRect is not a function` (6 unhandled rejection di `tests/combobox-audit.test.js`). Diganti `bind:ref` (bits-ui menyediakan `ref = $bindable`), sehingga anchor benar-benar elemen. Posisi popup tetap memakai wrapper lewat `findAnchor()`.
+- `[test-layout-stub]` `tests/setup.js` kini memberi `HTMLElement.prototype.clientWidth/clientHeight` fallback 800×600. jsdom tidak punya layout: kontainer ECharts dilaporkan 0 px, transform geo/sankey jadi degenerat, `zrender` `matrix.invert()` mengembalikan `null`, lalu `echarts/lib/coord/View.js` crash `Cannot read properties of null (reading '0')` (3 uncaught exception di `tests/doc-snippet-paste.test.js`). Dengan stub ini `npx vitest run` keluar 0 (sebelumnya 1 walau semua test lulus).
+- `[dialog-backdrop]` Klik backdrop pada dialog sekarang melaporkan lewat `onOpenChange`. Sebelumnya overlay punya `onclick` sendiri yang menulis `open = false` langsung, melewati setter bits-ui — satu-satunya jalur yang memanggil callback. Akibat terukur: panel hilang tapi konsumen terkontrol tidak menerima `false`, sehingga render ulang berikutnya memunculkan dialog lagi setelah user menutupnya. Handler manual dihapus; bits-ui `DismissibleLayer` sudah menangani dismiss dan `disablePointerDismissal` (diverifikasi: dialog base tertutup, demo `disablePointerDismissal` tetap terbuka). Helper `closeDialog` di `Dialog.Root` ikut dibuang karena hanya dipakai jalur yang salah itu. Test regresi ditambah, dan test backdrop lama diperbaiki: jsdom tidak punya layout, jadi `isClickTrulyOutside` butuh rect panel yang nyata.
+- `[dialog-shadow]` Hapus kelas `shadow-m` dari `dialogVariants()` — bukan nilai skala Tailwind dan tidak menghasilkan rule CSS sama sekali (`.shadow-m` 0 kemunculan di `dist/styles/standalone.css`). Bayangan panel datang dari `shadow-xs` milik LayerCard plus `--tw-shadow` inline.
+- `[dialog-overflow]` `overflow-x-hidden overflow-y-auto` diganti `overflow-auto overflow-x-hidden`. `twMerge` hanya mendeduksi shorthand terhadap shorthand, jadi pasangan longhand lama meninggalkan `overflow-hidden` dari LayerCard di daftar kelas. Scroll bekerja hanya karena `.overflow-y-auto` kebetulan di-emit setelah `.overflow-hidden`; urutan stylesheet lain akan mematikan scroll panel.
 - [icon-variant-style] Tambahkan warna inline reactive pada Icon agar perubahan varian warna tetap terlihat setelah snippet diubah.
 - [icon-variant-preview] Perbaiki deteksi nested component agar beberapa tag Icon self-closing dirender sebagai preview controlled.
 - [grid-layercard-classname] LayerCard menerima prop `className` (sebelumnya hanya `class`), sehingga kelas seperti `rounded-lg p-4` dari demo GridDoc kini ter-merge dengan benar via `cn()`.

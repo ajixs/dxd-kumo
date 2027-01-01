@@ -27,9 +27,15 @@ describe('Dialog web parity', () => {
     const classes = dialogVariants();
     expect(classes).toContain('max-h-[calc(100dvh-4rem)]');
     expect(classes).toContain('max-h-[calc(100dvh-4rem)]');
-    expect(classes).toContain('overflow-y-auto');
+    // Shorthand, not `overflow-y-auto`: see the dialogVariants comment — the
+    // longhand pair did not dedupe LayerCard's `overflow-hidden`.
+    expect(classes).toContain('overflow-auto');
+    expect(classes).toContain('overflow-x-hidden');
+    expect(classes).not.toContain('overflow-y-auto');
     expect(classes).toContain('overscroll-contain');
     expect(classes).toContain('*:shrink-0');
+    // `shadow-m` is not a Tailwind scale value and emitted no rule at all.
+    expect(classes).not.toContain('shadow-m');
   });
 
   it('renders title and description inside the popup when open', async () => {
@@ -104,22 +110,54 @@ describe('Dialog web parity', () => {
 
     const backdrop = document.querySelector('[class*="bg-kumo-recessed"][class*="opacity-80"]');
     expect(backdrop).toBeTruthy();
-    await fireEvent.pointerDown(backdrop, { pointerId: 1, pointerType: 'touch' });
-    await fireEvent.pointerUp(backdrop, { pointerId: 1, pointerType: 'touch' });
-    await fireEvent.click(backdrop);
-    await new Promise((r) => setTimeout(r, 200));
+    // bits-ui decides "outside" from pointer coordinates vs the panel rect
+    // (`isClickTrulyOutside`). jsdom has no layout, so every rect is 0×0 and a
+    // synthetic click at 0,0 would read as "inside". Give the panel a real box.
+    dialogEl().getBoundingClientRect = () => ({
+      left: 400, top: 300, right: 900, bottom: 700,
+      width: 500, height: 400, x: 400, y: 300,
+    });
+    await fireEvent.pointerDown(backdrop, {
+      pointerId: 1, pointerType: 'mouse', button: 0, clientX: 5, clientY: 5,
+    });
+    await new Promise((r) => setTimeout(r, 300));
     expect(dialogEl()).toBeNull();
+  });
+
+  it('reports onOpenChange when the backdrop closes a controlled dialog', async () => {
+    // Regression: the overlay used to have its own onclick that wrote `open`
+    // directly, so the panel vanished but `onOpenChange` never fired. A
+    // controlled parent was left believing the dialog was still open, and the
+    // next re-render brought it back.
+    const onOpenChange = vi.fn();
+    render(DialogFixture, { onOpenChange });
+    await tick();
+
+    dialogEl().getBoundingClientRect = () => ({
+      left: 400, top: 300, right: 900, bottom: 700,
+      width: 500, height: 400, x: 400, y: 300,
+    });
+    const backdrop = document.querySelector('[class*="bg-kumo-recessed"][class*="opacity-80"]');
+    await fireEvent.pointerDown(backdrop, {
+      pointerId: 1, pointerType: 'mouse', button: 0, clientX: 5, clientY: 5,
+    });
+    await new Promise((r) => setTimeout(r, 300));
+    expect(onOpenChange).toHaveBeenCalledWith(false);
   });
 
   it('does not close on backdrop click when disablePointerDismissal is set', async () => {
     render(DialogFixture, { disablePointerDismissal: true });
     await tick();
 
+    dialogEl().getBoundingClientRect = () => ({
+      left: 400, top: 300, right: 900, bottom: 700,
+      width: 500, height: 400, x: 400, y: 300,
+    });
     const backdrop = document.querySelector('[class*="bg-kumo-recessed"][class*="opacity-80"]');
-    await fireEvent.pointerDown(backdrop, { pointerId: 1, pointerType: 'touch' });
-    await fireEvent.pointerUp(backdrop, { pointerId: 1, pointerType: 'touch' });
-    await fireEvent.click(backdrop);
-    await new Promise((r) => setTimeout(r, 200));
+    await fireEvent.pointerDown(backdrop, {
+      pointerId: 1, pointerType: 'mouse', button: 0, clientX: 5, clientY: 5,
+    });
+    await new Promise((r) => setTimeout(r, 300));
     expect(dialogEl()).toBeTruthy();
   });
 

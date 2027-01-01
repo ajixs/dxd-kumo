@@ -11,7 +11,27 @@
     "src/tokens.css",
     "dist/styles",
     "AGENTS.md",
-    "AGENTS-KOMPONEN.md"
+    "AGENTS-KOMPONEN.md",
+    "AI-GUIDE.md",
+    "DESIGN.md",
+    "PATTERNS.md",
+    "templates",
+    "setup-ai.mjs",
+    "patterns",
+    "check-navigation.mjs",
+    "gallery",
+    "examples/RequirementsDemo.svelte",
+    "dist/gallery/index.html",
+    "visual",
+    "VISUAL.md",
+    "cli",
+    "INIT.md",
+    "components.json",
+    "patterns.json",
+    "VISUAL-HIERARCHY.md",
+    "PAGE-DESIGN.md",
+    "UX-REVIEW.md",
+    "ENFORCEMENT.md"
   ],
   "exports": {
     ".": "./src/lib/custom/index.js",
@@ -19,7 +39,22 @@
     "./styles/tailwind": "./src/lib/styles/tailwind.css",
     "./styles/standalone": "./dist/styles/standalone.css",
     "./styles": "./src/lib/styles/tailwind.css",
-    "./styles/*": "./src/lib/styles/*.css"
+    "./styles/*": "./src/lib/styles/*.css",
+    "./layouts/page": "./templates/Page.svelte",
+    "./layouts/detail": "./templates/DetailLayout.svelte",
+    "./templates/requirements": "./templates/Requirements.svelte",
+    "./patterns/request-state": "./patterns/RequestState.svelte",
+    "./patterns/actions": "./patterns/ActionMenu.svelte",
+    "./patterns/navigation": "./patterns/SectionNav.svelte",
+    "./patterns/tabs": "./patterns/ViewTabs.svelte",
+    "./patterns/timeline": "./patterns/ActivityTimeline.svelte",
+    "./layouts/app-shell": "./templates/AppShell.svelte",
+    "./templates/dashboard": "./templates/Dashboard.svelte",
+    "./templates/resource-table": "./templates/ResourceTable.svelte",
+    "./templates/task-form": "./templates/TaskForm.svelte",
+    "./templates/settings": "./templates/Settings.svelte",
+    "./components.json": "./components.json",
+    "./patterns.json": "./patterns.json"
   },
   "engines": {
     "node": "24.12.x",
@@ -31,7 +66,7 @@
     "catalog:map": "node scripts/generate-component-map.mjs",
     "predev": "node scripts/bump-build.js",
     "dev": "vite --host 0.0.0.0 --port 5173 --strictPort",
-    "build": "vite build && node scripts/build-styles.mjs",
+    "build": "vite build && node scripts/build-styles.mjs && node scripts/build-gallery.mjs",
     "preview": "vite preview",
     "test:layout": "node scripts/check-layout-overflow.mjs",
     "build:styles": "node scripts/build-styles.mjs",
@@ -40,7 +75,22 @@
     "prepublishOnly": "npm run build",
     "catalog:tokens": "node scripts/generate-color-tokens.mjs",
     "check:tokens": "node scripts/generate-color-tokens.mjs --check",
-    "catalog:snippets": "node scripts/gen-pasted-snippets.mjs"
+    "catalog:snippets": "node scripts/gen-pasted-snippets.mjs",
+    "test:consumer": "node scripts/check-consumer.mjs",
+    "gallery": "node scripts/build-gallery.mjs",
+    "test:gallery": "node scripts/check-gallery.mjs",
+    "test:interactions": "node scripts/check-interactions.mjs",
+    "review:ui": "node cli/kumo.mjs review templates patterns gallery examples",
+    "test:visual": "node visual/check.mjs",
+    "visual:candidate": "node visual/check.mjs --candidate",
+    "test:visual-tools": "node scripts/check-visual-tools.mjs",
+    "check:ui": "npm run check:catalog && npm run check:design && npm run build && npm run review:ui && npm run test:gallery && npm run test:consumer && npm run test:visual-tools && npm run test:design && npm run test:page-design && npm run test:interactions",
+    "test:init": "node scripts/check-init.mjs",
+    "catalog:ai": "node scripts/catalog-ai.mjs",
+    "check:catalog": "node scripts/catalog-ai.mjs --check",
+    "check:design": "node cli/kumo.mjs check --strict templates patterns gallery examples",
+    "test:design": "node scripts/check-design.mjs",
+    "test:page-design": "node scripts/check-page-design.mjs"
   },
   "dependencies": {
     "bits-ui": "^2.13.0",
@@ -72,5 +122,8 @@
     "tailwindcss": "^4.3.3",
     "vite": "^6.0.0",
     "vitest": "^5.1.0"
+  },
+  "bin": {
+    "kumo": "cli/kumo.mjs"
   }
 }

@@ -53,7 +53,7 @@
 </script>
 
 <BitsCombobox.Trigger
-  bind:this={triggerEl}
+  bind:ref={triggerEl}
   class={classes}
   data-kumo-component="Combobox"
   data-kumo-part="trigger"

@@ -108,7 +108,7 @@
   </button>
 
   <BitsCombobox.Trigger
-    bind:this={caretEl}
+    bind:ref={caretEl}
     aria-label={showOptionsLabel}
     class={triggerClasses}
     data-kumo-component="Combobox"

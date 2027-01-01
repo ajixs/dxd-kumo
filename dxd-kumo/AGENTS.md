@@ -1,5 +1,8 @@
 # AGENTS.md — Kumo Svelte
 
+**Membangun aplikasi dengan Kumo?** Mulai dari [AI-GUIDE.md](AI-GUIDE.md).
+Aturan pemeliharaan library di bawah hanya berlaku saat mengedit library.
+
 Panduan untuk agent yang bekerja di repo ini. Isinya: apa saja yang ada, cara
 memakainya, dan cara memverifikasi bahwa semuanya benar.
 
@@ -650,3 +653,20 @@ halaman yang throw merender kosong dan kalau tidak akan "lulus".
 - `src/lib/custom/AGENTS.md` — konvensi komponen (penamaan file, pola compound,
   pola context, file variant).
 - `tests/AGENTS.md` — konvensi penulisan test.
+
+## M8 · Rencana halaman
+
+Ikuti VISUAL-HIERARCHY.md sebelum mengubah halaman. Sesuaikan hasil
+`node cli/kumo.mjs plan requirements --json` dengan template dan tujuan.
+
+## M9–M11 · Profil, komposisi dan konsistensi
+
+Baca PAGE-DESIGN.md. Nilai profil dan breakpoint untuk CLI serta pemeriksa
+ada di templates/design.mjs. Jaga kesesuaiannya dengan templates/page.css.
+Uji semua profil dengan npm run check:ui dan starter dengan npm run test:init.
+
+## M12–M14 · Interaksi dan tinjauan
+
+Baca UX-REVIEW.md. Jalankan npm run test:interactions setelah membangun
+galeri dan npm run review:ui untuk temuan kode dan hasil render gabungan.
+Keduanya termasuk npm run check:ui. Pertahankan acuan yang sudah disetujui.

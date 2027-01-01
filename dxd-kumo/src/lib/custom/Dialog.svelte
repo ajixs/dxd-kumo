@@ -47,13 +47,12 @@
       .join('; ')
   );
 
-  // Base UI's Backdrop dismisses a standard dialog on click. bits-ui treats
-  // the overlay as part of the layer (not an outside interaction), so mirror
-  // the upstream behavior explicitly. Alert dialogs and dialogs with
-  // `disablePointerDismissal` stay open (handled by the render branches).
-  function handleBackdropClick() {
-    if (!ctx.disablePointerDismissal) ctx.closeDialog?.();
-  }
+  // Backdrop dismissal is owned by bits-ui's DismissibleLayer, which decides
+  // "outside" from the pointer's coordinates vs the panel rect and then routes
+  // the close through the root's `open` setter — the only path that also fires
+  // `onOpenChange`. An earlier `onclick` on the overlay closed the dialog by
+  // writing `open = false` directly, which skipped that setter: the panel
+  // disappeared but controlled consumers never got the callback. Removed.
 </script>
 
 {#if isAlert}
@@ -77,7 +76,6 @@
   <BitsDialog.Portal to={container ?? undefined}>
     <BitsDialog.Overlay
       class="fixed inset-0 bg-kumo-recessed opacity-80 transition-all duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0"
-      onclick={handleBackdropClick}
     />
     <LayerCard class={cn(dialogVariants({ size }), className)}>
       {#snippet render({ className: layerClasses })}

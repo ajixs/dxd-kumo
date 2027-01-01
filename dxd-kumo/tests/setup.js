@@ -46,6 +46,28 @@ if (globalThis.HTMLCanvasElement) {
   globalThis.HTMLCanvasElement.prototype.getContext = () => noopContext();
 }
 
+// jsdom has no layout engine, so every element reports clientWidth/clientHeight
+// 0. ECharts sizes its canvas from those values: a 0-width container makes the
+// geo/sankey coordinate transform degenerate, zrender's matrix invert returns
+// null, and the crash surfaces as an unhandled "Cannot read properties of
+// null (reading '0')" in echarts' coord/View.js. Give elements a non-zero
+// fallback size so chart fixtures render in a well-formed state; specific
+// tests that need geometry still stub getBoundingClientRect themselves.
+if (globalThis.HTMLElement) {
+  Object.defineProperty(globalThis.HTMLElement.prototype, 'clientWidth', {
+    configurable: true,
+    get() {
+      return 800;
+    },
+  });
+  Object.defineProperty(globalThis.HTMLElement.prototype, 'clientHeight', {
+    configurable: true,
+    get() {
+      return 600;
+    },
+  });
+}
+
 // jsdom does not implement ResizeObserver; bits-ui's floating layer uses runed's
 // `elementSize`, which requires one, so add a no-op stand-in for tests.
 class ResizeObserver {

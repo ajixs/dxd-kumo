@@ -7,3 +7,7 @@ tests/.snippet-tmp/
 # `npm pack` output. Internal consumers install this tarball directly, but the
 # artefact itself is a build product and must not be committed.
 *.tgz
+
+# Local visual test output
+visual-results/
+menu-check.png

@@ -26,7 +26,7 @@
   });
 </script>
 
-<BitsCombobox.Trigger bind:this={triggerEl} class={classes} data-kumo-component="Combobox" data-kumo-part="trigger" data-kumo-cb-root={ctx.id ?? ''} {...rest}>
+<BitsCombobox.Trigger bind:ref={triggerEl} class={classes} data-kumo-component="Combobox" data-kumo-part="trigger" data-kumo-cb-root={ctx.id ?? ''} {...rest}>
   {#if children}
     {@render children()}
   {/if}

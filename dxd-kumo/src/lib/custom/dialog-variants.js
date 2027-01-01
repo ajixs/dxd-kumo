@@ -126,7 +126,15 @@ export function dialogVariants({ size = KUMO_DIALOG_DEFAULT_VARIANTS.size } = {}
     // Deviation from upstream (user request): z-50 keeps the popup above the
     // docs shell's sticky navigation, and top-16 on mobile clears the ~44px
     // topbar so the panel is never clipped behind the burger menu.
-    'shadow-m ring ring-kumo-line fixed top-16 left-1/2 z-50 w-full max-w-[calc(100vw-2rem)] max-h-[calc(100dvh-4rem)] -translate-x-1/2 overflow-x-hidden overflow-y-auto overscroll-contain *:shrink-0 rounded-xl bg-kumo-base text-kumo-default duration-150 data-ending-style:scale-90 data-ending-style:opacity-0 data-starting-style:scale-90 data-starting-style:opacity-0',
+    //
+    // `overflow-auto` + `overflow-x-hidden` rather than the longhand pair
+    // `overflow-x-hidden overflow-y-auto`: LayerCard already contributes
+    // `overflow-hidden`, and twMerge only dedupes a shorthand against a
+    // shorthand. The longhand pair left `overflow-hidden` in the class list, so
+    // scrolling worked only because `.overflow-y-auto` happened to be emitted
+    // after `.overflow-hidden` in the stylesheet. A shorthand override plus an
+    // x-axis longhand pin is deterministic.
+    'ring ring-kumo-line fixed top-16 left-1/2 z-50 w-full max-w-[calc(100vw-2rem)] max-h-[calc(100dvh-4rem)] -translate-x-1/2 overflow-auto overflow-x-hidden overscroll-contain *:shrink-0 rounded-xl bg-kumo-base text-kumo-default duration-150 data-ending-style:scale-90 data-ending-style:opacity-0 data-starting-style:scale-90 data-starting-style:opacity-0',
     // Apply size from KUMO_DIALOG_VARIANTS
     resolveVariant(
       KUMO_DIALOG_VARIANTS.size,

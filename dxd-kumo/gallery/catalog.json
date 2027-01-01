@@ -1,0 +1,27 @@
+[
+  {
+    "slug": "dashboard", "name": "Dashboard", "label": "Dashboard", "icon": "chart-line",
+    "description": "Pantau jumlah tugas dan progres tim. Pilih periode untuk membandingkan aktivitas.",
+    "useFor": "Ringkasan periode, statistik tugas dan kemajuan tim"
+  },
+  {
+    "slug": "resource-table", "name": "ResourceTable", "label": "Tabel tugas", "icon": "list",
+    "description": "Cari tugas, saring status, lalu ubah status dari menu setiap baris.",
+    "useFor": "Pencarian, filter, pagination lokal dan aksi per baris"
+  },
+  {
+    "slug": "requirements", "name": "Requirements", "label": "Detail kebutuhan", "icon": "file-text",
+    "description": "Tinjau versi aktif, usulan perubahan, dan tugas terkait dalam satu halaman.",
+    "useFor": "Detail entri berversi, tinjauan draf dan riwayat"
+  },
+  {
+    "slug": "task-form", "name": "TaskForm", "label": "Formulir tugas", "icon": "pencil-simple",
+    "description": "Isi judul dan pilih pemilik tugas. Coba simpan atau kembalikan nilai awal.",
+    "useFor": "Buat atau edit tugas dengan validasi dan penyimpanan asinkron"
+  },
+  {
+    "slug": "settings", "name": "Settings", "label": "Pengaturan", "icon": "gear-six",
+    "description": "Ubah preferensi notifikasi. Batal mengembalikan pilihan terakhir yang disimpan.",
+    "useFor": "Kelompok preferensi boolean dengan Simpan dan Batal"
+  }
+]

@@ -1,0 +1,806 @@
+[
+  {
+    "name": "Autocomplete",
+    "from": "@dxd/kumo/components/autocomplete",
+    "useFor": "Saran otomatis saat mengetik pencarian",
+    "doc": "AGENTS-KOMPONEN.md#autocomplete",
+    "exports": [
+      "Autocomplete",
+      "AutocompleteInputGroup",
+      "AutocompleteContent",
+      "AutocompleteList",
+      "AutocompleteItem",
+      "AutocompleteGroup",
+      "AutocompleteGroupLabel",
+      "AutocompleteCollection",
+      "AutocompleteSeparator",
+      "AutocompleteEmpty",
+      "useFilter",
+      "autocompleteVariants",
+      "KUMO_AUTOCOMPLETE_VARIANTS",
+      "KUMO_AUTOCOMPLETE_DEFAULT_VARIANTS"
+    ]
+  },
+  {
+    "name": "Badge",
+    "from": "@dxd/kumo/components/badge",
+    "useFor": "Label status, versi, tag, pill atau hitungan singkat",
+    "doc": "AGENTS-KOMPONEN.md#badge",
+    "exports": [
+      "Badge",
+      "KUMO_BADGE_BASE_STYLES",
+      "KUMO_BADGE_VARIANTS",
+      "KUMO_BADGE_DOT_COLORS",
+      "KUMO_BADGE_DEFAULT_VARIANTS"
+    ]
+  },
+  {
+    "name": "Banner",
+    "from": "@dxd/kumo/components/banner",
+    "useFor": "Pesan penting menetap di halaman",
+    "doc": "AGENTS-KOMPONEN.md#banner",
+    "exports": [
+      "Banner",
+      "BannerAction",
+      "bannerVariants",
+      "KUMO_BANNER_VARIANTS",
+      "KUMO_BANNER_DEFAULT_VARIANTS",
+      "KUMO_BANNER_BASE_STYLES"
+    ]
+  },
+  {
+    "name": "Breadcrumbs",
+    "from": "@dxd/kumo/components/breadcrumbs",
+    "useFor": "Jejak hierarki navigasi halaman",
+    "doc": "AGENTS-KOMPONEN.md#breadcrumbs",
+    "exports": [
+      "Breadcrumbs",
+      "BreadcrumbsLink",
+      "BreadcrumbsCurrent",
+      "BreadcrumbsSeparator",
+      "BreadcrumbsClipboard",
+      "breadcrumbsVariants",
+      "KUMO_BREADCRUMBS_VARIANTS",
+      "KUMO_BREADCRUMBS_DEFAULT_VARIANTS"
+    ]
+  },
+  {
+    "name": "ButtonGroup",
+    "from": "@dxd/kumo/components/button-group",
+    "useFor": "Kelompok perintah terkait pada toolbar editor",
+    "doc": "AGENTS-KOMPONEN.md#buttongroup",
+    "exports": [
+      "ButtonGroup",
+      "KUMO_BUTTON_GROUP_VARIANTS",
+      "KUMO_BUTTON_GROUP_DEFAULT_VARIANTS",
+      "KUMO_BUTTON_GROUP_STYLING"
+    ]
+  },
+  {
+    "name": "Button",
+    "from": "@dxd/kumo/components/button",
+    "useFor": "Jalankan aksi langsung seperti Tambah, Simpan atau Batal",
+    "doc": "AGENTS-KOMPONEN.md#button",
+    "exports": [
+      "Button"
+    ]
+  },
+  {
+    "name": "Chart",
+    "from": "@dxd/kumo/components/chart",
+    "useFor": "Grafik data, deret waktu dan peta",
+    "doc": "AGENTS-KOMPONEN.md#chart",
+    "exports": [
+      "Chart",
+      "ChartLegend",
+      "TimeseriesChart",
+      "SankeyChart",
+      "BubbleMap",
+      "ChoroplethMap",
+      "GlobeMap",
+      "ChartPalette",
+      "CHART_LIGHT_COLORS",
+      "CHART_DARK_COLORS",
+      "defaultValueFormat",
+      "escapeHtml"
+    ]
+  },
+  {
+    "name": "Checkbox",
+    "from": "@dxd/kumo/components/checkbox",
+    "useFor": "Memilih beberapa opsi independen",
+    "doc": "AGENTS-KOMPONEN.md#checkbox",
+    "exports": [
+      "Checkbox",
+      "CheckboxItem",
+      "CheckboxGroup",
+      "CheckboxLegend"
+    ]
+  },
+  {
+    "name": "ClipboardText",
+    "from": "@dxd/kumo/components/clipboard-text",
+    "useFor": "Teks dengan aksi salin ke clipboard",
+    "doc": "AGENTS-KOMPONEN.md#clipboardtext",
+    "exports": [
+      "ClipboardText"
+    ]
+  },
+  {
+    "name": "CloudflareLogo",
+    "from": "@dxd/kumo/components/cloudflare-logo",
+    "useFor": "Identitas merek Cloudflare",
+    "doc": "AGENTS-KOMPONEN.md#cloudflarelogo",
+    "exports": [
+      "CloudflareLogo",
+      "PoweredByCloudflare",
+      "generateCloudflareLogoSvg",
+      "KUMO_CLOUDFLARE_LOGO_VARIANTS",
+      "KUMO_CLOUDFLARE_LOGO_DEFAULT_VARIANTS"
+    ]
+  },
+  {
+    "name": "Code",
+    "from": "@dxd/kumo/components/code",
+    "useFor": "Menampilkan kode dan penyorotan sintaks",
+    "doc": "AGENTS-KOMPONEN.md#code",
+    "exports": [
+      "Code",
+      "CodeBlock",
+      "CodeHighlighted",
+      "KUMO_CODE_VARIANTS",
+      "KUMO_CODE_DEFAULT_VARIANTS",
+      "KUMO_CODE_STYLING",
+      "KUMO_CODEBLOCK_STYLING"
+    ]
+  },
+  {
+    "name": "Collapsible",
+    "from": "@dxd/kumo/components/collapsible",
+    "useFor": "Buka atau lipat rincian tambahan",
+    "doc": "AGENTS-KOMPONEN.md#collapsible",
+    "exports": [
+      "Collapsible",
+      "CollapsibleTrigger",
+      "CollapsiblePanel",
+      "CollapsibleDefaultTrigger",
+      "CollapsibleDefaultPanel",
+      "CollapsibleContent",
+      "KUMO_COLLAPSIBLE_VARIANTS",
+      "KUMO_COLLAPSIBLE_DEFAULT_VARIANTS"
+    ]
+  },
+  {
+    "name": "Combobox",
+    "from": "@dxd/kumo/components/combobox",
+    "useFor": "Cari lalu pilih opsi dari daftar panjang",
+    "doc": "AGENTS-KOMPONEN.md#combobox",
+    "exports": [
+      "Combobox",
+      "ComboboxTriggerInput",
+      "ComboboxTriggerValue",
+      "ComboboxTriggerMultipleWithInput",
+      "ComboboxContent",
+      "ComboboxItem",
+      "ComboboxEmpty",
+      "ComboboxChip",
+      "ComboboxList",
+      "ComboboxGroup",
+      "ComboboxGroupLabel",
+      "ComboboxInput",
+      "ComboboxCollection",
+      "ComboboxTrigger",
+      "ComboboxValue",
+      "ComboboxIcon",
+      "createItems",
+      "useFilter",
+      "contains",
+      "startsWith",
+      "endsWith",
+      "KUMO_COMBOBOX_VARIANTS",
+      "KUMO_COMBOBOX_DEFAULT_VARIANTS",
+      "KUMO_COMBOBOX_TRIGGER_VALUE_ICONS",
+      "KUMO_COMBOBOX_TRIGGER_INPUT_ICONS",
+      "KUMO_COMBOBOX_SIZE_MIN_HEIGHT",
+      "KUMO_COMBOBOX_CHIP"
+    ]
+  },
+  {
+    "name": "CommandPalette",
+    "from": "@dxd/kumo/components/command-palette",
+    "useFor": "Pencarian perintah dengan keyboard",
+    "doc": "AGENTS-KOMPONEN.md#commandpalette",
+    "exports": [
+      "CommandPalette",
+      "CommandPaletteHighlightedText",
+      "KUMO_COMMAND_PALETTE_VARIANTS",
+      "KUMO_COMMAND_PALETTE_DEFAULT_VARIANTS"
+    ]
+  },
+  {
+    "name": "DatePicker",
+    "from": "@dxd/kumo/components/date-picker",
+    "useFor": "Pilih satu tanggal",
+    "doc": "AGENTS-KOMPONEN.md#datepicker",
+    "exports": [
+      "DatePicker",
+      "isDateDisabled",
+      "getMonthMatrix",
+      "addMonths",
+      "addDays",
+      "diffInDays",
+      "isSameDay",
+      "isBetweenDays"
+    ]
+  },
+  {
+    "name": "DateRangePicker",
+    "from": "@dxd/kumo/components/date-range-picker",
+    "useFor": "Pilih rentang tanggal",
+    "exports": [
+      "DateRangePicker"
+    ]
+  },
+  {
+    "name": "DeleteResource",
+    "from": "@dxd/kumo/components/delete-resource",
+    "useFor": "Konfirmasi penghapusan entri",
+    "doc": "AGENTS-KOMPONEN.md#deleteresource",
+    "exports": [
+      "DeleteResource",
+      "KUMO_DELETE_RESOURCE_VARIANTS",
+      "KUMO_DELETE_RESOURCE_DEFAULT_VARIANTS"
+    ]
+  },
+  {
+    "name": "Dialog",
+    "from": "@dxd/kumo/components/dialog",
+    "useFor": "Modal konfirmasi atau tugas singkat dengan pengelolaan fokus",
+    "doc": "AGENTS-KOMPONEN.md#dialog",
+    "exports": [
+      "Dialog",
+      "DialogContent",
+      "DialogRoot",
+      "DialogTrigger",
+      "DialogTitle",
+      "DialogDescription",
+      "DialogClose",
+      "dialogVariants",
+      "KUMO_DIALOG_VARIANTS",
+      "KUMO_DIALOG_DEFAULT_VARIANTS",
+      "KUMO_DIALOG_STYLING"
+    ]
+  },
+  {
+    "name": "DropdownMenu",
+    "from": "@dxd/kumo/components/dropdown",
+    "useFor": "Menu perintah dari pemicu dropdown",
+    "doc": "AGENTS-KOMPONEN.md#dropdownmenu",
+    "exports": [
+      "DropdownMenu",
+      "DropdownMenuRoot",
+      "DropdownMenuTrigger",
+      "DropdownMenuPortal",
+      "DropdownMenuPositioner",
+      "DropdownMenuPopup",
+      "DropdownMenuContent",
+      "DropdownMenuItem",
+      "DropdownMenuLinkItem",
+      "DropdownMenuCheckboxItem",
+      "DropdownMenuSub",
+      "DropdownMenuSubTrigger",
+      "DropdownMenuSubContent",
+      "DropdownMenuSeparator",
+      "DropdownMenuLabel",
+      "DropdownMenuRadioGroup",
+      "DropdownMenuRadioItem",
+      "DropdownMenuRadioItemIndicator",
+      "DropdownMenuShortcut",
+      "DropdownMenuGroup",
+      "dropdownVariants",
+      "KUMO_DROPDOWN_VARIANTS",
+      "KUMO_DROPDOWN_DEFAULT_VARIANTS"
+    ]
+  },
+  {
+    "name": "Empty",
+    "from": "@dxd/kumo/components/empty",
+    "useFor": "Keadaan tanpa data atau hasil pencarian kosong",
+    "doc": "AGENTS-KOMPONEN.md#empty",
+    "exports": [
+      "Empty",
+      "emptyVariants",
+      "KUMO_EMPTY_VARIANTS",
+      "KUMO_EMPTY_DEFAULT_VARIANTS"
+    ]
+  },
+  {
+    "name": "Field",
+    "from": "@dxd/kumo/components/field",
+    "useFor": "Label, bantuan dan validasi formulir",
+    "doc": "AGENTS-KOMPONEN.md#field",
+    "exports": [
+      "Field",
+      "normalizeFieldError",
+      "fieldVariants",
+      "KUMO_FIELD_VARIANTS",
+      "KUMO_FIELD_DEFAULT_VARIANTS",
+      "uniqueId"
+    ]
+  },
+  {
+    "name": "Flow",
+    "from": "@dxd/kumo/components/flow",
+    "useFor": "Diagram alur dan relasi antarlangkah",
+    "doc": "AGENTS-KOMPONEN.md#flow",
+    "exports": [
+      "Flow",
+      "Root",
+      "Node",
+      "Parallel",
+      "List",
+      "Anchor",
+      "flowVariants",
+      "KUMO_FLOW_VARIANTS",
+      "KUMO_FLOW_DEFAULT_VARIANTS",
+      "KUMO_FLOW_WRAPPER_CLASSES",
+      "KUMO_FLOW_CONTENT_CLASSES",
+      "KUMO_FLOW_NODE_CLASSES",
+      "KUMO_FLOW_CONNECTORS_CLASSES",
+      "KUMO_FLOW_DISABLED_CONNECTOR_CLASSES"
+    ]
+  },
+  {
+    "name": "Grid",
+    "from": "@dxd/kumo/components/grid",
+    "useFor": "Tata letak kolom responsif",
+    "doc": "AGENTS-KOMPONEN.md#grid",
+    "exports": [
+      "Grid",
+      "GridItem"
+    ]
+  },
+  {
+    "name": "Icon",
+    "from": "@dxd/kumo/components/icon",
+    "useFor": "Ikon antarmuka",
+    "doc": "AGENTS-KOMPONEN.md#icon",
+    "exports": [
+      "Icon"
+    ]
+  },
+  {
+    "name": "InlineCopyText",
+    "from": "@dxd/kumo/components/inline-copy-text",
+    "useFor": "Salin teks di dalam kalimat",
+    "doc": "AGENTS-KOMPONEN.md#inlinecopytext",
+    "exports": [
+      "InlineCopyText",
+      "COPIED_FEEDBACK_MS",
+      "KUMO_INLINE_COPY_TEXT_VARIANTS",
+      "KUMO_INLINE_COPY_TEXT_DEFAULT_VARIANTS",
+      "KUMO_INLINE_COPY_TEXT_STYLING"
+    ]
+  },
+  {
+    "name": "InputGroup",
+    "from": "@dxd/kumo/components/input-group",
+    "useFor": "Masukan dengan awalan atau akhiran",
+    "doc": "AGENTS-KOMPONEN.md#inputgroup",
+    "exports": [
+      "InputGroup",
+      "InputGroupInput",
+      "InputGroupAddon",
+      "InputGroupButton",
+      "InputGroupSuffix",
+      "INPUT_GROUP_SIZE",
+      "INPUT_GROUP_HAS_CLASSES",
+      "INPUT_GROUP_SIZES",
+      "INPUT_GROUP_MODE_CLASSES",
+      "COMPACT_BUTTON_SIZE",
+      "KUMO_INPUT_GROUP_VARIANTS",
+      "KUMO_INPUT_GROUP_DEFAULT_VARIANTS"
+    ]
+  },
+  {
+    "name": "Input",
+    "from": "@dxd/kumo/components/input",
+    "useFor": "Masukan teks, angka atau teks panjang",
+    "doc": "AGENTS-KOMPONEN.md#input",
+    "exports": [
+      "Input",
+      "InputArea",
+      "Textarea",
+      "inputVariants",
+      "KUMO_INPUT_VARIANTS",
+      "KUMO_INPUT_DEFAULT_VARIANTS"
+    ]
+  },
+  {
+    "name": "Label",
+    "from": "@dxd/kumo/components/label",
+    "useFor": "Nama bidang formulir",
+    "doc": "AGENTS-KOMPONEN.md#label",
+    "exports": [
+      "Label"
+    ]
+  },
+  {
+    "name": "LayerCard",
+    "from": "@dxd/kumo/components/layer-card",
+    "useFor": "Kelompok konten dengan bagian terkait dalam satu kartu",
+    "doc": "AGENTS-KOMPONEN.md#layercard",
+    "exports": [
+      "LayerCard",
+      "LayerCardPrimary",
+      "LayerCardSecondary"
+    ]
+  },
+  {
+    "name": "LayerDialog",
+    "from": "@dxd/kumo/components/layer-dialog",
+    "useFor": "Dialog dengan konten berlapis",
+    "doc": "AGENTS-KOMPONEN.md#layerdialog",
+    "exports": [
+      "LayerDialog",
+      "LayerDialogRoot",
+      "LayerDialogAlert",
+      "LayerDialogTrigger",
+      "LayerDialogContent",
+      "LayerDialogTitle",
+      "LayerDialogDescription",
+      "LayerDialogBody",
+      "LayerDialogSeparator",
+      "LayerDialogAction",
+      "LayerDialogActions",
+      "layerDialogViewportClasses",
+      "layerDialogPopupClasses",
+      "KUMO_LAYER_DIALOG_VARIANTS",
+      "KUMO_LAYER_DIALOG_DEFAULT_VARIANTS"
+    ]
+  },
+  {
+    "name": "Link",
+    "from": "@dxd/kumo/components/link",
+    "useFor": "Tautan satu tujuan URL",
+    "doc": "AGENTS-KOMPONEN.md#link",
+    "exports": [
+      "Link",
+      "LinkExternalIcon",
+      "LinkProvider",
+      "linkVariants",
+      "KUMO_LINK_VARIANTS",
+      "KUMO_LINK_DEFAULT_VARIANTS"
+    ]
+  },
+  {
+    "name": "Loader",
+    "from": "@dxd/kumo/components/loader",
+    "useFor": "Proses memuat dan kerangka konten",
+    "doc": "AGENTS-KOMPONEN.md#loader",
+    "exports": [
+      "Loader",
+      "SkeletonLine"
+    ]
+  },
+  {
+    "name": "KumoLocaleProvider",
+    "from": "@dxd/kumo/components/locale-provider",
+    "useFor": "Pengaturan bahasa dan lokal komponen",
+    "exports": [
+      "KumoLocaleProvider"
+    ]
+  },
+  {
+    "name": "Meter",
+    "from": "@dxd/kumo/components/meter",
+    "useFor": "Indikator nilai dalam rentang",
+    "doc": "AGENTS-KOMPONEN.md#meter",
+    "exports": [
+      "Meter"
+    ]
+  },
+  {
+    "name": "PageHeader",
+    "from": "@dxd/kumo/components/page-header",
+    "useFor": "Judul halaman dengan area aksi",
+    "doc": "AGENTS-KOMPONEN.md#pageheader",
+    "exports": [
+      "PageHeader",
+      "KUMO_PAGE_HEADER_VARIANTS",
+      "KUMO_PAGE_HEADER_DEFAULT_VARIANTS",
+      "pageHeaderVariants"
+    ]
+  },
+  {
+    "name": "Pagination",
+    "from": "@dxd/kumo/components/pagination",
+    "useFor": "Navigasi halaman hasil tabel",
+    "doc": "AGENTS-KOMPONEN.md#pagination",
+    "exports": [
+      "Pagination",
+      "PaginationRoot",
+      "PaginationInfo",
+      "PaginationPageSize",
+      "PaginationControls",
+      "PaginationSeparator",
+      "paginationVariants",
+      "KUMO_PAGINATION_VARIANTS",
+      "KUMO_PAGINATION_DEFAULT_VARIANTS",
+      "DEFAULT_PAGE_SIZE_OPTIONS"
+    ]
+  },
+  {
+    "name": "Popover",
+    "from": "@dxd/kumo/components/popover",
+    "useFor": "Konten kontekstual dari pemicu",
+    "doc": "AGENTS-KOMPONEN.md#popover",
+    "exports": [
+      "Popover",
+      "PopoverRoot",
+      "PopoverTrigger",
+      "PopoverContent",
+      "PopoverTitle",
+      "PopoverDescription",
+      "PopoverClose",
+      "PopoverArrow",
+      "PopoverPortal",
+      "PopoverBackdrop",
+      "PopoverPositioner",
+      "PopoverPopup",
+      "PopoverViewport",
+      "popoverVariants",
+      "KUMO_POPOVER_VARIANTS",
+      "KUMO_POPOVER_DEFAULT_VARIANTS"
+    ]
+  },
+  {
+    "name": "RadioGroup",
+    "from": "@dxd/kumo/components/radio",
+    "useFor": "Pilih satu dari sedikit opsi yang selalu terlihat",
+    "doc": "AGENTS-KOMPONEN.md#radio",
+    "exports": [
+      "RadioGroup",
+      "RadioItem",
+      "RadioLegend",
+      "Radio"
+    ]
+  },
+  {
+    "name": "ResourceList",
+    "from": "@dxd/kumo/components/resource-list",
+    "useFor": "Daftar sumber daya dengan judul dan aksi",
+    "doc": "AGENTS-KOMPONEN.md#resourcelist",
+    "exports": [
+      "ResourceList"
+    ]
+  },
+  {
+    "name": "Select",
+    "from": "@dxd/kumo/components/select",
+    "useFor": "Pilih satu nilai filter atau status dari daftar ringkas",
+    "doc": "AGENTS-KOMPONEN.md#select",
+    "exports": [
+      "Select",
+      "SelectOption",
+      "SelectGroup",
+      "SelectGroupLabel",
+      "SelectSeparator",
+      "selectVariants",
+      "KUMO_SELECT_VARIANTS",
+      "KUMO_SELECT_DEFAULT_VARIANTS",
+      "KUMO_SELECT_TRIGGER_ICONS"
+    ]
+  },
+  {
+    "name": "SensitiveInput",
+    "from": "@dxd/kumo/components/sensitive-input",
+    "useFor": "Masukan data sensitif dengan tampilan tersamarkan",
+    "doc": "AGENTS-KOMPONEN.md#sensitiveinput",
+    "exports": [
+      "SensitiveInput",
+      "KUMO_SENSITIVE_INPUT_VARIANTS",
+      "KUMO_SENSITIVE_INPUT_DEFAULT_VARIANTS",
+      "useCopyFeedback"
+    ]
+  },
+  {
+    "name": "Sidebar",
+    "from": "@dxd/kumo/components/sidebar",
+    "useFor": "Navigasi banyak modul dan submenu aplikasi",
+    "doc": "AGENTS-KOMPONEN.md#sidebar",
+    "exports": [
+      "Sidebar",
+      "SidebarRoot",
+      "SidebarProvider",
+      "SidebarHeader",
+      "SidebarContent",
+      "SidebarFooter",
+      "SidebarLoading",
+      "SidebarGroup",
+      "SidebarGroupLabel",
+      "SidebarMenu",
+      "SidebarMenuItem",
+      "SidebarMenuButton",
+      "SidebarMenuBadge",
+      "SidebarMenuSub",
+      "SidebarMenuSubItem",
+      "SidebarMenuSubButton",
+      "SidebarSeparator",
+      "SidebarTrigger",
+      "SidebarClose",
+      "SidebarRail",
+      "SidebarResizeHandle",
+      "SidebarPanelIcon",
+      "SidebarMenuChevron",
+      "SidebarCollapsible",
+      "SidebarCollapsibleTrigger",
+      "SidebarCollapsibleContent",
+      "SidebarSlidingViews",
+      "SidebarSlidingView",
+      "useSidebar",
+      "KUMO_SIDEBAR_VARIANTS",
+      "KUMO_SIDEBAR_DEFAULT_VARIANTS",
+      "KUMO_SIDEBAR_STYLING"
+    ]
+  },
+  {
+    "name": "Slider",
+    "from": "@dxd/kumo/components/slider",
+    "useFor": "Geser untuk mengatur nilai",
+    "doc": "AGENTS-KOMPONEN.md#slider",
+    "exports": [
+      "Slider",
+      "KUMO_SLIDER_VARIANTS",
+      "KUMO_SLIDER_DEFAULT_VARIANTS",
+      "sliderVariants"
+    ]
+  },
+  {
+    "name": "Surface",
+    "from": "@dxd/kumo/components/surface",
+    "useFor": "Permukaan latar bagian halaman",
+    "doc": "AGENTS-KOMPONEN.md#surface",
+    "exports": [
+      "Surface",
+      "surfaceVariants",
+      "KUMO_SURFACE_VARIANTS",
+      "KUMO_SURFACE_DEFAULT_VARIANTS"
+    ]
+  },
+  {
+    "name": "Switch",
+    "from": "@dxd/kumo/components/switch",
+    "useFor": "Aktifkan atau nonaktifkan pengaturan",
+    "doc": "AGENTS-KOMPONEN.md#switch",
+    "exports": [
+      "Switch",
+      "SwitchItem",
+      "SwitchGroup",
+      "SwitchLegend"
+    ]
+  },
+  {
+    "name": "TableOfContents",
+    "from": "@dxd/kumo/components/table-of-contents",
+    "useFor": "Daftar isi dan navigasi judul dalam dokumen",
+    "doc": "AGENTS-KOMPONEN.md#tableofcontents",
+    "exports": [
+      "TableOfContents",
+      "Root",
+      "Title",
+      "List",
+      "Item",
+      "Group",
+      "tocVariants",
+      "KUMO_TABLE_OF_CONTENTS_VARIANTS",
+      "KUMO_TABLE_OF_CONTENTS_DEFAULT_VARIANTS",
+      "KUMO_TABLE_OF_CONTENTS_ITEM_BASE",
+      "KUMO_TABLE_OF_CONTENTS_NESTED_LIST_CLASSES"
+    ]
+  },
+  {
+    "name": "Table",
+    "from": "@dxd/kumo/components/table",
+    "useFor": "Tabel perbandingan data baris dan kolom",
+    "doc": "AGENTS-KOMPONEN.md#table",
+    "exports": [
+      "Table",
+      "Root",
+      "Header",
+      "Head",
+      "Row",
+      "Body",
+      "Cell",
+      "Footer",
+      "CheckCell",
+      "CheckHead",
+      "ResizeHandle",
+      "KUMO_TABLE_VARIANTS",
+      "KUMO_TABLE_DEFAULT_VARIANTS",
+      "stickyColumnClasses"
+    ]
+  },
+  {
+    "name": "Tabs",
+    "from": "@dxd/kumo/components/tabs",
+    "useFor": "Pindah panel lokal dengan navigasi keyboard",
+    "doc": "AGENTS-KOMPONEN.md#tabs",
+    "exports": [
+      "Tabs",
+      "Root",
+      "List",
+      "Trigger",
+      "Content",
+      "Indicator",
+      "tabsVariants",
+      "KUMO_TABS_VARIANTS",
+      "KUMO_TABS_DEFAULT_VARIANTS",
+      "isTabsVariant"
+    ]
+  },
+  {
+    "name": "TagInput",
+    "from": "@dxd/kumo/components/tag-input",
+    "useFor": "Masukkan beberapa tag",
+    "doc": "AGENTS-KOMPONEN.md#taginput",
+    "exports": [
+      "TagInput",
+      "KUMO_TAG_INPUT_VARIANTS",
+      "KUMO_TAG_INPUT_DEFAULT_VARIANTS",
+      "KUMO_TAG_INPUT_STYLING"
+    ]
+  },
+  {
+    "name": "Text",
+    "from": "@dxd/kumo/components/text",
+    "useFor": "Tipografi dan hierarki teks",
+    "doc": "AGENTS-KOMPONEN.md#text",
+    "exports": [
+      "Text"
+    ]
+  },
+  {
+    "name": "Toasty",
+    "from": "@dxd/kumo/components/toast",
+    "useFor": "Umpan balik sementara setelah aksi",
+    "doc": "AGENTS-KOMPONEN.md#toast",
+    "exports": [
+      "Toasty",
+      "ToastProvider",
+      "useKumoToastManager",
+      "createKumoToastManager",
+      "toastVariants",
+      "KUMO_TOAST_VARIANTS",
+      "KUMO_TOAST_DEFAULT_VARIANTS",
+      "KUMO_TOAST_STYLING"
+    ]
+  },
+  {
+    "name": "Toolbar",
+    "from": "@dxd/kumo/components/toolbar",
+    "useFor": "Kumpulan alat atau perintah editor",
+    "doc": "AGENTS-KOMPONEN.md#toolbar",
+    "exports": [
+      "Toolbar",
+      "ToolbarRoot",
+      "ToolbarButton",
+      "ToolbarLink",
+      "ToolbarInput",
+      "ToolbarInputGroup",
+      "KUMO_TOOLBAR_VARIANTS",
+      "KUMO_TOOLBAR_DEFAULT_VARIANTS",
+      "TOOLBAR_CONTROL_STYLES"
+    ]
+  },
+  {
+    "name": "Tooltip",
+    "from": "@dxd/kumo/components/tooltip",
+    "useFor": "Penjelasan singkat pada fokus atau hover",
+    "doc": "AGENTS-KOMPONEN.md#tooltip",
+    "exports": [
+      "Tooltip",
+      "TooltipProvider"
+    ]
+  }
+]

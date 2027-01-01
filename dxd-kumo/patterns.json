@@ -1,0 +1,309 @@
+[
+  {
+    "id": "routes",
+    "name": "SectionNav",
+    "from": "@dxd/kumo/patterns/navigation",
+    "useFor": "Menu berpindah URL atau hash",
+    "terms": [
+      "menu navigasi",
+      "route",
+      "url",
+      "button berjajar",
+      "menu horizontal",
+      "navigasi halaman",
+      "link menu"
+    ],
+    "alternative": "ViewTabs bila hanya panel lokal berganti",
+    "import": "import SectionNav from '@dxd/kumo/patterns/navigation';"
+  },
+  {
+    "id": "modules",
+    "name": "Sidebar",
+    "from": "@dxd/kumo/components/sidebar",
+    "useFor": "Navigasi banyak modul dan submenu",
+    "terms": [
+      "sidebar",
+      "banyak menu",
+      "banyak modul",
+      "submenu",
+      "menu samping",
+      "drawer"
+    ],
+    "alternative": "SectionNav untuk sedikit tujuan setara",
+    "import": "import { Sidebar } from '@dxd/kumo/components/sidebar';"
+  },
+  {
+    "id": "panels",
+    "name": "ViewTabs",
+    "from": "@dxd/kumo/patterns/tabs",
+    "useFor": "Beralih panel lokal tanpa mengubah halaman",
+    "terms": [
+      "tabs",
+      "tab",
+      "tablist",
+      "panel lokal",
+      "pindah panel",
+      "ganti panel",
+      "menu tab"
+    ],
+    "alternative": "SectionNav bila setiap entri punya URL",
+    "import": "import ViewTabs from '@dxd/kumo/patterns/tabs';"
+  },
+  {
+    "id": "choice",
+    "name": "Select",
+    "from": "@dxd/kumo/components/select",
+    "useFor": "Memilih satu nilai dari daftar ringkas",
+    "terms": [
+      "filter",
+      "pilih nilai",
+      "dropdown pilihan",
+      "status filter",
+      "pilih status"
+    ],
+    "alternative": "Combobox untuk pencarian",
+    "import": "import { Select } from '@dxd/kumo/components/select';"
+  },
+  {
+    "id": "search",
+    "name": "Combobox",
+    "from": "@dxd/kumo/components/combobox",
+    "useFor": "Mencari opsi dari daftar panjang",
+    "terms": [
+      "cari opsi",
+      "pilih dengan pencarian",
+      "daftar panjang",
+      "searchable select"
+    ],
+    "alternative": "Select untuk daftar ringkas",
+    "import": "import { Combobox } from '@dxd/kumo/components/combobox';"
+  },
+  {
+    "id": "actions",
+    "name": "ActionMenu",
+    "from": "@dxd/kumo/patterns/actions",
+    "useFor": "Aksi sekunder pada baris atau objek",
+    "terms": [
+      "aksi baris",
+      "aksi tambahan",
+      "menu aksi",
+      "titik tiga",
+      "opsi baris",
+      "row actions",
+      "menu per baris",
+      "aksi per baris"
+    ],
+    "alternative": "Button untuk aksi utama",
+    "import": "import ActionMenu from '@dxd/kumo/patterns/actions';"
+  },
+  {
+    "id": "commands",
+    "name": "DropdownMenu",
+    "from": "@dxd/kumo/components/dropdown",
+    "useFor": "Menu perintah kustom dengan keyboard",
+    "terms": [
+      "dropdown",
+      "menu perintah",
+      "menu manual"
+    ],
+    "alternative": "Select untuk memilih nilai",
+    "import": "import { DropdownMenu } from '@dxd/kumo/components/dropdown';"
+  },
+  {
+    "id": "direct",
+    "name": "Button",
+    "from": "@dxd/kumo/components/button",
+    "useFor": "Menjalankan perintah langsung",
+    "terms": [
+      "simpan",
+      "batal",
+      "aksi utama",
+      "konfirmasi langsung"
+    ],
+    "alternative": "Link untuk tujuan URL",
+    "import": "import { Button } from '@dxd/kumo/components/button';"
+  },
+  {
+    "id": "modal",
+    "name": "Dialog",
+    "from": "@dxd/kumo/components/dialog",
+    "useFor": "Konfirmasi atau proses singkat di modal",
+    "terms": [
+      "modal",
+      "dialog",
+      "konfirmasi tindakan"
+    ],
+    "alternative": "Popover untuk bantuan nonmodal",
+    "import": "import { Dialog } from '@dxd/kumo/components/dialog';"
+  },
+  {
+    "id": "records",
+    "name": "Table",
+    "from": "@dxd/kumo/components/table",
+    "useFor": "Membandingkan baris data",
+    "terms": [
+      "tabel",
+      "kolom",
+      "table",
+      "baris data"
+    ],
+    "alternative": "ResourceTable jika membutuhkan halaman daftar lengkap",
+    "import": "import { Table } from '@dxd/kumo/components/table';"
+  },
+  {
+    "id": "status",
+    "name": "Badge",
+    "from": "@dxd/kumo/components/badge",
+    "useFor": "Label pendek untuk status atau versi",
+    "terms": [
+      "badge",
+      "label status",
+      "status tugas",
+      "pill"
+    ],
+    "alternative": "Banner untuk informasi panjang",
+    "import": "import { Badge } from '@dxd/kumo/components/badge';"
+  },
+  {
+    "id": "layout",
+    "name": "Grid",
+    "from": "@dxd/kumo/components/grid",
+    "useFor": "Mengatur bagian halaman tanpa kartu bersarang",
+    "terms": [
+      "card nested",
+      "kartu bersarang",
+      "layout",
+      "grid",
+      "card dalam card"
+    ],
+    "alternative": "LayerCard untuk satu kelompok konten",
+    "import": "import { Grid } from '@dxd/kumo/components/grid';"
+  },
+  {
+    "id": "history",
+    "name": "ActivityTimeline",
+    "from": "@dxd/kumo/patterns/timeline",
+    "useFor": "Riwayat peristiwa berurutan",
+    "terms": [
+      "aktivitas",
+      "timeline",
+      "riwayat versi"
+    ],
+    "alternative": "Table untuk perbandingan",
+    "import": "import ActivityTimeline from '@dxd/kumo/patterns/timeline';"
+  },
+  {
+    "id": "shell",
+    "name": "AppShell",
+    "from": "@dxd/kumo/layouts/app-shell",
+    "useFor": "Kerangka aplikasi baru dengan sidebar responsif",
+    "terms": [
+      "kerangka aplikasi",
+      "app shell"
+    ],
+    "alternative": "Gunakan layout induk bila sudah ada",
+    "import": "import AppShell from '@dxd/kumo/layouts/app-shell';"
+  },
+  {
+    "id": "request",
+    "name": "RequestState",
+    "from": "@dxd/kumo/patterns/request-state",
+    "useFor": "Status pemuatan, kosong, gagal dan coba lagi",
+    "terms": [
+      "loading",
+      "retry",
+      "empty state",
+      "error state",
+      "coba lagi",
+      "memuat data"
+    ],
+    "alternative": "Gunakan role status untuk hasil simpan",
+    "import": "import RequestState from '@dxd/kumo/patterns/request-state';"
+  },
+  {
+    "id": "composition",
+    "name": "Page",
+    "from": "@dxd/kumo/layouts/page",
+    "useFor": "Judul bersama dan susunan isi responsif",
+    "terms": [
+      "komposisi halaman",
+      "layout tiga kolom",
+      "layout dua kolom",
+      "kepadatan halaman"
+    ],
+    "alternative": "DetailLayout untuk objek dengan aktivitas",
+    "import": "import Page from '@dxd/kumo/layouts/page';"
+  },
+  {
+    "id": "detail",
+    "name": "DetailLayout",
+    "from": "@dxd/kumo/layouts/detail",
+    "useFor": "Detail entri dengan panel samping",
+    "terms": [
+      "detail entri",
+      "detail objek"
+    ],
+    "alternative": "Requirements untuk kebutuhan berversi",
+    "import": "import DetailLayout from '@dxd/kumo/layouts/detail';"
+  },
+  {
+    "id": "page-dashboard",
+    "name": "Dashboard",
+    "from": "@dxd/kumo/templates/dashboard",
+    "useFor": "Ringkasan periode, statistik tugas dan kemajuan tim",
+    "terms": [
+      "dashboard",
+      "dashboard"
+    ],
+    "sample": "gallery/samples/Dashboard.svelte",
+    "import": "import Dashboard from '@dxd/kumo/templates/dashboard';"
+  },
+  {
+    "id": "page-resource-table",
+    "name": "ResourceTable",
+    "from": "@dxd/kumo/templates/resource-table",
+    "useFor": "Pencarian, filter, pagination lokal dan aksi per baris",
+    "terms": [
+      "tabel tugas",
+      "resource-table"
+    ],
+    "sample": "gallery/samples/ResourceTable.svelte",
+    "import": "import ResourceTable from '@dxd/kumo/templates/resource-table';"
+  },
+  {
+    "id": "page-requirements",
+    "name": "Requirements",
+    "from": "@dxd/kumo/templates/requirements",
+    "useFor": "Detail entri berversi, tinjauan draf dan riwayat",
+    "terms": [
+      "detail kebutuhan",
+      "requirements"
+    ],
+    "sample": "gallery/samples/Requirements.svelte",
+    "import": "import Requirements from '@dxd/kumo/templates/requirements';"
+  },
+  {
+    "id": "page-task-form",
+    "name": "TaskForm",
+    "from": "@dxd/kumo/templates/task-form",
+    "useFor": "Buat atau edit tugas dengan validasi dan penyimpanan asinkron",
+    "terms": [
+      "formulir tugas",
+      "task-form"
+    ],
+    "sample": "gallery/samples/TaskForm.svelte",
+    "import": "import TaskForm from '@dxd/kumo/templates/task-form';"
+  },
+  {
+    "id": "page-settings",
+    "name": "Settings",
+    "from": "@dxd/kumo/templates/settings",
+    "useFor": "Kelompok preferensi boolean dengan Simpan dan Batal",
+    "terms": [
+      "pengaturan",
+      "settings"
+    ],
+    "sample": "gallery/samples/Settings.svelte",
+    "import": "import Settings from '@dxd/kumo/templates/settings';"
+  }
+]
