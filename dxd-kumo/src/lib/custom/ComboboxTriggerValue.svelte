@@ -21,6 +21,7 @@
 
   let {
     placeholder = undefined,
+    id = undefined,
     class: klass = '',
     className = '',
     children,
@@ -28,6 +29,7 @@
   } = $props();
 
   const ctx = getContext('kumo-combobox') ?? { size: 'base', hasError: false };
+  const field = getContext('field') ?? null;
   let triggerEl = $state(null);
   // Register this element as the popup anchor (see note above).
   $effect(() => {
@@ -54,6 +56,8 @@
 
 <BitsCombobox.Trigger
   bind:ref={triggerEl}
+  id={id ?? field?.id}
+  aria-describedby={rest['aria-describedby'] ?? field?.describedBy}
   class={classes}
   data-kumo-component="Combobox"
   data-kumo-part="trigger"

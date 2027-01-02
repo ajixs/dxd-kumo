@@ -59,7 +59,7 @@ const sequentialDark = {
 // Neutral land fill per mode; bubbles use the shared categorical palette.
 const mapAreaByMode = {
   light: '#E5E7EB',
-  dark: '#2B2C31',
+  dark: '#40424B',
 };
 
 // Choropleth shading ramp per mode (ordered low → high), anchored on the shared

@@ -292,14 +292,15 @@ describe('InlineCopyText', () => {
     expect(scriptBlock).not.toContain('className=');
   });
 
-  it('every example constant is a self-contained Svelte snippet', async () => {
-    const { readFileSync } = await import('node:fs');
-    const doc = readFileSync('src/lib/docs/InlineCopyTextDoc.svelte', 'utf8');
-    const examples = [...doc.matchAll(/const (\w+Code) = `([\s\S]*?)`;/g)];
+  it('every example file is a self-contained Svelte snippet', async () => {
+    const { readFileSync, readdirSync } = await import('node:fs');
+    const { join } = await import('node:path');
+    const dir = 'src/lib/docs/demos/inline-copy-text';
+    const files = readdirSync(dir).filter((f) => f.endsWith('.svelte'));
 
-    expect(examples.length).toBeGreaterThanOrEqual(5);
-    for (const [, name, code] of examples) {
-      if (name === 'barrelCode' || name === 'granularCode') continue;
+    expect(files.length).toBeGreaterThanOrEqual(3);
+    for (const name of files) {
+      const code = readFileSync(join(dir, name), 'utf8');
       expect(code, `${name} must import from @dxd/kumo`).toContain("from '@dxd/kumo'");
       expect(code, `${name} must open a script block`).toContain('<script>');
     }

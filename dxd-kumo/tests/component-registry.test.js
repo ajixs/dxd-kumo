@@ -16,13 +16,15 @@ describe('component registry', () => {
 
   it('does not define duplicate top-level component keys', async () => {
     const source = await readFile(
-      `${process.cwd()}/src/lib/docs/component-registry.js`,
+      `${process.cwd()}/src/lib/docs/component-registry-loaders.js`,
       'utf8',
     );
-    const keys = [...source.matchAll(/^  ([A-Za-z][A-Za-z0-9]*): \{$/gm)].map(
+    const keys = [...source.matchAll(/^  "([^"]+)": \(\) => import/gm)].map(
       (match) => match[1],
     );
 
+    expect(keys.length).toBeGreaterThan(100);
     expect(keys).toHaveLength(new Set(keys).size);
+    expect(keys.sort()).toEqual(Object.keys(COMPONENT_REGISTRY).sort());
   });
 });

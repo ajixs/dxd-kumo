@@ -68,11 +68,13 @@ describe('what the docs display is what the tests paste', () => {
     ).toEqual([]);
   });
 
-  it('DatePicker: all 10 pasteable blocks are covered', async () => {
-    // Guards against the check silently passing on an empty selection.
+  it('DatePicker: all 11 pasteable blocks are covered', async () => {
+    // Guards against the check silently passing on an empty selection. The 10
+    // ComponentExample snippets now come from the live demo files, and
+    // fullPopoverCode is a distinct Snippet-only block.
     const mod = await import('../src/lib/docs/DatePickerDoc.svelte');
     const { container } = render(mod.default);
     const pasteable = displayedCode(container).filter((b) => b.includes('<script>'));
-    expect(pasteable.length).toBe(10);
+    expect(pasteable.length).toBe(11);
   });
 });

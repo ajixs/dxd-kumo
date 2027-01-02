@@ -1,4 +1,5 @@
 import { render, screen, cleanup } from '@testing-library/svelte';
+import { waitFor } from '@testing-library/dom';
 import { afterEach, describe, expect, it } from 'vitest';
 import InputAreaDoc from '../src/lib/docs/InputAreaDoc.svelte';
 
@@ -58,8 +59,9 @@ describe('InputArea docs page', () => {
     }
   });
 
-  it('renders the API reference table with Svelte-native props', () => {
+  it('renders the API reference table with Svelte-native props', async () => {
     const { container } = render(InputAreaDoc);
+    await waitFor(() => expect(container.querySelector('table')).not.toBeNull());
     const table = container.querySelector('table');
 
     expect(table).not.toBeNull();

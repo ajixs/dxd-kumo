@@ -263,8 +263,10 @@ describe('Collapsible — implementation matches the reference', () => {
 describe('Collapsible — the accordion pattern is exclusive', () => {
   it('opening one item closes the others', async () => {
     const { render, fireEvent } = await import('@testing-library/svelte');
-    const { default: Fixture } = await import('./fixtures/CollapsibleDocsSnippetsFixture.svelte');
-    const { container } = render(Fixture, { props: { mode: 'accordion' } });
+    const { default: AccordionDemo } = await import(
+      '../src/lib/docs/demos/collapsible/AccordionPattern.svelte'
+    );
+    const { container } = render(AccordionDemo);
     await new Promise((r) => setTimeout(r, 60));
 
     const triggers = [...container.querySelectorAll('[data-kumo-part="default-trigger"]')];
@@ -339,41 +341,23 @@ describe('Collapsible — a closed panel leaves the accessibility tree', () => {
 });
 
 /**
- * The accordion snippet and the live demo must list the same items.
- *
- * This drifted: the snippet showed two items with short placeholder copy while
- * the demo rendered three with the real text. A reader copying the snippet got a
- * different example than the one on screen, which is the "code shown = code that
- * runs" rule. The snippet, the demo's `accordionItems` and the test fixture now
- * all carry the same three entries; this pins the count together.
+ * The accordion demo is one file: it is rendered live and its `?raw` source is
+ * the code panel, so the snippet and the demo can no longer drift. This pins the
+ * three items the accordion tests click through.
  */
-describe('Collapsible — the accordion snippet matches the demo', () => {
-  it('snippet, demo data and fixture agree on three items', async () => {
+describe('Collapsible — the accordion demo carries the tested items', () => {
+  it('the accordion demo lists the same three items the tests click', async () => {
     const { readFileSync } = await import('node:fs');
     const { join } = await import('node:path');
-    const doc = readFileSync(join(process.cwd(), 'src/lib/docs/CollapsibleDoc.svelte'), 'utf8');
-
-    // 1. The snippet literal.
-    const snippetStart = doc.indexOf('const accordionCode');
-    const snippet = doc.slice(snippetStart, doc.indexOf('`;', snippetStart));
-    const snippetTitles = [...snippet.matchAll(/title: '([^']+)'/g)].map((m) => m[1]);
-
-    // 2. The live demo's data (declared once at the top of the file).
-    const dataStart = doc.indexOf('const accordionItems');
-    const data = doc.slice(dataStart, doc.indexOf('];', dataStart));
-    const demoTitles = [...data.matchAll(/title: '([^']+)'/g)].map((m) => m[1]);
-
-    expect(snippetTitles.length, 'snippet item count').toBe(3);
-    expect(snippetTitles).toEqual(demoTitles);
-
-    // 3. The fixture used by the render tests.
-    const fixture = readFileSync(
-      join(process.cwd(), 'tests/fixtures/CollapsibleDocsSnippetsFixture.svelte'),
+    const demo = readFileSync(
+      join(process.cwd(), 'src/lib/docs/demos/collapsible/AccordionPattern.svelte'),
       'utf8'
     );
-    const fixStart = fixture.indexOf('const accordionItems');
-    const fixData = fixture.slice(fixStart, fixture.indexOf('];', fixStart));
-    const fixtureTitles = [...fixData.matchAll(/title: '([^']+)'/g)].map((m) => m[1]);
-    expect(fixtureTitles).toEqual(demoTitles);
+    const dataStart = demo.indexOf('const accordionItems');
+    const data = demo.slice(dataStart, demo.indexOf('];', dataStart));
+    const titles = [...data.matchAll(/title: '([^']+)'/g)].map((m) => m[1]);
+
+    expect(titles.length, 'accordion item count').toBe(3);
+    expect(titles).toEqual(['What is Kumo?', 'How do I install it?', 'Is it accessible?']);
   });
 });

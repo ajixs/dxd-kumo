@@ -1,94 +1,126 @@
 <script>
-  import LoaderDoc from './lib/docs/LoaderDoc.svelte';
-  import SkeletonLineDoc from './lib/docs/SkeletonLineDoc.svelte';
-import BannerDoc from './lib/docs/BannerDoc.svelte';
-import DialogDoc from './lib/docs/DialogDoc.svelte';
-import BreadcrumbsDoc from './lib/docs/BreadcrumbsDoc.svelte';
-import PaginationDoc from './lib/docs/PaginationDoc.svelte';
-import ToolbarDoc from './lib/docs/ToolbarDoc.svelte';
-import LayerDialogDoc from './lib/docs/LayerDialogDoc.svelte';
-import ToastDoc from './lib/docs/ToastDoc.svelte';
-  import TooltipDoc from './lib/docs/TooltipDoc.svelte';
-  import ButtonDoc from './lib/docs/ButtonDoc.svelte';
   import StubDoc from './lib/docs/StubDoc.svelte';
-  import SidebarDoc from './lib/docs/SidebarDoc.svelte';
-  import InstallationDoc from './lib/docs/InstallationDoc.svelte';
-  import ColorsSemanticDoc from './lib/docs/SemanticColorsDoc.svelte';
-  import AccessibilityDoc from './lib/docs/AccessibilityDoc.svelte';
-  import CliDoc from './lib/docs/CliDoc.svelte';
-  import ContributingDoc from './lib/docs/ContributingDoc.svelte';
-  import RegistryDoc from './lib/docs/RegistryDoc.svelte';
-  import StreamingDoc from './lib/docs/StreamingDoc.svelte';
-  import FigmaDoc from './lib/docs/FigmaDoc.svelte';
-  import ComponentsVsBlocksDoc from './lib/docs/ComponentsVsBlocksDoc.svelte';
   import SidebarNav from './lib/docs/SidebarNav.svelte';
-  import SearchDialog from './lib/docs/SearchDialog.svelte';
   import ThemeToggle from './lib/docs/ThemeToggle.svelte';
-  import LabelDoc from './lib/docs/LabelDoc.svelte';
-  import FieldDoc from './lib/docs/FieldDoc.svelte';
-  import InputDoc from './lib/docs/InputDoc.svelte';
-  import InputAreaDoc from './lib/docs/InputAreaDoc.svelte';
-  import InputGroupDoc from './lib/docs/InputGroupDoc.svelte';
-  import TextDoc from './lib/docs/TextDoc.svelte';
-  import LayerCardDoc from './lib/docs/LayerCardDoc.svelte';
-  import IconDoc from './lib/docs/IconDoc.svelte';
-  import BadgeDoc from './lib/docs/BadgeDoc.svelte';
-  import GridDoc from './lib/docs/GridDoc.svelte';
-  import MeterDoc from './lib/docs/MeterDoc.svelte';
-  import CollapsibleDoc from './lib/docs/CollapsibleDoc.svelte';
-import CodeDoc from './lib/docs/CodeDoc.svelte';
-import CloudflareLogoDoc from './lib/docs/CloudflareLogoDoc.svelte';
-import SurfaceDoc from './lib/docs/SurfaceDoc.svelte';
-import LinkDoc from './lib/docs/LinkDoc.svelte';
-import SwitchDoc from './lib/docs/SwitchDoc.svelte';
-import CheckboxDoc from './lib/docs/CheckboxDoc.svelte';
-import SliderDoc from './lib/docs/SliderDoc.svelte';
-import SelectDoc from './lib/docs/SelectDoc.svelte';
-import SensitiveInputDoc from './lib/docs/SensitiveInputDoc.svelte';
-import TagInputDoc from './lib/docs/TagInputDoc.svelte';
-import DatePickerDoc from './lib/docs/DatePickerDoc.svelte';
-import ComboboxDoc from './lib/docs/ComboboxDoc.svelte';
-import ButtonGroupDoc from './lib/docs/ButtonGroupDoc.svelte';
-import DropdownDoc from './lib/docs/DropdownDoc.svelte';
-import CodeHighlightedDoc from './lib/docs/CodeHighlightedDoc.svelte';
-import PopoverDoc from './lib/docs/PopoverDoc.svelte';
-import TabsDoc from './lib/docs/TabsDoc.svelte';
-import TableOfContentsDoc from './lib/docs/TableOfContentsDoc.svelte';
-import RadioDoc from './lib/docs/RadioDoc.svelte';
-import AutocompleteDoc from './lib/docs/AutocompleteDoc.svelte';
-import CommandPaletteDoc from './lib/docs/CommandPaletteDoc.svelte';
-import EmptyDoc from './lib/docs/EmptyDoc.svelte';
-import ClipboardTextDoc from './lib/docs/ClipboardTextDoc.svelte';
-import InlineCopyTextDoc from './lib/docs/InlineCopyTextDoc.svelte';
-import TableDoc from './lib/docs/TableDoc.svelte';
-import FlowDoc from './lib/docs/FlowDoc.svelte';
-import TimeseriesDoc from './lib/docs/TimeseriesDoc.svelte';
-import CustomChartDoc from './lib/docs/CustomChartDoc.svelte';
-import ChartsDoc from './lib/docs/ChartsDoc.svelte';
-import MapsDoc from './lib/docs/MapsDoc.svelte';
-import SankeyDoc from './lib/docs/SankeyDoc.svelte';
-import ColorsDoc from './lib/docs/ColorsDoc.svelte';
-import PageHeaderDoc from './lib/docs/PageHeaderDoc.svelte';
-import DashboardDoc from './lib/docs/DashboardDoc.svelte';
-import TradingDoc from './lib/docs/TradingDoc.svelte';
-import DeleteResourceDoc from './lib/docs/DeleteResourceDoc.svelte';
-import ResourceListDoc from './lib/docs/ResourceListDoc.svelte';
 
 
   import { BUILD_VERSION } from './lib/build-version.js';
 
-  const PAGES = { loader: LoaderDoc, tooltip: TooltipDoc, button: ButtonDoc, label: LabelDoc, field: FieldDoc, input: InputDoc, 'input-area': InputAreaDoc, 'input-group': InputGroupDoc, text: TextDoc, 'layer-card': LayerCardDoc, icon: IconDoc, badge: BadgeDoc, grid: GridDoc, meter: MeterDoc, collapsible: CollapsibleDoc, code: CodeDoc, 'code-highlighted': CodeHighlightedDoc, 'cloudflare-logo': CloudflareLogoDoc, surface: SurfaceDoc, link: LinkDoc, 'button-group': ButtonGroupDoc, dropdown: DropdownDoc, popover: PopoverDoc, radio: RadioDoc, switch: SwitchDoc,  checkbox: CheckboxDoc, slider: SliderDoc, select: SelectDoc, 'sensitive-input': SensitiveInputDoc, 'tag-input': TagInputDoc, 'date-picker': DatePickerDoc, combobox: ComboboxDoc, tabs: TabsDoc, 'table-of-contents': TableOfContentsDoc, autocomplete: AutocompleteDoc, 'command-palette': CommandPaletteDoc, 'skeleton-line': SkeletonLineDoc, banner: BannerDoc, dialog: DialogDoc, breadcrumbs: BreadcrumbsDoc, pagination: PaginationDoc, toolbar: ToolbarDoc, 'layer-dialog': LayerDialogDoc, toast: ToastDoc, empty: EmptyDoc, 'clipboard-text': ClipboardTextDoc, 'inline-copy-text': InlineCopyTextDoc, table: TableDoc, flow: FlowDoc, 'charts': ChartsDoc, 'charts/timeseries': TimeseriesDoc, 'charts/custom': CustomChartDoc, 'charts/maps': MapsDoc, 'charts/sankey': SankeyDoc, 'charts/colors': ColorsDoc, 'blocks/page-header': PageHeaderDoc, 'blocks/dashboard': DashboardDoc, 'blocks/trading-dashboard': TradingDoc, 'blocks/delete-resource': DeleteResourceDoc, 'blocks/resource-list': ResourceListDoc,
-    installation: InstallationDoc, colors: ColorsSemanticDoc, accessibility: AccessibilityDoc,
-    cli: CliDoc, contributing: ContributingDoc, registry: RegistryDoc, streaming: StreamingDoc,
-    figma: FigmaDoc, 'components-vs-blocks': ComponentsVsBlocksDoc, sidebar: SidebarDoc } ;
+  const PAGES = {
+    loader: () => import('./lib/docs/LoaderDoc.svelte'),
+    tooltip: () => import('./lib/docs/TooltipDoc.svelte'),
+    button: () => import('./lib/docs/ButtonDoc.svelte'),
+    label: () => import('./lib/docs/LabelDoc.svelte'),
+    field: () => import('./lib/docs/FieldDoc.svelte'),
+    input: () => import('./lib/docs/InputDoc.svelte'),
+    'input-area': () => import('./lib/docs/InputAreaDoc.svelte'),
+    'input-group': () => import('./lib/docs/InputGroupDoc.svelte'),
+    text: () => import('./lib/docs/TextDoc.svelte'),
+    'layer-card': () => import('./lib/docs/LayerCardDoc.svelte'),
+    icon: () => import('./lib/docs/IconDoc.svelte'),
+    badge: () => import('./lib/docs/BadgeDoc.svelte'),
+    grid: () => import('./lib/docs/GridDoc.svelte'),
+    meter: () => import('./lib/docs/MeterDoc.svelte'),
+    collapsible: () => import('./lib/docs/CollapsibleDoc.svelte'),
+    code: () => import('./lib/docs/CodeDoc.svelte'),
+    'code-highlighted': () => import('./lib/docs/CodeHighlightedDoc.svelte'),
+    'cloudflare-logo': () => import('./lib/docs/CloudflareLogoDoc.svelte'),
+    surface: () => import('./lib/docs/SurfaceDoc.svelte'),
+    link: () => import('./lib/docs/LinkDoc.svelte'),
+    'button-group': () => import('./lib/docs/ButtonGroupDoc.svelte'),
+    dropdown: () => import('./lib/docs/DropdownDoc.svelte'),
+    popover: () => import('./lib/docs/PopoverDoc.svelte'),
+    radio: () => import('./lib/docs/RadioDoc.svelte'),
+    switch: () => import('./lib/docs/SwitchDoc.svelte'),
+    checkbox: () => import('./lib/docs/CheckboxDoc.svelte'),
+    slider: () => import('./lib/docs/SliderDoc.svelte'),
+    select: () => import('./lib/docs/SelectDoc.svelte'),
+    'sensitive-input': () => import('./lib/docs/SensitiveInputDoc.svelte'),
+    'tag-input': () => import('./lib/docs/TagInputDoc.svelte'),
+    'date-picker': () => import('./lib/docs/DatePickerDoc.svelte'),
+    combobox: () => import('./lib/docs/ComboboxDoc.svelte'),
+    tabs: () => import('./lib/docs/TabsDoc.svelte'),
+    'table-of-contents': () => import('./lib/docs/TableOfContentsDoc.svelte'),
+    autocomplete: () => import('./lib/docs/AutocompleteDoc.svelte'),
+    'command-palette': () => import('./lib/docs/CommandPaletteDoc.svelte'),
+    'skeleton-line': () => import('./lib/docs/SkeletonLineDoc.svelte'),
+    banner: () => import('./lib/docs/BannerDoc.svelte'),
+    dialog: () => import('./lib/docs/DialogDoc.svelte'),
+    breadcrumbs: () => import('./lib/docs/BreadcrumbsDoc.svelte'),
+    pagination: () => import('./lib/docs/PaginationDoc.svelte'),
+    toolbar: () => import('./lib/docs/ToolbarDoc.svelte'),
+    'layer-dialog': () => import('./lib/docs/LayerDialogDoc.svelte'),
+    toast: () => import('./lib/docs/ToastDoc.svelte'),
+    empty: () => import('./lib/docs/EmptyDoc.svelte'),
+    'clipboard-text': () => import('./lib/docs/ClipboardTextDoc.svelte'),
+    'inline-copy-text': () => import('./lib/docs/InlineCopyTextDoc.svelte'),
+    table: () => import('./lib/docs/TableDoc.svelte'),
+    flow: () => import('./lib/docs/FlowDoc.svelte'),
+    charts: () => import('./lib/docs/ChartsDoc.svelte'),
+    'charts/timeseries': () => import('./lib/docs/TimeseriesDoc.svelte'),
+    'charts/custom': () => import('./lib/docs/CustomChartDoc.svelte'),
+    'charts/maps': () => import('./lib/docs/MapsDoc.svelte'),
+    'charts/sankey': () => import('./lib/docs/SankeyDoc.svelte'),
+    'charts/colors': () => import('./lib/docs/ColorsDoc.svelte'),
+    'blocks/page-header': () => import('./lib/docs/PageHeaderDoc.svelte'),
+    'blocks/dashboard': () => import('./lib/docs/DashboardDoc.svelte'),
+    'blocks/trading-dashboard': () => import('./lib/docs/TradingDoc.svelte'),
+    'blocks/delete-resource': () => import('./lib/docs/DeleteResourceDoc.svelte'),
+    'blocks/resource-list': () => import('./lib/docs/ResourceListDoc.svelte'),
+    installation: () => import('./lib/docs/InstallationDoc.svelte'),
+    colors: () => import('./lib/docs/SemanticColorsDoc.svelte'),
+    accessibility: () => import('./lib/docs/AccessibilityDoc.svelte'),
+    cli: () => import('./lib/docs/CliDoc.svelte'),
+    contributing: () => import('./lib/docs/ContributingDoc.svelte'),
+    registry: () => import('./lib/docs/RegistryDoc.svelte'),
+    streaming: () => import('./lib/docs/StreamingDoc.svelte'),
+    figma: () => import('./lib/docs/FigmaDoc.svelte'),
+    'components-vs-blocks': () => import('./lib/docs/ComponentsVsBlocksDoc.svelte'),
+    sidebar: () => import('./lib/docs/SidebarDoc.svelte'),
+  } ;
 
-  let current = $state(
-    typeof location !== 'undefined' && location.hash ? location.hash.slice(1) : 'loader'
-  );
+  const initialSlug =
+    typeof location !== 'undefined' && location.hash ? location.hash.slice(1) : 'loader';
+  let current = $state(initialSlug);
+  let CurrentPage = $state(null);
+  let loadingPage = $state(Boolean(PAGES[initialSlug]));
+
+  $effect(() => {
+    const slug = current;
+    const load = PAGES[slug];
+    let cancelled = false;
+    CurrentPage = null;
+    loadingPage = Boolean(load);
+    if (!load) return;
+    load()
+      .then((mod) => {
+        if (cancelled) return;
+        CurrentPage = mod.default;
+        loadingPage = false;
+      })
+      .catch(() => {
+        if (!cancelled) loadingPage = false;
+      });
+    return () => {
+      cancelled = true;
+    };
+  });
   let mode = $state(
     typeof localStorage !== 'undefined' ? localStorage.getItem('kumo-mode') || 'light' : 'light'
   );
   let searchOpen = $state(false);
+  let SearchDialogComp = $state(null);
+
+  $effect(() => {
+    if (!searchOpen || SearchDialogComp) return;
+    let active = true;
+    import('./lib/docs/SearchDialog.svelte').then((mod) => {
+      if (active) SearchDialogComp = mod.default;
+    });
+    return () => {
+      active = false;
+    };
+  });
   let drawerOpen = $state(false);
   let sidebarCollapsed = $state(false);
 
@@ -124,7 +156,6 @@ import ResourceListDoc from './lib/docs/ResourceListDoc.svelte';
     try { location.hash = slug; } catch {}
   }
 
-  const CurrentPage = $derived(PAGES[current]);
 
   // {#key current} block below remounts the page on every route change.
 </script>
@@ -189,17 +220,21 @@ import ResourceListDoc from './lib/docs/ResourceListDoc.svelte';
     </header>
     <main class="kumo-prose">
       {#key current}
-        {#if CurrentPage}
-          <CurrentPage />
+        {#if loadingPage}
+          <p class="p-8 text-kumo-subtle">Loading…</p>
         {:else}
-          <StubDoc slug={current} />
+          {#if CurrentPage}
+            <CurrentPage />
+          {:else}
+            <StubDoc slug={current} />
+          {/if}
         {/if}
       {/key}
     </main>
   </div>
 </div>
 
-{#if searchOpen}
-  <SearchDialog onClose={() => (searchOpen = false)} onNavigate={navigate} />
+{#if searchOpen && SearchDialogComp}
+  <SearchDialogComp onClose={() => (searchOpen = false)} onNavigate={navigate} />
 {/if}
 

@@ -57,7 +57,7 @@ describe('Breadcrumbs — page structure matches upstream', () => {
     // Snippet here, which cost one example and showed no rendered result.
     const usage = MARKUP.slice(MARKUP.indexOf('<h2>Usage</h2>'), MARKUP.indexOf('<h2>Examples</h2>'));
     expect(usage).toContain('<ComponentExample');
-    expect(usage).toContain('<Breadcrumbs>');
+    expect(readFileSync(join(ROOT, 'src/lib/docs/demos/breadcrumbs/Usage.svelte'), 'utf8')).toContain('<Breadcrumbs>');
   });
 
   it('Installation is a single barrel import, like upstream', () => {
@@ -165,7 +165,7 @@ describe('Breadcrumbs — snippets are self-contained and runnable', () => {
 describe('Breadcrumbs — clipboard demo is wired', () => {
   it('Clipboard receives the text it copies', () => {
     // <Breadcrumbs.Clipboard text="#" /> — the component copies `text`.
-    const live = MARKUP.slice(MARKUP.indexOf('<h3>Clipboard</h3>'));
+    const live = readFileSync(join(ROOT, 'src/lib/docs/demos/breadcrumbs/Clipboard.svelte'), 'utf8');
     expect(live).toContain('<Breadcrumbs.Clipboard text="#" />');
   });
 

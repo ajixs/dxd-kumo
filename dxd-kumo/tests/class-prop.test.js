@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { render } from '@testing-library/svelte';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { COMPONENT_REGISTRY } from '../src/lib/docs/component-registry.js';
 
 /**
  * The docs tell readers to pass `class`. That is only honest if every component
@@ -74,22 +75,16 @@ describe('every documented component applies `class`', () => {
 
 describe('the registry documents `class`, not `className`', () => {
   it('has no `className` prop names left', () => {
-    const src = readFileSync(join(process.cwd(), 'src/lib/docs/component-registry.js'), 'utf8');
-    const offenders = [...src.matchAll(/name: 'className'/g)];
+    const offenders = Object.values(COMPONENT_REGISTRY)
+      .flatMap((entry) => entry.props ?? [])
+      .filter((prop) => prop.name === 'className');
     expect(offenders.length, `${offenders.length} registry entries still say className`).toBe(0);
   });
 
   it('every component that documents a class prop can actually apply it', () => {
-    const src = readFileSync(join(process.cwd(), 'src/lib/docs/component-registry.js'), 'utf8');
-    // Split the registry into `Key: { ... }` blocks and keep the ones that
-    // document a `class` prop.
-    const documented = [];
-    let current = null;
-    for (const line of src.split('\n')) {
-      const key = line.match(/^  '?([A-Za-z][\w.]*)'?: \{/);
-      if (key) current = key[1];
-      if (/name: 'class'/.test(line) && current) documented.push(current);
-    }
+    const documented = Object.entries(COMPONENT_REGISTRY)
+      .filter(([, entry]) => entry.props?.some((prop) => prop.name === 'class'))
+      .map(([key]) => key);
     expect(documented.length).toBeGreaterThan(30);
     // Every documented key must map to a file in the probe list above.
     const probed = new Set(CASES.map(([k]) => k));

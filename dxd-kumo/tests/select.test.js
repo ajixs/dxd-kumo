@@ -36,6 +36,17 @@ describe('Select', () => {
     expect(getByRole('combobox')).toBeInTheDocument();
   });
 
+  it('label prop names the trigger through aria-labelledby', () => {
+    const { container, getByRole } = render(Select, {
+      props: { items: { apple: 'Apple' }, label: 'Country', placeholder: 'Pick one' }
+    });
+    const trigger = getByRole('combobox', { name: 'Country' });
+    const labelledBy = trigger.getAttribute('aria-labelledby');
+    expect(labelledBy).toBeTruthy();
+    expect(container.querySelector(`#${labelledBy}`)?.textContent.trim()).toBe('Country');
+    expect(trigger.hasAttribute('aria-label')).toBe(false);
+  });
+
   it('men-render description dan error text (col-span-full)', () => {
     const { container } = render(Select, {
       props: {

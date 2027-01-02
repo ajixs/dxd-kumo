@@ -2,7 +2,7 @@ import { describe, it, expect, afterEach } from 'vitest';
 import { cleanup } from '@testing-library/svelte';
 import { cleanup } from '@testing-library/svelte';
 import { afterEach } from 'vitest';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { compile } from 'svelte/compiler';
 
@@ -51,6 +51,12 @@ afterEach(cleanup);
 
 const ROOT = process.cwd();
 const DOC = readFileSync(join(ROOT, 'src/lib/docs/CommandPaletteDoc.svelte'), 'utf8');
+const DEMO_DIR = join(ROOT, 'src/lib/docs/demos/command-palette');
+const DEMO_SOURCES = readdirSync(DEMO_DIR)
+  .filter((f) => f.endsWith('.svelte'))
+  .map((f) => readFileSync(join(DEMO_DIR, f), 'utf8'));
+/** Displayed snippets live in the demo files (rendered) and the Usage const. */
+const SNIPPETS = [DOC, ...DEMO_SOURCES].join('\n');
 /** Markup only: the <script> block holds the code constants. */
 const MARKUP = DOC.slice(DOC.lastIndexOf('</script>') + '</script>'.length);
 
@@ -74,8 +80,8 @@ describe('CommandPalette — page structure matches the reference', () => {
     expect(actual).toEqual(expected);
   });
 
-  it('has 5 ComponentExamples, 3 Snippets and 2 PropsTables', () => {
-    expect((MARKUP.match(/<ComponentExample/g) ?? []).length).toBe(5);
+  it('has 6 ComponentExamples, 3 Snippets and 2 PropsTables', () => {
+    expect((MARKUP.match(/<ComponentExample/g) ?? []).length).toBe(6);
     // Installation (barrel + granular) and Usage. The Examples sections are
     // ComponentExamples, which render their own internal code panel.
     expect((MARKUP.match(/<Snippet/g) ?? []).length).toBe(3);
@@ -117,9 +123,9 @@ describe('CommandPalette — snippets are runnable', () => {
   it('no snippet uses a default import from the granular entry', () => {
     // The granular module exports named bindings only; `import X from ...` is
     // undefined and renders nothing.
-    expect(DOC).not.toMatch(/import CommandPalette from '@dxd\/kumo/);
-    expect(DOC).not.toMatch(/import Button from '@dxd\/kumo/);
-    expect(DOC).not.toMatch(/import Icon from '@dxd\/kumo/);
+    expect(SNIPPETS).not.toMatch(/import CommandPalette from '@dxd\/kumo/);
+    expect(SNIPPETS).not.toMatch(/import Button from '@dxd\/kumo/);
+    expect(SNIPPETS).not.toMatch(/import Icon from '@dxd\/kumo/);
   });
 
   it('the granular entry really has no default export', async () => {
@@ -176,8 +182,22 @@ describe('CommandPalette — snippets are runnable', () => {
     // The docs contract requires xxxCode consts; inline markup also blocks
     // fixture generation, so this page had no paste coverage before.
     expect(MARKUP).not.toMatch(/<ComponentExample\s+code=\{`/);
-    for (const name of ['usageCode', 'groupedCode', 'simpleCode', 'loadingCode', 'noAutocompleteCode', 'resultItemCode']) {
-      expect(DOC, `missing const ${name}`).toContain(`const ${name} = `);
+    expect(DOC, 'missing const usageCode').toContain('const usageCode = ');
+    const demos = {
+      groupedCode: 'Grouped.svelte',
+      simpleCode: 'Simple.svelte',
+      loadingCode: 'Loading.svelte',
+      noAutocompleteCode: 'NoAutocomplete.svelte',
+      resultItemCode: 'ResultItem.svelte',
+    };
+    for (const [name, file] of Object.entries(demos)) {
+      expect(DOC, `missing raw import ${name}`).toContain(
+        `import ${name} from './demos/command-palette/${file}?raw';`
+      );
+      expect(
+        readFileSync(join(DEMO_DIR, file), 'utf8'),
+        `${file} is not a runnable snippet`
+      ).toContain('<script>');
     }
   });
 });

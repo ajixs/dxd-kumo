@@ -1,5 +1,5 @@
 <script>
-  import { Button, DatePicker, Popover } from '@dxd/kumo';
+  import { Button, DatePicker, Icon, Popover } from '@dxd/kumo';
 
   let range = $state(undefined);
 
@@ -10,15 +10,25 @@
   };
 </script>
 
+{#snippet calendarIcon()}
+  <Icon name="calendar" size={16} />
+{/snippet}
+
 <Popover.Root>
   <Popover.Trigger>
     {#snippet render({ props })}
-      <Button {...props} variant="outline">{formatRange(range)}</Button>
+      <Button {...props} variant="outline" icon={calendarIcon}>
+        {formatRange(range)}
+      </Button>
     {/snippet}
   </Popover.Trigger>
   <Popover.Portal>
     <Popover.Content class="p-3">
-      <DatePicker mode="range" bind:selected={range} numberOfMonths={2} />
+      <DatePicker
+        mode="range"
+        bind:selected={range}
+        numberOfMonths={2}
+      />
     </Popover.Content>
   </Popover.Portal>
 </Popover.Root>

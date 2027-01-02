@@ -66,8 +66,8 @@ describe('CloudflareLogo — page structure matches the reference', () => {
     expect(actual).toEqual(expected);
   });
 
-  it('has 8 ComponentExamples and 2 PropsTables', () => {
-    expect((MARKUP.match(/<ComponentExample/g) ?? []).length).toBe(8);
+  it('has 9 ComponentExamples and 2 PropsTables', () => {
+    expect((MARKUP.match(/<ComponentExample/g) ?? []).length).toBe(9);
     const keys = [...MARKUP.matchAll(/<PropsTable component="([^"]+)"/g)].map((m) => m[1]);
     expect(keys).toEqual(['CloudflareLogo', 'PoweredByCloudflare']);
   });

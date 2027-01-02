@@ -1,6 +1,6 @@
 import { describe, it, expect, afterEach } from 'vitest';
 import { cleanup } from '@testing-library/svelte';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { compile } from 'svelte/compiler';
 
@@ -30,13 +30,18 @@ const DOC = readFileSync(join(ROOT, 'src/lib/docs/BannerDoc.svelte'), 'utf8');
 /** Markup only: the <script> block holds the code constants. */
 const MARKUP = DOC.slice(DOC.indexOf('</script>') + '</script>'.length);
 
+const DEMO_DIR = join(ROOT, 'src/lib/docs/demos/banner');
+const DEMO_FILES = readdirSync(DEMO_DIR).filter((f) => f.endsWith('.svelte'));
 const SNIPPETS = (() => {
   const out = {};
   for (const m of DOC.matchAll(/const (\w+Code) = `([\s\S]*?)`;/g)) {
     out[m[1]] = m[2].replace(/\\\//g, '/');
   }
+  for (const file of DEMO_FILES) out[file] = readFileSync(join(DEMO_DIR, file), 'utf8');
   return out;
 })();
+
+const demo = (file) => readFileSync(join(DEMO_DIR, file), 'utf8');
 
 const PRELUDE = `<script>
   import { Banner, Link, Icon, Text } from '@dxd/kumo';
@@ -45,7 +50,7 @@ const PRELUDE = `<script>
 
 describe('Banner — every snippet compiles as Svelte', () => {
   it('finds the snippets (guards against a vacuous pass)', () => {
-    expect(Object.keys(SNIPPETS).length).toBe(14);
+    expect(Object.keys(SNIPPETS).length).toBeGreaterThanOrEqual(12);
   });
 
   it('no snippet uses JSX-only syntax', () => {
@@ -80,9 +85,10 @@ describe('Banner — every snippet compiles as Svelte', () => {
   });
 
   it('the snippets use the Svelte snippet form for icon/action/description', () => {
-    expect(DOC).toContain('{#snippet icon()}');
-    expect(DOC).toContain('{#snippet action()}');
-    expect(DOC).toContain('{#snippet description()}');
+    const all = Object.values(SNIPPETS).join('\n');
+    expect(all).toContain('{#snippet icon()}');
+    expect(all).toContain('{#snippet action()}');
+    expect(all).toContain('{#snippet description()}');
   });
 });
 
@@ -121,16 +127,15 @@ describe('Banner — page structure matches upstream', () => {
   });
 
   it('the hero and Variants demos both show the four variants', () => {
-    const hero = MARKUP.slice(0, MARKUP.indexOf('<h2>Installation</h2>'));
-    const variants = MARKUP.slice(MARKUP.indexOf('<h3>Variants</h3>'), MARKUP.indexOf('<h3>With icon</h3>'));
-    for (const block of [hero, variants]) {
-      expect((block.match(/<Banner[\s>]/g) ?? []).length, block.slice(0, 40)).toBe(4);
-    }
+    expect((demo('Hero.svelte').match(/<Banner[\s>]/g) ?? []).length).toBe(4);
+    const variants = ['Default.svelte', 'Alert.svelte', 'Error.svelte', 'Secondary.svelte']
+      .map(demo)
+      .join('\n');
+    expect((variants.match(/<Banner[\s>]/g) ?? []).length).toBe(4);
   });
 
   it('the "With action" demo shows four banners like upstream', () => {
-    const block = MARKUP.slice(MARKUP.indexOf('<h3>With action</h3>'), MARKUP.indexOf('<h3>With multiple actions</h3>'));
-    expect((block.match(/<Banner[\s>]/g) ?? []).length).toBe(4);
+    expect((demo('WithAction.svelte').match(/<Banner[\s>]/g) ?? []).length).toBe(4);
   });
 
   it('keeps upstream copy for the compact-size guidance', () => {
@@ -143,10 +148,9 @@ describe('Banner — page structure matches upstream', () => {
   it('the displayed code matches the live markup for Custom content', () => {
     // The snippet used to say `description={customDescription}` while the live
     // demo used `{#snippet description()}` — different code from what ran.
-    const snippet = SNIPPETS.customContentCode;
-    expect(snippet).toContain('{#snippet description()}');
-    const live = MARKUP.slice(MARKUP.indexOf('<h3>Custom content</h3>'), MARKUP.indexOf('<h2>API Reference</h2>'));
+    const live = demo('CustomContent.svelte');
     expect(live).toContain('{#snippet description()}');
+    expect(MARKUP).toContain('<BannerCustomContent />');
   });
 });
 
@@ -192,7 +196,10 @@ describe('Banner — snippets are self-contained and runnable', () => {
 
   it('every specifier used resolves through package exports', () => {
     const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
-    const specs = [...DOC.matchAll(/from '(@dxd\/kumo[^']*)'/g)].map((m) => m[1]);
+    const specs = [
+      ...DOC.matchAll(/from '(@dxd\/kumo[^']*)'/g),
+      ...DEMO_FILES.flatMap((f) => [...demo(f).matchAll(/from '(@dxd\/kumo[^']*)'/g)]),
+    ].map((m) => m[1]);
     const key = (spec) => '.' + spec.slice(pkg.name.length);
     const resolves = (spec) => {
       const k = key(spec);

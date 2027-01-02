@@ -4,13 +4,14 @@
   let date = $state(undefined);
 </script>
 
+{#snippet calendarIcon()}
+  <Icon name="calendar" size={16} />
+{/snippet}
+
 <Popover.Root>
   <Popover.Trigger>
     {#snippet render({ props })}
-      <Button {...props} variant="outline">
-        {#snippet icon()}
-          <Icon name="calendar" size={16} />
-        {/snippet}
+      <Button {...props} variant="outline" icon={calendarIcon}>
         {date ? date.toLocaleDateString() : 'Pick a date'}
       </Button>
     {/snippet}

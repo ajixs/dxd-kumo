@@ -5,6 +5,7 @@
 </script>
 
 <DatePicker
+  class="p-3"
   mode="single"
   bind:selected={date}
   captionLayout="dropdown"

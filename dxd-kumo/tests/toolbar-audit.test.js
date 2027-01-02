@@ -145,7 +145,8 @@ describe('Toolbar — snippets use the real control class constant', () => {
 
   it('the Combobox demo uses the same classes as its snippet', () => {
     // The demo used to pass only `flex-1`, so it kept its own ring.
-    expect(MARKUP).toContain("cn(TOOLBAR_CONTROL_STYLES, 'flex-1')");
+    const demo = readFileSync(join(ROOT, 'src/lib/docs/demos/toolbar/Combobox.svelte'), 'utf8');
+    expect(demo).toContain("cn(TOOLBAR_CONTROL_STYLES, 'flex-1')");
   });
 });
 

@@ -9,6 +9,10 @@
   // useIsDarkMode(), exactly like upstream's ChartDemo.tsx.
   import ComponentExample from './ComponentExample.svelte';
   import Snippet from './Snippet.svelte';
+  import ChartsLegendLarge from './demos/charts/LegendLarge.svelte';
+  import ChartsLegendSmall from './demos/charts/LegendSmall.svelte';
+  import legendLargeCode from './demos/charts/LegendLarge.svelte?raw';
+  import legendSmallCode from './demos/charts/LegendSmall.svelte?raw';
   import ChartLegend from '../custom/ChartLegend.svelte';
   import LayerCard from '../custom/LayerCard.svelte';
   import LayerCardSecondary from '../custom/LayerCardSecondary.svelte';
@@ -115,74 +119,6 @@ echarts.use([
     ],
   };
 
-  // ── Legend demos (upstream LegendDefaultDemo / LegendCompactDemo) ──
-
-  const legendLargeCode = `<script>
-  import { ChartLegend, ChartPalette } from '@dxd/kumo';
-
-  const legendItems = [
-    { name: 'Requests', color: ChartPalette.semantic('Neutral'), value: '1,234', unit: 'req/s' },
-    { name: 'Storage', color: ChartPalette.semantic('Attention'), value: '56', unit: 'GB' },
-    { name: 'Warnings', color: ChartPalette.semantic('Warning'), value: '128' },
-  ];
-<\/script>
-
-<div class="space-y-4">
-    <h3 class="text-sm font-medium">Active State</h3>
-    <div class="flex flex-wrap gap-4 divide-x divide-kumo-hairline">
-      {#each legendItems as item (item.name)}
-      <ChartLegend variant="large" name={item.name} color={item.color} value={item.value} unit={item.unit} />
-      {/each}
-    </div>
-
-    <h3 class="mt-12 text-sm font-medium">Inactive State</h3>
-    <div class="flex flex-wrap gap-4 divide-x divide-kumo-hairline">
-      {#each legendItems as item (item.name)}
-      <ChartLegend variant="large" name={item.name} color={item.color} value={item.value} unit={item.unit} inactive />
-      {/each}
-    </div>
-
-    <h3 class="mt-12 text-sm font-medium">Loading state</h3>
-    <div class="flex flex-wrap gap-4 divide-x divide-kumo-hairline">
-      <ChartLegend variant="large" loading />
-    </div>
-  </div>`;
-  const legendSmallCode = `<script>
-  import { ChartLegend, ChartPalette } from '@dxd/kumo';
-
-  const legendItems = [
-    { name: 'Requests', color: ChartPalette.semantic('Neutral'), value: '1,234', unit: 'req/s' },
-    { name: 'Storage', color: ChartPalette.semantic('Attention'), value: '56', unit: 'GB' },
-    { name: 'Warnings', color: ChartPalette.semantic('Warning'), value: '128' },
-  ];
-<\/script>
-
-<div class="space-y-4">
-    <h3 class="text-sm font-medium">Active State</h3>
-    <div class="flex flex-wrap gap-4">
-      {#each legendItems as item (item.name)}
-      <ChartLegend variant="small" name={item.name} color={item.color} value={item.value} unit={item.unit} />
-      {/each}
-    </div>
-
-    <h3 class="mt-12 text-sm font-medium">Inactive State</h3>
-    <div class="flex flex-wrap gap-4">
-      {#each legendItems as item (item.name)}
-      <ChartLegend variant="small" name={item.name} color={item.color} value={item.value} unit={item.unit} inactive />
-      {/each}
-    </div>
-
-    <h3 class="mt-12 text-sm font-medium">Loading state</h3>
-    <div class="flex flex-wrap gap-4">
-      <ChartLegend variant="small" loading />
-    </div>
-  </div>`;
-
-  const legendItems = $derived([
-    { name: 'Requests', color: ChartPalette.semantic('Neutral', isDarkMode()), value: '1,234', unit: 'req/s' },
-    { name: 'Storage', color: ChartPalette.semantic('Attention', isDarkMode()), value: '56', unit: 'GB' },
-    { name: 'Warnings', color: ChartPalette.semantic('Warning', isDarkMode()), value: '128' },
-  ]);
 
   // ── Closing example (upstream ChartExampleDemo) ──
 
@@ -310,50 +246,12 @@ echarts.use([
 
 <h3>LargeItem</h3>
 <ComponentExample code={legendLargeCode}>
-  <div class="space-y-4">
-    <h3 class="text-sm font-medium">Active State</h3>
-    <div class="flex flex-wrap gap-4 divide-x divide-kumo-hairline">
-      {#each legendItems as item (item.name)}
-      <ChartLegend variant="large" name={item.name} color={item.color} value={item.value} unit={item.unit} />
-      {/each}
-    </div>
-
-    <h3 class="mt-12 text-sm font-medium">Inactive State</h3>
-    <div class="flex flex-wrap gap-4 divide-x divide-kumo-hairline">
-      {#each legendItems as item (item.name)}
-      <ChartLegend variant="large" name={item.name} color={item.color} value={item.value} unit={item.unit} inactive />
-      {/each}
-    </div>
-
-    <h3 class="mt-12 text-sm font-medium">Loading state</h3>
-    <div class="flex flex-wrap gap-4 divide-x divide-kumo-hairline">
-      <ChartLegend variant="large" loading />
-    </div>
-  </div>
+  <ChartsLegendLarge isDarkMode={isDarkMode()} />
 </ComponentExample>
 
 <h3>SmallItem</h3>
 <ComponentExample code={legendSmallCode}>
-  <div class="space-y-4">
-    <h3 class="text-sm font-medium">Active State</h3>
-    <div class="flex flex-wrap gap-4">
-      {#each legendItems as item (item.name)}
-      <ChartLegend variant="small" name={item.name} color={item.color} value={item.value} unit={item.unit} />
-      {/each}
-    </div>
-
-    <h3 class="mt-12 text-sm font-medium">Inactive State</h3>
-    <div class="flex flex-wrap gap-4">
-      {#each legendItems as item (item.name)}
-      <ChartLegend variant="small" name={item.name} color={item.color} value={item.value} unit={item.unit} inactive />
-      {/each}
-    </div>
-
-    <h3 class="mt-12 text-sm font-medium">Loading state</h3>
-    <div class="flex flex-wrap gap-4">
-      <ChartLegend variant="small" loading />
-    </div>
-  </div>
+  <ChartsLegendSmall isDarkMode={isDarkMode()} />
 </ComponentExample>
 
 <LayerCard>

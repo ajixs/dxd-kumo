@@ -3,7 +3,8 @@
 
   const code = `{
   "name": "@dxd/kumo",
-  "version": "1.0.0"
+  "version": "1.0.0",
+  "highlighting": true
 }`;
 </script>
 

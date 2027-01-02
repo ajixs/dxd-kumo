@@ -110,9 +110,16 @@ describe('Components vs Blocks — structure matches the reference', () => {
 
   it('the Related links point at pages that exist', async () => {
     const app = readFileSync(join(ROOT, 'src/App.svelte'), 'utf8');
-    for (const slug of ['installation', 'cli', 'contributing']) {
+    const routes = {
+      installation: 'InstallationDoc',
+      cli: 'CliDoc',
+      contributing: 'ContributingDoc',
+    };
+    for (const [slug, doc] of Object.entries(routes)) {
       expect(MARKUP, `no link to #${slug}`).toContain(`href="#${slug}"`);
-      expect(app, `#${slug} is not a route`).toMatch(new RegExp(`\\b${slug}:\\s*\\w+Doc`));
+      expect(app, `#${slug} is not a route`).toContain(
+        `${slug}: () => import('./lib/docs/${doc}.svelte')`
+      );
     }
   });
 });

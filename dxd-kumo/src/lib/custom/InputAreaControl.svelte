@@ -50,6 +50,19 @@
     node.style.height = `${height}px`;
   }
 
+  // The textarea node, for the value-driven re-measure below.
+  let ta = $state(null);
+
+  // Re-measure after a programmatic value change too (draft load, reset, parent
+  // state). The action only resizes on typing, mount, and width changes; without
+  // this the textarea kept its old height when the parent replaced `value`.
+  $effect(() => {
+    void value;
+    void minRows;
+    void maxRows;
+    if (autoResize && ta) doResize(ta);
+  });
+
   // Action: auto-resize + follow container changes (rewrap).
   function autoresize(node, enabled) {
     if (!enabled) {
@@ -88,6 +101,7 @@
 </script>
 
 <textarea
+  bind:this={ta}
   aria-describedby={describedBy}
   rows={autoResize ? minRows : rows}
   {value}

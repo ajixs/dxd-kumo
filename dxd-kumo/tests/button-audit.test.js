@@ -1,6 +1,6 @@
 import { describe, it, expect, afterEach } from 'vitest';
 import { cleanup } from '@testing-library/svelte';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { compile } from 'svelte/compiler';
 
@@ -130,7 +130,16 @@ describe('Button — snippets are self-contained and runnable', () => {
 
   it('every specifier used resolves through package exports', () => {
     const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
-    const specs = [...DOC.matchAll(/from '(@dxd\/kumo[^']*)'/g)].map((m) => m[1]);
+    const demoDir = join(ROOT, 'src/lib/docs/demos/button');
+    const sources = [
+      DOC,
+      ...readdirSync(demoDir)
+        .filter((f) => f.endsWith('.svelte'))
+        .map((f) => readFileSync(join(demoDir, f), 'utf8')),
+    ];
+    const specs = sources.flatMap((source) =>
+      [...source.matchAll(/from '(@dxd\/kumo[^']*)'/g)].map((m) => m[1])
+    );
     const toKey = (spec) => '.' + spec.slice(pkg.name.length);
     const resolves = (spec) => {
       const k = toKey(spec);

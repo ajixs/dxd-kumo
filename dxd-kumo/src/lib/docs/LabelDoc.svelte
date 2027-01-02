@@ -1,11 +1,19 @@
 <script>
-  import Label from '../custom/Label.svelte';
-  import Input from '../custom/Input.svelte';
-  import Select from '../custom/select-compound.js';
-  import Checkbox from '../custom/Checkbox.svelte';
   import Snippet from './Snippet.svelte';
   import PropsTable from './PropsTable.svelte';
   import ComponentExample from './ComponentExample.svelte';
+  import LabelBasic from './demos/label/Basic.svelte';
+  import LabelOptionalField from './demos/label/OptionalField.svelte';
+  import LabelWithTooltip from './demos/label/WithTooltip.svelte';
+  import LabelRichLabelContent from './demos/label/RichLabelContent.svelte';
+  import LabelMixedFields from './demos/label/MixedFields.svelte';
+  import LabelStandaloneLabel from './demos/label/StandaloneLabel.svelte';
+  import basicCode from './demos/label/Basic.svelte?raw';
+  import optionalCode from './demos/label/OptionalField.svelte?raw';
+  import tooltipCode from './demos/label/WithTooltip.svelte?raw';
+  import reactNodeCode from './demos/label/RichLabelContent.svelte?raw';
+  import mixedCode from './demos/label/MixedFields.svelte?raw';
+  import standaloneCode from './demos/label/StandaloneLabel.svelte?raw';
 
   const barrelCode = `import { Label } from '@dxd/kumo';`;
   const granularCode = `import { Label } from '@dxd/kumo/components/label';`;
@@ -14,11 +22,6 @@
 <\/script>
 
 <Label tooltip="This field is mandatory">Username</Label>`;
-  const basicCode = `<script>
-  import { Label } from '@dxd/kumo';
-<\/script>
-
-<Label>Email</Label>`;
   const formCode = `<script>
   import { Input } from '@dxd/kumo';
 <\/script>
@@ -26,66 +29,13 @@
 <Input label="Phone" required={false} placeholder="+1 555-0000" />
 
 <Input label="API Key" labelTooltip="Find this in your dashboard settings" />`;
-  const optionalCode = `<script>
-  import { Input } from '@dxd/kumo';
-<\/script>
-
-<Input label="Phone Number" required={false} placeholder="+1 555-0000" />`;
-  const tooltipCode = `<script>
-  import { Input } from '@dxd/kumo';
-<\/script>
-
-<Input
-  label="API Key"
-  labelTooltip="Find this in your dashboard settings under API > Keys"
-  placeholder="sk_live_..."
-/>`;
-  const reactNodeCode = `<script>
-  import { Checkbox } from '@dxd/kumo';
-<\/script>
-
-{#snippet richLabel()}
-  <span>
-    I agree to the <strong>Terms of Service</strong>
-  </span>
-{/snippet}
-
-<Checkbox label={richLabel} />`;
-  const mixedCode = `<script>
-  import { Input, Select } from '@dxd/kumo';
-<\/script>
-
-<div class="flex max-w-md flex-col gap-4">
-  <Input label="Full Name" placeholder="John Doe" />
-  <Input
-    label="Email"
-    labelTooltip="We'll send your receipt here"
-    placeholder="john@example.com"
-    type="email"
-  />
-  <Input label="Company" required={false} placeholder="Acme Inc." />
-  <Select label="Country" placeholder="Select a country">
-    <Select.Option value="us">United States</Select.Option>
-    <Select.Option value="uk">United Kingdom</Select.Option>
-    <Select.Option value="ca">Canada</Select.Option>
-  </Select>
-</div>`;
-  const standaloneCode = `<script>
-  import { Label } from '@dxd/kumo';
-<\/script>
-
-<div class="flex flex-col gap-3">
-  <Label>Default</Label>
-  <Label showOptional>Optional</Label>
-  <Label tooltip="Important field">With Tooltip</Label>
-</div>`;
 </script>
 
 <h1>Label</h1>
 <p>Label for form fields.</p>
 
-<ComponentExample code={basicCode} controlled>
-  <Label>Email</Label>
+<ComponentExample code={basicCode}>
+  <LabelBasic />
 </ComponentExample>
 
 <h2>Installation</h2>
@@ -112,59 +62,32 @@
 
 <h3>Optional Field</h3>
 <p>Shows gray "(optional)" text when <code>required={false}</code>.</p>
-<ComponentExample code={optionalCode} controlled>
-  <Input label="Phone Number" required={false} placeholder="+1 555-0000" />
+<ComponentExample code={optionalCode}>
+  <LabelOptionalField />
 </ComponentExample>
 
 <h3>With Tooltip</h3>
 <p>Shows an info icon with a tooltip for additional context.</p>
-<ComponentExample code={tooltipCode} controlled>
-  <Input
-    label="API Key"
-    labelTooltip="Find this in your dashboard settings under API > Keys"
-    placeholder="sk_live_..."
-  />
+<ComponentExample code={tooltipCode}>
+  <LabelWithTooltip />
 </ComponentExample>
 
 <h3>ReactNode Label Content</h3>
 <p>Labels support ReactNode content for rich formatting.</p>
-<ComponentExample code={reactNodeCode} controlled>
-  {#snippet richLabel()}
-    <span>
-      I agree to the <strong>Terms of Service</strong>
-    </span>
-  {/snippet}
-  <Checkbox label={richLabel} />
+<ComponentExample code={reactNodeCode}>
+  <LabelRichLabelContent />
 </ComponentExample>
 
 <h3>Form with Mixed Fields</h3>
 <p>Real-world example showing required and optional fields together.</p>
-<ComponentExample code={mixedCode} controlled>
-  <div class="flex max-w-md flex-col gap-4">
-    <Input label="Full Name" placeholder="John Doe" />
-    <Input
-      label="Email"
-      labelTooltip="We'll send your receipt here"
-      placeholder="john@example.com"
-      type="email"
-    />
-    <Input label="Company" required={false} placeholder="Acme Inc." />
-    <Select label="Country" placeholder="Select a country">
-      <Select.Option value="us">United States</Select.Option>
-      <Select.Option value="uk">United Kingdom</Select.Option>
-      <Select.Option value="ca">Canada</Select.Option>
-    </Select>
-  </div>
+<ComponentExample code={mixedCode}>
+  <LabelMixedFields />
 </ComponentExample>
 
 <h3>Standalone Label</h3>
 <p>Use Label directly for custom layouts or non-form contexts.</p>
-<ComponentExample code={standaloneCode} controlled>
-  <div class="flex flex-col gap-3">
-    <Label>Default</Label>
-    <Label showOptional>Optional</Label>
-    <Label tooltip="Important field">With Tooltip</Label>
-  </div>
+<ComponentExample code={standaloneCode}>
+  <LabelStandaloneLabel />
 </ComponentExample>
 
 <h2>API Reference</h2>

@@ -106,6 +106,7 @@ const COLLAPSIBLE_FIXTURES = [
 /** CommandPalette snippets: each must render a closed palette + an opener. */
 const COMMANDPALETTE_FIXTURES = [
   'commandpalette-usage.svelte',
+  'commandpalette-basicpalette.svelte',
   'commandpalette-grouped.svelte',
   'commandpalette-simple.svelte',
   'commandpalette-loading.svelte',
@@ -122,6 +123,7 @@ const DATEPICKER_FIXTURES = [
   'datepicker-rangeminmax.svelte',
   'datepicker-dropdown.svelte',
   'datepicker-popover.svelte',
+  'datepicker-fullpopover.svelte',
   'datepicker-rangepopover.svelte',
   'datepicker-presets.svelte',
   'datepicker-disabled.svelte',

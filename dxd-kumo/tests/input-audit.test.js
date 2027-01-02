@@ -52,6 +52,7 @@ afterEach(cleanup);
 
 const ROOT = process.cwd();
 const DOC = readFileSync(join(ROOT, 'src/lib/docs/InputDoc.svelte'), 'utf8');
+const DEMO = (file) => readFileSync(join(ROOT, 'src/lib/docs/demos/input', file), 'utf8');
 const MARKUP = DOC.slice(DOC.lastIndexOf('</script>') + '</script>'.length);
 
 describe('Input — page structure matches the reference', () => {
@@ -92,19 +93,19 @@ describe('Input — the controlled demos are independent', () => {
     // One shared variable made typing in either demo rewrite the other's
     // description, which reads as the components being coupled.
     expect(DOC).not.toMatch(/let controlledValue = \$state\('hello@example\.com'\)/);
-    expect(DOC).toContain('let onChangeValue = $state(');
-    expect(DOC).toContain('let onValueChangeValue = $state(');
+    const onInput = DEMO('OnInput.svelte');
+    const onValueChange = DEMO('OnValueChange.svelte');
+    expect(onInput).toContain('oninput=');
+    expect(onValueChange).toContain('onValueChange=');
+    expect(onInput).not.toBe(onValueChange);
   });
 
   it('live demos start empty, like their snippets', () => {
     // Snippets declare `$state("")`; a non-empty initial value on screen would
     // teach behaviour the copied code does not have.
-    for (const name of ['onChangeValue', 'onValueChangeValue']) {
-      expect(DOC, `${name} should start empty`).toContain(`let ${name} = $state('');`);
-    }
-    for (const snippet of ['onChangeCode', 'onValueChangeCode']) {
-      const body = DOC.match(new RegExp('const ' + snippet + ' = `([\\s\\S]*?)`;'))[1];
-      expect(body).toContain('$state("")');
+    for (const file of ['OnInput.svelte', 'OnValueChange.svelte']) {
+      const body = DEMO(file);
+      expect(body, `${file} should start empty`).toContain('let controlledValue = $state("");');
     }
   });
 });

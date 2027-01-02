@@ -49,6 +49,8 @@ export function inputVariants({ variant = 'default', size = 'base', focusIndicat
     resolveVariant(KUMO_INPUT_VARIANTS.size, size, KUMO_INPUT_DEFAULT_VARIANTS.size).classes,
     // Apply variant styles from KUMO_INPUT_VARIANTS
     resolveVariant(KUMO_INPUT_VARIANTS.variant, variant, KUMO_INPUT_DEFAULT_VARIANTS.variant).classes,
+    // Retain an outline when forced colors suppress the shared focus ring.
+    parentFocusIndicator && 'has-focus-visible:outline-hidden',
     // Focus state handling
     parentFocusIndicator &&
       (variant === 'error'

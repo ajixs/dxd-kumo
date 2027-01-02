@@ -1,75 +1,15 @@
 <script>
-  import DeleteResource from '../custom/DeleteResource.svelte';
-  import Button from '../custom/Button.svelte';
-  import Icon from '../custom/Icon.svelte';
   import ComponentExample from './ComponentExample.svelte';
   import PropsTable from './PropsTable.svelte';
   import Snippet from './Snippet.svelte';
+  import DeleteResourceIntro from './demos/delete-resource/Intro.svelte';
+  import DeleteResourceWorker from './demos/delete-resource/Worker.svelte';
+  import DeleteResourceError from './demos/delete-resource/Error.svelte';
+  import introCode from './demos/delete-resource/Intro.svelte?raw';
+  import workerCode from './demos/delete-resource/Worker.svelte?raw';
+  import errorCode from './demos/delete-resource/Error.svelte?raw';
 
-  // Hero demo (DeleteResourceBasicDemo): Delete Zone.
-  let basicOpen = $state(false);
-  let basicDeleting = $state(false);
-  async function handleBasicDelete() {
-    basicDeleting = true;
-    await new Promise((resolve) => setTimeout(resolve, 2000));
-    basicDeleting = false;
-    basicOpen = false;
-  }
 
-  // Worker demo (DeleteResourceWorkerDemo): works with any resource type.
-  let workerOpen = $state(false);
-  let workerDeleting = $state(false);
-  async function handleWorkerDelete() {
-    workerDeleting = true;
-    await new Promise((resolve) => setTimeout(resolve, 2000));
-    workerDeleting = false;
-    workerOpen = false;
-  }
-
-  // Error demo (DeleteResourceErrorDemo): surfaces a failed delete.
-  let errorOpen = $state(false);
-  let errorDeleting = $state(false);
-  let errorMsg = $state('');
-  async function handleErrorDelete() {
-    errorMsg = '';
-    errorDeleting = true;
-    await new Promise((resolve) => setTimeout(resolve, 2000));
-    errorDeleting = false;
-    errorMsg = 'Something went wrong';
-  }
-
-  const introCode = `<script>
-  import { Button, DeleteResource } from '@dxd/kumo';
-
-  let open = $state(false);
-  let isDeleting = $state(false);
-
-  const setOpen = (value) => (open = value);
-
-  async function handleDelete() {
-    isDeleting = true;
-    try {
-      // Replace with your own delete request, e.g. await deleteZone('example.com').
-      await new Promise((resolve) => setTimeout(resolve, 1000));
-      open = false;
-    } finally {
-      isDeleting = false;
-    }
-  }
-<\/script>
-
-<Button variant="destructive" onclick={() => (open = true)}>
-  Delete Zone
-</Button>
-
-<DeleteResource
-  open={open}
-  onOpenChange={setOpen}
-  resourceType="Zone"
-  resourceName="example.com"
-  onDelete={handleDelete}
-  isDeleting={isDeleting}
-/>`;
 
 
   const usageCode = `<script>
@@ -102,90 +42,14 @@
   isDeleting={isDeleting}
 />`;
 
-  const workerCode = `<script>
-  import { Button, DeleteResource } from '@dxd/kumo';
 
-  let open = $state(false);
-  let isDeleting = $state(false);
-
-  const setOpen = (value) => (open = value);
-
-  async function handleDelete() {
-    isDeleting = true;
-    try {
-      // Replace with your own delete request, e.g. await deleteZone('example.com').
-      await new Promise((resolve) => setTimeout(resolve, 1000));
-      open = false;
-    } finally {
-      isDeleting = false;
-    }
-  }
-<\/script>
-
-<Button variant="destructive" onclick={() => (open = true)}>
-  Delete Worker
-</Button>
-
-<DeleteResource
-  open={open}
-  onOpenChange={setOpen}
-  resourceType="Worker"
-  resourceName="api-gateway-worker"
-  onDelete={handleDelete}
-  isDeleting={isDeleting}
-/>`;
-
-  const errorCode = `<script>
-  import { Button, DeleteResource } from '@dxd/kumo';
-
-  let open = $state(false);
-  let isDeleting = $state(false);
-  let errorMsg = $state('');
-
-  const setOpen = (value) => (open = value);
-
-  async function handleDelete() {
-    isDeleting = true;
-    try {
-      // Replace with your own delete request, e.g. await deleteZone('example.com').
-      await new Promise((resolve) => setTimeout(resolve, 1000));
-      errorMsg = 'Something went wrong';
-    } finally {
-      isDeleting = false;
-    }
-  }
-<\/script>
-
-<Button variant="destructive" onclick={() => (open = true)}>
-  Delete Zone
-</Button>
-
-<DeleteResource
-  open={open}
-  onOpenChange={setOpen}
-  resourceType="Zone"
-  resourceName="example.com"
-  onDelete={handleDelete}
-  isDeleting={isDeleting}
-  errorMessage={errorMsg}
-/>`;
 </script>
 
 <h1>Delete Resource</h1>
 <p>A confirmation dialog for safely deleting resources, requiring users to type the resource name to confirm.</p>
 
 <ComponentExample code={introCode}>
-  <Button variant="destructive" onclick={() => (basicOpen = true)}>
-    Delete Zone
-  </Button>
-  <DeleteResource
-    open={basicOpen}
-    onOpenChange={(value) => (basicOpen = value)}
-    resourceType="Zone"
-    resourceName="example.com"
-    onDelete={handleBasicDelete}
-    isDeleting={basicDeleting}
-  />
+  <DeleteResourceIntro />
 </ComponentExample>
 
 <h2>Installation</h2>
@@ -231,34 +95,13 @@
   resourceName props.
 </p>
 <ComponentExample code={workerCode}>
-  <Button variant="destructive" onclick={() => (workerOpen = true)}>
-    Delete Worker
-  </Button>
-  <DeleteResource
-    open={workerOpen}
-    onOpenChange={(value) => (workerOpen = value)}
-    resourceType="Worker"
-    resourceName="api-gateway-worker"
-    onDelete={handleWorkerDelete}
-    isDeleting={workerDeleting}
-  />
+  <DeleteResourceWorker />
 </ComponentExample>
 
 <h3>Error State</h3>
 <p>Use the errorMessage prop to show an error message.</p>
 <ComponentExample code={errorCode}>
-  <Button variant="destructive" onclick={() => (errorOpen = true)}>
-    Delete Zone
-  </Button>
-  <DeleteResource
-    open={errorOpen}
-    onOpenChange={(value) => (errorOpen = value)}
-    resourceType="Zone"
-    resourceName="example.com"
-    onDelete={handleErrorDelete}
-    isDeleting={errorDeleting}
-    errorMessage={errorMsg}
-  />
+  <DeleteResourceError />
 </ComponentExample>
 
 <h2 id="delete-resource-api">API Reference</h2>

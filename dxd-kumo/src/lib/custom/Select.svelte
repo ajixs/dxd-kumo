@@ -227,7 +227,7 @@
   const propAriaLabelledby = rest['aria-labelledby'];
   const fallbackLabel = typeof label === 'string' ? label : placeholder;
   const triggerLabelledBy = $derived(
-    useFieldWrapper ? undefined : (propAriaLabelledby ?? (label ? labelId : undefined)),
+    propAriaLabelledby ?? (label ? labelId : undefined),
   );
   const triggerAriaLabel = $derived(
     propAriaLabel ?? (!triggerLabelledBy ? fallbackLabel : undefined),

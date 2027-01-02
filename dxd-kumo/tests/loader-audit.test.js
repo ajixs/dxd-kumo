@@ -95,9 +95,8 @@ describe('Loader — the Custom Size note is honest', () => {
 
   it('both demos still use the reference values', () => {
     // Parity: upstream's custom-size demo is also size={24}.
-    expect(DOC).toContain('const customSizeCode');
-    const body = DOC.slice(DOC.indexOf('const customSizeCode'));
-    expect(body.slice(0, 200)).toContain('size={24}');
+    const demo = readFileSync(join(ROOT, 'src/lib/docs/demos/loader/CustomSize.svelte'), 'utf8');
+    expect(demo).toContain('size={24}');
   });
 });
 

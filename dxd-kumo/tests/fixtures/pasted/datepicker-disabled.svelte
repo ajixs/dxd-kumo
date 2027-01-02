@@ -2,7 +2,7 @@
   import { DatePicker } from '@dxd/kumo';
 
   const today = new Date();
-  const unavailable = [
+  const unavailableDates = [
     new Date(today.getFullYear(), today.getMonth(), 5),
     new Date(today.getFullYear(), today.getMonth(), 12),
     new Date(today.getFullYear(), today.getMonth(), 18),
@@ -13,10 +13,11 @@
 </script>
 
 <DatePicker
+  class="p-3"
   mode="multiple"
   bind:selected={dates}
   max={5}
-  disabled={unavailable}
+  disabled={unavailableDates}
   fixedWeeks
 >
   {#snippet footer()}

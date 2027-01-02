@@ -162,7 +162,7 @@ import Breadcrumbs from '@dxd/kumo/components/breadcrumbs';
 
 ```svelte
 <script>
-  ${IMPORT_BC}
+  import { Breadcrumbs } from '@dxd/kumo';
 </script>
 
 <Breadcrumbs>
@@ -202,7 +202,7 @@ import Button from '@dxd/kumo/components/button';
 
 ```svelte
 <script>
-  ${IMPORT_BUTTON}
+  import { Button } from '@dxd/kumo';
 </script>
 
 <Button variant="secondary">Click me</Button>
@@ -237,9 +237,11 @@ import Checkbox from '@dxd/kumo/components/checkbox';
 ```svelte
 <script>
   import { Checkbox } from '@dxd/kumo';
+
+  let checked = $state(false);
 </script>
 
-<Checkbox label="Accept terms" />
+<Checkbox label="Accept terms and conditions" bind:checked={checked} />
 ```
 
 **Props:** label: string | Snippet · labelTooltip: string · controlFirst: boolean = true · checked: boolean = false · indeterminate: boolean = false · disabled: boolean = false · onCheckedChange: (checked: boolean) => void · name: string · required: boolean = false · variant: "default" | "error" = "default" · class: string
@@ -1449,16 +1451,25 @@ import Tabs from '@dxd/kumo/components/tabs';
 
 ```svelte
 <script>
-  import { Tabs } from "@dxd/kumo";
+  import { Tabs } from '@dxd/kumo';
+
+  const tabs3 = [
+    { value: 'tab1', label: 'Tab 1' },
+    { value: 'tab2', label: 'Tab 2' },
+    { value: 'tab3', label: 'Tab 3' },
+  ];
 </script>
 
-<Tabs
-  tabs={[
-    { value: "overview", label: "Overview" },
-    { value: "settings", label: "Settings" },
-  ]}
-  selectedValue="overview"
-/>
+<div class="flex flex-col items-start gap-6">
+  <div>
+    <p class="mb-2 text-sm text-kumo-subtle">Segmented (default)</p>
+    <Tabs tabs={tabs3} selectedValue="tab1" />
+  </div>
+  <div>
+    <p class="mb-2 text-sm text-kumo-subtle">Underline</p>
+    <Tabs variant="underline" tabs={tabs3} selectedValue="tab1" />
+  </div>
+</div>
 ```
 
 **Props:** tabs: TabsItem[] · value: string · selectedValue: string = first tab · onValueChange: (value: string) => void · activateOnFocus: boolean = false · variant: "segmented" | "underline" = "segmented" · size: "base" | "sm" = "base" · class: string · listClassName: string · indicatorClassName: string · labels: { scrollStart?: string, scrollEnd?: string }
@@ -1630,9 +1641,11 @@ import Field from '@dxd/kumo/components/field';
   import { Field, Input } from "@dxd/kumo";
 </script>
 
-<Field label="Email" description="Used for account notifications.">
-  <Input placeholder="you@example.com" />
-</Field>
+<div class="w-full max-w-xs">
+  <Field label="Email" description="Used for account notifications.">
+    <Input placeholder="you@example.com" />
+  </Field>
+</div>
 ```
 
 **Props:** children: Snippet · label: string | Snippet · required: boolean · labelTooltip: string | Snippet · error: string | { message: string | Snippet; match: boolean | keyof ValidityState } · description: string | Snippet · controlFirst: boolean = false · hideLabel: boolean = false · fieldId: string = generated · class: string
@@ -1755,6 +1768,8 @@ import Sankey from '@dxd/kumo/components/sankey';
   import { CanvasRenderer } from 'echarts/renderers';
 
   echarts.use([SankeyChartType, TooltipComponent, CanvasRenderer]);
+  // Theme state: point this at your own dark-mode source.
+  let isDarkMode = $state(false);
 
   const nodes = [
     { name: 'Users', value: 103600, color: ChartPalette.categorical(0) },

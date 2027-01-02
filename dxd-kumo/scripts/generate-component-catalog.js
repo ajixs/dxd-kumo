@@ -48,8 +48,10 @@ for (const file of entryFiles) {
 function readUsageCode(pagePath) {
   const src = readFileSync(pagePath, 'utf8');
   const m = src.match(/const\s+usageCode\s*=\s*`([\s\S]*?)`;/);
-  if (!m) return null;
-  return m[1].replace(/<\\\//g, '</').trim();
+  if (m) return m[1].replace(/<\\\//g, '</').trim();
+  const raw = src.match(/import\s+usageCode\s+from\s+['"](\.[^'"]+\.svelte)\?raw['"]/);
+  if (!raw) return null;
+  return readFileSync(join(dirname(pagePath), raw[1]), 'utf8').trim();
 }
 
 const docFiles = readdirSync(docsDir).filter((f) => f.endsWith('Doc.svelte'));

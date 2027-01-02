@@ -1,210 +1,55 @@
 <script>
-  import Button from '../custom/Button.svelte';
-  import LinkButton from '../custom/LinkButton.svelte';
-  import Icon from '../custom/Icon.svelte';
-  import Snippet from './Snippet.svelte';
-  import PropsTable from './PropsTable.svelte';
   import ComponentExample from './ComponentExample.svelte';
-
-  // Upstream `extract-demo-snippet.ts` prepends only the imports each demo uses,
-  // so every snippet on the docs site is copy-paste runnable. These must match:
-  // 17 of 19 snippets previously had no import at all.
-  const IMPORT_BUTTON = `import { Button } from '@dxd/kumo';`;
-  const IMPORT_LINKBUTTON = `import { LinkButton } from '@dxd/kumo';`;
-  const IMPORT_ICON = `import { Icon } from '@dxd/kumo';`;
+  import PropsTable from './PropsTable.svelte';
+  import Snippet from './Snippet.svelte';
+  import ButtonBasic from './demos/button/Basic.svelte';
+  import ButtonPrimary from './demos/button/Primary.svelte';
+  import ButtonSecondary from './demos/button/Secondary.svelte';
+  import ButtonGhost from './demos/button/Ghost.svelte';
+  import ButtonDestructive from './demos/button/Destructive.svelte';
+  import ButtonOutline from './demos/button/Outline.svelte';
+  import ButtonSecondaryDestructive from './demos/button/SecondaryDestructive.svelte';
+  import ButtonSizes from './demos/button/Sizes.svelte';
+  import ButtonWithIcon from './demos/button/WithIcon.svelte';
+  import ButtonIconOnly from './demos/button/IconOnly.svelte';
+  import ButtonLoading from './demos/button/Loading.svelte';
+  import ButtonDisabled from './demos/button/Disabled.svelte';
+  import ButtonTitle from './demos/button/Title.svelte';
+  import ButtonLinkAsButton from './demos/button/LinkAsButton.svelte';
+  import ButtonLinkWithTooltip from './demos/button/LinkWithTooltip.svelte';
+  import ButtonDisabledLink from './demos/button/DisabledLink.svelte';
+  import basicCode from './demos/button/Basic.svelte?raw';
+  import primaryCode from './demos/button/Primary.svelte?raw';
+  import secondaryCode from './demos/button/Secondary.svelte?raw';
+  import ghostCode from './demos/button/Ghost.svelte?raw';
+  import destructiveCode from './demos/button/Destructive.svelte?raw';
+  import outlineCode from './demos/button/Outline.svelte?raw';
+  import secondaryDestructiveCode from './demos/button/SecondaryDestructive.svelte?raw';
+  import sizesCode from './demos/button/Sizes.svelte?raw';
+  import withIconCode from './demos/button/WithIcon.svelte?raw';
+  import iconOnlyCode from './demos/button/IconOnly.svelte?raw';
+  import loadingCode from './demos/button/Loading.svelte?raw';
+  import disabledCode from './demos/button/Disabled.svelte?raw';
+  import titleCode from './demos/button/Title.svelte?raw';
+  import linkCode from './demos/button/LinkAsButton.svelte?raw';
+  import linkTooltipCode from './demos/button/LinkWithTooltip.svelte?raw';
+  import disabledLinkCode from './demos/button/DisabledLink.svelte?raw';
 
   const barrelCode = `import { Button } from '@dxd/kumo';`;
   const granularCode = `import { Button } from '@dxd/kumo/components/button';`;
 
   const usageCode = `<script>
-  ${IMPORT_BUTTON}
+  import { Button } from '@dxd/kumo';
 <\/script>
 
 <Button variant="secondary">Click me</Button>`;
-
-  const basicCode = `<script>
-  ${IMPORT_BUTTON}
-  ${IMPORT_ICON}
-<\/script>
-
-{#snippet plusIcon()}
-  <Icon name="plus" size={16} />
-{/snippet}
-
-<div class="flex flex-wrap items-center gap-2">
-  <Button variant="secondary">Button</Button>
-  <Button variant="secondary" shape="square" icon={plusIcon} aria-label="Add" />
-</div>`;
-
-  const primaryCode = `<script>
-  ${IMPORT_BUTTON}
-<\/script>
-
-<Button variant="primary">Primary</Button>`;
-
-  const secondaryCode = `<script>
-  ${IMPORT_BUTTON}
-<\/script>
-
-<Button variant="secondary">Secondary</Button>`;
-
-  const ghostCode = `<script>
-  ${IMPORT_BUTTON}
-<\/script>
-
-<Button variant="ghost">Ghost</Button>`;
-
-  const destructiveCode = `<script>
-  ${IMPORT_BUTTON}
-<\/script>
-
-<Button variant="destructive">Destructive</Button>`;
-
-  const outlineCode = `<script>
-  ${IMPORT_BUTTON}
-<\/script>
-
-<Button variant="outline">Outline</Button>`;
-
-  const secondaryDestructiveCode = `<script>
-  ${IMPORT_BUTTON}
-<\/script>
-
-<Button variant="secondary-destructive">Secondary Destructive</Button>`;
-
-  const sizesCode = `<script>
-  ${IMPORT_BUTTON}
-<\/script>
-
-<div class="flex flex-wrap items-center gap-3">
-  <Button size="xs" variant="secondary">Extra Small</Button>
-  <Button size="sm" variant="secondary">Small</Button>
-  <Button size="base" variant="secondary">Base</Button>
-  <Button size="lg" variant="secondary">Large</Button>
-</div>`;
-
-  const withIconCode = `<script>
-  ${IMPORT_BUTTON}
-  ${IMPORT_ICON}
-<\/script>
-
-{#snippet plusIcon()}
-  <Icon name="plus" size={16} />
-{/snippet}
-
-<Button variant="secondary" icon={plusIcon}>Create Worker</Button>`;
-
-  const iconOnlyCode = `<script>
-  ${IMPORT_BUTTON}
-  ${IMPORT_ICON}
-<\/script>
-
-{#snippet plusIcon()}
-  <Icon name="plus" size={16} />
-{/snippet}
-
-<div class="flex flex-wrap items-center gap-3">
-  <Button variant="secondary" shape="square" icon={plusIcon} aria-label="Add item" />
-  <Button variant="secondary" shape="circle" icon={plusIcon} aria-label="Add item" />
-</div>`;
-
-  const loadingCode = `<script>
-  ${IMPORT_BUTTON}
-<\/script>
-
-<Button variant="primary" loading>Loading...</Button>`;
-
-  const disabledCode = `<script>
-  ${IMPORT_BUTTON}
-<\/script>
-
-<Button variant="secondary" disabled>Disabled</Button>`;
-
-  const titleCode = `<script>
-  ${IMPORT_BUTTON}
-  ${IMPORT_ICON}
-<\/script>
-
-{#snippet plusIcon()}
-  <Icon name="plus" size={16} />
-{/snippet}
-
-<div class="flex flex-wrap items-center gap-3">
-  <Button variant="secondary" title="Create a new Worker">Create Worker</Button>
-  <Button
-    variant="secondary"
-    shape="square"
-    icon={plusIcon}
-    aria-label="Add item"
-    title="Add item"
-  />
-  <Button variant="secondary" title="You need edit access to create a Worker" disabled>
-    Create Worker
-  </Button>
-</div>`;
-
-  const linkCode = `<script>
-  ${IMPORT_LINKBUTTON}
-  ${IMPORT_ICON}
-<\/script>
-
-{#snippet externalIcon()}
-  <Icon name="arrow-square-out" size={16} />
-{/snippet}
-
-<div class="flex flex-wrap items-center gap-3">
-  <LinkButton href="/components/link" variant="secondary">Read Link docs</LinkButton>
-  <LinkButton
-    href="https://developers.cloudflare.com"
-    variant="ghost"
-    icon={externalIcon}
-    external
-  >
-    Cloudflare Docs
-  </LinkButton>
-</div>`;
-
-  const linkTooltipCode = `<script>
-  ${IMPORT_LINKBUTTON}
-<\/script>
-
-<LinkButton href="/components/link" variant="secondary" title="Opens the Link component docs">
-  Read Link docs
-</LinkButton>`;
-
-  const disabledLinkCode = `<script>
-  ${IMPORT_LINKBUTTON}
-<\/script>
-
-<div class="flex flex-wrap items-center gap-3">
-  <LinkButton href="/components/link" variant="secondary" disabled>Disabled link</LinkButton>
-  <LinkButton
-    href="/components/link"
-    variant="secondary"
-    disabled
-    title="You need edit access to continue"
-  >
-    Disabled with tooltip
-  </LinkButton>
-</div>`;
 </script>
-
-{#snippet plusIcon()}
-  <Icon name="plus" size={16} />
-{/snippet}
-
-{#snippet externalIcon()}
-  <Icon name="arrow-square-out" size={16} />
-{/snippet}
 
 <h1>Button</h1>
 <p>Displays a button or a component that looks like a button.</p>
 
 <ComponentExample code={basicCode}>
-  <div class="flex flex-wrap items-center gap-2">
-    <Button variant="secondary">Button</Button>
-    <Button variant="secondary" shape="square" icon={plusIcon} aria-label="Add" />
-  </div>
+  <ButtonBasic />
 </ComponentExample>
 
 <h2>Installation</h2>
@@ -224,47 +69,42 @@
 
 <h4>Primary</h4>
 <ComponentExample code={primaryCode} controlled>
-  <Button variant="primary">Primary</Button>
+  <ButtonPrimary />
 </ComponentExample>
 
 <h4>Secondary</h4>
 <ComponentExample code={secondaryCode} controlled>
-  <Button variant="secondary">Secondary</Button>
+  <ButtonSecondary />
 </ComponentExample>
 
 <h4>Ghost</h4>
 <ComponentExample code={ghostCode} controlled>
-  <Button variant="ghost">Ghost</Button>
+  <ButtonGhost />
 </ComponentExample>
 
 <h4>Destructive</h4>
 <ComponentExample code={destructiveCode} controlled>
-  <Button variant="destructive">Destructive</Button>
+  <ButtonDestructive />
 </ComponentExample>
 
 <h4>Outline</h4>
 <ComponentExample code={outlineCode} controlled>
-  <Button variant="outline">Outline</Button>
+  <ButtonOutline />
 </ComponentExample>
 
 <h4>Secondary Destructive</h4>
 <ComponentExample code={secondaryDestructiveCode} controlled>
-  <Button variant="secondary-destructive">Secondary Destructive</Button>
+  <ButtonSecondaryDestructive />
 </ComponentExample>
 
 <h3>Sizes</h3>
 <ComponentExample code={sizesCode}>
-  <div class="flex flex-wrap items-center gap-3">
-    <Button size="xs" variant="secondary">Extra Small</Button>
-    <Button size="sm" variant="secondary">Small</Button>
-    <Button size="base" variant="secondary">Base</Button>
-    <Button size="lg" variant="secondary">Large</Button>
-  </div>
+  <ButtonSizes />
 </ComponentExample>
 
 <h3>With Icon</h3>
 <ComponentExample code={withIconCode}>
-  <Button variant="secondary" icon={plusIcon}>Create Worker</Button>
+  <ButtonWithIcon />
 </ComponentExample>
 
 <h3>Icon Only</h3>
@@ -274,15 +114,12 @@
   — without visible text, screen readers need the label to convey the button's purpose.
 </p>
 <ComponentExample code={iconOnlyCode}>
-  <div class="flex flex-wrap items-center gap-3">
-    <Button variant="secondary" shape="square" icon={plusIcon} aria-label="Add item" />
-    <Button variant="secondary" shape="circle" icon={plusIcon} aria-label="Add item" />
-  </div>
+  <ButtonIconOnly />
 </ComponentExample>
 
 <h3>Loading State</h3>
 <ComponentExample code={loadingCode} controlled>
-  <Button variant="primary" loading>Loading...</Button>
+  <ButtonLoading />
 </ComponentExample>
 
 <!--
@@ -307,7 +144,7 @@
 
 <h3>Disabled State</h3>
 <ComponentExample code={disabledCode} controlled>
-  <Button variant="secondary" disabled>Disabled</Button>
+  <ButtonDisabled />
 </ComponentExample>
 
 <h3>Title</h3>
@@ -316,19 +153,7 @@
   buttons, disabled buttons, or whenever additional context helps the user understand the action.
 </p>
 <ComponentExample code={titleCode}>
-  <div class="flex flex-wrap items-center gap-3">
-    <Button variant="secondary" title="Create a new Worker">Create Worker</Button>
-    <Button
-      variant="secondary"
-      shape="square"
-      icon={plusIcon}
-      aria-label="Add item"
-      title="Add item"
-    />
-    <Button variant="secondary" title="You need edit access to create a Worker" disabled>
-      Create Worker
-    </Button>
-  </div>
+  <ButtonTitle />
 </ComponentExample>
 
 <h3>Link as Button</h3>
@@ -337,17 +162,7 @@
   button. Use <code>Button</code> for in-place actions like submitting, opening, or toggling UI.
 </p>
 <ComponentExample code={linkCode}>
-  <div class="flex flex-wrap items-center gap-3">
-    <LinkButton href="/components/link" variant="secondary">Read Link docs</LinkButton>
-    <LinkButton
-      href="https://developers.cloudflare.com"
-      variant="ghost"
-      icon={externalIcon}
-      external
-    >
-      Cloudflare Docs
-    </LinkButton>
-  </div>
+  <ButtonLinkAsButton />
 </ComponentExample>
 
 <h3>Link with Tooltip</h3>
@@ -356,9 +171,7 @@
   <code>Button</code>. This surfaces extra context on hover and focus.
 </p>
 <ComponentExample code={linkTooltipCode}>
-  <LinkButton href="/components/link" variant="secondary" title="Opens the Link component docs">
-    Read Link docs
-  </LinkButton>
+  <ButtonLinkWithTooltip />
 </ComponentExample>
 
 <h3>Disabled Link</h3>
@@ -367,17 +180,7 @@
   like the link. Pass <code>title</code> to explain why it's unavailable via a tooltip.
 </p>
 <ComponentExample code={disabledLinkCode}>
-  <div class="flex flex-wrap items-center gap-3">
-    <LinkButton href="/components/link" variant="secondary" disabled>Disabled link</LinkButton>
-    <LinkButton
-      href="/components/link"
-      variant="secondary"
-      disabled
-      title="You need edit access to continue"
-    >
-      Disabled with tooltip
-    </LinkButton>
-  </div>
+  <ButtonDisabledLink />
 </ComponentExample>
 
 <h2>API Reference</h2>

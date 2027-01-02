@@ -27,7 +27,10 @@ afterEach(cleanup);
  */
 const ROOT = process.cwd();
 const DOC = readFileSync(join(ROOT, 'src/lib/docs/ButtonGroupDoc.svelte'), 'utf8');
-const SNIPPETS = readFileSync(join(ROOT, 'src/lib/docs/button-group-snippets.js'), 'utf8');
+const SNIPPETS = readFileSync(
+  join(ROOT, 'src/lib/docs/demos/button-group/SplitButton.svelte'),
+  'utf8'
+);
 /** Markup only: the <script> block holds the code constants. */
 const MARKUP = DOC.slice(DOC.indexOf('</script>') + '</script>'.length);
 
@@ -114,7 +117,8 @@ describe('ButtonGroup — snippets are runnable', () => {
   });
 
   it('the demo snippet is the single source for hero, Usage and Split button', () => {
-    // One string feeds three panels, so they can never drift apart.
+    // One demo file feeds three panels, so they can never drift apart.
+    expect(DOC).toContain("import demoSnippet from './demos/button-group/SplitButton.svelte?raw';");
     expect(DOC).toContain('const heroCode = demoSnippet;');
     expect(DOC).toContain('const usageCode = demoSnippet;');
     expect(DOC).toContain('const splitCode = demoSnippet;');

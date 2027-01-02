@@ -21,12 +21,14 @@
     clearLabel = 'Clear selection',
     showOptionsLabel = 'Show options',
     placeholder = undefined,
+    id = undefined,
     class: klass = '',
     className = '',
     ...rest
   } = $props();
 
   const ctx = getContext('kumo-combobox') ?? { size: 'base', hasError: false };
+  const field = getContext('field') ?? null;
   const iconStyles = $derived(KUMO_COMBOBOX_TRIGGER_INPUT_ICONS[ctx.size] ?? KUMO_COMBOBOX_TRIGGER_INPUT_ICONS.base);
   // The caret trigger is also registered as a fallback anchor (see
   // ComboboxTriggerValue — bits-ui Trigger doesn't set triggerNode itself).
@@ -35,6 +37,21 @@
   let caretEl = $state(null);
   $effect(() => {
     if (caretEl) ctx.registerAnchor?.(caretEl);
+  });
+
+  // Keep the closed input showing an externally-provided/initial value. The
+  // bits-ui input only fills itself after an in-popup selection, so an initial
+  // `value` (e.g. the disabled demo) otherwise leaves the placeholder visible.
+  let inputEl = $state(null);
+  $effect(() => {
+    const selected = ctx.selectedValues;
+    const el = inputEl;
+    if (!el || ctx.multiple || document.activeElement === el) return;
+    const text = selected == null || selected === '' ? '' : (ctx.valueTextFor?.(selected) ?? '');
+    if (el.value !== text) {
+      const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set;
+      setter.call(el, text);
+    }
   });
   const wrapperClasses = $derived(
     cn(
@@ -61,6 +78,12 @@
       iconStyles.clearRight,
     ),
   );
+  const hasClearable = $derived.by(() => {
+    const selected = ctx.selectedValues;
+    const hasValue = Array.isArray(selected) ? selected.length > 0 : selected != null && selected !== '';
+    return hasValue || Boolean(ctx.inputValue);
+  });
+  const clearDisabled = $derived(Boolean(ctx.disabled) || !hasClearable);
 
   const triggerClasses = $derived(
     cn(
@@ -89,6 +112,9 @@
 
 <div class={wrapperClasses} data-kumo-component="Combobox" data-kumo-part="trigger-input" data-kumo-cb-root={ctx.id ?? ''}>
   <BitsCombobox.Input
+    bind:ref={inputEl}
+    id={id ?? field?.id}
+    aria-describedby={rest['aria-describedby'] ?? field?.describedBy}
     {...rest}
     {placeholder}
     class={inputClasses}
@@ -101,6 +127,8 @@
     aria-label={clearLabel}
     data-kumo-component="Combobox"
     data-kumo-part="clear"
+    data-disabled={clearDisabled ? '' : undefined}
+    disabled={clearDisabled}
     class={clearClasses}
     onclick={handleClear}
   >

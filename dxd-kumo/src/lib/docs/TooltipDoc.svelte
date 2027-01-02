@@ -1,11 +1,15 @@
 <script>
-  import Tooltip from '../custom/Tooltip.svelte';
-  import TooltipProvider from '../custom/TooltipProvider.svelte';
-  import Button from '../custom/Button.svelte';
-  import Icon from '../custom/Icon.svelte';
   import Snippet from './Snippet.svelte';
   import PropsTable from './PropsTable.svelte';
   import ComponentExample from './ComponentExample.svelte';
+  import TooltipBasic from './demos/tooltip/Basic.svelte';
+  import TooltipMultipleTooltips from './demos/tooltip/MultipleTooltips.svelte';
+  import TooltipLongContent from './demos/tooltip/LongContent.svelte';
+  import TooltipDelayControl from './demos/tooltip/DelayControl.svelte';
+  import basicCode from './demos/tooltip/Basic.svelte?raw';
+  import multipleCode from './demos/tooltip/MultipleTooltips.svelte?raw';
+  import longContentCode from './demos/tooltip/LongContent.svelte?raw';
+  import delayCode from './demos/tooltip/DelayControl.svelte?raw';
 
   // Hash routing owns `location.hash`, so a plain `href="#tooltipprovider"`
   // would be read as a route and land on the Stub fallback. In-page jumps are
@@ -31,111 +35,9 @@
 
 <Tooltip content="Tooltip text" {child} />`;
 
-  const basicCode = `<script>
-  import { Button, Icon, Tooltip, TooltipProvider } from '@dxd/kumo';
-<\/script>
 
-{#snippet plusIcon()}
-  <Icon name="plus" size={16} />
-{/snippet}
 
-{#snippet child({ props })}
-  <Button {...props} shape="square" icon={plusIcon} aria-label="Add new item" />
-{/snippet}
 
-<TooltipProvider>
-  <Tooltip content="Add new item" {child} />
-</TooltipProvider>`;
-
-  const multipleCode = `<script>
-  import { Button, Icon, Tooltip } from '@dxd/kumo';
-<\/script>
-
-{#snippet plusIcon()}
-  <Icon name="plus" size={16} />
-{/snippet}
-
-{#snippet translateIcon()}
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="16"
-    height="16"
-    viewBox="0 0 256 256"
-    fill="none"
-    stroke="currentColor"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-    stroke-width="16"
-    aria-hidden="true"
-  >
-    <polyline points="240 216 184 104 128 216" />
-    <line x1="144" y1="184" x2="224" y2="184" />
-    <line x1="96" y1="32" x2="96" y2="56" />
-    <line x1="32" y1="56" x2="160" y2="56" />
-    <path d="M128,56a96,96,0,0,1-96,96" />
-    <path d="M69.47,88A96,96,0,0,0,160,152" />
-  </svg>
-{/snippet}
-
-{#snippet addChild({ props })}
-  <Button {...props} shape="square" icon={plusIcon} aria-label="Add" />
-{/snippet}
-
-{#snippet languageChild({ props })}
-  <Button {...props} shape="square" icon={translateIcon} aria-label="Change language" />
-{/snippet}
-
-<div class="flex flex-wrap gap-2">
-  <Tooltip content="Add" child={addChild} />
-  <Tooltip content="Change language" child={languageChild} />
-</div>`;
-
-  const longContentCode = `<script>
-  import { Button, Tooltip } from '@dxd/kumo';
-
-  const longContent =
-    'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco.';
-<\/script>
-
-{#snippet leftChild({ props })}
-  <Button {...props} variant="secondary">Near left edge</Button>
-{/snippet}
-
-{#snippet centerChild({ props })}
-  <Button {...props} variant="secondary">Centered</Button>
-{/snippet}
-
-{#snippet rightChild({ props })}
-  <Button {...props} variant="secondary">Near right edge</Button>
-{/snippet}
-
-<div class="flex w-full flex-wrap justify-between gap-2">
-  <Tooltip content={longContent} side="bottom" child={leftChild} />
-  <Tooltip content={longContent} side="bottom" child={centerChild} />
-  <Tooltip content={longContent} side="bottom" child={rightChild} />
-</div>`;
-
-  const delayCode = `<script>
-  import { Button, Tooltip } from '@dxd/kumo';
-<\/script>
-
-{#snippet slowChild({ props })}
-  <Button {...props} variant="secondary">1s open delay</Button>
-{/snippet}
-
-{#snippet lingerChild({ props })}
-  <Button {...props} variant="secondary">500ms close delay</Button>
-{/snippet}
-
-{#snippet instantChild({ props })}
-  <Button {...props} variant="secondary">Instant + 1s close</Button>
-{/snippet}
-
-<div class="flex flex-wrap gap-4">
-  <Tooltip content="Opens after 1 second" delay={1000} child={slowChild} />
-  <Tooltip content="Stays open 500ms after leaving" closeDelay={500} child={lingerChild} />
-  <Tooltip content="Instant open, stays 1s" delay={0} closeDelay={1000} child={instantChild} />
-</div>`;
 
   const providerCode = `<script>
   import { Button, Icon, Tooltip, TooltipProvider } from '@dxd/kumo';
@@ -157,48 +59,13 @@
   </Tooltip>
 </TooltipProvider>`;
 
-  const longContent =
-    'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco.';
 </script>
-
-{#snippet plusIcon()}
-  <Icon name="plus" size={16} />
-{/snippet}
-
-{#snippet translateIcon()}
-  <!-- Phosphor Translate regular icon (multi-element, not in ICON_PATHS) -->
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="16"
-    height="16"
-    viewBox="0 0 256 256"
-    fill="none"
-    stroke="currentColor"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-    stroke-width="16"
-    aria-hidden="true"
-  >
-    <polyline points="240 216 184 104 128 216" />
-    <line x1="144" y1="184" x2="224" y2="184" />
-    <line x1="96" y1="32" x2="96" y2="56" />
-    <line x1="32" y1="56" x2="160" y2="56" />
-    <path d="M128,56a96,96,0,0,1-96,96" />
-    <path d="M69.47,88A96,96,0,0,0,160,152" />
-  </svg>
-{/snippet}
 
 <h1>Tooltip</h1>
 <p>A popup that displays information related to an element when it receives keyboard focus or hover.</p>
 
 <ComponentExample code={basicCode}>
-  <TooltipProvider>
-    <Tooltip content="Add new item">
-      {#snippet child({ props })}
-        <Button {...props} shape="square" icon={plusIcon} aria-label="Add new item" />
-      {/snippet}
-    </Tooltip>
-  </TooltipProvider>
+  <TooltipBasic />
 </ComponentExample>
 
 <h2>Installation</h2>
@@ -225,31 +92,12 @@
 
 <h3>Basic Tooltip</h3>
 <ComponentExample code={basicCode}>
-  <TooltipProvider>
-    <Tooltip content="Add">
-      {#snippet child({ props })}
-        <Button {...props} shape="square" icon={plusIcon} aria-label="Add" />
-      {/snippet}
-    </Tooltip>
-  </TooltipProvider>
+  <TooltipBasic />
 </ComponentExample>
 
 <h3>Multiple Tooltips</h3>
 <ComponentExample code={multipleCode}>
-  <TooltipProvider>
-    <div class="flex flex-wrap gap-2">
-      <Tooltip content="Add">
-        {#snippet child({ props })}
-          <Button {...props} shape="square" icon={plusIcon} aria-label="Add" />
-        {/snippet}
-      </Tooltip>
-      <Tooltip content="Change language">
-        {#snippet child({ props })}
-          <Button {...props} shape="square" icon={translateIcon} aria-label="Change language" />
-        {/snippet}
-      </Tooltip>
-    </div>
-  </TooltipProvider>
+  <TooltipMultipleTooltips />
 </ComponentExample>
 
 <h3>Long Content / Overflow</h3>
@@ -259,25 +107,7 @@
   edge buttons to see the tooltip wrap instead of overflowing the viewport.
 </p>
 <ComponentExample code={longContentCode}>
-  <TooltipProvider>
-    <div class="flex w-full flex-wrap justify-between gap-2">
-      <Tooltip content={longContent} side="bottom">
-        {#snippet child({ props })}
-          <Button {...props} variant="secondary">Near left edge</Button>
-        {/snippet}
-      </Tooltip>
-      <Tooltip content={longContent} side="bottom">
-        {#snippet child({ props })}
-          <Button {...props} variant="secondary">Centered</Button>
-        {/snippet}
-      </Tooltip>
-      <Tooltip content={longContent} side="bottom">
-        {#snippet child({ props })}
-          <Button {...props} variant="secondary">Near right edge</Button>
-        {/snippet}
-      </Tooltip>
-    </div>
-  </TooltipProvider>
+  <TooltipLongContent />
 </ComponentExample>
 
 <h3>Delay Control</h3>
@@ -287,25 +117,7 @@
   (default: 0ms).
 </p>
 <ComponentExample code={delayCode}>
-  <TooltipProvider>
-    <div class="flex flex-wrap gap-4">
-      <Tooltip content="Opens after 1 second" delay={1000}>
-        {#snippet child({ props })}
-          <Button {...props} variant="secondary">1s open delay</Button>
-        {/snippet}
-      </Tooltip>
-      <Tooltip content="Stays open 500ms after leaving" closeDelay={500}>
-        {#snippet child({ props })}
-          <Button {...props} variant="secondary">500ms close delay</Button>
-        {/snippet}
-      </Tooltip>
-      <Tooltip content="Instant open, stays 1s" delay={0} closeDelay={1000}>
-        {#snippet child({ props })}
-          <Button {...props} variant="secondary">Instant + 1s close</Button>
-        {/snippet}
-      </Tooltip>
-    </div>
-  </TooltipProvider>
+  <TooltipDelayControl />
 </ComponentExample>
 
 <h2 id="tooltipprovider">TooltipProvider</h2>

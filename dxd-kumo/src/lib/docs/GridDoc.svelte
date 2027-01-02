@@ -1,10 +1,29 @@
 <script>
-  import Grid from '../custom/Grid.svelte';
-  import Text from '../custom/Text.svelte';
-  import LayerCard from '../custom/LayerCard.svelte';
   import ComponentExample from './ComponentExample.svelte';
   import PropsTable from './PropsTable.svelte';
   import Snippet from './Snippet.svelte';
+  import GridHero from './demos/grid/Hero.svelte';
+  import GridTwoUp from './demos/grid/TwoUp.svelte';
+  import GridThreeUp from './demos/grid/ThreeUp.svelte';
+  import GridFourUp from './demos/grid/FourUp.svelte';
+  import GridTwoOne from './demos/grid/TwoOne.svelte';
+  import GridOneTwo from './demos/grid/OneTwo.svelte';
+  import GridGapNone from './demos/grid/GapNone.svelte';
+  import GridGapSm from './demos/grid/GapSm.svelte';
+  import GridGapBase from './demos/grid/GapBase.svelte';
+  import GridGapLg from './demos/grid/GapLg.svelte';
+  import GridMobileDivider from './demos/grid/MobileDivider.svelte';
+  import heroCode from './demos/grid/Hero.svelte?raw';
+  import twoUpCode from './demos/grid/TwoUp.svelte?raw';
+  import threeUpCode from './demos/grid/ThreeUp.svelte?raw';
+  import fourUpCode from './demos/grid/FourUp.svelte?raw';
+  import twoOneCode from './demos/grid/TwoOne.svelte?raw';
+  import oneTwoCode from './demos/grid/OneTwo.svelte?raw';
+  import gapNoneCode from './demos/grid/GapNone.svelte?raw';
+  import gapSmCode from './demos/grid/GapSm.svelte?raw';
+  import gapBaseCode from './demos/grid/GapBase.svelte?raw';
+  import gapLgCode from './demos/grid/GapLg.svelte?raw';
+  import mobileDividerCode from './demos/grid/MobileDivider.svelte?raw';
 
   const installCode = `import { Grid, GridItem } from '@dxd/kumo';
 // granular entry point
@@ -14,40 +33,8 @@ import { Grid, GridItem } from '@dxd/kumo/components/grid';`;
 <h1>Grid</h1>
 <p>A responsive grid layout component for organizing content into columns.</p>
 
-<ComponentExample
-  code={`<script>
-  import { Grid, LayerCard, Text } from '@dxd/kumo';
-<\/script>
-
-<Grid variant="2up" gap="base">
-  <Grid item variant="2up">
-    <LayerCard class="rounded-lg p-4 overflow-visible">
-      <Text bold>Item 1</Text>
-      <Text variant="secondary">First grid item</Text>
-    </LayerCard>
-  </Grid>
-  <Grid item variant="2up">
-    <LayerCard class="rounded-lg p-4 overflow-visible">
-      <Text bold>Item 2</Text>
-      <Text variant="secondary">Second grid item</Text>
-    </LayerCard>
-  </Grid>
-</Grid>`}
-  controlled={false}>
-  <Grid variant="2up" gap="base">
-    <Grid item variant="2up">
-      <LayerCard class="rounded-lg p-4 overflow-visible">
-        <Text bold>Item 1</Text>
-        <Text variant="secondary">First grid item</Text>
-      </LayerCard>
-    </Grid>
-    <Grid item variant="2up">
-      <LayerCard class="rounded-lg p-4 overflow-visible">
-        <Text bold>Item 2</Text>
-        <Text variant="secondary">Second grid item</Text>
-      </LayerCard>
-    </Grid>
-  </Grid>
+<ComponentExample code={heroCode}>
+  <GridHero />
 </ComponentExample>
 
 <h2>Installation</h2>
@@ -57,173 +44,60 @@ import { Grid, GridItem } from '@dxd/kumo/components/grid';`;
 <p>The Grid component supports multiple column layouts that adapt responsively across breakpoints.</p>
 
 <p class="mt-6 mb-2 font-mono text-sm font-semibold text-kumo-strong"><code>variant="2up"</code></p>
-<ComponentExample
-  code={`<script>
-  import { Grid, LayerCard, Text } from '@dxd/kumo';
-<\/script>
-
-<Grid variant="2up" gap="sm">
-  <Grid item variant="2up"><LayerCard class="rounded-lg p-4 text-center overflow-visible"><Text>1</Text></LayerCard></Grid>
-  <Grid item variant="2up"><LayerCard class="rounded-lg p-4 text-center overflow-visible"><Text>2</Text></LayerCard></Grid>
-</Grid>`}
-  controlled={false}>
-  <Grid variant="2up" gap="sm">
-    <Grid item variant="2up"><LayerCard class="rounded-lg p-4 text-center overflow-visible"><Text>1</Text></LayerCard></Grid>
-    <Grid item variant="2up"><LayerCard class="rounded-lg p-4 text-center overflow-visible"><Text>2</Text></LayerCard></Grid>
-  </Grid>
+<ComponentExample code={twoUpCode}>
+  <GridTwoUp />
 </ComponentExample>
 
 <p class="mt-6 mb-2 font-mono text-sm font-semibold text-kumo-strong"><code>variant="3up"</code></p>
-<ComponentExample code={`<script>
-  import { Grid, LayerCard, Text } from '@dxd/kumo';
-<\/script>
-
-<Grid variant="3up" gap="sm">
-  <Grid item variant="3up"><LayerCard class="rounded-lg p-4 text-center"><Text>1</Text></LayerCard></Grid>
-  <Grid item variant="3up"><LayerCard class="rounded-lg p-4 text-center"><Text>2</Text></LayerCard></Grid>
-  <Grid item variant="3up"><LayerCard class="rounded-lg p-4 text-center"><Text>3</Text></LayerCard></Grid>
-</Grid>`}>
-  <Grid variant="3up" gap="sm">
-    <Grid item variant="3up"><LayerCard class="rounded-lg p-4 text-center"><Text>1</Text></LayerCard></Grid>
-    <Grid item variant="3up"><LayerCard class="rounded-lg p-4 text-center"><Text>2</Text></LayerCard></Grid>
-    <Grid item variant="3up"><LayerCard class="rounded-lg p-4 text-center"><Text>3</Text></LayerCard></Grid>
-  </Grid>
+<ComponentExample code={threeUpCode}>
+  <GridThreeUp />
 </ComponentExample>
 
 <p class="mt-6 mb-2 font-mono text-sm font-semibold text-kumo-strong"><code>variant="4up"</code></p>
-<ComponentExample code={`<script>
-  import { Grid, LayerCard, Text } from '@dxd/kumo';
-<\/script>
-
-<Grid variant="4up" gap="sm">
-  <Grid item variant="4up"><LayerCard class="rounded-lg p-4 text-center"><Text>1</Text></LayerCard></Grid>
-  <Grid item variant="4up"><LayerCard class="rounded-lg p-4 text-center"><Text>2</Text></LayerCard></Grid>
-  <Grid item variant="4up"><LayerCard class="rounded-lg p-4 text-center"><Text>3</Text></LayerCard></Grid>
-  <Grid item variant="4up"><LayerCard class="rounded-lg p-4 text-center"><Text>4</Text></LayerCard></Grid>
-</Grid>`}>
-  <Grid variant="4up" gap="sm">
-    <Grid item variant="4up"><LayerCard class="rounded-lg p-4 text-center"><Text>1</Text></LayerCard></Grid>
-    <Grid item variant="4up"><LayerCard class="rounded-lg p-4 text-center"><Text>2</Text></LayerCard></Grid>
-    <Grid item variant="4up"><LayerCard class="rounded-lg p-4 text-center"><Text>3</Text></LayerCard></Grid>
-    <Grid item variant="4up"><LayerCard class="rounded-lg p-4 text-center"><Text>4</Text></LayerCard></Grid>
-  </Grid>
+<ComponentExample code={fourUpCode}>
+  <GridFourUp />
 </ComponentExample>
 
 <h2>Asymmetric Layouts</h2>
 <p>Use asymmetric variants for sidebar/main content layouts.</p>
 
 <p class="mt-6 mb-2 font-mono text-sm font-semibold text-kumo-strong"><code>variant="2-1"</code></p>
-<ComponentExample code={`<script>
-  import { Grid, LayerCard, Text } from '@dxd/kumo';
-<\/script>
-
-<Grid variant="2-1" gap="base">
-  <Grid item variant="2-1"><LayerCard class="rounded-lg p-4"><Text bold>Two-thirds</Text><Text variant="secondary">66% width</Text></LayerCard></Grid>
-  <Grid item variant="2-1"><LayerCard class="rounded-lg p-4"><Text bold>One-third</Text><Text variant="secondary">33% width</Text></LayerCard></Grid>
-</Grid>`}>
-  <Grid variant="2-1" gap="base">
-    <Grid item variant="2-1"><LayerCard class="rounded-lg p-4"><Text bold>Two-thirds</Text><Text variant="secondary">66% width</Text></LayerCard></Grid>
-    <Grid item variant="2-1"><LayerCard class="rounded-lg p-4"><Text bold>One-third</Text><Text variant="secondary">33% width</Text></LayerCard></Grid>
-  </Grid>
+<ComponentExample code={twoOneCode}>
+  <GridTwoOne />
 </ComponentExample>
 
 <p class="mt-6 mb-2 font-mono text-sm font-semibold text-kumo-strong"><code>variant="1-2"</code></p>
-<ComponentExample code={`<script>
-  import { Grid, LayerCard, Text } from '@dxd/kumo';
-<\/script>
-
-<Grid variant="1-2" gap="base">
-  <Grid item variant="1-2"><LayerCard class="rounded-lg p-4"><Text bold>One-third</Text><Text variant="secondary">33% width</Text></LayerCard></Grid>
-  <Grid item variant="1-2"><LayerCard class="rounded-lg p-4"><Text bold>Two-thirds</Text><Text variant="secondary">66% width</Text></LayerCard></Grid>
-</Grid>`}>
-  <Grid variant="1-2" gap="base">
-    <Grid item variant="1-2"><LayerCard class="rounded-lg p-4"><Text bold>One-third</Text><Text variant="secondary">33% width</Text></LayerCard></Grid>
-    <Grid item variant="1-2"><LayerCard class="rounded-lg p-4"><Text bold>Two-thirds</Text><Text variant="secondary">66% width</Text></LayerCard></Grid>
-  </Grid>
+<ComponentExample code={oneTwoCode}>
+  <GridOneTwo />
 </ComponentExample>
 
 <h2>Gap Sizes</h2>
 <p>Control the spacing between grid items with the gap prop.</p>
 
 <p class="mt-6 mb-2 font-mono text-sm font-semibold text-kumo-strong"><code>gap="none"</code></p>
-<ComponentExample code={`<script>
-  import { Grid, LayerCard, Text } from '@dxd/kumo';
-<\/script>
-
-<Grid variant="2up" gap="none">
-  <Grid item variant="2up"><LayerCard class="rounded-lg p-4 text-center"><Text>none</Text></LayerCard></Grid>
-  <Grid item variant="2up"><LayerCard class="rounded-lg p-4 text-center"><Text>gap-0</Text></LayerCard></Grid>
-</Grid>`}>
-  <Grid variant="2up" gap="none">
-    <Grid item variant="2up"><LayerCard class="rounded-lg p-4 text-center"><Text>none</Text></LayerCard></Grid>
-    <Grid item variant="2up"><LayerCard class="rounded-lg p-4 text-center"><Text>gap-0</Text></LayerCard></Grid>
-  </Grid>
+<ComponentExample code={gapNoneCode}>
+  <GridGapNone />
 </ComponentExample>
 
 <p class="mt-6 mb-2 font-mono text-sm font-semibold text-kumo-strong"><code>gap="sm"</code></p>
-<ComponentExample code={`<script>
-  import { Grid, LayerCard, Text } from '@dxd/kumo';
-<\/script>
-
-<Grid variant="2up" gap="sm">
-  <Grid item variant="2up"><LayerCard class="rounded-lg p-4 text-center"><Text>sm</Text></LayerCard></Grid>
-  <Grid item variant="2up"><LayerCard class="rounded-lg p-4 text-center"><Text>gap-3</Text></LayerCard></Grid>
-</Grid>`}>
-  <Grid variant="2up" gap="sm">
-    <Grid item variant="2up"><LayerCard class="rounded-lg p-4 text-center"><Text>sm</Text></LayerCard></Grid>
-    <Grid item variant="2up"><LayerCard class="rounded-lg p-4 text-center"><Text>gap-3</Text></LayerCard></Grid>
-  </Grid>
+<ComponentExample code={gapSmCode}>
+  <GridGapSm />
 </ComponentExample>
 
 <p class="mt-6 mb-2 font-mono text-sm font-semibold text-kumo-strong"><code>gap="base"</code></p>
-<ComponentExample code={`<script>
-  import { Grid, LayerCard, Text } from '@dxd/kumo';
-<\/script>
-
-<Grid variant="2up" gap="base">
-  <Grid item variant="2up"><LayerCard class="rounded-lg p-4 text-center"><Text>base</Text></LayerCard></Grid>
-  <Grid item variant="2up"><LayerCard class="rounded-lg p-4 text-center"><Text>default</Text></LayerCard></Grid>
-</Grid>`}>
-  <Grid variant="2up" gap="base">
-    <Grid item variant="2up"><LayerCard class="rounded-lg p-4 text-center"><Text>base</Text></LayerCard></Grid>
-    <Grid item variant="2up"><LayerCard class="rounded-lg p-4 text-center"><Text>default</Text></LayerCard></Grid>
-  </Grid>
+<ComponentExample code={gapBaseCode}>
+  <GridGapBase />
 </ComponentExample>
 
 <p class="mt-6 mb-2 font-mono text-sm font-semibold text-kumo-strong"><code>gap="lg"</code></p>
-<ComponentExample code={`<script>
-  import { Grid, LayerCard, Text } from '@dxd/kumo';
-<\/script>
-
-<Grid variant="2up" gap="lg">
-  <Grid item variant="2up"><LayerCard class="rounded-lg p-4 text-center"><Text>lg</Text></LayerCard></Grid>
-  <Grid item variant="2up"><LayerCard class="rounded-lg p-4 text-center"><Text>gap-8</Text></LayerCard></Grid>
-</Grid>`}>
-  <Grid variant="2up" gap="lg">
-    <Grid item variant="2up"><LayerCard class="rounded-lg p-4 text-center"><Text>lg</Text></LayerCard></Grid>
-    <Grid item variant="2up"><LayerCard class="rounded-lg p-4 text-center"><Text>gap-8</Text></LayerCard></Grid>
-  </Grid>
+<ComponentExample code={gapLgCode}>
+  <GridGapLg />
 </ComponentExample>
 
 <h2>Mobile Dividers</h2>
 <p>Add dividers between items on mobile with the <code>mobileDivider</code> prop (only works with the <code>4up</code> variant).</p>
-<ComponentExample
-  code={`<script>
-  import { Grid, LayerCard, Text } from '@dxd/kumo';
-<\/script>
-
-<Grid variant="4up" gap="sm" mobileDivider>
-  <Grid item variant="4up"><LayerCard class="rounded-lg p-4 text-center"><Text>1</Text></LayerCard></Grid>
-  <Grid item variant="4up"><LayerCard class="rounded-lg p-4 text-center"><Text>2</Text></LayerCard></Grid>
-  <Grid item variant="4up"><LayerCard class="rounded-lg p-4 text-center"><Text>3</Text></LayerCard></Grid>
-  <Grid item variant="4up"><LayerCard class="rounded-lg p-4 text-center"><Text>4</Text></LayerCard></Grid>
-</Grid>`}>
-  <Grid variant="4up" gap="sm" mobileDivider>
-    <Grid item variant="4up"><LayerCard class="rounded-lg p-4 text-center"><Text>1</Text></LayerCard></Grid>
-    <Grid item variant="4up"><LayerCard class="rounded-lg p-4 text-center"><Text>2</Text></LayerCard></Grid>
-    <Grid item variant="4up"><LayerCard class="rounded-lg p-4 text-center"><Text>3</Text></LayerCard></Grid>
-    <Grid item variant="4up"><LayerCard class="rounded-lg p-4 text-center"><Text>4</Text></LayerCard></Grid>
-  </Grid>
+<ComponentExample code={mobileDividerCode}>
+  <GridMobileDivider />
 </ComponentExample>
 
 <h2>All Variants</h2>

@@ -41,6 +41,7 @@ afterEach(cleanup);
 
 const ROOT = process.cwd();
 const DOC = readFileSync(join(ROOT, 'src/lib/docs/DatePickerDoc.svelte'), 'utf8');
+const DEMO_DIR = join(ROOT, 'src/lib/docs/demos/date-picker');
 /** Markup only: the <script> block holds the code constants. */
 const MARKUP = DOC.slice(DOC.lastIndexOf('</script>') + '</script>'.length);
 
@@ -117,14 +118,14 @@ describe('DatePicker — every example shows its own code', () => {
     const idx = MARKUP.indexOf('Date Range with Presets');
     const block = MARKUP.slice(idx, MARKUP.indexOf('Disabled Dates with Usage Limits'));
     expect(block).toContain('code={presetsCode}');
-    expect(DOC).toContain("label: 'Last 7 days'");
+    expect(readFileSync(join(DEMO_DIR, 'Presets.svelte'), 'utf8')).toContain("label: 'Last 7 days'");
   });
 
   it('the range-with-popover example uses range mode', () => {
-    const m = DOC.match(/const rangePopoverCode = `([\s\S]*?)`;/);
-    expect(m, 'rangePopoverCode missing').toBeTruthy();
-    expect(m[1]).toContain('mode="range"');
-    expect(m[1]).toContain('numberOfMonths={2}');
+    const src = readFileSync(join(DEMO_DIR, 'RangePopover.svelte'), 'utf8');
+    expect(src, 'RangePopover.svelte missing').toBeTruthy();
+    expect(src).toContain('mode="range"');
+    expect(src).toContain('numberOfMonths={2}');
   });
 });
 

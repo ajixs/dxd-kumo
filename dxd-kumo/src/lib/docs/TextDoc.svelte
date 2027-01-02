@@ -3,65 +3,11 @@
   import PropsTable from './PropsTable.svelte';
   import Snippet from './Snippet.svelte';
   import Text from '../custom/Text.svelte';
+  import TextVariants from './demos/text/Variants.svelte';
+  import TextTruncate from './demos/text/Truncate.svelte';
+  import variantsCode from './demos/text/Variants.svelte?raw';
+  import truncateCode from './demos/text/Truncate.svelte?raw';
 
-  const variantsCode = `<script>
-  import { Text } from "@dxd/kumo";
-<\/script>
-
-<div class="grid w-full grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-  <div class="flex flex-col justify-end gap-1 rounded-lg border border-kumo-hairline bg-kumo-base p-4">
-    <Text variant="heading">Heading</Text>
-    <Text variant="mono-secondary">text-lg (16px)</Text>
-  </div>
-  <div class="flex flex-col justify-end gap-1 rounded-lg border border-kumo-hairline bg-kumo-base p-4">
-    <Text variant="heading" size="lg" as="h2">Heading large</Text>
-    <Text variant="mono-secondary">text-xl (20px)</Text>
-  </div>
-  <div class="flex flex-col justify-end gap-1 rounded-lg border border-kumo-hairline bg-kumo-base p-4">
-    <Text>Body</Text>
-    <Text variant="mono-secondary">text-base (14px)</Text>
-  </div>
-  <div class="flex flex-col justify-end gap-1 rounded-lg border border-kumo-hairline bg-kumo-base p-4">
-    <Text bold>Body bold</Text>
-    <Text variant="mono-secondary">text-base (14px)</Text>
-  </div>
-  <div class="flex flex-col justify-end gap-1 rounded-lg border border-kumo-hairline bg-kumo-base p-4">
-    <Text size="lg">Body lg</Text>
-    <Text variant="mono-secondary">text-lg (16px)</Text>
-  </div>
-  <div class="flex flex-col justify-end gap-1 rounded-lg border border-kumo-hairline bg-kumo-base p-4">
-    <Text size="sm">Body sm</Text>
-    <Text variant="mono-secondary">text-sm (13px)</Text>
-  </div>
-  <div class="flex flex-col justify-end gap-1 rounded-lg border border-kumo-hairline bg-kumo-base p-4">
-    <Text size="xs">Body xs</Text>
-    <Text variant="mono-secondary">text-xs (12px)</Text>
-  </div>
-  <div class="flex flex-col justify-end gap-1 rounded-lg border border-kumo-hairline bg-kumo-base p-4">
-    <Text variant="secondary">Body secondary</Text>
-    <Text variant="mono-secondary">text-base (14px)</Text>
-  </div>
-  <div class="flex flex-col justify-end gap-1 rounded-lg border border-kumo-hairline bg-kumo-base p-4">
-    <Text variant="mono">Monospace</Text>
-    <Text variant="mono-secondary">text-sm (13px)</Text>
-  </div>
-  <div class="flex flex-col justify-end gap-1 rounded-lg border border-kumo-hairline bg-kumo-base p-4">
-    <Text variant="mono" size="lg">Monospace lg</Text>
-    <Text variant="mono-secondary">text-base (14px)</Text>
-  </div>
-  <div class="flex flex-col justify-end gap-1 rounded-lg border border-kumo-hairline bg-kumo-base p-4">
-    <Text variant="mono-secondary">Monospace secondary</Text>
-    <Text variant="mono-secondary">text-sm (13px)</Text>
-  </div>
-  <div class="flex flex-col justify-end gap-1 rounded-lg border border-kumo-hairline bg-kumo-base p-4">
-    <Text variant="success">Success</Text>
-    <Text variant="mono-secondary">text-base (14px)</Text>
-  </div>
-  <div class="flex flex-col justify-end gap-1 rounded-lg border border-kumo-hairline bg-kumo-base p-4">
-    <Text variant="error">Error</Text>
-    <Text variant="mono-secondary">text-base (14px)</Text>
-  </div>
-</div>`;
 
   const barrelCode = `<script>
   import { Text } from "@dxd/kumo";
@@ -111,76 +57,13 @@
 
 <!-- Doesn't compile: heading variants take no bold or size -->
 <Text variant="heading1" as="h1" bold>Heading 1</Text>`;
-  const truncateCode = `<script>
-  import { Text } from "@dxd/kumo";
-<\/script>
-
-<div class="w-64 rounded-lg border border-kumo-hairline bg-kumo-base p-4">
-  <Text truncate>
-    This is a long piece of text that will be truncated with an ellipsis
-    when it overflows its container.
-  </Text>
-</div>`;
 </script>
 
 <h1>Text</h1>
 <p>A typography component for various heading and copy styles.</p>
 
-<ComponentExample code={variantsCode} controlled>
-  <div class="grid w-full grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-    <div class="flex flex-col justify-end gap-1 rounded-lg border border-kumo-hairline bg-kumo-base p-4">
-      <Text variant="heading">Heading</Text>
-      <Text variant="mono-secondary">text-lg (16px)</Text>
-    </div>
-    <div class="flex flex-col justify-end gap-1 rounded-lg border border-kumo-hairline bg-kumo-base p-4">
-      <Text variant="heading" size="lg" as="h2">Heading large</Text>
-      <Text variant="mono-secondary">text-xl (20px)</Text>
-    </div>
-    <div class="flex flex-col justify-end gap-1 rounded-lg border border-kumo-hairline bg-kumo-base p-4">
-      <Text>Body</Text>
-      <Text variant="mono-secondary">text-base (14px)</Text>
-    </div>
-    <div class="flex flex-col justify-end gap-1 rounded-lg border border-kumo-hairline bg-kumo-base p-4">
-      <Text bold>Body bold</Text>
-      <Text variant="mono-secondary">text-base (14px)</Text>
-    </div>
-    <div class="flex flex-col justify-end gap-1 rounded-lg border border-kumo-hairline bg-kumo-base p-4">
-      <Text size="lg">Body lg</Text>
-      <Text variant="mono-secondary">text-lg (16px)</Text>
-    </div>
-    <div class="flex flex-col justify-end gap-1 rounded-lg border border-kumo-hairline bg-kumo-base p-4">
-      <Text size="sm">Body sm</Text>
-      <Text variant="mono-secondary">text-sm (13px)</Text>
-    </div>
-    <div class="flex flex-col justify-end gap-1 rounded-lg border border-kumo-hairline bg-kumo-base p-4">
-      <Text size="xs">Body xs</Text>
-      <Text variant="mono-secondary">text-xs (12px)</Text>
-    </div>
-    <div class="flex flex-col justify-end gap-1 rounded-lg border border-kumo-hairline bg-kumo-base p-4">
-      <Text variant="secondary">Body secondary</Text>
-      <Text variant="mono-secondary">text-base (14px)</Text>
-    </div>
-    <div class="flex flex-col justify-end gap-1 rounded-lg border border-kumo-hairline bg-kumo-base p-4">
-      <Text variant="mono">Monospace</Text>
-      <Text variant="mono-secondary">text-sm (13px)</Text>
-    </div>
-    <div class="flex flex-col justify-end gap-1 rounded-lg border border-kumo-hairline bg-kumo-base p-4">
-      <Text variant="mono" size="lg">Monospace lg</Text>
-      <Text variant="mono-secondary">text-base (14px)</Text>
-    </div>
-    <div class="flex flex-col justify-end gap-1 rounded-lg border border-kumo-hairline bg-kumo-base p-4">
-      <Text variant="mono-secondary">Monospace secondary</Text>
-      <Text variant="mono-secondary">text-sm (13px)</Text>
-    </div>
-    <div class="flex flex-col justify-end gap-1 rounded-lg border border-kumo-hairline bg-kumo-base p-4">
-      <Text variant="success">Success</Text>
-      <Text variant="mono-secondary">text-base (14px)</Text>
-    </div>
-    <div class="flex flex-col justify-end gap-1 rounded-lg border border-kumo-hairline bg-kumo-base p-4">
-      <Text variant="error">Error</Text>
-      <Text variant="mono-secondary">text-base (14px)</Text>
-    </div>
-  </div>
+<ComponentExample code={variantsCode}>
+  <TextVariants />
 </ComponentExample>
 
 <h2>Installation</h2>
@@ -228,10 +111,8 @@
 
 <h2>Truncate</h2>
 <p>Use the <code>truncate</code> prop to clip overflowing text with an ellipsis. This adds <code>truncate min-w-0</code> classes, which is useful when <code>Text</code> is inside a flex or grid container.</p>
-<ComponentExample code={truncateCode} controlled>
-  <div class="w-64 rounded-lg border border-kumo-hairline bg-kumo-base p-4">
-    <Text truncate>This is a long piece of text that will be truncated with an ellipsis when it overflows its container.</Text>
-  </div>
+<ComponentExample code={truncateCode}>
+  <TextTruncate />
 </ComponentExample>
 
 <h2>API Reference</h2>

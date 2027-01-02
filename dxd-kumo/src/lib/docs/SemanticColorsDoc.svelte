@@ -1,7 +1,8 @@
 <script>
-  import Icon from '../custom/Icon.svelte';
   import Snippet from './Snippet.svelte';
   import ComponentExample from './ComponentExample.svelte';
+  import SemanticColorsStatusBanner from './demos/semantic-colors/StatusBanner.svelte';
+  import statusBannerCode from './demos/semantic-colors/StatusBanner.svelte?raw';
   import ColorTokenReference from './ColorTokenReference.svelte';
 
   const correctCode = `<div class="bg-kumo-base text-kumo-default border-kumo-hairline">
@@ -90,15 +91,6 @@ npm run check:tokens`;
 
 /* Then import it once, after @dxd/kumo/styles:
    @import './themes/my-theme.css'; */`;
-  // Upstream ColorsDemo.tsx `StatusBannerDemo`.
-  const statusBannerCode = `<script>
-  import { Icon } from '@dxd/kumo';
-<\/script>
-
-<div class="flex items-center gap-2 rounded-lg bg-kumo-danger-tint/70 p-4">
-  <Icon name="warning-fill" size="1em" class="fill-kumo-danger" />
-  <span class="text-sm text-kumo-danger">Something went wrong.</span>
-</div>`;
 
   const surfaces = [
     ['bg-kumo-canvas', 'The outermost page background — sits behind everything'],
@@ -299,10 +291,7 @@ npm run check:tokens`;
 <!-- Upstream wraps this demo in <ComponentExample demo="StatusBannerDemo">,
      which is what gives it the framed preview box. -->
 <ComponentExample code={statusBannerCode}>
-  <div class="flex items-center gap-2 rounded-lg bg-kumo-danger-tint/70 p-4">
-    <Icon name="warning-fill" size="1em" class="fill-kumo-danger" />
-    <span class="text-sm text-kumo-danger">Something went wrong.</span>
-  </div>
+  <SemanticColorsStatusBanner />
 </ComponentExample>
 
 <h3>Text Colors</h3>

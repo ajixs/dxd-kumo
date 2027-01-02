@@ -63,6 +63,7 @@
     get descriptionId() { return descId; },
     get errorId() { return errId; },
     get describedBy() { return describedBy; },
+    get hasLabel() { return hasLabelContent && !hideLabel; },
     focusControl,
   };
   setContext("field", fieldContext);
@@ -87,7 +88,7 @@
   {/if}
   {@render children?.()}
   {#if showError}
-    <p id={errId} class="text-sm leading-snug text-kumo-danger col-span-full" role="alert">
+    <p id={errId} class="text-sm leading-snug text-kumo-danger col-span-full basis-full w-0 min-w-full" role="alert">
       {#if typeof normError.message === 'function'}
         {@render normError.message()}
       {:else}
@@ -96,7 +97,7 @@
     </p>
   {/if}
   {#if !hasError && hasDescription}
-    <p id={descId} class="text-sm leading-snug text-kumo-subtle col-span-full">
+    <p id={descId} class="text-sm leading-snug text-kumo-subtle col-span-full basis-full w-0 min-w-full">
       {#if typeof description === 'function'}
         {@render description()}
       {:else}

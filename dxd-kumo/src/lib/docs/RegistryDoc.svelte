@@ -105,6 +105,7 @@ jq 'keys' /tmp/kumo-registry.json`;
 <div class="my-6 rounded-lg ring ring-kumo-hairline">
   <div class="flex flex-wrap items-center gap-3 border-b border-kumo-hairline px-4 py-3">
     <input
+      aria-label="Filter components"
       class="w-full max-w-xs rounded-md bg-kumo-control px-3 py-1.5 text-sm text-kumo-default ring ring-kumo-line outline-none focus:ring-2"
       placeholder="Filter components…"
       bind:value={filter}

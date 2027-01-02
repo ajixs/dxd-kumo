@@ -1,52 +1,32 @@
 <script>
-  import InputGroup from "../custom/InputGroup.svelte";
-  import Loader from "../custom/Loader.svelte";
-  import InputGroupAddon from "../custom/InputGroupAddon.svelte";
-  import InputGroupButton from "../custom/InputGroupButton.svelte";
-  import InputGroupInput from "../custom/InputGroupInput.svelte";
-  import InputGroupSuffix from "../custom/InputGroupSuffix.svelte";
-  import Icon from "../custom/Icon.svelte";
   import ComponentExample from "./ComponentExample.svelte";
   import Snippet from "./Snippet.svelte";
   import PropsTable from "./PropsTable.svelte";
+  import InputGroupHero from './demos/input-group/Hero.svelte';
+  import InputGroupIcon from './demos/input-group/Icon.svelte';
+  import InputGroupText from './demos/input-group/Text.svelte';
+  import InputGroupButtonDemo from './demos/input-group/Button.svelte';
+  import InputGroupButtonTooltip from './demos/input-group/ButtonTooltip.svelte';
+  import InputGroupKbd from './demos/input-group/Kbd.svelte';
+  import InputGroupLoading from './demos/input-group/Loading.svelte';
+  import InputGroupSuffixDemo from './demos/input-group/Suffix.svelte';
+  import InputGroupSizes from './demos/input-group/Sizes.svelte';
+  import InputGroupStates from './demos/input-group/States.svelte';
+  import heroCode from './demos/input-group/Hero.svelte?raw';
+  import iconCode from './demos/input-group/Icon.svelte?raw';
+  import textCode from './demos/input-group/Text.svelte?raw';
+  import buttonCode from './demos/input-group/Button.svelte?raw';
+  import tooltipBtnCode from './demos/input-group/ButtonTooltip.svelte?raw';
+  import kbdCode from './demos/input-group/Kbd.svelte?raw';
+  import loadingCode from './demos/input-group/Loading.svelte?raw';
+  import suffixCode from './demos/input-group/Suffix.svelte?raw';
+  import sizesCode from './demos/input-group/Sizes.svelte?raw';
+  import statesCode from './demos/input-group/States.svelte?raw';
 
   const barrelCode = `import { InputGroup } from "@dxd/kumo";`;
   const granularCode = `import { InputGroup } from "@dxd/kumo/components/input-group";`;
 
-  let heroValue = $state("kumo");
-  let heroStatus = $state("success");
-  let heroTimer = null;
-  function heroOnInput(e) {
-    heroValue = e.target.value;
-    clearTimeout(heroTimer);
-    if (heroValue.length > 0) {
-      heroStatus = "loading";
-      heroTimer = setTimeout(() => (heroStatus = "success"), 1500);
-    } else {
-      heroStatus = "idle";
-    }
-  }
 
-  const heroCode = `<script>
-  import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupSuffix, Loader, Icon } from "@dxd/kumo";
-  let status = $state("success");
-  let value = $state("kumo");
-  // typing -> loading (1.5s) -> success check
-<\/script>
-
-<InputGroup>
-  <InputGroupInput maxlength={20} value={value} />
-  <InputGroupSuffix>.workers.dev</InputGroupSuffix>
-  {#if status !== "idle"}
-    <InputGroupAddon align="end">
-      {#if status === "loading"}
-        <Loader />
-      {:else}
-        <Icon name="check-circle" size={18} />
-      {/if}
-    </InputGroupAddon>
-  {/if}
-</InputGroup>`;
 
   const fieldCode = `<script>
   import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput, InputGroupSuffix, Loader, Icon } from "@dxd/kumo";
@@ -70,150 +50,22 @@
   <InputGroupInput placeholder="Search..." aria-label="Search" />
 </InputGroup>`;
 
-  const iconCode = `<script>
-  import { InputGroup, InputGroupAddon, InputGroupInput, Icon } from "@dxd/kumo";
-<\/script>
 
-<InputGroup>
-  <InputGroupAddon>
-    <Icon name="magnifying-glass" size={18} />
-  </InputGroupAddon>
-  <InputGroupInput placeholder="Search..." aria-label="Search" />
-</InputGroup>`;
 
-  const textCode = `<script>
-  import { InputGroup, InputGroupAddon, InputGroupInput } from "@dxd/kumo";
-<\/script>
 
-<InputGroup>
-  <InputGroupAddon>https://</InputGroupAddon>
-  <InputGroupInput placeholder="example.com" aria-label="Website" />
-</InputGroup>
-<InputGroup>
-  <InputGroupInput placeholder="100" aria-label="Amount" />
-  <InputGroupAddon align="end">USD</InputGroupAddon>
-</InputGroup>`;
 
-  const buttonCode = `<script>
-  import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@dxd/kumo";
-  let show = $state(false);
-  let searchValue = $state("search");
-<\/script>
 
-<div class="flex flex-col gap-4">
-  <InputGroup>
-    <InputGroupInput type={show ? "text" : "password"} value="password" aria-label="Password" />
-    <InputGroupAddon align="end">
-      <InputGroupButton shape="square" aria-label={show ? "Hide password" : "Show password"} onclick={() => (show = !show)}>…</InputGroupButton>
-    </InputGroupAddon>
-  </InputGroup>
-  <InputGroup>
-    <InputGroupAddon>…</InputGroupAddon>
-    <InputGroupInput value={searchValue} oninput={(e) => (searchValue = e.target.value)} placeholder="Search" aria-label="Search" />
-    {#if searchValue}
-      <InputGroupAddon align="end">
-        <InputGroupButton shape="square" aria-label="Clear search" onclick={() => (searchValue = "")}>…</InputGroupButton>
-      </InputGroupAddon>
-    {/if}
-    <InputGroupButton variant="secondary">Search</InputGroupButton>
-  </InputGroup>
-</div>`;
 
-  let btnShow = $state(false);
-  let btnSearch = $state("search");
 
-  const tooltipBtnCode = `<script>
-  import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@dxd/kumo";
-<\/script>
 
-<InputGroup>
-  <InputGroupInput placeholder="my-worker" aria-label="Worker name" />
-  <InputGroupAddon align="end">
-    <InputGroupButton tooltip="Query language help" aria-label="Query language help">?</InputGroupButton>
-  </InputGroupAddon>
-</InputGroup>`;
 
-  const kbdCode = `<script>
-  import { InputGroup, InputGroupAddon, InputGroupInput } from "@dxd/kumo";
-<\/script>
-
-<InputGroup>
-  <InputGroupInput placeholder="Search..." aria-label="Search" />
-  <InputGroupAddon align="end"><kbd>⌘K</kbd></InputGroupAddon>
-</InputGroup>`;
-
-  const loadingCode = `<script>
-  import { InputGroup, InputGroupAddon, InputGroupInput, Loader } from "@dxd/kumo";
-<\/script>
-
-<InputGroup>
-  <InputGroupInput value="checking..." aria-label="Username" />
-  <InputGroupAddon align="end">
-    <Loader size="sm" />
-  </InputGroupAddon>
-</InputGroup>`;
-
-  const suffixCode = `<script>
-  import { InputGroup, InputGroupInput, InputGroupSuffix } from "@dxd/kumo";
-<\/script>
-
-<InputGroup label="Subdomain">
-  <InputGroupInput aria-label="Subdomain" placeholder="my-site" />
-  <InputGroupSuffix>.workers.dev</InputGroupSuffix>
-</InputGroup>`;
-
-  const sizesCode = `<script>
-  import { InputGroup, InputGroupInput } from "@dxd/kumo";
-<\/script>
-
-<InputGroup size="xs">
-  <InputGroupInput placeholder="Extra small" aria-label="Extra small" />
-</InputGroup>
-<InputGroup size="sm">
-  <InputGroupInput placeholder="Small" aria-label="Small" />
-</InputGroup>
-<InputGroup>
-  <InputGroupInput placeholder="Base (default)" aria-label="Base" />
-</InputGroup>
-<InputGroup size="lg">
-  <InputGroupInput placeholder="Large" aria-label="Large" />
-</InputGroup>`;
-
-  const statesCode = `<script>
-  import { InputGroup, InputGroupInput } from "@dxd/kumo";
-<\/script>
-
-<InputGroup label="Email" error="Please enter a valid email address">
-  <InputGroupInput placeholder="you@example.com" aria-label="Email" value="invalid-email" />
-</InputGroup>
-<InputGroup label="Username" description="3-20 characters, alphanumeric only" disabled>
-  <InputGroupInput placeholder="Choose a username" aria-label="Username" />
-</InputGroup>
-<InputGroup label="Nickname" required={false} labelTooltip="Shown on your public profile">
-  <InputGroupInput placeholder="What should we call you?" aria-label="Nickname" />
-</InputGroup>
-<InputGroup label="Bio" description="Tell us a little about yourself" error={ { message: "Bio is required", match: true } }>
-  <InputGroupInput placeholder="I build things for the web" aria-label="Bio" />
-</InputGroup>`;
 </script>
 
 <h1>Input Group</h1>
 <p>Compose inputs with addons, icons, buttons, and text for rich form fields.</p>
 
-<ComponentExample code={heroCode} controlled>
-  <InputGroup>
-    <InputGroupInput maxlength={20} value={heroValue} oninput={heroOnInput} aria-label="Subdomain" />
-    <InputGroupSuffix>.workers.dev</InputGroupSuffix>
-    {#if heroStatus !== "idle"}
-      <InputGroupAddon align="end">
-        {#if heroStatus === "loading"}
-          <Loader size="sm" />
-        {:else}
-          <Icon name="check-circle" size={18} class="text-kumo-success" />
-        {/if}
-      </InputGroupAddon>
-    {/if}
-  </InputGroup>
+<ComponentExample code={heroCode}>
+  <InputGroupHero />
 </ComponentExample>
 
 <h2>Installation</h2>
@@ -234,131 +86,56 @@
 
 <h3>Icon</h3>
 <p>Use Addon to place an icon at the start of the input as a visual identifier.</p>
-<ComponentExample code={iconCode} controlled>
-  <InputGroup>
-    <InputGroupAddon>
-      <Icon name="magnifying-glass" size={18} />
-    </InputGroupAddon>
-    <InputGroupInput placeholder="Search..." aria-label="Search" />
-  </InputGroup>
+<ComponentExample code={iconCode}>
+  <InputGroupIcon />
 </ComponentExample>
 
 <h3>Text</h3>
 <p>Use Addon to place text prefixes or suffixes alongside the input.</p>
-<ComponentExample code={textCode} controlled>
-  <InputGroup>
-    <InputGroupAddon>https://</InputGroupAddon>
-    <InputGroupInput placeholder="example.com" aria-label="Website" />
-  </InputGroup>
-  <InputGroup>
-    <InputGroupInput placeholder="100" aria-label="Amount" />
-    <InputGroupAddon align="end">USD</InputGroupAddon>
-  </InputGroup>
+<ComponentExample code={textCode}>
+  <InputGroupText />
 </ComponentExample>
 
 <h3>Button</h3>
 <p>Place <code>InputGroup.Button</code> inside an Addon for actions that operate directly on the input value, such as reveal/hide or clear.</p>
-<ComponentExample code={buttonCode} controlled>
-  <div class="flex flex-col gap-4">
-    <InputGroup class="w-full max-w-3xs">
-      <InputGroupInput type={btnShow ? "text" : "password"} value="password" aria-label="Password" />
-      <InputGroupAddon align="end">
-        <InputGroupButton shape="square" aria-label={btnShow ? "Hide password" : "Show password"} onclick={() => (btnShow = !btnShow)}>
-          {#if btnShow}
-            <Icon name="eye" size={16} />
-          {:else}
-            <Icon name="eye-slash" size={16} />
-          {/if}
-        </InputGroupButton>
-      </InputGroupAddon>
-    </InputGroup>
-    <InputGroup class="w-full max-w-3xs">
-      <InputGroupAddon>
-        <Icon name="magnifying-glass" size={18} />
-      </InputGroupAddon>
-      <InputGroupInput value={btnSearch} oninput={(e) => (btnSearch = e.target.value)} placeholder="Search" aria-label="Search" />
-      <InputGroupAddon align="end" class="pr-1" style={btnSearch ? "" : "visibility: hidden;"}>
-        <InputGroupButton shape="square" aria-label="Clear search" onclick={() => (btnSearch = "")}>
-            <Icon name="x" size={16} />
-          </InputGroupButton>
-        </InputGroupAddon>
-      <InputGroupButton variant="secondary">Search</InputGroupButton>
-    </InputGroup>
-  </div>
+<ComponentExample code={buttonCode}>
+  <InputGroupButtonDemo />
 </ComponentExample>
 
 <h3>Button with Tooltip</h3>
 <p>Pass a <code>tooltip</code> prop to <code>InputGroup.Button</code> to show a tooltip on hover. When no explicit <code>aria-label</code> is provided, the button derives it from a string tooltip value.</p>
-<ComponentExample code={tooltipBtnCode} controlled>
-  <InputGroup>
-    <InputGroupInput placeholder="my-worker" aria-label="Worker name" />
-    <InputGroupAddon align="end">
-      <InputGroupButton tooltip="Query language help" aria-label="Query language help">?</InputGroupButton>
-    </InputGroupAddon>
-  </InputGroup>
+<ComponentExample code={tooltipBtnCode}>
+  <InputGroupButtonTooltip />
 </ComponentExample>
 
 <h3>Kbd</h3>
 <p>Place a keyboard shortcut hint inside an end Addon.</p>
-<ComponentExample code={kbdCode} controlled>
-  <InputGroup>
-    <InputGroupInput placeholder="Search..." aria-label="Search" />
-    <InputGroupAddon align="end"><kbd>⌘K</kbd></InputGroupAddon>
-  </InputGroup>
+<ComponentExample code={kbdCode}>
+  <InputGroupKbd />
 </ComponentExample>
 
 <h3>Loading</h3>
 <p>Place a Loader inside an end Addon as a status indicator while validating the input value.</p>
-<ComponentExample code={loadingCode} controlled>
-  <InputGroup>
-    <InputGroupInput value="checking..." aria-label="Username" />
-    <InputGroupAddon align="end">
-      <Loader size="sm" />
-    </InputGroupAddon>
-  </InputGroup>
+<ComponentExample code={loadingCode}>
+  <InputGroupLoading />
 </ComponentExample>
 
 <h3>Inline Suffix</h3>
 <p>Suffix renders text that flows seamlessly next to the typed value — useful for domain inputs like <code>.workers.dev</code>.</p>
-<ComponentExample code={suffixCode} controlled>
-  <InputGroup label="Subdomain">
-    <InputGroupInput aria-label="Subdomain" placeholder="my-site" />
-    <InputGroupSuffix>.workers.dev</InputGroupSuffix>
-  </InputGroup>
+<ComponentExample code={suffixCode}>
+  <InputGroupSuffixDemo />
 </ComponentExample>
 
 <h3>Sizes</h3>
 <p>Four sizes: <code>xs</code>, <code>sm</code>, <code>base</code> (default), and <code>lg</code>. The size applies to the entire group.</p>
-<ComponentExample code={sizesCode} controlled>
-  <InputGroup size="xs">
-    <InputGroupInput placeholder="Extra small" aria-label="Extra small" />
-  </InputGroup>
-  <InputGroup size="sm">
-    <InputGroupInput placeholder="Small" aria-label="Small" />
-  </InputGroup>
-  <InputGroup>
-    <InputGroupInput placeholder="Base (default)" aria-label="Base" />
-  </InputGroup>
-  <InputGroup size="lg">
-    <InputGroupInput placeholder="Large" aria-label="Large" />
-  </InputGroup>
+<ComponentExample code={sizesCode}>
+  <InputGroupSizes />
 </ComponentExample>
 
 <h3>States</h3>
 <p>Various input states including error, disabled, and with description. Pass <code>label</code>, <code>error</code>, and <code>description</code> props directly to <code>InputGroup</code>.</p>
-<ComponentExample code={statesCode} controlled>
-  <InputGroup label="Email" error="Please enter a valid email address">
-    <InputGroupInput placeholder="you@example.com" aria-label="Email" value="invalid-email" />
-  </InputGroup>
-  <InputGroup label="Username" description="3-20 characters, alphanumeric only" disabled>
-    <InputGroupInput placeholder="Choose a username" aria-label="Username" />
-  </InputGroup>
-  <InputGroup label="Nickname" required={false} labelTooltip="Shown on your public profile">
-    <InputGroupInput placeholder="What should we call you?" aria-label="Nickname" />
-  </InputGroup>
-  <InputGroup label="Bio" description="Tell us a little about yourself" error={ { message: "Bio is required", match: true } }>
-    <InputGroupInput placeholder="I build things for the web" aria-label="Bio" />
-  </InputGroup>
+<ComponentExample code={statesCode}>
+  <InputGroupStates />
 </ComponentExample>
 
 <p><strong>Svelte implementation note.</strong> The reference implementation uses React child-list introspection to move hybrid children into a separate container zone. Svelte snippets are opaque until rendered, so this port uses the supported Svelte approach: it observes rendered direct children with an attached <code>MutationObserver</code>, publishes the detected mode through context, and applies the equivalent border, radius, overlap, and focus classes to each part. The resulting DOM is intentionally not identical to the React implementation, but the interaction and visual behavior are preserved.</p>

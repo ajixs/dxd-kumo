@@ -2,7 +2,16 @@
   import ComponentExample from './ComponentExample.svelte';
   import PropsTable from './PropsTable.svelte';
   import Snippet from './Snippet.svelte';
-  import Link from '../custom/link-compound.js';
+  import LinkVariants from './demos/link/Variants.svelte';
+  import LinkExternal from './demos/link/External.svelte';
+  import LinkParagraph from './demos/link/Paragraph.svelte';
+  import LinkCurrentInherit from './demos/link/CurrentInherit.svelte';
+  import LinkRenderComposition from './demos/link/RenderComposition.svelte';
+  import variantsCode from './demos/link/Variants.svelte?raw';
+  import externalCode from './demos/link/External.svelte?raw';
+  import paragraphCode from './demos/link/Paragraph.svelte?raw';
+  import inheritCode from './demos/link/CurrentInherit.svelte?raw';
+  import renderCode from './demos/link/RenderComposition.svelte?raw';
 
   const barrelCode = `import { Link } from '@dxd/kumo';`;
   const granularCode = `import { Link } from '@dxd/kumo/components/link';`;
@@ -15,17 +24,6 @@
   Read our <Link href="/docs">documentation</Link> for more details.
 </p>`;
 
-  const externalCode = `<script>
-  import { Link } from '@dxd/kumo';
-<\/script>
-
-<Link
-  href="https://cloudflare.com"
-  target="_blank"
-  rel="noopener noreferrer"
->
-  Visit Cloudflare <Link.ExternalIcon />
-</Link>`;
 
   const providerCode = `// File: AppLink.svelte
 <script>
@@ -60,56 +58,16 @@
   <Link href="/dashboard">Dashboard</Link>
 </LinkProvider>`;
 
-  const renderCode = `<script>
-  import { Link } from '@dxd/kumo';
-<\/script>
 
-<Link
-  variant="inline"
->
-  {#snippet render(props)}
-    <a {...props} data-router-link>Dashboard (via render)</a>
-  {/snippet}
-</Link>`;
 
-  const variantsCode = `<script>
-  import { Link } from '@dxd/kumo';
-<\/script>
 
-<Link href="#">Default inline link</Link>
-<Link href="#" variant="current">Current color link</Link>
-<Link href="#" variant="plain">Plain inline link</Link>`;
-
-  const paragraphCode = `<script>
-  import { Link } from '@dxd/kumo';
-<\/script>
-
-<p class="mx-auto max-w-md text-base leading-relaxed text-kumo-default">
-  This is a paragraph with an <Link href="#">inline link</Link> that flows
-  naturally with the surrounding text. Links maintain proper underline
-  offset for readability.
-</p>`;
-
-  const inheritCode = `<script>
-  import { Link } from '@dxd/kumo';
-<\/script>
-
-<p class="text-base text-kumo-danger">
-  This error message contains a
-  <Link href="#" variant="current">link</Link>
-  that inherits the red color from its parent.
-</p>`;
 </script>
 
 <h1>Link</h1>
 <p>A styled anchor component for inline text links with multiple variants and composition support.</p>
 
-<ComponentExample code={variantsCode} controlled={false}>
-  <div class="grid gap-x-6 gap-y-4 text-base md:grid-cols-3">
-    <Link href="#">Default inline link</Link>
-    <Link href="#" variant="current">Current color link</Link>
-    <Link href="#" variant="plain">Plain inline link</Link>
-  </div>
+<ComponentExample code={variantsCode}>
+  <LinkVariants />
 </ComponentExample>
 
 <h2>Installation</h2>
@@ -131,10 +89,8 @@
 <p>
   Use the <code>Link.ExternalIcon</code> subcomponent to indicate links that open in a new tab.
 </p>
-<ComponentExample code={externalCode} controlled={false}>
-  <Link href="https://cloudflare.com" target="_blank" rel="noopener noreferrer" class="text-base">
-    Visit Cloudflare <Link.ExternalIcon />
-  </Link>
+<ComponentExample code={externalCode}>
+  <LinkExternal />
 </ComponentExample>
 
 <h3>Framework Integration (LinkProvider)</h3>
@@ -158,11 +114,8 @@
 
 <h3>Inline in Paragraph</h3>
 <p>Links flow naturally within paragraph text with proper underline offset.</p>
-<ComponentExample code={paragraphCode} controlled={false}>
-  <p class="mx-auto max-w-md text-base leading-relaxed text-kumo-default">
-    This is a paragraph with an <Link href="#">inline link</Link> that flows naturally with the
-    surrounding text. Links maintain proper underline offset for readability.
-  </p>
+<ComponentExample code={paragraphCode}>
+  <LinkParagraph />
 </ComponentExample>
 
 <h3>External Link with Icon</h3>
@@ -170,10 +123,8 @@
   Use <code>Link.ExternalIcon</code> to visually indicate links that navigate away from
   your site.
 </p>
-<ComponentExample code={externalCode} controlled={false}>
-  <Link href="https://cloudflare.com" target="_blank" rel="noopener noreferrer" class="text-base">
-    Visit Cloudflare <Link.ExternalIcon />
-  </Link>
+<ComponentExample code={externalCode}>
+  <LinkExternal />
 </ComponentExample>
 
 <h3>Current Variant (Color Inheritance)</h3>
@@ -181,11 +132,8 @@
   The <code>current</code> variant inherits color from its parent, useful for links within colored
   contexts like alerts.
 </p>
-<ComponentExample code={inheritCode} controlled={false}>
-  <p class="text-base text-kumo-danger">
-    This error message contains a <Link href="#" variant="current">link</Link> that inherits the red
-    color from its parent.
-  </p>
+<ComponentExample code={inheritCode}>
+  <LinkCurrentInherit />
 </ComponentExample>
 
 <h3>Composition with render prop</h3>
@@ -193,12 +141,8 @@
   The render prop lets you compose Link styling onto any element, enabling
   integration with framework routing components.
 </p>
-<ComponentExample code={renderCode} controlled={false}>
-  <Link href="#" variant="inline">
-    {#snippet render(props)}
-      <a {...props} data-router-link>Dashboard (via render)</a>
-    {/snippet}
-  </Link>
+<ComponentExample code={renderCode}>
+  <LinkRenderComposition />
 </ComponentExample>
 
 <h2>API Reference</h2>

@@ -1,8 +1,11 @@
 <script>
-  import Loader from '../custom/Loader.svelte';
   import Snippet from './Snippet.svelte';
   import PropsTable from './PropsTable.svelte';
   import ComponentExample from './ComponentExample.svelte';
+  import LoaderDefaultSize from './demos/loader/DefaultSize.svelte';
+  import LoaderCustomSize from './demos/loader/CustomSize.svelte';
+  import defaultSizeCode from './demos/loader/DefaultSize.svelte?raw';
+  import customSizeCode from './demos/loader/CustomSize.svelte?raw';
 
   const barrelCode = `import { Loader } from '@dxd/kumo';`;
   const granularCode = `import { Loader } from '@dxd/kumo/components/loader';`;
@@ -11,23 +14,13 @@
 <\/script>
 
 <Loader />`;
-  const defaultSizeCode = `<script>
-  import { Loader } from '@dxd/kumo';
-<\/script>
-
-<Loader />`;
-  const customSizeCode = `<script>
-  import { Loader } from '@dxd/kumo';
-<\/script>
-
-<Loader size={24} />`;
 </script>
 
 <h1>Loader</h1>
 <p>Animated circular spinner for indicating loading states.</p>
 
-<ComponentExample code={defaultSizeCode} controlled>
-  <Loader />
+<ComponentExample code={defaultSizeCode}>
+  <LoaderDefaultSize />
 </ComponentExample>
 
 <h2>Installation</h2>
@@ -44,8 +37,8 @@
 <h2>Examples</h2>
 
 <h3>Default Size</h3>
-<ComponentExample code={defaultSizeCode} controlled>
-  <Loader />
+<ComponentExample code={defaultSizeCode}>
+  <LoaderDefaultSize />
 </ComponentExample>
 
 <h3>Custom Size</h3>
@@ -57,8 +50,8 @@
   <code>size="sm"</code> (16px), <code>size="lg"</code> (32px), or any number of
   pixels.
 </p>
-<ComponentExample code={customSizeCode} controlled>
-  <Loader size={24} />
+<ComponentExample code={customSizeCode}>
+  <LoaderCustomSize />
 </ComponentExample>
 
 <h2>API Reference</h2>

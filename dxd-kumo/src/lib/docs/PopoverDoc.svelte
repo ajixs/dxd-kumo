@@ -2,13 +2,29 @@
   import ComponentExample from './ComponentExample.svelte';
   import PropsTable from './PropsTable.svelte';
   import Snippet from './Snippet.svelte';
-  import Popover from '../custom/popover-compound.js';
-  import Button from '../custom/Button.svelte';
-  import Icon from '../custom/Icon.svelte';
+  import PopoverHero from './demos/popover/Hero.svelte';
+  import PopoverBasic from './demos/popover/Basic.svelte';
+  import PopoverLegacy from './demos/popover/Legacy.svelte';
+  import PopoverScrollable from './demos/popover/Scrollable.svelte';
+  import PopoverCssVariables from './demos/popover/CssVariables.svelte';
+  import PopoverWithClose from './demos/popover/WithClose.svelte';
+  import PopoverPositioning from './demos/popover/Positioning.svelte';
+  import PopoverCustomContent from './demos/popover/CustomContent.svelte';
+  import PopoverOpenOnHover from './demos/popover/OpenOnHover.svelte';
+  import PopoverVirtualAnchor from './demos/popover/VirtualAnchor.svelte';
+  import heroCode from './demos/popover/Hero.svelte?raw';
+  import basicCode from './demos/popover/Basic.svelte?raw';
+  import legacyCode from './demos/popover/Legacy.svelte?raw';
+  import overflowCode from './demos/popover/Scrollable.svelte?raw';
+  import cssVariablesCode from './demos/popover/CssVariables.svelte?raw';
+  import withCloseCode from './demos/popover/WithClose.svelte?raw';
+  import positioningCode from './demos/popover/Positioning.svelte?raw';
+  import customContentCode from './demos/popover/CustomContent.svelte?raw';
+  import openOnHoverCode from './demos/popover/OpenOnHover.svelte?raw';
+  import virtualAnchorCode from './demos/popover/VirtualAnchor.svelte?raw';
 
   const barrelCode = `import { Popover } from '@dxd/kumo';`;
   const granularCode = `import { Popover } from '@dxd/kumo/components/popover';`;
-
   const usageCode = `<script>
   import { Popover, Button } from "@dxd/kumo";
 <\/script>
@@ -29,408 +45,13 @@
     </Popover.Positioner>
   </Popover.Portal>
 </Popover.Root>`;
-
-  const basicCode = `<script>
-  import { Popover, Button } from "@dxd/kumo";
-<\/script>
-
-<Popover.Root>
-  <Popover.Trigger>
-    {#snippet render({ props })}
-      <Button {...props}>Open Popover</Button>
-    {/snippet}
-  </Popover.Trigger>
-  <Popover.Portal>
-    <Popover.Positioner>
-      <Popover.Popup>
-        <Popover.Arrow />
-        <Popover.Title>Popover Title</Popover.Title>
-        <Popover.Description>
-          This is a basic popover with a title and description.
-        </Popover.Description>
-      </Popover.Popup>
-    </Popover.Positioner>
-  </Popover.Portal>
-</Popover.Root>`;
-
-  const legacyCode = `<script>
-  import { Popover, Button } from "@dxd/kumo";
-<\/script>
-
-<Popover.Root>
-  <Popover.Trigger>
-    {#snippet render({ props })}
-      <Button {...props} variant="secondary">Open legacy Content</Button>
-    {/snippet}
-  </Popover.Trigger>
-  <Popover.Content class="w-72">
-    <Popover.Title>Compatibility mode</Popover.Title>
-    <Popover.Description>
-      This legacy wrapper fades in without scaling or transforming.
-    </Popover.Description>
-  </Popover.Content>
-</Popover.Root>`;
-
-  const overflowCode = `<script>
-  import { Popover } from "@dxd/kumo";
-<\/script>
-
-<Popover.Root>
-  <Popover.Trigger>Open scrollable Popover</Popover.Trigger>
-  <Popover.Portal>
-    <Popover.Positioner>
-      <Popover.Popup class="w-72">
-        <Popover.Arrow />
-        <Popover.Title>Recent notifications</Popover.Title>
-        <Popover.Description>
-          The list scrolls while the heading and arrow stay in place.
-        </Popover.Description>
-        <div aria-label="Recent notifications" class="mt-3 max-h-40 overflow-y-auto rounded-md border border-kumo-hairline outline-none focus-visible:ring-2 focus-visible:ring-kumo-brand" tabindex="0">
-          {#each Array.from({ length: 10 }, (_, index) => index + 1) as index (index)}
-            <div class="border-b border-kumo-hairline px-3 py-2 last:border-b-0">Notification {index}</div>
-          {/each}
-        </div>
-      </Popover.Popup>
-    </Popover.Positioner>
-  </Popover.Portal>
-</Popover.Root>`;
-
-  const cssVariablesCode = `<script>
-  import { Popover } from "@dxd/kumo";
-<\/script>
-
-<Popover.Root>
-  <Popover.Trigger>Open tall Popover</Popover.Trigger>
-  <Popover.Portal>
-    <Popover.Positioner>
-      <Popover.Popup class="h-80 max-h-[var(--available-height)] w-72">
-        <Popover.Arrow />
-        <Popover.Title>Available-height popup</Popover.Title>
-        <Popover.Description>
-          The popup is 320px tall unless the viewport provides less space.
-        </Popover.Description>
-        <div aria-label="Popover rows" class="mt-3 min-h-0 flex-1 overflow-y-auto rounded-md border border-kumo-hairline outline-none focus-visible:ring-2 focus-visible:ring-kumo-brand" tabindex="0">
-          {#each Array.from({ length: 12 }, (_, index) => index + 1) as index (index)}
-            <div class="border-b border-kumo-hairline px-3 py-2 last:border-b-0">Row {index}</div>
-          {/each}
-        </div>
-      </Popover.Popup>
-    </Popover.Positioner>
-  </Popover.Portal>
-</Popover.Root>`;
-
-  const withCloseCode = `<script>
-  import { Popover } from "@dxd/kumo";
-<\/script>
-
-<Popover.Root>
-  <Popover.Trigger>Open Settings</Popover.Trigger>
-  <Popover.Portal>
-    <Popover.Positioner>
-      <Popover.Popup>
-        <Popover.Arrow />
-        <Popover.Title>Settings</Popover.Title>
-        <Popover.Description>
-          Configure your preferences below.
-        </Popover.Description>
-        <div class="mt-3">
-          <Popover.Close>Close</Popover.Close>
-        </div>
-      </Popover.Popup>
-    </Popover.Positioner>
-  </Popover.Portal>
-</Popover.Root>`;
-
-  const positioningCode = `<script>
-  import { Popover, Button } from "@dxd/kumo";
-<\/script>
-
-<div class="flex flex-wrap gap-4">
-  <Popover.Root>
-    <Popover.Trigger>
-      {#snippet render({ props })}
-        <Button {...props} variant="secondary">Bottom</Button>
-      {/snippet}
-    </Popover.Trigger>
-    <Popover.Portal>
-      <Popover.Positioner side="bottom">
-        <Popover.Popup>
-          <Popover.Arrow />
-          <Popover.Title>Bottom</Popover.Title>
-          <Popover.Description>Popover on bottom (default).</Popover.Description>
-        </Popover.Popup>
-      </Popover.Positioner>
-    </Popover.Portal>
-  </Popover.Root>
-
-  <Popover.Root>
-    <Popover.Trigger>
-      {#snippet render({ props })}
-        <Button {...props} variant="secondary">Top</Button>
-      {/snippet}
-    </Popover.Trigger>
-    <Popover.Portal>
-      <Popover.Positioner side="top">
-        <Popover.Popup>
-          <Popover.Arrow />
-          <Popover.Title>Top</Popover.Title>
-          <Popover.Description>Popover on top.</Popover.Description>
-        </Popover.Popup>
-      </Popover.Positioner>
-    </Popover.Portal>
-  </Popover.Root>
-
-  <Popover.Root>
-    <Popover.Trigger>
-      {#snippet render({ props })}
-        <Button {...props} variant="secondary">Left</Button>
-      {/snippet}
-    </Popover.Trigger>
-    <Popover.Portal>
-      <Popover.Positioner side="left">
-        <Popover.Popup>
-          <Popover.Arrow />
-          <Popover.Title>Left</Popover.Title>
-          <Popover.Description>Popover on left.</Popover.Description>
-        </Popover.Popup>
-      </Popover.Positioner>
-    </Popover.Portal>
-  </Popover.Root>
-
-  <Popover.Root>
-    <Popover.Trigger>
-      {#snippet render({ props })}
-        <Button {...props} variant="secondary">Right</Button>
-      {/snippet}
-    </Popover.Trigger>
-    <Popover.Portal>
-      <Popover.Positioner side="right">
-        <Popover.Popup>
-          <Popover.Arrow />
-          <Popover.Title>Right</Popover.Title>
-          <Popover.Description>Popover on right.</Popover.Description>
-        </Popover.Popup>
-      </Popover.Positioner>
-    </Popover.Portal>
-  </Popover.Root>
-</div>`;
-
-  const customContentCode = `<script>
-  import { Popover, Button } from "@dxd/kumo";
-<\/script>
-
-<Popover.Root>
-  <Popover.Trigger>User Profile</Popover.Trigger>
-  <Popover.Portal>
-    <Popover.Positioner>
-      <Popover.Popup class="w-64">
-        <Popover.Arrow />
-        <div class="flex items-center gap-3">
-          <div class="size-10 rounded-full bg-kumo-recessed"></div>
-          <div>
-            <Popover.Title>Jane Doe</Popover.Title>
-            <p class="text-sm text-kumo-subtle">jane@example.com</p>
-          </div>
-        </div>
-        <div class="mt-3 flex gap-2 border-t border-kumo-hairline pt-3">
-          <Button variant="secondary" size="sm" class="flex-1">Profile</Button>
-          <Popover.Close class="flex-1">Sign Out</Popover.Close>
-        </div>
-      </Popover.Popup>
-    </Popover.Positioner>
-  </Popover.Portal>
-</Popover.Root>`;
-
-  const openOnHoverCode = `<script>
-  import { Popover } from "@dxd/kumo";
-<\/script>
-
-<Popover.Root>
-  <Popover.Trigger openOnHover openDelay={200}>Hover Me</Popover.Trigger>
-  <Popover.Portal>
-    <Popover.Positioner>
-      <Popover.Popup>
-        <Popover.Arrow />
-        <Popover.Title>Hover Triggered</Popover.Title>
-        <Popover.Description>
-          This popover opens on hover with a 200ms delay. It can still contain
-          interactive content like buttons and links.
-        </Popover.Description>
-        <div class="mt-3">
-          <Popover.Close>Got it</Popover.Close>
-        </div>
-      </Popover.Popup>
-    </Popover.Positioner>
-  </Popover.Portal>
-</Popover.Root>`;
-
-  const virtualAnchorCode = `<script>
-  import { Popover, Button, Icon } from "@dxd/kumo";
-
-  let selectedRow = $state(null);
-  let anchorRect = $state(null);
-  const rowRefs = new Map();
-
-  const rows = [
-    { id: "1", name: "api-gateway", status: "Active" },
-    { id: "2", name: "auth-service", status: "Active" },
-    { id: "3", name: "worker-prod", status: "Paused" },
-  ];
-
-  function registerRow(node, id) {
-    rowRefs.set(id, node);
-    return {
-      update(nextId) {
-        rowRefs.set(nextId, node);
-      },
-    };
-  }
-
-  function handleEdit(id) {
-    const row = rowRefs.get(id);
-    if (row) {
-      anchorRect = row.getBoundingClientRect();
-      selectedRow = id;
-    }
-  }
-<\/script>
-
-<div class="w-full">
-  <div class="overflow-hidden rounded-lg border border-kumo-hairline">
-    <table class="w-full text-sm">
-      <thead class="bg-kumo-elevated">
-        <tr>
-          <th class="px-4 py-2 text-left font-medium">Name</th>
-          <th class="px-4 py-2 text-left font-medium">Status</th>
-          <th class="w-12 px-4 py-2"></th>
-        </tr>
-      </thead>
-      <tbody class="divide-y divide-kumo-hairline">
-        {#each rows as row (row.id)}
-          <tr
-            class={selectedRow === row.id ? "bg-kumo-recessed" : "bg-kumo-base"}
-            use:registerRow={row.id}
-          >
-            <td class="px-4 py-2 font-mono">{row.name}</td>
-            <td class="px-4 py-2 text-kumo-subtle">{row.status}</td>
-            <td class="px-4 py-2">
-              <Button
-                size="xs"
-                variant="ghost"
-                shape="square"
-                aria-label="Actions for {row.name}"
-                onclick={() => handleEdit(row.id)}
-              >
-                <Icon name="dots-three" size={16} />
-              </Button>
-            </td>
-          </tr>
-        {/each}
-      </tbody>
-    </table>
-  </div>
-
-  <Popover.Root
-    open={selectedRow !== null}
-    onOpenChange={(nextOpen) => !nextOpen && (selectedRow = null)}
-  >
-    <Popover.Portal>
-      <Popover.Positioner
-        side="left"
-        anchor={anchorRect ? { getBoundingClientRect: () => anchorRect } : undefined}
-      >
-        <Popover.Popup class="w-72">
-          <Popover.Arrow />
-          <Popover.Title>Edit {selectedRow}</Popover.Title>
-          <Popover.Description>
-            The popover anchors to the selected row, not the icon button.
-          </Popover.Description>
-          <div class="mt-3">
-            <Popover.Close>Close</Popover.Close>
-          </div>
-        </Popover.Popup>
-      </Popover.Positioner>
-    </Popover.Portal>
-  </Popover.Root>
-</div>`;
-
-  const heroCode = `<script>
-  import { Popover, Button, Icon } from "@dxd/kumo";
-<\/script>
-
-<Popover.Root>
-  <Popover.Trigger>
-    {#snippet render({ props })}
-      <Button {...props} shape="square" aria-label="Notifications">
-        <Icon name="bell" size={16} />
-      </Button>
-    {/snippet}
-  </Popover.Trigger>
-  <Popover.Portal>
-    <Popover.Positioner>
-      <Popover.Popup>
-        <Popover.Arrow />
-        <Popover.Title>Notifications</Popover.Title>
-        <Popover.Description>You are all caught up. Good job!</Popover.Description>
-      </Popover.Popup>
-    </Popover.Positioner>
-  </Popover.Portal>
-</Popover.Root>`;
-
-  // ---- Virtual anchor demo state (mirrors upstream PopoverVirtualAnchorDemo) ----
-  let selectedRow = $state(null);
-  let anchorRect = $state(null);
-  const rowRefs = new Map();
-
-  const rows = [
-    { id: '1', name: 'api-gateway', status: 'Active' },
-    { id: '2', name: 'auth-service', status: 'Active' },
-    { id: '3', name: 'worker-prod', status: 'Paused' },
-  ];
-
-  // A Svelte action only runs `update` when its parameter CHANGES, so the first
-  // render never populated the map and `handleEdit` found no row — the popover
-  // simply never opened. Register inside the action body too.
-  function registerRow(row, id) {
-    rowRefs.set(id, row);
-    return {
-      update(nextId) {
-        rowRefs.set(nextId, row);
-      },
-    };
-  }
-
-  function handleEdit(id) {
-    const row = rowRefs.get(id);
-    if (row) {
-      anchorRect = row.getBoundingClientRect();
-      selectedRow = id;
-    }
-  }
 </script>
 
 <h1>Popover</h1>
 
 <!-- Hero: notifications popover -->
 <ComponentExample code={heroCode}>
-  <Popover.Root>
-    <Popover.Trigger>
-      {#snippet render({ props })}
-        <Button {...props} shape="square" aria-label="Notifications">
-          <Icon name="bell" size={16} />
-        </Button>
-      {/snippet}
-    </Popover.Trigger>
-    <Popover.Portal>
-      <Popover.Positioner>
-        <Popover.Popup>
-          <Popover.Arrow />
-          <Popover.Title>Notifications</Popover.Title>
-          <Popover.Description>You are all caught up. Good job!</Popover.Description>
-        </Popover.Popup>
-      </Popover.Positioner>
-    </Popover.Portal>
-  </Popover.Root>
+  <PopoverHero />
 </ComponentExample>
 
 <h2>Installation</h2>
@@ -505,24 +126,7 @@
 
 <h3>Basic Popover</h3>
 <ComponentExample code={basicCode} controlled={false}>
-  <Popover.Root>
-    <Popover.Trigger>
-      {#snippet render({ props })}
-        <Button {...props}>Open Popover</Button>
-      {/snippet}
-    </Popover.Trigger>
-    <Popover.Portal>
-      <Popover.Positioner>
-        <Popover.Popup>
-          <Popover.Arrow />
-          <Popover.Title>Popover Title</Popover.Title>
-          <Popover.Description>
-            This is a basic popover with a title and description.
-          </Popover.Description>
-        </Popover.Popup>
-      </Popover.Positioner>
-    </Popover.Portal>
-  </Popover.Root>
+  <PopoverBasic />
 </ComponentExample>
 
 <h3>Deprecated Content compatibility</h3>
@@ -534,19 +138,7 @@
   should compose the individual parts as shown in the basic example.
 </p>
 <ComponentExample code={legacyCode} controlled={false}>
-  <Popover.Root>
-    <Popover.Trigger>
-      {#snippet render({ props })}
-        <Button {...props} variant="secondary">Open legacy Content</Button>
-      {/snippet}
-    </Popover.Trigger>
-    <Popover.Content class="w-72">
-      <Popover.Title>Compatibility mode</Popover.Title>
-      <Popover.Description>
-        This legacy wrapper fades in without scaling or transforming.
-      </Popover.Description>
-    </Popover.Content>
-  </Popover.Root>
+  <PopoverLegacy />
 </ComponentExample>
 
 <h3>Scrollable content</h3>
@@ -556,29 +148,7 @@
   <code>Popover.Content</code> remain supported by its fade-only transition.
 </p>
 <ComponentExample code={overflowCode} controlled={false}>
-  <Popover.Root>
-    <Popover.Trigger>Open scrollable Popover</Popover.Trigger>
-    <Popover.Portal>
-      <Popover.Positioner>
-        <Popover.Popup class="w-72">
-          <Popover.Arrow />
-          <Popover.Title>Recent notifications</Popover.Title>
-          <Popover.Description>
-            The list scrolls while the heading and arrow stay in place.
-          </Popover.Description>
-          <div
-            aria-label="Recent notifications"
-            class="mt-3 max-h-40 overflow-y-auto rounded-md border border-kumo-hairline outline-none focus-visible:ring-2 focus-visible:ring-kumo-brand"
-            tabindex="0"
-          >
-            {#each Array.from({ length: 10 }, (_, index) => index + 1) as index (index)}
-              <div class="border-b border-kumo-hairline px-3 py-2 last:border-b-0">Notification {index}</div>
-            {/each}
-          </div>
-        </Popover.Popup>
-      </Popover.Positioner>
-    </Popover.Portal>
-  </Popover.Root>
+  <PopoverScrollable />
 </ComponentExample>
 
 <h3>CSS variables</h3>
@@ -589,50 +159,12 @@
   its inner content scrolls when less space is available.
 </p>
 <ComponentExample code={cssVariablesCode} controlled={false}>
-  <Popover.Root>
-    <Popover.Trigger>Open tall Popover</Popover.Trigger>
-    <Popover.Portal>
-      <Popover.Positioner>
-        <Popover.Popup class="h-80 max-h-[var(--available-height)] w-72">
-          <Popover.Arrow />
-          <Popover.Title>Available-height popup</Popover.Title>
-          <Popover.Description>
-            The popup is 320px tall unless the viewport provides less space.
-          </Popover.Description>
-          <div
-            aria-label="Popover rows"
-            class="mt-3 min-h-0 flex-1 overflow-y-auto rounded-md border border-kumo-hairline outline-none focus-visible:ring-2 focus-visible:ring-kumo-brand"
-            tabindex="0"
-          >
-            {#each Array.from({ length: 12 }, (_, index) => index + 1) as index (index)}
-              <div class="border-b border-kumo-hairline px-3 py-2 last:border-b-0">Row {index}</div>
-            {/each}
-          </div>
-        </Popover.Popup>
-      </Popover.Positioner>
-    </Popover.Portal>
-  </Popover.Root>
+  <PopoverCssVariables />
 </ComponentExample>
 
 <h3>With Close Button</h3>
 <ComponentExample code={withCloseCode} controlled={false}>
-  <Popover.Root>
-    <Popover.Trigger>Open Settings</Popover.Trigger>
-    <Popover.Portal>
-      <Popover.Positioner>
-        <Popover.Popup>
-          <Popover.Arrow />
-          <Popover.Title>Settings</Popover.Title>
-          <Popover.Description>
-            Configure your preferences below.
-          </Popover.Description>
-          <div class="mt-3">
-            <Popover.Close>Close</Popover.Close>
-          </div>
-        </Popover.Popup>
-      </Popover.Positioner>
-    </Popover.Portal>
-  </Popover.Root>
+  <PopoverWithClose />
 </ComponentExample>
 
 <h3>Positioning</h3>
@@ -641,75 +173,7 @@
   the popover appears relative to the trigger.
 </p>
 <ComponentExample code={positioningCode} controlled={false}>
-  <div class="flex flex-wrap gap-4">
-    <Popover.Root>
-      <Popover.Trigger>
-        {#snippet render({ props })}
-          <Button {...props} variant="secondary">Bottom</Button>
-        {/snippet}
-      </Popover.Trigger>
-      <Popover.Portal>
-        <Popover.Positioner side="bottom">
-          <Popover.Popup>
-            <Popover.Arrow />
-            <Popover.Title>Bottom</Popover.Title>
-            <Popover.Description>Popover on bottom (default).</Popover.Description>
-          </Popover.Popup>
-        </Popover.Positioner>
-      </Popover.Portal>
-    </Popover.Root>
-
-    <Popover.Root>
-      <Popover.Trigger>
-        {#snippet render({ props })}
-          <Button {...props} variant="secondary">Top</Button>
-        {/snippet}
-      </Popover.Trigger>
-      <Popover.Portal>
-        <Popover.Positioner side="top">
-          <Popover.Popup>
-            <Popover.Arrow />
-            <Popover.Title>Top</Popover.Title>
-            <Popover.Description>Popover on top.</Popover.Description>
-          </Popover.Popup>
-        </Popover.Positioner>
-      </Popover.Portal>
-    </Popover.Root>
-
-    <Popover.Root>
-      <Popover.Trigger>
-        {#snippet render({ props })}
-          <Button {...props} variant="secondary">Left</Button>
-        {/snippet}
-      </Popover.Trigger>
-      <Popover.Portal>
-        <Popover.Positioner side="left">
-          <Popover.Popup>
-            <Popover.Arrow />
-            <Popover.Title>Left</Popover.Title>
-            <Popover.Description>Popover on left.</Popover.Description>
-          </Popover.Popup>
-        </Popover.Positioner>
-      </Popover.Portal>
-    </Popover.Root>
-
-    <Popover.Root>
-      <Popover.Trigger>
-        {#snippet render({ props })}
-          <Button {...props} variant="secondary">Right</Button>
-        {/snippet}
-      </Popover.Trigger>
-      <Popover.Portal>
-        <Popover.Positioner side="right">
-          <Popover.Popup>
-            <Popover.Arrow />
-            <Popover.Title>Right</Popover.Title>
-            <Popover.Description>Popover on right.</Popover.Description>
-          </Popover.Popup>
-        </Popover.Positioner>
-      </Popover.Portal>
-    </Popover.Root>
-  </div>
+  <PopoverPositioning />
 </ComponentExample>
 
 <h3>Custom Content</h3>
@@ -718,27 +182,7 @@
   buttons, and more.
 </p>
 <ComponentExample code={customContentCode} controlled={false}>
-  <Popover.Root>
-    <Popover.Trigger>User Profile</Popover.Trigger>
-    <Popover.Portal>
-      <Popover.Positioner>
-        <Popover.Popup class="w-64">
-          <Popover.Arrow />
-          <div class="flex items-center gap-3">
-            <div class="size-10 rounded-full bg-kumo-recessed"></div>
-            <div>
-              <Popover.Title>Jane Doe</Popover.Title>
-              <p class="text-sm text-kumo-subtle">jane@example.com</p>
-            </div>
-          </div>
-          <div class="mt-3 flex gap-2 border-t border-kumo-hairline pt-3">
-            <Button variant="secondary" size="sm" class="flex-1">Profile</Button>
-            <Popover.Close class="flex-1">Sign Out</Popover.Close>
-          </div>
-        </Popover.Popup>
-      </Popover.Positioner>
-    </Popover.Portal>
-  </Popover.Root>
+  <PopoverCustomContent />
 </ComponentExample>
 
 <h3>Open on Hover</h3>
@@ -748,24 +192,7 @@
   popover appears.
 </p>
 <ComponentExample code={openOnHoverCode} controlled={false}>
-  <Popover.Root>
-    <Popover.Trigger openOnHover openDelay={200}>Hover Me</Popover.Trigger>
-    <Popover.Portal>
-      <Popover.Positioner>
-        <Popover.Popup>
-          <Popover.Arrow />
-          <Popover.Title>Hover Triggered</Popover.Title>
-          <Popover.Description>
-            This popover opens on hover with a 200ms delay. It can still contain
-            interactive content like buttons and links.
-          </Popover.Description>
-          <div class="mt-3">
-            <Popover.Close>Got it</Popover.Close>
-          </div>
-        </Popover.Popup>
-      </Popover.Positioner>
-    </Popover.Portal>
-  </Popover.Root>
+  <PopoverOpenOnHover />
 </ComponentExample>
 
 <h3>Virtual Anchor</h3>
@@ -776,65 +203,7 @@
   useful when the trigger and the desired anchor are in different component trees.
 </p>
 <ComponentExample code={virtualAnchorCode} controlled={false}>
-  <div class="w-full">
-    <div class="overflow-hidden rounded-lg border border-kumo-hairline">
-      <table class="w-full text-sm">
-        <thead class="bg-kumo-elevated">
-          <tr>
-            <th class="px-4 py-2 text-left font-medium">Name</th>
-            <th class="px-4 py-2 text-left font-medium">Status</th>
-            <th class="w-12 px-4 py-2"></th>
-          </tr>
-        </thead>
-        <tbody class="divide-y divide-kumo-hairline">
-          {#each rows as row (row.id)}
-            <tr
-              class={selectedRow === row.id ? 'bg-kumo-recessed' : 'bg-kumo-base'}
-              use:registerRow={row.id}
-            >
-              <td class="px-4 py-2 font-mono">{row.name}</td>
-              <td class="px-4 py-2 text-kumo-subtle">{row.status}</td>
-              <td class="px-4 py-2">
-                <Button
-                  size="xs"
-                  variant="ghost"
-                  shape="square"
-                  aria-label={`Actions for ${row.name}`}
-                  onclick={() => handleEdit(row.id)}
-                >
-                  <Icon name="dots-three" size={16} />
-                </Button>
-              </td>
-            </tr>
-          {/each}
-        </tbody>
-      </table>
-    </div>
-    <Popover.Root
-      open={selectedRow !== null}
-      onOpenChange={(nextOpen) => !nextOpen && (selectedRow = null)}
-    >
-      <Popover.Portal>
-        <Popover.Positioner
-          side="left"
-          anchor={anchorRect ? { getBoundingClientRect: () => anchorRect } : undefined}
-        >
-          <Popover.Popup class="w-72">
-            <Popover.Arrow />
-            <Popover.Title>
-              Edit {rows.find((row) => row.id === selectedRow)?.name}
-            </Popover.Title>
-            <Popover.Description>
-              The popover anchors to the selected row, not the icon button.
-            </Popover.Description>
-            <div class="mt-3">
-              <Popover.Close>Close</Popover.Close>
-            </div>
-          </Popover.Popup>
-        </Popover.Positioner>
-      </Popover.Portal>
-    </Popover.Root>
-  </div>
+  <PopoverVirtualAnchor />
 </ComponentExample>
 
 <h2>API Reference</h2>

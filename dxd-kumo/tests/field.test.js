@@ -1,7 +1,11 @@
 import { readFileSync } from 'node:fs';
 import { fireEvent, render, screen } from '@testing-library/svelte';
 import { cleanup } from '@testing-library/svelte';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import Field from '../src/lib/custom/Field.svelte';
+import { fieldVariants } from '../src/lib/custom/field-variants.js';
+import FieldInputHost from './fixtures/FieldInputHost.svelte';
+
 import FieldFixture from './fixtures/FieldFixture.svelte';
 import { COMPONENT_REGISTRY } from '../src/lib/docs/component-registry.js';
 
@@ -88,5 +92,53 @@ describe('Field Svelte parity', () => {
     }
     expect(source).toContain("match: 'valueMissing'");
     expect(source).toContain('aria-describedby');
+  });
+});
+
+
+describe('Field controlFirst layout and Field label context', () => {
+  it('keeps the controlFirst label sized to its content and packs the row', () => {
+    const classes = fieldVariants({ controlFirst: true });
+    expect(classes).toContain('[&>label]:flex-1');
+    expect(classes).toContain('[&>label]:max-w-fit');
+    expect(classes).toContain('has-[[role=switch]]:justify-end');
+    expect(classes).toContain('has-[input[type=checkbox]]:justify-end');
+  });
+
+  it('lets the error and description span the controlFirst flex row', () => {
+    const withError = render(Field, {
+      label: 'X',
+      controlFirst: true,
+      error: { message: 'boom', match: true },
+    });
+    const err = withError.container.querySelector('[role="alert"]');
+    expect(err).toBeTruthy();
+    expect(err.className).toContain('col-span-full');
+    expect(err.className).toContain('basis-full');
+    expect(err.className).toContain('w-0');
+    expect(err.className).toContain('min-w-full');
+    cleanup();
+
+    const withDescription = render(Field, {
+      label: 'X',
+      controlFirst: true,
+      description: 'desc',
+    });
+    const p = screen.getByText('desc');
+    expect(p.className).toContain('col-span-full');
+    expect(p.className).toContain('basis-full');
+    expect(p.className).toContain('w-0');
+    expect(p.className).toContain('min-w-full');
+  });
+
+  it('Input inside a labelled Field does not warn about a missing accessible name', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    render(FieldInputHost);
+    const hits = warn.mock.calls
+      .map((args) => args.join(' '))
+      .filter((text) => text.includes('must have an accessible name'));
+    warn.mockRestore();
+    expect(hits).toEqual([]);
+    expect(screen.getByRole('textbox', { name: 'Email' })).toBeInTheDocument();
   });
 });

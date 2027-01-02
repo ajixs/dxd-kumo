@@ -24,11 +24,16 @@ const COVERED = new Set(
 /** Root component name → import specifier. Barrel covers all of these. */
 const BARREL = '@dxd/kumo';
 
-function codeConsts(source) {
-  return [...source.matchAll(/const (\w+) = `([\s\S]*?)`;/g)].map((m) => ({
+function codeConsts(source, docDir) {
+  const consts = [...source.matchAll(/const (\w+) = `([\s\S]*?)`;/g)].map((m) => ({
     name: m[1],
     code: m[2].replaceAll('\\/', '/').replaceAll('\\`', '`'),
   }));
+  const re = /import\s+(\w+)\s+from\s+['"](\.\/[^'"]+\.svelte)\?raw['"]/g;
+  for (const m of source.matchAll(re)) {
+    consts.push({ name: m[1], code: readFileSync(join(docDir, m[2]), 'utf8') });
+  }
+  return consts;
 }
 
 /** Root names of components used in markup, e.g. `Select.Item` → `Select`. */
@@ -107,7 +112,7 @@ function main() {
 
   for (const file of files) {
     const source = readFileSync(join(DOCS, file), 'utf8');
-    const consts = codeConsts(source);
+    const consts = codeConsts(source, DOCS);
     const frags = consts.filter((c) => /(?<![\w])<[A-Z]/.test(c.code) && !c.code.includes('<script>'));
     const componentSnips = consts.filter((c) => /(?<![\w])<[A-Z]/.test(c.code));
     if (!frags.length) continue;

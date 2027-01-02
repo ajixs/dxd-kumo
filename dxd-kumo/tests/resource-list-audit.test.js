@@ -12,7 +12,7 @@ import { join } from 'node:path';
  * No component bug. One documentation gap, fixed.
  *
  * THE PAGE NEVER SHOWED THE SHIPPED BLOCK. Every preview on the page renders
- * `ResourceListDemo.svelte`, a docs-only replica with a 400px min height and an
+ * the demo replicas under `demos/resource-list/`, with a 400px min height and an
  * `xl:grid-cols-[1fr_2fr]` split. The shipped block is `min-h-screen` with a
  * fixed 380px sidebar. A reader comparing the preview to a pasted snippet would
  * see a different height and a different sidebar width and conclude they had
@@ -58,7 +58,7 @@ const stripSnippets = (src) => {
 const MARKUP = stripSnippets(
   DOC.slice(DOC.lastIndexOf('</script>') + '</script>'.length)
 );
-const DEMO = readFileSync(join(ROOT, 'src/lib/docs/ResourceListDemo.svelte'), 'utf8');
+const DEMO = readFileSync(join(ROOT, 'src/lib/docs/demos/resource-list/Complete.svelte'), 'utf8');
 const BLOCK = readFileSync(join(ROOT, 'src/lib/custom/ResourceList.svelte'), 'utf8');
 
 describe('ResourceList — page structure matches the reference', () => {
@@ -102,7 +102,7 @@ describe('ResourceList — page structure matches the reference', () => {
 
 describe('ResourceList — the page is honest that previews are a replica', () => {
   it('the demo is a separate replica, not the shipped block', () => {
-    expect(MARKUP).toContain('<ResourceListDemo');
+    expect(MARKUP).toContain('<ResourceListComplete');
     expect(MARKUP, 'the shipped block was imported into the page').not.toContain(
       'import ResourceList from'
     );

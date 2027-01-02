@@ -3,7 +3,7 @@ import { render, fireEvent } from '@testing-library/svelte';
 import Autocomplete from '../src/lib/custom/Autocomplete.svelte';
 import EmptyHost from './AutocompleteEmptyHost.svelte';
 import Host from './AutocompleteSizeHost.svelte';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const fruits = ['Apple', 'Apricot', 'Avocado', 'Banana', 'Blackberry'];
@@ -283,29 +283,34 @@ describe('Autocomplete doc — code examples are Svelte, not React', () => {
     join(process.cwd(), 'src/lib/docs/AutocompleteDoc.svelte'),
     'utf8'
   );
+  const DEMO_DIR = join(process.cwd(), 'src/lib/docs/demos/autocomplete');
+  const DEMO_SOURCES = readdirSync(DEMO_DIR)
+    .filter((f) => f.endsWith('.svelte'))
+    .map((f) => readFileSync(join(DEMO_DIR, f), 'utf8'));
+  const SNIPPETS = [DOC, ...DEMO_SOURCES].join('\n');
 
   it('shows no React-only syntax in the snippets', () => {
     // The port translates React to Svelte (AGENTS.md: render props -> snippets,
     // hooks -> runes). Showing `{(item) => <Item/>}` or `onValueChange` gives
     // users code that cannot run.
     for (const bad of ['useCallback', 'onValueChange={', '{(item) =>', '{(group) =>', 'servers.map(']) {
-      expect(DOC, `snippet still uses ${bad}`).not.toContain(bad);
+      expect(SNIPPETS, `snippet still uses ${bad}`).not.toContain(bad);
     }
   });
 
   it('shows the Svelte snippet + bind:value forms instead', () => {
-    expect(DOC).toContain('{#snippet render(item)}');
-    expect(DOC).toContain('bind:value');
+    expect(SNIPPETS).toContain('{#snippet render(item)}');
+    expect(SNIPPETS).toContain('bind:value');
   });
 
   it('shows size on InputGroup, matching the prose and the live demo', () => {
-    expect(DOC).toContain('Autocomplete.InputGroup size="xs"');
-    expect(DOC).toContain('Autocomplete.InputGroup size="lg"');
+    expect(SNIPPETS).toContain('Autocomplete.InputGroup size="xs"');
+    expect(SNIPPETS).toContain('Autocomplete.InputGroup size="lg"');
   });
 
   it('keeps the upstream error message verbatim', () => {
-    expect(DOC).toContain('Please enter a valid country');
-    expect(DOC).not.toContain('Please select a valid country');
+    expect(SNIPPETS).toContain('Please enter a valid country');
+    expect(SNIPPETS).not.toContain('Please select a valid country');
   });
 });
 
@@ -314,12 +319,19 @@ describe('Autocomplete — every documented part exists and is exported', () => 
     join(process.cwd(), 'src/lib/docs/AutocompleteDoc.svelte'),
     'utf8'
   );
+  const DEMO_DIR = join(process.cwd(), 'src/lib/docs/demos/autocomplete');
+  const SNIPPETS = [
+    DOC,
+    ...readdirSync(DEMO_DIR)
+      .filter((f) => f.endsWith('.svelte'))
+      .map((f) => readFileSync(join(DEMO_DIR, f), 'utf8')),
+  ].join('\n');
 
   it('every Autocomplete.X named in the docs resolves on the compound', () => {
     // The "Additional Sub-components" list names Collection, Separator, etc. If a
     // part is documented but missing, users copy an import that is undefined.
     const refs = new Set(
-      [...DOC.matchAll(/Autocomplete\.([A-Z]\w+|useFilter)/g)].map((m) => m[1])
+      [...SNIPPETS.matchAll(/Autocomplete\.([A-Z]\w+|useFilter)/g)].map((m) => m[1])
     );
     expect(refs.size).toBeGreaterThan(5);
     const missing = [...refs].filter((r) => Autocomplete[r] === undefined).sort();
@@ -340,28 +352,24 @@ describe('Autocomplete — every documented part exists and is exported', () => 
 
   it('every code snippet compiles as Svelte', async () => {
     const { compile } = await import('svelte/compiler');
-    const snippets = [...DOC.matchAll(/const (\w+Code) = `([\s\S]*?)`;/g)];
-    expect(snippets.length).toBeGreaterThan(5);
-
-    const PRELUDE = `<script>
-      import { Autocomplete } from '@dxd/kumo';
-      const fruits = ['Apple'];
-      const languages = [{ value: 'en', label: 'English', emoji: 'x' }];
-      const countries = [{ code: 'us', label: 'United States' }];
-      const servers = [{ value: 'NA', items: [{ value: 'a', label: 'A' }] }];
-      const results = [];
-      const filter = () => true;
-    <\/script>
-    `;
+    const DEMO_DIR = join(process.cwd(), 'src/lib/docs/demos/autocomplete');
+    const constSnippets = [...DOC.matchAll(/const (\w+Code) = `([\s\S]*?)`;/g)];
+    const demoFiles = readdirSync(DEMO_DIR).filter((f) => f.endsWith('.svelte'));
+    const demoSnippets = demoFiles.map((file) => [
+      file,
+      readFileSync(join(DEMO_DIR, file), 'utf8'),
+    ]);
+    expect(constSnippets.length + demoSnippets.length).toBeGreaterThan(5);
 
     const broken = [];
-    for (const [, name, raw] of snippets) {
-      const code = raw.replace(/\\\//g, '/');
+    for (const [name, raw] of [
+      ...constSnippets.map(([, name, raw]) => [name, raw.replace(/\\\//g, '/')]),
+      ...demoSnippets,
+    ]) {
       // A bare import line is not a component.
-      if (/^\s*import\s/.test(code.trim()) && code.trim().split('\n').length === 1) continue;
-      const body = /<script>/.test(code) ? code : PRELUDE + code;
+      if (/^\s*import\s/.test(raw.trim()) && raw.trim().split('\n').length === 1) continue;
       try {
-        compile(body, { generate: 'client' });
+        compile(raw, { generate: 'client' });
       } catch (e) {
         broken.push(`${name}: ${e.message.split('\n')[0]}`);
       }

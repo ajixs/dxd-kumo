@@ -7,10 +7,22 @@
   import ComponentExample from './ComponentExample.svelte';
   import PropsTable from './PropsTable.svelte';
   import Snippet from './Snippet.svelte';
-  import PageHeader from '../custom/PageHeader.svelte';
-  import Breadcrumbs from '../custom/breadcrumbs-compound.js';
-  import Button from '../custom/Button.svelte';
-  import Icon from '../custom/Icon.svelte';
+  import PageHeaderHero from './demos/page-header/Hero.svelte';
+  import PageHeaderBasic from './demos/page-header/Basic.svelte';
+  import PageHeaderWithIcons from './demos/page-header/WithIcons.svelte';
+  import PageHeaderWithTabs from './demos/page-header/WithTabs.svelte';
+  import PageHeaderWithActions from './demos/page-header/WithActions.svelte';
+  import PageHeaderWithTitle from './demos/page-header/WithTitle.svelte';
+  import PageHeaderWithTitleDescription from './demos/page-header/WithTitleDescription.svelte';
+  import PageHeaderComplete from './demos/page-header/Complete.svelte';
+  import heroCode from './demos/page-header/Hero.svelte?raw';
+  import basicCode from './demos/page-header/Basic.svelte?raw';
+  import iconsCode from './demos/page-header/WithIcons.svelte?raw';
+  import tabsCode from './demos/page-header/WithTabs.svelte?raw';
+  import actionsCode from './demos/page-header/WithActions.svelte?raw';
+  import titleCode from './demos/page-header/WithTitle.svelte?raw';
+  import titleDescriptionCode from './demos/page-header/WithTitleDescription.svelte?raw';
+  import completeCode from './demos/page-header/Complete.svelte?raw';
 
   // ── Shared tab sets ─────────────────────────────────────────────
   const heroTabs = [
@@ -40,47 +52,6 @@
   ];
 
   // ── Code samples (shown next to each demo) ──────────────────────
-  const heroCode = `<script>
-  import { Breadcrumbs, Button, Icon, PageHeader } from '@dxd/kumo';
-<\/script>
-
-{#snippet houseIcon()}
-  <Icon name="house" size={16} />
-{/snippet}
-
-{#snippet codeIcon()}
-  <Icon name="code" size={16} />
-{/snippet}
-
-{#snippet globeIcon()}
-  <Icon name="globe" size={16} />
-{/snippet}
-
-{#snippet breadcrumbs()}
-  <Breadcrumbs>
-    <Breadcrumbs.Link href="#" icon={houseIcon}>Workers &amp; Pages</Breadcrumbs.Link>
-    <Breadcrumbs.Separator />
-    <Breadcrumbs.Current>cloudflare-dev-platform</Breadcrumbs.Current>
-  </Breadcrumbs>
-{/snippet}
-
-<PageHeader
-  class="w-full"
-  {breadcrumbs}
-  tabs={[
-    { label: 'Overview', value: 'overview' },
-    { label: 'Metrics', value: 'metrics' },
-    { label: 'Deployments', value: 'deployments' },
-    { label: 'Bindings', value: 'bindings' },
-    { label: 'Observability', value: 'observability' },
-    { label: 'Settings', value: 'settings' },
-  ]}
-  defaultTab="overview"
-  onValueChange={(value) => console.log(value)}
->
-  <Button icon={codeIcon} class="h-8">Edit code</Button>
-  <Button icon={globeIcon} variant="primary" class="h-8">Visit</Button>
-</PageHeader>`;
 
   const usageCode = `<script>
   import { Breadcrumbs, Button, Icon, PageHeader } from '@dxd/kumo';
@@ -106,259 +77,19 @@
   onValueChange={(value) => console.log(value)}
 />`;
 
-  const basicCode = `<script>
-  import { Breadcrumbs, Button, Icon, PageHeader } from '@dxd/kumo';
-<\/script>
 
-{#snippet breadcrumbs()}
-  <Breadcrumbs>
-    <Breadcrumbs.Link href="#">Home</Breadcrumbs.Link>
-    <Breadcrumbs.Separator />
-    <Breadcrumbs.Current>Dashboard</Breadcrumbs.Current>
-  </Breadcrumbs>
-{/snippet}
 
-<PageHeader {breadcrumbs} />`;
 
-  const iconsCode = `<script>
-  import { Breadcrumbs, Button, Icon, PageHeader } from '@dxd/kumo';
-<\/script>
 
-{#snippet houseIcon()}
-  <Icon name="house" size={16} />
-{/snippet}
 
-{#snippet gearIcon()}
-  <Icon name="gear" size={16} />
-{/snippet}
 
-{#snippet breadcrumbs()}
-  <Breadcrumbs>
-    <Breadcrumbs.Link href="#" icon={houseIcon}>Home</Breadcrumbs.Link>
-    <Breadcrumbs.Separator />
-    <Breadcrumbs.Current icon={gearIcon}>Settings</Breadcrumbs.Current>
-  </Breadcrumbs>
-{/snippet}
-
-<PageHeader {breadcrumbs} />`;
-
-  const tabsCode = `<script>
-  import { Breadcrumbs, Button, Icon, PageHeader } from '@dxd/kumo';
-<\/script>
-
-{#snippet breadcrumbs()}
-  <Breadcrumbs>
-    <Breadcrumbs.Link href="#">Home</Breadcrumbs.Link>
-    <Breadcrumbs.Separator />
-    <Breadcrumbs.Current>Settings</Breadcrumbs.Current>
-  </Breadcrumbs>
-{/snippet}
-
-<PageHeader
-  {breadcrumbs}
-  tabs={[
-    { label: 'General', value: 'general' },
-    { label: 'Security', value: 'security' },
-    { label: 'Notifications', value: 'notifications' },
-  ]}
-  defaultTab="general"
-/>`;
-
-  const actionsCode = `<script>
-  import { Breadcrumbs, Button, Icon, PageHeader } from '@dxd/kumo';
-<\/script>
-
-{#snippet breadcrumbs()}
-  <Breadcrumbs>
-    <Breadcrumbs.Link href="#">Home</Breadcrumbs.Link>
-    <Breadcrumbs.Separator />
-    <Breadcrumbs.Link href="#">Projects</Breadcrumbs.Link>
-    <Breadcrumbs.Separator />
-    <Breadcrumbs.Current>My Project</Breadcrumbs.Current>
-  </Breadcrumbs>
-{/snippet}
-
-<PageHeader
-  {breadcrumbs}
-  tabs={[
-    { label: 'Overview', value: 'overview' },
-    { label: 'Settings', value: 'settings' },
-  ]}
-  defaultTab="overview"
->
-  <Button variant="primary" size="base">Deploy</Button>
-</PageHeader>`;
-
-  const titleCode = `<script>
-  import { Breadcrumbs, Button, Icon, PageHeader } from '@dxd/kumo';
-<\/script>
-
-{#snippet breadcrumbs()}
-  <Breadcrumbs>
-    <Breadcrumbs.Link href="#">Home</Breadcrumbs.Link>
-    <Breadcrumbs.Separator />
-    <Breadcrumbs.Link href="#">Products</Breadcrumbs.Link>
-    <Breadcrumbs.Separator />
-    <Breadcrumbs.Current>Page title</Breadcrumbs.Current>
-  </Breadcrumbs>
-{/snippet}
-
-<PageHeader {breadcrumbs} title="Page title" />`;
-
-  const titleDescriptionCode = `<script>
-  import { Breadcrumbs, Button, Icon, PageHeader } from '@dxd/kumo';
-<\/script>
-
-{#snippet breadcrumbs()}
-  <Breadcrumbs>
-    <Breadcrumbs.Link href="#">Home</Breadcrumbs.Link>
-    <Breadcrumbs.Separator />
-    <Breadcrumbs.Link href="#">Products</Breadcrumbs.Link>
-    <Breadcrumbs.Separator />
-    <Breadcrumbs.Current>Page title</Breadcrumbs.Current>
-  </Breadcrumbs>
-{/snippet}
-
-<PageHeader
-  {breadcrumbs}
-  title="Page title"
-  description="Action-led, value-oriented description of what this page does. Optional second sentence with use cases or prerequisites."
-/>`;
-
-  const completeCode = `<script>
-  import { Breadcrumbs, Button, Icon, PageHeader } from '@dxd/kumo';
-<\/script>
-
-{#snippet plusIcon()}
-  <Icon name="plus" size={16} />
-{/snippet}
-
-{#snippet breadcrumbs()}
-  <Breadcrumbs>
-    <Breadcrumbs.Link href="#">Home</Breadcrumbs.Link>
-    <Breadcrumbs.Separator />
-    <Breadcrumbs.Link href="#">Products</Breadcrumbs.Link>
-    <Breadcrumbs.Separator />
-    <Breadcrumbs.Current>Page title</Breadcrumbs.Current>
-  </Breadcrumbs>
-{/snippet}
-
-<PageHeader
-  {breadcrumbs}
-  title="Page title"
-  description="Action-led, value-oriented description of what this page does."
-  tabs={[
-    { label: 'Overview', value: 'overview' },
-    { label: 'Analytics', value: 'analytics' },
-    { label: 'Settings', value: 'settings' },
-  ]}
-  defaultTab="overview"
->
-  <Button variant="outline" size="sm">Export</Button>
-  <Button variant="primary" size="sm" icon={plusIcon}>New Item</Button>
-</PageHeader>`;
 </script>
-
-<!-- ── Breadcrumb snippets (one pair per demo; demos stay independent) ── -->
-
-{#snippet heroBreadcrumbs()}
-  <Breadcrumbs>
-    <Breadcrumbs.Link href="#">
-      {#snippet icon()}<Icon name="house" size={16} />{/snippet}
-      Workers &amp; Pages
-    </Breadcrumbs.Link>
-    <Breadcrumbs.Separator />
-    <Breadcrumbs.Current>cloudflare-dev-platform</Breadcrumbs.Current>
-  </Breadcrumbs>
-{/snippet}
-
-{#snippet basicBreadcrumbs()}
-  <Breadcrumbs>
-    <Breadcrumbs.Link href="#">Home</Breadcrumbs.Link>
-    <Breadcrumbs.Separator />
-    <Breadcrumbs.Current>Dashboard</Breadcrumbs.Current>
-  </Breadcrumbs>
-{/snippet}
-
-{#snippet iconsBreadcrumbs()}
-  <Breadcrumbs>
-    <Breadcrumbs.Link href="#">
-      {#snippet icon()}<Icon name="house" size={16} />{/snippet}
-      Home
-    </Breadcrumbs.Link>
-    <Breadcrumbs.Separator />
-    <Breadcrumbs.Current>
-      {#snippet icon()}<Icon name="gear" size={16} />{/snippet}
-      Settings
-    </Breadcrumbs.Current>
-  </Breadcrumbs>
-{/snippet}
-
-{#snippet tabsBreadcrumbs()}
-  <Breadcrumbs>
-    <Breadcrumbs.Link href="#">Home</Breadcrumbs.Link>
-    <Breadcrumbs.Separator />
-    <Breadcrumbs.Current>Settings</Breadcrumbs.Current>
-  </Breadcrumbs>
-{/snippet}
-
-{#snippet actionsBreadcrumbs()}
-  <Breadcrumbs>
-    <Breadcrumbs.Link href="#">Home</Breadcrumbs.Link>
-    <Breadcrumbs.Separator />
-    <Breadcrumbs.Link href="#">Projects</Breadcrumbs.Link>
-    <Breadcrumbs.Separator />
-    <Breadcrumbs.Current>My Project</Breadcrumbs.Current>
-  </Breadcrumbs>
-{/snippet}
-
-{#snippet titleBreadcrumbs()}
-  <Breadcrumbs>
-    <Breadcrumbs.Link href="#">Home</Breadcrumbs.Link>
-    <Breadcrumbs.Separator />
-    <Breadcrumbs.Link href="#">Products</Breadcrumbs.Link>
-    <Breadcrumbs.Separator />
-    <Breadcrumbs.Current>Page title</Breadcrumbs.Current>
-  </Breadcrumbs>
-{/snippet}
-
-<!-- ── Action (children) snippets ───────────────────────────────── -->
-
-{#snippet heroActions()}
-  <Button icon={heroCodeIcon} class="h-8">Edit code</Button>
-  <Button icon={heroGlobeIcon} variant="primary" class="h-8">Visit</Button>
-{/snippet}
-
-{#snippet heroCodeIcon()}
-  <Icon name="code" size={16} />
-{/snippet}
-
-{#snippet heroGlobeIcon()}
-  <Icon name="globe" size={16} />
-{/snippet}
-
-{#snippet completeActions()}
-  <Button variant="outline" size="sm">Export</Button>
-  <Button variant="primary" size="sm" icon={completePlusIcon}>New Item</Button>
-{/snippet}
-
-{#snippet completePlusIcon()}
-  <Icon name="plus" size={16} />
-{/snippet}
 
 <h1>Page Header</h1>
 <p>A composite component that combines breadcrumbs and tabs for page navigation.</p>
 
 <ComponentExample code={heroCode}>
-  <PageHeader
-    class="w-full"
-    breadcrumbs={heroBreadcrumbs}
-    tabs={heroTabs}
-    defaultTab="overview"
-    onValueChange={(value) => console.log(value)}
-  >
-    {@render heroActions()}
-  </PageHeader>
+  <PageHeaderHero />
 </ComponentExample>
 
 <h2>Installation</h2>
@@ -393,60 +124,38 @@
 
 <h3>Basic</h3>
 <ComponentExample code={basicCode}>
-  <PageHeader breadcrumbs={basicBreadcrumbs} />
+  <PageHeaderBasic />
 </ComponentExample>
 
 <h3>With Icons</h3>
 <ComponentExample code={iconsCode}>
-  <PageHeader breadcrumbs={iconsBreadcrumbs} />
+  <PageHeaderWithIcons />
 </ComponentExample>
 
 <h3>With Tabs</h3>
 <ComponentExample code={tabsCode}>
-  <PageHeader
-    breadcrumbs={tabsBreadcrumbs}
-    tabs={basicTabs}
-    defaultTab="general"
-  />
+  <PageHeaderWithTabs />
 </ComponentExample>
 
 <h3>With Actions</h3>
 <ComponentExample code={actionsCode}>
-  <PageHeader
-    breadcrumbs={actionsBreadcrumbs}
-    tabs={actionsTabs}
-    defaultTab="overview"
-  >
-    <Button variant="primary" size="base">Deploy</Button>
-  </PageHeader>
+  <PageHeaderWithActions />
 </ComponentExample>
 
 <h3>With Title</h3>
 <ComponentExample code={titleCode}>
-  <PageHeader breadcrumbs={titleBreadcrumbs} title="Page title" />
+  <PageHeaderWithTitle />
 </ComponentExample>
 
 <h3>With Title and Description</h3>
 <ComponentExample code={titleDescriptionCode}>
-  <PageHeader
-    breadcrumbs={titleBreadcrumbs}
-    title="Page title"
-    description="Action-led, value-oriented description of what this page does. Optional second sentence with use cases or prerequisites."
-  />
+  <PageHeaderWithTitleDescription />
 </ComponentExample>
 
 <h3>Complete Example</h3>
 <p>Combining breadcrumbs, title, description, tabs, and actions.</p>
 <ComponentExample code={completeCode}>
-  <PageHeader
-    breadcrumbs={titleBreadcrumbs}
-    title="Page title"
-    description="Action-led, value-oriented description of what this page does."
-    tabs={completeTabs}
-    defaultTab="overview"
-  >
-    {@render completeActions()}
-  </PageHeader>
+  <PageHeaderComplete />
 </ComponentExample>
 
 <h2 id="page-header-api">API Reference</h2>

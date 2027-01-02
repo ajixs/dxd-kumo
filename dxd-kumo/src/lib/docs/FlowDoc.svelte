@@ -2,240 +2,56 @@
   // FlowDoc — documentation page for the Flow compound component.
   // Follows the EmptyDoc / TableOfContentsDoc pattern: ComponentExample +
   // Snippet + PropsTable, with examples ported from the upstream flow.mdx.
-  import Flow from '../custom/flow-compound.js';
   import ComponentExample from './ComponentExample.svelte';
   import PropsTable from './PropsTable.svelte';
   import Snippet from './Snippet.svelte';
+  import FlowUsage from './demos/flow/Usage.svelte';
+  import FlowParallel from './demos/flow/Parallel.svelte';
+  import FlowVertical from './demos/flow/Vertical.svelte';
+  import FlowVerticalParallel from './demos/flow/VerticalParallel.svelte';
+  import FlowCustomStyling from './demos/flow/CustomStyling.svelte';
+  import FlowComplex from './demos/flow/Complex.svelte';
+  import FlowAnchor from './demos/flow/Anchor.svelte';
+  import FlowCentered from './demos/flow/Centered.svelte';
+  import FlowPanning from './demos/flow/Panning.svelte';
+  import FlowDisabled from './demos/flow/Disabled.svelte';
+  import FlowParallelAlign from './demos/flow/ParallelAlign.svelte';
+  import FlowNestedList from './demos/flow/NestedList.svelte';
+  import usageCode from './demos/flow/Usage.svelte?raw';
+  import parallelCode from './demos/flow/Parallel.svelte?raw';
+  import verticalCode from './demos/flow/Vertical.svelte?raw';
+  import verticalParallelCode from './demos/flow/VerticalParallel.svelte?raw';
+  import customStylingCode from './demos/flow/CustomStyling.svelte?raw';
+  import complexCode from './demos/flow/Complex.svelte?raw';
+  import anchorCode from './demos/flow/Anchor.svelte?raw';
+  import centeredCode from './demos/flow/Centered.svelte?raw';
+  import panningCode from './demos/flow/Panning.svelte?raw';
+  import disabledCode from './demos/flow/Disabled.svelte?raw';
+  import parallelAlignCode from './demos/flow/ParallelAlign.svelte?raw';
+  import nestedListCode from './demos/flow/NestedList.svelte?raw';
 
   const barrelCode = `import { Flow } from '@dxd/kumo';`;
   const granularCode = `import { Flow } from '@dxd/kumo/components/flow';`;
 
-  const usageCode = `<script>
-    import { Flow } from '@dxd/kumo';
-  <\/script>
-
-<Flow>
-  <Flow.Node>Step 1</Flow.Node>
-  <Flow.Node>Step 2</Flow.Node>
-  <Flow.Node>Step 3</Flow.Node>
-</Flow>`;
 
   // Hero + Parallel Branches: nested Flow.List inside Flow.Parallel.
-  const parallelCode = `<script>
-    import { Flow } from '@dxd/kumo';
-  <\/script>
 
-<Flow>
-  <Flow.Node>Start</Flow.Node>
-  <Flow.Parallel>
-    <Flow.List>
-      <Flow.Node>Branch A1</Flow.Node>
-      <Flow.Node>Branch A2</Flow.Node>
-    </Flow.List>
-    <Flow.Node>Branch B</Flow.Node>
-    <Flow.Node>Branch C</Flow.Node>
-  </Flow.Parallel>
-  <Flow.Node>End</Flow.Node>
-</Flow>`;
 
-  const verticalCode = `<script>
-    import { Flow } from '@dxd/kumo';
-  <\/script>
 
-<Flow orientation="vertical">
-  <Flow.Node>Step 1</Flow.Node>
-  <Flow.Node>Step 2</Flow.Node>
-  <Flow.Node>Step 3</Flow.Node>
-</Flow>`;
 
-  const verticalParallelCode = `<script>
-    import { Flow } from '@dxd/kumo';
-  <\/script>
 
-<Flow orientation="vertical" align="center">
-  <Flow.Node>Start</Flow.Node>
-  <Flow.Parallel>
-    <Flow.Node>Branch A</Flow.Node>
-    <Flow.Node>Branch B</Flow.Node>
-    <Flow.Node>Branch C</Flow.Node>
-  </Flow.Parallel>
-  <Flow.Node>End</Flow.Node>
-</Flow>`;
 
-  const customStylingCode = `<script>
-    import { Flow } from '@dxd/kumo';
-  <\/script>
 
-<Flow>
-  <Flow.Node>
-    {#snippet render({ props, ref })}
-      <li use:ref {...props} class="size-4 rounded-full bg-kumo-hairline"></li>
-    {/snippet}
-  </Flow.Node>
-  <Flow.Node>
-    {#snippet render({ props, children, ref })}
-      <li use:ref {...props} class="rounded-lg bg-kumo-contrast px-3 py-2 font-medium text-kumo-inverse">
-        {@render children()}
-      </li>
-    {/snippet}
-    my-worker
-  </Flow.Node>
-</Flow>`;
 
-  const complexCode = `<script>
-    import { Flow } from '@dxd/kumo';
-  <\/script>
 
-<Flow>
-  <Flow.Parallel>
-    <Flow.Node>HTTP Trigger</Flow.Node>
-    <Flow.Node>Cron Trigger</Flow.Node>
-  </Flow.Parallel>
-  <Flow.Node>Process Request</Flow.Node>
-  <Flow.Parallel>
-    <Flow.Node>Log Analytics</Flow.Node>
-    <Flow.Node>Update Cache</Flow.Node>
-    <Flow.Node>Send Notification</Flow.Node>
-  </Flow.Parallel>
-  <Flow.Node>Complete</Flow.Node>
-</Flow>`;
 
-  const anchorCode = `<script>
-    import { Flow } from '@dxd/kumo';
-  <\/script>
-
-<Flow>
-  <Flow.Node>Load balancer</Flow.Node>
-  <Flow.Node>
-    {#snippet render({ props, ref })}
-      <li use:ref {...props} class="rounded-lg bg-kumo-overlay shadow-none ring ring-kumo-hairline">
-        <Flow.Anchor type="end">
-          {#snippet render({ props, ref })}
-            <div use:ref {...props} class="flex h-10 items-center px-2.5 text-kumo-subtle">
-              my-worker
-            </div>
-          {/snippet}
-        </Flow.Anchor>
-        <Flow.Anchor type="start">
-          {#snippet render({ props, ref })}
-            <div use:ref {...props} class="m-1.5 mt-0 rounded bg-kumo-base px-2 py-1.5 shadow ring ring-kumo-hairline">
-              Bindings
-              <span class="ml-3 w-5 text-kumo-subtle">2</span>
-            </div>
-          {/snippet}
-        </Flow.Anchor>
-      </li>
-    {/snippet}
-  </Flow.Node>
-  <Flow.Parallel>
-    <Flow.Node>DATABASE</Flow.Node>
-    <Flow.Node>OTHER_SERVICE</Flow.Node>
-  </Flow.Parallel>
-</Flow>`;
-
-  const centeredCode = `<script>
-    import { Flow } from '@dxd/kumo';
-  <\/script>
-
-<Flow align="center">
-  <Flow.Node>
-    {#snippet render({ props, ref })}
-      <li use:ref {...props} class="size-4 rounded-full bg-kumo-hairline"></li>
-    {/snippet}
-  </Flow.Node>
-  <Flow.Node>my-worker</Flow.Node>
-  <Flow.Node>
-    {#snippet render({ props, ref })}
-      <li use:ref {...props} class="rounded-md bg-kumo-base px-3 py-6 shadow ring ring-kumo-hairline">
-        Taller node
-      </li>
-    {/snippet}
-  </Flow.Node>
-</Flow>`;
-
-  const panningCode = `<script>
-    import { Flow } from '@dxd/kumo';
-  <\/script>
-
-<Flow class="rounded-lg border border-kumo-hairline">
-  <Flow.Node>Start</Flow.Node>
-  <Flow.Node>Authenticate</Flow.Node>
-  <Flow.Node>Validate</Flow.Node>
-  <Flow.Node>Transform</Flow.Node>
-  <Flow.Node>Process</Flow.Node>
-  <Flow.Node>Store</Flow.Node>
-  <Flow.Node>Notify</Flow.Node>
-  <Flow.Node>Log</Flow.Node>
-  <Flow.Node>Complete</Flow.Node>
-  <Flow.Node>End</Flow.Node>
-</Flow>`;
-
-  const disabledCode = `<script>
-    import { Flow } from '@dxd/kumo';
-  <\/script>
-
-<Flow>
-  <Flow.Node>Request</Flow.Node>
-  <Flow.Parallel>
-    <Flow.Node>Primary Handler</Flow.Node>
-    <Flow.Node disabled>Backup Handler (disabled)</Flow.Node>
-  </Flow.Parallel>
-  <Flow.Node>Response</Flow.Node>
-</Flow>`;
-
-  const parallelAlignCode = `<script>
-    import { Flow } from '@dxd/kumo';
-  <\/script>
-
-<Flow>
-  <Flow.Node>Start</Flow.Node>
-  <Flow.Parallel align="end">
-    <Flow.Node>Short</Flow.Node>
-    <Flow.Node>Medium Length</Flow.Node>
-    <Flow.Node>Very Long Node Name</Flow.Node>
-  </Flow.Parallel>
-  <Flow.Node>End</Flow.Node>
-</Flow>`;
-
-  const nestedListCode = `<script>
-    import { Flow } from '@dxd/kumo';
-  <\/script>
-
-<Flow>
-  <Flow.Parallel>
-    <Flow.List>
-      <Flow.Node>Client Users</Flow.Node>
-      <Flow.Node>Engineering Team Access</Flow.Node>
-    </Flow.List>
-    <Flow.List>
-      <Flow.Parallel>
-        <Flow.Node>All Authenticated Users</Flow.Node>
-        <Flow.Node>Client Users</Flow.Node>
-        <Flow.Node>Site Users</Flow.Node>
-      </Flow.Parallel>
-      <Flow.Node>Contractor Access</Flow.Node>
-    </Flow.List>
-  </Flow.Parallel>
-  <Flow.Node>Destinations</Flow.Node>
-</Flow>`;
 </script>
 
 <h1>Flow</h1>
 <p>A diagram builder for rendering directed flow diagrams: sequential steps, parallel branches, and nested groups, with SVG connectors drawn between measured nodes. Pan and scroll the canvas when the diagram overflows its container.</p>
 
 <ComponentExample code={parallelCode}>
-  <Flow>
-    <Flow.Node>Start</Flow.Node>
-    <Flow.Parallel>
-      <Flow.List>
-        <Flow.Node>Branch A1</Flow.Node>
-        <Flow.Node>Branch A2</Flow.Node>
-      </Flow.List>
-      <Flow.Node>Branch B</Flow.Node>
-      <Flow.Node>Branch C</Flow.Node>
-    </Flow.Parallel>
-    <Flow.Node>End</Flow.Node>
-  </Flow>
+  <FlowParallel />
 </ComponentExample>
 
 <h2>Installation</h2>
@@ -252,28 +68,13 @@
 <h3>Sequential Flow</h3>
 <p>A simple linear flow with nodes connected in sequence.</p>
 <ComponentExample code={usageCode}>
-  <Flow>
-    <Flow.Node>Step 1</Flow.Node>
-    <Flow.Node>Step 2</Flow.Node>
-    <Flow.Node>Step 3</Flow.Node>
-  </Flow>
+  <FlowUsage />
 </ComponentExample>
 
 <h3>Parallel Branches</h3>
 <p>Use <code>Flow.Parallel</code> to create branching paths that run in parallel.</p>
 <ComponentExample code={parallelCode}>
-  <Flow>
-    <Flow.Node>Start</Flow.Node>
-    <Flow.Parallel>
-      <Flow.List>
-        <Flow.Node>Branch A1</Flow.Node>
-        <Flow.Node>Branch A2</Flow.Node>
-      </Flow.List>
-      <Flow.Node>Branch B</Flow.Node>
-      <Flow.Node>Branch C</Flow.Node>
-    </Flow.Parallel>
-    <Flow.Node>End</Flow.Node>
-  </Flow>
+  <FlowParallel />
 </ComponentExample>
 
 <h3>Vertical Orientation</h3>
@@ -283,26 +84,14 @@
   to the vertical axis.
 </p>
 <ComponentExample code={verticalCode}>
-  <Flow orientation="vertical">
-    <Flow.Node>Step 1</Flow.Node>
-    <Flow.Node>Step 2</Flow.Node>
-    <Flow.Node>Step 3</Flow.Node>
-  </Flow>
+  <FlowVertical />
 </ComponentExample>
 <p>
   Parallel branches work the same way in vertical flows. In this orientation
   <code>align</code> controls horizontal alignment of nodes.
 </p>
 <ComponentExample code={verticalParallelCode}>
-  <Flow orientation="vertical" align="center">
-    <Flow.Node>Start</Flow.Node>
-    <Flow.Parallel>
-      <Flow.Node>Branch A</Flow.Node>
-      <Flow.Node>Branch B</Flow.Node>
-      <Flow.Node>Branch C</Flow.Node>
-    </Flow.Parallel>
-    <Flow.Node>End</Flow.Node>
-  </Flow>
+  <FlowVerticalParallel />
 </ComponentExample>
 
 <h3>Custom Node Styling</h3>
@@ -311,21 +100,7 @@
   accepts a React element that will be used instead of the default styled node.
 </p>
 <ComponentExample code={customStylingCode}>
-  <Flow>
-    <Flow.Node>
-      {#snippet render({ props, ref })}
-        <li use:ref {...props} class="size-4 rounded-full bg-kumo-hairline"></li>
-      {/snippet}
-    </Flow.Node>
-    <Flow.Node>
-      {#snippet render({ props, children, ref })}
-        <li use:ref {...props} class="rounded-lg bg-kumo-contrast px-3 py-2 font-medium text-kumo-inverse">
-          {@render children()}
-        </li>
-      {/snippet}
-      my-worker
-    </Flow.Node>
-  </Flow>
+  <FlowCustomStyling />
 </ComponentExample>
 
 <h3>Centered Alignment</h3>
@@ -334,39 +109,13 @@
   have different heights.
 </p>
 <ComponentExample code={centeredCode}>
-  <Flow align="center">
-    <Flow.Node>
-      {#snippet render({ props, ref })}
-        <li use:ref {...props} class="size-4 rounded-full bg-kumo-hairline"></li>
-      {/snippet}
-    </Flow.Node>
-    <Flow.Node>my-worker</Flow.Node>
-    <Flow.Node>
-      {#snippet render({ props, ref })}
-        <li use:ref {...props} class="rounded-md bg-kumo-base px-3 py-6 shadow ring ring-kumo-hairline">
-          Taller node
-        </li>
-      {/snippet}
-    </Flow.Node>
-  </Flow>
+  <FlowCentered />
 </ComponentExample>
 
 <h3>Complex Flow</h3>
 <p>Combine sequential and parallel nodes to build complex workflows.</p>
 <ComponentExample code={complexCode}>
-  <Flow>
-    <Flow.Parallel>
-      <Flow.Node>HTTP Trigger</Flow.Node>
-      <Flow.Node>Cron Trigger</Flow.Node>
-    </Flow.Parallel>
-    <Flow.Node>Process Request</Flow.Node>
-    <Flow.Parallel>
-      <Flow.Node>Log Analytics</Flow.Node>
-      <Flow.Node>Update Cache</Flow.Node>
-      <Flow.Node>Send Notification</Flow.Node>
-    </Flow.Parallel>
-    <Flow.Node>Complete</Flow.Node>
-  </Flow>
+  <FlowComplex />
 </ComponentExample>
 
 <h3>Custom Anchor Points</h3>
@@ -377,34 +126,7 @@
   leave) or <code>"end"</code> point (where connectors arrive).
 </p>
 <ComponentExample code={anchorCode}>
-  <Flow>
-    <Flow.Node>Load balancer</Flow.Node>
-    <Flow.Node>
-      {#snippet render({ props, ref })}
-        <li use:ref {...props} class="rounded-lg bg-kumo-overlay shadow-none ring ring-kumo-hairline">
-          <Flow.Anchor type="end">
-            {#snippet render({ props, ref })}
-              <div use:ref {...props} class="flex h-10 items-center px-2.5 text-kumo-subtle">
-                my-worker
-              </div>
-            {/snippet}
-          </Flow.Anchor>
-          <Flow.Anchor type="start">
-            {#snippet render({ props, ref })}
-              <div use:ref {...props} class="m-1.5 mt-0 rounded bg-kumo-base px-2 py-1.5 shadow ring ring-kumo-hairline">
-                Bindings
-                <span class="ml-3 w-5 text-kumo-subtle">2</span>
-              </div>
-            {/snippet}
-          </Flow.Anchor>
-        </li>
-      {/snippet}
-    </Flow.Node>
-    <Flow.Parallel>
-      <Flow.Node>DATABASE</Flow.Node>
-      <Flow.Node>OTHER_SERVICE</Flow.Node>
-    </Flow.Parallel>
-  </Flow>
+  <FlowAnchor />
 </ComponentExample>
 
 <h3>Panning Large Diagrams</h3>
@@ -414,18 +136,7 @@
   indicate available scroll area.
 </p>
 <ComponentExample code={panningCode}>
-  <Flow class="rounded-lg border border-kumo-hairline">
-    <Flow.Node>Start</Flow.Node>
-    <Flow.Node>Authenticate</Flow.Node>
-    <Flow.Node>Validate</Flow.Node>
-    <Flow.Node>Transform</Flow.Node>
-    <Flow.Node>Process</Flow.Node>
-    <Flow.Node>Store</Flow.Node>
-    <Flow.Node>Notify</Flow.Node>
-    <Flow.Node>Log</Flow.Node>
-    <Flow.Node>Complete</Flow.Node>
-    <Flow.Node>End</Flow.Node>
-  </Flow>
+  <FlowPanning />
 </ComponentExample>
 
 <h3>Disabled Nodes</h3>
@@ -451,14 +162,7 @@
   <pre class="mt-3 overflow-x-auto rounded bg-kumo-base p-3 font-mono text-xs"><code>&lt;Flow.Node disabled class="opacity-50"&gt;Backup&lt;/Flow.Node&gt;</code></pre>
 </div>
 <ComponentExample code={disabledCode}>
-  <Flow>
-    <Flow.Node>Request</Flow.Node>
-    <Flow.Parallel>
-      <Flow.Node>Primary Handler</Flow.Node>
-      <Flow.Node disabled>Backup Handler (disabled)</Flow.Node>
-    </Flow.Parallel>
-    <Flow.Node>Response</Flow.Node>
-  </Flow>
+  <FlowDisabled />
 </ComponentExample>
 
 <h3>Parallel Node Alignment</h3>
@@ -473,15 +177,7 @@
   right.
 </p>
 <ComponentExample code={parallelAlignCode}>
-  <Flow>
-    <Flow.Node>Start</Flow.Node>
-    <Flow.Parallel align="end">
-      <Flow.Node>Short</Flow.Node>
-      <Flow.Node>Medium Length</Flow.Node>
-      <Flow.Node>Very Long Node Name</Flow.Node>
-    </Flow.Parallel>
-    <Flow.Node>End</Flow.Node>
-  </Flow>
+  <FlowParallelAlign />
 </ComponentExample>
 
 <h2>Other Examples</h2>
@@ -492,23 +188,7 @@
   where each branch contains a sequence of connected nodes.
 </p>
 <ComponentExample code={nestedListCode}>
-  <Flow>
-    <Flow.Parallel>
-      <Flow.List>
-        <Flow.Node>Client Users</Flow.Node>
-        <Flow.Node>Engineering Team Access</Flow.Node>
-      </Flow.List>
-      <Flow.List>
-        <Flow.Parallel>
-          <Flow.Node>All Authenticated Users</Flow.Node>
-          <Flow.Node>Client Users</Flow.Node>
-          <Flow.Node>Site Users</Flow.Node>
-        </Flow.Parallel>
-        <Flow.Node>Contractor Access</Flow.Node>
-      </Flow.List>
-    </Flow.Parallel>
-    <Flow.Node>Destinations</Flow.Node>
-  </Flow>
+  <FlowNestedList />
 </ComponentExample>
 
 <h2>Components</h2>

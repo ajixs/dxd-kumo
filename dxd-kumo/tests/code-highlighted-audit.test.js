@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
 import { cleanup, render } from '@testing-library/svelte';
+import { waitFor } from '@testing-library/dom';
 import { afterEach } from 'vitest';
 
 afterEach(cleanup);
@@ -139,7 +140,11 @@ describe('CodeHighlighted — no snippet teaches an API this package lacks', () 
       const code = text.trim();
       if (!code) continue;
       if (!/<script>/.test(code)) continue; // one-line prop demos are not full files
-      const used = [...new Set([...code.matchAll(/<([A-Z][\w]*)/g)].map((m) => m[1]))];
+      // Only the markup after the script block uses components. The sample code
+      // inside a template literal can contain generics like `Promise<User>`,
+      // which a tag regex over the whole file mistakes for a component.
+      const markup = code.slice(code.lastIndexOf('</script>') + '</script>'.length);
+      const used = [...new Set([...markup.matchAll(/<([A-Z][\w]*)/g)].map((m) => m[1]))];
       const imported = [...code.matchAll(/import\s+\{([^}]*)\}\s+from/g)].flatMap((m) =>
         m[1].split(',').map((x) => x.trim()).filter(Boolean)
       );
@@ -216,15 +221,19 @@ describe('CodeHighlighted — implementation matches the reference', () => {
     expect(root.className).toContain('border');
   });
 
-  it('plain drops the surface', async () => {
+  it('plain drops the surface and keeps code flush', async () => {
     const { render } = await import('@testing-library/svelte');
     const { default: CodeHighlighted } = await import('../src/lib/custom/CodeHighlighted.svelte');
     const { container } = render(CodeHighlighted, {
-      props: { code: 'const x = 1;', variant: 'plain' },
+      props: { code: 'a\nb', variant: 'plain', showLineNumbers: true, highlightLines: [2] },
     });
     const root = container.querySelector('[data-kumo-component="CodeHighlighted"]');
     expect(root.className).toContain('border-0');
     expect(root.className).not.toContain('border-kumo-fill');
+    await waitFor(() => expect(container.querySelector('.kumo-shiki.plain')).toBeTruthy());
+    const src = readFileSync(join(process.cwd(), 'src/lib/custom/CodeHighlighted.svelte'), 'utf8');
+    expect(src).toContain('kumo-shiki.plain pre.shiki');
+    expect(src).toContain('kumo-shiki.plain .line-highlighted');
   });
 
   it('renders one line number per line', async () => {
@@ -381,8 +390,12 @@ describe('CodeHighlighted — the features the demos advertise', () => {
 
   it('highlightLines is one-based in the docs and the demo uses [3]', () => {
     const doc = readFileSync(join(ROOT, 'src/lib/docs/CodeHighlightedDoc.svelte'), 'utf8');
+    const demo = readFileSync(
+      join(ROOT, 'src/lib/docs/demos/code-highlighted/HighlightLines.svelte'),
+      'utf8'
+    );
     expect(doc).toContain('one-based');
-    expect(doc).toContain('highlightLines={[3]}');
+    expect(demo).toContain('highlightLines={[3]}');
   });
 
   it('the page documents that there is no ShikiProvider here', () => {

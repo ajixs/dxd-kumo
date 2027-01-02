@@ -5,6 +5,12 @@
   import Snippet from './Snippet.svelte';
   import PropsTable from './PropsTable.svelte';
   import ComponentExample from './ComponentExample.svelte';
+  import IconUsage from './demos/icon/Usage.svelte';
+  import IconSizes from './demos/icon/Sizes.svelte';
+  import IconColorVariants from './demos/icon/ColorVariants.svelte';
+  import usageCode from './demos/icon/Usage.svelte?raw';
+  import sizesCode from './demos/icon/Sizes.svelte?raw';
+  import variantsCode from './demos/icon/ColorVariants.svelte?raw';
 
   const barrelCode = `<script>
   import { Icon } from "@dxd/kumo";
@@ -12,25 +18,6 @@
   const granularCode = `<script>
   import { Icon } from "@dxd/kumo/components/icon";
 <\/script>`;
-  const usageCode = `<script>
-  import { Icon } from "@dxd/kumo";
-<\/script>
-
-<Icon name="bell" size={20} />`;
-  const sizesCode = `<script>
-  import { Icon } from '@dxd/kumo';
-<\/script>
-
-<Icon name="star" size={16} />
-<Icon name="star" size={24} />
-<Icon name="star" size={32} />`;
-    const variantsCode = `<script>
-  import { Icon } from '@dxd/kumo';
-<\/script>
-
-<Icon name="check" variant="success" />
-<Icon name="info" variant="primary" />
-<Icon name="warning" variant="danger" />`;
 
   const names = Object.keys(ICON_PATHS).sort();
   let query = $state('');
@@ -58,8 +45,8 @@
 <h1>Icon</h1>
 <p>Phosphor regular icons — {names.length} local icons with no dependency. Click an icon to copy its name.</p>
 
-<ComponentExample code={usageCode} controlled>
-  <Icon name="bell" size={20} />
+<ComponentExample code={usageCode}>
+  <IconUsage />
 </ComponentExample>
 
 <h2>Installation</h2>
@@ -74,21 +61,13 @@
 <Snippet code={usageCode} lang="svelte" />
 
 <h2>Sizes</h2>
-<ComponentExample code={sizesCode} controlled>
-  <div style="display:flex;align-items:center;gap:16px;">
-    <Icon name="star" size={16} />
-    <Icon name="star" size={24} />
-    <Icon name="star" size={32} />
-  </div>
+<ComponentExample code={sizesCode}>
+  <IconSizes />
 </ComponentExample>
 
 <h2>Color variants</h2>
-<ComponentExample code={variantsCode} controlled>
-  <div style="display:flex;align-items:center;gap:16px;">
-    <Icon name="check" variant="success" size={24} />
-    <Icon name="info" variant="primary" size={24} />
-    <Icon name="warning" variant="danger" size={24} />
-  </div>
+<ComponentExample code={variantsCode}>
+  <IconColorVariants />
 </ComponentExample>
 
 <h2>All Icons ({filtered.length}/{names.length})</h2>

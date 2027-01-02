@@ -90,7 +90,6 @@ main { padding: 24px; max-width: 960px; margin: 0 auto; }
   font-size: var(--text-base);
   line-height: var(--text-base--line-height);
   color: var(--text-color-kumo-default);
-  max-width: none;
 }
 .kumo-prose .not-prose { letter-spacing: normal; line-height: normal; }
 .kumo-prose :where(code):not(:where(pre code)) {
@@ -116,6 +115,7 @@ main { padding: 24px; max-width: 960px; margin: 0 auto; }
 .kumo-prose :where(h1):not(:where(.not-prose, .not-prose *)) { font-size: var(--text-4xl); line-height: var(--text-4xl--line-height); margin-top: 0; margin-bottom: 0; }
 .kumo-prose :where(h2):not(:where(.not-prose, .not-prose *)) { font-size: 24px; line-height: 32px; margin-top: 48px; margin-bottom: 16px; }
 .kumo-prose :where(h3):not(:where(.not-prose, .not-prose *)) { font-size: 1.25em; }
+.kumo-prose :where(h4):not(:where(.not-prose, .not-prose *)) { font-size: 1rem; line-height: 1.4; margin-top: 1.25em; }
 .kumo-prose :where(h2, h3, h4):not(:where(.not-prose, .not-prose *)) + * { margin-top: 0; }
 .kumo-prose :where(p):not(:where(.not-prose, .not-prose *)) {
   font-size: var(--text-base); line-height: 1.625; margin-top: 1.25em; margin-bottom: 1.25em;
@@ -124,10 +124,18 @@ main { padding: 24px; max-width: 960px; margin: 0 auto; }
 .kumo-prose :where(ul, ol):not(:where(.not-prose, .not-prose *)) {
   font-size: var(--text-base); margin: 0; margin-bottom: 1rem; padding-left: 1.625em;
 }
+.kumo-prose :where(ul):not(:where(.not-prose, .not-prose *)) { list-style: disc outside; }
+.kumo-prose :where(ol):not(:where(.not-prose, .not-prose *)) { list-style: decimal outside; }
+.kumo-prose :where(ul ul):not(:where(.not-prose, .not-prose *)) { list-style-type: circle; }
+.kumo-prose :where(ul ul ul):not(:where(.not-prose, .not-prose *)) { list-style-type: square; }
 .kumo-prose :where(li):not(:where(.not-prose, .not-prose *)) {
   font-size: var(--text-base); line-height: 1.625; margin-top: 0.25em; margin-bottom: 0.25em;
+  display: list-item;
 }
-.kumo-prose :where(hr):not(:where(.not-prose, .not-prose *)) { margin: 1.5rem 0; }
+.kumo-prose :where(hr):not(:where(.not-prose, .not-prose *)) {
+  margin: 1.5rem 0; height: 0; border: 0;
+  border-top: 1px solid var(--color-kumo-hairline);
+}
 .kumo-prose :where(kbd) {
   background-color: var(--color-kumo-control);
   border: 1px solid var(--color-kumo-hairline);
@@ -526,4 +534,10 @@ body > div[style*='--bits-floating-transform-origin'] {
 
   .drawer-btn { display: none; }
   .sidebar-wrap .scrim { display: none; }
+}
+
+/* Long code lines scroll inside their own block; keep a thin, discoverable scrollbar. */
+.snippet-block pre, .component-example-code pre {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-kumo-fill-hover) transparent;
 }

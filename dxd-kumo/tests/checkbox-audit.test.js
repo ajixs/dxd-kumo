@@ -1,6 +1,6 @@
 import { describe, it, expect, afterEach } from 'vitest';
 import { cleanup, render, fireEvent } from '@testing-library/svelte';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { compile } from 'svelte/compiler';
 
@@ -257,19 +257,43 @@ describe('Checkbox — snippets are runnable', () => {
   });
 
   it('no snippet or demo carries a React-only callback', () => {
-    expect(DOC).not.toContain('onValueChange={() =>');
-    expect(DOC).not.toContain('onCheckedChange={() =>');
+    const demoDir = join(ROOT, 'src/lib/docs/demos/checkbox');
+    const sources = [
+      DOC,
+      ...readdirSync(demoDir)
+        .filter((f) => f.endsWith('.svelte'))
+        .map((f) => readFileSync(join(demoDir, f), 'utf8')),
+    ];
+    for (const source of sources) {
+      expect(source).not.toContain('onValueChange={() =>');
+      expect(source).not.toContain('onCheckedChange={() =>');
+    }
   });
 
-  it('the group-with-error demo and its snippet show the same props', () => {
-    const snippet = DOC.slice(DOC.indexOf('const groupErrorCode'));
-    const snippetBody = snippet.slice(0, snippet.indexOf('</Checkbox.Group>') + 20);
-    expect(snippetBody).toContain('value={[]}');
-    expect(snippetBody).not.toContain('defaultValue');
-    // The live demo uses the same props.
-    const live = MARKUP.slice(MARKUP.indexOf('<h3>Checkbox Group with Error</h3>'));
-    const liveGroup = live.slice(0, live.indexOf('</Checkbox.Group>') + 20);
-    expect(liveGroup).toContain('value={[]}');
+  it('the group-with-error demo and its snippet show the same props', async () => {
+    const demo = readFileSync(
+      join(ROOT, 'src/lib/docs/demos/checkbox/GroupError.svelte'),
+      'utf8'
+    );
+    expect(demo).toContain('value={[]}');
+    expect(demo).not.toContain('defaultValue');
+    // The page renders this file and shows its raw source, so the preview and
+    // the copyable snippet cannot drift.
+    expect(DOC).toContain(
+      "import CheckboxGroupError from './demos/checkbox/GroupError.svelte';"
+    );
+    expect(DOC).toContain(
+      "import groupErrorCode from './demos/checkbox/GroupError.svelte?raw';"
+    );
+    const { default: Doc } = await import('../src/lib/docs/CheckboxDoc.svelte');
+    const { container } = render(Doc);
+    const fieldset = [...container.querySelectorAll('fieldset')].find((el) =>
+      el.textContent.includes('Required preferences')
+    );
+    expect(fieldset, 'the live example lost its group').toBeTruthy();
+    expect(fieldset.textContent).toContain(
+      'Please select at least one notification method'
+    );
   });
 
   it('every import resolves and exists on the barrel', async () => {

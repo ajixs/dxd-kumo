@@ -1,6 +1,6 @@
 import { describe, it, expect, afterEach } from 'vitest';
 import { cleanup, render } from '@testing-library/svelte';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 /**
@@ -97,8 +97,12 @@ describe('Tooltip — the popup is announced', () => {
 });
 
 describe('Tooltip — snippets show code that works', () => {
-  const snippetBlocks = () =>
-    [...DOC.matchAll(/const \w+Code = `([\s\S]*?)`;/g)].map((m) => m[1]);
+  const snippetBlocks = () => [
+    ...[...DOC.matchAll(/const \w+Code = `([\s\S]*?)`;/g)].map((m) => m[1]),
+    ...readdirSync(join(ROOT, 'src/lib/docs/demos/tooltip'))
+      .filter((f) => f.endsWith('.svelte'))
+      .map((f) => readFileSync(join(ROOT, 'src/lib/docs/demos/tooltip', f), 'utf8')),
+  ];
 
   it('never passes both a child snippet and children to Tooltip', () => {
     // `children` is dropped when `child` is given, so the visible label vanishes.
@@ -111,7 +115,7 @@ describe('Tooltip — snippets show code that works', () => {
 
   it('the Basic Tooltip snippet matches what the page renders', () => {
     // The demo shows "Add new item" inside a TooltipProvider.
-    const basic = DOC.match(/const basicCode = `([\s\S]*?)`;/)[1];
+    const basic = readFileSync(join(ROOT, 'src/lib/docs/demos/tooltip/Basic.svelte'), 'utf8');
     expect(basic).toContain('Add new item');
     expect(basic).toContain('TooltipProvider');
   });

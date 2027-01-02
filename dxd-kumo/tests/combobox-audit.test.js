@@ -20,7 +20,7 @@ import { join } from 'node:path';
  *
  * 2. Typing never filtered. The typed value reached the DOM input but the port's
  *    own query state (which drives `filterItems`) was never updated, so a search
- *    for "zzz" still listed all 8 bots. Same root cause: `TriggerInput` bridges
+ *    for "zzz" still listed all 20 bots. Same root cause: `TriggerInput` bridges
  *    `oninput` to `ctx.setInputValue`, the multiple trigger did not.
  *
  * 3. After picking an item the query stuck. The list stayed filtered to the one
@@ -73,8 +73,8 @@ describe('Combobox — page structure matches the reference', () => {
     expect(actual).toEqual(expected);
   });
 
-  it('has 12 ComponentExamples', () => {
-    expect((MARKUP.match(/<ComponentExample/g) ?? []).length).toBe(12);
+  it('has 13 ComponentExamples', () => {
+    expect((MARKUP.match(/<ComponentExample/g) ?? []).length).toBe(13);
   });
 
   it('every PropsTable target exists in the registry', async () => {
@@ -175,6 +175,15 @@ describe('Combobox — behaviour', () => {
     expect(optionTexts().length).toBe(5);
   });
 
+  it('multiple: inline input has no browser outline and uses the shared focus ring', async () => {
+    const { default: Host } = await import('./fixtures/ComboboxHost.svelte');
+    const { container } = render(Host, { props: { mode: 'multiple' } });
+    const trigger = container.querySelector('[data-kumo-part="trigger-multiple"]');
+    const input = trigger.querySelector('input');
+    expect(trigger.className).toContain('focus-within:ring-[1.5px]');
+    expect(input.className).toContain('outline-none');
+  });
+
   it('multiple: picking an option adds a chip and keeps the popup open', async () => {
     const { container, changes } = await mount('multiple');
     const input = container.querySelector('[data-kumo-part="trigger-multiple"] input');
@@ -214,6 +223,66 @@ describe('Combobox — behaviour', () => {
     await fireEvent.keyDown(document.body, { key: 'Escape' });
     await new Promise((r) => setTimeout(r, 250));
     expect(document.querySelector('[role="listbox"]')).toBeFalsy();
+  });
+});
+
+describe('Combobox — demo parity', () => {
+  it('Disabled demo shows both trigger types, initial value, and hides clear', async () => {
+    const { default: Demo } = await import('../src/lib/docs/demos/combobox/Disabled.svelte');
+    const { container } = render(Demo);
+    expect(container.querySelectorAll('[data-kumo-part="trigger-input"]')).toHaveLength(1);
+    expect(container.querySelectorAll('[data-kumo-part="trigger"]')).toHaveLength(2);
+    expect(container.querySelector('[data-kumo-part="trigger-input"] input').value).toBe('Apple');
+    expect(container.textContent).toContain('English');
+    const clears = [...container.querySelectorAll('[data-kumo-part="clear"]')];
+    expect(clears.length).toBeGreaterThan(0);
+    for (const clear of clears) {
+      expect(clear.disabled).toBe(true);
+      expect(clear.hasAttribute('data-disabled')).toBe(true);
+    }
+  });
+
+  it('hides the clear action when the input has no value or query', async () => {
+    const { default: Host } = await import('./fixtures/ComboboxHost.svelte');
+    const { container } = render(Host, { props: { mode: 'single' } });
+    const clear = container.querySelector('[data-kumo-part="clear"]');
+    expect(clear).toBeTruthy();
+    expect(clear.disabled).toBe(true);
+    expect(clear.hasAttribute('data-disabled')).toBe(true);
+  });
+
+  it('Sizes and SizesInside demos show all four size variants', async () => {
+    for (const file of ['Sizes.svelte', 'SizesInside.svelte']) {
+      const src = readFileSync(join(ROOT, 'src/lib/docs/demos/combobox', file), 'utf8');
+      for (const size of ['xs', 'sm', 'base', 'lg']) {
+        expect(src, `${file} missing size="${size}"`).toContain(`size="${size}"`);
+      }
+    }
+  });
+
+  it('Multiple demo keeps upstream Submit action and scroll cap', async () => {
+    const src = readFileSync(join(ROOT, 'src/lib/docs/demos/combobox/Multiple.svelte'), 'utf8');
+    expect(src).toContain('<Button variant="primary">Submit</Button>');
+    expect(src).toContain('max-h-[200px]');
+    expect(src).toContain('petalbot');
+  });
+
+  it('With Field wires the visible label to the combobox input', async () => {
+    const { default: Demo } = await import('../src/lib/docs/demos/combobox/WithField.svelte');
+    const { container } = render(Demo);
+    const input = container.querySelector('[data-kumo-part="trigger-input"] input');
+    expect(input).toBeTruthy();
+    expect(input.id).toBeTruthy();
+    const label = container.querySelector(`label[for="${input.id}"]`);
+    expect(label?.textContent).toContain('Database');
+  });
+
+  it('Custom Trigger renders the emoji through Value children', async () => {
+    const { default: Demo } = await import('../src/lib/docs/demos/combobox/CustomTrigger.svelte');
+    const { container } = render(Demo);
+    const value = container.querySelector('[data-kumo-part="value"]');
+    expect(value.textContent).toContain('🇬🇧');
+    expect(value.textContent).toContain('English');
   });
 });
 

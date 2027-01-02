@@ -70,8 +70,8 @@ describe('TagInput — page structure matches the reference', () => {
     expect(actual).toEqual(expected);
   });
 
-  it('has 5 ComponentExamples', () => {
-    expect((MARKUP.match(/<ComponentExample/g) ?? []).length).toBe(5);
+  it('has 6 ComponentExamples', () => {
+    expect((MARKUP.match(/<ComponentExample/g) ?? []).length).toBe(6);
   });
 
   it('the PropsTable target exists in the registry', async () => {

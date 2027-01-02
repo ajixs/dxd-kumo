@@ -27,6 +27,16 @@ const TARGETS = [
   { doc: 'DatePickerDoc.svelte' },
 ];
 
+/** Pull raw demo files imported with `?raw` out of a doc's source. */
+function rawSnippets(docSrc) {
+  const out = {};
+  const re = /import\s+(\w+)\s+from\s+['"](\.\/[^'"]+\.svelte)\?raw['"]/g;
+  for (const m of docSrc.matchAll(re)) {
+    out[m[1]] = readFileSync(join(ROOT, 'src/lib/docs', m[2]), 'utf8');
+  }
+  return out;
+}
+
 /** Pull `const <name>Code = \`...\`;` out of a doc file. */
 function constSnippets(source) {
   const out = {};
@@ -78,8 +88,11 @@ function main() {
     }
 
     const seen = new Set();
-    for (const [name, raw] of Object.entries(consts)) {
-      const code = unescape(raw);
+    const entries = [
+      ...Object.entries(consts).map(([name, raw]) => [name, unescape(raw)]),
+      ...Object.entries(rawSnippets(docSrc)),
+    ];
+    for (const [name, code] of entries) {
       // Only markup snippets with a <script> block can stand alone.
       if (!code.includes('<script>')) continue;
       if (seen.has(code)) continue;

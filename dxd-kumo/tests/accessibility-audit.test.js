@@ -118,7 +118,10 @@ describe('Accessibility — initialFocus/finalFocus do not exist (the bug)', () 
   });
 
   it('nor in the registry, so a reader cannot find them there either', () => {
-    const registry = readFileSync(join(ROOT, 'src/lib/docs/component-registry.js'), 'utf8');
+    const registryDir = join(ROOT, 'src/lib/docs/registry');
+    const registry = readdirSync(registryDir)
+      .map((file) => readFileSync(join(registryDir, file), 'utf8'))
+      .join('\n');
     expect(registry).not.toMatch(/initialFocus|finalFocus/);
   });
 

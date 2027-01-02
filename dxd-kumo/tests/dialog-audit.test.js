@@ -105,6 +105,50 @@ describe('Dialog — the render snippet accepts both signatures', () => {
   });
 });
 
+describe('Dialog — demos match the upstream examples', () => {
+  it('With Actions is the save flow, not a delete flow', async () => {
+    const { render, fireEvent } = await import('@testing-library/svelte');
+    const { default: Demo } = await import('../src/lib/docs/demos/dialog/WithActions.svelte');
+    const { container } = render(Demo);
+    expect(container.textContent).toContain('Save changes');
+    await fireEvent.click(container.querySelector('button'));
+    await new Promise((r) => setTimeout(r, 150));
+    const dialog = document.querySelector('[role="dialog"]');
+    expect(dialog, 'dialog did not open').toBeTruthy();
+    expect(dialog.textContent).toContain('Save changes');
+    expect(dialog.textContent).not.toContain('Delete');
+  });
+
+  it('the header close button renders an icon, not the literal text x', async () => {
+    const { render, fireEvent } = await import('@testing-library/svelte');
+    const { default: Demo } = await import('../src/lib/docs/demos/dialog/Basic.svelte');
+    const { container } = render(Demo);
+    await fireEvent.click(container.querySelector('button'));
+    await new Promise((r) => setTimeout(r, 150));
+    const close = document.querySelector('[role="dialog"] [data-kumo-part="close"]');
+    expect(close, 'no close button').toBeTruthy();
+    expect(close.querySelector('svg'), 'close button has no icon').toBeTruthy();
+    expect(close.textContent.trim(), 'close button renders raw text').toBe('');
+  });
+
+  it.each(['WithSelect', 'WithCombobox'])('%s: Create closes the dialog', async (name) => {
+    const { render, fireEvent } = await import('@testing-library/svelte');
+    const { default: Demo } = await import(`../src/lib/docs/demos/dialog/${name}.svelte`);
+    const { container } = render(Demo);
+    await fireEvent.click(container.querySelector('button'));
+    await new Promise((r) => setTimeout(r, 150));
+    const dialog = document.querySelector('[role="dialog"]');
+    expect(dialog, 'dialog did not open').toBeTruthy();
+    const create = [...dialog.querySelectorAll('button')].find(
+      (b) => b.textContent.trim() === 'Create'
+    );
+    expect(create, 'no Create action').toBeTruthy();
+    await fireEvent.click(create);
+    await new Promise((r) => setTimeout(r, 200));
+    expect(document.querySelector('[role="dialog"]'), 'Create left the dialog open').toBeFalsy();
+  });
+});
+
 describe('Dialog — behaviour', () => {
   async function mountHost() {
     const { render } = await import('@testing-library/svelte');

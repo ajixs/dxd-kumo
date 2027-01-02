@@ -13,9 +13,8 @@ import { join } from 'node:path';
  * a bare `{#snippet nav()}` block ending in `<ScrollToItemDemo />`, using three
  * things the reader never got — `ScrollToItemDemo` (a component that only exists
  * inside this docs app), `items`, and `sidebar`. Copying it produced
- * "ScrollToItemDemo is not defined". Rewritten as a real two-file listing that
- * imports `useSidebar` and defines the item list; see the note on why it needs
- * two files below.
+ * "ScrollToItemDemo is not defined". It is now the live demo file itself,
+ * importing `useSidebar` and defining the item list.
  *
  * One fidelity fix: the Transition Completion snippet printed
  * "Last change: {lastChange}" while the demo beside it printed
@@ -47,14 +46,13 @@ import { join } from 'node:path';
  *   backdrop goes opacity 0 / pointer-events none -> 0.8 / auto. Escape reverses
  *   it. Full-screen mobile is 388px wide and keeps the backdrop hidden.
  *
- * Why "Scroll to Item" needs two files
- * ------------------------------------
- * Svelte reads context during component init, so a snippet defined in the same
- * file as its `<Sidebar.Provider>` closes over the wrong context and throws
- * "useSidebar must be used within a Sidebar.Provider". The snippet therefore
- * shows `ScrollToItemButtons.svelte` (the consumer) plus `App.svelte` (the
- * provider). tests/snippet-verify.test.js understands `// File: Name.svelte`
- * markers and renders the last part with the earlier ones written to disk.
+ * Why "Scroll to Item" works in one file
+ * --------------------------------------
+ * Svelte reads context during component init, so a `useSidebar()` call at the
+ * top level of the provider's own file closes over the wrong context and throws
+ * "useSidebar must be used within a Sidebar.Provider". The demo instead calls
+ * `useSidebar()` inside a snippet rendered by `Sidebar.Provider` (via `{@const}`),
+ * where the provider's context is active, so the single file is copy-pasteable.
  */
 afterEach(cleanup);
 
@@ -62,6 +60,14 @@ const ROOT = process.cwd();
 const DOC = readFileSync(join(ROOT, 'src/lib/docs/SidebarDoc.svelte'), 'utf8');
 const MARKUP = DOC.slice(DOC.lastIndexOf('</script>') + '</script>'.length);
 const CONTEXT = readFileSync(join(ROOT, 'src/lib/custom/sidebar-context.svelte.js'), 'utf8');
+const DEMO_DIR = join(ROOT, 'src/lib/docs/demos/sidebar');
+const demo = (file) => readFileSync(join(DEMO_DIR, file), 'utf8');
+const DEMOS = [
+  'Intro.svelte', 'Basic.svelte', 'Toggle.svelte', 'Loading.svelte',
+  'Resizable.svelte', 'RightSide.svelte', 'Peeking.svelte', 'AutoScroll.svelte',
+  'TransitionCompletion.svelte', 'ScrollToItem.svelte', 'SlidingViews.svelte',
+  'FullExample.svelte', 'Mobile.svelte', 'FullScreenMobile.svelte',
+];
 
 describe('Sidebar — page structure matches the reference', () => {
   it('keeps the reference heading sequence', () => {
@@ -94,34 +100,44 @@ describe('Sidebar — page structure matches the reference', () => {
 });
 
 describe('Sidebar — the Scroll to Item snippet runs', () => {
-  const snippetOf = (name) => DOC.match(new RegExp('const ' + name + ' = `([\\s\\S]*?)`;'))[1];
+  const code = demo('ScrollToItem.svelte');
 
   it('never references a demo-only component', () => {
-    // `<ScrollToItemDemo />` only exists inside this docs app.
-    expect(snippetOf('scrollToItemCode')).not.toContain('ScrollToItemDemo');
+    // Demo helpers and the two-file listing only existed inside this docs app.
+    expect(code).not.toContain('ScrollToItemDemo');
+    expect(code).not.toContain('ScrollToItemMain');
+    expect(code).not.toMatch(/from\s+['"]\.\.?\//);
   });
 
   it('defines the pieces it uses', () => {
-    const code = snippetOf('scrollToItemCode');
     expect(code).toContain('useSidebar');
     expect(code).toContain('Array.from({ length: 24 }');
     expect(code).toContain("scrollToItem('item-12'");
   });
 
-  it('splits into two files so the context is available', () => {
-    // One file cannot both provide the context and consume it.
-    const code = snippetOf('scrollToItemCode');
-    const files = [...code.matchAll(/^\/\/ File: (\S+)$/gm)].map((m) => m[1]);
-    expect(files).toEqual(['ScrollToItemButtons.svelte', 'App.svelte']);
+  it('keeps the context consumer inside the provider render tree', async () => {
+    expect(code).toContain('<Sidebar.Provider');
     expect(CONTEXT).toContain('useSidebar must be used within a Sidebar.Provider');
+    const { default: Demo } = await import('../src/lib/docs/demos/sidebar/ScrollToItem.svelte');
+    const { container } = render(Demo);
+    const viewport = container.querySelector('[data-sidebar="viewport"]');
+    expect(viewport, 'no sidebar viewport').toBeTruthy();
+    let scrolled = null;
+    viewport.scrollTo = (options) => {
+      scrolled = options;
+    };
+    const button = [...container.querySelectorAll('button')].find(
+      (b) => b.textContent?.trim() === 'First'
+    );
+    expect(button, 'no scroll button').toBeTruthy();
+    await fireEvent.click(button);
+    expect(scrolled, 'scrollToItem did not run').not.toBeNull();
   });
 });
 
 describe('Sidebar — snippets show the demo, not a paraphrase', () => {
-  const snippetOf = (name) => DOC.match(new RegExp('const ' + name + ' = `([\\s\\S]*?)`;'))[1];
-
   it('the Transition Completion snippet uses the demo copy', () => {
-    const code = snippetOf('transitionCode');
+    const code = demo('TransitionCompletion.svelte');
     expect(code).toContain('Last completed change:');
     expect(code).toContain('text-kumo-strong');
     expect(code, 'stale shorter label').not.toContain('Last change:');
@@ -129,10 +145,8 @@ describe('Sidebar — snippets show the demo, not a paraphrase', () => {
 
   it('no snippet hides content behind an ellipsis placeholder', () => {
     // `…` compiles and renders as literal text, so it silently teaches nothing.
-    for (const name of ['basicCode', 'toggleCode', 'loadingCode', 'resizableCode',
-      'rightCode', 'peekingCode', 'autoScrollCode', 'transitionCode',
-      'slidingViewsCode', 'mobileCode', 'fullScreenMobileCode']) {
-      expect(snippetOf(name), `${name} still has a placeholder`).not.toContain('…');
+    for (const file of DEMOS) {
+      expect(demo(file), `${file} still has a placeholder`).not.toContain('…');
     }
   });
 });

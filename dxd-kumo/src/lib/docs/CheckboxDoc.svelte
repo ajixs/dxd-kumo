@@ -2,176 +2,41 @@
   import ComponentExample from './ComponentExample.svelte';
   import PropsTable from './PropsTable.svelte';
   import Snippet from './Snippet.svelte';
-  import { Checkbox } from '../custom/checkbox-compound.js';
-
-  // Demo state — one controlled value per upstream demo that owns state.
-  let basicChecked = $state(false);
-  let defaultChecked = $state(false);
-  let checkedDemo = $state(true);
-  let indeterminateDemo = $state(true);
-  let labelFirstChecked = $state(false);
-  let groupPrefs = $state(['email']);
-  let cardPrefs = $state(['gateway']);
-  let cardHorizontalPrefs = $state(['gateway']);
-  let srOnlyPrefs = $state(['email']);
-  let customLegendPrefs = $state(['email']);
+  import CheckboxUsage from './demos/checkbox/Usage.svelte';
+  import CheckboxDefault from './demos/checkbox/Default.svelte';
+  import CheckboxChecked from './demos/checkbox/Checked.svelte';
+  import CheckboxIndeterminate from './demos/checkbox/Indeterminate.svelte';
+  import CheckboxLabelFirst from './demos/checkbox/LabelFirst.svelte';
+  import CheckboxDisabled from './demos/checkbox/Disabled.svelte';
+  import CheckboxError from './demos/checkbox/Error.svelte';
+  import CheckboxGroup from './demos/checkbox/Group.svelte';
+  import CheckboxGroupError from './demos/checkbox/GroupError.svelte';
+  import CheckboxCard from './demos/checkbox/Card.svelte';
+  import CheckboxCardHorizontal from './demos/checkbox/CardHorizontal.svelte';
+  import CheckboxSrOnly from './demos/checkbox/SrOnly.svelte';
+  import CheckboxCustomLegend from './demos/checkbox/CustomLegend.svelte';
+  import usageCode from './demos/checkbox/Usage.svelte?raw';
+  import defaultCode from './demos/checkbox/Default.svelte?raw';
+  import checkedCode from './demos/checkbox/Checked.svelte?raw';
+  import indeterminateCode from './demos/checkbox/Indeterminate.svelte?raw';
+  import labelFirstCode from './demos/checkbox/LabelFirst.svelte?raw';
+  import disabledCode from './demos/checkbox/Disabled.svelte?raw';
+  import errorCode from './demos/checkbox/Error.svelte?raw';
+  import groupCode from './demos/checkbox/Group.svelte?raw';
+  import groupErrorCode from './demos/checkbox/GroupError.svelte?raw';
+  import cardCode from './demos/checkbox/Card.svelte?raw';
+  import cardHorizontalCode from './demos/checkbox/CardHorizontal.svelte?raw';
+  import srOnlyCode from './demos/checkbox/SrOnly.svelte?raw';
+  import customLegendCode from './demos/checkbox/CustomLegend.svelte?raw';
 
   const installationCode = `import { Checkbox } from "@dxd/kumo";`;
   const granularCode = `import { Checkbox } from "@dxd/kumo/components/checkbox";`;
-
-  const usageCode = `<script>
-  import { Checkbox } from '@dxd/kumo';
-<\/script>
-
-<Checkbox label="Accept terms" />`;
-
-  const defaultCode = `<script>
-  import { Checkbox } from '@dxd/kumo';
-<\/script>
-
-<Checkbox label="Enable notifications" />`;
-
-  const checkedCode = `<script>
-  import { Checkbox } from '@dxd/kumo';
-<\/script>
-
-<Checkbox label="I agree" defaultChecked />`;
-
-  const indeterminateCode = `<script>
-  import { Checkbox } from '@dxd/kumo';
-<\/script>
-
-<Checkbox label="Select all" indeterminate />`;
-
-  const labelFirstCode = `<script>
-  import { Checkbox } from '@dxd/kumo';
-<\/script>
-
-<Checkbox label="Remember me" controlFirst={false} />`;
-
-  const disabledCode = `<script>
-  import { Checkbox } from '@dxd/kumo';
-<\/script>
-
-<Checkbox label="Disabled option" disabled />`;
-
-  const errorCode = `<script>
-  import { Checkbox } from '@dxd/kumo';
-<\/script>
-
-<Checkbox label="Invalid option" variant="error" />`;
-
-  const groupCode = `<script>
-  import { Checkbox } from '@dxd/kumo';
-
-  let preferences = $state(['email']);
-<\/script>
-
-<Checkbox.Group
-  legend="Email preferences"
-  description="Choose how you'd like to receive updates"
-  bind:value={preferences}
->
-  <Checkbox.Item value="email" label="Email notifications" />
-  <Checkbox.Item value="sms" label="SMS notifications" />
-  <Checkbox.Item value="push" label="Push notifications" />
-</Checkbox.Group>`;
-
-  const groupErrorCode = `<script>
-  import { Checkbox } from '@dxd/kumo';
-<\/script>
-
-<Checkbox.Group
-  legend="Required preferences"
-  error="Please select at least one notification method"
-  value={[]}
->
-  <Checkbox.Item value="email" label="Email" variant="error" />
-  <Checkbox.Item value="sms" label="SMS" variant="error" />
-</Checkbox.Group>`;
-
-  const cardCode = `<script>
-  import { Checkbox } from '@dxd/kumo';
-
-  let scanTargets = $state(['gateway']);
-<\/script>
-
-<Checkbox.Group
-  legend="Where should this profile scan?"
-  appearance="card"
-  bind:value={scanTargets}
->
-  <Checkbox.Item
-    value="gateway"
-    label="Web traffic"
-    description="Uploads and downloads through Gateway HTTP policies."
-  />
-  <Checkbox.Item
-    value="ai"
-    label="AI prompts"
-    description="Prompts sent to AI apps, and the responses they return."
-  />
-  <Checkbox.Item
-    value="casb"
-    label="SaaS and cloud storage"
-    description="Files stored in connected apps and cloud accounts."
-  />
-  <Checkbox.Item
-    value="email"
-    label="Outbound email"
-    description="Email leaving your organization."
-  />
-</Checkbox.Group>`;
-
-  const cardHorizontalCode = `<script>
-  import { Checkbox } from '@dxd/kumo';
-
-  let scanTargets = $state(['gateway']);
-<\/script>
-
-<Checkbox.Group
-  legend="Where should this profile scan?"
-  appearance="card"
-  orientation="horizontal"
-  bind:value={scanTargets}
->
-  <Checkbox.Item value="gateway" label="Web traffic" description="Uploads and downloads through Gateway HTTP policies." />
-  <Checkbox.Item value="ai" label="AI prompts" description="Prompts sent to AI apps, and the responses they return." />
-  <Checkbox.Item value="casb" label="SaaS and cloud storage" description="Files stored in connected apps and cloud accounts." />
-  <Checkbox.Item value="email" label="Outbound email" description="Email leaving your organization." />
-</Checkbox.Group>`;
-
-  const srOnlyCode = `<script>
-  import { Checkbox } from '@dxd/kumo';
-
-  let preferences = $state(['email']);
-<\/script>
-
-<Checkbox.Group bind:value={preferences}>
-  <Checkbox.Legend class="sr-only">Notification preferences</Checkbox.Legend>
-  <Checkbox.Item value="email" label="Email notifications" />
-  <Checkbox.Item value="sms" label="SMS notifications" />
-  <Checkbox.Item value="push" label="Push notifications" />
-</Checkbox.Group>`;
-
-  const customLegendCode = `<script>
-  import { Checkbox } from '@dxd/kumo';
-
-  let preferences = $state(['email']);
-<\/script>
-
-<Checkbox.Group bind:value={preferences}>
-  <Checkbox.Legend class="text-sm font-normal text-kumo-subtle">Notification preferences</Checkbox.Legend>
-  <Checkbox.Item value="email" label="Email notifications" />
-  <Checkbox.Item value="sms" label="SMS notifications" />
-  <Checkbox.Item value="push" label="Push notifications" />
-</Checkbox.Group>`;
 </script>
 
 <h1 id="checkbox">Checkbox</h1>
 
 <ComponentExample code={usageCode} controlled>
-  <Checkbox label="Accept terms and conditions" bind:checked={basicChecked} />
+  <CheckboxUsage />
 </ComponentExample>
 
 <h2>Installation</h2>
@@ -192,29 +57,29 @@
   layout (checkbox before label).
 </p>
 <ComponentExample code={defaultCode} controlled>
-  <Checkbox label="Enable notifications" bind:checked={defaultChecked} />
+  <CheckboxDefault />
 </ComponentExample>
 
 <h3>Checked</h3>
 <ComponentExample code={checkedCode} controlled>
-  <Checkbox label="I agree" bind:checked={checkedDemo} />
+  <CheckboxChecked />
 </ComponentExample>
 
 <h3>Indeterminate</h3>
 <p>Used for "select all" patterns when some but not all items are selected.</p>
 <ComponentExample code={indeterminateCode} controlled>
-  <Checkbox label="Select all" bind:indeterminate={indeterminateDemo} />
+  <CheckboxIndeterminate />
 </ComponentExample>
 
 <h3>Label First Layout</h3>
 <p>Use <code>controlFirst={false}</code> to place the label before the checkbox.</p>
 <ComponentExample code={labelFirstCode} controlled>
-  <Checkbox label="Remember me" controlFirst={false} bind:checked={labelFirstChecked} />
+  <CheckboxLabelFirst />
 </ComponentExample>
 
 <h3>Disabled</h3>
 <ComponentExample code={disabledCode} controlled>
-  <Checkbox label="Disabled option" disabled />
+  <CheckboxDisabled />
 </ComponentExample>
 
 <h3>Error</h3>
@@ -223,7 +88,7 @@
   Checkbox.Group.
 </p>
 <ComponentExample code={errorCode} controlled>
-  <Checkbox label="Invalid option" variant="error" />
+  <CheckboxError />
 </ComponentExample>
 
 <h3>Checkbox Group</h3>
@@ -232,15 +97,7 @@
   messages. Uses Checkbox.Group and Checkbox.Item.
 </p>
 <ComponentExample code={groupCode} controlled>
-  <Checkbox.Group
-    legend="Email preferences"
-    description="Choose how you'd like to receive updates"
-    bind:value={groupPrefs}
-  >
-    <Checkbox.Item value="email" label="Email notifications" />
-    <Checkbox.Item value="sms" label="SMS notifications" />
-    <Checkbox.Item value="push" label="Push notifications" />
-  </Checkbox.Group>
+  <CheckboxGroup />
 </ComponentExample>
 
 <h3>Checkbox Group with Error</h3>
@@ -249,14 +106,7 @@
   present.
 </p>
 <ComponentExample code={groupErrorCode} controlled>
-  <Checkbox.Group
-    legend="Required preferences"
-    error="Please select at least one notification method"
-    value={[]}
-  >
-    <Checkbox.Item value="email" label="Email" variant="error" />
-    <Checkbox.Item value="sms" label="SMS" variant="error" />
-  </Checkbox.Group>
+  <CheckboxGroupError />
 </ComponentExample>
 
 <h3>Checkbox Card</h3>
@@ -267,28 +117,7 @@
   the checkbox after the label unless <code>controlFirst</code> is set.
 </p>
 <ComponentExample code={cardCode} controlled>
-  <Checkbox.Group legend="Where should this profile scan?" appearance="card" bind:value={cardPrefs}>
-    <Checkbox.Item
-      value="gateway"
-      label="Web traffic"
-      description="Uploads and downloads through Gateway HTTP policies."
-    />
-    <Checkbox.Item
-      value="ai"
-      label="AI prompts"
-      description="Prompts sent to AI apps, and the responses they return."
-    />
-    <Checkbox.Item
-      value="casb"
-      label="SaaS and cloud storage"
-      description="Files stored in connected apps and cloud accounts."
-    />
-    <Checkbox.Item
-      value="email"
-      label="Outbound email"
-      description="Email leaving your organization."
-    />
-  </Checkbox.Group>
+  <CheckboxCard />
 </ComponentExample>
 
 <h3>Checkbox Card (Horizontal)</h3>
@@ -297,33 +126,7 @@
   to lay the options out in two columns within the same card.
 </p>
 <ComponentExample code={cardHorizontalCode} controlled>
-  <Checkbox.Group
-    legend="Where should this profile scan?"
-    appearance="card"
-    orientation="horizontal"
-    bind:value={cardHorizontalPrefs}
-  >
-    <Checkbox.Item
-      value="gateway"
-      label="Web traffic"
-      description="Uploads and downloads through Gateway HTTP policies."
-    />
-    <Checkbox.Item
-      value="ai"
-      label="AI prompts"
-      description="Prompts sent to AI apps, and the responses they return."
-    />
-    <Checkbox.Item
-      value="casb"
-      label="SaaS and cloud storage"
-      description="Files stored in connected apps and cloud accounts."
-    />
-    <Checkbox.Item
-      value="email"
-      label="Outbound email"
-      description="Email leaving your organization."
-    />
-  </Checkbox.Group>
+  <CheckboxCardHorizontal />
 </ComponentExample>
 
 <h3>Visually Hidden Legend</h3>
@@ -334,12 +137,7 @@
   showing the legend would create a redundant label.
 </p>
 <ComponentExample code={srOnlyCode} controlled>
-  <Checkbox.Group bind:value={srOnlyPrefs}>
-    <Checkbox.Legend class="sr-only">Notification preferences</Checkbox.Legend>
-    <Checkbox.Item value="email" label="Email notifications" />
-    <Checkbox.Item value="sms" label="SMS notifications" />
-    <Checkbox.Item value="push" label="Push notifications" />
-  </Checkbox.Group>
+  <CheckboxSrOnly />
 </ComponentExample>
 
 <h3>Custom Legend Styling</h3>
@@ -349,12 +147,7 @@
   you need custom typography, colors, or layout.
 </p>
 <ComponentExample code={customLegendCode} controlled>
-  <Checkbox.Group bind:value={customLegendPrefs}>
-    <Checkbox.Legend class="text-sm font-normal text-kumo-subtle">Notification preferences</Checkbox.Legend>
-    <Checkbox.Item value="email" label="Email notifications" />
-    <Checkbox.Item value="sms" label="SMS notifications" />
-    <Checkbox.Item value="push" label="Push notifications" />
-  </Checkbox.Group>
+  <CheckboxCustomLegend />
 </ComponentExample>
 
 <h2>API Reference</h2>

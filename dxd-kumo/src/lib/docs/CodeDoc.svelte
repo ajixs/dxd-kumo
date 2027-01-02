@@ -1,41 +1,24 @@
 <script>
-  import Code from '../custom/code-compound.js';
   import ComponentExample from './ComponentExample.svelte';
   import PropsTable from './PropsTable.svelte';
   import Snippet from './Snippet.svelte';
+  import CodeBasic from './demos/code/Basic.svelte';
+  import CodeBlock from './demos/code/Block.svelte';
+  import CodeLanguageVariants from './demos/code/LanguageVariants.svelte';
+  import usageCode from './demos/code/Basic.svelte?raw';
+  import blockCode from './demos/code/Block.svelte?raw';
+  import langCode from './demos/code/LanguageVariants.svelte?raw';
 
   const barrelCode = `import { Code } from '@dxd/kumo';`;
   const granularCode = `import { Code } from '@dxd/kumo/components/code';`;
-  const usageCode = `<script>
-  import { Code } from '@dxd/kumo';
-<\/script>
-
-<Code code="const x = 1;" lang="ts" />`;
-  const blockCode = `<script>
-  import { Code } from '@dxd/kumo';
-<\/script>
-
-<Code.Block code="const greeting = 'Hello!';" lang="tsx" />`;
-  const jsonCode = `{ name: 'kumo', version: '1.0' }`;
-  const cssCode = `.button { color: red; }`;
-  const langCode = `<script>
-  import { Code } from '@dxd/kumo';
-
-  const jsonCode = "{ name: 'kumo', version: '1.0' }";
-  const cssCode = '.button { color: red; }';
-<\/script>
-
-<Code code="npm install kumo" lang="bash" />
-<Code code={jsonCode} lang="jsonc" />
-<Code code={cssCode} lang="css" />`;
 </script>
 
 <h1>Code</h1>
 <p>Simple code display without syntax highlighting. Deprecated — use <code>CodeHighlighted</code> for highlighted code.</p>
 
 <h2>Basic Usage</h2>
-<ComponentExample code={usageCode} controlled>
-  <Code code="const x = 1;" lang="ts" />
+<ComponentExample code={usageCode}>
+  <CodeBasic />
 </ComponentExample>
 
 <h2>Installation</h2>
@@ -47,14 +30,14 @@
 <h2>Examples</h2>
 
 <h3>Basic</h3>
-<ComponentExample code={usageCode} controlled>
-  <Code code="const x = 1;" lang="ts" />
+<ComponentExample code={usageCode}>
+  <CodeBasic />
 </ComponentExample>
 
 <h3>Code Block</h3>
 <p>Use <code>Code.Block</code> for code in a bordered container with surface background.</p>
-<ComponentExample code={blockCode} controlled>
-  <Code.Block code="const greeting = 'Hello!';" lang="tsx" />
+<ComponentExample code={blockCode}>
+  <CodeBlock />
 </ComponentExample>
 
 <h3>Language Variants</h3>
@@ -78,10 +61,8 @@
   real grammar there. If you want the languages to look different, use
   <code>CodeHighlighted</code>.
 </div>
-<ComponentExample code={langCode} controlled>
-  <Code code="npm install kumo" lang="bash" />
-  <Code code={jsonCode} lang="jsonc" />
-  <Code code={cssCode} lang="css" />
+<ComponentExample code={langCode}>
+  <CodeLanguageVariants />
 </ComponentExample>
 
 <h2>API Reference</h2>

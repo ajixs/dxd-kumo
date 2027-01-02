@@ -1,12 +1,20 @@
 <script>
-  import TagInput from '../custom/TagInput.svelte';
-  import Button from '../custom/Button.svelte';
   import ComponentExample from './ComponentExample.svelte';
   import PropsTable from './PropsTable.svelte';
   import Snippet from './Snippet.svelte';
+  import TagInputBasic from './demos/tag-input/Basic.svelte';
+  import TagInputUnrestricted from './demos/tag-input/Unrestricted.svelte';
+  import TagInputLimited from './demos/tag-input/Limited.svelte';
+  import TagInputForm from './demos/tag-input/Form.svelte';
+  import TagInputReadOnly from './demos/tag-input/ReadOnly.svelte';
+  import TagInputLocalization from './demos/tag-input/Localization.svelte';
+  import basicTagCode from './demos/tag-input/Basic.svelte?raw';
+  import unrestrictedCode from './demos/tag-input/Unrestricted.svelte?raw';
+  import limitedCode from './demos/tag-input/Limited.svelte?raw';
+  import formCode from './demos/tag-input/Form.svelte?raw';
+  import readOnlyCode from './demos/tag-input/ReadOnly.svelte?raw';
+  import localizationExampleCode from './demos/tag-input/Localization.svelte?raw';
 
-  let recipients = $state(['ava@cloudflare.com']);
-  let topics = $state([]);
 
   const usageCode = `<script>
   import { TagInput } from '@dxd/kumo';
@@ -19,56 +27,20 @@
 <\/script>
 
 <TagInput\n  label="Labels"\n  value={tags}\n  onValueChange={setTags}\n  placeholder="Add a label"\n/>`;
-  const unrestrictedCode = `<script>
-  import { TagInput } from '@dxd/kumo';
-<\/script>
-
-<TagInput\n  defaultValue={['frontend', 'priority']}\n  label="Labels"\n  description="Accepts any non-empty value."\n  placeholder="Add a label"\n/>`;
-  const limitedCode = `<script>
-  import { TagInput } from '@dxd/kumo';
-<\/script>
-
-<TagInput\n  defaultValue={['alpha']}\n  label="Access groups"\n  maxValues={3}\n  description="A maximum of three groups."\n  placeholder="Type a group name"\n/>`;
-  const formCode = `<script>
-  import { TagInput } from '@dxd/kumo';
-
-  let topics = $state([]);
-
-  function setTopics(next) {
-    topics = next;
-  }
-
-  function handleSubmit(event) {
-    event.preventDefault();
-  }
-<\/script>
-
-<form onsubmit={handleSubmit}>\n  <TagInput name="topics" value={topics} onValueChange={setTopics} label="Topics" />\n  <button type="submit">Submit</button>\n</form>`;
-  const readOnlyCode = `<script>
-  import { TagInput } from '@dxd/kumo';
-<\/script>
-
-<TagInput\n  readOnly\n  defaultValue={['billing', 'dns', 'workers']}\n  label="Assigned teams"\n/>`;
-  const localizationExampleCode = `<script>
-  import { TagInput } from '@dxd/kumo';
-<\/script>
-
-<TagInput\n  defaultValue={['uno']}\n  label="Etiquetas"\n  labels={{\n    input: 'Agregar etiqueta',\n    removeValue: (value) => \`Eliminar \${value}\`,\n    invalidValue: (value) => \`\${value} no es valido.\`,\n    maxValuesReached: (maxValues) => \`Maximo de \${maxValues} etiquetas.\`,\n  }}\n  maxValues={3}\n  placeholder="Agregar una etiqueta"\n/>`;
   const localizationCode = `<script>
   import { TagInput } from '@dxd/kumo';
 <\/script>
 
 <TagInput\n  label="Etiquetas"\n  labels={{\n    input: 'Agregar etiqueta',\n    removeValue: (value) => \`Eliminar \${value}\`,\n    invalidValue: (value) => \`\${value} no es valido.\`,\n    maxValuesReached: (maxValues) => \`Maximo de \${maxValues} etiquetas.\`,\n  }}\n/>`;
 
-  function submitForm(event) {
-    event.preventDefault();
-    // Tag values are managed via onValueChange so docs state stays in sync;
-    // the form must not override or provide a static value.
-  }
 </script>
 
 <h1>Tag Input</h1>
 <p>A creatable multi-value input for values that do not come from a predefined option list.</p>
+
+<ComponentExample code={basicTagCode}>
+  <TagInputBasic />
+</ComponentExample>
 
 <h2>Installation</h2>
 <Snippet code={`import { TagInput } from '@dxd/kumo';`} lang="js" />
@@ -80,27 +52,12 @@
 <h2>Examples</h2>
 <h3>Unrestricted values</h3>
 <ComponentExample code={unrestrictedCode}>
-  <div class="w-full max-w-md">
-    <TagInput
-      defaultValue={['frontend', 'priority']}
-      label="Labels"
-      description="Accepts any non-empty value."
-      placeholder="Add a label"
-    />
-  </div>
+  <TagInputUnrestricted />
 </ComponentExample>
 
 <h3>Maximum values</h3>
 <ComponentExample code={limitedCode}>
-  <div class="w-full max-w-md">
-    <TagInput
-      defaultValue={['alpha']}
-      label="Access groups"
-      maxValues={3}
-      description="A maximum of three groups."
-      placeholder="Type a group name"
-    />
-  </div>
+  <TagInputLimited />
 </ComponentExample>
 
 <h3>Forms</h3>
@@ -111,19 +68,7 @@
   <code>required</code> passes once there's at least one tag.
 </p>
 <ComponentExample code={formCode}>
-  <form class="flex w-full max-w-md flex-col gap-3" onsubmit={submitForm}>
-    <TagInput
-      name="topics"
-      required
-      label="Topics"
-      description="Add at least one topic, then submit."
-      placeholder="Add a topic"
-      value={topics}
-      onValueChange={(next) => (topics = next)}
-    />
-      <Button type="submit" variant="primary">Submit</Button>
-      {#if topics.length > 0}<code class="text-sm text-kumo-subtle">topics: {JSON.stringify(topics)}</code>{/if}
-  </form>
+  <TagInputForm />
 </ComponentExample>
 
 <h3>Read-only</h3>
@@ -133,29 +78,14 @@
   validation, even when <code>required</code> is set.
 </p>
 <ComponentExample code={readOnlyCode}>
-  <div class="w-full max-w-md">
-    <TagInput readOnly defaultValue={['billing', 'dns', 'workers']} label="Assigned teams" description="Managed by your organization's administrator." />
-  </div>
+  <TagInputReadOnly />
 </ComponentExample>
 
 
 
 <h3>Localization</h3>
 <ComponentExample code={localizationExampleCode}>
-  <div class="w-full max-w-md">
-    <TagInput
-      defaultValue={['uno']}
-      label="Etiquetas"
-      labels={{
-        input: 'Agregar etiqueta',
-        removeValue: (value) => `Eliminar ${value}`,
-        invalidValue: (value) => `${value} no es valido.`,
-        maxValuesReached: (maxValues) => `Maximo de ${maxValues} etiquetas.`,
-      }}
-      maxValues={3}
-      placeholder="Agregar una etiqueta"
-    />
-  </div>
+  <TagInputLocalization />
 </ComponentExample>
 
 <h2>Behavior</h2>

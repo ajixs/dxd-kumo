@@ -1,1812 +1,337 @@
-// Manual component registry — 1:1 from TSDoc sources (button.tsx).
-// Temporary until there's an automatic generator from source.
+import entry0 from './registry/select.js';
+import entry1 from './registry/select-option.js';
+import entry2 from './registry/select-group.js';
+import entry3 from './registry/select-grouplabel.js';
+import entry4 from './registry/select-separator.js';
+import entry5 from './registry/badge.js';
+import entry6 from './registry/buttongroup.js';
+import entry7 from './registry/grid.js';
+import entry8 from './registry/meter.js';
+import entry9 from './registry/sensitiveinput.js';
+import entry10 from './registry/combobox.js';
+import entry11 from './registry/combobox-content.js';
+import entry12 from './registry/combobox-item.js';
+import entry13 from './registry/autocomplete.js';
+import entry14 from './registry/autocomplete-inputgroup.js';
+import entry15 from './registry/autocomplete-content.js';
+import entry16 from './registry/autocomplete-item.js';
+import entry17 from './registry/commandpalette.js';
+import entry18 from './registry/commandpalette-resultitem.js';
+import entry19 from './registry/datepicker.js';
+import entry20 from './registry/taginput.js';
+import entry21 from './registry/slider.js';
+import entry22 from './registry/button.js';
+import entry23 from './registry/label.js';
+import entry24 from './registry/label-formlabel.js';
+import entry25 from './registry/linkbutton.js';
+import entry26 from './registry/loader.js';
+import entry27 from './registry/tooltip.js';
+import entry28 from './registry/tooltip-provider.js';
+import entry29 from './registry/sidebar.js';
+import entry30 from './registry/sidebar-provider.js';
+import entry31 from './registry/sidebar-menusubbutton.js';
+import entry32 from './registry/sidebar-menubutton.js';
+import entry33 from './registry/refreshbutton.js';
+import entry34 from './registry/field.js';
+import entry35 from './registry/input.js';
+import entry36 from './registry/inputarea.js';
+import entry37 from './registry/inputvalidationmatch.js';
+import entry38 from './registry/inputgroup.js';
+import entry39 from './registry/inputgroupinput.js';
+import entry40 from './registry/inputgroupaddon.js';
+import entry41 from './registry/inputgroupbutton.js';
+import entry42 from './registry/inputgroupsuffix.js';
+import entry43 from './registry/text.js';
+import entry44 from './registry/link.js';
+import entry45 from './registry/linkexternalicon.js';
+import entry46 from './registry/layercard.js';
+import entry47 from './registry/layercardprimary.js';
+import entry48 from './registry/layercardsecondary.js';
+import entry49 from './registry/icon.js';
+import entry50 from './registry/collapsible.js';
+import entry51 from './registry/collapsibletrigger.js';
+import entry52 from './registry/collapsiblepanel.js';
+import entry53 from './registry/collapsibledefaulttrigger.js';
+import entry54 from './registry/collapsibledefaultpanel.js';
+import entry55 from './registry/code.js';
+import entry56 from './registry/codeblock.js';
+import entry57 from './registry/cloudflarelogo.js';
+import entry58 from './registry/poweredbycloudflare.js';
+import entry59 from './registry/dropdownmenu.js';
+import entry60 from './registry/dropdownmenutrigger.js';
+import entry61 from './registry/dropdownmenucontent.js';
+import entry62 from './registry/dropdownmenuitem.js';
+import entry63 from './registry/dropdownmenulinkitem.js';
+import entry64 from './registry/dropdownmenucheckboxitem.js';
+import entry65 from './registry/dropdownmenusub.js';
+import entry66 from './registry/dropdownmenusubtrigger.js';
+import entry67 from './registry/dropdownmenusubcontent.js';
+import entry68 from './registry/dropdownmenuseparator.js';
+import entry69 from './registry/dropdownmenugroup.js';
+import entry70 from './registry/dropdownmenulabel.js';
+import entry71 from './registry/dropdownmenuradiogroup.js';
+import entry72 from './registry/dropdownmenuradioitem.js';
+import entry73 from './registry/codehighlighted.js';
+import entry74 from './registry/dropdownmenuradioitemindicator.js';
+import entry75 from './registry/dropdownmenushortcut.js';
+import entry76 from './registry/dropdownmenuportal.js';
+import entry77 from './registry/dropdownmenupositioner.js';
+import entry78 from './registry/dropdownmenupopup.js';
+import entry79 from './registry/surface.js';
+import entry80 from './registry/tabs.js';
+import entry81 from './registry/popover.js';
+import entry82 from './registry/popover-trigger.js';
+import entry83 from './registry/popover-portal.js';
+import entry84 from './registry/popover-backdrop.js';
+import entry85 from './registry/popover-positioner.js';
+import entry86 from './registry/popover-popup.js';
+import entry87 from './registry/popover-arrow.js';
+import entry88 from './registry/popover-viewport.js';
+import entry89 from './registry/popover-content.js';
+import entry90 from './registry/popover-title.js';
+import entry91 from './registry/popover-description.js';
+import entry92 from './registry/popover-close.js';
+import entry93 from './registry/tableofcontents.js';
+import entry94 from './registry/tableofcontents-title.js';
+import entry95 from './registry/tableofcontents-list.js';
+import entry96 from './registry/tableofcontents-item.js';
+import entry97 from './registry/tableofcontents-group.js';
+import entry98 from './registry/radio.js';
+import entry99 from './registry/radio-group.js';
+import entry100 from './registry/radio-legend.js';
+import entry101 from './registry/radio-item.js';
+import entry102 from './registry/checkbox.js';
+import entry103 from './registry/checkbox-group.js';
+import entry104 from './registry/checkbox-legend.js';
+import entry105 from './registry/checkbox-item.js';
+import entry106 from './registry/switch.js';
+import entry107 from './registry/switch-group.js';
+import entry108 from './registry/switch-legend.js';
+import entry109 from './registry/switch-item.js';
+import entry110 from './registry/banner.js';
+import entry111 from './registry/dialog-root.js';
+import entry112 from './registry/dialog.js';
+import entry113 from './registry/dialog-trigger.js';
+import entry114 from './registry/dialog-title.js';
+import entry115 from './registry/dialog-description.js';
+import entry116 from './registry/dialog-close.js';
+import entry117 from './registry/breadcrumbs.js';
+import entry118 from './registry/breadcrumbs-link.js';
+import entry119 from './registry/breadcrumbs-current.js';
+import entry120 from './registry/breadcrumbs-separator.js';
+import entry121 from './registry/breadcrumbs-clipboard.js';
+import entry122 from './registry/pagination.js';
+import entry123 from './registry/pagination-info.js';
+import entry124 from './registry/pagination-pagesize.js';
+import entry125 from './registry/pagination-controls.js';
+import entry126 from './registry/pagination-separator.js';
+import entry127 from './registry/toolbar.js';
+import entry128 from './registry/layerdialog-root.js';
+import entry129 from './registry/layerdialog-alert.js';
+import entry130 from './registry/layerdialog-trigger.js';
+import entry131 from './registry/layerdialog-content.js';
+import entry132 from './registry/layerdialog-title.js';
+import entry133 from './registry/layerdialog-description.js';
+import entry134 from './registry/layerdialog-body.js';
+import entry135 from './registry/layerdialog-separator.js';
+import entry136 from './registry/layerdialog-actions.js';
+import entry137 from './registry/layerdialog-action.js';
+import entry138 from './registry/toasty.js';
+import entry139 from './registry/empty.js';
+import entry140 from './registry/clipboardtext.js';
+import entry141 from './registry/inlinecopytext.js';
+import entry142 from './registry/table.js';
+import entry143 from './registry/table-header.js';
+import entry144 from './registry/table-body.js';
+import entry145 from './registry/table-head.js';
+import entry146 from './registry/table-row.js';
+import entry147 from './registry/table-cell.js';
+import entry148 from './registry/table-checkhead.js';
+import entry149 from './registry/table-checkcell.js';
+import entry150 from './registry/table-resizehandle.js';
+import entry151 from './registry/flow.js';
+import entry152 from './registry/flow-node.js';
+import entry153 from './registry/flow-parallel.js';
+import entry154 from './registry/flow-list.js';
+import entry155 from './registry/flow-anchor.js';
+import entry156 from './registry/chart.js';
+import entry157 from './registry/chartlegend.js';
+import entry158 from './registry/sankeychart.js';
+import entry159 from './registry/timeserieschart.js';
+import entry160 from './registry/bubblemap.js';
+import entry161 from './registry/choroplethmap.js';
+import entry162 from './registry/globemap.js';
+import entry163 from './registry/pageheader.js';
+import entry164 from './registry/deleteresource.js';
+import entry165 from './registry/resourcelist.js';
+
 export const COMPONENT_REGISTRY = {
-  Select: {
-    description: 'Select input for picking a value from a list of options.',
-    props: [
-      { name: 'items', type: 'Record<string, string | { label, disabled }> | Array<{ label, value, disabled }>', default: '—', description: 'Options. A record maps values to labels; an array supports custom ordering and disabled flags.' },
-      { name: 'value', type: 'string | object | (string|object)[]', default: '—', description: 'Controlled current value. Objects are supported via identity equality.' },
-      { name: 'defaultValue', type: 'string | object | (string|object)[]', default: '—', description: 'Initial value when uncontrolled.' },
-      { name: 'onValueChange', type: 'function', default: '—', description: 'Called with the new value (or array for multiple).' },
-      { name: 'multiple', type: 'boolean', default: 'false', description: 'Allows selecting multiple options; value becomes an array.' },
-      { name: 'placeholder', type: 'Snippet', default: '—', description: 'Text shown when no value is selected.' },
-      { name: 'label', type: 'Snippet', default: '—', description: 'Label rendered above (or inside) the control.' },
-      { name: 'labelTooltip', type: 'Snippet', default: '—', description: 'Tooltip shown next to the label via an info icon.' },
-      { name: 'description', type: 'Snippet', default: '—', description: 'Helper text under the control.' },
-      { name: 'error', type: 'boolean | string | object', default: '—', description: 'Error state; a string sets the error message.' },
-      { name: 'loading', type: 'boolean', default: 'false', description: 'Shows a skeleton line instead of options while loading.' },
-      { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables the trigger and popup.' },
-      { name: 'size', type: '"xs" | "sm" | "base" | "lg"', default: '"base"', description: 'Trigger size variant.' },
-      { name: 'placement', type: '"top" | "bottom"', default: '"bottom"', description: 'Preferred popup side; flips on collision.' },
-      { name: 'alignItemWithTrigger', type: 'boolean', default: 'false', description: 'Aligns the popup over the trigger so the selected item sits under the cursor.' },
-      { name: 'multipleWithIndicator', type: 'boolean', default: 'false', description: 'Shows check indicators in multiple mode.' },
-      { name: 'renderValue', type: 'function', default: '—', description: 'Custom render for the trigger value.' },
-      { name: 'renderOption', type: 'function', default: '—', description: 'Custom render for each option row.' },
-      { name: 'name', type: 'string', default: '—', description: 'Form field name for hidden input submission.' },
-      { name: 'required', type: 'boolean', default: 'false', description: 'Marks the field required in forms.' },
-      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes merged via cn().' },
-    ],
-  },
-  'Select.Option': {
-    description: 'A single selectable option inside a Select.',
-    props: [
-      { name: 'value', type: 'string | object', default: '—', description: 'Value reported by onValueChange when selected.' },
-      { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables selection for this option.' },
-      { name: 'children', type: 'Snippet', default: '—', description: 'Label content displayed in the option row.' },
-      { name: 'class', type: 'string', default: "''", description: 'Additional CSS classes for the option row.' },
-    ],
-  },
-  'Select.Group': {
-    description: 'Groups related options with an accessible role="group".',
-    props: [
-      { name: 'children', type: 'Snippet', default: '—', description: 'Select.Option items; typically preceded by a Select.GroupLabel.' },
-      { name: 'class', type: 'string', default: "''", description: 'Additional CSS classes for the group container.' },
-    ],
-  },
-  'Select.GroupLabel': {
-    description: 'Visible heading for a Select.Group, auto-associated for accessibility.',
-    props: [
-      { name: 'children', type: 'Snippet', default: '—', description: 'Heading text.' },
-      { name: 'class', type: 'string', default: "''", description: 'Additional CSS classes for the heading.' },
-    ],
-  },
-  'Select.Separator': {
-    description: 'Visual divider between option groups (role="separator").',
-    props: [
-      { name: 'class', type: 'string', default: "''", description: 'Additional CSS classes for the divider.' },
-    ],
-  },
-  Badge: {
-    description: 'Small status label for categorizing or highlighting content.',
-    props: [
-      { name: 'variant', type: '"primary" | "secondary" | "error" | "warning" | "success" | "info" | "red" | "green" | "neutral" | "orange" | "purple" | "teal" | "blue" | "outline" | "beta" | "destructive" | "teal-subtle"', default: '"primary"', description: 'Semantic or color variant.' },
-      { name: 'appearance', type: '"filled" | "dot"', default: '"filled"', description: 'Filled badge or outlined status dot.' },
-      { name: 'icon', type: 'Snippet', default: '—', description: 'Optional icon snippet for filled badges; omitted for dot appearance.' },
-      { name: 'children', type: 'Snippet', default: '—', description: 'Badge content.' },
-      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes merged via cn().' },
-    ],
-  },
-  ButtonGroup: {
-    description: 'Joins a small set of tightly-coupled buttons into a single control — most commonly a split button.',
-    props: [
-      { name: 'children', type: 'Snippet', default: '—', description: 'The tightly-coupled buttons, usually two `Button`s joined side by side.' },
-      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes merged via `cn()`.' },
-      { name: 'aria-label', type: 'string', default: '—', description: 'Accessible name for the group, required for the children when they are only icons.' },
-    ],
-  },
-  Grid: {
-    description: 'Responsive CSS grid layout container with preset column configurations.',
-    props: [
-      { name: 'variant', type: '"2up" | "side-by-side" | "2-1" | "1-2" | "1-3up" | "3up" | "4up" | "6up" | "1-2-4up"', default: '"2up"', description: 'Responsive column layout.' },
-      { name: 'gap', type: '"none" | "sm" | "base" | "lg"', default: '"base"', description: 'Space between grid items.' },
-      { name: 'mobileDivider', type: 'boolean', default: 'false', description: 'Show dividers between items on mobile for 4up layouts.' },
-      { name: 'item', type: 'boolean', default: 'false', description: 'Render a GridItem cell.' },
-      { name: 'children', type: 'Snippet', default: '—', description: 'Grid items.' },
-      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes.' },
-    ],
-  },
-  Meter: {
-    description: 'Progress bar showing a measured value within a known range.',
-    props: [
-      { name: 'value', type: 'number', default: '—', description: 'Current value, as a percentage of the track.' },
-      { name: 'label*', type: 'string', default: '—', description: 'Label text displayed above the track.' },
-      { name: 'customValue', type: 'string', default: '—', description: 'Custom formatted value text displayed instead of percentage.' },
-      { name: 'showValue', type: 'boolean', default: 'true', description: 'Whether to display the percentage value next to the label.' },
-      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes for the meter root.' },
-      { name: 'trackClassName', type: 'string', default: '—', description: 'Additional CSS classes for the track (background bar).' },
-      { name: 'indicatorClassName', type: 'string', default: '—', description: 'Additional CSS classes for the indicator (filled bar).' },
-    ],
-  },
-  SensitiveInput: {
-    description: 'Password/secret input that masks its value by default, reveals on click, and copies to clipboard on hover.',
-    props: [
-      { name: 'value', type: 'string', default: '—', description: 'Controlled value.' },
-      { name: 'defaultValue', type: 'string', default: "''", description: 'Initial value when uncontrolled.' },
-      { name: 'onValueChange', type: 'function', default: '—', description: 'Called with the new string value on input.' },
-      { name: 'onChange', type: 'function', default: '—', description: 'Native change handler, called with the DOM event.' },
-      { name: 'onCopy', type: 'function', default: '—', description: 'Called after the value is successfully copied to the clipboard.' },
-      { name: 'size', type: '"xs" | "sm" | "base" | "lg"', default: '"base"', description: 'Input size variant, matching Input.' },
-      { name: 'variant', type: '"default" | "error"', default: '"default"', description: 'Style variant. Deprecated for error use — pass `error` instead.' },
-      { name: 'label', type: 'Snippet | string', default: '—', description: 'Label content; enables the Field wrapper and the masked-state label.' },
-      { name: 'labelTooltip', type: 'Snippet | string', default: '—', description: 'Tooltip shown next to the label via an info icon.' },
-      { name: 'description', type: 'Snippet | string', default: '—', description: 'Helper text displayed below the input.' },
-      { name: 'error', type: 'string | { message, match }', default: '—', description: 'Error message; truthy value auto-applies the error ring.' },
-      { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables reveal and copy actions.' },
-      { name: 'readOnly', type: 'boolean', default: 'false', description: 'Reveals without moving focus; suppresses the copy action.' },
-      { name: 'autoComplete', type: 'string', default: '"off"', description: 'Forwarded autocomplete attribute.' },
-      { name: 'id', type: 'string', default: 'generated', description: 'Input element id.' },
-      { name: 'class', type: 'string', default: "''", description: 'Additional classes merged onto the container.' },
-    ],
-  },
-  Combobox: {
-    description: 'Searchable combobox input with filter, object values, and multi-select chip support. Built on bits-ui Combobox with parity to Base UI.',
-    props: [
-      { name: 'items', type: 'string[] | object[] | Collection', default: '[]', description: 'Options to display. Can be strings, objects with {value, label}, or a Collection from createItems.' },
-      { name: 'value', type: 'string | object | (string|object)[]', default: '—', description: 'Controlled current value. Objects supported via isItemEqualToValue.' },
-      { name: 'defaultValue', type: 'string | object | (string|object)[]', default: '—', description: 'Initial value when uncontrolled.' },
-      { name: 'onValueChange', type: 'function', default: '—', description: 'Called with the new value (array for multiple mode).' },
-      { name: 'multiple', type: 'boolean', default: 'false', description: 'Enables multi-select mode with chips.' },
-      { name: 'filter', type: '(item, inputValue) => boolean | null', default: 'contains', description: 'Filter function. null disables filtering (show all). Default: case-insensitive contains.' },
-      { name: 'isItemEqualToValue', type: '(a, b) => boolean', default: '—', description: 'Custom comparator for object values.' },
-      { name: 'label', type: 'Snippet', default: '—', description: 'Label rendered via Field wrapper.' },
-      { name: 'labelTooltip', type: 'Snippet', default: '—', description: 'Tooltip shown next to the label.' },
-      { name: 'description', type: 'Snippet', default: '—', description: 'Helper text below the control.' },
-      { name: 'error', type: 'string | object', default: '—', description: 'Error state; string sets the error message.' },
-      { name: 'required', type: 'boolean', default: 'false', description: 'Marks the field required in forms.' },
-      { name: 'size', type: '"xs" | "sm" | "base" | "lg"', default: '"base"', description: 'Trigger and input size variant.' },
-      { name: 'side', type: '"top" | "bottom" | "left" | "right"', default: '"bottom"', description: 'Preferred popup side.' },
-      { name: 'sideOffset', type: 'number', default: '4', description: 'Gap between trigger and popup.' },
-      { name: 'align', type: '"start" | "center" | "end"', default: '"start"', description: 'Popup alignment.' },
-      { name: 'alignOffset', type: 'number', default: '—', description: 'Additional alignment offset.' },
-      { name: 'container', type: 'HTMLElement', default: '—', description: 'Portal mount container.' },
-      { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables the entire control.' },
-      { name: 'name', type: 'string', default: '—', description: 'Form field name for hidden input submission.' },
-      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes merged via cn().' },
-    ],
-  },
-  'Combobox.Content': {
-    description: 'Dropdown container (Portal + Positioner + Popup). Default max height is min(available height, 24rem); override with a class such as max-h-[200px].',
-    props: [
-      { name: 'children*', type: 'Snippet', default: '—', description: 'Input, Empty, List, and grouped children.' },
-      { name: 'align', type: '"start" | "center" | "end"', default: '"start"', description: 'Popup alignment against the anchor.' },
-      { name: 'alignOffset', type: 'number', default: '—', description: 'Additional alignment offset in pixels.' },
-      { name: 'side', type: '"top" | "bottom" | "left" | "right"', default: '"bottom"', description: 'Preferred popup side.' },
-      { name: 'sideOffset', type: 'number', default: '4', description: 'Gap between trigger and popup.' },
-      { name: 'anchor', type: 'HTMLElement', default: '—', description: 'Anchors the popup to a different element than the trigger.' },
-      { name: 'avoidCollisions', type: 'boolean', default: 'true', description: 'Flips the popup when it would overflow the viewport.' },
-      { name: 'collisionBoundary', type: 'Element | Element[]', default: '—', description: 'Elements used as collision boundaries.' },
-      { name: 'collisionPadding', type: 'number | Partial<Record<Side, number>>', default: '—', description: 'Padding kept from the collision boundary.' },
-      { name: 'sticky', type: '"partial" | "always"', default: '—', description: 'Keeps the popup visible while the anchor scrolls.' },
-      { name: 'hideWhenDetached', type: 'boolean', default: 'false', description: 'Hides the popup when the anchor is fully clipped.' },
-      { name: 'strategy', type: '"absolute" | "fixed"', default: '—', description: 'Positioning strategy for the floating element.' },
-      { name: 'container', type: 'HTMLElement', default: '—', description: 'Portal mount container.' },
-      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes merged via cn().' },
-    ],
-  },
-  'Combobox.Item': {
-    description: 'Individual selectable option row. Object values round-trip through the internal primitive key bridge.',
-    props: [
-      { name: 'value*', type: 'any', default: '—', description: 'Value committed when this row is selected.' },
-      { name: 'key', type: 'string', default: '—', description: 'Stable key for the rendered row.' },
-      { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables this option only.' },
-      { name: 'children*', type: 'Snippet', default: '—', description: 'Row content (label, badges, hints).' },
-      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes merged via cn().' },
-    ],
-  },
-  Autocomplete: {
-    description: 'Free-form text input with an optional filtered suggestion list. Unlike Combobox, the value is not constrained to the items list.',
-    props: [
-      { name: 'items*', type: 'string[] | object[]', default: '[]', description: 'Options to display. Can be strings or objects with {value, label}.' },
-      { name: 'value', type: 'string | number | string[]', default: '—', description: 'Controlled current value (free-form input text).' },
-      { name: 'defaultValue', type: 'string | number | string[]', default: '—', description: 'Initial value when uncontrolled.' },
-      { name: 'onValueChange', type: 'function', default: '—', description: 'Called with the new value whenever the input text changes.' },
-      { name: 'open', type: 'boolean', default: '—', description: 'Controls the popup open state.' },
-      { name: 'onOpenChange', type: 'function', default: '—', description: 'Called when the popup opens or closes.' },
-      { name: 'filter', type: '(item, inputValue) => boolean | null', default: 'contains', description: 'Filter function. null disables filtering (show all). Default: case-insensitive contains.' },
-      { name: 'label', type: 'Snippet', default: '—', description: 'Label rendered via Field wrapper.' },
-      { name: 'labelTooltip', type: 'Snippet', default: '—', description: 'Tooltip shown next to the label.' },
-      { name: 'description', type: 'Snippet', default: '—', description: 'Helper text below the control.' },
-      { name: 'error', type: 'string | { message, match }', default: '—', description: 'Error message; object matches via Base UI error matching.' },
-      { name: 'required', type: 'boolean', default: 'false', description: 'Marks the field required in forms.' },
-      { name: 'size', type: '"xs" | "sm" | "base" | "lg"', default: '"base"', description: 'Input size variant (h-5 / h-6.5 / h-9 / h-10).' },
-      { name: 'side', type: '"top" | "bottom" | "left" | "right"', default: '"bottom"', description: 'Preferred popup side.' },
-      { name: 'sideOffset', type: 'number', default: '4', description: 'Gap between trigger and popup.' },
-      { name: 'align', type: '"start" | "center" | "end"', default: '"start"', description: 'Popup alignment.' },
-      { name: 'alignOffset', type: 'number', default: '—', description: 'Additional alignment offset.' },
-      { name: 'container', type: 'HTMLElement', default: '—', description: 'Portal mount container.' },
-      { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables the entire control.' },
-      { name: 'placeholder', type: 'string', default: '—', description: 'Input placeholder text.' },
-      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes merged via cn().' },
-      { name: 'children*', type: 'Snippet', default: '—', description: 'Autocomplete composition (InputGroup, Content). Omit to use defaults.' },
-    ],
-  },
-  'Autocomplete.InputGroup': {
-    description: 'Text input trigger of the autocomplete. Registers itself as the floating-layer anchor.',
-    props: [
-      { name: 'placeholder', type: 'string', default: '—', description: 'Placeholder shown when the input is empty.' },
-      { name: 'size', type: '"xs" | "sm" | "base" | "lg"', default: '"base"', description: 'Input size variant (h-5 / h-6.5 / h-9 / h-10). Matches upstream: passed directly to InputGroup.' },
-      { name: 'disabled', type: 'boolean', default: '—', description: 'Disables the input; falls back to the root disabled prop.' },
-      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes merged via cn().' },
-    ],
-  },
-  'Autocomplete.Content': {
-    description: 'Dropdown container (Portal + Content). Default max height is min(available height, 24rem); min-width matches the anchor.',
-    props: [
-      { name: 'children*', type: 'Snippet', default: '—', description: 'List, Empty, and grouped children.' },
-      { name: 'align', type: '"start" | "center" | "end"', default: '"start"', description: 'Popup alignment against the anchor.' },
-      { name: 'alignOffset', type: 'number', default: '—', description: 'Additional alignment offset in pixels.' },
-      { name: 'side', type: '"top" | "bottom" | "left" | "right"', default: '"bottom"', description: 'Preferred popup side.' },
-      { name: 'sideOffset', type: 'number', default: '4', description: 'Gap between trigger and popup.' },
-      { name: 'container', type: 'HTMLElement', default: '—', description: 'Portal mount container.' },
-      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes merged via cn().' },
-    ],
-  },
-  'Autocomplete.Item': {
-    description: 'Individual selectable suggestion row. Shows a check icon when selected.',
-    props: [
-      { name: 'value*', type: 'any', default: '—', description: 'Suggestion value; its label is written into the input when selected.' },
-      { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables this option only.' },
-      { name: 'onSelect', type: 'function', default: '—', description: 'Called when this suggestion is selected.' },
-      { name: 'children*', type: 'Snippet', default: '—', description: 'Row content.' },
-      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes merged via cn().' },
-    ],
-  },
-  CommandPalette: {
-    description: 'Composable command palette with accessible keyboard navigation.',
-    props: [
-      { name: 'open*', type: 'boolean', default: '—', description: 'Controlled open state.' },
-      { name: 'onOpenChange', type: 'function', default: '—', description: 'Called when open state changes.' },
-      { name: 'items', type: 'group[] | object[]', default: '[]', description: 'Items for the command palette. Can be a flat array or grouped.' },
-      { name: 'value', type: 'string', default: "''", description: 'Controlled input value (search term).' },
-      { name: 'onValueChange', type: 'function', default: '—', description: 'Called with the new search value.' },
-      { name: 'onItemHighlighted', type: 'function', default: '—', description: 'Called when an item is highlighted by keyboard navigation.' },
-      { name: 'itemToStringValue', type: 'function', default: '—', description: 'Convert item to display string for accessibility.' },
-      { name: 'filter', type: 'function', default: '—', description: 'Custom filter. null disables filtering.' },
-      { name: 'onSelect', type: 'function', default: '—', description: 'Called when an item is selected (newTab from Cmd/Ctrl+Enter).' },
-      { name: 'getSelectableItems', type: 'function', default: '—', description: 'Get the flat list of selectable items from the items array.' },
-      { name: 'container', type: 'PortalContainer', default: '`document.body`', description: 'Container element for the portal.' },
-      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes merged via cn().' },
-    ],
-  },
-  'CommandPalette.ResultItem': {
-    description: 'Rich item with breadcrumbs, icons, and text highlighting.',
-    props: [
-      { name: 'title', type: 'string', default: '—', description: 'Display title text.' },
-      { name: 'breadcrumbs', type: 'string[]', default: '—', description: 'Breadcrumb list for navigation context.' },
-      { name: 'titleHighlights', type: '[number, number][]', default: '—', description: 'Highlight ranges within the title.' },
-      { name: 'description', type: 'string', default: '—', description: 'Description text.' },
-      { name: 'icon', type: 'Snippet', default: '—', description: 'Optional icon snippet.' },
-      { name: 'value', type: 'string | object', default: '—', description: 'The item value.' },
-      { name: 'onClick', type: 'function', default: '—', description: 'Called when the item is clicked.' },
-      { name: 'showArrow', type: 'boolean', default: 'true', description: 'Show the arrow indicator.' },
-      { name: 'external', type: 'boolean', default: 'false', description: 'Show external link icon.' },
-      { name: 'nonInteractive', type: 'boolean', default: 'false', description: 'Disable selection behaviors.' },
-      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes merged via cn().' },
-    ],
-  },
-
-  DatePicker: {
-    description: 'A date selection calendar supporting single, multiple, and range selection modes.',
-    props: [
-      { name: 'mode', type: '"single" | "multiple" | "range"', default: '—', description: 'Selection mode (required).' },
-      { name: 'selected', type: 'Date | Date[] | DateRange', default: '—', description: 'Currently selected date(s); shape depends on mode.' },
-      { name: 'onChange', type: '(selected) => void', default: '—', description: 'Callback when selection changes (Kumo naming instead of react-day-picker’s onSelect).' },
-      { name: 'numberOfMonths', type: 'number', default: '1', description: 'Number of months to display side-by-side.' },
-      { name: 'disabled', type: 'Date | Matcher | Array', default: '—', description: 'Dates that cannot be selected: a Date, { before }, { after }, { dayOfWeek }, a function, or an array of matchers.' },
-      { name: 'min', type: 'number', default: '—', description: 'Range mode: minimum number of days in the range. Multiple mode: alias of max.' },
-      { name: 'max', type: 'number', default: '—', description: 'Range mode: maximum number of days. Multiple mode: maximum number of selected dates.' },
-      { name: 'footer', type: 'Snippet', default: '—', description: 'Content rendered below the calendar.' },
-      { name: 'locale', type: 'string', default: 'runtime locale', description: 'Intl locale for month names and weekday labels, e.g. "id" or "en-US".' },
-      { name: 'month', type: 'Date', default: '—', description: 'Controlled month to display; use with onMonthChange.' },
-      { name: 'onMonthChange', type: '(month: Date) => void', default: '—', description: 'Called when the displayed month changes via navigation or dropdowns.' },
-      { name: 'defaultMonth', type: 'Date', default: 'current month', description: 'Initial month when uncontrolled.' },
-      { name: 'captionLayout', type: '"label" | "dropdown"', default: '"label"', description: 'Caption layout; "dropdown" shows month and year selects.' },
-      { name: 'navLayout', type: '"around" | "after"', default: '—', description: 'Navigation button placement relative to the caption.' },
-      { name: 'showOutsideDays', type: 'boolean', default: 'numberOfMonths === 1', description: 'Render days outside the current month. Defaults to true for a single month.' },
-      { name: 'fixedWeeks', type: 'boolean', default: 'false', description: 'Always render six weeks per month.' },
-      { name: 'startMonth', type: 'Date', default: '—', description: 'Earliest navigable month.' },
-      { name: 'endMonth', type: 'Date', default: '—', description: 'Latest navigable month.' },
-      { name: 'weekStartsOn', type: '0 | 1 | 2 | 3 | 4 | 5 | 6', default: '0', description: 'First day of the week; 0 is Sunday.' },
-      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes merged via cn().' },
-    ],
-  },
-  TagInput: {
-    description: 'Creatable multi-value input for values that do not come from a predefined option list.',
-    props: [
-      { name: 'value', type: 'string[]', default: '—', description: 'Controlled list of tags.' },
-      { name: 'defaultValue', type: 'string[]', default: '[]', description: 'Initial tags when uncontrolled.' },
-      { name: 'onValueChange', type: '(value: string[]) => void', default: '—', description: 'Called with the next tag list whenever tags are added or removed.' },
-      { name: 'validateValue', type: '(value, acceptedValues) => boolean', default: '—', description: 'Rejects a tag before it is committed.' },
-      { name: 'maxValues', type: 'number', default: '—', description: 'Maximum number of tags.' },
-      { name: 'labels', type: 'TagInputLabels', default: 'English defaults', description: 'Translations for generated input, remove, validation, and limit text.' },
-      { name: 'label', type: 'string | Snippet', default: '—', description: 'Label rendered through the Field wrapper.' },
-      { name: 'labelTooltip', type: 'string | Snippet', default: '—', description: 'Tooltip shown next to the label.' },
-      { name: 'description', type: 'string | Snippet', default: '—', description: 'Helper text displayed below the control.' },
-      { name: 'error', type: 'string | { message, match }', default: '—', description: 'Error message and error ring.' },
-      { name: 'variant', type: '"default" | "error"', default: '"default"', description: 'Visual variant of the control ring.' },
-      { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables input, tag removal, and form submission.' },
-      { name: 'readOnly', type: 'boolean', default: 'false', description: 'Keeps input focusable but blocks adding and removing tags.' },
-      { name: 'name', type: 'string', default: '—', description: 'Submits each accepted tag as a separate form value.' },
-      { name: 'required', type: 'boolean', default: 'false', description: 'Requires at least one tag for native validation.' },
-      { name: 'placeholder', type: 'string', default: '—', description: 'Placeholder for the draft input.' },
-      { name: 'id', type: 'string', default: 'generated', description: 'Input element id.' },
-      { name: 'autoComplete', type: 'string', default: '"off"', description: 'Forwarded autocomplete attribute.' },
-      { name: 'class', type: 'string', default: "''", description: 'Additional classes for the control container.' },
-    ],
-  },
-  Slider: {
-    description: 'Numeric slider for picking a single value or a range within a bounded track.',
-    props: [
-      { name: 'value', type: 'number | number[]', default: '—', description: 'Current value; a number for single-thumb, an array for range.' },
-      { name: 'defaultValue', type: 'number | number[]', default: '0', description: 'Initial value when uncontrolled.' },
-      { name: 'onValueChange', type: 'function', default: '—', description: 'Called with the new value whenever the slider changes.' },
-      { name: 'min', type: 'number', default: '0', description: 'Minimum allowed value.' },
-      { name: 'max', type: 'number', default: '100', description: 'Maximum allowed value.' },
-      { name: 'step', type: 'number | number[]', default: '1', description: 'Increment between snaps; an array creates discrete tick points.' },
-      { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables interaction and dims the slider.' },
-      { name: 'orientation', type: '"horizontal" | "vertical"', default: '"horizontal"', description: 'Track orientation.' },
-      { name: 'dir', type: '"ltr" | "rtl"', default: '"ltr"', description: 'Text direction for the track.' },
-      { name: 'size', type: '"sm" | "base"', default: '"base"', description: 'Track height and thumb size variant.' },
-      { name: 'thumbPositioning', type: '"auto" | "contain" | "exact"', default: '"auto"', description: 'Thumb alignment relative to the track.' },
-      { name: 'format', type: 'object | function', default: '—', description: 'Intl.NumberFormat options or value→string function for thumb badges.' },
-      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes merged via cn().' },
-      { name: 'aria-label', type: 'string', default: '—', description: 'Accessible label for the slider.' },
-    ],
-  },
-  Button: {
-    description: 'Displays a button or a component that looks like a button.',
-    props: [
-      { name: 'children', type: 'Snippet', default: '—', description: 'Content rendered inside the button.' },
-      { name: 'class', type: 'string', default: "''", description: 'Additional CSS classes merged via `cn()`.' },
-      { name: 'icon', type: 'Snippet', default: '—', description: 'Icon snippet rendered before children. Use `{#snippet icon()}…{/snippet}`.' },
-      { name: 'loading', type: 'boolean', default: '—', description: 'Shows a loading spinner and disables interaction.' },
-      { name: 'title', type: 'string', default: '—', description: 'When set, wraps the button in a Tooltip with this content.' },
-      { name: 'shape', type: '"base" | "square" | "circle"', default: '"base"', description: 'Button shape. `square`/`circle` for icon-only actions.' },
-      { name: 'size', type: '"xs" | "sm" | "base" | "lg"', default: '"base"', description: 'Button size.' },
-      { name: 'variant', type: '"primary" | "secondary" | "ghost" | "destructive" | "secondary-destructive" | "outline"', default: '"secondary"', description: 'Visual style of the button.' },
-      { name: 'disabled', type: 'boolean', default: '—', description: 'Disables interaction.' },
-      { name: 'type', type: '"submit" | "reset" | "button"', default: '"button"', description: 'Native button type.' },
-    ],
-  },
-  Label: {
-    description: 'Label for form fields.',
-    props: [
-      { name: 'children', type: 'Snippet', default: '—', description: 'The label content.' },
-      { name: 'showOptional', type: 'boolean', default: 'false', description: 'Shows gray "(optional)" text after the label.' },
-      { name: 'optionalLabel', type: 'Snippet', default: '"(optional)"', description: 'Content shown when showOptional is true.' },
-      { name: 'tooltip', type: 'Snippet', default: '—', description: 'Tooltip content displayed next to the label via an info icon.' },
-      { name: 'tooltipAriaLabel', type: 'string', default: '"More information"', description: 'Accessible label for the tooltip button.' },
-      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes merged via `cn()`.' },
-      { name: 'htmlFor', type: 'string', default: '—', description: 'The id of the form element this label is associated with.' },
-      { name: 'asContent', type: 'boolean', default: 'false', description: 'When true, renders the inline content without the outer label element.' },
-    ],
-  },
-  'Label.FormLabel': {
-    description: 'Label-related props forwarded by form components (Input, InputArea, Select, Checkbox, Switch, SensitiveInput, Combobox) through the Field wrapper.',
-    props: [
-      { name: 'label', type: 'Snippet', default: '—', description: 'Label content (enables the Field wrapper).' },
-      { name: 'required', type: 'boolean', default: '—', description: 'When false: shows "(optional)" text. Also sets the HTML required attribute.' },
-      { name: 'labelTooltip', type: 'Snippet', default: '—', description: 'Tooltip content shown via an info icon next to the label.' },
-    ],
-  },
-  LinkButton: {
-    description: 'Anchor element styled as a button.',
-    props: [
-      { name: 'children', type: 'Snippet', default: '—', description: 'Content rendered inside the link button.' },
-      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes merged via `cn()`.' },
-      { name: 'href', type: 'string', default: '—', description: 'Link destination.' },
-      { name: 'external', type: 'boolean', default: '—', description: 'When `true`, opens in a new tab with `rel="noopener noreferrer"`.' },
-      { name: 'disabled', type: 'boolean', default: 'false', description: 'When `true`, renders a disabled button instead of an anchor.' },
-      { name: 'icon', type: 'string | Snippet', default: '—', description: 'Icon name from the Kumo icon set, or a snippet. Rendered before children.' },
-      { name: 'shape', type: '"base" | "square" | "circle"', default: '"base"', description: 'Button shape.' },
-      { name: 'size', type: '"xs" | "sm" | "base" | "lg"', default: '"base"', description: 'Button size.' },
-      { name: 'variant', type: '"primary" | "secondary" | "ghost" | "destructive" | "secondary-destructive" | "outline"', default: '"ghost"', description: 'Visual style of the button.' },
-      { name: 'title', type: 'Snippet', default: '—', description: 'When set, wraps the link in a Tooltip with this content.' },
-    ],
-  },
-  Loader: {
-    description: 'Animated circular spinner for indicating loading states.',
-    props: [
-      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes merged via `cn()`.' },
-      { name: 'size', type: '"sm" | "base" | "lg" | number', default: '"base"', description: 'Size of the spinner. `sm` — 16px for inline use, `base` — 24px default, `lg` — 32px for prominent loading states, or a custom pixel number.' },
-      { name: 'aria-label', type: 'string', default: '"Loading"', description: 'Accessible label announced by screen readers. Pass a translated string for internationalization.' },
-    ],
-  },
-  Tooltip: {
-    description: 'Accessible popup that shows additional information on hover/focus.',
-    props: [
-      { name: 'content', type: 'string', default: '—', description: 'Text to display inside the tooltip popup.' },
-      { name: 'children', type: 'Snippet', default: '—', description: 'Trigger element the tooltip attaches to.' },
-      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes merged via `cn()`.' },
-      { name: 'side', type: '"top" | "bottom" | "left" | "right"', default: '"top"', description: 'Preferred side of the trigger to render the tooltip.' },
-      { name: 'align', type: '"start" | "center" | "end"', default: '"center"', description: 'Alignment on the axis perpendicular to `side`.' },
-      { name: 'delay', type: 'number', default: '600', description: 'How long to wait before opening the tooltip, in milliseconds.' },
-      { name: 'closeDelay', type: 'number', default: '0', description: 'How long to wait before closing the tooltip, in milliseconds.' },
-      { name: 'disabled', type: 'boolean', default: '—', description: 'When `true`, renders children without the tooltip.' },
-    ],
-  },
-  'Tooltip.Provider': {
-    description: 'Groups multiple tooltips so that after the first tooltip has been shown, switching to another skips the open delay.',
-    props: [
-      { name: 'children', type: 'Snippet', default: '—', description: 'Tooltips to group.' },
-      { name: 'delayDuration', type: 'number', default: '700', description: 'How long to wait before opening the first tooltip in the group, in milliseconds.' },
-      { name: 'skipDelayDuration', type: 'number', default: '300', description: 'How long to keep the "skip the open delay" state active after a tooltip is shown, in milliseconds.' },
-      { name: 'disableClosingTrigger', type: 'boolean', default: 'false', description: 'When `true`, moving back onto the trigger does not close the tooltip.' },
-      { name: 'disableHoverableContent', type: 'boolean', default: 'false', description: 'When `true`, the tooltip content cannot be hovered to stay open.' },
-    ],
-  },
-  Sidebar: {
-    description: 'Responsive navigation panel with expand/collapse, resize, mobile sheet, and collapsible sections.',
-    props: [
-      { name: 'children', type: 'Snippet', default: '—', description: 'Sidebar content — Header, Content, Footer, etc.' },
-      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes for the sidebar element.' },
-      { name: 'contentClassName', type: 'string', default: '—', description: 'Additional CSS classes for the inner content container.' },
-      { name: 'fullScreenOnMobile', type: 'boolean', default: 'false', description: 'On mobile, expand the sheet to the full viewport width and suppress the backdrop.' },
-    ],
-  },
-  'Sidebar.Provider': {
-    description: 'Manages expand/collapse state and mobile detection; renders the flex wrapper with the width custom properties.',
-    props: [
-      { name: 'defaultOpen', type: 'boolean', default: 'true', description: 'Initial open state when uncontrolled.' },
-      { name: 'open', type: 'boolean', default: '—', description: 'Controlled open state.' },
-      { name: 'onOpenChange', type: 'function', default: '—', description: 'Callback when open state changes.' },
-      { name: 'onOpenChangeComplete', type: 'function', default: '—', description: 'Callback after the open or close transition finishes.' },
-      { name: 'variant', type: '"sidebar" | "floating" | "inset"', default: '"sidebar"', description: 'Sidebar layout variant.' },
-      { name: 'side', type: '"left" | "right"', default: '"left"', description: 'Which side the sidebar is on.' },
-      { name: 'collapsible', type: '"icon" | "offcanvas" | "none"', default: '"icon"', description: 'Collapse behaviour.' },
-      { name: 'resizable', type: 'boolean', default: 'false', description: 'Enable drag-to-resize on the sidebar edge.' },
-      { name: 'defaultWidth', type: 'number', default: '256', description: 'Initial width in pixels when resizable.' },
-      { name: 'minWidth', type: 'number', default: '200', description: 'Minimum width in pixels when resizing.' },
-      { name: 'maxWidth', type: 'number', default: '480', description: 'Maximum width in pixels when resizing.' },
-      { name: 'onWidthChange', type: 'function', default: '—', description: 'Callback when the width changes during resize.' },
-      { name: 'contained', type: 'boolean', default: 'false', description: 'Use absolute instead of fixed positioning when collapsed, keeping it inside a bounded parent.' },
-      { name: 'peekable', type: 'boolean', default: 'false', description: 'Hovering or focusing the collapsed sidebar temporarily expands it.' },
-      { name: 'animationDuration', type: 'number', default: '250', description: 'Duration of the expand/collapse animation in milliseconds.' },
-      { name: 'mobileBreakpoint', type: 'number', default: '768', description: 'Viewport width below which the sidebar renders as a mobile sheet.' },
-      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes for the wrapper div.' },
-      { name: 'style', type: 'string', default: '—', description: 'Inline styles for the wrapper div.' },
-    ],
-  },
-  'Sidebar.MenuSubButton': {
-    description: 'Button inside a sub-menu for nested navigation; auto-wraps in an <li>.',
-    props: [
-      { name: 'active', type: 'boolean', default: 'false', description: 'Marks this sub-item as currently active/selected.' },
-      { name: 'href', type: 'string', default: '—', description: 'Navigation URL. When set, renders as a link via LinkProvider.' },
-      { name: 'target', type: 'string', default: '—', description: 'Link target — only meaningful when `href` is provided.' },
-      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes.' },
-      { name: 'children', type: 'Snippet', default: '—', description: 'Label and optional trailing parts (MenuBadge, MenuChevron).' },
-    ],
-  },
-  'Sidebar.MenuButton': {
-    description: 'Primary interactive element inside a menu item; renders as a button or link, auto-wrapped in an <li>.',
-    props: [
-      { name: 'icon', type: 'Component | Snippet | string', default: '—', description: 'Icon rendered before the label.' },
-      { name: 'active', type: 'boolean', default: 'false', description: 'Marks the current route.' },
-      { name: 'size', type: '"base" | "sm"', default: '"base"', description: 'Button size — standard or compact nav item.' },
-      { name: 'href', type: 'string', default: '—', description: 'Renders the item as a link when provided.' },
-      { name: 'target', type: 'string', default: '—', description: 'Link target — only meaningful with `href`.' },
-      { name: 'tooltip', type: 'string', default: '—', description: 'Tooltip text shown while the sidebar is collapsed.' },
-      { name: 'itemId', type: 'string', default: '—', description: 'Anchor id for `useSidebar().scrollToItem(id)`.' },
-      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes.' },
-      { name: 'children', type: 'Snippet', default: '—', description: 'Button label and optional trailing parts (MenuBadge, MenuChevron).' },
-    ],
-  },
-  RefreshButton: {
-    description: 'Icon-only refresh button with spinning animation while loading.',
-    props: [
-      { name: 'aria-label', type: 'string', default: '"Refresh"', description: 'Accessible label.' },
-      { name: 'loading', type: 'boolean', default: '—', description: 'When `true`, the icon spins (`animate-refresh`).' },
-      { name: 'size', type: '"xs" | "sm" | "base" | "lg"', default: '"base"', description: 'Button size.' },
-    ],
-  },
-  Field: {
-    description: 'Form field wrapper with label, description, and error display around any control.',
-    props: [
-      { name: 'children', type: 'Snippet', default: '—', description: 'The form control element(s) to wrap (Input, Select, Checkbox, etc.).' },
-      { name: 'label', type: 'string | Snippet', default: '—', description: 'The label content.' },
-      { name: 'required', type: 'boolean', default: '—', description: 'When `true`, no indicator. When explicitly `false`, shows gray "(optional)".' },
-      { name: 'labelTooltip', type: 'string | Snippet', default: '—', description: 'Tooltip content displayed next to the label via an info icon.' },
-      { name: 'error', type: 'string | { message: string | Snippet; match: boolean | keyof ValidityState }', default: '—', description: 'String convenience or structured validation error matched against the wrapped control.' },
-      { name: 'description', type: 'string | Snippet', default: '—', description: 'Helper text displayed below the control when no error object is present.' },
-      { name: 'controlFirst', type: 'boolean', default: 'false', description: 'When `true`, places the control before the label (for checkbox/switch layouts).' },
-      { name: 'hideLabel', type: 'boolean', default: 'false', description: 'When `true`, renders layout/description/error but skips the label element.' },
-      { name: 'fieldId', type: 'string', default: 'generated', description: 'ID shared by the label and a context-aware child control.' },
-      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes merged via `cn()`.' },
-    ],
-  },
-  Input: {
-    description: 'Text input with optional Field wrapper (label, description, error).',
-    props: [
-      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes merged via cn().' },
-      { name: 'size', type: '"xs" | "sm" | "base" | "lg"', default: '"base"', description: 'Input size.' },
-      { name: 'variant', type: '"default" | "error"', default: '"default" (auto "error" when error prop is set)', description: 'Visual variant. Deprecated in favour of the `error` prop.' },
-      { name: 'label', type: 'string | Snippet', default: '—', description: 'Label for the input (enables Field wrapper with label/description/error).' },
-      { name: 'labelTooltip', type: 'string | Snippet', default: '—', description: 'Tooltip content to display next to the label via an info icon.' },
-      { name: 'description', type: 'string | Snippet', default: '—', description: 'Helper text displayed below the input.' },
-      { name: 'error', type: 'string | { message: string | Snippet; match: string }', default: '—', description: 'Error message or validation error object. Auto-applies error styling.' },
-      { name: 'passwordManagerIgnore', type: 'boolean', default: 'false', description: 'Suppress browser extension password manager overlays on non-credential inputs.' },
-    ],
-  },
-  InputArea: {
-    description: 'Multi-line text input with optional Field wrapper (label, description, error) and auto-resize.',
-    props: [
-      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes merged via cn().' },
-      { name: 'size', type: '"xs" | "sm" | "base" | "lg"', default: '"base"', description: 'Input size.' },
-      { name: 'variant', type: '"default" | "error"', default: '"default" (auto "error" when error prop is set)', description: 'Visual variant. Deprecated in favour of the `error` prop.' },
-      { name: 'label', type: 'string | Snippet', default: '—', description: 'Label for the input (enables Field wrapper with label/description/error).' },
-      { name: 'labelTooltip', type: 'string | Snippet', default: '—', description: 'Tooltip content to display next to the label via an info icon.' },
-      { name: 'description', type: 'string | Snippet', default: '—', description: 'Helper text displayed below the textarea.' },
-      { name: 'error', type: 'string | { message: string | Snippet; match: string }', default: '—', description: 'Error message or validation error object. Auto-applies error styling.' },
-      { name: 'autoResize', type: 'boolean', default: 'false', description: 'Automatically resize the textarea based on its content.' },
-      { name: 'minRows', type: 'number', default: '1', description: 'Minimum number of rows to display when autoResize is enabled.' },
-      { name: 'maxRows', type: 'number', default: '—', description: 'Maximum number of rows to grow to when autoResize is enabled; content beyond this scrolls.' },
-      { name: 'rows', type: 'number', default: '—', description: 'Initial number of rows when autoResize is disabled.' },
-    ],
-  },
-  InputValidationMatch: {
-    description: 'When using `error` as an object, the `match` property corresponds to HTML5 ValidityState values.',
-    props: [
-      { name: 'valueMissing', type: 'match key', default: '—', description: 'Required field is empty.' },
-      { name: 'typeMismatch', type: 'match key', default: '—', description: 'Value does not match type (e.g., invalid email).' },
-      { name: 'patternMismatch', type: 'match key', default: '—', description: 'Value does not match pattern attribute.' },
-      { name: 'tooShort', type: 'match key', default: '—', description: 'Value shorter than minLength.' },
-      { name: 'tooLong', type: 'match key', default: '—', description: 'Value longer than maxLength.' },
-      { name: 'rangeUnderflow', type: 'match key', default: '—', description: 'Value less than min.' },
-      { name: 'rangeOverflow', type: 'match key', default: '—', description: 'Value greater than max.' },
-      { name: 'stepMismatch', type: 'match key', default: '—', description: 'Value does not match step attribute.' },
-      { name: 'badInput', type: 'match key', default: '—', description: 'Value cannot be converted (e.g., non-numeric in number input).' },
-      { name: 'customError', type: 'match key', default: '—', description: 'Custom validity message set via setCustomValidity().' },
-      { name: 'valid', type: 'match key', default: '—', description: 'Element meets all validation constraints.' },
-      { name: 'true', type: 'match key', default: '—', description: 'Always show error (for server-side validation).' },
-    ],
-  },
-  InputGroup: {
-    description: 'Compound input component for building inputs with icons, addons, inline suffixes, and action buttons.',
-    props: [
-      { name: 'label', type: 'string | Snippet', default: '—', description: 'Visible Field label. Pass a string or a `label` snippet for rich content.' },
-      { name: 'description', type: 'string | Snippet', default: '—', description: 'Helper text displayed below the control (hidden when `error` is present).' },
-      { name: 'error', type: 'string | { message, match }', default: '—', description: 'Validation error. A string always shows; an object matches browser `ValidityState` keys.' },
-      { name: 'required', type: 'boolean', default: '—', description: 'When explicitly `false`, shows gray "(optional)" text after the label.' },
-      { name: 'labelTooltip', type: 'string | Snippet', default: '—', description: 'Tooltip content displayed next to the label via an info icon.' },
-      { name: 'size', type: '"xs" | "sm" | "base" | "lg"', default: '"base"', description: 'Controls height, padding, font size, and child icon size.' },
-      { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables the input and every button in the group.' },
-      { name: 'class', type: 'string', default: "''", description: 'Additional CSS classes for the group root. Remaining attributes are forwarded.' },
-      { name: 'children', type: 'Snippet', default: '—', description: 'InputGroupInput, InputGroupAddon, InputGroupButton, and InputGroupSuffix parts.' },
-    ],
-  },
-  InputGroupInput: {
-    description: 'The text input element. Inherits `size`, `disabled`, `error`, and `aria-describedby` from InputGroup context.',
-    props: [
-      { name: 'class', type: 'string', default: "''", description: 'Additional CSS classes. Remaining attributes are forwarded to the native input.' },
-    ],
-  },
-  InputGroupAddon: {
-    description: 'Container for icons, text, or compact buttons positioned at the start or end of the input.',
-    props: [
-      { name: 'align', type: '"start" | "end"', default: '"start"', description: 'Position relative to the input.' },
-      { name: 'class', type: 'string', default: "''", description: 'Additional CSS classes.' },
-      { name: 'children', type: 'Snippet', default: '—', description: 'Icons, text, spinners, or an InputGroupButton.' },
-    ],
-  },
-  InputGroupButton: {
-    description: 'Button for secondary actions like toggle, copy, or help. Renders inside an Addon in container mode, or standalone in individual/hybrid mode.',
-    props: [
-      { name: 'tooltip', type: 'string | Snippet', default: '—', description: 'When provided, wraps the button in a Tooltip. Automatically sets aria-label from a string value.' },
-      { name: 'tooltipSide', type: '"top" | "right" | "bottom" | "left"', default: '"bottom"', description: 'Preferred side for the tooltip popup.' },
-      { name: 'variant', type: '"primary" | "secondary" | "ghost" | "destructive" | "secondary-destructive" | "outline"', default: '"ghost"', description: 'Button visual style. Defaults to ghost.' },
-      { name: 'size', type: '"xs" | "sm" | "base" | "lg"', default: 'derived from group', description: 'One size down inside an Addon; matches the group size in individual mode.' },
-      { name: 'class', type: 'string', default: "''", description: 'Additional CSS classes for the button.' },
-    ],
-  },
-  InputGroupSuffix: {
-    description: 'Inline text that flows seamlessly next to the typed value (e.g., `.workers.dev`).',
-    props: [
-      { name: 'class', type: 'string', default: "''", description: 'Additional CSS classes.' },
-      { name: 'children', type: 'Snippet', default: '—', description: 'Suffix content.' },
-    ],
-  },
-  Text: {
-    description: 'Typography component for various heading and copy styles.',
-    props: [
-      { name: 'variant', type: '"heading" | "heading1" | "heading2" | "heading3" | "body" | "secondary" | "success" | "error" | "mono" | "mono-secondary"', default: '"body"', description: 'Text style variant. heading1-3 deprecated, use heading.' },
-      { name: 'size', type: '"xs" | "sm" | "base" | "lg"', default: '"base"', description: 'Text size. heading: base 16px / lg 20px. mono: sm 13px / lg 14px.' },
-      { name: 'bold', type: 'boolean', default: 'false', description: 'Bold font weight (only body variants: body, secondary, success, error).' },
-      { name: 'truncate', type: 'boolean', default: 'false', description: 'Clip overflowing text with ellipsis. Adds truncate min-w-0.' },
-      { name: 'as', type: '"h1"-"h6" | "p" | "span" | ...', default: 'body→p, mono/heading→span', description: 'HTML element override. Required for heading1-3.' },
-      { name: 'children', type: 'Snippet', default: '—', description: 'Text content.' },
-    ],
-  },
-  Link: {
-    description: 'Styled anchor for inline text links: inline, current (inherits color), and plain variants, with Link.ExternalIcon and LinkProvider routing hooks.',
-    props: [
-      { name: 'variant', type: '"inline" | "current" | "plain"', default: '"inline"', description: 'Visual style: inline (link color + underline), current (inherits parent color + underline), plain (link color, no underline).' },
-      { name: 'href', type: 'string', default: '—', description: 'Link destination. Use this for internal and external URLs alike.' },
-      { name: 'render', type: 'Snippet<[props]>', default: '—', description: 'Snippet receiving the merged anchor props; bypasses LinkProvider for full control over the rendered element.' },
-      { name: 'to', type: 'string', default: '—', description: 'Deprecated. Use href. Still resolves as a fallback and logs a dev warning.' },
-      { name: 'class', type: 'string', default: "''", description: 'Additional CSS classes merged after the variant classes.' },
-      { name: 'children', type: 'Snippet', default: '—', description: 'Link content.' },
-    ],
-  },
-  LinkExternalIcon: {
-    description: 'Arrow-out-of-box SVG marking links that open outside the current site. aria-hidden and sized 1em to sit inline with text.',
-    props: [
-      { name: 'class', type: 'string', default: "''", description: 'Additional CSS classes (link-external-icon is always applied).' },
-      { name: '...props', type: 'SVGProps<SVGSVGElement>', default: '—', description: 'Any other native SVG attribute (width, height, stroke-width, …).' },
-    ],
-  },
-  LayerCard: {
-    description: 'Card container for both simple surfaces and layered layouts.',
-    props: [
-      { name: 'layered', type: 'boolean', default: 'auto-detect', description: 'Layered mode (Secondary + Primary). Auto-detect dari children; set false/true untuk override manual.' },
-      { name: 'children', type: 'Snippet', default: '—', description: 'Card content, or LayerCardSecondary + LayerCardPrimary.' },
-      { name: 'class', type: 'string', default: "''", description: 'Additional CSS classes.' },
-    ],
-  },
-  LayerCardPrimary: {
-    description: 'Main content area of a layered card.',
-    props: [
-      { name: 'children', type: 'Snippet', default: '—', description: 'Primary content.' },
-      { name: 'class', type: 'string', default: "''", description: 'Additional CSS classes.' },
-    ],
-  },
-  LayerCardSecondary: {
-    description: 'Header row of a layered card.',
-    props: [
-      { name: 'children', type: 'Snippet', default: '—', description: 'Header content.' },
-      { name: 'class', type: 'string', default: "''", description: 'Additional CSS classes.' },
-    ],
-  },
-  Icon: {
-    // No icon count here on purpose: the number used to say 52 while
-    // ICON_PATHS held 95, and a hardcoded count drifts every time an icon is
-    // added. The Icon page derives its count from ICON_PATHS at render time.
-    description: 'Phosphor-style local icon set with no dependencies. See the Icon page for the searchable grid.',
-    props: [
-      { name: 'name', type: 'string', default: '—', description: 'Icon name (e.g. "bell", "check", "arrow-right"). See the grid on the Icon page.' },
-      { name: 'size', type: 'number', default: '16', description: 'Icon size in px, applied to width and height.' },
-      { name: 'variant', type: '"default" | "primary" | "success" | "danger"', default: '"default"', description: 'Semantic icon colour.' },
-      { name: 'class', type: 'string', default: "''", description: 'Additional CSS classes (className is also accepted).' },
-    ],
-  },
-  Collapsible: {
-    description: 'Disclosure component for showing/hiding content with animated transitions.',
-    props: [
-      { name: 'children', type: 'Snippet', default: '—', description: 'Collapsible content including Trigger and Panel.' },
-      { name: 'class', type: 'string', default: "''", description: 'Additional CSS classes for the root.' },
-      { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables interaction.' },
-      { name: 'open', type: 'boolean', default: '—', description: 'Controlled open state when paired with `onOpenChange`; use `bind:open` for Svelte two-way state.' },
-      { name: 'onOpenChange', type: '(open: boolean) => void', default: '—', description: 'Controlled-state change request. The parent must update `open` to accept it.' },
-      { name: 'defaultOpen', type: 'boolean', default: 'false', description: 'Initial open state when uncontrolled.' },
-    ],
-  },
-  CollapsibleTrigger: {
-    description: 'Button that toggles the collapsible panel visibility.',
-    props: [
-      { name: 'children', type: 'Snippet', default: '—', description: 'Trigger content.' },
-      { name: 'render', type: 'Snippet<[props]>', default: '—', description: 'Custom trigger element. Terima props primitive (aria/handler) dan spread ke elemen sendiri; pengganti Svelte-native dari `render` prop upstream.' },
-      { name: 'class', type: 'string', default: "''", description: 'Additional CSS classes.' },
-    ],
-  },
-  CollapsiblePanel: {
-    description: 'Container for collapsible content; shows/hides with animation. Rendering unstyled (parity dengan `Collapsible.Panel` upstream).',
-    props: [
-      { name: 'children', type: 'Snippet', default: '—', description: 'Panel content.' },
-      { name: 'class', type: 'string', default: "''", description: 'Additional CSS classes.' },
-      { name: 'keepMounted', type: 'boolean', default: 'false', description: 'Keep the panel in the DOM when closed so internal state (input value, scroll) survives.' },
-      { name: 'forceMount', type: 'boolean', default: 'false', description: 'Alias kompatibilitas lokal untuk `keepMounted` (meneruskan prop `forceMount` bits-ui).' },
-    ],
-  },
-  CollapsibleDefaultTrigger: {
-    description: 'Pre-styled trigger with text label and animated caret icon.',
-    props: [
-      { name: 'children', type: 'Snippet', default: '—', description: 'Trigger label text.' },
-      { name: 'class', type: 'string', default: "''", description: 'Additional CSS classes.' },
-    ],
-  },
-  CollapsibleDefaultPanel: {
-    description: 'Pre-styled panel with left border accent and standard spacing.',
-    props: [
-      { name: 'children', type: 'Snippet', default: '—', description: 'Panel content.' },
-      { name: 'class', type: 'string', default: "''", description: 'Additional CSS classes.' },
-      { name: 'keepMounted', type: 'boolean', default: 'false', description: 'Keep the panel in the DOM when closed so internal state (input value, scroll) survives.' },
-      { name: 'forceMount', type: 'boolean', default: 'false', description: 'Alias kompatibilitas lokal untuk `keepMounted` (meneruskan prop `forceMount` bits-ui).' },
-    ],
-  },
-  Code: {
-    description: 'Simple code display without syntax highlighting. Deprecated — use CodeHighlighted for highlighted code.',
-    props: [
-      { name: 'code', type: 'string', default: '—', description: 'Code string to display.' },
-      { name: 'lang', type: '"ts" | "tsx" | "jsonc" | "bash" | "css"', default: '"ts"', description: 'Language hint for the code content.' },
-      { name: 'class', type: 'string', default: "''", description: 'Additional CSS classes.' },
-      { name: 'style', type: 'CSS properties', default: '—', description: 'Inline styles.' },
-    ],
-  },
-  CodeBlock: {
-    description: 'Code in a bordered container with surface background. Deprecated — use CodeHighlighted for highlighted code.',
-    props: [
-      { name: 'code', type: 'string', default: '—', description: 'Code string to display.' },
-      { name: 'lang', type: '"ts" | "tsx" | "jsonc" | "bash" | "css"', default: '"ts"', description: 'Language hint for the code content.' },
-      { name: 'class', type: 'string', default: "''", description: 'Additional CSS classes.' },
-    ],
-  },
-  CloudflareLogo: {
-    description: 'Cloudflare logo as an inline SVG, in glyph or full wordmark form.',
-    props: [
-      { name: 'variant', type: '"glyph" | "full"', default: '"full"', description: 'Glyph is the cloud mark only; full adds the CLOUDFLARE wordmark.' },
-      { name: 'color', type: '"color" | "black" | "white"', default: '"color"', description: 'Brand colors, solid black, or solid white for dark backgrounds.' },
-      { name: 'class', type: 'string', default: "''", description: 'Additional CSS classes, typically for width. Remaining SVG attributes are forwarded.' },
-    ],
-  },
-  PoweredByCloudflare: {
-    description: '"Powered by Cloudflare" badge linking to cloudflare.com.',
-    props: [
-      { name: 'color', type: '"color" | "black" | "white"', default: '"color"', description: 'Color scheme for the glyph and badge.' },
-      { name: 'href', type: 'string', default: '"https://www.cloudflare.com"', description: 'Link destination. Opens in a new tab with rel="noopener noreferrer".' },
-      { name: 'class', type: 'string', default: "''", description: 'Additional CSS classes.' },
-    ],
-  },
-  DropdownMenu: {
-    description: 'Accessible action menu anchored to a trigger.',
-    props: [
-      { name: 'open', type: 'boolean', default: 'false', description: 'Bindable open state.' },
-      { name: 'onOpenChange', type: '(open: boolean) => void', default: '—', description: 'Called when the primitive requests an open-state change.' },
-      { name: 'children', type: 'Snippet', default: '—', description: 'Trigger, content, and other compound parts.' },
-    ],
-  },
-  DropdownMenuTrigger: {
-    description: 'Button that opens or closes the dropdown.',
-    props: [
-      { name: 'render', type: 'Snippet<[props]>', default: '—', description: 'Custom trigger snippet that spreads primitive props.' },
-      { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables the trigger.' },
-      { name: 'class', type: 'string', default: "''", description: 'Additional trigger classes.' },
-      { name: 'children', type: 'Snippet', default: '—', description: 'Default trigger content.' },
-    ],
-  },
-  DropdownMenuContent: {
-    description: 'Portalled, positioned and styled dropdown surface.',
-    props: [
-      { name: 'side', type: '"top" | "right" | "bottom" | "left"', default: '"bottom"', description: 'Preferred popup side.' },
-      { name: 'align', type: '"start" | "center" | "end"', default: '"start"', description: 'Popup alignment.' },
-      { name: 'sideOffset', type: 'number', default: '8', description: 'Distance from the trigger.' },
-      { name: 'forceMount', type: 'boolean', default: 'false', description: 'Keep content mounted while closed.' },
-      { name: 'class', type: 'string', default: "''", description: 'Additional popup classes.' },
-      { name: 'children', type: 'Snippet', default: '—', description: 'Menu rows.' },
-    ],
-  },
-  DropdownMenuItem: {
-    description: 'Action row in a dropdown menu.',
-    props: [
-      { name: 'variant', type: '"default" | "danger"', default: '"default"', description: 'Normal or destructive styling.' },
-      { name: 'icon', type: 'string | Snippet', default: '—', description: 'Local icon name or icon snippet.' },
-      { name: 'inset', type: 'boolean', default: 'false', description: 'Force text alignment with icon rows.' },
-      { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables selection.' },
-      { name: 'onSelect', type: '(event: Event) => void', default: '—', description: 'Selection handler; prevent default to cancel closing.' },
-      { name: 'href', type: 'string', default: '—', description: 'Deprecated link compatibility; use LinkItem.' },
-      { name: 'class', type: 'string', default: "''", description: 'Additional row classes.' },
-    ],
-  },
-  DropdownMenuLinkItem: {
-    description: 'Canonical semantic anchor row for navigation.',
-    props: [
-      { name: 'href*', type: 'string', default: 'required', description: 'Link destination.' },
-      { name: 'variant', type: '"default" | "danger"', default: '"default"', description: 'Normal or destructive styling.' },
-      { name: 'icon', type: 'string | Snippet', default: '—', description: 'Local icon name or icon snippet.' },
-      { name: 'inset', type: 'boolean', default: 'false', description: 'Force icon-aligned indentation.' },
-      { name: 'class', type: 'string', default: "''", description: 'Additional anchor classes.' },
-    ],
-  },
-  DropdownMenuCheckboxItem: {
-    description: 'Independently toggleable menu item.',
-    props: [
-      { name: 'checked', type: 'boolean', default: 'false', description: 'Bindable checked state.' },
-      { name: 'onCheckedChange', type: '(checked: boolean) => void', default: '—', description: 'Checked-state callback.' },
-      { name: 'closeOnSelect', type: 'boolean', default: 'true', description: 'Whether selection closes the menu.' },
-      { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables selection.' },
-      { name: 'class', type: 'string', default: "''", description: 'Additional row classes.' },
-    ],
-  },
-  DropdownMenuSub: { description: 'State root for a nested submenu.', props: [
-    { name: 'open', type: 'boolean', default: 'false', description: 'Bindable submenu state.' },
-    { name: 'onOpenChange', type: '(open: boolean) => void', default: '—', description: 'Submenu state callback.' },
-    { name: 'children', type: 'Snippet', default: '—', description: 'SubTrigger and SubContent.' },
-  ] },
-  DropdownMenuSubTrigger: { description: 'Row that opens a nested submenu.', props: [
-    { name: 'icon', type: 'string | Snippet', default: '—', description: 'Optional leading icon.' },
-    { name: 'inset', type: 'boolean', default: 'false', description: 'Force icon-aligned indentation.' },
-    { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables the submenu trigger.' },
-    { name: 'class', type: 'string', default: "''", description: 'Additional row classes.' },
-  ] },
-  DropdownMenuSubContent: { description: 'Portalled popup for nested menu items.', props: [
-    { name: 'sideOffset', type: 'number', default: '8/2', description: 'Offset for the menu-to-trigger edge: 8 for top/bottom, 2 for left/right. Caller value wins.' },
-    { name: 'alignOffset', type: 'number', default: '0/-6', description: 'Offset along the align line: 0 for top/bottom, -6 for left/right. Caller value wins.' },
-    { name: 'onPlaced', type: '(args: { sideOffset: number, alignOffset: number }) => void', default: '—', description: 'Callback fired after the popup is laid out; caller callback is composed, never discarded.' },
-    { name: 'forceMount', type: 'boolean', default: 'false', description: 'Keep content mounted while closed.' },
-    { name: 'class', type: 'string', default: "''", description: 'Additional popup classes.' },
-  ] },
-  DropdownMenuSeparator: { description: 'Visual divider between menu rows.', props: [
-    { name: 'class', type: 'string', default: "''", description: 'Additional separator classes.' },
-  ] },
-  DropdownMenuGroup: { description: 'Groups related menu rows.', props: [
-    { name: 'children', type: 'Snippet', default: '—', description: 'Grouped rows and label.' },
-    { name: 'class', type: 'string', default: "''", description: 'Additional group classes.' },
-  ] },
-  DropdownMenuLabel: { description: 'Non-selectable heading for a menu group.', props: [
-    { name: 'inset', type: 'boolean', default: 'false', description: 'Force icon-aligned indentation.' },
-    { name: 'class', type: 'string', default: "''", description: 'Additional label classes.' },
-  ] },
-  DropdownMenuRadioGroup: { description: 'Controls one selected radio item.', props: [
-    { name: 'value', type: 'string', default: "''", description: 'Bindable selected value.' },
-    { name: 'onValueChange', type: '(value: string) => void', default: '—', description: 'Selected-value callback.' },
-    { name: 'children', type: 'Snippet', default: '—', description: 'Radio items.' },
-  ] },
-  DropdownMenuRadioItem: { description: 'Single-select item inside a RadioGroup.', props: [
-    { name: 'value*', type: 'string', default: 'required', description: 'Value selected by this row.' },
-    { name: 'icon', type: 'string | Snippet', default: '—', description: 'Optional leading icon.' },
-    { name: 'inset', type: 'boolean', default: 'false', description: 'Force icon-aligned indentation.' },
-    { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables selection.' },
-    { name: 'class', type: 'string', default: "''", description: 'Additional row classes.' },
-  ] },
-  CodeHighlighted: { description: 'Shiki-powered syntax highlighting with optional line numbers, highlighted lines, themes, and copy action.', props: [
-    { name: 'code', type: 'string', default: '—', description: 'Source code to highlight.' },
-    { name: 'lang', type: '"svelte" | "js" | "ts" | "tsx" | "bash" | "css" | "json" | "jsonc"', default: '"ts"', description: 'Syntax language used by Shiki.' },
-    { name: 'variant', type: '"default" | "plain"', default: '"default"', description: '`default` renders the bordered surface; `plain` drops it for embedding.' },
-    { name: 'highlightLines', type: 'number[]', default: '[]', description: 'One-based line numbers to mark as highlighted.' },
-    { name: 'showLineNumbers', type: 'boolean', default: 'false', description: 'Display one-based line numbers.' },
-    { name: 'showCopyButton', type: 'boolean', default: 'false', description: 'Display an accessible copy action.' },
-    { name: 'class', type: 'string', default: "''", description: 'Additional CSS classes.' },
-  ] },
-  DropdownMenuRadioItemIndicator: { description: 'Check indicator for the selected radio item. Bits UI 2.x has no primitive — this is a Svelte adapter that renders a check when `checked` is true.', props: [
-    { name: 'checked', type: 'boolean', default: 'false', description: 'Whether to show the check.' },
-    { name: 'children', type: 'Snippet', default: '—', description: 'Custom check element.' },
-    { name: 'class', type: 'string', default: "''", description: 'Additional indicator classes.' },
-  ] },
-  DropdownMenuShortcut: { description: 'Presentational span for keyboard shortcut hints. Matches upstream styling.', props: [
-    { name: 'children', type: 'Snippet', default: '—', description: 'Shortcut text.' },
-    { name: 'class', type: 'string', default: "''", description: 'Additional shortcut classes.' },
-  ] },
-  DropdownMenuPortal: { description: 'Moves the menu popup to a target element. Wraps Bits UI Portal; prefer Content for most use cases.', props: [
-    { name: 'to', type: 'string | HTMLElement', default: 'document.body', description: 'Portal target container or selector.' },
-    { name: 'disabled', type: 'boolean', default: 'false', description: 'Render inline without portalling.' },
-    { name: 'children', type: 'Snippet', default: '—', description: 'Content to portal.' },
-  ] },
-  DropdownMenuPositioner: { description: 'Positions the popup against the trigger using the Content primitive. Prefer Content for most use cases; use Positioner for custom popup layout.', props: [
-    { name: 'sideOffset', type: 'number', default: '8', description: 'Distance from the trigger.' },
-    { name: 'alignOffset', type: 'number', default: '0', description: 'Alignment offset.' },
-    { name: 'forceMount', type: 'boolean', default: 'false', description: 'Keep content mounted while closed.' },
-    { name: 'container', type: 'string | HTMLElement', default: '—', description: 'Portal target container.' },
-    { name: 'class', type: 'string', default: "''", description: 'Additional positioner classes.' },
-    { name: 'children', type: 'Snippet', default: '—', description: 'Menu rows. The child snippet receives positional props from the primitive.' },
-  ] },
-  DropdownMenuPopup: { description: 'Styled popup surface that receives positional props from Positioner. Prefer Content for most use cases.', props: [
-    { name: 'children', type: 'Snippet', default: '—', description: 'Menu rows.' },
-    { name: 'class', type: 'string', default: "''", description: 'Additional popup surface classes.' },
-  ] },
-  Surface: {
-    description: 'Surface container. Deprecated — use LayerCard instead. Compatibility wrapper that keeps the Surface API.',
-    props: [
-      { name: 'color', type: '"primary" | "secondary"', default: '"primary"', description: 'Surface color variant.' },
-      { name: 'render', type: 'Snippet', default: '—', description: 'Custom root element. Replaces the deprecated `as` prop.' },
-      { name: 'children', type: 'Snippet', default: '—', description: 'Surface content.' },
-      { name: 'class', type: 'string', default: "''", description: 'Additional CSS classes.' },
-    ],
-  },
-  Tabs: {
-    description: 'Tab navigation with segmented or underline style, built on bits-ui Tabs with an animated active indicator.',
-    props: [
-      { name: 'tabs', type: 'TabsItem[]', default: '—', description: 'Array of tab items: `{ value, label: Snippet, className?, render?, nativeButton? }`.' },
-      { name: 'value', type: 'string', default: '—', description: 'Bindable controlled value. When set, the component becomes controlled.' },
-      { name: 'selectedValue', type: 'string', default: 'first tab', description: 'Default selected value for uncontrolled mode. Ignored when `value` is set.' },
-      { name: 'onValueChange', type: '(value: string) => void', default: '—', description: 'Callback fired when the active tab changes.' },
-      { name: 'activateOnFocus', type: 'boolean', default: 'false', description: 'When true, tabs activate immediately upon arrow-key focus instead of requiring Enter/Space.' },
-      { name: 'variant', type: '"segmented" | "underline"', default: '"segmented"', description: 'Pill indicator on a filled track, or underline indicator below tab text.' },
-      { name: 'size', type: '"base" | "sm"', default: '"base"', description: 'Compact size matches `Input size="sm"` height (h-6.5).' },
-      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes for the root element.' },
-      { name: 'listClassName', type: 'string', default: '—', description: 'Additional CSS classes for the tab list element.' },
-      { name: 'indicatorClassName', type: 'string', default: '—', description: 'Additional CSS classes for the indicator element.' },
-      { name: 'labels', type: '{ scrollStart?: string, scrollEnd?: string }', default: '—', description: 'Aria labels for the scroll buttons; English defaults.' },
-    ],
-  },
-  Popover: {
-    description: 'A floating panel anchored to a trigger: rooted at Popover.Root, positioned through bits-ui, and portalled to body.',
-    props: [
-      { name: 'open', type: 'boolean', default: 'false', description: 'Bindable open state of the popover.' },
-      { name: 'onOpenChange', type: '(open: boolean) => void', default: '—', description: 'Open-state callback fired on every state change.' },
-      { name: 'side', type: '"top" | "bottom" | "left" | "right"', default: '"bottom"', description: 'Edge of the trigger the popup opens toward.' },
-      { name: 'align', type: '"start" | "center" | "end"', default: '"center"', description: 'Alignment along the edge axis.' },
-      { name: 'sideOffset', type: 'number', default: '8', description: 'Distance between the trigger and the popup in pixels.' },
-      { name: 'alignOffset', type: 'number', default: '0', description: 'Offset along the alignment axis in pixels.' },
-      { name: 'strategy', type: '"absolute" | "fixed"', default: '"absolute"', description: 'Which CSS position property to use.' },
-      { name: 'anchor', type: 'VirtualElement | Element | Function', default: '—', description: 'Render the popup against this element instead of the trigger.' },
-      { name: 'customAnchor', type: 'VirtualElement | Element | Function', default: '—', description: 'Same as anchor, required when the anchor is in the popper tree.' },
-      { name: 'container', type: 'string | HTMLElement', default: '—', description: 'Portal target container; document.body by default.' },
-      { name: 'children', type: 'Snippet', default: '—', description: 'Root markup: Trigger, Portal, Content, Title, Description, Close.' },
-      { name: 'class', type: 'string', default: "''", description: 'Additional CSS classes. Not used on the root; forwarded to parts on request.' },
-    ],
-  },
-  'Popover.Trigger': {
-    description: 'A button that opens the popover when clicked.',
-    props: [
-      { name: 'children', type: 'Snippet', default: '—', description: 'Trigger label content.' },
-      { name: 'render', type: 'Snippet', default: '—', description: 'Render snippet receiving the primitive trigger props to spread onto a custom element.' },
-    ],
-  },
-  'Popover.Portal': {
-    description: 'Renders the popover outside the application DOM hierarchy.',
-    props: [
-      { name: 'container', type: 'string | HTMLElement', default: '—', description: 'Portal target; defaults to the provider container or document.body.' },
-      { name: 'children', type: 'Snippet', default: '—', description: 'Positioner (or Content) children to portal.' },
-    ],
-  },
-  'Popover.Backdrop': {
-    description: 'An optional backdrop rendered behind the popover.',
-    props: [
-      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes for the backdrop element.' },
-    ],
-  },
-  'Popover.Positioner': {
-    description: 'Positions the popup relative to its trigger or an anchor.',
-    props: [
-      { name: 'side', type: '"top" | "bottom" | "left" | "right"', default: '"bottom"', description: 'Preferred side of the anchor.' },
-      { name: 'align', type: '"start" | "center" | "end"', default: '"center"', description: 'Alignment along the side axis.' },
-      { name: 'sideOffset', type: 'number', default: '8', description: 'Distance between the anchor and the popup in pixels.' },
-      { name: 'alignOffset', type: 'number', default: '0', description: 'Offset along the alignment axis in pixels.' },
-      { name: 'anchor', type: 'VirtualElement | Element | Function', default: '—', description: 'Anchor the popup to this element instead of the trigger.' },
-      { name: 'container', type: 'string | HTMLElement', default: '—', description: 'Portal container override.' },
-      { name: 'children', type: 'Snippet', default: '—', description: 'Popup content.' },
-    ],
-  },
-  'Popover.Popup': {
-    description: 'The styled popup container. Place Popover.Arrow and the popover content directly inside it.',
-    props: [
-      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes for the popup surface.' },
-      { name: 'children', type: 'Snippet', default: '—', description: 'Popup content.' },
-    ],
-  },
-  'Popover.Arrow': {
-    description: "An optional arrow that points toward the popover's anchor.",
-    props: [
-      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes for the arrow.' },
-    ],
-  },
-  'Popover.Viewport': {
-    description: 'A viewport for animating content changes when one popup is shared by multiple triggers.',
-    props: [
-      { name: 'children', type: 'Snippet', default: '—', description: 'Popup content to keep mounted for transitions.' },
-    ],
-  },
-  'Popover.Content': {
-    description: 'Deprecated compatibility wrapper that combines Portal, Positioner, Popup, and Arrow. New code should compose the individual parts.',
-    props: [
-      { name: 'side', type: '"top" | "bottom" | "left" | "right"', default: '"bottom"', description: 'Preferred side of the trigger.' },
-      { name: 'align', type: '"start" | "center" | "end"', default: '"center"', description: 'Alignment along the side axis.' },
-      { name: 'sideOffset', type: 'number', default: '8', description: 'Distance between the trigger and the popup in pixels.' },
-      { name: 'alignOffset', type: 'number', default: '0', description: 'Offset along the alignment axis in pixels.' },
-      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes for the popup surface.' },
-      { name: 'children', type: 'Snippet', default: '—', description: 'Popup content.' },
-    ],
-  },
-  'Popover.Title': {
-    description: 'A heading that labels the popover for accessibility.',
-    props: [
-      { name: 'children', type: 'Snippet', default: '—', description: 'Heading text.' },
-      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes.' },
-    ],
-  },
-  'Popover.Description': {
-    description: 'A paragraph providing additional context about the popover content.',
-    props: [
-      { name: 'children', type: 'Snippet', default: '—', description: 'Description text.' },
-      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes.' },
-    ],
-  },
-  'Popover.Close': {
-    description: 'A button that closes the popover when clicked.',
-    props: [
-      { name: 'children', type: 'Snippet', default: '—', description: 'Close button content.' },
-      { name: 'render', type: 'Snippet', default: '—', description: 'Render snippet to render your own element.' },
-    ],
-  },
-
-  'TableOfContents': {
-    description: 'Presentational compound component for section navigation with an active indicator bar.',
-    props: [
-      { name: 'children', type: 'Snippet', default: '—', description: 'Root markup: Title, List, Item, Group.' },
-      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes for the root <nav> element.' },
-      { name: 'aria-label', type: 'string', default: '"Table of contents"', description: 'Accessible label for the nav landmark.' },
-    ],
-  },
-  'TableOfContents.Title': {
-    description: 'Optional uppercase heading displayed above the list (renders a <p>).',
-    props: [
-      { name: 'children', type: 'Snippet', default: '—', description: 'Heading text.' },
-      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes.' },
-    ],
-  },
-  'TableOfContents.List': {
-    description: 'List container with a left border rail (renders a <ul>).',
-    props: [
-      { name: 'children', type: 'Snippet', default: '—', description: 'Item and Group children.' },
-      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes.' },
-    ],
-  },
-  'TableOfContents.Item': {
-    description: 'Individual navigation link. Set `active` for the current section. Use the `render` snippet to swap the anchor for a router link or button.',
-    props: [
-      { name: 'active', type: 'boolean', default: 'false', description: 'Whether this item represents the currently active section.' },
-      { name: 'href', type: 'string', default: '—', description: 'Anchor target.' },
-      { name: 'render', type: 'Snippet', default: '—', description: 'Custom element snippet receiving merged anchor props (`{ props, children }`).' },
-      { name: 'onclick', type: '(e: MouseEvent) => void', default: '—', description: 'Click handler merged into the rendered anchor/custom element.' },
-      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes for the link element.' },
-    ],
-  },
-  'TableOfContents.Group': {
-    description: 'Groups items under a labeled section with indented children. Pass `href` to make the label a clickable link, or omit for a plain title.',
-    props: [
-      { name: 'label*', type: 'string', default: 'required', description: 'Label displayed above the group\'s items.' },
-      { name: 'href', type: 'string', default: '—', description: 'URL the group label links to. When provided, the label renders as a clickable link with item styling.' },
-      { name: 'active', type: 'boolean', default: 'false', description: 'Whether this group\'s label represents the currently active section. Only applies when `href` is provided.' },
-      { name: 'children', type: 'Snippet', default: '—', description: 'Item children, rendered in a nested list.' },
-    ],
-  },
-  Radio: {
-    description: 'Exclusive single selection with semantic <fieldset>/<legend> grouping, built on bits-ui RadioGroup with typography-driven visual states.',
-    props: [
-      { name: 'legend', type: 'string | Snippet', default: '—', description: 'Accessible label shown above the group.' },
-      { name: 'children*', type: 'Snippet', default: '—', description: 'Radio.Item and Radio.Legend children.' },
-      { name: 'orientation', type: '"vertical" | "horizontal"', default: '"vertical"', description: 'Orientation of Radio.Item elements within the group.' },
-      { name: 'appearance', type: '"default" | "card" | "segmented"', default: '"default"', description: 'Appearance of Radio.Item elements. Card wraps items in a bordered card, segmented places them side by side.' },
-      { name: 'error', type: 'string', default: '—', description: 'Group-level error shown below the group, applies a danger ring to items.' },
-      { name: 'description', type: 'string', default: '—', description: 'Group-level description shown below the group.' },
-      { name: 'value*', type: 'any', default: 'controlled', description: 'Controlled selected value.' },
-      { name: 'defaultValue', type: 'any', default: '—', description: 'Initial selected value when uncontrolled.' },
-      { name: 'disabled', type: 'boolean', default: 'false', description: 'Disable all items in the group.' },
-      { name: 'controlPosition', type: '"start" | "end"', default: '"end" (card) | "start" (segmented) | "start" (default)', description: 'Placement of the radio control relative to the label.' },
-      { name: 'name', type: 'string', default: '—', description: 'Form name for the radio group.' },
-      { name: 'onValueChange', type: '(value: any) => void', default: '—', description: 'Called when selection changes; receives the selected value.' },
-      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes for the group.' },
-    ],
-  },
-  'Radio.Group': {
-    description: '<fieldset> root. Wraps Radio.Legend (if used as child) and the items container; body-level label rendered as a styled <div>.',
-    props: [
-      { name: 'legend', type: 'string | Snippet', default: '—', description: 'Accessible label shown above the group.' },
-      { name: 'children*', type: 'Snippet', default: '—', description: 'Radio.Item and Radio.Legend children.' },
-      { name: 'orientation', type: '"vertical" | "horizontal"', default: '"vertical"', description: 'Orientation of Radio.Item elements within the group.' },
-      { name: 'appearance', type: '"default" | "card" | "segmented"', default: '"default"', description: 'Appearance of Radio.Item elements. Card wraps items in a bordered card, segmented places them side by side.' },
-      { name: 'error', type: 'string', default: '—', description: 'Group-level error shown below the group, applies a danger ring to items.' },
-      { name: 'description', type: 'string', default: '—', description: 'Group-level description shown below the group.' },
-      { name: 'value', type: 'any', default: 'controlled', description: 'Controlled selected value.' },
-      { name: 'defaultValue', type: 'any', default: '—', description: 'Initial selected value when uncontrolled.' },
-      { name: 'disabled', type: 'boolean', default: 'false', description: 'Disable all items in the group.' },
-      { name: 'controlPosition', type: '"start" | "end"', default: '"end" (card) | "start" (segmented) | "start" (default)', description: 'Placement of the radio control relative to the label.' },
-      { name: 'name', type: 'string', default: '—', description: 'Form name for the radio group.' },
-      { name: 'onValueChange', type: '(value: any) => void', default: '—', description: 'Called when selection changes; receives the selected value.' },
-      { name: 'size', type: '"sm" | "base" | "lg"', default: '"base"', description: 'Size of the radio control + dot across all items. Per-item `size` overrides this.' },
-      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes for the group.' },
-    ],
-  },
-  'Radio.Legend': {
-    description: 'Accessible label for the group. Inside Radio.Group it registers itself and renders above the items; standalone it renders in place.',
-    props: [
-      { name: 'children*', type: 'Snippet', default: '—', description: 'Legend content.' },
-      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes.' },
-    ],
-  },
-  'Radio.Item': {
-    description: 'Individual radio option. Builds on bits-ui RadioGroup.Item (role="radio" button). Control dot always mounted (keepMounted parity).',
-    props: [
-      { name: 'label', type: 'string | Snippet', default: '—', description: 'Item label text or snippet.' },
-      { name: 'description', type: 'string', default: '—', description: 'Item description (card appearance only).' },
-      { name: 'value', type: 'any', default: 'required', description: 'Value of the item.' },
-      { name: 'variant', type: '"default" | "error"', default: '"default"', description: 'Variant of the item.' },
-      { name: 'appearance', type: '"default" | "card" | "segmented"', default: 'inherits group', description: 'Override group appearance for this item.' },
-      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes for the label element.' },
-      { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables this item.' },
-      { name: 'size', type: '"sm" | "base" | "lg"', default: 'inherits group', description: 'Size of this item\'s radio control and dot. Inherits the group size when not set.' },
-    ],
-  },
-
-  Checkbox: {
-    description: 'A control that allows the user to toggle between checked and not checked. Features built-in label support with automatic horizontal layout.',
-    props: [
-      { name: 'label', type: 'string | Snippet', default: '—', description: 'Label content. When present, the checkbox is wrapped in a label for an automatic accessible name.' },
-      { name: 'labelTooltip', type: 'string', default: '—', description: 'Tooltip shown next to the label via the info icon.' },
-      { name: 'controlFirst', type: 'boolean', default: 'true', description: 'When true, the checkbox appears before the label; false puts the label first.' },
-      { name: 'checked', type: 'boolean', default: 'false', description: 'Checked state. Bindable with `bind:checked`.' },
-      { name: 'indeterminate', type: 'boolean', default: 'false', description: 'Indeterminate state. Bindable with `bind:indeterminate`.' },
-      { name: 'disabled', type: 'boolean', default: 'false', description: 'Whether the checkbox is disabled.' },
-      { name: 'onCheckedChange', type: '(checked: boolean) => void', default: '—', description: 'Called with the new checked value whenever it changes.' },
-      { name: 'name', type: 'string', default: '—', description: 'Name for form submission.' },
-      { name: 'required', type: 'boolean', default: 'false', description: 'Whether the field is required.' },
-      { name: 'variant', type: '"default" | "error"', default: '"default"', description: 'Visual variant; error renders a danger ring (visual only).' },
-      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes for the control.' },
-    ],
-  },
-  'Checkbox.Group': {
-    description: 'Wrapper for multiple checkboxes with legend, description, and error support.',
-    props: [
-      { name: 'legend', type: 'string', default: '—', description: 'Accessible label shown above the group.' },
-      { name: 'children*', type: 'Snippet', default: '—', description: 'Checkbox.Item and Checkbox.Legend children.' },
-      { name: 'error', type: 'string', default: '—', description: 'Error message for the group (only appears in groups).' },
-      { name: 'description', type: 'string | Snippet', default: '—', description: 'Helper text for the group.' },
-      { name: 'defaultValue', type: 'string[]', default: '—', description: 'Values of checkboxes initially checked (uncontrolled).' },
-      { name: 'value', type: 'string[]', default: 'controlled', description: 'Checked values. Bindable with `bind:value`.' },
-      { name: 'onValueChange', type: '(value: string[]) => void', default: '—', description: 'Called when checkbox values change.' },
-      { name: 'allValues', type: 'string[]', default: '—', description: 'All possible checkbox values (parent checkbox pattern).' },
-      { name: 'disabled', type: 'boolean', default: 'false', description: 'Whether all checkboxes in the group are disabled.' },
-      { name: 'orientation', type: '"vertical" | "horizontal"', default: '"vertical"', description: 'Layout direction of the checkbox items.' },
-      { name: 'appearance', type: '"default" | "card"', default: '"default"', description: 'Visual appearance applied to all items; per-item `appearance` overrides.' },
-      { name: 'controlFirst', type: 'boolean', default: 'true (default) | false (card)', description: 'Checkbox-first layout for all items.' },
-      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes for the group.' },
-    ],
-  },
-  'Checkbox.Legend': {
-    description: 'Composable legend sub-component for Checkbox.Group. Use instead of the legend string prop when you need custom legend styling.',
-    props: [
-      { name: 'children*', type: 'Snippet', default: '—', description: 'Legend content.' },
-      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes (e.g. "sr-only" to visually hide).' },
-    ],
-  },
-  'Checkbox.Item': {
-    description: 'Individual checkbox within Checkbox.Group.',
-    props: [
-      { name: 'label', type: 'string', default: '—', description: 'Label text displayed next to the checkbox.' },
-      { name: 'description', type: 'string | Snippet', default: '—', description: 'Description text below the label (card appearance only).' },
-      { name: 'value', type: 'string', default: '—', description: 'Value of the checkbox (required in a group).' },
-      { name: 'checked', type: 'boolean', default: 'false', description: 'Checked state. Bindable with `bind:checked`.' },
-      { name: 'indeterminate', type: 'boolean', default: 'false', description: 'Indeterminate state. Bindable with `bind:indeterminate`.' },
-      { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables this item.' },
-      { name: 'onCheckedChange', type: '(checked: boolean) => void', default: '—', description: 'Called with the new checked value whenever it changes.' },
-      { name: 'name', type: 'string', default: '—', description: 'Name for form submission.' },
-      { name: 'variant', type: '"default" | "error"', default: '"default"', description: 'Visual variant; error renders a danger ring.' },
-      { name: 'appearance', type: '"default" | "card"', default: 'inherits group', description: 'Override the group appearance for this item.' },
-      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes for the label wrapper.' },
-    ],
-  },
-
-  Switch: {
-    description:
-      'Two-state toggle with a built-in label. Squircle track + sliding thumb, default (blue) and neutral (monochrome) variants, three sizes.',
-    props: [
-      { name: 'label', type: 'string | Snippet', default: '—', description: 'Label content. When present, the switch is wrapped in a Field; omit it for a bare switch.' },
-      { name: 'labelTooltip', type: 'string', default: '—', description: 'Tooltip shown next to the label via the info icon.' },
-      { name: 'variant', type: '"default" | "neutral"', default: '"default"', description: 'Visual variant: default is brand-blue when on, neutral is monochrome.' },
-      { name: 'size', type: '"sm" | "base" | "lg"', default: '"base"', description: 'Track/thumb size.' },
-      { name: 'checked', type: 'boolean', default: 'false', description: 'Checked state. Bindable with `bind:checked`.' },
-      { name: 'onCheckedChange', type: '(checked: boolean) => void', default: '—', description: 'Called with the new value whenever the switch toggles.' },
-      { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables the switch.' },
-      { name: 'required', type: 'boolean', default: 'false', description: 'Marks the control as required; `required={false}` shows "(optional)".' },
-      { name: 'controlFirst', type: 'boolean', default: 'true', description: 'When `true` the switch precedes its label; `false` puts the label first.' },
-      { name: 'transitioning', type: 'boolean', default: 'false', description: 'Sets `aria-busy` while an async change is in flight.' },
-      { name: 'id', type: 'string', default: '—', description: 'Forwarded to the button so a custom label `for` stays in sync.' },
-      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes for the track.' },
-    ],
-  },
-
-  'Switch.Group': {
-    description:
-      'Fieldset wrapper for a set of switches: shared legend, description and error message, with optional disable-all.',
-    props: [
-      { name: 'legend', type: 'string', default: '—', description: 'Legend text. Omit it to use `<Switch.Legend>` as a child instead.' },
-      { name: 'children', type: 'Snippet', default: '—', description: 'The group content — typically `<Switch.Item>` children.' },
-      { name: 'error', type: 'string', default: '—', description: 'Error message rendered under the group.' },
-      { name: 'description', type: 'string', default: '—', description: 'Helper text rendered under the group.' },
-      { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables every switch in the group.' },
-      { name: 'controlFirst', type: 'boolean', default: 'true', description: 'Layout inherited by the items: switch before label by default.' },
-      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes for the fieldset.' },
-    ],
-  },
-
-  'Switch.Legend': {
-    description:
-      'Composable legend for `<Switch.Group>`. Exists so the legend can be styled (for example `class="sr-only"`) instead of using the `legend` string prop.',
-    props: [
-      { name: 'children', type: 'Snippet', default: '—', description: 'Legend content.' },
-      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes, e.g. `sr-only` to hide it visually.' },
-    ],
-  },
-
-  'Switch.Item': {
-    description:
-      'A single labelled switch inside `<Switch.Group>`; reads `controlFirst` from the group and renders the switch plus its label.',
-    props: [
-      { name: 'label', type: 'string', default: '—', description: 'Label text displayed next to the switch.' },
-      { name: 'variant', type: '"default" | "neutral"', default: '"default"', description: 'Visual variant of this item.' },
-      { name: 'size', type: '"sm" | "base" | "lg"', default: '"base"', description: 'Track/thumb size.' },
-      { name: 'checked', type: 'boolean', default: 'false', description: 'Checked state. Bindable with `bind:checked`.' },
-      { name: 'onCheckedChange', type: '(checked: boolean) => void', default: '—', description: 'Called with the new value whenever this item toggles.' },
-      { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables this item.' },
-      { name: 'transitioning', type: 'boolean', default: 'false', description: 'Sets `aria-busy` while an async change is in flight.' },
-      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes for the label wrapper.' },
-    ],
-  },
-  Banner: {
-    description: 'Full-width message bar for informational, warning, or error notices.',
-    props: [
-      { name: 'variant', type: '"default" | "alert" | "error" | "secondary"', default: '"default"', description: 'Visual style of the banner.' },
-      { name: 'size', type: '"base" | "sm"', default: '"base"', description: 'Banner size; "sm" is a compact banner for dialogs and other tight spaces.' },
-      { name: 'icon', type: 'Snippet', default: '—', description: 'Icon element rendered before the banner content.' },
-      { name: 'title', type: 'string', default: '—', description: 'Primary heading text for the banner. Use for i18n string injection.' },
-      { name: 'description', type: 'Snippet | string', default: '—', description: 'Secondary description text displayed below the title.' },
-      { name: 'action', type: 'Snippet', default: '—', description: 'Action slot for a CTA button or link. Compact banners render a Kumo `Link` inline with the description; CTAs render at the trailing end.' },
-      { name: 'text', type: 'string', default: '—', description: 'Deprecated. Use `title` and `description` instead.' },
-      { name: 'children', type: 'Snippet', default: '—', description: 'Deprecated. Use `title` and `description` instead for better i18n support.' },
-      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes merged via cn().' },
-    ],
-  },
-  'Dialog.Root': {
-    description: 'Controls the open state of the dialog. Renders no HTML element of its own.',
-    props: [
-      { name: 'role', type: '"dialog" | "alertdialog"', default: '"dialog"', description: 'The ARIA role for the dialog. Use `"alertdialog"` for destructive or confirmation flows.' },
-      { name: 'disablePointerDismissal', type: 'boolean', default: 'false', description: 'When true, prevents the dialog from being dismissed by clicking outside.' },
-      { name: 'open', type: 'boolean', default: 'false', description: 'Controlled open state of the dialog.' },
-      { name: 'onOpenChange', type: '(open: boolean) => void', default: '—', description: 'Callback fired when the open state changes.' },
-    ],
-  },
-  Dialog: {
-    description: 'The main dialog container that renders the modal backdrop and popup.',
-    props: [
-      { name: 'size', type: '"sm" | "base" | "lg" | "xl"', default: '"base"', description: 'Dialog width on desktop: 288px, 384px (default), 512px or 768px.' },
-      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes merged via cn().' },
-      { name: 'style', type: 'string', default: '—', description: 'Additional inline styles for the popup.' },
-      { name: 'container', type: 'HTMLElement | () => HTMLElement', default: '—', description: 'Container element for the portal; defaults to `document.body`.' },
-    ],
-  },
-  'Dialog.Trigger': {
-    description: 'A button that opens the dialog when clicked.',
-    props: [
-      { name: 'render', type: 'Snippet', default: '—', description: 'Render snippet receiving trigger props, e.g. for a Kumo `Button`.' },
-      { name: 'children', type: 'Snippet', default: '—', description: 'Trigger label content when `render` is not used.' },
-    ],
-  },
-  'Dialog.Title': {
-    description: 'A heading that labels the dialog for accessibility.',
-    props: [
-      { name: 'children', type: 'Snippet', default: '—', description: 'Title content.' },
-    ],
-  },
-  'Dialog.Description': {
-    description: 'A paragraph providing additional context about the dialog.',
-    props: [
-      { name: 'children', type: 'Snippet', default: '—', description: 'Description content.' },
-    ],
-  },
-  'Dialog.Close': {
-    description: 'A button that closes the dialog when clicked.',
-    props: [
-      { name: 'render', type: 'Snippet', default: '—', description: 'Render snippet receiving close props, e.g. for a Kumo `Button`.' },
-      { name: 'children', type: 'Snippet', default: '—', description: 'Close button content when `render` is not used.' },
-    ],
-  },
-  Breadcrumbs: {
-    description:
-      'Navigation breadcrumb trail showing the current page\'s location in a hierarchy.',
-    props: [
-      { name: 'size', type: '"sm" | "base"', default: '"base"', description: 'Breadcrumbs size; "sm" is compact breadcrumbs for dense UIs.' },
-      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes merged via cn().' },
-      { name: 'children', type: 'Snippet', default: '—', description: 'Breadcrumb children: Breadcrumbs.Link, Breadcrumbs.Separator, Breadcrumbs.Current, Breadcrumbs.Clipboard.' },
-    ],
-  },
-  'Breadcrumbs.Link': {
-    description: 'Ancestor crumb. Ancestors do not shrink; only the current page truncates.',
-    props: [
-      { name: 'href', type: 'string', default: '—', description: 'Target of the crumb link.' },
-      { name: 'icon', type: 'Snippet | string', default: '—', description: 'Icon rendered before the crumb label.' },
-    ],
-  },
-  'Breadcrumbs.Current': {
-    description: 'The current page crumb (aria-current="page").',
-    props: [
-      { name: 'loading', type: 'boolean', default: 'false', description: 'Replace the label with a SkeletonLine.' },
-      { name: 'icon', type: 'Snippet | string', default: '—', description: 'Icon rendered before the crumb label.' },
-    ],
-  },
-  'Breadcrumbs.Separator': {
-    description: 'Chevron separator between crumbs. Hidden from assistive tech.',
-    props: [],
-  },
-  'Breadcrumbs.Clipboard': {
-    description: 'Ghost button that copies a deeplink to the clipboard with a check-mark feedback.',
-    props: [
-      { name: 'text', type: 'string', default: '""', description: 'Text copied to the clipboard on click.' },
-    ],
-  },
-  Pagination: {
-    description: 'Page navigation controls with page count display. Supports both compound and legacy patterns.',
-    props: [
-      { name: 'setPage', type: '(page: number) => void', default: '—', description: 'Callback fired when the current page changes.' },
-      { name: 'page', type: 'number', default: '1', description: 'Current page number (1-indexed).' },
-      { name: 'perPage', type: 'number', default: '—', description: 'Number of items displayed per page.' },
-      { name: 'totalCount', type: 'number', default: '—', description: 'Total number of items across all pages. When omitted together with `hasNextPage`, controls switch to sequential-only mode.' },
-      { name: 'hasNextPage', type: 'boolean', default: '—', description: 'Whether another page exists when the total count is unknown (cursor-based APIs). Ignored when `totalCount` is provided.' },
-      { name: 'children', type: 'Snippet', default: '—', description: 'Compound children. Use `Pagination.Info`, `Pagination.PageSize`, `Pagination.Controls`, and `Pagination.Separator` for custom layouts.' },
-      { name: 'text', type: '(props: { page, perPage, totalCount, pageShowingRange }) => string | Snippet', default: '—', description: 'Legacy (deprecated) render prop for the info text. Use `Pagination.Info` with `render` instead.' },
-      { name: 'controls', type: '"full" | "simple"', default: '"full"', description: 'Legacy (deprecated) controls variant. Use `Pagination.Controls` with the same prop instead.' },
-      { name: 'labels', type: 'PaginationLabels', default: '—', description: 'Aria labels for i18n: `navigation`, `firstPage`, `previousPage`, `nextPage`, `lastPage`, `pageNumber`, `pageSize`. All default to English.' },
-      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes for the container.' },
-    ],
-  },
-  'Pagination.Info': {
-    description: 'The "Showing X-Y of Z" info text.',
-    props: [
-      { name: 'render', type: '(props: { page, perPage, totalCount, pageShowingRange }) => string | Snippet', default: '—', description: 'Custom render function for the info text.' },
-      { name: 'children', type: 'Snippet', default: '—', description: 'Snippet content rendered as the info text.' },
-      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes.' },
-    ],
-  },
-  'Pagination.PageSize': {
-    description: 'A dropdown that lets users select the number of items per page.',
-    props: [
-      { name: 'value', type: 'number', default: '—', description: 'Current page size value.' },
-      { name: 'onChange', type: '(size: number) => void', default: '—', description: 'Callback when the page size changes.' },
-      { name: 'options', type: 'number[]', default: '[25, 50, 100, 250]', description: 'Available page size options.' },
-      { name: 'label', type: 'string | Snippet', default: '"Per page:"', description: 'Label text shown before the selector.' },
-      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes.' },
-    ],
-  },
-  'Pagination.Controls': {
-    description: 'First / previous / page selector / next / last navigation controls inside an InputGroup.',
-    props: [
-      { name: 'controls', type: '"full" | "simple"', default: '"full"', description: 'Full renders first, previous, page input, next, and last buttons; simple renders only previous and next.' },
-      { name: 'pageSelector', type: '"input" | "dropdown"', default: '"input"', description: 'How the page number selector is rendered in "full" mode. "dropdown" renders an option for every page, so prefer "input" for large datasets.' },
-      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes.' },
-    ],
-  },
-  'Pagination.Separator': {
-    description: 'A vertical hairline separator between compound parts.',
-    props: [
-      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes.' },
-    ],
-  },
-  Toolbar: {
-    description: 'Compose explicit toolbar controls into one clean grouped card.',
-    props: [
-      { name: 'children', type: 'Snippet', default: '—', description: 'Toolbar controls rendered as one grouped card.' },
-      { name: 'size', type: '"xs" | "sm" | "base" | "lg"', default: '"base"', description: 'Deprecated. Sets every supported item size. Omit this prop to use the default base size.' },
-      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes merged onto the toolbar root.' },
-    ],
-  },
-  'LayerDialog.Root': {
-    description: 'Controls the open state of the layer dialog. Renders no element of its own.',
-    props: [
-      { name: 'open', type: 'boolean', default: 'false', description: 'Whether the dialog is open (bindable).' },
-      { name: 'onOpenChange', type: '(open: boolean) => void', default: '—', description: 'Called when the open state changes (runs cleanup for X, Close, Escape, backdrop).' },
-      { name: 'dismissDisabled', type: 'boolean', default: 'false', description: 'Prevent every user-initiated dismissal while dialog work is pending.' },
-      { name: 'disablePointerDismissal', type: 'boolean', default: 'false', description: 'Do not close the dialog when clicking outside it.' },
-      { name: 'modal', type: 'boolean', default: 'true', description: 'Kept for API parity; dialogs are always modal in this port.' },
-    ],
-  },
-  'LayerDialog.Alert': {
-    description: 'A confirmation dialog: forces role="alertdialog", always modal, blocks pointer dismissal, requires Actions.',
-    props: [
-      { name: 'open', type: 'boolean', default: 'false', description: 'Whether the alert dialog is open (bindable).' },
-      { name: 'onOpenChange', type: '(open: boolean) => void', default: '—', description: 'Called when the open state changes.' },
-      { name: 'dismissDisabled', type: 'boolean', default: 'false', description: 'Prevent every user-initiated dismissal while work is pending.' },
-    ],
-  },
-  'LayerDialog.Trigger': {
-    description: 'A button that opens the dialog when clicked.',
-    props: [
-      { name: 'render', type: 'Snippet', default: '—', description: 'Render snippet ({ props }) to render a custom element (e.g. a Kumo Button).' },
-      { name: 'children', type: 'Snippet', default: '—', description: 'Content of the default button element.' },
-    ],
-  },
-  'LayerDialog.Content': {
-    description: 'Portals the backdrop and popup, validates the composition, and lays out the body surface.',
-    props: [
-      { name: 'size', type: '"sm" | "base" | "lg" | "xl"', default: '"base"', description: 'Desktop-only dialog width (448/576/672/768px).' },
-      { name: 'verticalAlign', type: '"top" | "center"', default: '"center"', description: 'Desktop-only vertical placement.' },
-      { name: 'closeLabel', type: 'string', default: 'locale "Close"', description: 'Accessible label for the automatic X button.' },
-      { name: 'container', type: 'HTMLElement | null', default: '—', description: 'Portal container for the dialog and its action menus.' },
-    ],
-  },
-  'LayerDialog.Title': {
-    description: 'A heading (h2) that labels the dialog for accessibility.',
-    props: [
-      { name: 'children', type: 'Snippet', default: '—', description: 'Title content.' },
-    ],
-  },
-  'LayerDialog.Description': {
-    description: 'Optional supporting copy beneath the title inside the sticky title frame; becomes the accessible description.',
-    props: [
-      { name: 'children', type: 'Snippet', default: '—', description: 'Description content.' },
-    ],
-  },
-  'LayerDialog.Body': {
-    description: 'The scrollable content region.',
-    props: [
-      { name: 'children', type: 'Snippet', default: '—', description: 'Body content.' },
-    ],
-  },
-  'LayerDialog.Separator': {
-    description: 'A full-width divider between sections of body content.',
-    props: [
-      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes merged via cn().' },
-    ],
-  },
-  'LayerDialog.Actions': {
-    description: 'A footer with an automatic dismiss button and exactly one LayerDialog.Action.',
-    props: [
-      { name: 'dismissLabel', type: 'string', default: '"Close" / "Cancel"', description: 'Label for the automatic dismiss button; always closes the dialog.' },
-      { name: 'children', type: 'Snippet', default: '—', description: 'Exactly one LayerDialog.Action.' },
-    ],
-  },
-  'LayerDialog.Action': {
-    description: 'The primary action. Renders a Kumo Button and accepts standard button attributes.',
-    props: [
-      { name: 'variant', type: '"primary" | "destructive"', default: '"primary"', description: 'Primary action styling; use "destructive" for irreversible confirmations.' },
-      { name: 'menu', type: 'Snippet[]', default: '—', description: 'Related actions rendered in a matching split-button menu.' },
-      { name: 'menuLabel', type: 'string', default: '"More actions"', description: 'Accessible label for the split-button menu trigger.' },
-      { name: 'loading', type: 'boolean', default: 'false', description: 'Show a loader on the action button.' },
-      { name: 'disabled', type: 'boolean', default: 'false', description: 'Standard button attributes (disabled, onclick, type, form, ...) are forwarded.' },
-    ],
-  },
-  Toasty: {
-    description: 'Toast notification provider with a fixed bottom-right viewport.',
-    props: [
-      { name: 'children', type: 'Snippet', default: '—', description: 'Application content. Toasts render above it via the viewport.' },
-      { name: 'toastManager', type: 'KumoToastManager', default: '—', description: 'Optional manager from createKumoToastManager() for dispatching toasts outside the tree.' },
-      { name: 'container', type: 'Element | () => Element', default: '—', description: 'Container element for the viewport (e.g. inside a Shadow DOM).' },
-      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes merged via cn().' },
-    ],
-  },
-  Empty: {
-    description: 'Placeholder shown when a list, table, or page has no content to display, with optional icon, copyable command line, and action contents.',
-    props: [
-      { name: 'title*', type: 'string', default: 'required', description: 'Primary heading for the empty state.' },
-      { name: 'description', type: 'string', default: '—', description: 'Secondary description shown below the title; presence of it switches the title to heading/heading-lg.' },
-      { name: 'icon', type: 'Snippet', default: '—', description: 'Decorative icon rendered above the title.' },
-      { name: 'commandLine', type: 'string', default: '—', description: 'Shell command in a copyable code block; copy success shows a check icon for 1s.' },
-      { name: 'contents', type: 'Snippet', default: '—', description: 'Additional content (buttons, links) rendered below the description.' },
-      { name: 'size', type: '"sm" | "base" | "lg"', default: '"base"', description: 'Container size variant.' },
-      { name: 'class', type: 'string', default: "''", description: 'Additional CSS classes merged via cn().' },
-    ],
-  },
-  ClipboardText: {
-    description: 'A text component with a copy-to-clipboard button. Masks sensitive values, supports alternate text-to-copy, and an optional hover tooltip with an anchored "Copied!" toast.',
-    props: [
-      { name: 'text', type: 'string', default: '—', description: 'The text to display and copy to clipboard.' },
-      { name: 'textToCopy', type: 'string', default: '—', description: 'If provided, this text is copied to the clipboard instead of `text`.' },
-      { name: 'masked', type: 'boolean', default: 'false', description: 'Masks the text initially and adds a control to reveal or hide it.' },
-      { name: 'size', type: '"sm" | "base" | "lg"', default: '"lg"', description: 'Size of the clipboard text field.' },
-      { name: 'class', type: 'string', default: '', description: 'Additional CSS classes merged via cn(). `className` is also accepted for compatibility.' },
-      { name: 'onCopy', type: 'function', default: '—', description: 'Callback fired after text is copied to clipboard.' },
-      { name: 'tooltip', type: '{ text, copiedText, side }', default: '—', description: 'Tooltip config. Shows tooltip on hover and a portalled copied toast on click; side positions both relative to the copy button.' },
-      { name: 'labels', type: '{ copyAction, revealAction, hideAction }', default: '—', description: 'Accessible labels for i18n.' },
-    ],
-  },
-  InlineCopyText: {
-    description: 'Compact, borderless copy control for IDs and other short values displayed inline or inside dense table cells. Supports Clipboard API copying and a legacy copy fallback on HTTP origins.',
-    props: [
-      { name: 'children', type: 'Snippet | string', default: '—', description: 'Text or rich content to display. Its value is copied unless `value` is provided.' },
-      { name: 'value', type: 'string', default: '—', description: 'The value to copy. Required when `children` is a snippet.' },
-      { name: 'variant', type: '"body" | "secondary" | "success" | "error" | "mono" | "mono-secondary"', default: '"mono-secondary"', description: 'Text variant; heading variants are not supported.' },
-      { name: 'size', type: '"xs" | "sm" | "base" | "lg"', default: '—', description: 'Text size. Only "lg" is supported for mono variants.' },
-      { name: 'bold', type: 'boolean', default: '—', description: 'Bold text; not supported for mono variants.' },
-      { name: 'truncate', type: 'boolean', default: 'true', description: 'Truncate overflowing text with an ellipsis.' },
-      { name: 'as', type: 'string', default: '"span"', description: 'Element rendered for the text content.' },
-      { name: 'onCopy', type: 'function', default: '—', description: 'Callback fired after text is copied successfully.' },
-      { name: 'onClick', type: 'function', default: '—', description: 'Consumer click handler; call event.preventDefault() to suppress copying.' },
-      { name: 'labels', type: '{ copyAction?: string, copied?: string }', default: '—', description: 'Accessible labels for localization; default "Copy to clipboard" / "Copied".' },
-      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes merged via cn().' },
-    ],
-  },
-  Table: {
-    description: 'Semantic HTML table with alternating row backgrounds, compact and sticky headers, and sticky columns with gradient fades.',
-    props: [
-      { name: 'layout', type: '"auto" | "fixed"', default: '"auto"', description: 'Table layout algorithm; "fixed" sizes columns via <colgroup>.' },
-      { name: 'class', type: 'string', default: "''", description: 'Additional CSS classes merged via cn().' },
-      { name: 'children', type: 'Snippet', default: '—', description: 'Table content: <colgroup>, Table.Header, Table.Body, Table.Footer.' },
-    ],
-  },
-  'Table.Header': {
-    description: 'Header section (<thead>). Supports a compact variant and a sticky mode for scrollable containers.',
-    props: [
-      { name: 'variant', type: '"default" | "compact"', default: '"default"', description: 'Compact uses smaller text, elevated th background, and marks the section with data-compact (drives sticky-head background).' },
-      { name: 'sticky', type: 'boolean', default: 'false', description: 'Stick the header row to the top of the scroll container.' },
-      { name: 'class', type: 'string', default: "''", description: 'Additional CSS classes.' },
-      { name: 'children', type: 'Snippet', default: '—', description: 'Header rows.' },
-    ],
-  },
-  'Table.Body': {
-    description: 'Body section (<tbody>) grouping table rows.',
-    props: [
-      { name: 'class', type: 'string', default: "''", description: 'Additional CSS classes.' },
-      { name: 'children', type: 'Snippet', default: '—', description: 'Body rows.' },
-    ],
-  },
-  'Table.Head': {
-    description: 'Header cell (<th>) with optional edge pinning.',
-    props: [
-      { name: 'sticky', type: '"left" | "right"', default: '—', description: 'Pin the header cell to a scroll-container edge; adds opaque background and a gradient fade at z-2.' },
-      { name: 'class', type: 'string', default: "''", description: 'Additional CSS classes.' },
-      { name: 'children', type: 'Snippet', default: '—', description: 'Cell content.' },
-    ],
-  },
-  'Table.Row': {
-    description: 'Table row (<tr>). "default" stripes even rows with kumo-elevated; "selected" tints the row.',
-    props: [
-      { name: 'variant', type: '"default" | "selected"', default: '"default"', description: 'Row background variant.' },
-      { name: 'class', type: 'string', default: "''", description: 'Additional CSS classes.' },
-      { name: 'children', type: 'Snippet', default: '—', description: 'Row cells.' },
-    ],
-  },
-  'Table.Cell': {
-    description: 'Data cell (<td>) with optional edge pinning.',
-    props: [
-      { name: 'sticky', type: '"left" | "right"', default: '—', description: 'Pin the cell to the left or right edge of the scroll container. Adds position: sticky, an opaque background, and a gradient fade on the inner edge. Requires the table parent to have overflow-x: auto.' },
-      { name: 'class', type: 'string', default: "''", description: 'Additional CSS classes.' },
-      { name: 'children', type: 'Snippet', default: '—', description: 'Cell content.' },
-    ],
-  },
-  'Table.CheckHead': {
-    description: 'Header cell whose checkbox covers the entire cell area ("Select all rows").',
-    props: [
-      { name: 'checked', type: 'boolean', default: 'false', description: 'Checkbox checked state.' },
-      { name: 'indeterminate', type: 'boolean', default: 'false', description: 'Checkbox indeterminate state.' },
-      { name: 'onCheckedChange', type: '(checked, eventDetails) => void', default: '—', description: 'Called with the new checked state and details including the original DOM event.' },
-      { name: 'onValueChange', type: '(checked: boolean) => void', default: '—', description: 'Deprecated alias kept for backward compatibility; fired alongside onCheckedChange.' },
-      { name: 'label', type: 'string', default: '"Select all rows"', description: 'Accessible name for the checkbox.' },
-      { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables the checkbox.' },
-    ],
-  },
-  'Table.CheckCell': {
-    description: 'Body cell whose checkbox covers the entire cell area ("Select row").',
-    props: [
-      { name: 'checked', type: 'boolean', default: 'false', description: 'Checkbox checked state.' },
-      { name: 'indeterminate', type: 'boolean', default: 'false', description: 'Checkbox indeterminate state.' },
-      { name: 'onCheckedChange', type: '(checked, eventDetails) => void', default: '—', description: 'Called with the new checked state and details including the original DOM event.' },
-      { name: 'onValueChange', type: '(checked: boolean) => void', default: '—', description: 'Deprecated alias kept for backward compatibility; fired alongside onCheckedChange.' },
-      { name: 'label', type: 'string', default: '"Select row"', description: 'Accessible name for the checkbox.' },
-      { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables the checkbox.' },
-    ],
-  },
-  'Table.ResizeHandle': {
-    description: 'Invisible column-resize handle button, visible on group hover, positioned at the right edge of the header cell.',
-    props: [
-      { name: 'onmousedown', type: 'function', default: '—', description: 'Mouse handler to start resizing (e.g. TanStack getResizeHandler).' },
-      { name: 'ontouchstart', type: 'function', default: '—', description: 'Touch handler to start resizing (e.g. TanStack getResizeHandler).' },
-      { name: 'class', type: 'string', default: "''", description: 'Additional CSS classes.' },
-    ],
-  },
-  Flow: {
-    description: 'Directional process diagram with sequential and parallel branches, SVG connectors, and an optional pannable canvas.',
-    props: [
-      { name: 'orientation', type: '"horizontal" | "vertical"', default: '"horizontal"', description: 'Direction of the flow.' },
-      { name: 'canvas', type: 'boolean', default: 'true', description: 'Whether to render the pannable canvas wrapper with scrollbars and pan gestures.' },
-      { name: 'align', type: '"start" | "end" | "center"', default: '"start"', description: 'Cross-axis alignment of nodes.' },
-      { name: 'padding', type: '{ x?: number, y?: number }', default: '{ x: 16, y: 64 }', description: 'Padding around the diagram content within the canvas.' },
-      { name: 'onOverflowChange', type: '(overflow: { x: boolean, y: boolean }) => void', default: '—', description: 'Callback fired when the diagram overflows the canvas on either axis.' },
-      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes merged via cn().' },
-      { name: 'children', type: 'Snippet', default: '—', description: 'Flow content: Flow.Node, Flow.Parallel, Flow.List, Flow.Anchor.' },
-    ],
-  },
-  'Flow.Node': {
-    description: 'A single step in the flow. Can be disabled (greyed out, no connectors through it) and supports custom rendering.',
-    props: [
-      { name: 'id', type: 'string', default: '—', description: 'Stable identifier. Generated automatically when omitted.' },
-      { name: 'render', type: 'Snippet', default: '—', description: 'Custom element to render instead of the default styled node.' },
-      { name: 'disabled', type: 'boolean', default: 'false', description: 'Renders the node in a disabled (dimmed) state.' },
-      { name: 'children', type: 'Snippet', default: '—', description: 'Node content.' },
-    ],
-  },
-  'Flow.Parallel': {
-    description: 'Groups branches that run in parallel. Each child node/list becomes one branch.',
-    props: [
-      { name: 'align', type: '"end"', default: '—', description: 'When "end", each branch is right-aligned to the widest branch.' },
-      { name: 'children', type: 'Snippet', default: '—', description: 'Branches: Flow.Node or Flow.List children.' },
-    ],
-  },
-  'Flow.List': {
-    description: 'Sequential container that composes nodes and parallel groups in order.',
-    props: [
-      { name: 'children', type: 'Snippet', default: '—', description: 'Sequential Flow.Node / Flow.Parallel children.' },
-    ],
-  },
-  'Flow.Anchor': {
-    description: 'Named connection point inside a Flow.Node. Connectors route through anchors.',
-    props: [
-      { name: 'type', type: '"start" | "end"', default: '—', description: 'Determines if the anchor serves as a "start" or "end" point. Omitted to accept both.' },
-      { name: 'render', type: 'Snippet', default: '—', description: 'Custom element to render instead of the default anchor dot.' },
-      { name: 'children', type: 'Snippet', default: '—', description: 'Anchor content.' },
-    ],
-  },
-  Chart: {
-    description: 'Low-level wrapper around Apache ECharts. Manages the chart instance lifecycle (init, option updates, event binding, resize observation, disposal) while the consumer supplies the echarts module and full option object.',
-    props: [
-      { name: 'echarts', type: 'typeof echarts', default: '—', description: 'The ECharts core module imported by the consumer; passed in so the consumer controls which modules are bundled.' },
-      { name: 'options', type: 'KumoChartOption', default: '—', description: 'ECharts option object passed to chart.setOption(). Tooltip formatter must use dangerousHtmlFormatter.' },
-      { name: 'optionUpdateBehavior', type: 'SetOptionOpts', default: '{ notMerge: false, lazyUpdate: true }', description: 'Second argument to chart.setOption().' },
-      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes applied to the chart container div.' },
-      { name: 'isDarkMode', type: 'boolean', default: 'false', description: 'Initialises ECharts with its dark theme; changing it re-creates the chart instance.' },
-      { name: 'height', type: 'number', default: '350', description: 'Height of the chart container in pixels.' },
-      { name: 'aspectRatio', type: 'number | string', default: '—', description: 'Container aspect ratio (width / height); when set, height is ignored.' },
-      { name: 'onEvents', type: 'Partial<ChartEvents>', default: '—', description: 'Subset of ECharts events to listen for; handlers are bound/unbound reactively.' },
-    ],
-  },
-  ChartLegend: {
-    description: 'Pre-built legend item for use alongside a chart. Large variant is a stacked layout with a large value; small variant is a compact inline row.',
-    props: [
-      { name: 'variant', type: '"small" | "large"', default: '"small"', description: 'Layout variant: "large" = stacked with large value, "small" = compact inline row.' },
-      { name: 'name', type: 'string', default: '—', description: 'Series name shown as a label.' },
-      { name: 'color', type: 'string', default: '—', description: 'Hex color string for the series indicator dot.' },
-      { name: 'value', type: 'string', default: '—', description: 'Formatted value string to display.' },
-      { name: 'unit', type: 'string', default: '—', description: 'Optional unit label shown after the value (large variant only).' },
-      { name: 'inactive', type: 'boolean', default: 'false', description: 'Renders the item at 50% opacity to indicate a deselected state.' },
-      { name: 'loading', type: 'boolean', default: 'false', description: 'Renders skeleton placeholders instead of content.' },
-      { name: 'onPointerEnter', type: 'function', default: '—', description: 'Fired when a pointer enters the legend item.' },
-      { name: 'onPointerLeave', type: 'function', default: '—', description: 'Fired when a pointer leaves the legend item.' },
-      { name: 'onClick', type: 'function', default: '—', description: 'Fired when the legend item is clicked; adds cursor-pointer and keyboard activation.' },
-      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes merged via cn().' },
-    ],
-  },
-  SankeyChart: {
-    description: 'A Sankey diagram component for visualizing flow data between nodes using ECharts.',
-    props: [
-      { name: 'echarts', type: 'typeof echarts', default: '—', description: 'The ECharts core instance imported by the consumer, so the consumer controls which ECharts modules are bundled (tree-shaking).' },
-      { name: 'nodes', type: 'SankeyNodeData[]', default: '—', description: 'Array of nodes in the Sankey diagram.' },
-      { name: 'links', type: 'SankeyLinkData[]', default: '—', description: 'Array of links connecting nodes by index.' },
-      { name: 'height', type: 'number', default: '400', description: 'Height of the chart in pixels.' },
-      { name: 'showNodeValues', type: 'boolean', default: 'true if any node has a value', description: 'Show node values above labels.' },
-      { name: 'nodeLabelLayout', type: '"stacked" | "inline"', default: '"stacked"', description: 'Layout for node labels when showNodeValues is true. "stacked" shows the value on top and the name below; "inline" shows "value name" on a single line (better for small nodes).' },
-      { name: 'formatValue', type: '(value: number) => string', default: 'toLocaleString', description: 'Format function for node values.' },
-      { name: 'tooltipFormatter', type: '(params: SankeyTooltipParams) => string', default: '—', description: 'Custom tooltip formatter. Return an HTML string, or an empty string to hide the tooltip.' },
-      { name: 'nodeWidth', type: 'number', default: '8', description: 'Width of each Sankey node bar.' },
-      { name: 'nodePadding', type: 'number', default: '10', description: 'Vertical gap between nodes (mapped to ECharts nodeGap).' },
-      { name: 'showTooltip', type: 'boolean', default: 'true', description: 'Enable the item tooltip.' },
-      { name: 'defaultNodeColor', type: 'string', default: '—', description: 'Default node color when a node has no explicit color; falls back to the categorical palette.' },
-      { name: 'left', type: 'number | string', default: '—', description: 'Left padding of the Sankey layout within the chart container. Accepts a number (px) or percentage string. ECharts default: "5%".' },
-      { name: 'right', type: 'number | string', default: '—', description: 'Right padding of the Sankey layout within the chart container. Accepts a number (px) or percentage string. ECharts default: "5%".' },
-      { name: 'linkColor', type: '"gradient" | "gray"', default: '"gradient"', description: 'Link fill style: "gradient" blends source-to-target colors, "gray" uses flat gray.' },
-      { name: 'linkOpacity', type: 'number', default: '0.5', description: 'Opacity of gradient links.' },
-      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes applied to the chart container.' },
-      { name: 'isDarkMode', type: 'boolean', default: '—', description: 'Initializes ECharts with its built-in dark theme; changing it re-creates the chart instance.' },
-      { name: 'onNodeClick', type: '(node: SankeyNodeData) => void', default: '—', description: 'Called when a node is clicked; receives the original node data.' },
-      { name: 'onLinkClick', type: '(link: SankeyLinkData) => void', default: '—', description: 'Called when a link is clicked; receives the original link data with id/isDrillable preserved.' },
-    ],
-  },
-  TimeseriesChart: {
-    description: 'A specialized chart for displaying time-based data with opinionated defaults: time-typed x-axis, dashed lines for incomplete data, brush-based time range selection, and automatic tooltip deduplication. Built on Apache ECharts.',
-    props: [
-      { name: 'echarts', type: 'typeof echarts', default: '—', description: 'The ECharts core instance imported by the consumer. Passed rather than imported directly so the consumer controls which ECharts modules are bundled (tree-shaking).' },
-      { name: 'type', type: '"line" | "bar"', default: '"line"', description: 'Visual style of each series.' },
-      { name: 'data', type: 'TimeseriesData[]', default: '—', description: 'Array of time series data to display on the chart. Each series has name, data ([timestamp_ms, value] tuples), and color.' },
-      { name: 'markers', type: 'TimeseriesMarker[]', default: '—', description: 'Vertical reference markers rendered on the time axis.' },
-      { name: 'thresholds', type: 'TimeseriesThreshold[]', default: '—', description: 'Horizontal threshold lines rendered on the value axis.' },
-      { name: 'xAxisName', type: 'string', default: '—', description: 'Label for the x-axis (time axis).' },
-      { name: 'xAxisTickCount', type: 'number', default: '—', description: 'Number of ticks to display on the x-axis.' },
-      { name: 'xAxisHideLabelOverlap', type: 'boolean', default: 'true', description: 'Whether overlapping x-axis labels are automatically hidden.' },
-      { name: 'xAxisTickFormat', type: 'function', default: '—', description: 'Custom formatter for x-axis tick labels. Receives the raw timestamp in milliseconds.' },
-      { name: 'yAxisTickFormat', type: 'function', default: '—', description: 'Custom formatter for y-axis tick labels.' },
-      { name: 'yAxisTickLabelFormat', type: 'function', default: '—', description: 'Deprecated: use tooltipValueFormat instead. Formats tooltip values, not y-axis tick labels.' },
-      { name: 'yAxisName', type: 'string', default: '—', description: 'Label for the y-axis (value axis).' },
-      { name: 'yAxisTickCount', type: 'number', default: '—', description: 'Number of ticks to display on the y-axis.' },
-      { name: 'yAxisMinInterval', type: 'number', default: '—', description: 'Minimum interval between y-axis ticks. Set to 1 for discrete count data.' },
-      { name: 'tooltipValueFormat', type: 'function', default: '—', description: 'Custom formatter for tooltip values. Takes precedence over the deprecated yAxisTickLabelFormat prop.' },
-      { name: 'tooltipTimestampFormat', type: 'function', default: '—', description: 'Custom formatter for tooltip timestamps. Defaults to the browser locale and time zone.' },
-      { name: 'tooltipFooter', type: 'string', default: '—', description: 'Footer text rendered below the series rows in the tooltip.' },
-      { name: 'tooltipMode', type: '"all" | "single"', default: '"all"', description: 'Controls which series are shown in the tooltip: all series at the hovered timestamp, or only the series whose value is closest to the cursor.' },
-      { name: 'tooltipMaxItems', type: 'number', default: '10', description: 'Maximum number of series rows shown in the tooltip when tooltipMode is "all". Additional series are hidden with a +N more footer.' },
-      { name: 'tooltipBoundary', type: '"clipping-ancestors" | Element | Element[]', default: '"clipping-ancestors"', description: 'Constrains the tooltip to stay within a specific element or region.' },
-      { name: 'tooltipFollowCursor', type: '"both" | "x"', default: '"both"', description: 'Which axis the tooltip follows the cursor on. "x" locks the tooltip to a fixed vertical position relative to the chart.' },
-      { name: 'incomplete', type: '{ before?: number, after?: number }', default: '—', description: 'Indicates incomplete data periods with optional before/after timestamps in ms.' },
-      { name: 'enableLegendSelection', type: 'boolean', default: 'false', description: 'When true, adds a hidden ECharts legend so consumers can drive series visibility imperatively. Toggled-off series are also excluded from the tooltip.' },
-      { name: 'height', type: 'number', default: '350', description: 'Height of the chart in pixels.' },
-      { name: 'onTimeRangeChange', type: 'function', default: '—', description: 'Callback fired when user selects a time range via brush selection.' },
-      { name: 'isDarkMode', type: 'boolean', default: '—', description: 'When true, switches the chart to ECharts built-in dark theme.' },
-      { name: 'gradient', type: 'boolean', default: '—', description: 'When true, renders a vertical gradient fill beneath each line series. No effect when type is "bar".' },
-      { name: 'loading', type: 'boolean', default: '—', description: 'When true, hides the chart and displays a skeleton matching the chart type.' },
-      { name: 'ariaDescription', type: 'string', default: '—', description: 'Accessible description for screen readers, passed to ECharts aria.label.description.' },
-      { name: 'optionUpdateBehavior', type: 'SetOptionOpts', default: '—', description: 'Additional options passed as the second argument to chart.setOption(). Defaults to { notMerge: false, lazyUpdate: true }.' },
-    ],
-  },
-  BubbleMap: {
-    description: 'Geographic bubble map. Bubbles are positioned by longitude/latitude over a GeoJSON land base and scaled between minRadius and maxRadius by value.',
-    props: [
-      { name: 'echarts', type: 'typeof echarts', default: '—', description: 'The ECharts core module imported by the consumer (passed in for tree-shaking). Requires MapChart, ScatterChart, TooltipComponent, and a renderer registered via echarts.use([...]).' },
-      { name: 'geoJson', type: 'MapGeoJson', default: '—', description: 'GeoJSON FeatureCollection for the land base.' },
-      { name: 'mapName', type: 'string', default: '—', description: 'Optional stable ECharts map registry name. Set this when the same GeoJSON is parsed into new object instances across mounts and should reuse one global ECharts registration.' },
-      { name: 'data', type: 'T[]', default: '—', description: 'Raw data rows. Coordinates/value/name are read via the accessors.' },
-      { name: 'lng', type: 'string | (row) => number', default: '—', description: 'Longitude accessor (key of T or function).' },
-      { name: 'lat', type: 'string | (row) => number', default: '—', description: 'Latitude accessor (key of T or function).' },
-      { name: 'value', type: 'string | (row) => number', default: '—', description: 'Value accessor — drives bubble size.' },
-      { name: 'name', type: 'string | (row) => string', default: '—', description: 'Optional name accessor — used by the default tooltip.' },
-      { name: 'minRadius', type: 'number', default: '6', description: 'Smallest bubble radius in px.' },
-      { name: 'maxRadius', type: 'number', default: '26', description: 'Largest bubble radius in px.' },
-      { name: 'bubbleSize', type: '(value) => number', default: '—', description: 'Explicit bubble radius in px. Overrides the default minRadius/maxRadius scaling.' },
-      { name: 'bubbleColor', type: 'string | (row) => string', default: '—', description: 'Bubble fill colour — constant or per-row. Defaults to the chart blue.' },
-      { name: 'bubbleBorderColor', type: 'string | (row) => string', default: '"transparent"', description: 'Bubble border colour — constant or per-row.' },
-      { name: 'bubbleBorderWidth', type: 'number | (row) => number', default: '0', description: 'Bubble border width in px — constant or per-row.' },
-      { name: 'center', type: '[number, number]', default: '—', description: 'Map center as [longitude, latitude]. Defaults to auto-fit.' },
-      { name: 'zoom', type: 'number', default: '1.25', description: 'Zoom level — multiplies the auto-fit scale.' },
-      { name: 'roam', type: 'boolean', default: 'false', description: 'Enable drag-to-pan and scroll-to-zoom.' },
-      { name: 'projection', type: 'MapProjection | null', default: '—', description: 'Geographic projection. Defaults to a latitude-clamped Mercator. Pass another d3-geo projection to override, or null for ECharts raw equirectangular plotting. Use a stable reference: a new object each render rebuilds the view and resets a roamed/zoomed map.' },
-      { name: 'showTooltip', type: 'boolean', default: 'true', description: 'Show the tooltip.' },
-      { name: 'valueFormat', type: '(value) => string', default: 'toLocaleString()', description: 'Format the value for the default tooltip.' },
-      { name: 'tooltipFormatter', type: '(row) => string', default: '—', description: 'Override the tooltip content for a row. Returns an HTML string rendered by ECharts own tooltip. USE WITH CAUTION: the return value is injected as HTML. Escape any user-provided strings to avoid XSS.' },
-      { name: 'onBubbleHover', type: '(row | undefined) => void', default: '—', description: 'Called as the pointer enters/leaves a bubble.' },
-      { name: 'onBubbleClick', type: '(row) => void', default: '—', description: 'Called when a bubble is clicked.' },
-      { name: 'aspectRatio', type: 'number | string', default: '—', description: 'Container aspect ratio as width / height (e.g. 1.7 or "16 / 9"). Defaults to the projected aspect of the displayed window. Pass height to fix a pixel height instead.' },
-      { name: 'height', type: 'number', default: '—', description: 'Fixed chart height in pixels. Overrides aspectRatio when set.' },
-      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes.' },
-      { name: 'isDarkMode', type: 'boolean', default: 'false', description: 'Uses the dark chart palette.' },
-    ],
-  },
-  ChoroplethMap: {
-    description: 'Geographic choropleth map. Regions of a GeoJSON land base are shaded by value using a continuous colour scale, joined by name.',
-    props: [
-      { name: 'echarts', type: 'typeof echarts', default: '—', description: 'The ECharts core module imported by the consumer (passed in for tree-shaking). Requires MapChart, VisualMapComponent, TooltipComponent, and a renderer registered via echarts.use([...]).' },
-      { name: 'geoJson', type: 'MapGeoJson', default: '—', description: 'GeoJSON FeatureCollection whose regions are shaded by value.' },
-      { name: 'mapName', type: 'string', default: '—', description: 'Optional stable ECharts map registry name. Set this when the same GeoJSON is parsed into new object instances across mounts and should reuse one global ECharts registration.' },
-      { name: 'data', type: 'T[]', default: '—', description: 'Raw data rows. The region key and value are read via the accessors.' },
-      { name: 'name', type: 'string | (row) => string', default: '—', description: 'Region-key accessor. Each row is joined to a GeoJSON feature whose nameProperty equals this value.' },
-      { name: 'value', type: 'string | (row) => number', default: '—', description: 'Value accessor — drives the region fill colour.' },
-      { name: 'nameProperty', type: 'string', default: '"name"', description: 'GeoJSON feature property to join on. Real-world data is often more reliably matched on an ISO-code property (e.g. "iso_a2").' },
-      { name: 'colorRange', type: 'string[]', default: '—', description: 'Sequential colour ramp (low to high). Defaults to the Kumo choropleth blues, tuned to stay distinct from the no-data fill.' },
-      { name: 'min', type: 'number', default: 'data minimum', description: 'Lower bound of the continuous scale.' },
-      { name: 'max', type: 'number', default: 'data maximum', description: 'Upper bound of the continuous scale.' },
-      { name: 'noDataColor', type: 'string', default: '—', description: 'Fill for regions with no matching data row. Defaults to the neutral land grey.' },
-      { name: 'showLegend', type: 'boolean', default: 'false', description: 'Show the visualMap colour legend.' },
-      { name: 'showTooltip', type: 'boolean', default: 'true', description: 'Show the tooltip.' },
-      { name: 'valueFormat', type: '(value) => string', default: 'toLocaleString()', description: 'Format the value for the default tooltip.' },
-      { name: 'tooltipFormatter', type: '(row) => string', default: '—', description: 'Override the tooltip content for a row. Returns an HTML string rendered by ECharts own tooltip. USE WITH CAUTION: the return value is injected as HTML. Escape any user-provided strings to avoid XSS.' },
-      { name: 'onRegionHover', type: '(row | undefined) => void', default: '—', description: 'Called as the pointer enters/leaves a region with data.' },
-      { name: 'onRegionClick', type: '(row) => void', default: '—', description: 'Called when a region with data is clicked.' },
-      { name: 'center', type: '[number, number]', default: '—', description: 'Map center as [longitude, latitude]. Defaults to auto-fit.' },
-      { name: 'zoom', type: 'number', default: '1.25', description: 'Zoom level — multiplies the auto-fit scale.' },
-      { name: 'roam', type: 'boolean', default: 'false', description: 'Enable drag-to-pan and scroll-to-zoom.' },
-      { name: 'projection', type: 'MapProjection | null', default: '—', description: 'Geographic projection. Defaults to a latitude-clamped Mercator. Pass another d3-geo projection to override, or null for ECharts raw equirectangular plotting. Use a stable reference: a new object each render rebuilds the view and resets a roamed/zoomed map.' },
-      { name: 'aspectRatio', type: 'number | string', default: '—', description: 'Container aspect ratio as width / height (e.g. 1.7 or "16 / 9"). Defaults to the projected aspect of the displayed window. Pass height to fix a pixel height instead.' },
-      { name: 'height', type: 'number', default: '—', description: 'Fixed chart height in pixels. Overrides aspectRatio when set.' },
-      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes.' },
-      { name: 'isDarkMode', type: 'boolean', default: 'false', description: 'Uses the dark chart palette.' },
-    ],
-  },
-  GlobeMap: {
-    description: 'Interactive SVG orthographic globe with hatched land and geographic markers. Drag or use arrow keys to rotate; markers fade at the horizon.',
-    props: [
-      { name: 'landColor', type: 'string', default: '—', description: 'Stroke color for the hatched land. Defaults to the neutral Kumo map area color.' },
-      { name: 'landHatchSpacing', type: 'number', default: '10', description: 'Spacing between land hatch lines in view-box pixels.' },
-      { name: 'oceanColor', type: 'string', default: 'var(--color-kumo-base)', description: 'Fill behind the land and graticule.' },
-      { name: 'markers', type: 'GlobeMapMarker[]', default: '—', description: 'Geographic points drawn above the land. Points fade at the horizon and back-facing points are hidden.' },
-      { name: 'markerColor', type: 'string', default: '—', description: 'Default marker fill. Defaults to the Kumo chart blue.' },
-      { name: 'markerRadius', type: 'number', default: '7', description: 'Default marker radius in view-box pixels.' },
-      { name: 'onMarkerClick', type: '(marker) => void', default: '—', description: 'Called when a visible marker is clicked. When omitted, markers are informational only (not focusable buttons).' },
-      { name: 'defaultRotation', type: '[number, number, number]', default: '—', description: 'Initial globe rotation as [longitude, latitude, roll].' },
-      { name: 'draggable', type: 'boolean', default: 'true', description: 'Allow pointer dragging to rotate the globe.' },
-      { name: 'autoRotate', type: 'boolean', default: 'false', description: 'Continuously rotate the globe horizontally. Pauses while the page is not visible.' },
-      { name: 'autoRotateSpeed', type: 'number', default: '4', description: 'Horizontal auto-rotation speed in degrees per second.' },
-      { name: 'showGraticule', type: 'boolean', default: 'false', description: 'Draw latitude and longitude guides.' },
-      { name: 'showTooltip', type: 'boolean', default: 'true', description: 'Show the Kumo-styled marker tooltip.' },
-      { name: 'onUserRotationChange', type: '(rotation) => void', default: '—', description: 'Called after pointer or keyboard interaction changes the globe rotation.' },
-      { name: 'ariaLabel', type: 'string', default: '"Interactive globe map"', description: 'Accessible label for the visualization.' },
-      { name: 'height', type: 'number', default: '—', description: 'Fixed component height. Otherwise the globe uses a square aspect ratio.' },
-      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes.' },
-      { name: 'isDarkMode', type: 'boolean', default: 'false', description: 'Uses the dark chart palette.' },
-    ],
-  },
-  PageHeader: {
-    description: 'A composite block that combines breadcrumbs and optional tabs for page navigation.',
-    props: [
-      { name: 'breadcrumbs', type: 'Snippet', default: '—', description: 'Required breadcrumb trail (Breadcrumbs compound) rendered in the top row.' },
-      { name: 'title', type: 'string', default: 'undefined', description: 'Optional page title rendered as an h1.' },
-      { name: 'description', type: 'string', default: 'undefined', description: 'Optional page description rendered under the title.' },
-      { name: 'tabs', type: 'TabsItem[]', default: 'undefined', description: 'Optional tab items { value, label } rendered with the Tabs component.' },
-      { name: 'defaultTab', type: 'string', default: 'undefined', description: 'Initial selected tab value for uncontrolled mode.' },
-      { name: 'onValueChange', type: '(value: string) => void', default: 'undefined', description: 'Callback fired with the new tab value as a string.' },
-      { name: 'spacing', type: '"compact" | "base" | "relaxed"', default: '"base"', description: 'Spacing between header elements: gap-1 / gap-2 / gap-4.' },
-      { name: 'class', type: 'string', default: '""', description: 'Additional classes merged onto the root via cn(). `class` also accepted.' },
-      { name: 'children', type: 'Snippet', default: 'undefined', description: 'Optional action controls rendered on the right side of the tabs row (only when tabs are set).' },
-    ],
-  },
-  DeleteResource: {
-    description: 'A confirmation dialog for safely deleting resources, requiring users to type the resource name to confirm.',
-    props: [
-      { name: 'open', type: 'boolean', default: '—', description: 'Whether the dialog is open.' },
-      { name: 'onOpenChange', type: 'function', default: '—', description: 'Callback when open state changes.' },
-      { name: 'resourceType', type: 'string', default: '—', description: 'The type of resource being deleted (e.g., "Zone", "Worker", "KV Namespace").' },
-      { name: 'resourceName', type: 'string', default: '—', description: 'The name of the specific resource being deleted.' },
-      { name: 'onDelete', type: 'function', default: '—', description: 'Callback when delete is confirmed; may return a promise.' },
-      { name: 'isDeleting', type: 'boolean', default: 'false', description: 'Whether the delete action is in progress (spinner + disabled controls).' },
-      { name: 'caseSensitive', type: 'boolean', default: 'true', description: 'Whether the confirmation input must match case exactly.' },
-      { name: 'deleteButtonText', type: 'string', default: '"Delete {resourceType}"', description: 'Custom delete button text.' },
-      { name: 'size', type: '"sm" | "base"', default: '"base"', description: 'Dialog size variant.' },
-      { name: 'errorMessage', type: 'string', default: '—', description: 'Error message displayed as a banner when the delete action fails.' },
-      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes merged via cn().' },
-    ],
-  },
-  ResourceList: {
-    description: 'A layout component for resource list pages. Page-level layouts provide consistent structure for common page patterns like resource lists, dashboards, and settings.',
-    props: [
-      { name: 'title', type: 'string', default: "''", description: 'Page title displayed at the top.' },
-      { name: 'description', type: 'string', default: "''", description: 'Page description below the title.' },
-      { name: 'icon', type: 'Snippet', default: '—', description: 'Icon displayed next to the title.' },
-      { name: 'usage', type: 'Snippet', default: '—', description: 'Sidebar content for usage examples or quick start guides.' },
-      { name: 'additionalContent', type: 'Snippet', default: '—', description: 'Additional sidebar content (e.g., resources, links). Also rendered below the main content on mobile.' },
-      { name: 'children', type: 'Snippet', default: '—', description: 'Main content area for the resource list.' },
-      { name: 'class', type: 'string', default: '—', description: 'Additional CSS classes merged via cn(). `class` also accepted.' },
-    ],
-  },
+  "Select": entry0,
+  "Select.Option": entry1,
+  "Select.Group": entry2,
+  "Select.GroupLabel": entry3,
+  "Select.Separator": entry4,
+  "Badge": entry5,
+  "ButtonGroup": entry6,
+  "Grid": entry7,
+  "Meter": entry8,
+  "SensitiveInput": entry9,
+  "Combobox": entry10,
+  "Combobox.Content": entry11,
+  "Combobox.Item": entry12,
+  "Autocomplete": entry13,
+  "Autocomplete.InputGroup": entry14,
+  "Autocomplete.Content": entry15,
+  "Autocomplete.Item": entry16,
+  "CommandPalette": entry17,
+  "CommandPalette.ResultItem": entry18,
+  "DatePicker": entry19,
+  "TagInput": entry20,
+  "Slider": entry21,
+  "Button": entry22,
+  "Label": entry23,
+  "Label.FormLabel": entry24,
+  "LinkButton": entry25,
+  "Loader": entry26,
+  "Tooltip": entry27,
+  "Tooltip.Provider": entry28,
+  "Sidebar": entry29,
+  "Sidebar.Provider": entry30,
+  "Sidebar.MenuSubButton": entry31,
+  "Sidebar.MenuButton": entry32,
+  "RefreshButton": entry33,
+  "Field": entry34,
+  "Input": entry35,
+  "InputArea": entry36,
+  "InputValidationMatch": entry37,
+  "InputGroup": entry38,
+  "InputGroupInput": entry39,
+  "InputGroupAddon": entry40,
+  "InputGroupButton": entry41,
+  "InputGroupSuffix": entry42,
+  "Text": entry43,
+  "Link": entry44,
+  "LinkExternalIcon": entry45,
+  "LayerCard": entry46,
+  "LayerCardPrimary": entry47,
+  "LayerCardSecondary": entry48,
+  "Icon": entry49,
+  "Collapsible": entry50,
+  "CollapsibleTrigger": entry51,
+  "CollapsiblePanel": entry52,
+  "CollapsibleDefaultTrigger": entry53,
+  "CollapsibleDefaultPanel": entry54,
+  "Code": entry55,
+  "CodeBlock": entry56,
+  "CloudflareLogo": entry57,
+  "PoweredByCloudflare": entry58,
+  "DropdownMenu": entry59,
+  "DropdownMenuTrigger": entry60,
+  "DropdownMenuContent": entry61,
+  "DropdownMenuItem": entry62,
+  "DropdownMenuLinkItem": entry63,
+  "DropdownMenuCheckboxItem": entry64,
+  "DropdownMenuSub": entry65,
+  "DropdownMenuSubTrigger": entry66,
+  "DropdownMenuSubContent": entry67,
+  "DropdownMenuSeparator": entry68,
+  "DropdownMenuGroup": entry69,
+  "DropdownMenuLabel": entry70,
+  "DropdownMenuRadioGroup": entry71,
+  "DropdownMenuRadioItem": entry72,
+  "CodeHighlighted": entry73,
+  "DropdownMenuRadioItemIndicator": entry74,
+  "DropdownMenuShortcut": entry75,
+  "DropdownMenuPortal": entry76,
+  "DropdownMenuPositioner": entry77,
+  "DropdownMenuPopup": entry78,
+  "Surface": entry79,
+  "Tabs": entry80,
+  "Popover": entry81,
+  "Popover.Trigger": entry82,
+  "Popover.Portal": entry83,
+  "Popover.Backdrop": entry84,
+  "Popover.Positioner": entry85,
+  "Popover.Popup": entry86,
+  "Popover.Arrow": entry87,
+  "Popover.Viewport": entry88,
+  "Popover.Content": entry89,
+  "Popover.Title": entry90,
+  "Popover.Description": entry91,
+  "Popover.Close": entry92,
+  "TableOfContents": entry93,
+  "TableOfContents.Title": entry94,
+  "TableOfContents.List": entry95,
+  "TableOfContents.Item": entry96,
+  "TableOfContents.Group": entry97,
+  "Radio": entry98,
+  "Radio.Group": entry99,
+  "Radio.Legend": entry100,
+  "Radio.Item": entry101,
+  "Checkbox": entry102,
+  "Checkbox.Group": entry103,
+  "Checkbox.Legend": entry104,
+  "Checkbox.Item": entry105,
+  "Switch": entry106,
+  "Switch.Group": entry107,
+  "Switch.Legend": entry108,
+  "Switch.Item": entry109,
+  "Banner": entry110,
+  "Dialog.Root": entry111,
+  "Dialog": entry112,
+  "Dialog.Trigger": entry113,
+  "Dialog.Title": entry114,
+  "Dialog.Description": entry115,
+  "Dialog.Close": entry116,
+  "Breadcrumbs": entry117,
+  "Breadcrumbs.Link": entry118,
+  "Breadcrumbs.Current": entry119,
+  "Breadcrumbs.Separator": entry120,
+  "Breadcrumbs.Clipboard": entry121,
+  "Pagination": entry122,
+  "Pagination.Info": entry123,
+  "Pagination.PageSize": entry124,
+  "Pagination.Controls": entry125,
+  "Pagination.Separator": entry126,
+  "Toolbar": entry127,
+  "LayerDialog.Root": entry128,
+  "LayerDialog.Alert": entry129,
+  "LayerDialog.Trigger": entry130,
+  "LayerDialog.Content": entry131,
+  "LayerDialog.Title": entry132,
+  "LayerDialog.Description": entry133,
+  "LayerDialog.Body": entry134,
+  "LayerDialog.Separator": entry135,
+  "LayerDialog.Actions": entry136,
+  "LayerDialog.Action": entry137,
+  "Toasty": entry138,
+  "Empty": entry139,
+  "ClipboardText": entry140,
+  "InlineCopyText": entry141,
+  "Table": entry142,
+  "Table.Header": entry143,
+  "Table.Body": entry144,
+  "Table.Head": entry145,
+  "Table.Row": entry146,
+  "Table.Cell": entry147,
+  "Table.CheckHead": entry148,
+  "Table.CheckCell": entry149,
+  "Table.ResizeHandle": entry150,
+  "Flow": entry151,
+  "Flow.Node": entry152,
+  "Flow.Parallel": entry153,
+  "Flow.List": entry154,
+  "Flow.Anchor": entry155,
+  "Chart": entry156,
+  "ChartLegend": entry157,
+  "SankeyChart": entry158,
+  "TimeseriesChart": entry159,
+  "BubbleMap": entry160,
+  "ChoroplethMap": entry161,
+  "GlobeMap": entry162,
+  "PageHeader": entry163,
+  "DeleteResource": entry164,
+  "ResourceList": entry165,
 };
 
 export function getComponentData(name) {

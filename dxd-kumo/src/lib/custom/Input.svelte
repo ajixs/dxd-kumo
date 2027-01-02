@@ -43,7 +43,9 @@
           'Simply remove the variant prop and pass an error message instead.'
       );
     }
-    const hasLabel = Boolean(label ?? children?.label);
+    // An enclosing <Field label=…> gives the control a real <label for> too; not
+    // knowing that here made the warning fire on the Field docs demos.
+    const hasLabel = Boolean(label ?? outerField?.hasLabel);
     const hasAria = Boolean(inputProps['aria-label'] ?? inputProps['aria-labelledby']);
     if (!hasLabel && !hasAria) {
       console.warn(
@@ -71,13 +73,12 @@
     "data-form-type": "other",
     "data-lpignore": "true",
   } : {});
-  // Snippet label via children: <Input>{#snippet label()}...{/snippet}</Input>
-  const labelSnippet = $derived(children?.label);
-  const effLabel = $derived(label ?? labelSnippet);
+  // A `<Input>{#snippet label()}…{/snippet}</Input>` snippet arrives as the `label`
+  // prop itself (Svelte 5 named snippets), so no `children?.label` indirection.
 </script>
 
-{#if effLabel || error || description}
-  <Field fieldId={effId} label={effLabel} required={required} labelTooltip={labelTooltip} description={description} error={normalizeFieldError(error)}>
+{#if label || error || description}
+  <Field fieldId={effId} label={label} required={required} labelTooltip={labelTooltip} description={description} error={normalizeFieldError(error)}>
     <InputControl id={effId} class={inputClasses} bind:value oninput={oninput} {onValueChange} {...pmAttrs} {...inputProps} />
   </Field>
 {:else}

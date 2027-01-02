@@ -2,6 +2,7 @@ import { describe, it, expect, afterEach } from 'vitest';
 import { cleanup, render, fireEvent } from '@testing-library/svelte';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import InputAreaAutoResizeHost from './fixtures/InputAreaAutoResizeHost.svelte';
 
 /**
  * InputArea audit.
@@ -156,6 +157,21 @@ describe('InputArea — behaviour', () => {
     const { container } = await mount({ label: 'Notes', rows: 3 });
     const ta = container.querySelector('textarea');
     expect(ta.getAttribute('style') ?? '').not.toContain('height');
+  });
+
+  it('autoResize re-measures when the parent replaces value', async () => {
+    const { container, rerender } = render(InputAreaAutoResizeHost, { value: 'one line' });
+    await settle();
+    const ta = container.querySelector('textarea');
+    let scrollHeight = 120;
+    Object.defineProperty(ta, 'scrollHeight', { configurable: true, get: () => scrollHeight });
+    await rerender({ value: 'a\nb\nc' });
+    await settle();
+    expect(ta.style.height).toBe('120px');
+    scrollHeight = 40;
+    await rerender({ value: 'short' });
+    await settle();
+    expect(ta.style.height).toBe('40px');
   });
 
   it('typing updates a controlled value', async () => {

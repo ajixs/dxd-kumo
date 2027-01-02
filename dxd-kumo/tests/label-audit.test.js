@@ -1,6 +1,6 @@
 import { describe, it, expect, afterEach } from 'vitest';
 import { cleanup, render, fireEvent } from '@testing-library/svelte';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 /**
@@ -42,7 +42,8 @@ import { join } from 'node:path';
  * - The tooltip trigger is a real `<button aria-label="More information">` that
  *   opens `[role="tooltip"]` on BOTH hover and keyboard focus, and the
  *   trigger's `aria-describedby` resolves to it.
- * - Mixed fields: three labelled inputs, one optional, one with a tooltip.
+ * - Mixed fields: three labelled inputs, one optional, one with a tooltip,
+ *   plus the labelled Country select (three options, opens on click).
  * - The rich label really renders `<strong>` inside the `<label>`.
  * - The two Usage sections are code-only, with no live preview — the reference
  *   is the same, so that is parity rather than a missing demo.
@@ -52,7 +53,9 @@ afterEach(cleanup);
 const ROOT = process.cwd();
 const DOC = readFileSync(join(ROOT, 'src/lib/docs/LabelDoc.svelte'), 'utf8');
 const MARKUP = DOC.slice(DOC.lastIndexOf('</script>') + '</script>'.length);
-const REGISTRY = readFileSync(join(ROOT, 'src/lib/docs/component-registry.js'), 'utf8');
+const REGISTRY = readdirSync(join(ROOT, 'src/lib/docs/registry'))
+  .map((file) => readFileSync(join(ROOT, 'src/lib/docs/registry', file), 'utf8'))
+  .join('\n');
 
 describe('Label — page structure matches the reference', () => {
   it('keeps the reference heading sequence', () => {
@@ -162,6 +165,34 @@ describe('Label — the registry teaches Svelte types, not React ones', () => {
     const items = getComponentData('Select').props.find((p) => p.name === 'items');
     expect(items.type).toContain('Record<string, string | { label, disabled }>');
     expect(items.type).toContain('Array<{ label, value, disabled }>');
+  });
+});
+
+describe('Label — Form with Mixed Fields', () => {
+  it('labels the Country select and opens its options', async () => {
+    const { default: MixedFields } = await import(
+      '../src/lib/docs/demos/label/MixedFields.svelte'
+    );
+    const { container, getByRole } = render(MixedFields);
+
+    const labels = [...container.querySelectorAll('label, [data-kumo-part="label"]')]
+      .map((node) => node.textContent.replace(/\s+/g, ' ').trim());
+    expect(labels).toEqual(['Full Name', 'Email', 'Company (optional)', 'Country']);
+
+    const trigger = container.querySelector('[role="combobox"]');
+    expect(trigger, 'no Country combobox').toBeTruthy();
+    const labelledBy = trigger.getAttribute('aria-labelledby');
+    expect(labelledBy, 'combobox is not wired to its visible label').toBeTruthy();
+    expect(document.getElementById(labelledBy)?.textContent.trim()).toBe('Country');
+    expect(getByRole('combobox', { name: 'Country' })).toBe(trigger);
+    expect(trigger.className).toContain('w-full');
+
+    await fireEvent.click(trigger);
+    await new Promise((resolve) => setTimeout(resolve, 120));
+    const options = [...document.querySelectorAll('[role="option"]')]
+      .map((option) => option.textContent.trim());
+    expect(options).toEqual(['United States', 'United Kingdom', 'Canada']);
+    await fireEvent.keyDown(document.body, { key: 'Escape' });
   });
 });
 

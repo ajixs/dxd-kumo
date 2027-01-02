@@ -31,6 +31,7 @@ import {
  */
 const ROOT = process.cwd();
 const DOC = readFileSync(join(ROOT, 'src/lib/docs/BadgeDoc.svelte'), 'utf8');
+const DEMO = (name) => readFileSync(join(ROOT, 'src/lib/docs/demos/badge', name), 'utf8');
 
 /** Upstream variant class strings, transcribed from badge.tsx. */
 const UPSTREAM_VARIANTS = {
@@ -132,13 +133,13 @@ describe('Badge — page structure and demo contents match upstream', () => {
 
   it('the colour demo lists upstream\'s 7 variants in order', () => {
     // Upstream BadgeColorVariantsDemo: neutral, red, green, orange, teal, blue, purple
-    const live = DOC.slice(DOC.indexOf('<h3>Other color variants</h3>'), DOC.indexOf('<h3>Dot badges</h3>'));
+    const live = DEMO('ColorVariants.svelte');
     const variants = [...live.matchAll(/<Badge variant="([a-z-]+)">/g)].map((m) => m[1]);
     expect(variants).toEqual(['neutral', 'red', 'green', 'orange', 'teal', 'blue', 'purple']);
   });
 
   it('the semantic demo lists upstream\'s 8 variants in order', () => {
-    const live = DOC.slice(DOC.indexOf('<h3>Primary Badges</h3>'), DOC.indexOf('<h3>Other color variants</h3>'));
+    const live = DEMO('PrimaryBadges.svelte');
     const variants = [...live.matchAll(/<Badge variant="([a-z-]+)">/g)].map((m) => m[1]);
     expect(variants).toEqual([
       'primary', 'secondary', 'error', 'success', 'warning', 'info', 'outline', 'beta',
@@ -146,7 +147,7 @@ describe('Badge — page structure and demo contents match upstream', () => {
   });
 
   it('the dot demo lists the four supported variants', () => {
-    const live = DOC.slice(DOC.indexOf('<h3>Dot badges</h3>'), DOC.indexOf('<h3>In a sentence</h3>'));
+    const live = DEMO('DotBadges.svelte');
     const variants = [...live.matchAll(/<Badge variant="([a-z-]+)" appearance="dot">/g)].map((m) => m[1]);
     expect(variants).toEqual(['success', 'warning', 'error', 'neutral']);
   });
@@ -228,7 +229,7 @@ describe('Badge — snippets are runnable, not just valid syntax', () => {
     // The demo used a scoped `.sentence-demo` class while the snippet showed
     // `class="flex items-center gap-2"`, so the code on screen was not the code
     // that ran. Both now match upstream's className.
-    const live = DOC.slice(DOC.indexOf('<h3>In a sentence</h3>'), DOC.indexOf('<h3>With an icon</h3>'));
+    const live = DEMO('Sentence.svelte');
     expect(live).toContain('class="flex items-center gap-2"');
     expect(DOC).not.toContain('sentence-demo');
   });

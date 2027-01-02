@@ -116,7 +116,7 @@ describe('Badge linked-badge demo', () => {
   it('uses the Link component with the plain variant', async () => {
     const fs = await import('node:fs');
     const source = fs.readFileSync(
-      `${process.cwd()}/src/lib/docs/BadgeDoc.svelte`,
+      `${process.cwd()}/src/lib/docs/demos/badge/LinkedBadge.svelte`,
       'utf8',
     );
     expect(source).toContain('variant="plain"');

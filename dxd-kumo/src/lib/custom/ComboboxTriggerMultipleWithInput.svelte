@@ -20,6 +20,7 @@
 
   let {
     placeholder = undefined,
+    id = undefined,
     inputSide = 'right',
     renderItem = undefined,
     value: controlledValue = undefined,
@@ -30,6 +31,7 @@
   } = $props();
 
   const ctx = getContext('kumo-combobox') ?? { size: 'base', hasError: false };
+  const field = getContext('field') ?? null;
   const minHeight = $derived(KUMO_COMBOBOX_SIZE_MIN_HEIGHT[ctx.size] ?? KUMO_COMBOBOX_SIZE_MIN_HEIGHT.base);
 
   // Upstream parity: aria-* props must reach the combobox input, not the
@@ -41,12 +43,18 @@
     for (const key of Object.keys(rest)) {
       if (key.startsWith('aria-')) aria[key] = rest[key];
     }
+    if (id ?? field?.id) aria.id = id ?? field?.id;
+    if (field?.describedBy && !aria['aria-describedby']) aria['aria-describedby'] = field.describedBy;
     return aria;
   });
 
   const classes = $derived(
     cn(
-      inputVariants({ size: ctx.size, variant: ctx.hasError ? 'error' : 'default' }),
+      inputVariants({
+        size: ctx.size,
+        variant: ctx.hasError ? 'error' : 'default',
+        parentFocusIndicator: true,
+      }),
       'flex flex-col',
       'gap-1 px-1.5 py-1',
       minHeight,
@@ -59,8 +67,8 @@
 
   const inputClasses = $derived(
     inputSide === 'top'
-      ? 'w-full border-0 bg-inherit px-2 py-1'
-      : 'min-w-[100px] flex-1 border-0 bg-inherit px-2 py-1',
+      ? 'w-full border-0 bg-inherit px-2 py-1 outline-none'
+      : 'min-w-[100px] flex-1 border-0 bg-inherit px-2 py-1 outline-none',
   );
 
   // Upstream parity: an explicit `value` prop wins over the internal value

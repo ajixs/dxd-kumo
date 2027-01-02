@@ -1,9 +1,35 @@
 <script>
-  import { Button, Input, Text } from '@dxd/kumo';
-  import LayerDialog from '../custom/layer-dialog-compound.js';
   import ComponentExample from './ComponentExample.svelte';
   import PropsTable from './PropsTable.svelte';
   import Snippet from './Snippet.svelte';
+  import LayerDialogAction from './demos/layer-dialog/Action.svelte';
+  import LayerDialogInformational from './demos/layer-dialog/Informational.svelte';
+  import LayerDialogForm from './demos/layer-dialog/Form.svelte';
+  import LayerDialogSearch from './demos/layer-dialog/Search.svelte';
+  import LayerDialogSeparator from './demos/layer-dialog/Separator.svelte';
+  import LayerDialogSplitAction from './demos/layer-dialog/SplitAction.svelte';
+  import LayerDialogCancel from './demos/layer-dialog/Cancel.svelte';
+  import LayerDialogAlert from './demos/layer-dialog/Alert.svelte';
+  import LayerDialogNested from './demos/layer-dialog/Nested.svelte';
+  import LayerDialogPending from './demos/layer-dialog/Pending.svelte';
+  import LayerDialogCleanup from './demos/layer-dialog/Cleanup.svelte';
+  import LayerDialogSize from './demos/layer-dialog/Size.svelte';
+  import LayerDialogTopAlign from './demos/layer-dialog/TopAlign.svelte';
+  import LayerDialogMaxHeight from './demos/layer-dialog/MaxHeight.svelte';
+  import actionCode from './demos/layer-dialog/Action.svelte?raw';
+  import informationalCode from './demos/layer-dialog/Informational.svelte?raw';
+  import formCode from './demos/layer-dialog/Form.svelte?raw';
+  import searchCode from './demos/layer-dialog/Search.svelte?raw';
+  import separatorCode from './demos/layer-dialog/Separator.svelte?raw';
+  import splitActionCode from './demos/layer-dialog/SplitAction.svelte?raw';
+  import cancelCode from './demos/layer-dialog/Cancel.svelte?raw';
+  import alertCode from './demos/layer-dialog/Alert.svelte?raw';
+  import nestedCode from './demos/layer-dialog/Nested.svelte?raw';
+  import pendingCode from './demos/layer-dialog/Pending.svelte?raw';
+  import cleanupCode from './demos/layer-dialog/Cleanup.svelte?raw';
+  import sizeCode from './demos/layer-dialog/Size.svelte?raw';
+  import topAlignCode from './demos/layer-dialog/TopAlign.svelte?raw';
+  import maxHeightCode from './demos/layer-dialog/MaxHeight.svelte?raw';
 
   const barrelCode = `import { LayerDialog } from '@dxd/kumo';`;
   const granularCode = `import { LayerDialog } from '@dxd/kumo/components/layer-dialog';`;
@@ -38,487 +64,19 @@
   </LayerDialog.Content>
 </LayerDialog.Root>`;
 
-  const informationalCode = `<script>
-  import { Button, LayerDialog, Text } from '@dxd/kumo';
-<\/script>
 
-<LayerDialog.Root>
-  <LayerDialog.Trigger>
-    {#snippet render({ props})}<Button {...props}>Open keyboard shortcuts</Button>{/snippet}
-  </LayerDialog.Trigger>
-  <LayerDialog.Content>
-    <LayerDialog.Title>Keyboard shortcuts</LayerDialog.Title>
-    <LayerDialog.Description>
-      Browse available shortcuts without changing a setting.
-    </LayerDialog.Description>
-    <LayerDialog.Body>
-      <div class="flex flex-col gap-5">
-        <div class="rounded-lg border border-kumo-line p-4 text-kumo-subtle">
-          Navigation and command shortcuts
-        </div>
-        <Text variant="secondary">
-          The title frame stays visible, receives a divider once content scrolls,
-          and the scroll mask indicates more content below.
-        </Text>
-        <div class="h-96" />
-      </div>
-    </LayerDialog.Body>
-  </LayerDialog.Content>
-</LayerDialog.Root>`;
 
-  const actionCode = `<script>
-  import { Button, Input, LayerDialog } from '@dxd/kumo';
 
-  let hostname = $state('api.example.com');
-  let name = $state('Production API');
-<\/script>
 
-<LayerDialog.Root>
-  <LayerDialog.Trigger>
-    {#snippet render({ props})}<Button {...props}>Open settings</Button>{/snippet}
-  </LayerDialog.Trigger>
-  <LayerDialog.Content>
-    <LayerDialog.Title>Configure custom hostname</LayerDialog.Title>
-    <LayerDialog.Description>
-      Route requests for this hostname to your Worker.
-    </LayerDialog.Description>
-    <LayerDialog.Body>
-      <div class="flex flex-col gap-5">
-        <Input label="Hostname" bind:value={hostname} />
-        <Input label="Display name" bind:value={name} />
-      </div>
-    </LayerDialog.Body>
-    <LayerDialog.Actions>
-      <LayerDialog.Action disabled={!hostname || !name}>
-        Save hostname
-      </LayerDialog.Action>
-    </LayerDialog.Actions>
-  </LayerDialog.Content>
-</LayerDialog.Root>`;
 
-  const formCode = `<script>
-  import { Button, Input, LayerDialog } from '@dxd/kumo';
 
-  const formId = 'create-deployment-form';
-<\/script>
 
-<LayerDialog.Root>
-  <LayerDialog.Trigger>
-    {#snippet render({ props})}<Button {...props}>Create deployment</Button>{/snippet}
-  </LayerDialog.Trigger>
-  <LayerDialog.Content>
-    <LayerDialog.Title>Create deployment</LayerDialog.Title>
-    <LayerDialog.Description>
-      The browser owns the form's native validation and submission state.
-    </LayerDialog.Description>
-    <LayerDialog.Body>
-      <form id={formId} class="flex flex-col gap-5" onsubmit={(e) => e.preventDefault()}>
-        <Input label="Service name" name="serviceName" placeholder="production-api" required />
-        <Input label="Compatibility date" name="compatibilityDate" required type="date" />
-      </form>
-    </LayerDialog.Body>
-    <LayerDialog.Actions dismissLabel="Cancel">
-      <LayerDialog.Action form={formId} type="submit">Create deployment</LayerDialog.Action>
-    </LayerDialog.Actions>
-  </LayerDialog.Content>
-</LayerDialog.Root>`;
 
-  const searchCode = `<script>
-  import { Button, Input, LayerDialog, Text } from '@dxd/kumo';
 
-  const workers = [
-    'production-api',
-    'staging-api',
-    'image-resizer',
-    'auth-gateway',
-  ];
 
-  let query = $state('');
-  const matches = $derived(
-    workers.filter((worker) =>
-      worker.toLowerCase().includes(query.trim().toLowerCase()),
-    ),
-  );
-<\/script>
 
-<LayerDialog.Root>
-  <LayerDialog.Trigger>
-    {#snippet render({ props})}<Button {...props}>Choose a Worker</Button>{/snippet}
-  </LayerDialog.Trigger>
-  <LayerDialog.Content>
-    <LayerDialog.Title>Choose a Worker</LayerDialog.Title>
-    <LayerDialog.Description>
-      Select the Worker that handles requests for this route.
-    </LayerDialog.Description>
-    <LayerDialog.Body>
-      <div class="flex flex-col gap-3">
-        <Input
-          aria-label="Search Workers"
-          placeholder="Search Workers"
-          bind:value={query}
-          type="search"
-        />
-        {#if matches.length > 0}
-          <ul class="flex flex-col divide-y divide-kumo-hairline rounded-lg border border-kumo-hairline">
-            {#each matches as worker (worker)}
-              <li class="px-3 py-2 text-kumo-default">{worker}</li>
-            {/each}
-          </ul>
-        {:else}
-          <Text variant="secondary">No Workers match "{query}".</Text>
-        {/if}
-      </div>
-    </LayerDialog.Body>
-  </LayerDialog.Content>
-</LayerDialog.Root>`;
 
-  const separatorCode = `<script>
-  import { Button, LayerDialog, Text } from '@dxd/kumo';
-<\/script>
 
-<LayerDialog.Root>
-  <LayerDialog.Trigger>
-    {#snippet render({ props})}<Button {...props}>Review deployment</Button>{/snippet}
-  </LayerDialog.Trigger>
-  <LayerDialog.Content>
-    <LayerDialog.Title>Deployment summary</LayerDialog.Title>
-    <LayerDialog.Description>
-      Review the configuration before deploying.
-    </LayerDialog.Description>
-    <LayerDialog.Body>
-      <Text variant="secondary">
-        production-api will deploy to the global network.
-      </Text>
-      <LayerDialog.Separator />
-      <Text variant="secondary">
-        The deployment uses compatibility date 2026-10-26.
-      </Text>
-    </LayerDialog.Body>
-    <LayerDialog.Actions>
-      <LayerDialog.Action>Deploy</LayerDialog.Action>
-    </LayerDialog.Actions>
-  </LayerDialog.Content>
-</LayerDialog.Root>`;
-
-  const splitActionCode = `<script>
-  import { Button, LayerDialog, Text } from '@dxd/kumo';
-<\/script>
-
-{#snippet saveAsDraftSnippet()}
-  Save as draft
-{/snippet}
-
-<div class="flex flex-wrap justify-center gap-3">
-  <LayerDialog.Root>
-    <LayerDialog.Trigger>
-      {#snippet render({ props})}<Button {...props}>Edit deployment</Button>{/snippet}
-    </LayerDialog.Trigger>
-    <LayerDialog.Content>
-      <LayerDialog.Title>Save deployment</LayerDialog.Title>
-      <LayerDialog.Description>
-        Deploy these changes now, or keep them as a draft.
-      </LayerDialog.Description>
-      <LayerDialog.Body>
-        <Text variant="secondary">
-          The alternate save outcome is related to the primary action, so it lives
-          in its split-button menu rather than as an unrelated footer button.
-        </Text>
-      </LayerDialog.Body>
-      <LayerDialog.Actions>
-        <LayerDialog.Action menu={[saveAsDraftSnippet]} menuLabel="Save options">
-          Save and deploy
-        </LayerDialog.Action>
-      </LayerDialog.Actions>
-    </LayerDialog.Content>
-  </LayerDialog.Root>
-
-  <LayerDialog.Alert>
-    <LayerDialog.Trigger>
-      {#snippet render({ props})}<Button variant="secondary" {...props}>Delete deployment</Button>{/snippet}
-    </LayerDialog.Trigger>
-    <LayerDialog.Content>
-      <LayerDialog.Title>Delete deployment</LayerDialog.Title>
-      <LayerDialog.Description>
-        This permanently removes the deployment and cannot be undone.
-      </LayerDialog.Description>
-      <LayerDialog.Body>
-        <Text variant="secondary">
-          The destructive split button keeps every part of the action, including
-          the menu trigger, visually consistent.
-        </Text>
-      </LayerDialog.Body>
-      <LayerDialog.Actions>
-        <LayerDialog.Action menu={[saveAsDraftSnippet]} menuLabel="Delete options" variant="destructive">
-          Delete deployment
-        </LayerDialog.Action>
-      </LayerDialog.Actions>
-    </LayerDialog.Content>
-  </LayerDialog.Alert>
-</div>`;
-
-  const cancelCode = `<script>
-  import { Button, Input, LayerDialog } from '@dxd/kumo';
-
-  let name = $state('Alex Morgan');
-  let email = $state('alex@example.com');
-<\/script>
-
-<LayerDialog.Root>
-  <LayerDialog.Trigger>
-    {#snippet render({ props})}<Button {...props}>Edit profile</Button>{/snippet}
-  </LayerDialog.Trigger>
-  <LayerDialog.Content>
-    <LayerDialog.Title>Edit profile</LayerDialog.Title>
-    <LayerDialog.Description>
-      Update the profile information shown to your teammates. Changes are not
-      saved until you confirm.
-    </LayerDialog.Description>
-    <LayerDialog.Body>
-      <div class="flex flex-col gap-5">
-        <Input label="Display name" bind:value={name} />
-        <Input label="Email address" bind:value={email} type="email" />
-      </div>
-    </LayerDialog.Body>
-    <LayerDialog.Actions dismissLabel="Cancel">
-      <LayerDialog.Action disabled={!email || !name}>Save changes</LayerDialog.Action>
-    </LayerDialog.Actions>
-  </LayerDialog.Content>
-</LayerDialog.Root>`;
-
-  const alertCode = `<script>
-  import { Button, Input, LayerDialog, Text } from '@dxd/kumo';
-
-  const workerName = 'example-worker';
-  let confirmation = $state('');
-<\/script>
-
-<LayerDialog.Alert>
-    <LayerDialog.Trigger>
-      {#snippet render({ props})}<Button variant="secondary-destructive" {...props}>Delete Worker</Button>{/snippet}
-    </LayerDialog.Trigger>
-    <LayerDialog.Content>
-      <LayerDialog.Title>Delete Worker</LayerDialog.Title>
-      <LayerDialog.Description>
-        Deleting example-worker is permanent.
-      </LayerDialog.Description>
-      <LayerDialog.Body>
-        <div class="flex flex-col gap-5">
-          <Text variant="secondary">
-            This deletes the Worker, deployments, and configuration. If this
-            Worker consumes Queues, those connections are removed first. Queues,
-            D1 databases, and messages stay in your account.
-          </Text>
-          <Input
-            label="Type example-worker to confirm"
-            bind:value={confirmation}
-            placeholder={workerName}
-          />
-        </div>
-      </LayerDialog.Body>
-      <LayerDialog.Actions>
-        <LayerDialog.Action disabled={confirmation !== workerName} variant="destructive">
-          Delete Worker
-        </LayerDialog.Action>
-      </LayerDialog.Actions>
-    </LayerDialog.Content>
-  </LayerDialog.Alert>`;
-
-  const nestedCode = `<script>
-  import { Button, LayerDialog, Text } from '@dxd/kumo';
-<\/script>
-
-<LayerDialog.Root>
-  <LayerDialog.Trigger>
-    {#snippet render({ props})}<Button {...props}>Edit deployment</Button>{/snippet}
-  </LayerDialog.Trigger>
-  <LayerDialog.Content>
-    <LayerDialog.Title>Edit deployment</LayerDialog.Title>
-    <LayerDialog.Description>
-      Review the deployment settings before saving.
-    </LayerDialog.Description>
-    <LayerDialog.Body>
-      <div class="flex flex-col gap-4">
-        <Text variant="secondary">
-          Opening a second dialog from this body should keep the first dialog
-          beneath it and restore focus when it closes.
-        </Text>
-        <LayerDialog.Alert>
-          <LayerDialog.Trigger>
-            {#snippet render({ props})}<Button variant="secondary-destructive" {...props}>Discard changes</Button>{/snippet}
-          </LayerDialog.Trigger>
-          <LayerDialog.Content size="sm">
-            <LayerDialog.Title>Discard unsaved changes?</LayerDialog.Title>
-            <LayerDialog.Description>
-              Your deployment edits will be permanently lost.
-            </LayerDialog.Description>
-            <LayerDialog.Body>
-              <Text variant="secondary">
-                This nested alert is independently portaled and should dismiss
-                back to the edit dialog.
-              </Text>
-            </LayerDialog.Body>
-            <LayerDialog.Actions>
-              <LayerDialog.Action variant="destructive">Discard changes</LayerDialog.Action>
-            </LayerDialog.Actions>
-          </LayerDialog.Content>
-        </LayerDialog.Alert>
-      </div>
-    </LayerDialog.Body>
-    <LayerDialog.Actions>
-      <LayerDialog.Action>Save changes</LayerDialog.Action>
-    </LayerDialog.Actions>
-  </LayerDialog.Content>
-</LayerDialog.Root>`;
-
-  const pendingCode = `<script>
-  import { Button, LayerDialog, Text } from '@dxd/kumo';
-
-  let pending = $state(false);
-
-  function save() {
-    pending = true;
-    setTimeout(() => (pending = false), 1500); // replace with your request
-  }
-<\/script>
-
-<LayerDialog.Root dismissDisabled={pending}>
-  <LayerDialog.Trigger>
-    {#snippet render({ props})}<Button {...props}>Save a setting</Button>{/snippet}
-  </LayerDialog.Trigger>
-  <LayerDialog.Content>
-    <LayerDialog.Title>Save a setting</LayerDialog.Title>
-    <LayerDialog.Description>
-      While saving, Close, Escape, backdrop, and mobile swipe dismissals are
-      blocked together.
-    </LayerDialog.Description>
-    <LayerDialog.Body>
-      <Text variant="secondary">
-        Programmatic closes still work, so a successful save can dismiss the
-        dialog through a bound open prop.
-      </Text>
-    </LayerDialog.Body>
-    <LayerDialog.Actions>
-      <LayerDialog.Action loading={pending} onclick={save}>Save changes</LayerDialog.Action>
-    </LayerDialog.Actions>
-  </LayerDialog.Content>
-</LayerDialog.Root>`;
-
-  const cleanupCode = `<script>
-  import { Button, LayerDialog, Text } from '@dxd/kumo';
-
-  let open = $state(false);
-  let cleanupCount = $state(0);
-
-  function handleOpenChange(nextOpen) {
-    if (!nextOpen) cleanupCount += 1;
-    open = nextOpen;
-  }
-<\/script>
-
-<LayerDialog.Root bind:open onOpenChange={handleOpenChange}>
-  <LayerDialog.Trigger>
-    {#snippet render({ props})}<Button {...props}>Open draft</Button>{/snippet}
-  </LayerDialog.Trigger>
-  <LayerDialog.Content>
-    <LayerDialog.Title>Draft settings</LayerDialog.Title>
-    <LayerDialog.Body>
-      <Text variant="secondary">Cleanup has run {cleanupCount} times.</Text>
-    </LayerDialog.Body>
-  </LayerDialog.Content>
-</LayerDialog.Root>`;
-
-  const sizeCode = `<script>
-  import { Button, Input, LayerDialog } from '@dxd/kumo';
-
-  let open = $state(false);
-  let size = $state('base');
-
-  function openAtSize(nextSize) {
-    size = nextSize;
-    open = true;
-  }
-<\/script>
-
-<div class="flex flex-wrap gap-2">
-  <Button onclick={() => openAtSize('sm')}>Small</Button>
-  <Button onclick={() => openAtSize('base')}>Default</Button>
-  <Button onclick={() => openAtSize('lg')}>Large</Button>
-  <Button onclick={() => openAtSize('xl')}>Extra large</Button>
-</div>
-<LayerDialog.Root bind:open>
-  <LayerDialog.Content {size}>
-    <LayerDialog.Title>Review deployment configuration</LayerDialog.Title>
-    <LayerDialog.Description>
-      Confirm the service details and routing configuration before this
-      deployment is created.
-    </LayerDialog.Description>
-    <LayerDialog.Body>
-      <div class="grid gap-5 sm:grid-cols-2">
-        <Input label="Service name" value="production-api" />
-        <Input label="Environment" value="Production" />
-        <Input label="Hostname" value="api.example.com" />
-        <Input label="Compatibility date" value="2026-09-09" />
-      </div>
-    </LayerDialog.Body>
-    <LayerDialog.Actions>
-      <LayerDialog.Action>Create deployment</LayerDialog.Action>
-    </LayerDialog.Actions>
-  </LayerDialog.Content>
-</LayerDialog.Root>`;
-
-  const topAlignCode = `<script>
-  import { Button, LayerDialog, Text } from '@dxd/kumo';
-<\/script>
-
-<LayerDialog.Root>
-  <LayerDialog.Trigger>
-    {#snippet render({ props})}<Button {...props}>Open top-aligned dialog</Button>{/snippet}
-  </LayerDialog.Trigger>
-  <LayerDialog.Content verticalAlign="top">
-    <LayerDialog.Title>Top-aligned dialog</LayerDialog.Title>
-    <LayerDialog.Body>
-      <Text variant="secondary">Mobile dialogs remain bottom sheets.</Text>
-    </LayerDialog.Body>
-  </LayerDialog.Content>
-</LayerDialog.Root>`;
-
-  const maxHeightCode = `<script>
-  import { Button, LayerDialog } from '@dxd/kumo';
-
-  let open = $state(false);
-  let verticalAlign = $state('center');
-
-  function openAt(align) {
-    verticalAlign = align;
-    open = true;
-  }
-<\/script>
-
-<div class="flex flex-wrap gap-2">
-  <Button onclick={() => openAt('center')}>Centered, tall content</Button>
-  <Button onclick={() => openAt('top')}>Top-aligned, tall content</Button>
-</div>
-<LayerDialog.Root bind:open>
-  <LayerDialog.Content {verticalAlign}>
-    <LayerDialog.Title>Audit log</LayerDialog.Title>
-    <LayerDialog.Description>
-      The dialog grows with its content until it reaches the viewport cap, then
-      only the body scrolls.
-    </LayerDialog.Description>
-    <LayerDialog.Body>
-      <ol class="flex flex-col gap-2">
-        {#each Array.from({ length: 40 }, (_, index) => index) as index (index)}
-          <li class="rounded-lg border border-kumo-line px-3 py-2 text-kumo-subtle">
-            Entry {index + 1}
-          </li>
-        {/each}
-      </ol>
-    </LayerDialog.Body>
-    <LayerDialog.Actions>
-      <LayerDialog.Action>Export log</LayerDialog.Action>
-    </LayerDialog.Actions>
-  </LayerDialog.Content>
-</LayerDialog.Root>`;
 
   const localizationCode = `<script>
   import { KumoLocaleProvider } from '@dxd/kumo';
@@ -530,73 +88,7 @@
   <main>Your app</main>
 </KumoLocaleProvider>`;
 
-  // --- Action demo state ---
-  let hostname = $state('api.example.com');
-  let displayName = $state('Production API');
-
-  // --- Search demo state ---
-  const WORKERS = [
-    'production-api',
-    'staging-api',
-    'image-resizer',
-    'auth-gateway',
-    'email-router',
-    'analytics-ingest',
-  ];
-  let query = $state('');
-  const matches = $derived(
-    WORKERS.filter((worker) =>
-      worker.toLowerCase().includes(query.trim().toLowerCase()),
-    ),
-  );
-
-  // --- Cancel demo state ---
-  let profileName = $state('Alex Morgan');
-  let profileEmail = $state('alex@example.com');
-
-  // --- Alert demo state ---
-  const workerName = 'example-worker';
-  let confirmation = $state('');
-
-  // --- Pending demo state ---
-  let pending = $state(false);
-  function save() {
-    pending = true;
-    setTimeout(() => {
-      pending = false;
-    }, 1500);
-  }
-
-  // --- Cleanup demo state ---
-  let cleanupOpen = $state(false);
-  let cleanupCount = $state(0);
-  function handleOpenChange(nextOpen) {
-    if (!nextOpen) cleanupCount += 1;
-    cleanupOpen = nextOpen;
-  }
-
-  // --- Size demo state ---
-  let sizeOpen = $state(false);
-  let size = $state('base');
-  function openAtSize(nextSize) {
-    size = nextSize;
-    sizeOpen = true;
-  }
-
-  // --- Max height demo state ---
-  let maxHeightOpen = $state(false);
-  let verticalAlign = $state('center');
-  function openAt(align) {
-    verticalAlign = align;
-    maxHeightOpen = true;
-  }
-
-  // Split-action menu items are defined as template snippets below.
 </script>
-
-{#snippet saveAsDraftSnippet()}
-  Save as draft
-{/snippet}
 
 <h1>Layer Dialog</h1>
 <p>
@@ -607,28 +99,7 @@
 
 <!-- Hero: standard action -->
 <ComponentExample code={actionCode}>
-  <LayerDialog.Root>
-    <LayerDialog.Trigger>
-      {#snippet render({ props})}<Button {...props}>Open settings</Button>{/snippet}
-    </LayerDialog.Trigger>
-    <LayerDialog.Content>
-      <LayerDialog.Title>Configure custom hostname</LayerDialog.Title>
-      <LayerDialog.Description>
-        Route requests for this hostname to your Worker.
-      </LayerDialog.Description>
-      <LayerDialog.Body>
-        <div class="flex flex-col gap-5">
-          <Input label="Hostname" bind:value={hostname} />
-          <Input label="Display name" bind:value={displayName} />
-        </div>
-      </LayerDialog.Body>
-      <LayerDialog.Actions>
-        <LayerDialog.Action disabled={!hostname || !displayName}>
-          Save hostname
-        </LayerDialog.Action>
-      </LayerDialog.Actions>
-    </LayerDialog.Content>
-  </LayerDialog.Root>
+  <LayerDialogAction />
 </ComponentExample>
 
 <h2>Installation</h2>
@@ -677,29 +148,7 @@
   unfolds again at the top. The content edge mask signals overflow.
 </p>
 <ComponentExample code={informationalCode}>
-  <LayerDialog.Root>
-    <LayerDialog.Trigger>
-      {#snippet render({ props})}<Button {...props}>Open keyboard shortcuts</Button>{/snippet}
-    </LayerDialog.Trigger>
-    <LayerDialog.Content>
-      <LayerDialog.Title>Keyboard shortcuts</LayerDialog.Title>
-      <LayerDialog.Description>
-        Browse available shortcuts without changing a setting.
-      </LayerDialog.Description>
-      <LayerDialog.Body>
-        <div class="flex flex-col gap-5">
-          <div class="rounded-lg border border-kumo-line p-4 text-kumo-subtle">
-            Navigation and command shortcuts
-          </div>
-          <Text variant="secondary">
-            The title frame stays visible, receives a divider once content
-            scrolls, and the scroll mask indicates more content below.
-          </Text>
-          <div class="h-96" />
-        </div>
-      </LayerDialog.Body>
-    </LayerDialog.Content>
-  </LayerDialog.Root>
+  <LayerDialogInformational />
 </ComponentExample>
 
 <h2>Standard action</h2>
@@ -712,28 +161,7 @@
   <code>variant="destructive"</code>.
 </p>
 <ComponentExample code={actionCode}>
-  <LayerDialog.Root>
-    <LayerDialog.Trigger>
-      {#snippet render({ props})}<Button {...props}>Open settings</Button>{/snippet}
-    </LayerDialog.Trigger>
-    <LayerDialog.Content>
-      <LayerDialog.Title>Configure custom hostname</LayerDialog.Title>
-      <LayerDialog.Description>
-        Route requests for this hostname to your Worker.
-      </LayerDialog.Description>
-      <LayerDialog.Body>
-        <div class="flex flex-col gap-5">
-          <Input label="Hostname" bind:value={hostname} />
-          <Input label="Display name" bind:value={displayName} />
-        </div>
-      </LayerDialog.Body>
-      <LayerDialog.Actions>
-        <LayerDialog.Action disabled={!hostname || !displayName}>
-          Save hostname
-        </LayerDialog.Action>
-      </LayerDialog.Actions>
-    </LayerDialog.Content>
-  </LayerDialog.Root>
+  <LayerDialogAction />
 </ComponentExample>
 
 <h2>Native forms</h2>
@@ -746,32 +174,7 @@
   state.
 </p>
 <ComponentExample code={formCode}>
-  <LayerDialog.Root>
-    <LayerDialog.Trigger>
-      {#snippet render({ props})}<Button {...props}>Create deployment</Button>{/snippet}
-    </LayerDialog.Trigger>
-    <LayerDialog.Content>
-      <LayerDialog.Title>Create deployment</LayerDialog.Title>
-      <LayerDialog.Description>
-        The browser owns the form's native validation and submission state.
-      </LayerDialog.Description>
-      <LayerDialog.Body>
-        <form
-          id="layer-dialog-form-demo"
-          class="flex flex-col gap-5"
-          onsubmit={(event) => event.preventDefault()}
-        >
-          <Input label="Service name" name="serviceName" placeholder="production-api" required />
-          <Input label="Compatibility date" name="compatibilityDate" required type="date" />
-        </form>
-      </LayerDialog.Body>
-      <LayerDialog.Actions dismissLabel="Cancel">
-        <LayerDialog.Action form="layer-dialog-form-demo" type="submit">
-          Create deployment
-        </LayerDialog.Action>
-      </LayerDialog.Actions>
-    </LayerDialog.Content>
-  </LayerDialog.Root>
+  <LayerDialogForm />
 </ComponentExample>
 
 <h2>Search and pickers</h2>
@@ -782,36 +185,7 @@
   input's border and focus ring are not clipped by the scroll area.
 </p>
 <ComponentExample code={searchCode}>
-  <LayerDialog.Root>
-    <LayerDialog.Trigger>
-      {#snippet render({ props})}<Button {...props}>Choose a Worker</Button>{/snippet}
-    </LayerDialog.Trigger>
-    <LayerDialog.Content>
-      <LayerDialog.Title>Choose a Worker</LayerDialog.Title>
-      <LayerDialog.Description>
-        Select the Worker that handles requests for this route.
-      </LayerDialog.Description>
-      <LayerDialog.Body>
-        <div class="flex flex-col gap-3">
-          <Input
-            aria-label="Search Workers"
-            bind:value={query}
-            placeholder="Search Workers"
-            type="search"
-          />
-          {#if matches.length > 0}
-            <ul class="flex flex-col divide-y divide-kumo-hairline rounded-lg border border-kumo-hairline">
-              {#each matches as worker (worker)}
-                <li class="px-3 py-2 text-kumo-default">{worker}</li>
-              {/each}
-            </ul>
-          {:else}
-            <Text variant="secondary">No Workers match "{query}".</Text>
-          {/if}
-        </div>
-      </LayerDialog.Body>
-    </LayerDialog.Content>
-  </LayerDialog.Root>
+  <LayerDialogSearch />
 </ComponentExample>
 
 <h2>Dividing body content</h2>
@@ -821,29 +195,7 @@
   horizontal padding to span the full content surface.
 </p>
 <ComponentExample code={separatorCode}>
-  <LayerDialog.Root>
-    <LayerDialog.Trigger>
-      {#snippet render({ props})}<Button {...props}>Review deployment</Button>{/snippet}
-    </LayerDialog.Trigger>
-    <LayerDialog.Content>
-      <LayerDialog.Title>Deployment summary</LayerDialog.Title>
-      <LayerDialog.Description>
-        Review the configuration before deploying.
-      </LayerDialog.Description>
-      <LayerDialog.Body>
-        <Text variant="secondary">
-          production-api will deploy to the global network.
-        </Text>
-        <LayerDialog.Separator />
-        <Text variant="secondary">
-          The deployment uses compatibility date 2026-10-26.
-        </Text>
-      </LayerDialog.Body>
-      <LayerDialog.Actions>
-        <LayerDialog.Action>Deploy</LayerDialog.Action>
-      </LayerDialog.Actions>
-    </LayerDialog.Content>
-  </LayerDialog.Root>
+  <LayerDialogSeparator />
 </ComponentExample>
 
 <h2>Multiple primary actions</h2>
@@ -855,54 +207,7 @@
   without turning the footer into three peer actions.
 </p>
 <ComponentExample code={splitActionCode}>
-  <div class="flex flex-wrap justify-center gap-3">
-    <LayerDialog.Root>
-      <LayerDialog.Trigger>
-        {#snippet render({ props})}<Button {...props}>Edit deployment</Button>{/snippet}
-      </LayerDialog.Trigger>
-      <LayerDialog.Content>
-        <LayerDialog.Title>Save deployment</LayerDialog.Title>
-        <LayerDialog.Description>
-          Deploy these changes now, or keep them as a draft.
-        </LayerDialog.Description>
-        <LayerDialog.Body>
-          <Text variant="secondary">
-            The alternate save outcome is related to the primary action, so it
-            lives in its split-button menu rather than as an unrelated footer
-            button.
-          </Text>
-        </LayerDialog.Body>
-        <LayerDialog.Actions>
-          <LayerDialog.Action menu={[saveAsDraftSnippet]} menuLabel="Save options">
-            Save and deploy
-          </LayerDialog.Action>
-        </LayerDialog.Actions>
-      </LayerDialog.Content>
-    </LayerDialog.Root>
-
-    <LayerDialog.Alert>
-      <LayerDialog.Trigger>
-        {#snippet render({ props})}<Button variant="secondary" {...props}>Delete deployment</Button>{/snippet}
-      </LayerDialog.Trigger>
-      <LayerDialog.Content>
-        <LayerDialog.Title>Delete deployment</LayerDialog.Title>
-        <LayerDialog.Description>
-          This permanently removes the deployment and cannot be undone.
-        </LayerDialog.Description>
-        <LayerDialog.Body>
-          <Text variant="secondary">
-            The destructive split button keeps every part of the action,
-            including the menu trigger, visually consistent.
-          </Text>
-        </LayerDialog.Body>
-        <LayerDialog.Actions>
-          <LayerDialog.Action menu={[saveAsDraftSnippet]} menuLabel="Delete options" variant="destructive">
-            Delete deployment
-          </LayerDialog.Action>
-        </LayerDialog.Actions>
-      </LayerDialog.Content>
-    </LayerDialog.Alert>
-  </div>
+  <LayerDialogSplitAction />
 </ComponentExample>
 
 <h2>Cancellation wording</h2>
@@ -918,29 +223,7 @@
   change the button's behavior: it always closes the dialog.
 </p>
 <ComponentExample code={cancelCode}>
-  <LayerDialog.Root>
-    <LayerDialog.Trigger>
-      {#snippet render({ props})}<Button {...props}>Edit profile</Button>{/snippet}
-    </LayerDialog.Trigger>
-    <LayerDialog.Content>
-      <LayerDialog.Title>Edit profile</LayerDialog.Title>
-      <LayerDialog.Description>
-        Update the profile information shown to your teammates. Changes are not
-        saved until you confirm.
-      </LayerDialog.Description>
-      <LayerDialog.Body>
-        <div class="flex flex-col gap-5">
-          <Input label="Display name" bind:value={profileName} />
-          <Input label="Email address" bind:value={profileEmail} type="email" />
-        </div>
-      </LayerDialog.Body>
-      <LayerDialog.Actions dismissLabel="Cancel">
-        <LayerDialog.Action disabled={!profileEmail || !profileName}>
-          Save changes
-        </LayerDialog.Action>
-      </LayerDialog.Actions>
-    </LayerDialog.Content>
-  </LayerDialog.Root>
+  <LayerDialogCancel />
 </ComponentExample>
 
 <h2>Confirmation and destructive actions</h2>
@@ -956,36 +239,7 @@
   critical step keep the default primary styling.
 </p>
 <ComponentExample code={alertCode}>
-  <LayerDialog.Alert>
-    <LayerDialog.Trigger>
-      {#snippet render({ props})}<Button variant="secondary-destructive" {...props}>Delete Worker</Button>{/snippet}
-    </LayerDialog.Trigger>
-    <LayerDialog.Content>
-      <LayerDialog.Title>Delete Worker</LayerDialog.Title>
-      <LayerDialog.Description>
-        Deleting example-worker is permanent.
-      </LayerDialog.Description>
-      <LayerDialog.Body>
-        <div class="flex flex-col gap-5">
-          <Text variant="secondary">
-            This deletes the Worker, deployments, and configuration. If this
-            Worker consumes Queues, those connections are removed first.
-            Queues, D1 databases, and messages stay in your account.
-          </Text>
-          <Input
-            label="Type example-worker to confirm"
-            bind:value={confirmation}
-            placeholder={workerName}
-          />
-        </div>
-      </LayerDialog.Body>
-      <LayerDialog.Actions>
-        <LayerDialog.Action disabled={confirmation !== workerName} variant="destructive">
-          Delete Worker
-        </LayerDialog.Action>
-      </LayerDialog.Actions>
-    </LayerDialog.Content>
-  </LayerDialog.Alert>
+  <LayerDialogAlert />
 </ComponentExample>
 
 <h2>Nested dialogs</h2>
@@ -997,48 +251,7 @@
   z-index overrides are needed.
 </p>
 <ComponentExample code={nestedCode}>
-  <LayerDialog.Root>
-    <LayerDialog.Trigger>
-      {#snippet render({ props})}<Button {...props}>Edit deployment</Button>{/snippet}
-    </LayerDialog.Trigger>
-    <LayerDialog.Content>
-      <LayerDialog.Title>Edit deployment</LayerDialog.Title>
-      <LayerDialog.Description>
-        Review the deployment settings before saving.
-      </LayerDialog.Description>
-      <LayerDialog.Body>
-        <div class="flex flex-col gap-4">
-          <Text variant="secondary">
-            Opening a second dialog from this body should keep the first dialog
-            beneath it and restore focus when it closes.
-          </Text>
-          <LayerDialog.Alert>
-            <LayerDialog.Trigger>
-              {#snippet render({ props})}<Button variant="secondary-destructive" {...props}>Discard changes</Button>{/snippet}
-            </LayerDialog.Trigger>
-            <LayerDialog.Content size="sm">
-              <LayerDialog.Title>Discard unsaved changes?</LayerDialog.Title>
-              <LayerDialog.Description>
-                Your deployment edits will be permanently lost.
-              </LayerDialog.Description>
-              <LayerDialog.Body>
-                <Text variant="secondary">
-                  This nested alert is independently portaled and should dismiss
-                  back to the edit dialog.
-                </Text>
-              </LayerDialog.Body>
-              <LayerDialog.Actions>
-                <LayerDialog.Action variant="destructive">Discard changes</LayerDialog.Action>
-              </LayerDialog.Actions>
-            </LayerDialog.Content>
-          </LayerDialog.Alert>
-        </div>
-      </LayerDialog.Body>
-      <LayerDialog.Actions>
-        <LayerDialog.Action>Save changes</LayerDialog.Action>
-      </LayerDialog.Actions>
-    </LayerDialog.Content>
-  </LayerDialog.Root>
+  <LayerDialogNested />
 </ComponentExample>
 
 <h2>Pending work</h2>
@@ -1049,27 +262,7 @@
   dialog. The single primary action owns its separate loading or disabled state.
 </p>
 <ComponentExample code={pendingCode}>
-  <LayerDialog.Root dismissDisabled={pending}>
-    <LayerDialog.Trigger>
-      {#snippet render({ props})}<Button {...props}>Save a setting</Button>{/snippet}
-    </LayerDialog.Trigger>
-    <LayerDialog.Content>
-      <LayerDialog.Title>Save a setting</LayerDialog.Title>
-      <LayerDialog.Description>
-        While saving, Close, Escape, and backdrop dismissals are blocked
-        together.
-      </LayerDialog.Description>
-      <LayerDialog.Body>
-        <Text variant="secondary">
-          Programmatic closes still work, so a successful save can dismiss the
-          dialog through a bound open prop.
-        </Text>
-      </LayerDialog.Body>
-      <LayerDialog.Actions>
-        <LayerDialog.Action loading={pending} onclick={save}>Save changes</LayerDialog.Action>
-      </LayerDialog.Actions>
-    </LayerDialog.Content>
-  </LayerDialog.Root>
+  <LayerDialogPending />
 </ComponentExample>
 
 <h2>Cleanup</h2>
@@ -1078,19 +271,7 @@
   handler, so it runs for X, Close, Escape, and backdrop.
 </p>
 <ComponentExample code={cleanupCode}>
-  <LayerDialog.Root bind:open={cleanupOpen} onOpenChange={handleOpenChange}>
-    <LayerDialog.Trigger>
-      {#snippet render({ props})}<Button {...props}>Open draft</Button>{/snippet}
-    </LayerDialog.Trigger>
-    <LayerDialog.Content>
-      <LayerDialog.Title>Draft settings</LayerDialog.Title>
-      <LayerDialog.Body>
-        <Text variant="secondary">
-          Cleanup has run {cleanupCount} time{cleanupCount === 1 ? '' : 's'}.
-        </Text>
-      </LayerDialog.Body>
-    </LayerDialog.Content>
-  </LayerDialog.Root>
+  <LayerDialogCleanup />
 </ComponentExample>
 
 <h2>Localization</h2>
@@ -1123,32 +304,7 @@
   every size.
 </p>
 <ComponentExample code={sizeCode}>
-  <div class="mb-3 flex flex-wrap gap-2">
-    <Button onclick={() => openAtSize('sm')}>Small</Button>
-    <Button onclick={() => openAtSize('base')}>Default</Button>
-    <Button onclick={() => openAtSize('lg')}>Large</Button>
-    <Button onclick={() => openAtSize('xl')}>Extra large</Button>
-  </div>
-  <LayerDialog.Root bind:open={sizeOpen}>
-    <LayerDialog.Content {size}>
-      <LayerDialog.Title>Review deployment configuration</LayerDialog.Title>
-      <LayerDialog.Description>
-        Confirm the service details and routing configuration before this
-        deployment is created.
-      </LayerDialog.Description>
-      <LayerDialog.Body>
-        <div class="grid gap-5 sm:grid-cols-2">
-          <Input label="Service name" value="production-api" />
-          <Input label="Environment" value="Production" />
-          <Input label="Hostname" value="api.example.com" />
-          <Input label="Compatibility date" value="2026-09-09" />
-        </div>
-      </LayerDialog.Body>
-      <LayerDialog.Actions>
-        <LayerDialog.Action>Create deployment</LayerDialog.Action>
-      </LayerDialog.Actions>
-    </LayerDialog.Content>
-  </LayerDialog.Root>
+  <LayerDialogSize />
 </ComponentExample>
 
 <h2>Desktop placement</h2>
@@ -1158,17 +314,7 @@
   top alignment; mobile remains a bottom sheet.
 </p>
 <ComponentExample code={topAlignCode}>
-  <LayerDialog.Root>
-    <LayerDialog.Trigger>
-      {#snippet render({ props})}<Button {...props}>Open top-aligned dialog</Button>{/snippet}
-    </LayerDialog.Trigger>
-    <LayerDialog.Content verticalAlign="top">
-      <LayerDialog.Title>Top-aligned dialog</LayerDialog.Title>
-      <LayerDialog.Body>
-        <Text variant="secondary">Mobile dialogs remain bottom sheets.</Text>
-      </LayerDialog.Body>
-    </LayerDialog.Content>
-  </LayerDialog.Root>
+  <LayerDialogTopAlign />
 </ComponentExample>
 
 <h2>Maximum height</h2>
@@ -1181,31 +327,7 @@
   consumers control height only through the content they render.
 </p>
 <ComponentExample code={maxHeightCode}>
-  <div class="mb-3 flex flex-wrap gap-2">
-    <Button onclick={() => openAt('center')}>Centered, tall content</Button>
-    <Button onclick={() => openAt('top')}>Top-aligned, tall content</Button>
-  </div>
-  <LayerDialog.Root bind:open={maxHeightOpen}>
-    <LayerDialog.Content {verticalAlign}>
-      <LayerDialog.Title>Audit log</LayerDialog.Title>
-      <LayerDialog.Description>
-        The dialog grows with its content until it reaches the viewport cap,
-        then only the body scrolls.
-      </LayerDialog.Description>
-      <LayerDialog.Body>
-        <ol class="flex flex-col gap-2">
-          {#each Array.from({ length: 40 }, (_, index) => index) as index (index)}
-            <li class="rounded-lg border border-kumo-line px-3 py-2 text-kumo-subtle">
-              Entry {index + 1}
-            </li>
-          {/each}
-        </ol>
-      </LayerDialog.Body>
-      <LayerDialog.Actions>
-        <LayerDialog.Action>Export log</LayerDialog.Action>
-      </LayerDialog.Actions>
-    </LayerDialog.Content>
-  </LayerDialog.Root>
+  <LayerDialogMaxHeight />
 </ComponentExample>
 
 <h2>API Reference</h2>

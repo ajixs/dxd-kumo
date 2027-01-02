@@ -45,7 +45,8 @@ describe('Code web parity', () => {
     expect(root).toBeInTheDocument();
     expect(root).toHaveAttribute('data-lang', 'ts');
     expect(root).toHaveClass('rounded-md', 'border', 'border-kumo-fill', 'bg-kumo-base');
-    expect(root?.querySelector('pre')).toHaveClass('!p-4', 'font-mono', 'text-sm', 'leading-relaxed', 'text-kumo-subtle');
+    expect(root?.querySelector('pre')).toHaveClass('!p-4', 'font-mono', 'text-sm', 'leading-[20px]', 'text-kumo-subtle');
+    expect(root?.querySelector('.kumo-line-numbers')).toHaveClass('pl-3', 'leading-[20px]');
     expect(root?.querySelectorAll('[data-line-number]')).toHaveLength(2);
     expect(root?.querySelector('[data-highlighted="true"]')).toBeInTheDocument();
   });
@@ -111,7 +112,7 @@ describe('Code web parity', () => {
 
   it('routes code-highlighted to its dedicated documentation', () => {
     const app = require('fs').readFileSync(`${process.cwd()}/src/App.svelte`, 'utf8');
-    expect(app).toContain("'code-highlighted': CodeHighlightedDoc");
+    expect(app).toContain("'code-highlighted': () => import('./lib/docs/CodeHighlightedDoc.svelte')");
   });
 
   it('renders code block with container', () => {

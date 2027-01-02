@@ -1,6 +1,6 @@
 import { describe, it, expect, afterEach } from 'vitest';
 import { cleanup, render } from '@testing-library/svelte';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 /**
@@ -95,7 +95,9 @@ describe('Grid — page structure matches the reference', () => {
 describe('Grid — every snippet is pasteable', () => {
   it('each ComponentExample snippet carries a script block', () => {
     // The bug: eleven bare fragments. A reader got `Grid is not defined`.
-    const snippets = [...MARKUP.matchAll(/code=\{`([\s\S]*?)`\}/g)].map((m) => m[1]);
+    const snippets = readdirSync(join(ROOT, 'src/lib/docs/demos/grid'))
+      .filter((f) => f.endsWith('.svelte'))
+      .map((f) => readFileSync(join(ROOT, 'src/lib/docs/demos/grid', f), 'utf8'));
     expect(snippets.length, 'snippet count changed').toBe(11);
     for (const [i, code] of snippets.entries()) {
       expect(code, `#${i} has no <script>`).toContain('<script>');
@@ -104,7 +106,9 @@ describe('Grid — every snippet is pasteable', () => {
   });
 
   it('each snippet imports every component it renders', () => {
-    const snippets = [...MARKUP.matchAll(/code=\{`([\s\S]*?)`\}/g)].map((m) => m[1]);
+    const snippets = readdirSync(join(ROOT, 'src/lib/docs/demos/grid'))
+      .filter((f) => f.endsWith('.svelte'))
+      .map((f) => readFileSync(join(ROOT, 'src/lib/docs/demos/grid', f), 'utf8'));
     for (const [i, code] of snippets.entries()) {
       const used = [...new Set([...code.matchAll(/<([A-Z][\w]*)/g)].map((m) => m[1]))];
       const imported = [...code.matchAll(/import\s+\{([^}]*)\}\s+from/g)].flatMap((m) =>
@@ -116,7 +120,9 @@ describe('Grid — every snippet is pasteable', () => {
   });
 
   it('the snippets import from the package, not a relative path', () => {
-    const snippets = [...MARKUP.matchAll(/code=\{`([\s\S]*?)`\}/g)].map((m) => m[1]);
+    const snippets = readdirSync(join(ROOT, 'src/lib/docs/demos/grid'))
+      .filter((f) => f.endsWith('.svelte'))
+      .map((f) => readFileSync(join(ROOT, 'src/lib/docs/demos/grid', f), 'utf8'));
     for (const code of snippets) {
       expect(code).not.toMatch(/from '\.\.?\//);
       expect(code).toContain("from '@dxd/kumo'");

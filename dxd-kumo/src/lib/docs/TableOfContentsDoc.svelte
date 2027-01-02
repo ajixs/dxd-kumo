@@ -2,18 +2,19 @@
   import ComponentExample from './ComponentExample.svelte';
   import PropsTable from './PropsTable.svelte';
   import Snippet from './Snippet.svelte';
+  import TocHero from './demos/table-of-contents/Hero.svelte';
+  import TocInteractive from './demos/table-of-contents/Interactive.svelte';
+  import TocNoActive from './demos/table-of-contents/NoActive.svelte';
+  import TocGroups from './demos/table-of-contents/Groups.svelte';
+  import TocWithoutTitle from './demos/table-of-contents/WithoutTitle.svelte';
+  import heroCode from './demos/table-of-contents/Hero.svelte?raw';
+  import interactiveCode from './demos/table-of-contents/Interactive.svelte?raw';
+  import noActiveCode from './demos/table-of-contents/NoActive.svelte?raw';
+  import groupsCode from './demos/table-of-contents/Groups.svelte?raw';
+  import withoutTitleCode from './demos/table-of-contents/WithoutTitle.svelte?raw';
   import { TableOfContents, useTableOfContentsActiveId } from '../custom/table-of-contents-compound.js';
 
-  const headings = [
-    'Introduction',
-    'Installation',
-    'Usage',
-    'API Reference',
-    'Examples',
-  ];
 
-  // ─── Interactive demo state ────────────────────────────────────────────
-  let active = $state('Introduction');
 
   // ─── Scrollspy demo state ──────────────────────────────────────────────
   const scrollspySections = [
@@ -98,80 +99,9 @@
   {/snippet}
 </TableOfContents.Item>`;
 
-  const interactiveCode = `<script>
-  import { TableOfContents } from '@dxd/kumo';
 
-  const headings = ['Introduction', 'Installation', 'Usage', 'API Reference', 'Examples'];
-  let active = $state('Introduction');
-<\/script>
 
-<TableOfContents>
-  <TableOfContents.Title>On this page</TableOfContents.Title>
-  <TableOfContents.List>
-    {#each headings as heading (heading)}
-      <TableOfContents.Item
-        active={heading === active}
-        onclick={() => (active = heading)}
-        class="cursor-pointer"
-      >{heading}</TableOfContents.Item>
-    {/each}
-  </TableOfContents.List>
-</TableOfContents>`;
 
-  const noActiveCode = `<script>
-  import { TableOfContents } from '@dxd/kumo';
-
-  const headings = ['Introduction', 'Installation', 'Usage', 'API Reference', 'Examples'];
-<\/script>
-
-<TableOfContents>
-  <TableOfContents.Title>On this page</TableOfContents.Title>
-  <TableOfContents.List>
-    {#each headings as heading (heading)}
-      <TableOfContents.Item class="cursor-pointer">{heading}</TableOfContents.Item>
-    {/each}
-  </TableOfContents.List>
-</TableOfContents>`;
-
-  const groupsCode = `<script>
-  import { TableOfContents } from '@dxd/kumo';
-<\/script>
-
-<TableOfContents>
-  <TableOfContents.Title>On this page</TableOfContents.Title>
-  <TableOfContents.List>
-    <TableOfContents.Item active class="cursor-pointer">Overview</TableOfContents.Item>
-    <TableOfContents.Group label="Examples" href="#examples">
-      <TableOfContents.Item class="cursor-pointer">Basic example</TableOfContents.Item>
-      <TableOfContents.Item class="cursor-pointer">Advanced example</TableOfContents.Item>
-    </TableOfContents.Group>
-    <TableOfContents.Group label="Getting Started">
-      <TableOfContents.Item class="cursor-pointer">Installation</TableOfContents.Item>
-      <TableOfContents.Item class="cursor-pointer">Configuration</TableOfContents.Item>
-    </TableOfContents.Group>
-    <TableOfContents.Group label="API" href="#api-reference">
-      <TableOfContents.Item class="cursor-pointer">Props</TableOfContents.Item>
-      <TableOfContents.Item class="cursor-pointer">Events</TableOfContents.Item>
-    </TableOfContents.Group>
-  </TableOfContents.List>
-</TableOfContents>`;
-
-  const withoutTitleCode = `<script>
-  import { TableOfContents } from '@dxd/kumo';
-
-  const headings = ['Introduction', 'Installation', 'Usage'];
-<\/script>
-
-<TableOfContents>
-  <TableOfContents.List>
-    {#each headings as heading (heading)}
-      <TableOfContents.Item
-        active={heading === 'Introduction'}
-        class="cursor-pointer"
-      >{heading}</TableOfContents.Item>
-    {/each}
-  </TableOfContents.List>
-</TableOfContents>`;
 
   const reactRouterCode = `<script>
   import { TableOfContents } from '@dxd/kumo';
@@ -238,19 +168,8 @@
 </p>
 
 <!-- Hero demo — Basic -->
-<ComponentExample code={usageCode}>
-  <div class="min-w-48">
-    <TableOfContents>
-      <TableOfContents.Title>On this page</TableOfContents.Title>
-      <TableOfContents.List>
-        {#each headings as heading (heading)}
-          <TableOfContents.Item active={heading === 'Usage'} class="cursor-pointer">
-            {heading}
-          </TableOfContents.Item>
-        {/each}
-      </TableOfContents.List>
-    </TableOfContents>
-  </div>
+<ComponentExample code={heroCode}>
+  <TocHero />
 </ComponentExample>
 
 <h2>Installation</h2>
@@ -283,8 +202,8 @@
   Pass a <code>root</code> element to track a custom scroll container instead of the
   viewport (and <code>trackHash: false</code> when hash navigation doesn't apply):
 </p>
-<div class="not-prose component-example">
-  <div class="component-preview">
+<div class="not-prose component-example my-4">
+  <div class="component-preview flex min-h-[120px] flex-wrap items-center justify-center gap-2 rounded-lg border border-kumo-hairline bg-kumo-canvas p-6">
     <div class="flex w-full max-w-xl gap-6">
       <div class="min-w-40">
         <TableOfContents>
@@ -339,21 +258,7 @@
   and <code>onclick</code>.
 </p>
 <ComponentExample code={interactiveCode}>
-<div class="min-w-48">
-  <TableOfContents>
-    <TableOfContents.Title>On this page</TableOfContents.Title>
-    <TableOfContents.List>
-      {#each headings as heading (heading)}
-        <TableOfContents.Item
-          active={heading === active}
-          onclick={() => (active = heading)}
-          class="cursor-pointer"
-        >{heading}</TableOfContents.Item>
-      {/each}
-    </TableOfContents.List>
-  </TableOfContents>
-</div>
-  
+  <TocInteractive />
 </ComponentExample>
 
 <h3>No active item</h3>
@@ -362,17 +267,7 @@
   with a hover indicator.
 </p>
 <ComponentExample code={noActiveCode}>
-<div class="min-w-48">
-  <TableOfContents>
-    <TableOfContents.Title>On this page</TableOfContents.Title>
-    <TableOfContents.List>
-      {#each headings as heading (heading)}
-        <TableOfContents.Item class="cursor-pointer">{heading}</TableOfContents.Item>
-      {/each}
-    </TableOfContents.List>
-  </TableOfContents>
-</div>
-  
+  <TocNoActive />
 </ComponentExample>
 
 <h3>Groups</h3>
@@ -383,27 +278,7 @@
   plain non-interactive title (like "Getting Started").
 </p>
 <ComponentExample code={groupsCode}>
-<div class="min-w-48">
-  <TableOfContents>
-    <TableOfContents.Title>On this page</TableOfContents.Title>
-    <TableOfContents.List>
-      <TableOfContents.Item active class="cursor-pointer">Overview</TableOfContents.Item>
-      <TableOfContents.Group label="Examples" href="#examples">
-        <TableOfContents.Item class="cursor-pointer">Basic example</TableOfContents.Item>
-        <TableOfContents.Item class="cursor-pointer">Advanced example</TableOfContents.Item>
-      </TableOfContents.Group>
-      <TableOfContents.Group label="Getting Started">
-        <TableOfContents.Item class="cursor-pointer">Installation</TableOfContents.Item>
-        <TableOfContents.Item class="cursor-pointer">Configuration</TableOfContents.Item>
-      </TableOfContents.Group>
-      <TableOfContents.Group label="API" href="#api-reference">
-        <TableOfContents.Item class="cursor-pointer">Props</TableOfContents.Item>
-        <TableOfContents.Item class="cursor-pointer">Events</TableOfContents.Item>
-      </TableOfContents.Group>
-    </TableOfContents.List>
-  </TableOfContents>
-</div>
-  
+  <TocGroups />
 </ComponentExample>
 
 <h3>Without title</h3>
@@ -412,19 +287,7 @@
   you don't need a heading.
 </p>
 <ComponentExample code={withoutTitleCode}>
-<div class="min-w-48">
-  <TableOfContents>
-    <TableOfContents.List>
-      {#each headings.slice(0, 3) as heading (heading)}
-        <TableOfContents.Item
-          active={heading === 'Introduction'}
-          class="cursor-pointer"
-        >{heading}</TableOfContents.Item>
-      {/each}
-    </TableOfContents.List>
-  </TableOfContents>
-</div>
-  
+  <TocWithoutTitle />
 </ComponentExample>
 
 <h3>Custom element</h3>
@@ -433,8 +296,8 @@
   link, or any element.
 </p>
 <Snippet code={customElementCode} lang="svelte" />
-<div class="not-prose component-example">
-  <div class="component-preview">
+<div class="not-prose component-example my-4">
+  <div class="component-preview flex min-h-[120px] flex-wrap items-center justify-center gap-2 rounded-lg border border-kumo-hairline bg-kumo-canvas p-6">
     <div class="min-w-48">
       <div class="space-y-3">
         <TableOfContents>

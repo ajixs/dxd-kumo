@@ -114,9 +114,11 @@ describe('Chart pages — structure', () => {
     });
   }
 
-  it('Charts landing page keeps its heading sequence', () => {
-    const actual = [...markupOf('ChartsDoc').matchAll(/<h([234])[^>]*>([\s\S]*?)<\/h\1>/g)].map((m) =>
-      m[2].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim()
+  it('Charts landing page keeps its heading sequence', async () => {
+    const { default: ChartsDoc } = await import('../src/lib/docs/ChartsDoc.svelte');
+    const { container } = render(ChartsDoc);
+    const actual = [...container.querySelectorAll('h2, h3, h4')].map((el) =>
+      el.textContent.replace(/\s+/g, ' ').trim()
     );
     expect(actual).toEqual(PAGES.ChartsDoc.headings);
   });

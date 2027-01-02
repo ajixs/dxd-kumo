@@ -115,10 +115,12 @@ describe('Pagination — page structure matches the reference', () => {
   it('the Unknown Totals snippet matches the live demo', () => {
     // Rule 4: shown code == running code. The snippet called `text` with a
     // destructured argument while the demo ignored it.
-    const snippet = DOC.slice(DOC.indexOf('const unknownTotalCode = `'));
-    const body = snippet.slice(0, snippet.indexOf('`;'));
+    const body = readFileSync(
+      join(ROOT, 'src/lib/docs/demos/pagination/UnknownTotals.svelte'),
+      'utf8'
+    );
     expect(body).toContain('text={({ page: current })');
-    expect(MARKUP).toContain('text={({ page: current })');
+    expect(MARKUP).toContain('<PaginationUnknownTotals />');
   });
 });
 

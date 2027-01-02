@@ -1,14 +1,29 @@
 <script>
-  import { onMount } from 'svelte';
+  import { onMount, tick } from 'svelte';
   import { NAV_STATIC, NAV_COMPONENTS, NAV_CHARTS, NAV_BLOCKS, AVAILABLE_PAGES } from './nav-data.js';
   let { current = 'loader', onNavigate, onSearch, onClose = undefined } = $props();
 
 
 
-  // Grup collapsible — Components terbuka default, sisanya tertutup.
-  let expandedComponents = $state(true);
-  let expandedCharts = $state(false);
-  let expandedBlocks = $state(false);
+  // Tekan default sesuai route aktif; route Charts/Blocks tetap auto-expand.
+  const startsWithGroup = (slug, group) => slug === group || slug.startsWith(`${group}/`);
+  let expandedComponents = $state(!startsWithGroup(current, 'charts') && !startsWithGroup(current, 'blocks'));
+  let expandedCharts = $state(startsWithGroup(current, 'charts'));
+  let expandedBlocks = $state(startsWithGroup(current, 'blocks'));
+
+  $effect(() => {
+    if (startsWithGroup(current, 'charts')) expandedCharts = true;
+    if (startsWithGroup(current, 'blocks')) expandedBlocks = true;
+  });
+
+  let navEl = $state(null);
+  $effect(() => {
+    const slug = current;
+    if (!slug) return;
+    tick().then(() => {
+      navEl?.querySelector('.nav-link.active')?.scrollIntoView?.({ block: 'nearest' });
+    });
+  });
 
   function isExpanded(key) {
     return key === 'components' ? expandedComponents : key === 'charts' ? expandedCharts : expandedBlocks;
@@ -53,7 +68,7 @@
   });
 </script>
 
-<nav class="sidenav" onscroll={saveScroll}>
+<nav class="sidenav" bind:this={navEl} onscroll={saveScroll}>
   <!-- Desktop spacer: upstream's panel starts with an empty
        `<div className="h-12 flex-none border-b border-kumo-hairline" />`, because
        the "Kumo" label is a separate fixed element above the panel. Without this

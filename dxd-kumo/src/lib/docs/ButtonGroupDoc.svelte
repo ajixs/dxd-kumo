@@ -1,12 +1,13 @@
 <script>
-  import Button from '../custom/Button.svelte';
-  import ButtonGroup from '../custom/ButtonGroup.svelte';
-  import DropdownMenu from '../custom/dropdown-compound.js';
-  import Icon from '../custom/Icon.svelte';
   import ComponentExample from './ComponentExample.svelte';
   import PropsTable from './PropsTable.svelte';
   import Snippet from './Snippet.svelte';
-  import { demoSnippet } from './button-group-snippets.js';
+  import ButtonGroupSplitButton from './demos/button-group/SplitButton.svelte';
+  import ButtonGroupSecondary from './demos/button-group/Secondary.svelte';
+  import ButtonGroupSizes from './demos/button-group/Sizes.svelte';
+  import demoSnippet from './demos/button-group/SplitButton.svelte?raw';
+  import secondaryCode from './demos/button-group/Secondary.svelte?raw';
+  import sizesCode from './demos/button-group/Sizes.svelte?raw';
 
   const barrelCode = `import { ButtonGroup } from '@dxd/kumo';`;
   const granularCode = `import { ButtonGroup } from '@dxd/kumo/components/button-group';`;
@@ -16,106 +17,13 @@
   const heroCode = demoSnippet;
   const usageCode = demoSnippet;
   const splitCode = demoSnippet;
-
-  const secondaryCode = `<script>
-  import { Button, ButtonGroup, DropdownMenu, Icon } from '@dxd/kumo';
-<\/script>
-
-<ButtonGroup aria-label="Save">
-  <Button variant="secondary">Save</Button>
-  <DropdownMenu.Root>
-    <DropdownMenu.Trigger>
-      {#snippet render(props)}
-        <Button {...props} variant="secondary" shape="square" aria-label="More save options">
-          <Icon name="caret-down" size={18} />
-        </Button>
-      {/snippet}
-    </DropdownMenu.Trigger>
-    <DropdownMenu.Content align="start" alignOffset={-55}>
-      <DropdownMenu.Item>Save as draft</DropdownMenu.Item>
-      <DropdownMenu.Item>Save and publish</DropdownMenu.Item>
-      <DropdownMenu.Item>Save a copy…</DropdownMenu.Item>
-    </DropdownMenu.Content>
-  </DropdownMenu.Root>
-</ButtonGroup>`;
-
-  const sizesCode = `<script>
-  import { Button, ButtonGroup, DropdownMenu, Icon } from '@dxd/kumo';
-<\/script>
-
-<div class="flex flex-wrap items-center gap-4">
-  <ButtonGroup aria-label="Deploy">
-    <Button size="sm" variant="primary">Deploy</Button>
-    <DropdownMenu.Root>
-      <DropdownMenu.Trigger>
-        {#snippet render(props)}
-          <Button {...props} size="sm" variant="primary" shape="square" aria-label="More deploy options">
-            <Icon name="caret-down" size={14} />
-          </Button>
-        {/snippet}
-      </DropdownMenu.Trigger>
-      <DropdownMenu.Content align="start" alignOffset={-55}>
-        <DropdownMenu.Item>Deploy to staging</DropdownMenu.Item>
-        <DropdownMenu.Item>Schedule deploy…</DropdownMenu.Item>
-      </DropdownMenu.Content>
-    </DropdownMenu.Root>
-  </ButtonGroup>
-  <ButtonGroup aria-label="Deploy">
-    <Button variant="primary">Deploy</Button>
-    <DropdownMenu.Root>
-      <DropdownMenu.Trigger>
-        {#snippet render(props)}
-          <Button {...props} variant="primary" shape="square" aria-label="More deploy options">
-            <Icon name="caret-down" size={18} />
-          </Button>
-        {/snippet}
-      </DropdownMenu.Trigger>
-      <DropdownMenu.Content align="start" alignOffset={-70}>
-        <DropdownMenu.Item>Deploy to staging</DropdownMenu.Item>
-        <DropdownMenu.Item>Schedule deploy…</DropdownMenu.Item>
-      </DropdownMenu.Content>
-    </DropdownMenu.Root>
-  </ButtonGroup>
-  <ButtonGroup aria-label="Deploy">
-    <Button size="lg" variant="primary">Deploy</Button>
-    <DropdownMenu.Root>
-      <DropdownMenu.Trigger>
-        {#snippet render(props)}
-          <Button {...props} size="lg" variant="primary" shape="square" aria-label="More deploy options">
-            <Icon name="caret-down" size={18} />
-          </Button>
-        {/snippet}
-      </DropdownMenu.Trigger>
-      <DropdownMenu.Content align="start" alignOffset={-78}>
-        <DropdownMenu.Item>Deploy to staging</DropdownMenu.Item>
-        <DropdownMenu.Item>Schedule deploy…</DropdownMenu.Item>
-      </DropdownMenu.Content>
-    </DropdownMenu.Root>
-  </ButtonGroup>
-</div>`;
 </script>
 
 <h1>Button Group</h1>
 <p>Joins a primary action and a dropdown trigger into a single split button.</p>
 
 <ComponentExample code={heroCode} controlled={false}>
-  <ButtonGroup aria-label="Deploy">
-    <Button variant="primary">Deploy</Button>
-    <DropdownMenu.Root>
-      <DropdownMenu.Trigger>
-        {#snippet render(props)}
-          <Button {...props} variant="primary" shape="square" aria-label="More deploy options">
-            <Icon name="caret-down" size={18} />
-          </Button>
-        {/snippet}
-      </DropdownMenu.Trigger>
-      <DropdownMenu.Content align="start" alignOffset={-69}>
-        <DropdownMenu.Item>Deploy to staging</DropdownMenu.Item>
-        <DropdownMenu.Item>Deploy and tail logs</DropdownMenu.Item>
-        <DropdownMenu.Item>Schedule deploy…</DropdownMenu.Item>
-      </DropdownMenu.Content>
-    </DropdownMenu.Root>
-  </ButtonGroup>
+  <ButtonGroupSplitButton />
 </ComponentExample>
 
 <h2>When to use</h2>
@@ -150,100 +58,19 @@
 <h3>Split button</h3>
 <p>A primary action joined with a dropdown trigger for secondary actions.</p>
 <ComponentExample code={splitCode} controlled={false}>
-  <ButtonGroup aria-label="Deploy">
-    <Button variant="primary">Deploy</Button>
-    <DropdownMenu.Root>
-      <DropdownMenu.Trigger>
-        {#snippet render(props)}
-          <Button {...props} variant="primary" shape="square" aria-label="More deploy options">
-            <Icon name="caret-down" size={18} />
-          </Button>
-        {/snippet}
-      </DropdownMenu.Trigger>
-      <DropdownMenu.Content align="start" alignOffset={-69}>
-        <DropdownMenu.Item>Deploy to staging</DropdownMenu.Item>
-        <DropdownMenu.Item>Deploy and tail logs</DropdownMenu.Item>
-        <DropdownMenu.Item>Schedule deploy…</DropdownMenu.Item>
-      </DropdownMenu.Content>
-    </DropdownMenu.Root>
-  </ButtonGroup>
+  <ButtonGroupSplitButton />
 </ComponentExample>
 
 <h3>Secondary</h3>
 <p>Split buttons work with any button variant.</p>
 <ComponentExample code={secondaryCode} controlled={false}>
-  <ButtonGroup aria-label="Save">
-    <Button variant="secondary">Save</Button>
-    <DropdownMenu.Root>
-      <DropdownMenu.Trigger>
-        {#snippet render(props)}
-          <Button {...props} variant="secondary" shape="square" aria-label="More save options">
-            <Icon name="caret-down" size={18} />
-          </Button>
-        {/snippet}
-      </DropdownMenu.Trigger>
-      <DropdownMenu.Content align="start" alignOffset={-55}>
-        <DropdownMenu.Item>Save as draft</DropdownMenu.Item>
-        <DropdownMenu.Item>Save and publish</DropdownMenu.Item>
-        <DropdownMenu.Item>Save a copy…</DropdownMenu.Item>
-      </DropdownMenu.Content>
-    </DropdownMenu.Root>
-  </ButtonGroup>
+  <ButtonGroupSecondary />
 </ComponentExample>
 
 <h3>Sizes</h3>
 <p>Match the <code>size</code> on both buttons to keep the split button aligned.</p>
 <ComponentExample code={sizesCode} controlled={false}>
-  <div class="flex flex-wrap items-center gap-4">
-    <ButtonGroup aria-label="Deploy">
-      <Button size="sm" variant="primary">Deploy</Button>
-      <DropdownMenu.Root>
-        <DropdownMenu.Trigger>
-          {#snippet render(props)}
-            <Button {...props} size="sm" variant="primary" shape="square" aria-label="More deploy options">
-              <Icon name="caret-down" size={14} />
-            </Button>
-          {/snippet}
-        </DropdownMenu.Trigger>
-        <DropdownMenu.Content align="start" alignOffset={-55}>
-          <DropdownMenu.Item>Deploy to staging</DropdownMenu.Item>
-          <DropdownMenu.Item>Schedule deploy…</DropdownMenu.Item>
-        </DropdownMenu.Content>
-      </DropdownMenu.Root>
-    </ButtonGroup>
-    <ButtonGroup aria-label="Deploy">
-      <Button variant="primary">Deploy</Button>
-      <DropdownMenu.Root>
-        <DropdownMenu.Trigger>
-          {#snippet render(props)}
-            <Button {...props} variant="primary" shape="square" aria-label="More deploy options">
-              <Icon name="caret-down" size={18} />
-            </Button>
-          {/snippet}
-        </DropdownMenu.Trigger>
-        <DropdownMenu.Content align="start" alignOffset={-70}>
-          <DropdownMenu.Item>Deploy to staging</DropdownMenu.Item>
-          <DropdownMenu.Item>Schedule deploy…</DropdownMenu.Item>
-        </DropdownMenu.Content>
-      </DropdownMenu.Root>
-    </ButtonGroup>
-    <ButtonGroup aria-label="Deploy">
-      <Button size="lg" variant="primary">Deploy</Button>
-      <DropdownMenu.Root>
-        <DropdownMenu.Trigger>
-          {#snippet render(props)}
-            <Button {...props} size="lg" variant="primary" shape="square" aria-label="More deploy options">
-              <Icon name="caret-down" size={18} />
-            </Button>
-          {/snippet}
-        </DropdownMenu.Trigger>
-        <DropdownMenu.Content align="start" alignOffset={-78}>
-          <DropdownMenu.Item>Deploy to staging</DropdownMenu.Item>
-          <DropdownMenu.Item>Schedule deploy…</DropdownMenu.Item>
-        </DropdownMenu.Content>
-      </DropdownMenu.Root>
-    </ButtonGroup>
-  </div>
+  <ButtonGroupSizes />
 </ComponentExample>
 
 <h2>API Reference</h2>

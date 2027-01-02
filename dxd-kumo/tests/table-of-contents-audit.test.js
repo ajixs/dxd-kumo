@@ -146,10 +146,15 @@ describe('TableOfContents — every demo exposes copyable code', () => {
   });
 
   it('the four previously code-less demos now use ComponentExample', () => {
-    for (const name of [
-      'interactiveCode', 'noActiveCode', 'groupsCode', 'withoutTitleCode',
-    ]) {
-      expect(DOC, `${name} missing`).toContain(`const ${name} =`);
+    const demos = {
+      interactiveCode: 'Interactive.svelte',
+      noActiveCode: 'NoActive.svelte',
+      groupsCode: 'Groups.svelte',
+      withoutTitleCode: 'WithoutTitle.svelte',
+    };
+    for (const [name, file] of Object.entries(demos)) {
+      const src = readFileSync(join(ROOT, 'src/lib/docs/demos/table-of-contents', file), 'utf8');
+      expect(src, `${name} demo missing`).toContain('<TableOfContents');
       expect(MARKUP, `${name} not wired to a demo`).toContain(`code={${name}}`);
     }
   });
@@ -191,6 +196,14 @@ describe('TableOfContents — behaviour', () => {
       examples[3].querySelectorAll('[aria-current="true"]').length,
       'the No active item demo should have no current item'
     ).toBe(0);
+  });
+
+  it('does not render anchors without href in the page demos', async () => {
+    const { default: Doc } = await import('../src/lib/docs/TableOfContentsDoc.svelte');
+    const { container } = render(Doc);
+    const bad = [...container.querySelectorAll('[data-kumo-part="item"]')]
+      .filter((item) => item.tagName === 'A' && !item.hasAttribute('href'));
+    expect(bad).toHaveLength(0);
   });
 
   it('a group with href renders a link, without href a plain title', async () => {

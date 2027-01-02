@@ -66,8 +66,11 @@ describe('LayerCard — page structure matches the reference', () => {
   });
 
   it('keeps the reference prose', () => {
+    const demoText = ['Hero.svelte', 'TestId.svelte']
+      .map((f) => readFileSync(join(ROOT, 'src/lib/docs/demos/layer-card', f), 'utf8'))
+      .join('\n');
     for (const phrase of ['Get started with Kumo', 'Next Steps', 'data-testid']) {
-      expect(MARKUP, `missing prose: ${phrase}`).toContain(phrase);
+      expect(demoText, `missing prose: ${phrase}`).toContain(phrase);
     }
   });
 });

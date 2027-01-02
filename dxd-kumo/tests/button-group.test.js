@@ -1,4 +1,5 @@
 import { cleanup, fireEvent, render } from '@testing-library/svelte';
+import { waitFor } from '@testing-library/dom';
 import { readFileSync } from 'node:fs';
 import { createRawSnippet } from 'svelte';
 import { afterEach, describe, expect, it } from 'vitest';
@@ -209,8 +210,9 @@ describe('ButtonGroup documentation page', () => {
     expect(container.querySelectorAll('[role="group"]')).not.toHaveLength(0);
   });
 
-  it('renders the API Reference table with Svelte-native props', () => {
+  it('renders the API Reference table with Svelte-native props', async () => {
     const { container } = render(ButtonGroupDoc);
+    await waitFor(() => expect(container.querySelector('table')).not.toBeNull());
 
     expect(container.querySelector('table')).not.toBeNull();
     expect(container.textContent).not.toContain('ReactNode');
@@ -380,11 +382,16 @@ describe('ButtonGroup split-button docs parity', () => {
   });
 
   it('documents the Secondary and Sizes examples as real DropdownMenu compositions', () => {
-    // Read the docs source: the copied snippet for these two sections must be
+    // Read the demo files: the copied snippet for these two sections must be
     // the same DropdownMenu composition that renders, not an inert Button pair.
-    const source = readFileSync(`${process.cwd()}/src/lib/docs/ButtonGroupDoc.svelte`, 'utf8');
-    const secondary = source.slice(source.indexOf('const secondaryCode'), source.indexOf('const sizesCode'));
-    const sizes = source.slice(source.indexOf('const sizesCode'), source.indexOf('</script>'));
+    const secondary = readFileSync(
+      `${process.cwd()}/src/lib/docs/demos/button-group/Secondary.svelte`,
+      'utf8'
+    );
+    const sizes = readFileSync(
+      `${process.cwd()}/src/lib/docs/demos/button-group/Sizes.svelte`,
+      'utf8'
+    );
 
     expect(secondary).toContain('<DropdownMenu.Trigger>');
     expect(sizes.split('<DropdownMenu.Trigger>').length - 1).toBe(3);

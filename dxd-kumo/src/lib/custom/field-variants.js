@@ -35,9 +35,9 @@ export function fieldVariants({ controlFirst = false } = {}) {
     'has-[[role=switch]]:grid-cols-[auto_1fr] has-[[role=switch]]:items-center',
 
     controlFirst && [
-      'has-[input[type=checkbox]]:flex has-[input[type=checkbox]]:flex-row-reverse has-[input[type=checkbox]]:flex-wrap has-[input[type=checkbox]]:items-center',
-      'has-[[role=switch]]:flex has-[[role=switch]]:flex-row-reverse has-[[role=switch]]:flex-wrap has-[[role=switch]]:items-center',
-      '[&>label]:flex-1',
+      'has-[input[type=checkbox]]:flex has-[input[type=checkbox]]:flex-row-reverse has-[input[type=checkbox]]:flex-wrap has-[input[type=checkbox]]:items-center has-[input[type=checkbox]]:justify-end',
+      'has-[[role=switch]]:flex has-[[role=switch]]:flex-row-reverse has-[[role=switch]]:flex-wrap has-[[role=switch]]:items-center has-[[role=switch]]:justify-end',
+      '[&>label]:max-w-fit [&>label]:flex-1',
     ],
   );
 }

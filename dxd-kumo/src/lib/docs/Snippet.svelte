@@ -10,18 +10,62 @@
   let timer;
   let editing = $state(false);
   let editDraft = $state('');
+  let root = $state(null);
+  let visible = $state(false);
 
   $effect(() => {
+    if (visible || !root) return;
+    let cancelled = false;
+    let idleId;
+    let timerId;
+    const schedule = () => {
+      const run = () => {
+        visible = true;
+      };
+      if (typeof requestIdleCallback === 'function') {
+        idleId = requestIdleCallback(run, { timeout: 1500 });
+      } else {
+        timerId = setTimeout(run, 0);
+      }
+    };
+    if (typeof IntersectionObserver !== 'undefined') {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          if (!entries.some((entry) => entry.isIntersecting)) return;
+          observer.disconnect();
+          timerId = setTimeout(schedule, 250);
+        },
+        { rootMargin: '200px' },
+      );
+      observer.observe(root);
+      return () => {
+        cancelled = true;
+        observer.disconnect();
+        clearTimeout(timerId);
+        if (idleId !== undefined && typeof cancelIdleCallback === 'function') cancelIdleCallback(idleId);
+      };
+    }
+    schedule();
+    return () => {
+      cancelled = true;
+      clearTimeout(timerId);
+      if (idleId !== undefined && typeof cancelIdleCallback === 'function') cancelIdleCallback(idleId);
+    };
+  });
+
+  $effect(() => {
+    if (!visible) return;
     // Capture reactive props before the first await; Svelte only tracks synchronous reads.
     const source = code;
     const sourceLang = lang;
     let cancelled = false;
     (async () => {
       try {
-        const highlighter = await getCodeHighlighter();
+        const targetLang = CODE_LANG_MAP[sourceLang] ?? 'svelte';
+        const highlighter = await getCodeHighlighter(targetLang);
         if (cancelled) return;
         html = highlighter.codeToHtml(source, {
-          lang: CODE_LANG_MAP[sourceLang] ?? 'svelte',
+          lang: targetLang,
           themes: { light: 'github-light', dark: 'vesper' },
         });
       } catch (error) {
@@ -58,7 +102,7 @@
   }
 </script>
 
-<div class="not-prose snippet-block">
+<div class="not-prose snippet-block" bind:this={root}>
   {#if editable && editing}
     <textarea class="snippet-edit" value={editDraft} oninput={handleInput} rows={Math.min(24, Math.max(4, editDraft.split('\n').length + 1))} spellcheck="false"></textarea>
   {:else if html}

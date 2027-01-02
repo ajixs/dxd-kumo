@@ -1,245 +1,22 @@
 <script>
-  import { Autocomplete } from '../custom/index.js';
   import ComponentExample from './ComponentExample.svelte';
   import PropsTable from './PropsTable.svelte';
   import Snippet from './Snippet.svelte';
-
-  // Demo data — parity AutocompleteDemo.tsx upstream.
-  const fruits = [
-    'Apple', 'Apricot', 'Avocado', 'Banana', 'Blackberry', 'Blueberry', 'Cantaloupe', 'Cherry', 'Coconut',
-    'Cranberry', 'Date', 'Dragon Fruit', 'Fig', 'Grape', 'Grapefruit', 'Guava', 'Honeydew', 'Kiwi', 'Lemon',
-    'Lime', 'Lychee', 'Mango', 'Nectarine', 'Orange', 'Papaya', 'Passion Fruit', 'Peach', 'Pear', 'Pineapple',
-    'Plum', 'Raspberry', 'Strawberry', 'Watermelon',
-  ];
-
-  // parity demos/data/languages.ts upstream
-  const languages = [
-    { value: 'en', label: 'English', emoji: '🇬🇧' },
-    { value: 'cs', label: 'Čeština', emoji: '🇨🇿' },
-    { value: 'de', label: 'Deutsch', emoji: '🇩🇪' },
-    { value: 'es', label: 'Español', emoji: '🇪🇸' },
-    { value: 'fr', label: 'Français', emoji: '🇫🇷' },
-    { value: 'it', label: 'Italiano', emoji: '🇮🇹' },
-    { value: 'pt-BR', label: 'Português (Brasil)', emoji: '🇧🇷' },
-    { value: 'pt-PT', label: 'Português (Portugal)', emoji: '🇵🇹' },
-    { value: 'sv', label: 'Svenska', emoji: '🇸🇪' },
-    { value: 'vi', label: 'Tiếng Việt', emoji: '🇻🇳' },
-    { value: 'tr', label: 'Türkçe', emoji: '🇹🇷' },
-    { value: 'ru', label: 'Русский', emoji: '🇷🇺' },
-    { value: 'ja', label: '日本語', emoji: '🇯🇵' },
-    { value: 'ko', label: '한국어', emoji: '🇰🇷' },
-    { value: 'zh-Hans', label: '简体中文', emoji: '🇨🇳' },
-    { value: 'zh-Hant', label: '繁體中文', emoji: '🇹🇼' },
-  ];
-
-  const countries = [
-    { code: 'us', label: 'United States' },
-    { code: 'gb', label: 'United Kingdom' },
-    { code: 'de', label: 'Germany' },
-    { code: 'fr', label: 'France' },
-    { code: 'jp', label: 'Japan' },
-    { code: 'cn', label: 'China' },
-    { code: 'in', label: 'India' },
-    { code: 'br', label: 'Brazil' },
-    { code: 'ca', label: 'Canada' },
-    { code: 'au', label: 'Australia' },
-    { code: 'mx', label: 'Mexico' },
-    { code: 'kr', label: 'South Korea' },
-    { code: 'it', label: 'Italy' },
-    { code: 'es', label: 'Spain' },
-    { code: 'nl', label: 'Netherlands' },
-    { code: 'se', label: 'Sweden' },
-    { code: 'no', label: 'Norway' },
-    { code: 'pl', label: 'Poland' },
-    { code: 'ar', label: 'Argentina' },
-    { code: 'za', label: 'South Africa' },
-  ];
-
-  const servers = [
-    {
-      value: 'North America',
-      items: [
-        { label: 'US East (Virginia)', value: 'us-east-1' },
-        { label: 'US West (Oregon)', value: 'us-west-2' },
-        { label: 'Canada (Central)', value: 'ca-central-1' },
-      ],
-    },
-    {
-      value: 'Europe',
-      items: [
-        { label: 'EU West (Ireland)', value: 'eu-west-1' },
-        { label: 'EU Central (Frankfurt)', value: 'eu-central-1' },
-        { label: 'EU North (Stockholm)', value: 'eu-north-1' },
-      ],
-    },
-    {
-      value: 'Asia Pacific',
-      items: [
-        { label: 'AP Southeast (Singapore)', value: 'ap-southeast-1' },
-        { label: 'AP Northeast (Tokyo)', value: 'ap-northeast-1' },
-        { label: 'AP South (Mumbai)', value: 'ap-south-1' },
-      ],
-    },
-  ];
+  import AutocompleteBasic from './demos/autocomplete/Basic.svelte';
+  import AutocompleteControlled from './demos/autocomplete/Controlled.svelte';
+  import AutocompleteWithField from './demos/autocomplete/WithField.svelte';
+  import AutocompleteErrorState from './demos/autocomplete/ErrorState.svelte';
+  import AutocompleteGrouped from './demos/autocomplete/Grouped.svelte';
+  import AutocompleteSizes from './demos/autocomplete/Sizes.svelte';
+  import basicCode from './demos/autocomplete/Basic.svelte?raw';
+  import controlledCode from './demos/autocomplete/Controlled.svelte?raw';
+  import withFieldCode from './demos/autocomplete/WithField.svelte?raw';
+  import errorCode from './demos/autocomplete/ErrorState.svelte?raw';
+  import groupedCode from './demos/autocomplete/Grouped.svelte?raw';
+  import sizesCode from './demos/autocomplete/Sizes.svelte?raw';
 
   const barrelCode = `import { Autocomplete } from '@dxd/kumo';`;
   const granularCode = `import { Autocomplete } from '@dxd/kumo/components/autocomplete';`;
-
-  const basicCode = `<script>
-  import { Autocomplete } from '@dxd/kumo';
-
-  const fruits = ['Apple', 'Apricot', 'Banana', 'Blueberry', 'Cherry'];
-<\/script>
-
-<Autocomplete items={fruits}>
-  <Autocomplete.InputGroup placeholder="Search fruits…" />
-  <Autocomplete.Content>
-    <Autocomplete.List />
-  </Autocomplete.Content>
-</Autocomplete>`;
-
-  const controlledCode = `<script>
-  import { Autocomplete } from '@dxd/kumo';
-
-  const fruits = ['Apple', 'Apricot', 'Banana', 'Blueberry', 'Cherry'];
-
-  let value = $state('');
-<\/script>
-
-<Autocomplete items={fruits} bind:value>
-  <Autocomplete.InputGroup placeholder="Type a fruit…" />
-  <Autocomplete.Content>
-    <Autocomplete.List />
-  </Autocomplete.Content>
-</Autocomplete>`;
-
-  const withFieldCode = `<script>
-  import { Autocomplete } from '@dxd/kumo';
-
-  const { contains } = Autocomplete.useFilter();
-  const filter = (item, query) => contains(item.label, query);
-
-  const languages = [
-    { value: 'en', label: 'English', emoji: '🇬🇧' },
-    { value: 'cs', label: 'Čeština', emoji: '🇨🇿' },
-    { value: 'ja', label: '日本語', emoji: '🇯🇵' },
-  ];
-<\/script>
-
-<Autocomplete
-  items={languages}
-  label="Language"
-  description="Start typing to filter languages"
-  {filter}
->
-  <Autocomplete.InputGroup placeholder="Search a language…" />
-  <Autocomplete.Content>
-    <Autocomplete.List>
-      {#snippet render(item)}
-        <Autocomplete.Item value={item}>{item.emoji} {item.label}</Autocomplete.Item>
-      {/snippet}
-    </Autocomplete.List>
-  </Autocomplete.Content>
-</Autocomplete>`;
-
-  const errorCode = `<script>
-  import { Autocomplete } from '@dxd/kumo';
-
-  const { contains } = Autocomplete.useFilter();
-  const filter = (item, query) => contains(item.label, query);
-
-  const countries = [
-    { code: 'us', label: 'United States' },
-    { code: 'gb', label: 'United Kingdom' },
-    { code: 'de', label: 'Germany' },
-  ];
-<\/script>
-
-<Autocomplete
-  items={countries}
-  label="Country"
-  error={{ message: 'Please enter a valid country', match: true }}
-  {filter}
->
-  <Autocomplete.InputGroup placeholder="Search countries…" />
-  <Autocomplete.Content>
-    <Autocomplete.List>
-      {#snippet render(item)}
-        <Autocomplete.Item value={item}>{item.label}</Autocomplete.Item>
-      {/snippet}
-    </Autocomplete.List>
-  </Autocomplete.Content>
-</Autocomplete>`;
-
-  const groupedCode = `<script>
-  import { Autocomplete } from '@dxd/kumo';
-
-  const servers = [
-    {
-      value: 'North America',
-      items: [
-        { label: 'US East (Virginia)', value: 'us-east-1' },
-        { label: 'US West (Oregon)', value: 'us-west-2' },
-      ],
-    },
-    {
-      value: 'Europe',
-      items: [
-        { label: 'EU West (Ireland)', value: 'eu-west-1' },
-      ],
-    },
-  ];
-<\/script>
-
-<Autocomplete items={servers}>
-  <Autocomplete.InputGroup placeholder="Select region…" />
-  <Autocomplete.Content>
-    <Autocomplete.List>
-      {#each servers as group (group.value)}
-        <Autocomplete.Group items={group.items}>
-          <Autocomplete.GroupLabel>{group.value}</Autocomplete.GroupLabel>
-          <Autocomplete.Collection>
-            {#snippet render(item)}
-              <Autocomplete.Item value={item}>{item.label}</Autocomplete.Item>
-            {/snippet}
-          </Autocomplete.Collection>
-        </Autocomplete.Group>
-      {/each}
-    </Autocomplete.List>
-  </Autocomplete.Content>
-</Autocomplete>`;
-
-  const sizesCode = `<script>
-  import { Autocomplete } from '@dxd/kumo';
-
-  const fruits = ['Apple', 'Apricot', 'Banana', 'Blueberry', 'Cherry'];
-<\/script>
-
-<Autocomplete items={fruits.slice(0, 10)}>
-  <Autocomplete.InputGroup size="xs" placeholder="xs" />
-  <Autocomplete.Content>
-    <Autocomplete.List />
-  </Autocomplete.Content>
-</Autocomplete>
-<Autocomplete items={fruits.slice(0, 10)}>
-  <Autocomplete.InputGroup size="sm" placeholder="sm" />
-  <Autocomplete.Content>
-    <Autocomplete.List />
-  </Autocomplete.Content>
-</Autocomplete>
-<Autocomplete items={fruits.slice(0, 10)}>
-  <Autocomplete.InputGroup size="base" placeholder="base (default)" />
-  <Autocomplete.Content>
-    <Autocomplete.List />
-  </Autocomplete.Content>
-</Autocomplete>
-<Autocomplete items={fruits.slice(0, 10)}>
-  <Autocomplete.InputGroup size="lg" placeholder="lg" />
-  <Autocomplete.Content>
-    <Autocomplete.List />
-  </Autocomplete.Content>
-</Autocomplete>`;
-
   const filteringCode = `<script>
   import { Autocomplete } from '@dxd/kumo';
 
@@ -279,37 +56,15 @@
     <Autocomplete.List />
   </Autocomplete.Content>
 </Autocomplete>`;
-
-  // Per-demo state (not shared across demos).
-  let controlledValue = $state('');
-  let withFieldValue = $state('');
-  let errorValue = $state('');
-  let groupedValue = $state('');
-  let sizeValueXs = $state('');
-  let sizeValueSm = $state('');
-  let sizeValueBase = $state('');
-  let sizeValueLg = $state('');
-
-  // Upstream demos use `Autocomplete.useFilter()` so object-item filtering keeps
-  // the built-in case- AND accent-insensitive matching (Intl.Collator semantics).
-  // A plain toLowerCase().includes() is NOT equivalent: it fails
-  // "cestina" -> "Čeština", which the languages list is full of.
-  const { contains } = Autocomplete.useFilter();
-  const languageFilter = (item, query) => contains(item.label, query);
-  const countryFilter = (item, query) => contains(item.label, query);
 </script>
+
 
 <h1>Autocomplete</h1>
 <p>A free-form text input with an optional filtered suggestion list. Unlike Combobox, the value is not constrained to the items list.</p>
 
 <!-- Hero (upstream autocomplete.mdx renders AutocompleteDemo at the top, no heading) -->
 <ComponentExample code={basicCode}>
-  <Autocomplete items={fruits}>
-    <Autocomplete.InputGroup placeholder="Search fruits…" />
-    <Autocomplete.Content>
-      <Autocomplete.List />
-    </Autocomplete.Content>
-  </Autocomplete>
+  <AutocompleteBasic />
 </ComponentExample>
 
 <h2>Installation</h2>
@@ -328,90 +83,25 @@
 <h2>Controlled</h2>
 <p>Pass <code>value</code> and <code>onValueChange</code> for controlled usage.</p>
 <ComponentExample code={controlledCode}>
-  <div class="flex w-80 flex-col gap-3">
-    <Autocomplete
-      items={fruits}
-      bind:value={controlledValue}
-    >
-      <Autocomplete.InputGroup placeholder="Type a fruit…" />
-      <Autocomplete.Content>
-        <Autocomplete.List />
-      </Autocomplete.Content>
-    </Autocomplete>
-    {#if controlledValue}
-      <p class="text-sm text-kumo-subtle">
-        Value: <span class="font-medium text-kumo-default">{controlledValue}</span>
-      </p>
-    {/if}
-  </div>
+  <AutocompleteControlled />
 </ComponentExample>
 
 <h2>With Field</h2>
 <p>Add <code>label</code>, <code>description</code>, and <code>required</code> to enable the built-in Field wrapper.</p>
 <ComponentExample code={withFieldCode}>
-  <div class="w-80">
-    <Autocomplete
-      items={languages}
-      bind:value={withFieldValue}
-      label="Language"
-      description="Start typing to filter languages"
-      filter={languageFilter}
-    >
-      <Autocomplete.InputGroup placeholder="Search a language…" />
-      <Autocomplete.Content>
-        <Autocomplete.List>
-          {#snippet render(item)}
-            <Autocomplete.Item value={item}>{item.emoji} {item.label}</Autocomplete.Item>
-          {/snippet}
-        </Autocomplete.List>
-      </Autocomplete.Content>
-    </Autocomplete>
-  </div>
+  <AutocompleteWithField />
 </ComponentExample>
 
 <h2>Error State</h2>
 <p>Display validation errors with the <code>error</code> prop.</p>
 <ComponentExample code={errorCode}>
-  <div class="w-80">
-    <Autocomplete
-      items={countries}
-      bind:value={errorValue}
-      label="Country"
-      error={{ message: 'Please enter a valid country', match: true }}
-      filter={countryFilter}
-    >
-      <Autocomplete.InputGroup placeholder="Search countries…" />
-      <Autocomplete.Content>
-        <Autocomplete.List>
-          {#snippet render(item)}
-            <Autocomplete.Item value={item}>{item.label}</Autocomplete.Item>
-          {/snippet}
-        </Autocomplete.List>
-      </Autocomplete.Content>
-    </Autocomplete>
-  </div>
+  <AutocompleteErrorState />
 </ComponentExample>
 
 <h2>Grouped</h2>
 <p>Group items into categories using <code>Autocomplete.Group</code> and <code>Autocomplete.GroupLabel</code>.</p>
 <ComponentExample code={groupedCode}>
-  <Autocomplete items={servers} bind:value={groupedValue}>
-    <Autocomplete.InputGroup placeholder="Select region…" />
-    <Autocomplete.Content>
-      <Autocomplete.List>
-        {#each servers as group (group.value)}
-          <Autocomplete.Group items={group.items}>
-            <Autocomplete.GroupLabel>{group.value}</Autocomplete.GroupLabel>
-            <Autocomplete.Collection>
-              {#snippet render(item)}
-                <Autocomplete.Item value={item}>{item.label}</Autocomplete.Item>
-              {/snippet}
-            </Autocomplete.Collection>
-          </Autocomplete.Group>
-        {/each}
-      </Autocomplete.List>
-    </Autocomplete.Content>
-  </Autocomplete>
+  <AutocompleteGrouped />
 </ComponentExample>
 
 <h2>Sizes</h2>
@@ -421,32 +111,7 @@
   (default), and <code>lg</code>.
 </p>
 <ComponentExample code={sizesCode}>
-  <div class="flex flex-wrap items-center gap-4">
-    <Autocomplete bind:value={sizeValueXs} items={fruits.slice(0, 10)}>
-      <Autocomplete.InputGroup size="xs" placeholder="xs" />
-      <Autocomplete.Content>
-        <Autocomplete.List />
-      </Autocomplete.Content>
-    </Autocomplete>
-    <Autocomplete bind:value={sizeValueSm} items={fruits.slice(0, 10)}>
-      <Autocomplete.InputGroup size="sm" placeholder="sm" />
-      <Autocomplete.Content>
-        <Autocomplete.List />
-      </Autocomplete.Content>
-    </Autocomplete>
-    <Autocomplete bind:value={sizeValueBase} items={fruits.slice(0, 10)}>
-      <Autocomplete.InputGroup size="base" placeholder="base (default)" />
-      <Autocomplete.Content>
-        <Autocomplete.List />
-      </Autocomplete.Content>
-    </Autocomplete>
-    <Autocomplete bind:value={sizeValueLg} items={fruits.slice(0, 10)}>
-      <Autocomplete.InputGroup size="lg" placeholder="lg" />
-      <Autocomplete.Content>
-        <Autocomplete.List />
-      </Autocomplete.Content>
-    </Autocomplete>
-  </div>
+  <AutocompleteSizes />
 </ComponentExample>
 
 <h2>Filtering</h2>

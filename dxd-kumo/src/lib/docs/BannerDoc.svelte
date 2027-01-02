@@ -1,11 +1,31 @@
 <script>
-  import Banner from '../custom/banner-compound.js';
-  import Link from '../custom/link-compound.js';
-  import Icon from '../custom/Icon.svelte';
-  import Text from '../custom/Text.svelte';
   import ComponentExample from './ComponentExample.svelte';
   import PropsTable from './PropsTable.svelte';
   import Snippet from './Snippet.svelte';
+  import BannerHero from './demos/banner/Hero.svelte';
+  import BannerDefault from './demos/banner/Default.svelte';
+  import BannerAlert from './demos/banner/Alert.svelte';
+  import BannerError from './demos/banner/Error.svelte';
+  import BannerSecondary from './demos/banner/Secondary.svelte';
+  import BannerWithIcon from './demos/banner/WithIcon.svelte';
+  import BannerWithAction from './demos/banner/WithAction.svelte';
+  import BannerWithMultipleActions from './demos/banner/WithMultipleActions.svelte';
+  import BannerCompactLink from './demos/banner/CompactLink.svelte';
+  import BannerCompactCta from './demos/banner/CompactCta.svelte';
+  import BannerCompactWithoutAction from './demos/banner/CompactWithoutAction.svelte';
+  import BannerCustomContent from './demos/banner/CustomContent.svelte';
+  import heroCode from './demos/banner/Hero.svelte?raw';
+  import defaultCode from './demos/banner/Default.svelte?raw';
+  import alertCode from './demos/banner/Alert.svelte?raw';
+  import errorCode from './demos/banner/Error.svelte?raw';
+  import secondaryCode from './demos/banner/Secondary.svelte?raw';
+  import withIconCode from './demos/banner/WithIcon.svelte?raw';
+  import withActionCode from './demos/banner/WithAction.svelte?raw';
+  import withActionsCode from './demos/banner/WithMultipleActions.svelte?raw';
+  import compactCode from './demos/banner/CompactLink.svelte?raw';
+  import compactWithCtaCode from './demos/banner/CompactCta.svelte?raw';
+  import compactWithoutActionCode from './demos/banner/CompactWithoutAction.svelte?raw';
+  import customContentCode from './demos/banner/CustomContent.svelte?raw';
 
   const barrelCode = `import { Banner } from '@dxd/kumo';`;
   const granularCode = `import { Banner } from '@dxd/kumo/components/banner';`;
@@ -26,163 +46,24 @@
   {#snippet icon()}<Icon name="info" />{/snippet}
 </Banner>`;
 
-  const variantsCode = `<script>
-  ${IMPORT_BANNER}
-  ${IMPORT_ICON}
-<\/script>
 
-<Banner title="Update available" description="A new version is ready to install.">
-  {#snippet icon()}<Icon name="info" />{/snippet}
-</Banner>
-<Banner variant="alert" title="Session expiring" description="Your session will expire in 5 minutes.">
-  {#snippet icon()}<Icon name="warning" />{/snippet}
-</Banner>
-<Banner variant="error" title="Save failed" description="We couldn't save your changes. Please try again.">
-  {#snippet icon()}<Icon name="warning-circle" />{/snippet}
-</Banner>
-<Banner variant="secondary" title="Maintenance scheduled" description="This service will be unavailable for 10 minutes.">
-  {#snippet icon()}<Icon name="info" />{/snippet}
-</Banner>`;
 
-  const alertCode = `<script>
-  ${IMPORT_BANNER}
-  ${IMPORT_ICON}
-<\/script>
 
-<Banner variant="alert" title="Session expiring" description="Your session will expire in 5 minutes.">
-  {#snippet icon()}<Icon name="warning" />{/snippet}
-</Banner>`;
 
-  const errorCode = `<script>
-  ${IMPORT_BANNER}
-  ${IMPORT_ICON}
-<\/script>
 
-<Banner variant="error" title="Save failed" description="We couldn't save your changes. Please try again.">
-  {#snippet icon()}<Icon name="warning-circle" />{/snippet}
-</Banner>`;
 
-  const secondaryCode = `<script>
-  ${IMPORT_BANNER}
-  ${IMPORT_ICON}
-<\/script>
 
-<Banner variant="secondary" title="Maintenance scheduled" description="This service will be unavailable for 10 minutes.">
-  {#snippet icon()}<Icon name="info" />{/snippet}
-</Banner>`;
 
-  const withIconCode = `<script>
-  ${IMPORT_BANNER}
-  ${IMPORT_ICON}
-<\/script>
 
-<Banner variant="alert" title="Review required" description="Please review your billing information before proceeding.">
-  {#snippet icon()}<Icon name="warning" />{/snippet}
-</Banner>`;
 
-  const withActionCode = `<script>
-  ${IMPORT_BANNER}
-  ${IMPORT_ICON}
-<\/script>
-
-<Banner title="Update available" description="A new version is ready to install.">
-  {#snippet icon()}<Icon name="info" />{/snippet}
-  {#snippet action()}
-    <Banner.Action>Update</Banner.Action>
-    <Banner.Action variant="ghost" aria-label="Dismiss">
-      {#snippet icon()}<Icon name="x" />{/snippet}
-    </Banner.Action>
-  {/snippet}
-</Banner>`;
-
-  const withActionsCode = `<script>
-  ${IMPORT_BANNER}
-  ${IMPORT_ICON}
-<\/script>
-
-<Banner variant="error" title="Your account is 90 days past due." description="Pay now to avoid interruption.">
-  {#snippet icon()}<Icon name="warning" />{/snippet}
-  {#snippet action()}
-    <Banner.Action>Pay now</Banner.Action>
-    <Banner.Action variant="secondary">Go to billing</Banner.Action>
-  {/snippet}
-</Banner>`;
-
-  const compactCode = `<script>
-  ${IMPORT_BANNER}
-  ${IMPORT_LINK}
-<\/script>
-
-<Banner
-  size="sm"
-  description="A DNS record for puppies.cloudflare.dev already exists in this zone."
->
-  {#snippet action()}
-    <Link href="#">Manage DNS for puppies.cloudflare.dev</Link>
-  {/snippet}
-</Banner>`;
-
-  const compactWithCtaCode = `<script>
-  ${IMPORT_BANNER}
-  ${IMPORT_ICON}
-<\/script>
-
-<Banner
-  size="sm"
-  description="A DNS record for puppies.cloudflare.dev already exists in this zone."
->
-  {#snippet action()}
-    <Banner.Action>Manage DNS</Banner.Action>
-    <Banner.Action variant="ghost">
-      {#snippet icon()}<Icon name="x" />{/snippet}
-    </Banner.Action>
-  {/snippet}
-</Banner>`;
-
-  const compactWithoutActionCode = `<script>
-  ${IMPORT_BANNER}
-<\/script>
-
-<Banner
-  size="sm"
-  description="A DNS record for puppies.cloudflare.dev already exists in this zone."
-/>`;
-
-  const customContentCode = `<script>
-  ${IMPORT_BANNER}
-  ${IMPORT_ICON}
-  ${IMPORT_TEXT}
-<\/script>
-
-<Banner title="Custom content supported">
-  {#snippet icon()}<Icon name="info" />{/snippet}
-  {#snippet description()}
-    <Text class="text-inherit">
-      This banner supports <strong>custom content</strong> with Text.
-    </Text>
-  {/snippet}
-</Banner>`;
 </script>
 
 <h1>Banner</h1>
 <p>Displays contextual inline messages for informational, alert, or error states.</p>
 
 <!-- Hero: all variants -->
-<ComponentExample code={variantsCode} controlled>
-  <div class="w-full space-y-3">
-    <Banner title="Update available" description="A new version is ready to install.">
-      {#snippet icon()}<Icon name="info" />{/snippet}
-    </Banner>
-    <Banner variant="alert" title="Session expiring" description="Your session will expire in 5 minutes.">
-      {#snippet icon()}<Icon name="warning" />{/snippet}
-    </Banner>
-    <Banner variant="error" title="Save failed" description="We couldn't save your changes. Please try again.">
-      {#snippet icon()}<Icon name="warning-circle" />{/snippet}
-    </Banner>
-    <Banner variant="secondary" title="Maintenance scheduled" description="This service will be unavailable for 10 minutes.">
-      {#snippet icon()}<Icon name="info" />{/snippet}
-    </Banner>
-  </div>
+<ComponentExample code={heroCode}>
+  <BannerHero />
 </ComponentExample>
 
 <h2>Installation</h2>
@@ -198,95 +79,40 @@
 
 <h3>Variants</h3>
 <h4>Default</h4>
-<ComponentExample code={variantsCode} controlled>
-  <Banner title="Update available" description="A new version is ready to install.">
-    {#snippet icon()}<Icon name="info" />{/snippet}
-  </Banner>
+<ComponentExample code={defaultCode}>
+  <BannerDefault />
 </ComponentExample>
 
 <h4>Alert</h4>
-<ComponentExample code={alertCode} controlled>
-  <Banner variant="alert" title="Session expiring" description="Your session will expire in 5 minutes.">
-    {#snippet icon()}<Icon name="warning" />{/snippet}
-  </Banner>
+<ComponentExample code={alertCode}>
+  <BannerAlert />
 </ComponentExample>
 
 <h4>Error</h4>
-<ComponentExample code={errorCode} controlled>
-  <Banner variant="error" title="Save failed" description="We couldn't save your changes. Please try again.">
-    {#snippet icon()}<Icon name="warning-circle" />{/snippet}
-  </Banner>
+<ComponentExample code={errorCode}>
+  <BannerError />
 </ComponentExample>
 
 <h4>Secondary</h4>
-<ComponentExample code={secondaryCode} controlled>
-  <Banner variant="secondary" title="Maintenance scheduled" description="This service will be unavailable for 10 minutes.">
-    {#snippet icon()}<Icon name="info" />{/snippet}
-  </Banner>
+<ComponentExample code={secondaryCode}>
+  <BannerSecondary />
 </ComponentExample>
 
 <h3>With icon</h3>
-<ComponentExample code={withIconCode} controlled>
-  <Banner variant="alert" title="Review required" description="Please review your billing information before proceeding.">
-    {#snippet icon()}<Icon name="warning" />{/snippet}
-  </Banner>
+<ComponentExample code={withIconCode}>
+  <BannerWithIcon />
 </ComponentExample>
 
 <h3>With action</h3>
-<ComponentExample code={withActionCode} controlled>
-  <div class="w-full space-y-3">
-    <Banner title="Update available" description="A new version is ready to install.">
-      {#snippet icon()}<Icon name="info" />{/snippet}
-      {#snippet action()}
-        <Banner.Action>Update</Banner.Action>
-        <Banner.Action variant="ghost" aria-label="Dismiss">
-          {#snippet icon()}<Icon name="x" />{/snippet}
-        </Banner.Action>
-      {/snippet}
-    </Banner>
-    <Banner variant="error" title="Save failed" description="We couldn't save your changes. Please try again.">
-      {#snippet icon()}<Icon name="warning-circle" />{/snippet}
-      {#snippet action()}
-        <Banner.Action>Retry</Banner.Action>
-        <Banner.Action variant="ghost" aria-label="Dismiss">
-          {#snippet icon()}<Icon name="x" />{/snippet}
-        </Banner.Action>
-      {/snippet}
-    </Banner>
-    <Banner variant="alert" title="Save failed" description="We couldn't save your changes. Please try again.">
-      {#snippet icon()}<Icon name="warning-circle" />{/snippet}
-      {#snippet action()}
-        <Banner.Action>Retry</Banner.Action>
-        <Banner.Action variant="ghost" aria-label="Dismiss">
-          {#snippet icon()}<Icon name="x" />{/snippet}
-        </Banner.Action>
-      {/snippet}
-    </Banner>
-    <Banner variant="secondary" title="Save failed" description="We couldn't save your changes. Please try again.">
-      {#snippet icon()}<Icon name="warning-circle" />{/snippet}
-      {#snippet action()}
-        <Banner.Action>Retry</Banner.Action>
-        <Banner.Action variant="ghost" aria-label="Dismiss">
-          {#snippet icon()}<Icon name="x" />{/snippet}
-        </Banner.Action>
-      {/snippet}
-    </Banner>
-  </div>
+<ComponentExample code={withActionCode}>
+  <BannerWithAction />
 </ComponentExample>
 
 <h3>With multiple actions</h3>
 <!-- overflow-x-auto: two CTAs cannot fit beside the text on a 320px viewport,
      so this demo scrolls horizontally instead of overflowing the page. -->
-<ComponentExample code={withActionsCode} controlled>
-  <div class="w-full space-y-3 overflow-x-auto">
-    <Banner variant="error" title="Your account is 90 days past due." description="Pay now to avoid interruption.">
-      {#snippet icon()}<Icon name="warning" />{/snippet}
-      {#snippet action()}
-        <Banner.Action>Pay now</Banner.Action>
-        <Banner.Action variant="secondary">Go to billing</Banner.Action>
-      {/snippet}
-    </Banner>
-  </div>
+<ComponentExample code={withActionsCode}>
+  <BannerWithMultipleActions />
 </ComponentExample>
 
 <h3>Compact size</h3>
@@ -298,50 +124,23 @@
 </p>
 
 <h4>With inline link</h4>
-<ComponentExample code={compactCode} controlled>
-  <Banner
-    size="sm"
-    description="A DNS record for puppies.cloudflare.dev already exists in this zone."
-  >
-    {#snippet action()}
-      <Link href="#">Manage DNS for puppies.cloudflare.dev</Link>
-    {/snippet}
-  </Banner>
+<ComponentExample code={compactCode}>
+  <BannerCompactLink />
 </ComponentExample>
 
 <h4>With CTA</h4>
-<ComponentExample code={compactWithCtaCode} controlled>
-  <Banner
-    size="sm"
-    description="A DNS record for puppies.cloudflare.dev already exists in this zone."
-  >
-    {#snippet action()}
-      <Banner.Action>Manage DNS</Banner.Action>
-      <Banner.Action variant="ghost">
-        <Icon name="x" />
-      </Banner.Action>
-    {/snippet}
-  </Banner>
+<ComponentExample code={compactWithCtaCode}>
+  <BannerCompactCta />
 </ComponentExample>
 
 <h4>Without action</h4>
-<ComponentExample code={compactWithoutActionCode} controlled>
-  <Banner
-    size="sm"
-    description="A DNS record for puppies.cloudflare.dev already exists in this zone."
-  />
+<ComponentExample code={compactWithoutActionCode}>
+  <BannerCompactWithoutAction />
 </ComponentExample>
 
 <h3>Custom content</h3>
-<ComponentExample code={customContentCode} controlled>
-  <Banner title="Custom content supported">
-    {#snippet icon()}<Icon name="info" />{/snippet}
-    {#snippet description()}
-      <Text class="text-inherit">
-        This banner supports <strong>custom content</strong> with Text.
-      </Text>
-    {/snippet}
-  </Banner>
+<ComponentExample code={customContentCode}>
+  <BannerCustomContent />
 </ComponentExample>
 
 <!--

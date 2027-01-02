@@ -1,6 +1,6 @@
 import { describe, it, expect, afterEach } from 'vitest';
 import { cleanup, render } from '@testing-library/svelte';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 /**
@@ -57,7 +57,7 @@ afterEach(cleanup);
 const ROOT = process.cwd();
 const DOC = readFileSync(join(ROOT, 'src/lib/docs/IconDoc.svelte'), 'utf8');
 const MARKUP = DOC.slice(DOC.lastIndexOf('</script>') + '</script>'.length);
-const REGISTRY = readFileSync(join(ROOT, 'src/lib/docs/component-registry.js'), 'utf8');
+const ICON_REGISTRY = readFileSync(join(ROOT, 'src/lib/docs/registry/icon.js'), 'utf8');
 const SRC = readFileSync(join(ROOT, 'src/lib/custom/Icon.svelte'), 'utf8');
 
 describe('Icon — page structure', () => {
@@ -97,10 +97,8 @@ describe('Icon — page structure', () => {
   });
 
   it('no registry description is left in Indonesian', () => {
-    const iconEntry = REGISTRY.slice(REGISTRY.indexOf('  Icon: {'));
-    const block = iconEntry.slice(0, iconEntry.indexOf('\n  },'));
     for (const word of ['Nama ikon', 'Ukuran ikon', 'Warna semantik', 'Kelas CSS', 'Lihat grid']) {
-      expect(block, `Indonesian text left: ${word}`).not.toContain(word);
+      expect(ICON_REGISTRY, `Indonesian text left: ${word}`).not.toContain(word);
     }
   });
 });
@@ -114,9 +112,7 @@ describe('Icon — the count is real and cannot go stale', () => {
   });
 
   it('the registry states no number at all', () => {
-    const iconEntry = REGISTRY.slice(REGISTRY.indexOf('  Icon: {'));
-    const block = iconEntry.slice(0, iconEntry.indexOf('\n  },'));
-    expect(block).not.toMatch(/\b\d+ icons?\b/);
+    expect(ICON_REGISTRY).not.toMatch(/\b\d+ icons?\b/);
   });
 
   it('ICON_PATHS really holds the number the page shows', async () => {
@@ -133,7 +129,13 @@ describe('Icon — the count is real and cannot go stale', () => {
 
   it('every icon name referenced in the demos exists', async () => {
     const { ICON_PATHS } = await import('../src/lib/custom/icon-paths.js');
-    const used = [...DOC.matchAll(/name="([a-z0-9-]+)"/g)].map((m) => m[1]);
+    const sources = [
+      DOC,
+      ...readdirSync(join(ROOT, 'src/lib/docs/demos/icon')).map((f) =>
+        readFileSync(join(ROOT, 'src/lib/docs/demos/icon', f), 'utf8')
+      ),
+    ];
+    const used = sources.flatMap((src) => [...src.matchAll(/name="([a-z0-9-]+)"/g)].map((m) => m[1]));
     const missing = [...new Set(used)].filter((n) => !(n in ICON_PATHS));
     expect(missing, `unknown icon names: ${missing.join(', ')}`).toEqual([]);
   });

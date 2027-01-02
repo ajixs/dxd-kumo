@@ -99,7 +99,7 @@ describe('Color / ChartPalette', () => {
     });
     const dark = ChartPalette.mapColors(true);
     expect(dark).toEqual({
-      area: '#2B2C31',
+      area: '#40424B',
       bubble: '#4290F0',
       scale: ['#26456C', '#2C68BE', '#4290F0', '#79AEF4', '#BBD6FA'],
     });

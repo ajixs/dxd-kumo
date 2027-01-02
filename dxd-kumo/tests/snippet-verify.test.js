@@ -111,7 +111,11 @@ describe.skipIf(!DOC)(`${DOC ?? 'no doc'} — snippets can be pasted and run`, (
           broken = true;
           continue;
         }
-        const used = [...new Set([...part.body.matchAll(/<([A-Z][\w]*)/g)].map((m) => m[1]))];
+        // Only markup after the script block uses components. Sample code inside
+        // a template literal can contain generics like `Promise<User>`, which a
+        // tag regex over the whole file mistakes for an unimported component.
+        const markup = part.body.slice(part.body.lastIndexOf('</script>') + '</script>'.length);
+        const used = [...new Set([...markup.matchAll(/<([A-Z][\w]*)/g)].map((m) => m[1]))];
         const imported = [...part.body.matchAll(/import\s+\{([^}]*)\}\s+from/g)].flatMap((m) =>
           m[1].split(',').map((x) => x.trim()).filter(Boolean)
         );

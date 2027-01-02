@@ -1,22 +1,14 @@
 <script>
-  import Surface from '../custom/Surface.svelte';
   import ComponentExample from './ComponentExample.svelte';
   import PropsTable from './PropsTable.svelte';
   import Snippet from './Snippet.svelte';
+  import SurfaceBasicUsage from './demos/surface/BasicUsage.svelte';
+  import SurfaceColorVariants from './demos/surface/ColorVariants.svelte';
+  import usageCode from './demos/surface/BasicUsage.svelte?raw';
+  import colorsCode from './demos/surface/ColorVariants.svelte?raw';
 
   const barrelCode = `import { Surface } from '@dxd/kumo';`;
   const granularCode = `import { Surface } from '@dxd/kumo/components/surface';`;
-  const usageCode = `<script>
-  import { Surface } from '@dxd/kumo';
-<\/script>
-
-<Surface class="rounded-lg p-4">Card content</Surface>`;
-  const colorsCode = `<script>
-  import { Surface } from '@dxd/kumo';
-<\/script>
-
-<Surface color="primary" class="rounded-lg p-4">Primary</Surface>
-<Surface color="secondary" class="rounded-lg p-4">Secondary</Surface>`;
   const renderCode = `<script>
   import { Surface } from '@dxd/kumo';
 <\/script>
@@ -44,8 +36,8 @@
 <p>Single-layer card container. Deprecated — use <code>LayerCard</code> instead.</p>
 
 <h2>Basic Usage</h2>
-<ComponentExample code={usageCode} controlled>
-  <Surface class="rounded-lg p-4">Card content</Surface>
+<ComponentExample code={usageCode}>
+  <SurfaceBasicUsage />
 </ComponentExample>
 
 <h2>Installation</h2>
@@ -65,9 +57,8 @@
   <code>data-surface-color</code> attribute. Do not rely on <code>color</code>
   to change the background.
 </p>
-<ComponentExample code={colorsCode} controlled>
-  <Surface color="primary" class="rounded-lg p-4">Primary</Surface>
-  <Surface color="secondary" class="rounded-lg p-4">Secondary</Surface>
+<ComponentExample code={colorsCode}>
+  <SurfaceColorVariants />
 </ComponentExample>
 
 <h3>Custom element</h3>

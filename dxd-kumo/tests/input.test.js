@@ -6,6 +6,7 @@ import InputArea from '../src/lib/custom/InputArea.svelte';
 import InputBindingFixture from './fixtures/InputBindingFixture.svelte';
 import InputAreaBindingFixture from './fixtures/InputAreaBindingFixture.svelte';
 import { COMPONENT_REGISTRY } from '../src/lib/docs/component-registry.js';
+import { inputVariants } from '../src/lib/custom/input-variants.js';
 
 afterEach(() => {
   cleanup();
@@ -23,6 +24,13 @@ describe('Input Svelte-native parity', () => {
 
     expect(screen.getByTestId('input-value')).toHaveTextContent('updated');
     expect(onValueChange).toHaveBeenCalledWith('updated');
+  });
+
+  it('keeps the forced-colors outline when using a parent focus indicator', () => {
+    expect(inputVariants({ parentFocusIndicator: true })).toContain(
+      'has-focus-visible:outline-hidden'
+    );
+    expect(inputVariants()).not.toContain('has-focus-visible:outline-hidden');
   });
 
   it('does not reference the error id when an object error does not match', async () => {
@@ -184,7 +192,9 @@ describe('Input package and documentation parity', () => {
       'Accessibility',
     ]) expect(source).toContain(`>${heading}<`);
     expect(source).toContain('bind:value');
-    expect(source).toContain('{#snippet label()}');
+    expect(
+      readFileSync(`${process.cwd()}/src/lib/docs/demos/input-area/RichLabel.svelte`, 'utf8')
+    ).toContain('{#snippet label()}');
     expect(source).not.toContain('ReactNode');
     expect(source).not.toContain('className');
   });

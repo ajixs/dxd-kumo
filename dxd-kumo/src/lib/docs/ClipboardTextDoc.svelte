@@ -1,16 +1,24 @@
 <script>
-  import ClipboardText from '../custom/ClipboardText.svelte';
   import ComponentExample from './ComponentExample.svelte';
   import PropsTable from './PropsTable.svelte';
   import Snippet from './Snippet.svelte';
+  import ClipboardTextBasic from './demos/clipboard-text/Basic.svelte';
+  import ClipboardTextShortText from './demos/clipboard-text/ShortText.svelte';
+  import ClipboardTextApiKey from './demos/clipboard-text/ApiKey.svelte';
+  import ClipboardTextMaskedValue from './demos/clipboard-text/MaskedValue.svelte';
+  import ClipboardTextAlternateText from './demos/clipboard-text/AlternateText.svelte';
+  import ClipboardTextLongText from './demos/clipboard-text/LongText.svelte';
+  import ClipboardTextWithTooltip from './demos/clipboard-text/WithTooltip.svelte';
+  import basicCode from './demos/clipboard-text/Basic.svelte?raw';
+  import shortCode from './demos/clipboard-text/ShortText.svelte?raw';
+  import apiKeyCode from './demos/clipboard-text/ApiKey.svelte?raw';
+  import maskCode from './demos/clipboard-text/MaskedValue.svelte?raw';
+  import alternateCode from './demos/clipboard-text/AlternateText.svelte?raw';
+  import longCode from './demos/clipboard-text/LongText.svelte?raw';
+  import tooltipCode from './demos/clipboard-text/WithTooltip.svelte?raw';
 
   const barrelCode = `import { ClipboardText } from '@dxd/kumo';`;
   const granularCode = `import { ClipboardText } from '@dxd/kumo/components/clipboard-text';`;
-  const basicCode = `<script>
-  import { ClipboardText } from '@dxd/kumo';
-<\/script>
-
-<ClipboardText text="0c239dd2" />`;
 
   const usageCode = `<script>
   import { ClipboardText } from '@dxd/kumo';
@@ -18,66 +26,18 @@
 
 <ClipboardText text="Copy this text" />`;
 
-  const maskCode = `<script>
-  import { ClipboardText } from '@dxd/kumo';
-<\/script>
 
-<div class="w-full max-w-xs">
-  <ClipboardText class="w-full" text="sk_live_51H8_abc123" masked />
-</div>`;
 
-  const alternateCode = `<script>
-  import { ClipboardText } from '@dxd/kumo';
-<\/script>
 
-<div class="w-80">
-  <ClipboardText
-    text="sk_live_***********"
-    textToCopy="sk_live_51H8_abc123"
-  />
-</div>`;
 
-  const longCode = `<script>
-  import { ClipboardText } from '@dxd/kumo';
-<\/script>
 
-<div class="w-full max-w-md">
-  <ClipboardText text="https://example.com/very/long/url/path" />
-</div>`;
-
-  const tooltipCode = `<script>
-  import { ClipboardText } from '@dxd/kumo';
-<\/script>
-
-<div class="w-80">
-  <ClipboardText
-    text="npx kumo add button"
-    tooltip={{ text: 'Copy', copiedText: 'Copied!', side: 'top' }}
-  />
-</div>`;
-
-  const shortCode = `<script>
-  import { ClipboardText } from '@dxd/kumo';
-<\/script>
-
-<div class="w-80">
-  <ClipboardText text="abc123" />
-</div>`;
-
-  const apiKeyCode = `<script>
-  import { ClipboardText } from '@dxd/kumo';
-<\/script>
-
-<div class="w-80">
-  <ClipboardText text="sk_live_51H8..." />
-</div>`;
 </script>
 
 <h1>Clipboard Text</h1>
 <p>A text component with a copy-to-clipboard button.</p>
 
 <ComponentExample code={basicCode}>
-  <ClipboardText text="0c239dd2" />
+  <ClipboardTextBasic />
 </ComponentExample>
 
 <h2>Installation</h2>
@@ -93,51 +53,33 @@
 
 <h3>Short Text</h3>
 <ComponentExample code={shortCode}>
-  <div class="w-80">
-    <ClipboardText text="abc123" />
-  </div>
+  <ClipboardTextShortText />
 </ComponentExample>
 
 <h3>API Key</h3>
 <ComponentExample code={apiKeyCode}>
-  <div class="w-80">
-    <ClipboardText text="sk_live_51H8..." />
-  </div>
+  <ClipboardTextApiKey />
 </ComponentExample>
 
 <h3>Masked Value</h3>
 <ComponentExample code={maskCode}>
-  <div class="w-full max-w-xs">
-    <ClipboardText class="w-full" text="sk_live_51H8_abc123" masked />
-  </div>
+  <ClipboardTextMaskedValue />
 </ComponentExample>
 
 <h3>Copy Alternate Text</h3>
 <ComponentExample code={alternateCode}>
-  <div class="w-80">
-    <ClipboardText
-      text="sk_live_***********"
-      textToCopy="sk_live_51H8_abc123"
-    />
-  </div>
+  <ClipboardTextAlternateText />
 </ComponentExample>
 
 <h3>Long Text</h3>
 <ComponentExample code={longCode}>
-  <div class="w-full max-w-md">
-    <ClipboardText text="https://example.com/very/long/url/path" />
-  </div>
+  <ClipboardTextLongText />
 </ComponentExample>
 
 <h3>With Tooltip</h3>
 <p>Shows "Copy" tooltip on hover, "Copied!" toast on click.</p>
 <ComponentExample code={tooltipCode}>
-  <div class="w-80">
-    <ClipboardText
-      text="npx kumo add button"
-      tooltip={{ text: 'Copy', copiedText: 'Copied!', side: 'top' }}
-    />
-  </div>
+  <ClipboardTextWithTooltip />
 </ComponentExample>
 
 <h2>API Reference</h2>

@@ -2,190 +2,25 @@
   import ComponentExample from './ComponentExample.svelte';
   import PropsTable from './PropsTable.svelte';
   import Snippet from './Snippet.svelte';
-  import { Tabs } from '../custom/tabs-compound.js';
-  import Button from '../custom/Button.svelte';
-
-  let activeTab = $state('tab1');
-  let showExtraTabs = $state(true);
-
-  const tabs3 = [
-    { value: 'tab1', label: 'Tab 1' },
-    { value: 'tab2', label: 'Tab 2' },
-    { value: 'tab3', label: 'Tab 3' },
-  ];
-
-  const tabs8 = [
-    { value: 'overview', label: 'Overview' },
-    { value: 'analytics', label: 'Analytics' },
-    { value: 'reports', label: 'Reports' },
-    { value: 'notifications', label: 'Notifications' },
-    { value: 'settings', label: 'Settings' },
-    { value: 'billing', label: 'Billing' },
-    { value: 'security', label: 'Security' },
-    { value: 'integrations', label: 'Integrations' },
-  ];
-
-  const productionLikeTabs = [
-    { value: 'overview', label: 'Overview' },
-    { value: 'metrics', label: 'Metrics' },
-    { value: 'deployments', label: 'Deployments' },
-    { value: 'observability', label: 'Observability' },
-    { value: 'domains', label: 'Domains' },
-    { value: 'access', label: 'Access' },
-    { value: 'settings', label: 'Settings' },
-  ];
-
-  const productionLikeExtraTabs = [
-    { value: 'analytics', label: 'Analytics' },
-    { value: 'logs', label: 'Logs' },
-    { value: 'security', label: 'Security' },
-  ];
-
-  const dynamicTabs = $derived(showExtraTabs ? [...productionLikeTabs, ...productionLikeExtraTabs] : productionLikeTabs);
+  import TabsUsage from './demos/tabs/Usage.svelte';
+  import TabsSegmented from './demos/tabs/Segmented.svelte';
+  import TabsUnderline from './demos/tabs/Underline.svelte';
+  import TabsSmallSize from './demos/tabs/SmallSize.svelte';
+  import TabsControlled from './demos/tabs/Controlled.svelte';
+  import TabsManyTabs from './demos/tabs/ManyTabs.svelte';
+  import TabsOverflow from './demos/tabs/Overflow.svelte';
+  import TabsDynamic from './demos/tabs/Dynamic.svelte';
+  import usageCode from './demos/tabs/Usage.svelte?raw';
+  import segmentedCode from './demos/tabs/Segmented.svelte?raw';
+  import underlineCode from './demos/tabs/Underline.svelte?raw';
+  import smCode from './demos/tabs/SmallSize.svelte?raw';
+  import controlledCode from './demos/tabs/Controlled.svelte?raw';
+  import manyCode from './demos/tabs/ManyTabs.svelte?raw';
+  import overflowCode from './demos/tabs/Overflow.svelte?raw';
+  import dynamicCode from './demos/tabs/Dynamic.svelte?raw';
 
   const installationCode = `import { Tabs } from "@dxd/kumo";`;
-
   const granularCode = `import { Tabs } from "@dxd/kumo/components/tabs";`;
-
-  const usageCode = `<script>
-  import { Tabs } from "@dxd/kumo";
-<\/script>
-
-<Tabs
-  tabs={[
-    { value: "overview", label: "Overview" },
-    { value: "settings", label: "Settings" },
-  ]}
-  selectedValue="overview"
-/>`;
-
-  const segmentedCode = `<script>
-  import { Tabs } from "@dxd/kumo";
-<\/script>
-
-<Tabs
-  variant="segmented"
-  tabs={[
-    { value: "tab1", label: "Tab 1" },
-    { value: "tab2", label: "Tab 2" },
-    { value: "tab3", label: "Tab 3" },
-  ]}
-  selectedValue="tab1"
-/>`;
-
-  const underlineCode = `<script>
-  import { Tabs } from "@dxd/kumo";
-<\/script>
-
-<Tabs
-  variant="underline"
-  tabs={[
-    { value: "tab1", label: "Tab 1" },
-    { value: "tab2", label: "Tab 2" },
-    { value: "tab3", label: "Tab 3" },
-  ]}
-  selectedValue="tab1"
-/>`;
-
-  const smCode = `<script>
-  import { Tabs } from "@dxd/kumo";
-<\/script>
-
-<Tabs
-  variant="segmented"
-  size="sm"
-  tabs={[{ value: "tab1", label: "Tab 1" }, { value: "tab2", label: "Tab 2" }]}
-  selectedValue="tab1"
-/>
-
-<Tabs
-  variant="underline"
-  size="sm"
-  tabs={[{ value: "tab1", label: "Tab 1" }, { value: "tab2", label: "Tab 2" }]}
-  selectedValue="tab1"
-/>`;
-
-  const controlledCode = `<script>
-  import { Tabs } from "@dxd/kumo";
-
-  let activeTab = $state("tab1");
-<\/script>
-
-<Tabs
-  tabs={[{ value: "tab1", label: "Tab 1" }, { value: "tab2", label: "Tab 2" }]}
-  bind:value={activeTab}
-/>
-
-<p>Active tab: <code>{activeTab}</code></p>`;
-
-  const manyCode = `<script>
-  import { Tabs } from "@dxd/kumo";
-<\/script>
-
-<div class="w-full max-w-md">
-  <Tabs
-    tabs={[
-      { value: "overview", label: "Overview" },
-      { value: "analytics", label: "Analytics" },
-      { value: "reports", label: "Reports" },
-      { value: "notifications", label: "Notifications" },
-      { value: "settings", label: "Settings" },
-      { value: "billing", label: "Billing" },
-      { value: "security", label: "Security" },
-      { value: "integrations", label: "Integrations" },
-    ]}
-    selectedValue="overview"
-  />
-</div>`;
-
-  const overflowCode = `<script>
-  import { Tabs } from "@dxd/kumo";
-<\/script>
-
-<div class="w-full max-w-xs">
-  <Tabs
-    tabs={[
-      { value: "overview", label: "Overview" },
-      { value: "analytics", label: "Analytics" },
-      { value: "reports", label: "Reports" },
-      { value: "notifications", label: "Notifications" },
-      { value: "settings", label: "Settings" },
-      { value: "billing", label: "Billing" },
-      { value: "security", label: "Security" },
-      { value: "integrations", label: "Integrations" },
-    ]}
-    selectedValue="overview"
-  />
-</div>`;
-
-  const dynamicCode = `<script>
-  import { Tabs } from "@dxd/kumo";
-
-  let showExtraTabs = $state(true);
-  const productionLikeTabs = [
-    { value: "overview", label: "Overview" },
-    { value: "metrics", label: "Metrics" },
-    { value: "deployments", label: "Deployments" },
-    { value: "observability", label: "Observability" },
-    { value: "domains", label: "Domains" },
-    { value: "access", label: "Access" },
-    { value: "settings", label: "Settings" },
-  ];
-  const extra = [
-    { value: "analytics", label: "Analytics" },
-    { value: "logs", label: "Logs" },
-    { value: "security", label: "Security" },
-  ];
-<\/script>
-
-<Tabs
-  tabs={showExtraTabs ? [...productionLikeTabs, ...extra] : productionLikeTabs}
-  selectedValue="settings"
-/>
-
-<button onclick={() => (showExtraTabs = !showExtraTabs)}>
-  Toggle extra tabs
-</button>`;
 </script>
 
 <h1>Tabs</h1>
@@ -193,6 +28,10 @@
   A set of layered sections of content, known as tab panels, displayed one at a
   time.
 </p>
+
+<ComponentExample code={usageCode} controlled={false}>
+  <TabsUsage />
+</ComponentExample>
 
 <h2>Installation</h2>
 
@@ -204,18 +43,6 @@
 
 <h2>Usage</h2>
 <Snippet code={usageCode} lang="svelte" />
-<ComponentExample code={usageCode} controlled={false}>
-  <div class="flex flex-col items-start gap-6">
-    <div>
-      <p class="mb-2 text-sm text-kumo-subtle">Segmented (default)</p>
-      <Tabs tabs={tabs3} selectedValue="tab1" />
-    </div>
-    <div>
-      <p class="mb-2 text-sm text-kumo-subtle">Underline</p>
-      <Tabs variant="underline" tabs={tabs3} selectedValue="tab1" />
-    </div>
-  </div>
-</ComponentExample>
 
 <h2>Examples</h2>
 
@@ -224,7 +51,7 @@
 <h4>Segmented (Default)</h4>
 <p>A pill-shaped indicator slides between tabs on a subtle background.</p>
 <ComponentExample code={segmentedCode} controlled={false}>
-  <Tabs tabs={tabs3} selectedValue="tab1" />
+  <TabsSegmented />
 </ComponentExample>
 
 <h4>Underline</h4>
@@ -233,7 +60,7 @@
   text for emphasis.
 </p>
 <ComponentExample code={underlineCode} controlled={false}>
-  <Tabs variant="underline" tabs={tabs3} selectedValue="tab1" />
+  <TabsUnderline />
 </ComponentExample>
 
 <h3>Small Size</h3>
@@ -243,35 +70,19 @@
   filter rows.
 </p>
 <ComponentExample code={smCode} controlled={false}>
-  <div class="flex flex-col items-start gap-6">
-    <div>
-      <p class="mb-2 text-sm text-kumo-subtle">Segmented sm</p>
-      <Tabs variant="segmented" size="sm" tabs={tabs3} selectedValue="tab1" />
-    </div>
-    <div>
-      <p class="mb-2 text-sm text-kumo-subtle">Underline sm</p>
-      <Tabs variant="underline" size="sm" tabs={tabs3} selectedValue="tab1" />
-    </div>
-  </div>
+  <TabsSmallSize />
 </ComponentExample>
 
 <h3>Controlled</h3>
 <p>Use the <code>value</code> and <code>onValueChange</code> props for controlled state.</p>
 <ComponentExample code={controlledCode} controlled={false}>
-  <div class="space-y-4">
-    <Tabs tabs={tabs3} bind:value={activeTab} />
-    <p class="text-sm text-kumo-subtle">
-      Active tab: <code class="text-sm">{activeTab}</code>
-    </p>
-  </div>
+  <TabsControlled />
 </ComponentExample>
 
 <h3>Many Tabs</h3>
 <p>Tabs automatically scroll horizontally when there are many items.</p>
 <ComponentExample code={manyCode} controlled={false}>
-  <div class="w-full max-w-md">
-    <Tabs tabs={tabs8} selectedValue="overview" />
-  </div>
+  <TabsManyTabs />
 </ComponentExample>
 
 <h3>Horizontal Overflow</h3>
@@ -281,9 +92,7 @@
   off-screen tabs.
 </p>
 <ComponentExample code={overflowCode} controlled={false}>
-  <div class="w-full max-w-xs">
-    <Tabs tabs={tabs8} selectedValue="overview" />
-  </div>
+  <TabsOverflow />
 </ComponentExample>
 
 <h3>Dynamic Tab Count</h3>
@@ -293,21 +102,7 @@
   hide once the remaining tabs fit.
 </p>
 <ComponentExample code={dynamicCode} controlled={false}>
-  <div class="space-y-3">
-    <div class="w-full max-w-[588px]">
-      <Tabs tabs={dynamicTabs} selectedValue="settings" />
-    </div>
-    <div class="flex items-center gap-3 text-sm text-kumo-subtle">
-      <Button
-        variant="outline"
-        size="sm"
-        onclick={() => (showExtraTabs = !showExtraTabs)}
-      >
-        Toggle extra tabs
-      </Button>
-      <span>{showExtraTabs ? '10 tabs' : '7 tabs'}</span>
-    </div>
-  </div>
+  <TabsDynamic />
 </ComponentExample>
 
 <h2>API Reference</h2>

@@ -49,6 +49,7 @@ afterEach(cleanup);
 const ROOT = process.cwd();
 const DOC = readFileSync(join(ROOT, 'src/lib/docs/PopoverDoc.svelte'), 'utf8');
 const MARKUP = DOC.slice(DOC.lastIndexOf('</script>') + '</script>'.length);
+const VIRTUAL_ANCHOR = readFileSync(join(ROOT, 'src/lib/docs/demos/popover/VirtualAnchor.svelte'), 'utf8');
 const POSITIONER = readFileSync(join(ROOT, 'src/lib/custom/PopoverPositioner.svelte'), 'utf8');
 const APP_CSS = readFileSync(join(ROOT, 'src/app.css'), 'utf8');
 
@@ -87,7 +88,7 @@ describe('Popover — virtual anchor works', () => {
   it('registerRow fills the map on first render, not only in update()', () => {
     // A Svelte action's `update` does not run on mount, so registering only
     // there left the map empty and the popover never opened.
-    const fn = DOC.match(/function registerRow\([^)]*\)\s*\{[\s\S]*?\n  \}/);
+    const fn = VIRTUAL_ANCHOR.match(/function registerRow\([^)]*\)\s*\{[\s\S]*?\n  \}/);
     expect(fn, 'registerRow not found').toBeTruthy();
     const body = fn[0];
     const beforeUpdate = body.split('return {')[0];
@@ -103,7 +104,7 @@ describe('Popover — virtual anchor works', () => {
 
   it('the demo popup is width-constrained so it stays on screen', () => {
     // Full-width table + side="left" pushed an unconstrained popup past the edge.
-    expect(DOC).toContain('<Popover.Popup class="w-72">');
+    expect(VIRTUAL_ANCHOR).toContain('<Popover.Popup class="w-72">');
   });
 });
 

@@ -335,17 +335,17 @@
 <LayerCard>
   <LayerCardSecondary class="!m-0 !p-0"></LayerCardSecondary>
   <Table class="!m-0 !p-0">
-    <Table.Body>
+    <Table.Header>
       <Table.Row>
-        <Table.Cell>System</Table.Cell>
-        <Table.Cell>When to use</Table.Cell>
-        <Table.Cell>User task</Table.Cell>
-        <Table.Cell>Examples</Table.Cell>
+        <Table.Head>System</Table.Head>
+        <Table.Head>When to use</Table.Head>
+        <Table.Head>User task</Table.Head>
+        <Table.Head>Examples</Table.Head>
       </Table.Row>
-    </Table.Body>
+    </Table.Header>
   </Table>
   <LayerCardPrimary class="!p-0 !m-0">
-    <Table layout="fixed" class="!p-0 !m-0 w-full">
+    <Table role="presentation" layout="fixed" class="!p-0 !m-0 w-full">
       <Table.Body>
         {#each colorSystemRows as row (row.system)}
           <Table.Row>
@@ -377,7 +377,7 @@
 
 <LayerCard>
   <LayerCardSecondary class="!p-0 !m-0">
-    <Table layout="fixed" class="!p-0 !m-0">
+    <Table role="presentation" layout="fixed" class="!p-0 !m-0">
       <Table.Body>
         <Table.Row>
           {#each semanticColorNames as name (name)}
@@ -388,7 +388,7 @@
     </Table>
   </LayerCardSecondary>
   <LayerCardPrimary class="!p-0 !m-0">
-    <Table layout="fixed" class="!p-0 !m-0">
+    <Table role="presentation" layout="fixed" class="!p-0 !m-0">
       <Table.Body>
         <Table.Row>
           {#each semanticColorNames as name (name)}
@@ -429,7 +429,7 @@
 
 <LayerCard>
   <LayerCardSecondary class="!p-0 !m-0">
-    <Table layout="fixed" class="!p-0 !m-0">
+    <Table role="presentation" layout="fixed" class="!p-0 !m-0">
       <Table.Body>
         <Table.Row>
           {#each categoricalColorIndices as colorIdx (colorIdx)}
@@ -440,7 +440,7 @@
     </Table>
   </LayerCardSecondary>
   <LayerCardPrimary class="!p-0 !m-0">
-    <Table layout="fixed" class="!p-0 !m-0">
+    <Table role="presentation" layout="fixed" class="!p-0 !m-0">
       <Table.Body>
         <Table.Row>
           {#each categoricalColorIndices as colorIdx (colorIdx)}
@@ -485,7 +485,7 @@
 
 <LayerCard>
   <LayerCardSecondary class="!p-0 !m-0">
-    <Table layout="fixed" class="!p-0 !m-0">
+    <Table role="presentation" layout="fixed" class="!p-0 !m-0">
       <Table.Body>
         <Table.Row>
           {#each categoricalColorIndices as colorIdx (colorIdx)}
@@ -496,7 +496,7 @@
     </Table>
   </LayerCardSecondary>
   <LayerCardPrimary class="!p-0 !m-0">
-    <Table layout="fixed" class="!p-0 !m-0">
+    <Table role="presentation" layout="fixed" class="!p-0 !m-0">
       <Table.Body>
         <Table.Row>
           {#each cvdColors as color, index (index)}
@@ -563,7 +563,7 @@
 
 <LayerCard>
   <LayerCardSecondary class="!p-0 !m-0">
-    <Table layout="fixed" class="!p-0 !m-0">
+    <Table role="presentation" layout="fixed" class="!p-0 !m-0">
       <Table.Body>
         <Table.Row>
           {#each sequentialScale as _, i (i)}
@@ -576,7 +576,7 @@
     </Table>
   </LayerCardSecondary>
   <LayerCardPrimary class="!p-0 !m-0">
-    <Table layout="fixed" class="!p-0 !m-0">
+    <Table role="presentation" layout="fixed" class="!p-0 !m-0">
       <Table.Body>
         <Table.Row>
           {#each sequentialScale as hex, i (i)}

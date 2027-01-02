@@ -1,6 +1,6 @@
 <script>
   import { cn } from '../../utils/cn.js';
-  import { ICON_PATHS } from './icon-paths.js';
+  import { CORE_ICON_PATHS } from './icon-paths-core.js';
 
   // Phosphor regular icon — <Icon name="eye" size={16} class="..." />
   let {
@@ -12,7 +12,9 @@
     ...rest
   } = $props();
 
-  const path = $derived(ICON_PATHS[name]);
+  let fullPaths = $state.raw(null);
+  let loadingFull = false;
+  const path = $derived(fullPaths?.[name] ?? CORE_ICON_PATHS[name]);
   const variantColor = $derived(
     {
       primary: 'var(--text-color-kumo-brand)',
@@ -20,8 +22,17 @@
       danger: 'var(--text-color-kumo-danger)'
     }[variant] ?? undefined
   );
+  $effect(() => {
+    const iconName = name;
+    if (!iconName || iconName in CORE_ICON_PATHS || fullPaths || loadingFull) return;
+    loadingFull = true;
+    import('./icon-paths.js').then((mod) => {
+      fullPaths = mod.ICON_PATHS;
+      loadingFull = false;
+    });
+  });
   $effect.pre(() => {
-    if (!path) console.warn(`[kumo:icon] unknown icon name="${name}"`);
+    if (!path && fullPaths) console.warn(`[kumo:icon] unknown icon name="${name}"`);
   });
 </script>
 

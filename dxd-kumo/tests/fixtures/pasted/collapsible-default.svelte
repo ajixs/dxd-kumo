@@ -1,12 +1,12 @@
 <script>
-  import { Collapsible } from '@dxd/kumo';
+  import { Collapsible, Text } from '@dxd/kumo';
 
-  let open = $state(false);
+  let open = $state(true);
 </script>
 
-<Collapsible.Root bind:open={open}>
-  <Collapsible.DefaultTrigger>Show details</Collapsible.DefaultTrigger>
-  <Collapsible.DefaultPanel>
-    Content with border-left accent styling.
+<Collapsible class="w-full" bind:open={open}>
+  <Collapsible.DefaultTrigger>What is Kumo?</Collapsible.DefaultTrigger>
+  <Collapsible.DefaultPanel keepMounted>
+    <Text>Kumo is Cloudflare's new design system.</Text>
   </Collapsible.DefaultPanel>
-</Collapsible.Root>
+</Collapsible>

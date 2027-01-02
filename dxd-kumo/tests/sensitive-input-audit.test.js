@@ -65,8 +65,8 @@ describe('SensitiveInput — page structure matches the reference', () => {
     expect(actual).toEqual(expected);
   });
 
-  it('has 3 ComponentExamples', () => {
-    expect((MARKUP.match(/<ComponentExample/g) ?? []).length).toBe(3);
+  it('has 4 ComponentExamples', () => {
+    expect((MARKUP.match(/<ComponentExample/g) ?? []).length).toBe(4);
   });
 
   it('the PropsTable target exists in the registry', async () => {
