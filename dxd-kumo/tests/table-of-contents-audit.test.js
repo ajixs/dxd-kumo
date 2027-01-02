@@ -60,7 +60,7 @@ describe('TableOfContents — page structure matches the reference', () => {
       // source shows the expression rather than a literal title.
       '{section.title}', 'Options', 'Examples',
       'Interactive', 'No active item', 'Groups', 'Without title',
-      'Custom element', 'React Router', 'Next.js', 'Button (no navigation)',
+      'Custom element', 'SvelteKit', 'Generic Router', 'Button (no navigation)',
       'API Reference', 'TableOfContents', 'TableOfContents.Title',
       'TableOfContents.List', 'TableOfContents.Item', 'TableOfContents.Group',
     ];

@@ -110,6 +110,15 @@ describe('DropdownMenu — the menu can scroll instead of running off screen', (
   });
 });
 
+describe('DropdownMenu — nested radio mobile', () => {
+  it('clamps submenus inside the viewport and closes on radio select like upstream', () => {
+    const sub = readFileSync(join(ROOT, 'src/lib/custom/DropdownMenuSubContent.svelte'), 'utf8');
+    const demo = readFileSync(join(ROOT, 'src/lib/docs/demos/dropdown/NestedRadio.svelte'), 'utf8');
+    expect(sub).toContain('clampToViewport');
+    expect(demo).not.toContain('closeOnSelect={false}');
+  });
+});
+
 describe('DropdownMenu — behaviour', () => {
   async function mount() {
     const { render } = await import('@testing-library/svelte');

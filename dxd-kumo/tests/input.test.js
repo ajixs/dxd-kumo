@@ -187,7 +187,7 @@ describe('Input package and documentation parity', () => {
       'Bare InputArea',
       'Optional Field',
       'Label with Tooltip',
-      'React Node Label',
+      'Snippet Label',
       'API Reference',
       'Accessibility',
     ]) expect(source).toContain(`>${heading}<`);

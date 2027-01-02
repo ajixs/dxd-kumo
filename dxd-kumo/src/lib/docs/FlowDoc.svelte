@@ -96,8 +96,8 @@
 
 <h3>Custom Node Styling</h3>
 <p>
-  Use the <code>render</code> prop to completely customize node appearance. The render prop
-  accepts a React element that will be used instead of the default styled node.
+  Use the <code>render</code> snippet to completely customize node appearance. The snippet
+  supplies the node markup used instead of the default styled node.
 </p>
 <ComponentExample code={customStylingCode}>
   <FlowCustomStyling />
@@ -121,7 +121,7 @@
 <h3>Custom Anchor Points</h3>
 <p>
   By default, connectors attach to the center of each node. Use <code>Flow.Anchor</code>
-  with its <code>render</code> prop to specify custom attachment points. The <code>type</code> prop
+  with its <code>render</code> snippet to specify custom attachment points. The <code>type</code> prop
   controls whether the anchor serves as a <code>"start"</code> point (where connectors
   leave) or <code>"end"</code> point (where connectors arrive).
 </p>

@@ -16,6 +16,7 @@
 
   /** Resolved popup side from the primitive (via `child` snippet props). */
   let side = $state(undefined);
+  let wrapperEl = $state(null);
 
   const popupClass = $derived(cn(
     'group/menu max-h-[var(--bits-dropdown-menu-content-available-height,var(--bits-menu-content-available-height,var(--bits-floating-available-height)))] min-w-36 overflow-y-auto rounded-lg bg-kumo-control p-1.5 text-kumo-default shadow-lg ring ring-kumo-line outline-hidden',
@@ -39,6 +40,47 @@
   function handlePlaced() {
     callerOnPlaced?.();
   }
+
+  // Mobile submenus often cannot fit beside the parent menu: when neither
+  // left nor right has enough room the primitive keeps the preferred side and
+  // lets the popup run past the viewport. Clamp the floating wrapper inside the
+  // viewport instead (it may overlap the parent menu, which is the standard
+  // narrow-screen trade-off).
+  function clampToViewport() {
+    const el = wrapperEl;
+    if (!el || typeof window === 'undefined') return;
+    const raw = el.style.transform;
+    const match = raw.match(/translate\(([-\d.]+)px,\s*([-\d.]+)px\)/);
+    if (!match) return;
+    const margin = 8;
+    const rect = el.getBoundingClientRect();
+    let dx = 0;
+    if (rect.right > window.innerWidth - margin) dx = window.innerWidth - margin - rect.right;
+    if (rect.left + dx < margin) dx = margin - rect.left;
+    if (Math.abs(dx) < 0.5) return;
+    const x = parseFloat(match[1]) + dx;
+    const y = parseFloat(match[2]);
+    el.style.transform = `translate(${x}px, ${y}px)`;
+  }
+
+  $effect(() => {
+    const el = wrapperEl;
+    if (!el) return;
+    let timer = 0;
+    const schedule = () => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(clampToViewport, 0);
+    };
+    const observer = new MutationObserver(schedule);
+    observer.observe(el, { attributes: true, attributeFilter: ['style'] });
+    window.addEventListener('resize', schedule);
+    schedule();
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener('resize', schedule);
+      observer.disconnect();
+    };
+  });
 </script>
 
 <BitsMenu.Portal to={container}>
@@ -46,7 +88,7 @@
     {#if iProps.props['data-side'] !== side}
       {side = iProps.props['data-side']}
     {/if}
-    <div {...iProps.wrapperProps}>
+    <div {...iProps.wrapperProps} bind:this={wrapperEl}>
       <div {...mergeProps(iProps.props, {
         'data-kumo-component': 'DropdownMenu',
         'data-kumo-part': 'submenu-content',

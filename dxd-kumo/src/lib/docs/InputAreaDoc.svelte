@@ -120,7 +120,7 @@
   <InputAreaTooltip />
 </ComponentExample>
 
-<h3>React Node Label</h3>
+<h3>Snippet Label</h3>
 <p>The <code>label</code> prop also accepts a Svelte snippet for rich formatting.</p>
 <ComponentExample code={richLabelCode}>
   <InputAreaRichLabel />

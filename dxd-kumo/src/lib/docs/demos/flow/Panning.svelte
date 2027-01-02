@@ -1,6 +1,6 @@
 <script>
-    import { Flow } from '@dxd/kumo';
-  </script>
+  import { Flow } from '@dxd/kumo';
+</script>
 
 <Flow class="rounded-lg border border-kumo-hairline">
   <Flow.Node>Start</Flow.Node>

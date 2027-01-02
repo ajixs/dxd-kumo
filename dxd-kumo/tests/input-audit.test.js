@@ -62,7 +62,7 @@ describe('Input — page structure matches the reference', () => {
       'With Built-in Field (Recommended)', 'Bare Input (Custom Layouts)',
       'Examples', 'With Label and Description', 'With Error (String)',
       'With Error (Validation Object)', 'Input Sizes', 'Disabled',
-      'Optional Field', 'With Label Tooltip', 'ReactNode Label',
+      'Optional Field', 'With Label Tooltip', 'Snippet Label',
       'Controlled with onChange', 'Controlled with onValueChange',
       'Bare Input (No Label)', 'Error Without Label', 'Input Types',
       'Password Manager Overlays', 'API Reference', 'Validation Error Types',

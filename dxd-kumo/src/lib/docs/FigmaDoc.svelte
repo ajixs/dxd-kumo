@@ -66,7 +66,7 @@ pnpm --filter @cloudflare/kumo-figma build
 <p>
   The Kumo Figma plugin generates production-quality Figma components directly
   from Kumo component definitions. This keeps design and code in sync — components
-  in Figma are generated from the same source of truth as the React components you
+  in Figma are generated from the same source of truth as the Kumo components you
   use in code.
 </p>
 <p>

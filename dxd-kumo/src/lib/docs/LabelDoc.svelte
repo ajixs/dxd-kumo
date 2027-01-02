@@ -11,7 +11,7 @@
   import basicCode from './demos/label/Basic.svelte?raw';
   import optionalCode from './demos/label/OptionalField.svelte?raw';
   import tooltipCode from './demos/label/WithTooltip.svelte?raw';
-  import reactNodeCode from './demos/label/RichLabelContent.svelte?raw';
+  import richLabelCode from './demos/label/RichLabelContent.svelte?raw';
   import mixedCode from './demos/label/MixedFields.svelte?raw';
   import standaloneCode from './demos/label/StandaloneLabel.svelte?raw';
 
@@ -72,9 +72,9 @@
   <LabelWithTooltip />
 </ComponentExample>
 
-<h3>ReactNode Label Content</h3>
-<p>Labels support ReactNode content for rich formatting.</p>
-<ComponentExample code={reactNodeCode}>
+<h3>Snippet Label Content</h3>
+<p>Labels accept a snippet for rich formatting.</p>
+<ComponentExample code={richLabelCode}>
   <LabelRichLabelContent />
 </ComponentExample>
 

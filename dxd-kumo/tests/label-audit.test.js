@@ -13,7 +13,7 @@ import { join } from 'node:path';
  *
  * 1. `<Checkbox label={snippet}>` stringified the snippet instead of rendering
  *    it. The registry declares `label: string | Snippet`, and this page's own
- *    "ReactNode Label Content" demo is supposed to show a rich label
+ *    "Snippet Label Content" demo is supposed to show a rich label
  *    ("I agree to the **Terms of Service**"), but the port's demo had been
  *    downgraded to plain text and `Checkbox` rendered `{label}` directly — so a
  *    snippet printed its own source. Caught by running the snippet verifier on
@@ -62,7 +62,7 @@ describe('Label — page structure matches the reference', () => {
     const expected = [
       'Installation', 'Barrel', 'Granular', 'Usage',
       'With Form Components (Recommended)', 'Standalone Label', 'Examples',
-      'Optional Field', 'With Tooltip', 'ReactNode Label Content',
+      'Optional Field', 'With Tooltip', 'Snippet Label Content',
       'Form with Mixed Fields', 'Standalone Label', 'API Reference',
       'Label Props', 'Form Component Label Props', 'Design Guidelines',
       'When to Use Optional Indicators', 'When to Use Tooltips', 'Accessibility',
@@ -126,7 +126,7 @@ describe('Label — a snippet label actually renders', () => {
   it('the demo on the page uses the same rich label the snippet shows', async () => {
     const { default: Doc } = await import('../src/lib/docs/LabelDoc.svelte');
     const { container } = render(Doc);
-    // The ReactNode Label Content demo must contain a <strong>, like upstream.
+    // The Snippet Label Content demo must contain a <strong>, like upstream.
     expect(container.querySelectorAll('strong').length).toBeGreaterThan(0);
   });
 });

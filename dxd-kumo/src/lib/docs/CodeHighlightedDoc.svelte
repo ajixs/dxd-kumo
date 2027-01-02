@@ -80,7 +80,7 @@
   showCopyButton
   labels={{ copy: 'Copier', copied: 'Copié !' }}
 />`;
-  const nextJsCode = `<script>
+  const svelteKitCode = `<script>
   import { CodeHighlighted } from '@dxd/kumo';
 
   let { source } = $props();
@@ -250,12 +250,12 @@
 <Snippet code={i18nCode} lang="js" />
 
 <h2>Framework Integration</h2>
-<h3>Next.js App Router</h3>
+<h3>SvelteKit</h3>
 <p>
   Nothing to wire at the app root. In SvelteKit the root layout stays untouched;
   <code>CodeHighlighted</code> loads Shiki itself on first mount and shares the instance.
 </p>
-<Snippet code={nextJsCode} lang="svelte" />
+<Snippet code={svelteKitCode} lang="svelte" />
 
 <h3>Astro (Static)</h3>
 <p>

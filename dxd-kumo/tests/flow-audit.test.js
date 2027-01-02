@@ -1,6 +1,6 @@
 import { describe, it, expect, afterEach } from 'vitest';
 import { cleanup, render } from '@testing-library/svelte';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 /**
@@ -86,6 +86,22 @@ describe('Flow — page structure matches the reference', () => {
   });
 });
 
+describe('Flow — Svelte docs and touch panning', () => {
+  it('does not talk about React elements in the Svelte docs or demos', () => {
+    const demos = readdirSync(join(ROOT, 'src/lib/docs/demos/flow'))
+      .map((file) => readFileSync(join(ROOT, 'src/lib/docs/demos/flow', file), 'utf8'))
+      .join('\n');
+    expect(MARKUP).not.toMatch(/React element|ReactNode|ReactElement/);
+    expect(demos).not.toMatch(/^    import \{ Flow \}/m);
+  });
+
+  it('declares a touch-action appropriate for pan axis', () => {
+    const src = readFileSync(join(ROOT, 'src/lib/custom/Flow.svelte'), 'utf8');
+    expect(src).toContain('touch-action');
+    expect(src).toContain("touchAction");
+  });
+});
+
 describe('Flow — the disabled-node claim is now precise', () => {
   it('the page says the connectors dim, not the node', () => {
     const visible = MARKUP.replace(/<!--[\s\S]*?-->/g, '')
@@ -113,6 +129,13 @@ describe('Flow — the disabled-node claim is now precise', () => {
 });
 
 describe('Flow — panning is real', () => {
+  it('wheel vertical maps to horizontal pan and falls through at the edge', () => {
+    const flow = readFileSync(join(ROOT, 'src/lib/custom/Flow.svelte'), 'utf8');
+    expect(flow).toContain('const wheelX = dx !== 0 ? dx : !canScrollY ? dy : 0');
+    expect(flow).toContain('e.preventDefault();');
+    expect(flow).not.toContain('if (nextX === pan.x && nextY === pan.y) return;');
+  });
+
   it('the component implements pointer and wheel panning', () => {
     const flow = readFileSync(join(ROOT, 'src/lib/custom/Flow.svelte'), 'utf8');
     expect(flow).toContain('handlePanStart');

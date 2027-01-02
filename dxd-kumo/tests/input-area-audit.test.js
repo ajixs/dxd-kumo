@@ -49,7 +49,7 @@ describe('InputArea — page structure matches the reference', () => {
       'Examples', 'With Label', 'Custom Row Count', 'Error State (String)',
       'Error State (Object)', 'Sizes', 'Disabled', 'Auto Resize',
       'Bare InputArea', 'Optional Field', 'Label with Tooltip',
-      'React Node Label', 'API Reference', 'Accessibility',
+      'Snippet Label', 'API Reference', 'Accessibility',
       'Label Requirement', 'Error Association',
     ];
     const actual = [...MARKUP.matchAll(/<h([234])[^>]*>([\s\S]*?)<\/h\1>/g)].map((m) =>

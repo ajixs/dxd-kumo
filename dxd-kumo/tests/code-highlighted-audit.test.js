@@ -51,7 +51,7 @@ describe('CodeHighlighted — page structure matches the reference', () => {
       'Copy Button', 'Plain', 'Full Featured', 'Shared Provider', 'Themes',
       'Server-Side Usage', 'One-off highlighting', 'Reusable highlighter',
       'Custom Hook', 'Internationalization', 'Framework Integration',
-      'Next.js App Router', 'Astro (Static)', 'Bundle Size',
+      'SvelteKit', 'Astro (Static)', 'Bundle Size',
       'Migration from Code/CodeBlock', 'API Reference', 'ShikiProvider Props',
       'CodeHighlighted Props', 'useShikiHighlighter Return Value',
     ];

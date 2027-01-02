@@ -103,11 +103,11 @@
 
 
 
-  const reactRouterCode = `<script>
+  const svelteKitCode = `<script>
   import { TableOfContents } from '@dxd/kumo';
 <\/script>
 
-<!-- SvelteKit: ganti <a> dengan komponen link-mu lewat snippet render. -->
+<!-- SvelteKit: swap <a> for your router link via the render snippet. -->
 <TableOfContents>
   <TableOfContents.List>
     <TableOfContents.Item active>
@@ -119,12 +119,12 @@
   </TableOfContents.List>
 </TableOfContents>`;
 
-  const nextJsCode = `<script>
+  const genericRouterCode = `<script>
   import { TableOfContents } from '@dxd/kumo';
 <\/script>
 
-<!-- Router apa pun: yang penting props dari snippet diteruskan ke link-mu,
-     termasuk href, aria-current, dan handler klik. -->
+<!-- Any router: forward the snippet props to your link, including
+     href, aria-current, and click handlers. -->
 <TableOfContents>
   <TableOfContents.List>
     <TableOfContents.Item active>
@@ -323,25 +323,24 @@
   </div>
 </div>
 
-<h4>React Router</h4>
+<h4>SvelteKit</h4>
 <p>
-  Teruskan <code>props</code> dari snippet <code>render</code> ke link router-mu,
-  supaya <code>href</code>, <code>aria-current</code>, dan handler klik tetap
-  bekerja.
+  Pass the <code>props</code> from the <code>render</code> snippet to your router link
+  so <code>href</code>, <code>aria-current</code>, and click handlers keep working.
 </p>
-<Snippet code={reactRouterCode} lang="svelte" />
+<Snippet code={svelteKitCode} lang="svelte" />
 
-<h4>Next.js</h4>
+<h4>Generic Router</h4>
 <p>
-  Polanya sama untuk framework apa pun, termasuk SvelteKit: yang diganti hanya
-  elemen di dalam <code>render</code>.
+  The same pattern works for any router: only the element inside
+  <code>render</code> changes.
 </p>
-<Snippet code={nextJsCode} lang="svelte" />
+<Snippet code={genericRouterCode} lang="svelte" />
 
 <h4>Button (no navigation)</h4>
 <p>
-  Tanpa navigasi, ganti anchor dengan <code>&lt;button&gt;</code> dan tangani
-  klik sendiri.
+  Without navigation, replace the anchor with a <code>&lt;button&gt;</code> and
+  handle clicks yourself.
 </p>
 <Snippet code={buttonNavCode} lang="svelte" />
 

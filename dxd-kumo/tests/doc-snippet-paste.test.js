@@ -72,7 +72,7 @@ const CODEHIGHLIGHTED_FIXTURES = [
   'codehighlighted-serverreusable.svelte',
   'codehighlighted-customhook.svelte',
   'codehighlighted-i18n.svelte',
-  'codehighlighted-nextjs.svelte',
+  'codehighlighted-sveltekit.svelte',
   'codehighlighted-astro.svelte',
   'codehighlighted-migration.svelte',
   'codehighlighted-customhighlightdemo.svelte',

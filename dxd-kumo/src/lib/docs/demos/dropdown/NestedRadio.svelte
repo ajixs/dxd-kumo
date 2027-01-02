@@ -1,5 +1,5 @@
 <script>
-  import { Button, DropdownMenu } from '@dxd/kumo';
+  import { Button, DropdownMenu, Icon } from '@dxd/kumo';
 
   let language = $state('en');
   let timezone = $state('America/Los_Angeles');
@@ -16,9 +16,11 @@
   ];
 </script>
 
+{#snippet userIcon()}<Icon name="user" size={16} />{/snippet}
+
 <DropdownMenu.Root>
   <DropdownMenu.Trigger>
-    {#snippet render(props)}<Button {...props} icon="user">Account</Button>{/snippet}
+    {#snippet render(props)}<Button {...props} icon={userIcon}>Account</Button>{/snippet}
   </DropdownMenu.Trigger>
   <DropdownMenu.Content>
     <DropdownMenu.Item icon="user">Profile</DropdownMenu.Item>
@@ -28,7 +30,7 @@
       <DropdownMenu.SubContent>
         <DropdownMenu.RadioGroup bind:value={language}>
           {#each languages as lang (lang[0])}
-            <DropdownMenu.RadioItem value={lang[0]} closeOnSelect={false}>{lang[1]}</DropdownMenu.RadioItem>
+            <DropdownMenu.RadioItem value={lang[0]}>{lang[1]}</DropdownMenu.RadioItem>
           {/each}
         </DropdownMenu.RadioGroup>
       </DropdownMenu.SubContent>
@@ -38,7 +40,7 @@
       <DropdownMenu.SubContent>
         <DropdownMenu.RadioGroup bind:value={timezone}>
           {#each timezones as timezoneItem (timezoneItem[0])}
-            <DropdownMenu.RadioItem value={timezoneItem[0]} closeOnSelect={false}>{timezoneItem[1]}</DropdownMenu.RadioItem>
+            <DropdownMenu.RadioItem value={timezoneItem[0]}>{timezoneItem[1]}</DropdownMenu.RadioItem>
           {/each}
         </DropdownMenu.RadioGroup>
       </DropdownMenu.SubContent>

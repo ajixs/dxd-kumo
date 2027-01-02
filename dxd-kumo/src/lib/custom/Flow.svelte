@@ -126,16 +126,31 @@
 
       const canScrollX = currentBounds.x < 0;
       const canScrollY = currentBounds.y < 0;
-
       if (!canScrollX && !canScrollY) return;
 
-      e.preventDefault();
+      const dx = e.deltaX;
+      const dy = e.deltaY;
+      let nextX = pan.x;
+      let nextY = pan.y;
 
-      if (canScrollY) {
-        pan = { ...pan, y: Math.max(currentBounds.y, Math.min(0, pan.y - e.deltaY)) };
+      if (canScrollY && dy !== 0) {
+        nextY = Math.max(currentBounds.y, Math.min(0, pan.y - dy));
       }
       if (canScrollX) {
-        pan = { ...pan, x: Math.max(currentBounds.x, Math.min(0, pan.x - e.deltaX)) };
+        // Vertical mouse wheel pans a horizontal-only diagram; trackpad's
+        // horizontal delta wins when present.
+        const wheelX = dx !== 0 ? dx : !canScrollY ? dy : 0;
+        if (wheelX !== 0) {
+          nextX = Math.max(currentBounds.x, Math.min(0, pan.x - wheelX));
+        }
+      }
+
+      // Consume the wheel for as long as the Flow can pan, including at the
+      // clamp edge. Falling through at the edge makes the page scroll while
+      // the user is scrolling the diagram sideways, which reads as drift.
+      e.preventDefault();
+      if (nextX !== pan.x || nextY !== pan.y) {
+        pan = { ...pan, x: nextX, y: nextY };
       }
     };
 
@@ -235,10 +250,19 @@
     bounds && bounds.y !== 0 ? (pan.y / bounds.y) * (100 - scrollThumbHeight) : 0,
   );
 
+  const touchAction = $derived(
+    canScrollX && canScrollY
+      ? 'none'
+      : canScrollX
+        ? 'pan-y'
+        : canScrollY
+          ? 'pan-x'
+          : 'auto',
+  );
   const wrapperStyle = $derived(
     `padding-top: ${padding.y}px; padding-bottom: ${padding.y}px; padding-left: ${padding.x}px; padding-right: ${padding.x}px;${
-      canPan && !isPanning ? ' cursor: grab;' : ''
-    }`,
+      canPan ? ` touch-action: ${touchAction};` : ''
+    }${canPan && !isPanning ? ' cursor: grab;' : ''}`,
   );
   const contentStyle = $derived(
     `transform: translate(${pan.x}px, ${pan.y}px);${

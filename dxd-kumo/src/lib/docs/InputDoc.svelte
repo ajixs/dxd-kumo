@@ -7,7 +7,7 @@
   import InputDisabled from './demos/input/Disabled.svelte';
   import InputOptional from './demos/input/Optional.svelte';
   import InputLabelTooltip from './demos/input/LabelTooltip.svelte';
-  import InputReactNodeLabel from './demos/input/ReactNodeLabel.svelte';
+  import InputRichLabel from './demos/input/RichLabel.svelte';
   import InputOnInput from './demos/input/OnInput.svelte';
   import InputOnValueChange from './demos/input/OnValueChange.svelte';
   import InputBareNoLabel from './demos/input/BareNoLabel.svelte';
@@ -20,7 +20,7 @@
   import disabledCode from './demos/input/Disabled.svelte?raw';
   import optionalCode from './demos/input/Optional.svelte?raw';
   import labelTooltipCode from './demos/input/LabelTooltip.svelte?raw';
-  import reactNodeLabelCode from './demos/input/ReactNodeLabel.svelte?raw';
+  import richLabelCode from './demos/input/RichLabel.svelte?raw';
   import onChangeCode from './demos/input/OnInput.svelte?raw';
   import onValueChangeCode from './demos/input/OnValueChange.svelte?raw';
   import bareNoLabelCode from './demos/input/BareNoLabel.svelte?raw';
@@ -118,10 +118,10 @@
   <InputLabelTooltip />
 </ComponentExample>
 
-<h3>ReactNode Label</h3>
+<h3>Snippet Label</h3>
 <p>The <code>label</code> prop accepts a text string or a snippet for rich formatting.</p>
-<ComponentExample code={reactNodeLabelCode}>
-  <InputReactNodeLabel />
+<ComponentExample code={richLabelCode}>
+  <InputRichLabel />
 </ComponentExample>
 
 <h3>Controlled with onChange</h3>
