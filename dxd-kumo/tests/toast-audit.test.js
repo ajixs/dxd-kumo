@@ -153,7 +153,31 @@ describe('Toast — manager behaviour', () => {
   });
 });
 
+describe('Toast — stacked spacing', () => {
+  it('uses a uniform gap instead of last:mb-0 in the reverse stack', () => {
+    const src = readFileSync(join(ROOT, 'src/lib/custom/Toasty.svelte'), 'utf8');
+    expect(src).toContain('flex-col-reverse gap-3');
+    expect(src).not.toContain('last:mb-0');
+  });
+});
+
 describe('Toast — snippets are runnable', () => {
+  it('the Actions demo exposes all four action variants', async () => {
+    const { default: Demo } = await import('../src/lib/docs/demos/toast/Actions.svelte');
+    const { container } = render(Demo);
+    const labels = [...container.querySelectorAll('button')].map((b) => b.textContent.trim());
+    expect(labels).toEqual([
+      'Default with Actions',
+      'Error with Actions',
+      'Warning with Actions',
+      'Info with Actions',
+    ]);
+  });
+
+  it('the Multiple Toasts prose matches the implemented stacking behaviour', () => {
+    expect(MARKUP).not.toContain('Hover over the stack to expand them.');
+  });
+
   it('every snippet imports what it renders', async () => {
     const { default: Doc } = await import('../src/lib/docs/ToastDoc.svelte');
     const { container } = render(Doc);

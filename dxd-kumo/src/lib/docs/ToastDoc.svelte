@@ -82,7 +82,8 @@
 <h2>Usage</h2>
 <p>
   The toast system consists of two parts: the <code>Toasty</code> provider component and the
-  <code>useKumoToastManager()</code> hook for triggering toasts.
+  toast manager for triggering toasts. Use <code>createKumoToastManager()</code> for explicit control,
+  or <code>useKumoToastManager()</code> inside a <code>Toasty</code> tree.
 </p>
 <Snippet code={usageCode} lang="svelte" />
 
@@ -120,7 +121,7 @@
 </ComponentExample>
 
 <h3>Multiple Toasts</h3>
-<p>Multiple toasts stack and animate smoothly. Hover over the stack to expand them.</p>
+<p>Multiple toasts stack and animate smoothly.</p>
 <ComponentExample code={multipleCode}>
   <ToastMultiple />
 </ComponentExample>

@@ -68,13 +68,13 @@
 
 <div
   bind:this={viewportEl}
-  class="fixed top-auto right-4 bottom-4 z-1 mx-auto flex w-[calc(100%-2rem)] flex-col-reverse sm:right-8 sm:bottom-8 sm:w-[340px]"
+  class="fixed top-auto right-4 bottom-4 z-1 mx-auto flex w-[calc(100%-2rem)] flex-col-reverse gap-3 sm:right-8 sm:bottom-8 sm:w-[340px]"
   data-kumo-component="ToastViewport"
   aria-live="polite"
 >
   {#each manager.toasts as toast (toast.id)}
     <div
-      class="relative mb-3 last:mb-0"
+      class="relative"
       transition:fly={{ y: 24, duration: KUMO_TOAST_EXIT_MS }}
       role="status"
     >
