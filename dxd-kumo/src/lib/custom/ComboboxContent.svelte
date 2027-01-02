@@ -100,30 +100,39 @@
       if (!wrap || !anchorEl || !anchorEl.isConnected) return;
       const r = anchorEl.getBoundingClientRect();
       if (!r.width && !r.height) return;
-      applying = true;
-      const x = Math.round(align === 'end' ? r.right - wrap.offsetWidth : r.left);
-      const h = wrap.offsetHeight;
+      const vw = window.innerWidth;
       const vh = window.innerHeight;
-      let y = Math.round(r.bottom + (sideOffset ?? 0));
-      let placedAbove = false;
-      const above = Math.round(r.top - h - (sideOffset ?? 0));
-      if (y + h > vh - 8 && above > 8) {
-        y = above;
-        placedAbove = true;
+      // Keep the popup attached to its trigger: if the page scrolls the trigger
+      // completely out of view, close instead of pinning the popup to the edge.
+      if (r.bottom <= 0 || r.top >= vh) {
+        ctxRoot.setOpen?.(false);
+        return;
       }
+      applying = true;
+      const gap = sideOffset ?? 0;
+      const margin = 8;
+      const width = wrap.offsetWidth;
+      const h = wrap.offsetHeight;
+      const x = Math.max(margin, Math.min(vw - width - margin, Math.round(align === 'end' ? r.right - width : r.left)));
+      const spaceBelow = Math.max(0, vh - r.bottom - gap - margin);
+      const spaceAbove = Math.max(0, r.top - gap - margin);
+      // Choose the side from the anchor and viewport only. Deriving it from the
+      // current popup height made the flip oscillate when the popup's max-height
+      // changed, hanging the page while scrolling near the bottom edge.
+      const placedAbove = side === 'top'
+        ? !(spaceAbove < 120 && spaceBelow > spaceAbove)
+        : spaceBelow < 120 && spaceAbove > spaceBelow;
+      const availableHeight = Math.max(120, placedAbove ? spaceAbove : spaceBelow);
+      let y = placedAbove ? Math.round(r.top - gap - h) : Math.round(r.bottom + gap);
+      y = Math.max(margin, Math.min(vh - h - margin, y));
       const s = wrap.style;
       s.setProperty('position', 'fixed', 'important');
       s.setProperty('left', '0px', 'important');
       s.setProperty('top', '0px', 'important');
       s.setProperty('transform', `translate(${x}px, ${y}px)`, 'important');
       s.setProperty('--bits-floating-anchor-width', `${r.width}px`, 'important');
-      s.setProperty('--bits-floating-available-width', `${Math.max(0, window.innerWidth - x - 8)}px`, 'important');
-      // Popup vertical space follows the active side: bottom = vh - y, top = y.
-      s.setProperty(
-        '--bits-floating-available-height',
-        `${placedAbove ? Math.max(120, y - 8) : Math.max(120, vh - y - 8)}px`,
-        'important',
-      );
+      s.setProperty('--bits-floating-available-width', `${Math.max(0, vw - x - margin)}px`, 'important');
+      s.setProperty('--bits-floating-available-height', `${availableHeight}px`, 'important');
       applying = false;
       el.dataset.kumoCbPlace = String(Date.now());
     };

@@ -87,6 +87,15 @@ describe('Combobox — page structure matches the reference', () => {
   });
 });
 
+describe('Combobox — popup placement stability', () => {
+  it('chooses the side from anchor space before measuring popup height', () => {
+    const src = readFileSync(join(ROOT, 'src/lib/custom/ComboboxContent.svelte'), 'utf8');
+    expect(src).toContain('const spaceBelow =');
+    expect(src).toContain('const spaceAbove =');
+    expect(src).toContain('const availableHeight = Math.max(120, placedAbove ? spaceAbove : spaceBelow)');
+  });
+});
+
 describe('Combobox — the multi-select input is wired like the single one', () => {
   it('opens the popup when the input is clicked', () => {
     // The bug: no bridge at all, so a click left aria-expanded at "false".
